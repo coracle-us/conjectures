@@ -33,3 +33,10 @@ Side note: as printed, the conjecture also fails at n = 2 (1,1,2,2 and 1,1,2,2,2
 Files: search.c (counts-vector memo search; compile outside this folder, it is mounted noexec),
 check.py (independent sorted-tuple search, with sanity checks against Lemmas 3.1 and 3.3),
 results-raw.txt (raw output).
+
+## Outside review (Nov 26, 2026)
+Two other AI models, each writing its own solver from the paper, confirmed every outcome above, including
+the 61-token P-position after the winning move, with checkable winning-strategy certificates. One also found
+that the rule fails along the whole line of two piles of each size 1..6 plus a7 sevens for a7 = 3, 4, 6, 7, 9, 10, 12,
+and that 3,2,2,2,2,2,5 (counts; 78 tokens) is an N-position, matching our search. No person has reviewed this yet.
+The 'at least 3 piles of each size' observation is a finite-range observation only (n <= 8), not a theorem.

@@ -1,0 +1,89 @@
+MISMATCH counts 2 2 tokens=6 actual=N predicted=P
+MISMATCH counts 2 5 tokens=12 actual=N predicted=P
+n=2 A=5 states=66 tested=16 mismatches=2
+n=3 A=12 states=9139 tested=1331 mismatches=0
+n=4 A=10 states=135751 tested=6561 mismatches=0
+n=5 A=8 states=1221759 tested=16807 mismatches=0
+n=6 A=12 states=256851595 tested=1771561 mismatches=0
+MISMATCH counts 2 2 2 2 2 2 3 tokens=63 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 3 3 tokens=69 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 4 3 tokens=75 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 5 3 tokens=81 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 6 3 tokens=87 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 2 4 tokens=70 actual=P predicted=N
+MISMATCH counts 4 2 2 2 2 2 4 tokens=72 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 2 4 tokens=72 actual=N predicted=P
+MISMATCH counts 2 2 2 2 3 2 4 tokens=75 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 3 4 tokens=76 actual=P predicted=N
+MISMATCH counts 4 2 2 2 2 3 4 tokens=78 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 3 4 tokens=78 actual=N predicted=P
+MISMATCH counts 2 2 2 2 3 3 4 tokens=81 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 4 4 tokens=82 actual=P predicted=N
+MISMATCH counts 4 2 2 2 2 4 4 tokens=84 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 4 4 tokens=84 actual=N predicted=P
+MISMATCH counts 2 2 2 2 3 4 4 tokens=87 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 5 4 tokens=88 actual=P predicted=N
+MISMATCH counts 4 2 2 2 2 5 4 tokens=90 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 5 4 tokens=90 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 2 5 tokens=78 actual=N predicted=P
+MISMATCH counts 4 2 2 2 2 2 5 tokens=79 actual=P predicted=N
+MISMATCH counts 6 2 2 2 2 2 5 tokens=81 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 2 5 tokens=79 actual=P predicted=N
+MISMATCH counts 4 3 2 2 2 2 5 tokens=81 actual=N predicted=P
+MISMATCH counts 2 4 2 2 2 2 5 tokens=81 actual=N predicted=P
+MISMATCH counts 3 2 3 2 2 2 5 tokens=81 actual=N predicted=P
+MISMATCH counts 2 2 2 3 2 2 5 tokens=81 actual=N predicted=P
+MISMATCH counts 2 2 2 2 3 2 5 tokens=82 actual=P predicted=N
+MISMATCH counts 4 2 2 2 3 2 5 tokens=84 actual=N predicted=P
+MISMATCH counts 2 3 2 2 3 2 5 tokens=84 actual=N predicted=P
+MISMATCH counts 2 2 2 2 4 2 5 tokens=87 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 3 5 tokens=84 actual=N predicted=P
+MISMATCH counts 4 2 2 2 2 3 5 tokens=85 actual=P predicted=N
+MISMATCH counts 6 2 2 2 2 3 5 tokens=87 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 3 5 tokens=85 actual=P predicted=N
+MISMATCH counts 4 3 2 2 2 3 5 tokens=87 actual=N predicted=P
+MISMATCH counts 2 4 2 2 2 3 5 tokens=87 actual=N predicted=P
+MISMATCH counts 3 2 3 2 2 3 5 tokens=87 actual=N predicted=P
+MISMATCH counts 2 2 2 3 2 3 5 tokens=87 actual=N predicted=P
+n=7 A=9 states=1198774720 tested=2097152 mismatches=224
+MISMATCH counts 2 2 2 2 2 2 2 2 tokens=72 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 2 2 2 tokens=73 actual=P predicted=N
+MISMATCH counts 5 2 2 2 2 2 2 2 tokens=75 actual=N predicted=P
+MISMATCH counts 3 3 2 2 2 2 2 2 tokens=75 actual=N predicted=P
+MISMATCH counts 2 2 3 2 2 2 2 2 tokens=75 actual=N predicted=P
+MISMATCH counts 3 2 2 2 3 2 2 2 tokens=78 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 3 2 2 tokens=78 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 3 2 2 tokens=79 actual=P predicted=N
+MISMATCH counts 5 2 2 2 2 3 2 2 tokens=81 actual=N predicted=P
+MISMATCH counts 3 3 2 2 2 3 2 2 tokens=81 actual=N predicted=P
+MISMATCH counts 2 2 3 2 2 3 2 2 tokens=81 actual=N predicted=P
+MISMATCH counts 3 2 2 2 3 3 2 2 tokens=84 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 4 2 2 tokens=84 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 4 2 2 tokens=85 actual=P predicted=N
+MISMATCH counts 5 2 2 2 2 4 2 2 tokens=87 actual=N predicted=P
+MISMATCH counts 3 3 2 2 2 4 2 2 tokens=87 actual=N predicted=P
+MISMATCH counts 2 2 3 2 2 4 2 2 tokens=87 actual=N predicted=P
+MISMATCH counts 3 2 2 2 3 4 2 2 tokens=90 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 5 2 2 tokens=90 actual=N predicted=P
+MISMATCH counts 3 2 2 2 2 5 2 2 tokens=91 actual=P predicted=N
+MISMATCH counts 5 2 2 2 2 5 2 2 tokens=93 actual=N predicted=P
+MISMATCH counts 3 3 2 2 2 5 2 2 tokens=93 actual=N predicted=P
+MISMATCH counts 2 2 3 2 2 5 2 2 tokens=93 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 6 2 2 tokens=96 actual=N predicted=P
+MISMATCH counts 2 2 2 2 2 2 3 2 tokens=79 actual=P predicted=N
+MISMATCH counts 4 2 2 2 2 2 3 2 tokens=81 actual=N predicted=P
+MISMATCH counts 5 2 2 2 2 2 3 2 tokens=82 actual=P predicted=N
+MISMATCH counts 7 2 2 2 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 2 3 2 2 2 2 3 2 tokens=81 actual=N predicted=P
+MISMATCH counts 3 3 2 2 2 2 3 2 tokens=82 actual=P predicted=N
+MISMATCH counts 5 3 2 2 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 3 4 2 2 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 2 2 3 2 2 2 3 2 tokens=82 actual=P predicted=N
+MISMATCH counts 4 2 3 2 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 2 3 3 2 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 3 2 2 3 2 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 2 2 2 2 3 2 3 2 tokens=84 actual=N predicted=P
+MISMATCH counts 3 2 2 2 3 2 3 2 tokens=85 actual=P predicted=N
+MISMATCH counts 5 2 2 2 3 2 3 2 tokens=87 actual=N predicted=P
+MISMATCH counts 3 3 2 2 3 2 3 2 tokens=87 actual=N predicted=P
+n=8 A=7 states=4426165368 tested=1679616 mismatches=7414

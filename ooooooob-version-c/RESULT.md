@@ -1,0 +1,35 @@
+# OOOOOOB Version C, Conjecture 3.1 (Danai, Ellis, Thanatipanonda, arXiv 2605.23213)
+
+Conjecture: with a_i >= 2 piles of each size 1..n, and the position not exactly 1,1,2,2,3,3,3,
+the position is a P-position iff the total number of tokens is a multiple of 3.
+(Move: take one token from any pile, or one token from each of two piles.)
+
+## Result (Nov 25, 2026): counterexample, status COMPUTER-CHECKED (two independent programs). Not Lean-formalized, not reviewed by a person.
+
+Smallest counterexample found (n = 7): piles 1,1,2,2,3,3,4,4,5,5,6,6,7,7,7
+- 63 tokens (multiple of 3), so the conjecture predicts P.
+- It is an N-position: taking one token from each of the two 1-piles leaves
+  2,2,3,3,4,4,5,5,6,6,7,7,7, which is a P-position.
+
+The other direction also fails: 1,1,2,2,3,3,4,4,5,5,6,6,7,7,7,7 (70 tokens) is a P-position.
+For n = 8, the all-twos position (two piles of each size 1..8, 72 tokens) is an N-position.
+
+Ranges (c_i = piles of size i, 2 <= c_i <= A):
+| n | A | positions tested | mismatches |
+|---|---|---|---|
+| 3 | 12 | 1,331 | 0 (the stated exception excluded) |
+| 4 | 10 | 6,561 | 0 |
+| 5 | 8 | 16,807 | 0 |
+| 6 | 12 | 1,771,561 | 0 |
+| 7 | 9 | 2,097,152 | 224 |
+| 8 | 7 | 1,679,616 | 7,414 |
+
+Every n = 7 and n = 8 failure has some size with exactly 2 piles. With at least 3 piles of
+each size the rule held for n = 7 (A = 9) and n = 8 (A = 7): an amended conjecture.
+
+Side note: as printed, the conjecture also fails at n = 2 (1,1,2,2 and 1,1,2,2,2,2,2 are N with
+6 and 12 tokens). The paper's own Lemma 3.3 lists these as exceptions, so the authors likely meant n >= 3.
+
+Files: search.c (counts-vector memo search; compile outside this folder, it is mounted noexec),
+check.py (independent sorted-tuple search, with sanity checks against Lemmas 3.1 and 3.3),
+results-raw.txt (raw output).

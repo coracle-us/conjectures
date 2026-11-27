@@ -37,6 +37,26 @@
       "scheme": "url"
     },
     {
+      "identifier": "10.5281/zenodo.24596018",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24596022",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24596028",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24596030",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
       "identifier": "10.5281/zenodo.22670687",
       "relation": "cites",
       "scheme": "doi"

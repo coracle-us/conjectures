@@ -3,7 +3,26 @@ message: "If you use these proofs, Lean 4 formalizations, or verification artifa
 title: "Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra: Verified Proofs, Counterexamples, and Lean 4 Formalizations"
 type: software
 version: "0.2.0"
-doi: "10.5281/zenodo.24575056"
+doi: "10.5281/zenodo.24591428"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24591428"
+    description: "Zenodo software & Lean 4 + Mathlib archive (v0.2.0)"
+  - type: doi
+    value: "10.5281/zenodo.24575056"
+    description: "Zenodo software archive (v0.1.0)"
+  - type: doi
+    value: "10.5281/zenodo.24596018"
+    description: "Preprint 1: Chollet's Permanent Conjecture Through Order Ten"
+  - type: doi
+    value: "10.5281/zenodo.24596022"
+    description: "Preprint 2: Lieb's Permanental Dominance Conjecture for All Subgroups of S_5"
+  - type: doi
+    value: "10.5281/zenodo.24596028"
+    description: "Preprint 3: Order-Complex h-Polynomials of Geometric Lattices Are Not Unimodal"
+  - type: doi
+    value: "10.5281/zenodo.24596030"
+    description: "Preprint 4: Smaller, Bipartite, and Lean 4-Verified Counterexamples to the Levit-Mandrescu Conjectures for Very Well-Covered Graphs"
 date-released: "2026-11-27"
 license: MIT
 repository-code: "https://github.com/coracle-us/conjectures"

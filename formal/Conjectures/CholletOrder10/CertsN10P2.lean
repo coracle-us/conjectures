@@ -1,0 +1,2776 @@
+import Conjectures.CholletOrder10.BernsteinReal
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+
+namespace CholletOrder10.CertsN10P2
+
+open Polynomial CholletOrder10
+
+noncomputable def schedN10P2 : RealSchedule where
+  t1 := Polynomial.C (159 / 100 : ℝ)
+  t2 := Polynomial.C (11 / 10 : ℝ)
+  mu := Polynomial.C (9 / 10 : ℝ) + Polynomial.C (3 / 5 : ℝ) * Polynomial.X
+
+private def t1_s : ScaledIPoly := ⟨[1], 159, 100⟩
+private def t2_s : ScaledIPoly := ⟨[1], 11, 10⟩
+private def mu_s : ScaledIPoly := ⟨[3, 2], 3, 10⟩
+
+private theorem t1_s_eq : t1_s.toRealPoly = schedN10P2.t1 := by
+  simpa [t1_s, schedN10P2] using ScaledIPoly.toRealPoly_const 1 159 100 (159 / 100 : ℝ) (by norm_num)
+private theorem t2_s_eq : t2_s.toRealPoly = schedN10P2.t2 := by
+  simpa [t2_s, schedN10P2] using ScaledIPoly.toRealPoly_const 1 11 10 (11 / 10 : ℝ) (by norm_num)
+private theorem mu_s_eq : mu_s.toRealPoly = schedN10P2.mu := by
+  simpa [mu_s, schedN10P2] using ScaledIPoly.toRealPoly_lin 3 2 3 10 (9 / 10 : ℝ) (3 / 5 : ℝ) (by norm_num) (by norm_num)
+
+private def t1m1_s : ScaledIPoly := ⟨[1], 59, 100⟩
+private theorem t1m1_s_eq : t1m1_s.toRealPoly = schedN10P2.t1 - 1 := by
+  have h := ScaledIPoly.recurrence_eq 59 159 100 t1m1_s t1_s ScaledIPoly.one ScaledIPoly.one ScaledIPoly.one rfl
+  simpa [t1_s_eq] using h
+private def t2m1_s : ScaledIPoly := ⟨[1], 1, 10⟩
+private theorem t2m1_s_eq : t2m1_s.toRealPoly = schedN10P2.t2 - 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 11 10 t2m1_s t2_s ScaledIPoly.one ScaledIPoly.one ScaledIPoly.one rfl
+  simpa [t2_s_eq] using h
+private def t1sq_s : ScaledIPoly := ⟨[1], 25281, 10000⟩
+private theorem t1sq_s_eq : t1sq_s.toRealPoly = schedN10P2.t1 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1sq_s t1_s t1_s rfl
+  simpa [t1_s_eq, sq] using h
+private def t2sq_s : ScaledIPoly := ⟨[1], 121, 100⟩
+private theorem t2sq_s_eq : t2sq_s.toRealPoly = schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2sq_s t2_s t2_s rfl
+  simpa [t2_s_eq, sq] using h
+private def mu2_s : ScaledIPoly := ⟨[9, 12, 4], 9, 100⟩
+private theorem mu2_s_eq : mu2_s.toRealPoly = schedN10P2.mu ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 mu2_s mu_s mu_s rfl
+  simpa [mu_s_eq, sq] using h
+private def w2_s : ScaledIPoly := ⟨[1], 1749, 1000⟩
+private theorem w2_s_eq : w2_s.toRealPoly = schedN10P2.t1 * schedN10P2.t2 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2_s t1_s t2_s rfl
+  simpa [t1_s_eq, t2_s_eq] using h
+private def t1sq_t2sq_s : ScaledIPoly := ⟨[1], 3059001, 1000000⟩
+private theorem t1sq_t2sq_s_eq : t1sq_t2sq_s.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1sq_t2sq_s t1sq_s t2sq_s rfl
+  simpa [t1sq_s_eq, t2sq_s_eq] using h
+private def sum_detD_s : ScaledIPoly := ⟨[37381, 26362, 37381], 1, 40000⟩
+private theorem sum_detD_s_eq : sum_detD_s.toRealPoly = cPoly ^ 2 * schedN10P2.t1 ^ 2 + sPoly ^ 2 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 25281 12100 sum_detD_s cSq_s t1sq_s sSq_s t2sq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq, t1sq_s_eq, t2sq_s_eq] using h
+private def sum_quad_s : ScaledIPoly := ⟨[37381, -26362, 37381], 1, 40000⟩
+private theorem sum_quad_s_eq : sum_quad_s.toRealPoly = cPoly ^ 2 * schedN10P2.t2 ^ 2 + sPoly ^ 2 * schedN10P2.t1 ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 12100 25281 sum_quad_s cSq_s t2sq_s sSq_s t1sq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq, t1sq_s_eq, t2sq_s_eq] using h
+private def d00_s : ScaledIPoly := ⟨[20281, 10000, 20281], 1, 20000⟩
+private theorem d00_s_eq : d00_s.toRealPoly = d00Poly schedN10P2 := by
+  have h := ScaledIPoly.recurrence_eq 1 25281 5000 d00_s c2_s t1sq_s sSq_s ScaledIPoly.one rfl
+  simpa [d00Poly, c2_s_eq, t1sq_s_eq, sSq_s_eq] using h
+private def d11_s : ScaledIPoly := ⟨[71, -100, 71], 1, 200⟩
+private theorem d11_s_eq : d11_s.toRealPoly = d11Poly schedN10P2 := by
+  have h := ScaledIPoly.recurrence_eq 1 121 50 d11_s c2_s t2sq_s cSq_s ScaledIPoly.one rfl
+  simpa [d11Poly, c2_s_eq, t2sq_s_eq, cSq_s_eq] using h
+private def detD_s : ScaledIPoly := ⟨[169993, -188300, 169993], 7, 2000000⟩
+private theorem detD_s_eq : detD_s.toRealPoly = detDPoly schedN10P2 := by
+  have h := ScaledIPoly.recurrence_eq 7 3059001 50 detD_s c2_s t1sq_t2sq_s sum_detD_s ScaledIPoly.one rfl
+  simpa [detDPoly, c2_s_eq, t1sq_t2sq_s_eq, sum_detD_s_eq] using h
+private def quad_s : ScaledIPoly := ⟨[2483, -3766, 2483], 7, 40000⟩
+private theorem quad_s_eq : quad_s.toRealPoly = quadPoly schedN10P2 := by
+  have h := ScaledIPoly.recurrence_eq 7 1 20000 quad_s sum_quad_s ScaledIPoly.one c2_s ScaledIPoly.one rfl
+  simpa [quadPoly, sum_quad_s_eq, c2_s_eq] using h
+private def lam00_s : ScaledIPoly := ⟨[1, -2, 2, -2, 1], 233508961, 800000000⟩
+private theorem lam00_s_eq : lam00_s.toRealPoly = d00Poly schedN10P2 * quadPoly schedN10P2 - detDPoly schedN10P2 * cPoly ^ 2 := by
+  have h := ScaledIPoly.recurrence_eq 33358423 1 100 lam00_s d00_s quad_s detD_s cSq_s rfl
+  simpa [d00_s_eq, quad_s_eq, detD_s_eq, cSq_s_eq] using h
+private def lam11_s : ScaledIPoly := ⟨[1, 2, 2, 2, 1], 441, 80000⟩
+private theorem lam11_s_eq : lam11_s.toRealPoly = d11Poly schedN10P2 * quadPoly schedN10P2 - detDPoly schedN10P2 * sPoly ^ 2 := by
+  have h := ScaledIPoly.recurrence_eq 6300 1 1 lam11_s d11_s quad_s detD_s sSq_s rfl
+  simpa [d11_s_eq, quad_s_eq, detD_s_eq, sSq_s_eq] using h
+private def trLam_s : ScaledIPoly := ⟨[4855489, -9350978, 9710978, -9350978, 4855489], 49, 800000000⟩
+private theorem trLam_s_eq : trLam_s.toRealPoly = trLamPoly schedN10P2 := by
+  have h := ScaledIPoly.addProd_eq 1 4765489 90000 trLam_s lam00_s ScaledIPoly.one lam11_s ScaledIPoly.one rfl
+  simpa [trLamPoly, lam00_s_eq, lam11_s_eq] using h
+
+theorem param_t1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (schedN10P2.t1 - 1).eval r := by
+  intro r hr
+  rw [← t1m1_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 t1m1_s
+    [(5, 7, 10, 1, [1])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_t2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (schedN10P2.t2 - 1).eval r := by
+  intro r hr
+  rw [← t2m1_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 t2m1_s
+    [(5, 7, 10, 1, [1])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_c2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (c2Poly).eval r := by
+  intro r hr
+  rw [← c2_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 c2_s
+    [(5, 7, 10, 1, [125, 270, 149])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_d00_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (d00Poly schedN10P2).eval r := by
+  intro r hr
+  rw [← d00_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 d00_s
+    [(5, 7, 10, 1, [3035125, 6675870, 3721869])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_detD_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (detDPoly schedN10P2).eval r := by
+  intro r hr
+  rw [← detD_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 detD_s
+    [(5, 7, 10, 1, [11834125, 23302110, 12147957])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_quad_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (quadPoly schedN10P2).eval r := by
+  intro r hr
+  rw [← quad_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 quad_s
+    [(5, 7, 10, 1, [122075, 218490, 106347])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem param_trLam_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (trLamPoly schedN10P2).eval r := by
+  intro r hr
+  rw [← trLam_s_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 trLam_s
+    [(5, 7, 10, 1, [17423403125, 61242634500, 80374582550, 46743674100, 10266010749])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def t1Pow0_s : ScaledIPoly := ScaledIPoly.one
+private theorem t1Pow0_s_eq : t1Pow0_s.toRealPoly = (schedN10P2.t1) ^ 0 := by simp [t1Pow0_s]
+private def t1Pow1_s : ScaledIPoly := ⟨[1], 159, 100⟩
+private theorem t1Pow1_s_eq : t1Pow1_s.toRealPoly = (schedN10P2.t1) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow1_s t1Pow0_s t1_s rfl
+  simpa [t1Pow0_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow2_s : ScaledIPoly := ⟨[1], 25281, 10000⟩
+private theorem t1Pow2_s_eq : t1Pow2_s.toRealPoly = (schedN10P2.t1) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow2_s t1Pow1_s t1_s rfl
+  simpa [t1Pow1_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow3_s : ScaledIPoly := ⟨[1], 4019679, 1000000⟩
+private theorem t1Pow3_s_eq : t1Pow3_s.toRealPoly = (schedN10P2.t1) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow3_s t1Pow2_s t1_s rfl
+  simpa [t1Pow2_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow4_s : ScaledIPoly := ⟨[1], 639128961, 100000000⟩
+private theorem t1Pow4_s_eq : t1Pow4_s.toRealPoly = (schedN10P2.t1) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow4_s t1Pow3_s t1_s rfl
+  simpa [t1Pow3_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow5_s : ScaledIPoly := ⟨[1], 101621504799, 10000000000⟩
+private theorem t1Pow5_s_eq : t1Pow5_s.toRealPoly = (schedN10P2.t1) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow5_s t1Pow4_s t1_s rfl
+  simpa [t1Pow4_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow6_s : ScaledIPoly := ⟨[1], 16157819263041, 1000000000000⟩
+private theorem t1Pow6_s_eq : t1Pow6_s.toRealPoly = (schedN10P2.t1) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow6_s t1Pow5_s t1_s rfl
+  simpa [t1Pow5_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow7_s : ScaledIPoly := ⟨[1], 2569093262823519, 100000000000000⟩
+private theorem t1Pow7_s_eq : t1Pow7_s.toRealPoly = (schedN10P2.t1) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow7_s t1Pow6_s t1_s rfl
+  simpa [t1Pow6_s_eq, t1_s_eq, pow_succ] using h
+private def t1Pow8_s : ScaledIPoly := ⟨[1], 408485828788939521, 10000000000000000⟩
+private theorem t1Pow8_s_eq : t1Pow8_s.toRealPoly = (schedN10P2.t1) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 t1Pow8_s t1Pow7_s t1_s rfl
+  simpa [t1Pow7_s_eq, t1_s_eq, pow_succ] using h
+
+private def t2Pow0_s : ScaledIPoly := ScaledIPoly.one
+private theorem t2Pow0_s_eq : t2Pow0_s.toRealPoly = (schedN10P2.t2) ^ 0 := by simp [t2Pow0_s]
+private def t2Pow1_s : ScaledIPoly := ⟨[1], 11, 10⟩
+private theorem t2Pow1_s_eq : t2Pow1_s.toRealPoly = (schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow1_s t2Pow0_s t2_s rfl
+  simpa [t2Pow0_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow2_s : ScaledIPoly := ⟨[1], 121, 100⟩
+private theorem t2Pow2_s_eq : t2Pow2_s.toRealPoly = (schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow2_s t2Pow1_s t2_s rfl
+  simpa [t2Pow1_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow3_s : ScaledIPoly := ⟨[1], 1331, 1000⟩
+private theorem t2Pow3_s_eq : t2Pow3_s.toRealPoly = (schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow3_s t2Pow2_s t2_s rfl
+  simpa [t2Pow2_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow4_s : ScaledIPoly := ⟨[1], 14641, 10000⟩
+private theorem t2Pow4_s_eq : t2Pow4_s.toRealPoly = (schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow4_s t2Pow3_s t2_s rfl
+  simpa [t2Pow3_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow5_s : ScaledIPoly := ⟨[1], 161051, 100000⟩
+private theorem t2Pow5_s_eq : t2Pow5_s.toRealPoly = (schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow5_s t2Pow4_s t2_s rfl
+  simpa [t2Pow4_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow6_s : ScaledIPoly := ⟨[1], 1771561, 1000000⟩
+private theorem t2Pow6_s_eq : t2Pow6_s.toRealPoly = (schedN10P2.t2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow6_s t2Pow5_s t2_s rfl
+  simpa [t2Pow5_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow7_s : ScaledIPoly := ⟨[1], 19487171, 10000000⟩
+private theorem t2Pow7_s_eq : t2Pow7_s.toRealPoly = (schedN10P2.t2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow7_s t2Pow6_s t2_s rfl
+  simpa [t2Pow6_s_eq, t2_s_eq, pow_succ] using h
+private def t2Pow8_s : ScaledIPoly := ⟨[1], 214358881, 100000000⟩
+private theorem t2Pow8_s_eq : t2Pow8_s.toRealPoly = (schedN10P2.t2) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 t2Pow8_s t2Pow7_s t2_s rfl
+  simpa [t2Pow7_s_eq, t2_s_eq, pow_succ] using h
+
+private def detDPow0_s : ScaledIPoly := ScaledIPoly.one
+private theorem detDPow0_s_eq : detDPow0_s.toRealPoly = (detDPoly schedN10P2) ^ 0 := by simp [detDPow0_s]
+private def detDPow1_s : ScaledIPoly := ⟨[169993, -188300, 169993], 7, 2000000⟩
+private theorem detDPow1_s_eq : detDPow1_s.toRealPoly = (detDPoly schedN10P2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow1_s detDPow0_s detD_s rfl
+  simpa [detDPow0_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow2_s : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 49, 4000000000000⟩
+private theorem detDPow2_s_eq : detDPow2_s.toRealPoly = (detDPoly schedN10P2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow2_s detDPow1_s detD_s rfl
+  simpa [detDPow1_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow3_s : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 343, 8000000000000000000⟩
+private theorem detDPow3_s_eq : detDPow3_s.toRealPoly = (detDPoly schedN10P2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow3_s detDPow2_s detD_s rfl
+  simpa [detDPow2_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow4_s : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 2401, 16000000000000000000000000⟩
+private theorem detDPow4_s_eq : detDPow4_s.toRealPoly = (detDPoly schedN10P2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow4_s detDPow3_s detD_s rfl
+  simpa [detDPow3_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow5_s : ScaledIPoly := ⟨[141956470057270875040833193, -786220706493329306800541500, 2451564176981499569071465965, -5074241787617007496832166000, 7713478570172732808510231930, -8812771236674652810063249000, 7713478570172732808510231930, -5074241787617007496832166000, 2451564176981499569071465965, -786220706493329306800541500, 141956470057270875040833193], 16807, 32000000000000000000000000000000⟩
+private theorem detDPow5_s_eq : detDPow5_s.toRealPoly = (detDPoly schedN10P2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow5_s detDPow4_s detD_s rfl
+  simpa [detDPow4_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow6_s : ScaledIPoly := ⟨[24131606214445647860816356977649, -160382419870704634621133341451400, 588925714384755612576524035215894, -1457867135286914853116091887257000, 2683465840325271936215742428064735, -3813143019801937798392548954514000, 4281919549024583860769069499652980, -3813143019801937798392548954514000, 2683465840325271936215742428064735, -1457867135286914853116091887257000, 588925714384755612576524035215894, -160382419870704634621133341451400, 24131606214445647860816356977649], 117649, 64000000000000000000000000000000000000⟩
+private theorem detDPow6_s_eq : detDPow6_s.toRealPoly = (detDPoly schedN10P2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow6_s detDPow5_s detD_s rfl
+  simpa [detDPow5_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow7_s : ScaledIPoly := ⟨[4102204135212259016803754971701486457, -31807870151260808445342040132239146900, 134415462762273702564684213485455575199, -385985808648558691427073604134979881400, 830800039134347779943603855262957065597, -1401331447027268034377332681819767203500, 1902081589120454923934156102163503725995, -2102700693811710765307104935634052938000, 1902081589120454923934156102163503725995, -1401331447027268034377332681819767203500, 830800039134347779943603855262957065597, -385985808648558691427073604134979881400, 134415462762273702564684213485455575199, -31807870151260808445342040132239146900, 4102204135212259016803754971701486457], 823543, 128000000000000000000000000000000000000000000⟩
+private theorem detDPow7_s_eq : detDPow7_s.toRealPoly = (detDPoly schedN10P2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow7_s detDPow6_s detD_s rfl
+  simpa [detDPow6_s_eq, detD_s_eq, pow_succ] using h
+private def detDPow8_s : ScaledIPoly := ⟨[697345987557137547043520718904450787284801, -6179560309283746982913176489371119198824800, 29536455698386741297379790378838131743358408, -96332432478353854434741590015228649087773600, 236761006582435977271749373329365621714454428, -460271069613098499563049043714320136655320800, 728441458107153246913543792429458513764148856, -953822898949022185271558197941214998918868000, 1042619651803452124876005855930053146011536070, -953822898949022185271558197941214998918868000, 728441458107153246913543792429458513764148856, -460271069613098499563049043714320136655320800, 236761006582435977271749373329365621714454428, -96332432478353854434741590015228649087773600, 29536455698386741297379790378838131743358408, -6179560309283746982913176489371119198824800, 697345987557137547043520718904450787284801], 5764801, 256000000000000000000000000000000000000000000000000⟩
+private theorem detDPow8_s_eq : detDPow8_s.toRealPoly = (detDPoly schedN10P2) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 detDPow8_s detDPow7_s detD_s rfl
+  simpa [detDPow7_s_eq, detD_s_eq, pow_succ] using h
+
+private def w2Pow0_s : ScaledIPoly := ScaledIPoly.one
+private theorem w2Pow0_s_eq : w2Pow0_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by simp [w2Pow0_s]
+private def w2Pow1_s : ScaledIPoly := ⟨[1], 1749, 1000⟩
+private theorem w2Pow1_s_eq : w2Pow1_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow1_s w2Pow0_s w2_s rfl
+  simpa [w2Pow0_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow2_s : ScaledIPoly := ⟨[1], 3059001, 1000000⟩
+private theorem w2Pow2_s_eq : w2Pow2_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow2_s w2Pow1_s w2_s rfl
+  simpa [w2Pow1_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow3_s : ScaledIPoly := ⟨[1], 5350192749, 1000000000⟩
+private theorem w2Pow3_s_eq : w2Pow3_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow3_s w2Pow2_s w2_s rfl
+  simpa [w2Pow2_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow4_s : ScaledIPoly := ⟨[1], 9357487118001, 1000000000000⟩
+private theorem w2Pow4_s_eq : w2Pow4_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow4_s w2Pow3_s w2_s rfl
+  simpa [w2Pow3_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow5_s : ScaledIPoly := ⟨[1], 16366244969383749, 1000000000000000⟩
+private theorem w2Pow5_s_eq : w2Pow5_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow5_s w2Pow4_s w2_s rfl
+  simpa [w2Pow4_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow6_s : ScaledIPoly := ⟨[1], 28624562451452177001, 1000000000000000000⟩
+private theorem w2Pow6_s_eq : w2Pow6_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow6_s w2Pow5_s w2_s rfl
+  simpa [w2Pow5_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow7_s : ScaledIPoly := ⟨[1], 50064359727589857574749, 1000000000000000000000⟩
+private theorem w2Pow7_s_eq : w2Pow7_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow7_s w2Pow6_s w2_s rfl
+  simpa [w2Pow6_s_eq, w2_s_eq, pow_succ] using h
+private def w2Pow8_s : ScaledIPoly := ⟨[1], 87562565163554660898236001, 1000000000000000000000000⟩
+private theorem w2Pow8_s_eq : w2Pow8_s.toRealPoly = (schedN10P2.t1 * schedN10P2.t2) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 w2Pow8_s w2Pow7_s w2_s rfl
+  simpa [w2Pow7_s_eq, w2_s_eq, pow_succ] using h
+
+private def quadPow0_s : ScaledIPoly := ScaledIPoly.one
+private theorem quadPow0_s_eq : quadPow0_s.toRealPoly = (quadPoly schedN10P2) ^ 0 := by simp [quadPow0_s]
+private def quadPow1_s : ScaledIPoly := ⟨[2483, -3766, 2483], 7, 40000⟩
+private theorem quadPow1_s_eq : quadPow1_s.toRealPoly = (quadPoly schedN10P2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow1_s quadPow0_s quad_s rfl
+  simpa [quadPow0_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow2_s : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, 6165289], 49, 1600000000⟩
+private theorem quadPow2_s_eq : quadPow2_s.toRealPoly = (quadPoly schedN10P2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow2_s quadPow1_s quad_s rfl
+  simpa [quadPow1_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow3_s : ScaledIPoly := ⟨[15308412587, -69655435122, 151572587205, -192723129340, 151572587205, -69655435122, 15308412587], 343, 64000000000000⟩
+private theorem quadPow3_s_eq : quadPow3_s.toRealPoly = (quadPoly schedN10P2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow3_s quadPow2_s quad_s rfl
+  simpa [quadPow2_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow4_s : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1478504773154470, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 2401, 2560000000000000000⟩
+private theorem quadPow4_s_eq : quadPow4_s.toRealPoly = (quadPoly schedN10P2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow4_s quadPow3_s quad_s rfl
+  simpa [quadPow3_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow5_s : ScaledIPoly := ⟨[94380787730092643, -715743146579800430, 2643058743337960935, -6155992721016389160, 9954556590048399030, -11638032187040526036, 9954556590048399030, -6155992721016389160, 2643058743337960935, -715743146579800430, 94380787730092643], 16807, 102400000000000000000000⟩
+private theorem quadPow5_s_eq : quadPow5_s.toRealPoly = (quadPoly schedN10P2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow5_s quadPow4_s quad_s rfl
+  simpa [quadPow4_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow6_s : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 54463347460146053369655, -81671423964827591178648, 93263157242574970634556, -81671423964827591178648, 54463347460146053369655, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 117649, 4096000000000000000000000000⟩
+private theorem quadPow6_s_eq : quadPow6_s.toRealPoly = (quadPoly schedN10P2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow6_s quadPow5_s quad_s rfl
+  simpa [quadPow5_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow7_s : ScaledIPoly := ⟨[581884832403675140868827, -6177868687807363698583978, 32183367179563380060428057, -108125684973138990383199428, 260545804160051975776583827, -474980533956634109275889654, 674379493828397010981244281, -756809341584871157202903864, 674379493828397010981244281, -474980533956634109275889654, 260545804160051975776583827, -108125684973138990383199428, 32183367179563380060428057, -6177868687807363698583978, 581884832403675140868827], 823543, 163840000000000000000000000000000⟩
+private theorem quadPow7_s_eq : quadPow7_s.toRealPoly = (quadPoly schedN10P2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow7_s quadPow6_s quad_s rfl
+  simpa [quadPow6_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow8_s : ScaledIPoly := ⟨[1444820038858325374777297441, -17531026230657924644096019856, 104621974223996729753687424120, -405018284538365486492640259760, 1134047862045106366326429553820, -2429068240069382347228132883088, 4110196205786002889652687629128, -5598247434727300720022210267440, 6199112546760444334558995051270, -5598247434727300720022210267440, 4110196205786002889652687629128, -2429068240069382347228132883088, 1134047862045106366326429553820, -405018284538365486492640259760, 104621974223996729753687424120, -17531026230657924644096019856, 1444820038858325374777297441], 5764801, 6553600000000000000000000000000000000⟩
+private theorem quadPow8_s_eq : quadPow8_s.toRealPoly = (quadPoly schedN10P2) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow8_s quadPow7_s quad_s rfl
+  simpa [quadPow7_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow9_s : ScaledIPoly := ⟨[3587488156485221905572029546003, -48970730397064080252701719465254, 329385694939326846093643514413659, -1443196293567056814104903021522448, 4600916063027667409698213674481180, -11307861089062908446714013413377704, 22169329012525938202257296402969292, -35410823731510250938414623654057072, 46681013471755842969321251962607274, -51146754611955608739579471551189860, 46681013471755842969321251962607274, -35410823731510250938414623654057072, 22169329012525938202257296402969292, -11307861089062908446714013413377704, 4600916063027667409698213674481180, -1443196293567056814104903021522448, 329385694939326846093643514413659, -48970730397064080252701719465254, 3587488156485221905572029546003], 40353607, 262144000000000000000000000000000000000000⟩
+private theorem quadPow9_s_eq : quadPow9_s.toRealPoly = (quadPoly schedN10P2) ^ 9 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow9_s quadPow8_s quad_s rfl
+  simpa [quadPow8_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow10_s : ScaledIPoly := ⟨[8907733092552805991535349362725449, -135104803973233456963842632702472980, 1011196184302244691073726871157987310, -4945517247644417083078594047154303860, 17677016506605582699050246179079424405, -48987925374432399207536842205953201296, 109055923384010515944810506037089955240, -199492187470655838022975384092022902480, 304312562561339267683099008272905546530, -390723163761458234202923173285807126040, 424436590769364338698905627108088735444, -390723163761458234202923173285807126040, 304312562561339267683099008272905546530, -199492187470655838022975384092022902480, 109055923384010515944810506037089955240, -48987925374432399207536842205953201296, 17677016506605582699050246179079424405, -4945517247644417083078594047154303860, 1011196184302244691073726871157987310, -135104803973233456963842632702472980, 8907733092552805991535349362725449], 282475249, 10485760000000000000000000000000000000000000000⟩
+private theorem quadPow10_s_eq : quadPow10_s.toRealPoly = (quadPoly schedN10P2) ^ 10 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow10_s quadPow9_s quad_s rfl
+  simpa [quadPow9_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow11_s : ScaledIPoly := ⟨[22117901268808617276982272467647289867, -369011751092092541005343382700264450274, 3041722718654479384138877448310443023277, -16423349384248879797509025672865357103180, 65027650066153010144551810265322601625105, -200488382194493359294221355326879047611578, 499166416708512188348289995500368325739271, -1027680727658537696091518223633555437109648, 1777681528616793398742624620522277081634590, -2611545827715342923431456983124914249047140, 3280947582445788764654726180245358438808082, -3538759432076827690591795070226380365596744, 3280947582445788764654726180245358438808082, -2611545827715342923431456983124914249047140, 1777681528616793398742624620522277081634590, -1027680727658537696091518223633555437109648, 499166416708512188348289995500368325739271, -200488382194493359294221355326879047611578, 65027650066153010144551810265322601625105, -16423349384248879797509025672865357103180, 3041722718654479384138877448310443023277, -369011751092092541005343382700264450274, 22117901268808617276982272467647289867], 1977326743, 419430400000000000000000000000000000000000000000000⟩
+private theorem quadPow11_s_eq : quadPow11_s.toRealPoly = (quadPoly schedN10P2) ^ 11 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow11_s quadPow10_s quad_s rfl
+  simpa [quadPow10_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow12_s : ScaledIPoly := ⟨[54918748850451796698746982537168220739761, -999552194139999031981382857357916323669464, 8997214513882344616941702865941194167268436, -53150560457504403677198190835306566742887464, 230866586405758277817157968276961784712508386, -783485959659149215869148653481570274626889544, 2155933115145955678959763827877237065950948356, -4929404625089333011842451497613145940296898744, 9523659068604786736227398621788198322664231231, -15730948173764189517940271759268175720163170544, 22395657669944372961358489036754466059170683816, -27627256555554800122309433643275284408712000784, 29620153715627120088044070445570998463958273116, -27627256555554800122309433643275284408712000784, 22395657669944372961358489036754466059170683816, -15730948173764189517940271759268175720163170544, 9523659068604786736227398621788198322664231231, -4929404625089333011842451497613145940296898744, 2155933115145955678959763827877237065950948356, -783485959659149215869148653481570274626889544, 230866586405758277817157968276961784712508386, -53150560457504403677198190835306566742887464, 8997214513882344616941702865941194167268436, -999552194139999031981382857357916323669464, 54918748850451796698746982537168220739761], 13841287201, 16777216000000000000000000000000000000000000000000000000⟩
+private theorem quadPow12_s_eq : quadPow12_s.toRealPoly = (quadPoly schedN10P2) ^ 12 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow12_s quadPow11_s quad_s rfl
+  simpa [quadPow11_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow13_s : ScaledIPoly := ⟨[136363253395671811202988757639788692096826563, -2688712106220419062777254771054681750977219038, 26240760454496769849511124814581686684363554575, -168338239573313961754295334472020448688193782200, 795746828366429249752197870133592626912200038450, -2946812043853736611592996122969843278348462892540, 8877031783029261701640310648862469400442229113090, -22304351433570150458370373750953855152027037827800, 47564565210339521539508396702530383681089611584425, -87165756051918923290082885056490676566075846858050, 138498414284213501253668822501565385422230594330405, -192000469127909559849216088226932730678833845658480, 233199507858593394502283882295188849494138595014700, -248746454947936871658962616770525442588930652448200, 233199507858593394502283882295188849494138595014700, -192000469127909559849216088226932730678833845658480, 138498414284213501253668822501565385422230594330405, -87165756051918923290082885056490676566075846858050, 47564565210339521539508396702530383681089611584425, -22304351433570150458370373750953855152027037827800, 8877031783029261701640310648862469400442229113090, -2946812043853736611592996122969843278348462892540, 795746828366429249752197870133592626912200038450, -168338239573313961754295334472020448688193782200, 26240760454496769849511124814581686684363554575, -2688712106220419062777254771054681750977219038, 136363253395671811202988757639788692096826563], 96889010407, 671088640000000000000000000000000000000000000000000000000000⟩
+private theorem quadPow13_s_eq : quadPow13_s.toRealPoly = (quadPoly schedN10P2) ^ 13 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow13_s quadPow12_s quad_s rfl
+  simpa [quadPow12_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow14_s : ScaledIPoly := ⟨[338589958181453107217021085219595322476420355929, -7189616172033400573866379257800219002113083707612, 75620087958723030833972285467617854833931333262762, -523482624891918702822050135142270180933774742603404, 2674956993275459686637719664077945830420005185246275, -10731700709377339128188101867751257467183363868182120, 35115203449248672711566822051771651800181358836579460, -96129540609331711163096457300568602964687803128501160, 224142672833359875413995067899600672703977384911424545, -450942429468608008235198063600614197199032939901910100, 790260615376501820705911180406513682631385710553939190, -1214754765315862169356196136203635561689231184766849220, 1645999707416296924554178354272969429033832959893731395, -1972603959075789413130408825232369851418785197624246640, 2094847905359705055765994974235706643377805099962921400, -1972603959075789413130408825232369851418785197624246640, 1645999707416296924554178354272969429033832959893731395, -1214754765315862169356196136203635561689231184766849220, 790260615376501820705911180406513682631385710553939190, -450942429468608008235198063600614197199032939901910100, 224142672833359875413995067899600672703977384911424545, -96129540609331711163096457300568602964687803128501160, 35115203449248672711566822051771651800181358836579460, -10731700709377339128188101867751257467183363868182120, 2674956993275459686637719664077945830420005185246275, -523482624891918702822050135142270180933774742603404, 75620087958723030833972285467617854833931333262762, -7189616172033400573866379257800219002113083707612, 338589958181453107217021085219595322476420355929], 678223072849, 26843545600000000000000000000000000000000000000000000000000000000⟩
+private theorem quadPow14_s_eq : quadPow14_s.toRealPoly = (quadPoly schedN10P2) ^ 14 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow14_s quadPow13_s quad_s rfl
+  simpa [quadPow13_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow15_s : ScaledIPoly := ⟨[840718866164548065219863354600255185708951743771707, -19126946737670286026689521104054939766692985906429210, 215681491771551620187153832455571013500318325478076545, -1602444425814344006852800332326423644345394873797814420, 8801118458047441522310051919667424131882120056102358335, -38020508255665948374275859678102173147636594698217927742, 134248553250302479901498268714405786538195735193767163925, -397580318384225073305020212261910254131819105031322830600, 1005761156744460249235991430943198840508840427308229312975, -2202501007593957614075070721107533026209697436520935995050, 4217012554003864350479483122063995010949264617711091590605, -7112047612157745307737893303524882680109358407498664381100, 10624000827674056214276236963552048091586382600553520225075, -14113046610794245097185275801437604310488619604436883453950, 16717351132402235846984110010512147548241242356876981736225, -17685148472355019465620347299075619901106501297862370806640, 16717351132402235846984110010512147548241242356876981736225, -14113046610794245097185275801437604310488619604436883453950, 10624000827674056214276236963552048091586382600553520225075, -7112047612157745307737893303524882680109358407498664381100, 4217012554003864350479483122063995010949264617711091590605, -2202501007593957614075070721107533026209697436520935995050, 1005761156744460249235991430943198840508840427308229312975, -397580318384225073305020212261910254131819105031322830600, 134248553250302479901498268714405786538195735193767163925, -38020508255665948374275859678102173147636594698217927742, 8801118458047441522310051919667424131882120056102358335, -1602444425814344006852800332326423644345394873797814420, 215681491771551620187153832455571013500318325478076545, -19126946737670286026689521104054939766692985906429210, 840718866164548065219863354600255185708951743771707], 4747561509943, 1073741824000000000000000000000000000000000000000000000000000000000000⟩
+private theorem quadPow15_s_eq : quadPow15_s.toRealPoly = (quadPoly schedN10P2) ^ 15 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow15_s quadPow14_s quad_s rfl
+  simpa [quadPow14_s_eq, quad_s_eq, pow_succ] using h
+private def quadPow16_s : ScaledIPoly := ⟨[2087504944686572845940920709472433626115327179785148481, -50658355999611008217888086294792976470078596272707976992, 609656730427515542947156623174526163308771514265461614576, -4838618216058314890844594639095558761192512969396073201760, 28423519983017379502628207934062708390589351596186788912760, -131528803621122230755362118335361725115159344238596569277856, 498377568942670816472838947682136566167802730218914739647952, -1587176904087488546138734626605503049037733641168176842304736, 4327931588951987482515093043628186306018221541040419032182300, -10243698448703464911387509516488414498444278621917050256752800, 21262765918386934355700239650807831709876195372720818760947440, -39009293501222031498767323110855293410025146211000638664198880, 63634207534092345591229359153659343196887855805591001197556040, -92711896072610287878388537292358868310569096277320522442061600, 121038310453120560224109190204815415606992134199609239457483600, -141912462756086444109188520458163083384067203916407761547668320, 149620634870398506523649318240522109272133093432000779759899590, -141912462756086444109188520458163083384067203916407761547668320, 121038310453120560224109190204815415606992134199609239457483600, -92711896072610287878388537292358868310569096277320522442061600, 63634207534092345591229359153659343196887855805591001197556040, -39009293501222031498767323110855293410025146211000638664198880, 21262765918386934355700239650807831709876195372720818760947440, -10243698448703464911387509516488414498444278621917050256752800, 4327931588951987482515093043628186306018221541040419032182300, -1587176904087488546138734626605503049037733641168176842304736, 498377568942670816472838947682136566167802730218914739647952, -131528803621122230755362118335361725115159344238596569277856, 28423519983017379502628207934062708390589351596186788912760, -4838618216058314890844594639095558761192512969396073201760, 609656730427515542947156623174526163308771514265461614576, -50658355999611008217888086294792976470078596272707976992, 2087504944686572845940920709472433626115327179785148481], 33232930569601, 42949672960000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem quadPow16_s_eq : quadPow16_s.toRealPoly = (quadPoly schedN10P2) ^ 16 := by
+  have h := ScaledIPoly.mul_eq 1 1 quadPow16_s quadPow15_s quad_s rfl
+  simpa [quadPow15_s_eq, quad_s_eq, pow_succ] using h
+
+private def lg_0_e_0 : ScaledIPoly := ⟨[1, 0, 1], 1, 1⟩
+private theorem lg_0_e_0_eq : lg_0_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 lg_0_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_0_e_0 : ScaledIPoly := ⟨[1], 1, 1⟩
+private theorem lsh_0_e_0_eq : lsh_0_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_0_e_0 t1Pow0_s t2Pow0_s rfl
+  simpa [t1Pow0_s_eq, t2Pow0_s_eq] using h
+private def ld_0_e_0 : ScaledIPoly := ⟨[1, -6, 10], 1, 10⟩
+private theorem ld_0_e_0_eq : ld_0_e_0.toRealPoly = lowerDiag schedN10P2 0 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 10 3 ld_0_e_0 lg_0_e_0 ScaledIPoly.one mu_s lsh_0_e_0 rfl
+  rw [lg_0_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_0_e_0_eq] at h; exact h
+private theorem lm_0_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 0 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_0_e_1_eq : ld_0_e_0.toRealPoly = lowerMinor schedN10P2 0 0 1 := ld_0_e_0_eq
+theorem lower_0_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 0 0 1).eval r := by
+  intro r hr
+  rw [← lm_0_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_0_e_0
+    [(5, 7, 10, 10, [5, 18, 17])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_0_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, 1], 1, 1⟩
+private theorem ug2_0_e_0_eq : ug2_0_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 ug2_0_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_0_e_0 : ScaledIPoly := ⟨[1], 1, 1⟩
+private theorem udw_0_e_0_eq : udw_0_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_0_e_0 detDPow0_s w2Pow0_s rfl
+  simpa [detDPow0_s_eq, w2Pow0_s_eq] using h
+private def ud_0_e_0 : ScaledIPoly := ⟨[-19, 108, 36, 0, -100], 1, 100⟩
+private theorem ud_0_e_0_eq : ud_0_e_0.toRealPoly = upperDiag schedN10P2 0 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 100 ud_0_e_0 mu2_s udw_0_e_0 quadPow0_s ug2_0_e_0 rfl
+  rw [mu2_s_eq, udw_0_e_0_eq, quadPow0_s_eq, ug2_0_e_0_eq] at h; exact h
+private theorem um_0_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 0 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_0_e_1_eq : ud_0_e_0.toRealPoly = upperMinor schedN10P2 0 0 1 := ud_0_e_0_eq
+theorem upper_0_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 0 0 1).eval r := by
+  intro r hr
+  rw [← um_0_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_0_e_0
+    [(5, 7, 10, 100, [3775, 16980, 27834, 19668, 5023])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_1_e_0 : ScaledIPoly := ⟨[1, -1, 1], 2, 1⟩
+private theorem lg_1_e_0_eq : lg_1_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 3 lg_1_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_1_e_0 : ScaledIPoly := ⟨[1], 11, 10⟩
+private theorem lsh_1_e_0_eq : lsh_1_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_1_e_0 t1Pow0_s t2Pow1_s rfl
+  simpa [t1Pow0_s_eq, t2Pow1_s_eq] using h
+private def ld_1_e_0 : ScaledIPoly := ⟨[101, -266, 200], 1, 100⟩
+private theorem ld_1_e_0_eq : ld_1_e_0.toRealPoly = lowerDiag schedN10P2 1 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 200 33 ld_1_e_0 lg_1_e_0 ScaledIPoly.one mu_s lsh_1_e_0 rfl
+  rw [lg_1_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_1_e_0_eq] at h; exact h
+private theorem lm_1_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 1 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_1_e_1_eq : ld_1_e_0.toRealPoly = lowerMinor schedN10P2 1 0 1 := ld_1_e_0_eq
+theorem lower_1_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 1 0 1).eval r := by
+  intro r hr
+  rw [← lm_1_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_1_e_0
+    [(5, 7, 10, 40, [45, 57, 32])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_1_e_0 : ScaledIPoly := ⟨[1, 0, -1, 0, 1], 2, 1⟩
+private theorem ug2_1_e_0_eq : ug2_1_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 3 ug2_1_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_1_e_0 : ScaledIPoly := ⟨[1], 1749, 1000⟩
+private theorem udw_1_e_0_eq : udw_1_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_1_e_0 detDPow0_s w2Pow1_s rfl
+  simpa [detDPow0_s_eq, w2Pow1_s_eq] using h
+private def ud_1_e_0 : ScaledIPoly := ⟨[-58331, 188892, 262964, 0, -200000], 1, 100000⟩
+private theorem ud_1_e_0_eq : ud_1_e_0.toRealPoly = upperDiag schedN10P2 1 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 15741 200000 ud_1_e_0 mu2_s udw_1_e_0 quadPow0_s ug2_1_e_0 rfl
+  rw [mu2_s_eq, udw_1_e_0_eq, quadPow0_s_eq, ug2_1_e_0_eq] at h; exact h
+private theorem um_1_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 1 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_1_e_1_eq : ud_1_e_0.toRealPoly = upperMinor schedN10P2 1 0 1 := ud_1_e_0_eq
+theorem upper_1_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 1 0 1).eval r := by
+  intro r hr
+  rw [← um_1_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_1_e_0
+    [(5, 7, 10, 1600, [558475, 2673720, 4661051, 3514842, 967036])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_1_o_0 : ScaledIPoly := ⟨[1, 1, 1], 2, 1⟩
+private theorem lg_1_o_0_eq : lg_1_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 3 1 lg_1_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_1_o_0 : ScaledIPoly := ⟨[1], 159, 100⟩
+private theorem lsh_1_o_0_eq : lsh_1_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_1_o_0 t1Pow1_s t2Pow0_s rfl
+  simpa [t1Pow1_s_eq, t2Pow0_s_eq] using h
+private def ld_1_o_0 : ScaledIPoly := ⟨[569, 1046, 2000], 1, 1000⟩
+private theorem ld_1_o_0_eq : ld_1_o_0.toRealPoly = lowerDiag schedN10P2 1 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 2000 477 ld_1_o_0 lg_1_o_0 ScaledIPoly.one mu_s lsh_1_o_0 rfl
+  rw [lg_1_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_1_o_0_eq] at h; exact h
+private theorem lm_1_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 1 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_1_o_1_eq : ld_1_o_0.toRealPoly = lowerMinor schedN10P2 1 1 1 := ld_1_o_0_eq
+theorem lower_1_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 1 1 1).eval r := by
+  intro r hr
+  rw [← lm_1_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_1_o_0
+    [(5, 7, 10, 40, [3980, 9483, 5703])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_1_o_0 : ScaledIPoly := ⟨[1, 0, 1, 0, 1], 2, 1⟩
+private theorem ug2_1_o_0_eq : ug2_1_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 3 1 ug2_1_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_1_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 7, 2000000⟩
+private theorem udw_1_o_0_eq : udw_1_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_1_o_0 detDPow1_s w2Pow0_s rfl
+  simpa [detDPow1_s_eq, w2Pow0_s_eq] using h
+private def ud_1_o_0 : ScaledIPoly := ⟨[-11060567, 40766944, -50107219, 49240444, -43540252, 37660000, -24830000], 7, 200000000⟩
+private theorem ud_1_o_0_eq : ud_1_o_0.toRealPoly = upperDiag schedN10P2 1 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 10000 ud_1_o_0 mu2_s udw_1_o_0 quadPow1_s ug2_1_o_0 rfl
+  rw [mu2_s_eq, udw_1_o_0_eq, quadPow1_s_eq, ug2_1_o_0_eq] at h; exact h
+private theorem um_1_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 1 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_1_o_1_eq : ud_1_o_0.toRealPoly = upperMinor schedN10P2 1 1 1 := ud_1_o_0_eq
+theorem upper_1_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 1 1 1).eval r := by
+  intro r hr
+  rw [← um_1_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_1_o_0
+    [(5, 7, 10, 400, [2546990625, 21748472250, 68761496275, 108385773900, 91698196167, 39795174234, 6918764517])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_2_e_0 : ScaledIPoly := ⟨[7, -10, 7], 1, 2⟩
+private theorem lg_2_e_0_eq : lg_2_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 6 lg_2_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_2_e_0 : ScaledIPoly := ⟨[1], 121, 100⟩
+private theorem lsh_2_e_0_eq : lsh_2_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_2_e_0 t1Pow0_s t2Pow2_s rfl
+  simpa [t1Pow0_s_eq, t2Pow2_s_eq] using h
+private def ld_2_e_0 : ScaledIPoly := ⟨[2411, -5726, 3500], 1, 1000⟩
+private theorem ld_2_e_0_eq : ld_2_e_0.toRealPoly = lowerDiag schedN10P2 2 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 500 363 ld_2_e_0 lg_2_e_0 ScaledIPoly.one mu_s lsh_2_e_0 rfl
+  rw [lg_2_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_2_e_0_eq] at h; exact h
+private def lg_2_e_1 : ScaledIPoly := ⟨[7, 10, 7], 1, 2⟩
+private theorem lg_2_e_1_eq : lg_2_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 6 1 lg_2_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_2_e_1 : ScaledIPoly := ⟨[1], 25281, 10000⟩
+private theorem lsh_2_e_1_eq : lsh_2_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_2_e_1 t1Pow2_s t2Pow0_s rfl
+  simpa [t1Pow2_s_eq, t2Pow0_s_eq] using h
+private def ld_2_e_1 : ScaledIPoly := ⟨[122471, 348314, 350000], 1, 100000⟩
+private theorem ld_2_e_1_eq : ld_2_e_1.toRealPoly = lowerDiag schedN10P2 2 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000 75843 ld_2_e_1 lg_2_e_1 ScaledIPoly.one mu_s lsh_2_e_1 rfl
+  rw [lg_2_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_2_e_1_eq] at h; exact h
+private def le2_2_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 1, 4⟩
+private theorem le2_2_e_0_eq : le2_2_e_0.toRealPoly = lowerOffSq 2 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_2_e_0 (ScaledIPoly.ofNat 4) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_2_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 2 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_2_e_1_eq : ld_2_e_0.toRealPoly = lowerMinor schedN10P2 2 0 1 := ld_2_e_0_eq
+private def lm_2_e_2 : ScaledIPoly := ⟨[90092527, 46172036, -223982488, -261667000, 400000000], 3, 100000000⟩
+private theorem lm_2_e_2_eq : lm_2_e_2.toRealPoly = lowerMinor schedN10P2 2 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 25000000 lm_2_e_2 ld_2_e_1 ld_2_e_0 le2_2_e_0 ScaledIPoly.one rfl
+  rw [ld_2_e_1_eq, lm_2_e_1_eq, le2_2_e_0_eq, lm_2_e_0_eq] at h; exact h
+theorem lower_2_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 2 0 1).eval r := by
+  intro r hr
+  rw [← lm_2_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_2_e_0
+    [(5, 7, 10, 20, [2115, 2004, 589])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_2_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 2 0 2).eval r := by
+  intro r hr
+  rw [← lm_2_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_2_e_2
+    [(5, 7, 10, 800, [618431850, 2038575645, 2396894341, 1205622447, 236871901])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_2_e_0 : ScaledIPoly := ⟨[7, 0, -10, 0, 7], 1, 2⟩
+private theorem ug2_2_e_0_eq : ug2_2_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 6 ug2_2_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_2_e_0 : ScaledIPoly := ⟨[1], 3059001, 1000000⟩
+private theorem udw_2_e_0_eq : udw_2_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_2_e_0 detDPow0_s w2Pow2_s rfl
+  simpa [detDPow0_s_eq, w2Pow2_s_eq] using h
+private def ud_2_e_0 : ScaledIPoly := ⟨[-102220919, 330372108, 610124036, 0, -350000000], 1, 100000000⟩
+private theorem ud_2_e_0_eq : ud_2_e_0.toRealPoly = upperDiag schedN10P2 2 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 27531009 50000000 ud_2_e_0 mu2_s udw_2_e_0 quadPow0_s ug2_2_e_0 rfl
+  rw [mu2_s_eq, udw_2_e_0_eq, quadPow0_s_eq, ug2_2_e_0_eq] at h; exact h
+private def ug2_2_e_1 : ScaledIPoly := ⟨[7, 0, 10, 0, 7], 1, 2⟩
+private theorem ug2_2_e_1_eq : ug2_2_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 6 1 ug2_2_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_2_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 49, 4000000000000⟩
+private theorem udw_2_e_1_eq : udw_2_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_2_e_1 detDPow2_s w2Pow0_s rfl
+  simpa [detDPow2_s_eq, w2Pow0_s_eq] using h
+private def ud_2_e_1 : ScaledIPoly := ⟨[-3053920651031, 14299585997492, -29226132930698, 42322620985984, -45147230632903, 40557902368492, -29865464178236, 16364211500000, -5394627875000], 49, 400000000000000⟩
+private theorem ud_2_e_1_eq : ud_2_e_1.toRealPoly = upperDiag schedN10P2 2 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 125000 ud_2_e_1 mu2_s udw_2_e_1 quadPow2_s ug2_2_e_1 rfl
+  rw [mu2_s_eq, udw_2_e_1_eq, quadPow2_s_eq, ug2_2_e_1_eq] at h; exact h
+private def uc2e_2_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 1, 4⟩
+private theorem uc2e_2_e_0_eq : uc2e_2_e_0.toRealPoly = Polynomial.C ((4 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_2_e_0 (ScaledIPoly.ofNat 4) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_2_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 49, 6400000000⟩
+private theorem ue2_2_e_0_eq : ue2_2_e_0.toRealPoly = upperOffSq schedN10P2 2 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_2_e_0 quadPow2_s uc2e_2_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_2_e_0_eq] at h; exact h
+private theorem um_2_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 2 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_2_e_1_eq : ud_2_e_0.toRealPoly = upperMinor schedN10P2 2 0 1 := ud_2_e_0_eq
+private def um_2_e_2 : ScaledIPoly := ⟨[91213839750489039163, -784586600043002592832, 1894242601926682114494, -1713449336586660617656, 624348006861915591667, 507388991190263452584, -177590823675851405496, -613607268512928422592, 1192049701461879148168, -1958804806857965500000, 2331937331023165500000, -1870195600000000000000, 616528900000000000000], 147, 40000000000000000000000⟩
+private theorem um_2_e_2_eq : um_2_e_2.toRealPoly = upperMinor schedN10P2 2 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 6250000000000 um_2_e_2 ud_2_e_1 ud_2_e_0 ue2_2_e_0 ScaledIPoly.one rfl
+  rw [ud_2_e_1_eq, um_2_e_1_eq, ue2_2_e_0_eq, um_2_e_0_eq] at h; exact h
+theorem upper_2_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 2 0 1).eval r := by
+  intro r hr
+  rw [← um_2_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_2_e_0
+    [(5, 7, 10, 1600, [1210132150, 5797398780, 10152684449, 7718701158, 2149783339])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_2_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 2 0 2).eval r := by
+  intro r hr
+  rw [← um_2_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_2_e_2
+    [(5, 7, 10, 320000, [24857157809784669179687500, 441784328881260590629687500, 3287181668109131026349359375, 14036711769933326153536331250, 38997686685939153848646619375, 75018060640522429445358444000, 103102773484876574760492518350, 102434355893560672563742974300, 73226292623266272962843296594, 36807586705117759603542267876, 12367022318549127441804123939, 2496454604891881955155016226, 229140012248855522649116019])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_2_o_0 : ScaledIPoly := ⟨[1, 0, 1], 3, 1⟩
+private theorem lg_2_o_0_eq : lg_2_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 lg_2_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_2_o_0 : ScaledIPoly := ⟨[1], 1749, 1000⟩
+private theorem lsh_2_o_0_eq : lsh_2_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_2_o_0 t1Pow1_s t2Pow1_s rfl
+  simpa [t1Pow1_s_eq, t2Pow1_s_eq] using h
+private def ld_2_o_0 : ScaledIPoly := ⟨[4753, -3498, 10000], 3, 10000⟩
+private theorem ld_2_o_0_eq : ld_2_o_0.toRealPoly = lowerDiag schedN10P2 2 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 10000 1749 ld_2_o_0 lg_2_o_0 ScaledIPoly.one mu_s lsh_2_o_0 rfl
+  rw [lg_2_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_2_o_0_eq] at h; exact h
+private theorem lm_2_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 2 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_2_o_1_eq : ld_2_o_0.toRealPoly = lowerMinor schedN10P2 2 1 1 := ld_2_o_0_eq
+theorem lower_2_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 2 1 1).eval r := by
+  intro r hr
+  rw [← lm_2_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_2_o_0
+    [(5, 7, 10, 40, [13760, 30771, 18011])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_2_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, 1], 3, 1⟩
+private theorem ug2_2_o_0_eq : ug2_2_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 ug2_2_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_2_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 12243, 2000000000⟩
+private theorem udw_2_o_0_eq : udw_2_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_2_o_0 detDPow1_s w2Pow1_s rfl
+  simpa [detDPow1_s_eq, w2Pow1_s_eq] using h
+private def ud_2_o_0 : ScaledIPoly := ⟨[-4387420561, 20641348352, -12675728677, 6751398852, -8847186916, 18830000000, -12415000000], 21, 200000000000⟩
+private theorem ud_2_o_0_eq : ud_2_o_0.toRealPoly = upperDiag schedN10P2 2 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 5247 5000000 ud_2_o_0 mu2_s udw_2_o_0 quadPow1_s ug2_2_o_0 rfl
+  rw [mu2_s_eq, udw_2_o_0_eq, quadPow1_s_eq, ug2_2_o_0_eq] at h; exact h
+private theorem um_2_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 2 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_2_o_1_eq : ud_2_o_0.toRealPoly = upperMinor schedN10P2 2 1 1 := ud_2_o_0_eq
+theorem upper_2_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 2 1 1).eval r := by
+  intro r hr
+  rw [← um_2_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_2_o_0
+    [(5, 7, 10, 1600, [2156093903125, 14456830650750, 39844720375050, 57957925680300, 47024024314309, 20201880252918, 3591301391484])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_3_e_0 : ScaledIPoly := ⟨[11, -18, 11], 1, 2⟩
+private theorem lg_3_e_0_eq : lg_3_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 10 lg_3_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_3_e_0 : ScaledIPoly := ⟨[1], 1331, 1000⟩
+private theorem lsh_3_e_0_eq : lsh_3_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_3_e_0 t1Pow0_s t2Pow3_s rfl
+  simpa [t1Pow0_s_eq, t2Pow3_s_eq] using h
+private def ld_3_e_0 : ScaledIPoly := ⟨[43021, -97986, 55000], 1, 10000⟩
+private theorem ld_3_e_0_eq : ld_3_e_0.toRealPoly = lowerDiag schedN10P2 3 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000 3993 ld_3_e_0 lg_3_e_0 ScaledIPoly.one mu_s lsh_3_e_0 rfl
+  rw [lg_3_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_3_e_0_eq] at h; exact h
+private def lg_3_e_1 : ScaledIPoly := ⟨[3, 2, 3], 3, 2⟩
+private theorem lg_3_e_1_eq : lg_3_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 1 lg_3_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_3_e_1 : ScaledIPoly := ⟨[1], 278091, 100000⟩
+private theorem lsh_3_e_1_eq : lsh_3_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_3_e_1 t1Pow2_s t2Pow1_s rfl
+  simpa [t1Pow2_s_eq, t2Pow1_s_eq] using h
+private def ld_3_e_1 : ScaledIPoly := ⟨[665727, 443818, 1500000], 3, 1000000⟩
+private theorem ld_3_e_1_eq : ld_3_e_1.toRealPoly = lowerDiag schedN10P2 3 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000 278091 ld_3_e_1 lg_3_e_1 ScaledIPoly.one mu_s lsh_3_e_1 rfl
+  rw [lg_3_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_3_e_1_eq] at h; exact h
+private def le2_3_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 3, 4⟩
+private theorem le2_3_e_0_eq : le2_3_e_0.toRealPoly = lowerOffSq 3 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_3_e_0 (ScaledIPoly.ofNat 12) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_3_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 3 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_3_e_1_eq : ld_3_e_0.toRealPoly = lowerMinor schedN10P2 3 0 1 := ld_3_e_0_eq
+private def lm_3_e_2 : ScaledIPoly := ⟨[26140241267, -46138431644, 62658534452, -122569010000, 80000000000], 3, 10000000000⟩
+private theorem lm_3_e_2_eq : lm_3_e_2.toRealPoly = lowerMinor schedN10P2 3 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 2500000000 lm_3_e_2 ld_3_e_1 ld_3_e_0 le2_3_e_0 ScaledIPoly.one rfl
+  rw [ld_3_e_1_eq, lm_3_e_1_eq, le2_3_e_0_eq, lm_3_e_0_eq] at h; exact h
+theorem lower_3_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 3 0 1).eval r := by
+  intro r hr
+  rw [← lm_3_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_3_e_0
+    [(5, 7, 10, 40, [19445, 17397, 3452])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_3_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 3 0 2).eval r := by
+  intro r hr
+  rw [← lm_3_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_3_e_2
+    [(5, 7, 10, 1600, [52590830050, 166105001835, 182471280068, 78862424331, 10705316048])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_3_e_0 : ScaledIPoly := ⟨[11, 0, -18, 0, 11], 1, 2⟩
+private theorem ug2_3_e_0_eq : ug2_3_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 10 ug2_3_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_3_e_0 : ScaledIPoly := ⟨[1], 5350192749, 1000000000⟩
+private theorem udw_3_e_0_eq : udw_3_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_3_e_0 detDPow0_s w2Pow3_s rfl
+  simpa [detDPow0_s_eq, w2Pow3_s_eq] using h
+private def ud_3_e_0 : ScaledIPoly := ⟨[-116634387331, 577820816892, 1092606938964, 0, -550000000000], 1, 100000000000⟩
+private theorem ud_3_e_0_eq : ud_3_e_0.toRealPoly = upperDiag schedN10P2 3 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 50000000000 ud_3_e_0 mu2_s udw_3_e_0 quadPow0_s ug2_3_e_0 rfl
+  rw [mu2_s_eq, udw_3_e_0_eq, quadPow0_s_eq, ug2_3_e_0_eq] at h; exact h
+private def ug2_3_e_1 : ScaledIPoly := ⟨[3, 0, 2, 0, 3], 3, 2⟩
+private theorem ug2_3_e_1_eq : ug2_3_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 1 ug2_3_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_3_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 85701, 4000000000000000⟩
+private theorem udw_3_e_1_eq : udw_3_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_3_e_1 detDPow2_s w2Pow1_s rfl
+  simpa [detDPow2_s_eq, w2Pow1_s_eq] using h
+private def ud_3_e_1 : ScaledIPoly := ⟨[-947351063426073, 5809556832037836, -10504589133096934, 13193424795328672, -11961407454232449, 12164593841330836, -10877319250411588, 7013233500000000, -2311983375000000], 147, 400000000000000000⟩
+private theorem ud_3_e_1_eq : ud_3_e_1.toRealPoly = upperDiag schedN10P2 3 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 5247 125000000 ud_3_e_1 mu2_s udw_3_e_1 quadPow2_s ug2_3_e_1 rfl
+  rw [mu2_s_eq, udw_3_e_1_eq, quadPow2_s_eq, ug2_3_e_1_eq] at h; exact h
+private def uc2e_3_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 3, 4⟩
+private theorem uc2e_3_e_0_eq : uc2e_3_e_0.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_3_e_0 (ScaledIPoly.ofNat 12) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_3_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 147, 6400000000⟩
+private theorem ue2_3_e_0_eq : ue2_3_e_0.toRealPoly = upperOffSq schedN10P2 3 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_3_e_0 quadPow2_s uc2e_3_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_3_e_0_eq] at h; exact h
+private theorem um_3_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 3 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_3_e_1_eq : ud_3_e_0.toRealPoly = upperMinor schedN10P2 3 0 1 := ud_3_e_0_eq
+private def um_3_e_2 : ScaledIPoly := ⟨[71960654620071346166281163, -1108106042121716679182680832, 3381288509136991511259260494, -1144127959811427169007821656, -1899263913772360016589305333, 2655836596258259053651408584, 1337448931065849297900830504, -1302164134063604243899850592, -945278259761626307669314832, -246843923440402876500000000, 3290728171931965676500000000, -3740391200000000000000000000, 1233057800000000000000000000], 147, 40000000000000000000000000000⟩
+private theorem um_3_e_2_eq : um_3_e_2.toRealPoly = upperMinor schedN10P2 3 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 6250000000000000000 um_3_e_2 ud_3_e_1 ud_3_e_0 ue2_3_e_0 ScaledIPoly.one rfl
+  rw [ud_3_e_1_eq, um_3_e_1_eq, ue2_3_e_0_eq, um_3_e_0_eq] at h; exact h
+theorem upper_3_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 3 0 1).eval r := by
+  intro r hr
+  rw [← um_3_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_3_e_0
+    [(5, 7, 10, 1600, [2569079724100, 12020603591220, 20714234163801, 15587976450342, 4319766153661])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_3_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 3 0 2).eval r := by
+  intro r hr
+  rw [← um_3_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_3_e_2
+    [(5, 7, 10, 2560000, [75290162203683443506345976562500, 1010303036300098847641373657812500, 6180252200356672927708180435515625, 22804121762348495016955663148193750, 56558673788312902958962837067907500, 99380804148353654616348581139618000, 126907785878697269246229175097774950, 118709555574232984057481941177592100, 80749717337172165033656147153945168, 38964488571371563469267725029836172, 12662501137737045269279941029036633, 2488679297931429735111146353193622, 223731888031379343463803745503768])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_3_o_0 : ScaledIPoly := ⟨[3, -2, 3], 3, 2⟩
+private theorem lg_3_o_0_eq : lg_3_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 2 lg_3_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_3_o_0 : ScaledIPoly := ⟨[1], 19239, 10000⟩
+private theorem lsh_3_o_0_eq : lsh_3_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_3_o_0 t1Pow1_s t2Pow2_s rfl
+  simpa [t1Pow1_s_eq, t2Pow2_s_eq] using h
+private def ld_3_o_0 : ScaledIPoly := ⟨[92283, -138478, 150000], 3, 100000⟩
+private theorem ld_3_o_0_eq : ld_3_o_0.toRealPoly = lowerDiag schedN10P2 3 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000 19239 ld_3_o_0 lg_3_o_0 ScaledIPoly.one mu_s lsh_3_o_0 rfl
+  rw [lg_3_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_3_o_0_eq] at h; exact h
+private def lg_3_o_1 : ScaledIPoly := ⟨[11, 18, 11], 1, 2⟩
+private theorem lg_3_o_1_eq : lg_3_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 1 lg_3_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_3_o_1 : ScaledIPoly := ⟨[1], 4019679, 1000000⟩
+private theorem lsh_3_o_1_eq : lsh_3_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_3_o_1 t1Pow3_s t2Pow0_s rfl
+  simpa [t1Pow3_s_eq, t2Pow0_s_eq] using h
+private def ld_3_o_1 : ScaledIPoly := ⟨[18822889, 65881926, 55000000], 1, 10000000⟩
+private theorem ld_3_o_1_eq : ld_3_o_1.toRealPoly = lowerDiag schedN10P2 3 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000 12059037 ld_3_o_1 lg_3_o_1 ScaledIPoly.one mu_s lsh_3_o_1 rfl
+  rw [lg_3_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_3_o_1_eq] at h; exact h
+private def le2_3_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 3, 4⟩
+private theorem le2_3_o_0_eq : le2_3_o_0.toRealPoly = lowerOffSq 3 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_3_o_0 (ScaledIPoly.ofNat 12) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_3_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 3 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_3_o_1_eq : ld_3_o_0.toRealPoly = lowerMinor schedN10P2 3 1 1 := ld_3_o_0_eq
+private def lm_3_o_2 : ScaledIPoly := ⟨[1487032665587, 3473225754116, -724198998628, 2265998900000, 8000000000000], 3, 1000000000000⟩
+private theorem lm_3_o_2_eq : lm_3_o_2.toRealPoly = lowerMinor schedN10P2 3 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 250000000000 lm_3_o_2 ld_3_o_1 ld_3_o_0 le2_3_o_0 ScaledIPoly.one rfl
+  rw [ld_3_o_1_eq, lm_3_o_1_eq, le2_3_o_0_eq, lm_3_o_0_eq] at h; exact h
+theorem lower_3_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 3 1 1).eval r := by
+  intro r hr
+  rw [← lm_3_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_3_o_0
+    [(5, 7, 10, 40, [151360, 308481, 172121])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_3_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 3 1 2).eval r := by
+  intro r hr
+  rw [← lm_3_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_3_o_2
+    [(5, 7, 10, 1600, [23911535346800, 106206798800310, 178819884157973, 135578813247216, 39134192542753])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_3_o_0 : ScaledIPoly := ⟨[3, 0, -2, 0, 3], 3, 2⟩
+private theorem ug2_3_o_0_eq : ug2_3_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 2 ug2_3_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_3_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 21413007, 2000000000000⟩
+private theorem udw_3_o_0_eq : udw_3_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_3_o_0 detDPow1_s w2Pow2_s rfl
+  simpa [detDPow1_s_eq, w2Pow2_s_eq] using h
+private def ud_3_o_0 : ScaledIPoly := ⟨[-4582263561189, 31413048267648, -6663514456073, -7021803407852, 32605083916, 28245000000000, -18622500000000], 21, 200000000000000⟩
+private theorem ud_3_o_0_eq : ud_3_o_0.toRealPoly = upperDiag schedN10P2 3 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 9177003 2500000000 ud_3_o_0 mu2_s udw_3_o_0 quadPow1_s ug2_3_o_0 rfl
+  rw [mu2_s_eq, udw_3_o_0_eq, quadPow1_s_eq, ug2_3_o_0_eq] at h; exact h
+private def ug2_3_o_1 : ScaledIPoly := ⟨[11, 0, 18, 0, 11], 1, 2⟩
+private theorem ug2_3_o_1_eq : ug2_3_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 1 ug2_3_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_3_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 343, 8000000000000000000⟩
+private theorem udw_3_o_1_eq : udw_3_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_3_o_1 detDPow3_s w2Pow0_s rfl
+  simpa [detDPow3_s_eq, w2Pow0_s_eq] using h
+private def ud_3_o_1 : ScaledIPoly := ⟨[-654549522232087783, 3997084111316294856, -11070610971872476497, 20857448345468469068, -28932216160652761993, 32065507040014073568, -28708601481741745627, 21028816490484399356, -11965965633881622348, 4788811164637500000, -1052453365356250000], 343, 800000000000000000000⟩
+private theorem ud_3_o_1_eq : ud_3_o_1.toRealPoly = upperDiag schedN10P2 3 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 6250000 ud_3_o_1 mu2_s udw_3_o_1 quadPow3_s ug2_3_o_1 rfl
+  rw [mu2_s_eq, udw_3_o_1_eq, quadPow3_s_eq, ug2_3_o_1_eq] at h; exact h
+private def uc2e_3_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 3, 4⟩
+private theorem uc2e_3_o_0_eq : uc2e_3_o_0.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_3_o_0 (ScaledIPoly.ofNat 12) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_3_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 7203, 10240000000000000000⟩
+private theorem ue2_3_o_0_eq : ue2_3_o_0.toRealPoly = upperOffSq schedN10P2 3 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_3_o_0 quadPow4_s uc2e_3_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_3_o_0_eq] at h; exact h
+private theorem um_3_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 3 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_3_o_1_eq : ud_3_o_0.toRealPoly = upperMinor schedN10P2 3 1 1 := ud_3_o_0_eq
+private def um_3_o_2 : ScaledIPoly := ⟨[2405399855131499467696039853987, -35273870997069560755185736888168, 170077405279481827128185130949780, -446275904240228386170009329659280, 811538367304433749756552062610482, -1123495255364094592477123012314240, 1320458316899903518040101363387868, -1429735864140958210918411720468720, 1520906111132388823689429848768707, -1575527414590085696474357045191000, 1541446588387393131894051927190760, -1376384997329125980785851019265408, 1079667849271455520847948095295232, -702943006409231569561122275000000, 347488602732586145037144925000000, -115302963605284000000000000000000, 19005394226760500000000000000000], 7203, 160000000000000000000000000000000000⟩
+private theorem um_3_o_2_eq : um_3_o_2.toRealPoly = upperMinor schedN10P2 3 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 15625000000000000 um_3_o_2 ud_3_o_1 ud_3_o_0 ue2_3_o_0 ScaledIPoly.one rfl
+  rw [ud_3_o_1_eq, um_3_o_1_eq, ue2_3_o_0_eq, um_3_o_0_eq] at h; exact h
+theorem upper_3_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 3 1 1).eval r := by
+  intro r hr
+  rw [← um_3_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_3_o_0
+    [(5, 7, 10, 1600, [5733983773675000, 37508193585505500, 101548719930103075, 145878117622657200, 117415023267367066, 50247983601697332, 8935822938714891])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_3_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 3 1 2).eval r := by
+  intro r hr
+  rw [← um_3_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_3_o_2
+    [(5, 7, 10, 640000, [7350854095283766311185768638305664062500, 134997459426274225764767080798754882812500, 1147764122305244136742867368608225830078125, 6011841744113005245586803766541943925781250, 21753607060911092360801793301363877673046875, 57742675692510289298408712835684194735000000, 116437991239813183627946665968802174752328125, 182114700020707228182970954779783954741843750, 223436512248872525883432109719595140331826875, 215886813278526724020932931866902196753362500, 163806655391305112993801248019448677826869775, 96618359762006422687865471732196318997326030, 43444039171532459399105924784319684568190873, 14400135212629280182812486447971565541641192, 3319116921109165416362844898741854860608263, 475394607592327578638224710511971531722442, 31880767569429990844533666072959602478253])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_4_e_0 : ScaledIPoly := ⟨[4, -7, 4], 2, 1⟩
+private theorem lg_4_e_0_eq : lg_4_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 15 lg_4_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 30) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_4_e_0 : ScaledIPoly := ⟨[1], 14641, 10000⟩
+private theorem lsh_4_e_0_eq : lsh_4_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_4_e_0 t1Pow0_s t2Pow4_s rfl
+  simpa [t1Pow0_s_eq, t2Pow4_s_eq] using h
+private def ld_4_e_0 : ScaledIPoly := ⟨[668231, -1487846, 800000], 1, 100000⟩
+private theorem ld_4_e_0_eq : ld_4_e_0.toRealPoly = lowerDiag schedN10P2 4 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 200000 43923 ld_4_e_0 lg_4_e_0 ScaledIPoly.one mu_s lsh_4_e_0 rfl
+  rw [lg_4_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_4_e_0_eq] at h; exact h
+private def lg_4_e_1 : ScaledIPoly := ⟨[1, 0, 1], 6, 1⟩
+private theorem lg_4_e_1_eq : lg_4_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 lg_4_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_4_e_1 : ScaledIPoly := ⟨[1], 3059001, 1000000⟩
+private theorem lsh_4_e_1_eq : lsh_4_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_4_e_1 t1Pow2_s t2Pow2_s rfl
+  simpa [t1Pow2_s_eq, t2Pow2_s_eq] using h
+private def ld_4_e_1 : ScaledIPoly := ⟨[10822997, -6118002, 20000000], 3, 10000000⟩
+private theorem ld_4_e_1_eq : ld_4_e_1.toRealPoly = lowerDiag schedN10P2 4 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 20000000 3059001 ld_4_e_1 lg_4_e_1 ScaledIPoly.one mu_s lsh_4_e_1 rfl
+  rw [lg_4_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_4_e_1_eq] at h; exact h
+private def lg_4_e_2 : ScaledIPoly := ⟨[4, 7, 4], 2, 1⟩
+private theorem lg_4_e_2_eq : lg_4_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 15 1 lg_4_e_2 (ScaledIPoly.ofNat 30) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_4_e_2 : ScaledIPoly := ⟨[1], 639128961, 100000000⟩
+private theorem lsh_4_e_2_eq : lsh_4_e_2.toRealPoly = schedN10P2.t1 ^ 4 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_4_e_2 t1Pow4_s t2Pow0_s rfl
+  simpa [t1Pow4_s_eq, t2Pow0_s_eq] using h
+private def ld_4_e_2 : ScaledIPoly := ⟨[2247839351, 10165226234, 8000000000], 1, 1000000000⟩
+private theorem ld_4_e_2_eq : ld_4_e_2.toRealPoly = lowerDiag schedN10P2 4 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 2000000000 1917386883 ld_4_e_2 lg_4_e_2 ScaledIPoly.one mu_s lsh_4_e_2 rfl
+  rw [lg_4_e_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_4_e_2_eq] at h; exact h
+private def le2_4_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 3, 2⟩
+private theorem le2_4_e_0_eq : le2_4_e_0.toRealPoly = lowerOffSq 4 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_4_e_0 (ScaledIPoly.ofNat 24) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_4_e_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 3, 2⟩
+private theorem le2_4_e_1_eq : le2_4_e_1.toRealPoly = lowerOffSq 4 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_4_e_1 (ScaledIPoly.ofNat 24) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_4_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 4 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_4_e_1_eq : ld_4_e_0.toRealPoly = lowerMinor schedN10P2 4 0 1 := ld_4_e_0_eq
+private def lm_4_e_2 : ScaledIPoly := ⟨[6732262108307, -20191191388924, 32125662403692, -34651321600000, 15500000000000], 3, 1000000000000⟩
+private theorem lm_4_e_2_eq : lm_4_e_2.toRealPoly = lowerMinor schedN10P2 4 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 500000000000 lm_4_e_2 ld_4_e_1 ld_4_e_0 le2_4_e_0 ScaledIPoly.one rfl
+  rw [ld_4_e_1_eq, lm_4_e_1_eq, le2_4_e_0_eq, lm_4_e_0_eq] at h; exact h
+private def lm_4_e_3 : ScaledIPoly := ⟨[3930629562766232862919, 10162547616643584325838, -25498097802663005516108, 24088676960869711751976, -18577623067018284800000, -37403445391000000000000, 40000000000000000000000], 9, 1000000000000000000000⟩
+private theorem lm_4_e_3_eq : lm_4_e_3.toRealPoly = lowerMinor schedN10P2 4 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 5000000000000000 lm_4_e_3 ld_4_e_2 lm_4_e_2 le2_4_e_1 ld_4_e_0 rfl
+  rw [ld_4_e_2_eq, lm_4_e_2_eq, le2_4_e_1_eq, lm_4_e_1_eq] at h; exact h
+theorem lower_4_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 4 0 1).eval r := by
+  intro r hr
+  rw [← lm_4_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_4_e_0
+    [(5, 7, 10, 40, [310770, 277617, 46847])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_4_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 4 0 2).eval r := by
+  intro r hr
+  rw [← lm_4_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_4_e_2
+    [(5, 7, 10, 1600, [8158855092300, 24755395137660, 26162724860103, 10512118596426, 1100933781683])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_4_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 4 0 3).eval r := by
+  intro r hr
+  rw [← lm_4_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_4_e_3
+    [(5, 7, 10, 64000, [61617256724587418997000, 336120944461387702181100, 739792231625229810270410, 829482718547457241979637, 487593203722445644052451, 135418979117069806324131, 12059950053651877165007])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_4_e_0 : ScaledIPoly := ⟨[4, 0, -7, 0, 4], 2, 1⟩
+private theorem ug2_4_e_0_eq : ug2_4_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 15 ug2_4_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 30) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_4_e_0 : ScaledIPoly := ⟨[1], 9357487118001, 1000000000000⟩
+private theorem udw_4_e_0_eq : udw_4_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_4_e_0 detDPow0_s w2Pow4_s rfl
+  simpa [detDPow0_s_eq, w2Pow4_s_eq] using h
+private def ud_4_e_0 : ScaledIPoly := ⟨[-42043543441919, 1010608608744108, 1736869536248036, 0, -800000000000000], 1, 100000000000000⟩
+private theorem ud_4_e_0_eq : ud_4_e_0.toRealPoly = upperDiag schedN10P2 4 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 84217384062009 200000000000000 ud_4_e_0 mu2_s udw_4_e_0 quadPow0_s ug2_4_e_0 rfl
+  rw [mu2_s_eq, udw_4_e_0_eq, quadPow0_s_eq, ug2_4_e_0_eq] at h; exact h
+private def ug2_4_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, 1], 6, 1⟩
+private theorem ug2_4_e_1_eq : ug2_4_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 ug2_4_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_4_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 149891049, 4000000000000000000⟩
+private theorem udw_4_e_1_eq : udw_4_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_4_e_1 detDPow2_s w2Pow2_s rfl
+  simpa [detDPow2_s_eq, w2Pow2_s_eq] using h
+private def ud_4_e_1 : ScaledIPoly := ⟨[-695902587057201677, 7245747507734175164, -11543987841286537566, 11982702314529847328, -7405517500202553301, 10183276975987632164, -12195892816469867412, 9350978000000000000, -3082644500000000000], 147, 400000000000000000000⟩
+private theorem ud_4_e_1_eq : ud_4_e_1.toRealPoly = upperDiag schedN10P2 4 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 9177003 500000000000 ud_4_e_1 mu2_s udw_4_e_1 quadPow2_s ug2_4_e_1 rfl
+  rw [mu2_s_eq, udw_4_e_1_eq, quadPow2_s_eq, ug2_4_e_1_eq] at h; exact h
+private def ug2_4_e_2 : ScaledIPoly := ⟨[4, 0, 7, 0, 4], 2, 1⟩
+private theorem ug2_4_e_2_eq : ug2_4_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 15 1 ug2_4_e_2 (ScaledIPoly.ofNat 30) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_4_e_2 : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 2401, 16000000000000000000000000⟩
+private theorem udw_4_e_2_eq : udw_4_e_2.toRealPoly = (detDPoly schedN10P2) ^ 4 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_4_e_2 detDPow4_s w2Pow0_s rfl
+  simpa [detDPow4_s_eq, w2Pow0_s_eq] using h
+private def ud_4_e_2 : ScaledIPoly := ⟨[-122413074263399292245519, 943516285417328628494908, -3317044149527870179534840, 7754016134993991235617632, -13347529542318511598384970, 18134711916701093828603448, -19956105809048902261701060, 18121736657737842484333632, -13493989258971811597158975, 8086330859901238062852908, -3685971246731379546553564, 1153029636052840000000000, -190053942267605000000000], 2401, 1600000000000000000000000000⟩
+private theorem ud_4_e_2_eq : ud_4_e_2.toRealPoly = upperDiag schedN10P2 4 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 1250000000 ud_4_e_2 mu2_s udw_4_e_2 quadPow4_s ug2_4_e_2 rfl
+  rw [mu2_s_eq, udw_4_e_2_eq, quadPow4_s_eq, ug2_4_e_2_eq] at h; exact h
+private def uc2e_4_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 3, 2⟩
+private theorem uc2e_4_e_0_eq : uc2e_4_e_0.toRealPoly = Polynomial.C ((24 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_4_e_0 (ScaledIPoly.ofNat 24) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_4_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 147, 3200000000⟩
+private theorem ue2_4_e_0_eq : ue2_4_e_0.toRealPoly = upperOffSq schedN10P2 4 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_4_e_0 quadPow2_s uc2e_4_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_4_e_0_eq] at h; exact h
+private def uc2e_4_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 3, 2⟩
+private theorem uc2e_4_e_1_eq : uc2e_4_e_1.toRealPoly = Polynomial.C ((24 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_4_e_1 (ScaledIPoly.ofNat 24) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_4_e_1 : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 53994652468278413304517, -77406167405729244456192, 74278055151251959727448, -27638865191523391912288, -54228999964212233337086, 134193940263453909362888, -167541212393826930362004, 134193940263453909362888, -54228999964212233337086, -27638865191523391912288, 74278055151251959727448, -77406167405729244456192, 53994652468278413304517, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 352947, 8192000000000000000000000000⟩
+private theorem ue2_4_e_1_eq : ue2_4_e_1.toRealPoly = upperOffSq schedN10P2 4 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_4_e_1 quadPow6_s uc2e_4_e_1 rfl
+  rw [quadPow6_s_eq, uc2e_4_e_1_eq] at h; exact h
+private theorem um_4_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 4 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_4_e_1_eq : ud_4_e_0.toRealPoly = upperMinor schedN10P2 4 0 1 := ud_4_e_0_eq
+private def um_4_e_2 : ScaledIPoly := ⟨[-47807901849716722463646881101837, -774147595437902204365740847768832, 6267856283744587587041283110406494, 648443806574614108895828046474344, -6995436314391084088851164352952333, 6636022920017506922903993009864584, 7839671803376713423023161912566504, -5085109714267239193804218360778592, -5601410422682225387268380865402832, 5213234622137805014402000000000000, 4071146255043335118398000000000000, -7247007950000000000000000000000000, 2389049487500000000000000000000000], 147, 40000000000000000000000000000000000⟩
+private theorem um_4_e_2_eq : um_4_e_2.toRealPoly = upperMinor schedN10P2 4 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 12500000000000000000000000 um_4_e_2 ud_4_e_1 ud_4_e_0 ue2_4_e_0 ScaledIPoly.one rfl
+  rw [ud_4_e_1_eq, um_4_e_1_eq, ue2_4_e_0_eq, um_4_e_0_eq] at h; exact h
+private def um_4_e_3 : ScaledIPoly := ⟨[2207354057069895083905381661696871322199054766881972801, 8050228996000058230495665906420718939246047182771972604, -390449323846542954157658647396614467577606139562961202254, 2494265182868447528231035962278604307536281185207577328304, -7883425101776742134372405654691666912984435534366772606905, 15839589026567345922727506442922389844521793143743052486284, -21196489551849492030319141506121956750472008015863148807624, 18072507660343349050520508527933914520463103770173060370144, -5565275420662564358632799559639689217696505089439616095089, -9787597851231185826848219722735840588211651290900159235180, 20272825187735509000721575916396103571357884088552405877946, -22229332849002648051925794828937090788818494605510866941296, 16789650558761129664472881185631103700627521888607676510361, -5505632798467397474707553610116565881765937630983320344156, -10586175963912461071625461347225496851147852005179394634180, 29640751266212461693105829422348368101720417073427470744544, -47570465557668088513531211389730499983751316797591226782864, 59008930226652721509503403249558341808365894488014896622144, -59670419832960640390953171041491851883130584925849958235584, 49122994511454545113741417480474276168051818041760000000000, -32171437831518226025730840701237092607189042204880000000000, 16105542172270419891695672888865442045937500000000000000000, -5791411636973615895578226993455237588437500000000000000000, 1332892674718233350767500000000000000000000000000000000000, -146467184958637520355625000000000000000000000000000000000], 1058841, 64000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_4_e_3_eq : um_4_e_3.toRealPoly = upperMinor schedN10P2 4 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 78125000000000000000 um_4_e_3 ud_4_e_2 um_4_e_2 ue2_4_e_1 ud_4_e_0 rfl
+  rw [ud_4_e_2_eq, um_4_e_2_eq, ue2_4_e_1_eq, um_4_e_1_eq] at h; exact h
+theorem upper_4_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 4 0 1).eval r := by
+  intro r hr
+  rw [← um_4_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_4_e_0
+    [(5, 7, 10, 1600, [5296738406200900, 24121301306043780, 40717690864987949, 30178431436648158, 8277303471503089])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_4_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 4 0 2).eval r := by
+  intro r hr
+  rw [← um_4_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_4_e_2
+    [(5, 7, 10, 2560000, [412261035227483581712997178606718750000, 5362654997641628547797242929054712500000, 31907503463357072583899983591178347625000, 114854360494299950659313184552464880225000, 278627989010526606443642756981753366266875, 480001919413673428112001469608446039118000, 602237431874858994024206230832333806543700, 554557200400374384186558871345728184929600, 372013092481856428671047863975479942388418, 177322694076905760723571259586093531546672, 57012787247117025724254846497544052430508, 11102645316964752599529635862272192422872, 990409590738772980006984827163306737643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_4_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 4 0 3).eval r := by
+  intro r hr
+  rw [← um_4_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_4_e_3
+    [(5, 7, 10, 4096000000, [979495875032386951382127961087613836400681198901258468627929687500000, 25483938888647901388698580092169918116433836066306030807495117187500000, 316983431316749388151134838804838276461458014955288242809295654296875000, 2509233517922220474053282378718859224909311886865845809607238769531250000, 14194933942882339289313525577195677799478640625899308689966909790039062500, 61086411023154691233996055691134433417198982760545148088440776635742187500, 207823993547634200507536639699195796580922539052859308962560819243408203125, 573439635961024906677017172136167905671356820451130284067078985362011718750, 1306163417873828437646037230184975551437204903660387538613061073126103515625, 2486667111230329475587647405866598881728225885955728779793463253390000000000, 3991135962777154898447620448602456866668970056872215302126235075033539062500, 5431413876415835051920845069362281830004278502048051292303105081883508125000, 6287727291353241381967553072457068867679453259212280236115294596892006187500, 6199097170861574160012767846288056643487469422326182011527427213817824975000, 5200022161571526566228321517053473396726208617087606051786159058935804893750, 3699774787248508442142578241872180874464472498154292846606201567017207492500, 2220442898910853077183954751999064467304224188318901055589497106456751423950, 1114632025535863096348508242053252353603152083567956985891276717993920765760, 462320517078985351080133328025048749395885581492296198370438994663031294844, 155699142165721717402012071432787889996850582908299457208565127587035149304, 41510013152405752241479722860665509770838982138073252926047533732216253960, 8431822638148122568552922841495191720828213886553069020082493306793426780, 1226217091140899763599982706270844609019055120663601200314656940935720445, 113724156306761675180597138868352098562544559115673562428384493103385214, 5054466432607813294939919863152189540960063451656027630586976045982609])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_4_o_0 : ScaledIPoly := ⟨[13, -14, 13], 1, 2⟩
+private theorem lg_4_o_0_eq : lg_4_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 10 lg_4_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_4_o_0 : ScaledIPoly := ⟨[1], 211629, 100000⟩
+private theorem lsh_4_o_0_eq : lsh_4_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_4_o_0 t1Pow1_s t2Pow3_s rfl
+  simpa [t1Pow1_s_eq, t2Pow3_s_eq] using h
+private def ld_4_o_0 : ScaledIPoly := ⟨[4595339, -8269774, 6500000], 1, 1000000⟩
+private theorem ld_4_o_0_eq : ld_4_o_0.toRealPoly = lowerDiag schedN10P2 4 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000 634887 ld_4_o_0 lg_4_o_0 ScaledIPoly.one mu_s lsh_4_o_0 rfl
+  rw [lg_4_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_4_o_0_eq] at h; exact h
+private def lg_4_o_1 : ScaledIPoly := ⟨[13, 14, 13], 1, 2⟩
+private theorem lg_4_o_1_eq : lg_4_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 3 lg_4_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_4_o_1 : ScaledIPoly := ⟨[1], 44216469, 10000000⟩
+private theorem lsh_4_o_1_eq : lsh_4_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_4_o_1 t1Pow3_s t2Pow1_s rfl
+  simpa [t1Pow3_s_eq, t2Pow1_s_eq] using h
+private def ld_4_o_1 : ScaledIPoly := ⟨[252051779, 434701186, 650000000], 1, 100000000⟩
+private theorem ld_4_o_1_eq : ld_4_o_1.toRealPoly = lowerDiag schedN10P2 4 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000 132649407 ld_4_o_1 lg_4_o_1 ScaledIPoly.one mu_s lsh_4_o_1 rfl
+  rw [lg_4_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_4_o_1_eq] at h; exact h
+private def le2_4_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 9, 4⟩
+private theorem le2_4_o_0_eq : le2_4_o_0.toRealPoly = lowerOffSq 4 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_4_o_0 (ScaledIPoly.ofNat 36) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_4_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 4 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_4_o_1_eq : ld_4_o_0.toRealPoly = lowerMinor schedN10P2 4 1 1 := ld_4_o_0_eq
+private def lm_4_o_2 : ScaledIPoly := ⟨[933263370058081, -86811935255892, 1480426347748036, -2549795391000000, 4000000000000000], 1, 100000000000000⟩
+private theorem lm_4_o_2_eq : lm_4_o_2.toRealPoly = lowerMinor schedN10P2 4 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 225000000000000 lm_4_o_2 ld_4_o_1 ld_4_o_0 le2_4_o_0 ScaledIPoly.one rfl
+  rw [ld_4_o_1_eq, lm_4_o_1_eq, le2_4_o_0_eq, lm_4_o_0_eq] at h; exact h
+theorem lower_4_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 4 1 1).eval r := by
+  intro r hr
+  rw [← lm_4_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_4_o_0
+    [(5, 7, 10, 40, [5213630, 9542373, 4978743])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_4_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 4 1 2).eval r := by
+  intro r hr
+  rw [← lm_4_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_4_o_2
+    [(5, 7, 10, 1600, [7445247284325900, 31632573973856280, 51140171530925449, 37436120508035658, 10523275666640589])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_4_o_0 : ScaledIPoly := ⟨[13, 0, -14, 0, 13], 1, 2⟩
+private theorem ug2_4_o_0_eq : ug2_4_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 10 ug2_4_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_4_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 37451349243, 2000000000000000⟩
+private theorem udw_4_o_0_eq : udw_4_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_4_o_0 detDPow1_s w2Pow3_s rfl
+  simpa [detDPow1_s_eq, w2Pow3_s_eq] using h
+private def ud_4_o_0 : ScaledIPoly := ⟨[-7028379405558683, 139017749260349056, 3814792148984969, -69852392480999444, 38949331375307252, 122395000000000000, -80697500000000000], 7, 200000000000000000⟩
+private theorem ud_4_o_0_eq : ud_4_o_0.toRealPoly = upperDiag schedN10P2 4 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 2500000000000 ud_4_o_0 mu2_s udw_4_o_0 quadPow1_s ug2_4_o_0 rfl
+  rw [mu2_s_eq, udw_4_o_0_eq, quadPow1_s_eq, ug2_4_o_0_eq] at h; exact h
+private def ug2_4_o_1 : ScaledIPoly := ⟨[13, 0, 14, 0, 13], 1, 2⟩
+private theorem ug2_4_o_1_eq : ug2_4_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 3 ug2_4_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_4_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 599907, 8000000000000000000000⟩
+private theorem udw_4_o_1_eq : udw_4_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_4_o_1 detDPow3_s w2Pow1_s rfl
+  simpa [detDPow3_s_eq, w2Pow1_s_eq] using h
+private def ud_4_o_1 : ScaledIPoly := ⟨[-547874701069590282467, 4274773487403712203144, -11779479587192905143253, 21353952651505202399932, -27533930269856068225757, 29592907646895889670432, -27142828196440700601623, 21653675537138064473644, -13345454891046901236652, 5659504103662500000000, -1243808522693750000000], 343, 800000000000000000000000⟩
+private theorem ud_4_o_1_eq : ud_4_o_1.toRealPoly = upperDiag schedN10P2 4 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 15741 6250000000 ud_4_o_1 mu2_s udw_4_o_1 quadPow3_s ug2_4_o_1 rfl
+  rw [mu2_s_eq, udw_4_o_1_eq, quadPow3_s_eq, ug2_4_o_1_eq] at h; exact h
+private def uc2e_4_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 9, 4⟩
+private theorem uc2e_4_o_0_eq : uc2e_4_o_0.toRealPoly = Polynomial.C ((36 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_4_o_0 (ScaledIPoly.ofNat 36) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_4_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 21609, 10240000000000000000⟩
+private theorem ue2_4_o_0_eq : ue2_4_o_0.toRealPoly = upperOffSq schedN10P2 4 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_4_o_0 quadPow4_s uc2e_4_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_4_o_0_eq] at h; exact h
+private theorem um_4_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 4 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_4_o_1_eq : ud_4_o_0.toRealPoly = upperMinor schedN10P2 4 1 1 := ud_4_o_0_eq
+private def um_4_o_2 : ScaledIPoly := ⟨[-1494595860452262530303142700085489039, -73780079247691390695974161124165900504, 579810777753845980741893592628786409340, -1561175579556834770737601863276564037840, 2599994369472812862300587072963024895446, -2924937836573566990317258165935267422720, 2911828007691039299307929550360654799604, -3155659457518283277822362645220129846160, 3830264857011282411950591598617414195121, -4168383769237139339981081296285080073000, 4113949796007565061320066305288798592280, -3978904421436278433257873246934819512224, 3723564478488318957888844432550986199696, -2901610421027903673297957087275000000000, 1626035105826809823497103819925000000000, -576514818026420000000000000000000000000, 95026971133802500000000000000000000000], 2401, 160000000000000000000000000000000000000000⟩
+private theorem um_4_o_2_eq : um_4_o_2.toRealPoly = upperMinor schedN10P2 4 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 140625000000000000000000 um_4_o_2 ud_4_o_1 ud_4_o_0 ue2_4_o_0 ScaledIPoly.one rfl
+  rw [ud_4_o_1_eq, um_4_o_1_eq, ue2_4_o_0_eq, um_4_o_0_eq] at h; exact h
+theorem upper_4_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 4 1 1).eval r := by
+  intro r hr
+  rw [← um_4_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_4_o_0
+    [(5, 7, 10, 1600, [37313076703246162500, 240507906342756733500, 643713382271102397025, 916597449823113578400, 732937289927976557802, 312250748476715276004, 55389127840260470577])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_4_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 4 1 2).eval r := by
+  intro r hr
+  rw [← um_4_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_4_o_2
+    [(5, 7, 10, 2560000, [50365046382650519780915010610647908935546875000, 858404711233899967125024528220668720556640625000, 6847708446597786256039788536930936849029785156250, 33947609177195515315232123515951236817278867187500, 117089594057431017989616297586461776796407558984375, 297999861688631715253794854934886830694442262187500, 579011522293002766947974144890437156769165785437500, 876265816111687006907263389736774093955214395250000, 1044042676566529287949568631922318501838394845413125, 982738697512874829744524975936305039895565545100000, 728457172668969394176177067677885111189106682989050, 420797930837124025825920859489176044239393288220460, 185720017873007887877251105745072264863534797558561, 60547259310948108197519141028236805478992546445644, 13751891153543581289267062202153967068580510574416, 1944284698113807223228902829048037539361156733144, 128915942346968119395283770728394057649188760971])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_5_e_0 : ScaledIPoly := ⟨[11, -20, 11], 1, 1⟩
+private theorem lg_5_e_0_eq : lg_5_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 21 lg_5_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 42) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_e_0 : ScaledIPoly := ⟨[1], 161051, 100000⟩
+private theorem lsh_5_e_0_eq : lsh_5_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_e_0 t1Pow0_s t2Pow5_s rfl
+  simpa [t1Pow0_s_eq, t2Pow5_s_eq] using h
+private def ld_5_e_0 : ScaledIPoly := ⟨[9550541, -20966306, 11000000], 1, 1000000⟩
+private theorem ld_5_e_0_eq : ld_5_e_0.toRealPoly = lowerDiag schedN10P2 5 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 1000000 483153 ld_5_e_0 lg_5_e_0 ScaledIPoly.one mu_s lsh_5_e_0 rfl
+  rw [lg_5_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_e_0_eq] at h; exact h
+private def lg_5_e_1 : ScaledIPoly := ⟨[2, -1, 2], 4, 1⟩
+private theorem lg_5_e_1_eq : lg_5_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 3 5 lg_5_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_e_1 : ScaledIPoly := ⟨[1], 33649011, 10000000⟩
+private theorem lsh_5_e_1_eq : lsh_5_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_e_1 t1Pow2_s t2Pow3_s rfl
+  simpa [t1Pow2_s_eq, t2Pow3_s_eq] using h
+private def ld_5_e_1 : ScaledIPoly := ⟨[497158901, -601894066, 800000000], 1, 100000000⟩
+private theorem ld_5_e_1_eq : ld_5_e_1.toRealPoly = lowerDiag schedN10P2 5 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 400000000 100947033 ld_5_e_1 lg_5_e_1 ScaledIPoly.one mu_s lsh_5_e_1 rfl
+  rw [lg_5_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_e_1_eq] at h; exact h
+private def lg_5_e_2 : ScaledIPoly := ⟨[3, 4, 3], 3, 1⟩
+private theorem lg_5_e_2_eq : lg_5_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 5 1 lg_5_e_2 (ScaledIPoly.ofNat 30) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_e_2 : ScaledIPoly := ⟨[1], 7030418571, 1000000000⟩
+private theorem lsh_5_e_2_eq : lsh_5_e_2.toRealPoly = schedN10P2.t1 ^ 4 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_e_2 t1Pow4_s t2Pow1_s rfl
+  simpa [t1Pow4_s_eq, t2Pow1_s_eq] using h
+private def ld_5_e_2 : ScaledIPoly := ⟨[8908744287, 25939162858, 30000000000], 3, 10000000000⟩
+private theorem ld_5_e_2_eq : ld_5_e_2.toRealPoly = lowerDiag schedN10P2 5 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 10000000000 7030418571 ld_5_e_2 lg_5_e_2 ScaledIPoly.one mu_s lsh_5_e_2 rfl
+  rw [lg_5_e_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_e_2_eq] at h; exact h
+private def le2_5_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 5, 2⟩
+private theorem le2_5_e_0_eq : le2_5_e_0.toRealPoly = lowerOffSq 5 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_5_e_0 (ScaledIPoly.ofNat 40) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_5_e_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 9, 2⟩
+private theorem le2_5_e_1_eq : le2_5_e_1.toRealPoly = lowerOffSq 5 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_5_e_1 (ScaledIPoly.ofNat 72) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_5_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 5 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_5_e_1_eq : ld_5_e_0.toRealPoly = lowerMinor schedN10P2 5 0 1 := ld_5_e_0_eq
+private def lm_5_e_2 : ScaledIPoly := ⟨[1499378822505147, -5390666534659804, 8742891959446732, -7797959842000000, 2850000000000000], 3, 100000000000000⟩
+private theorem lm_5_e_2_eq : lm_5_e_2.toRealPoly = lowerMinor schedN10P2 5 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 250000000000000 lm_5_e_2 ld_5_e_1 ld_5_e_0 le2_5_e_0 ScaledIPoly.one rfl
+  rw [ld_5_e_1_eq, lm_5_e_1_eq, le2_5_e_0_eq, lm_5_e_0_eq] at h; exact h
+private def lm_5_e_3 : ScaledIPoly := ⟨[8582312019041515364345189, 1351714769024667202690378, -12909282684977438196539748, -25373033846479529730119944, 91628859199570011564000000, -149529028114700000000000000, 80000000000000000000000000], 9, 1000000000000000000000000⟩
+private theorem lm_5_e_3_eq : lm_5_e_3.toRealPoly = lowerMinor schedN10P2 5 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 500000000000000000 lm_5_e_3 ld_5_e_2 lm_5_e_2 le2_5_e_1 ld_5_e_0 rfl
+  rw [ld_5_e_2_eq, lm_5_e_2_eq, le2_5_e_1_eq, lm_5_e_1_eq] at h; exact h
+theorem lower_5_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 0 1).eval r := by
+  intro r hr
+  rw [← lm_5_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_5_e_0
+    [(5, 7, 10, 40, [4543470, 4103787, 660317])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_5_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 0 2).eval r := by
+  intro r hr
+  rw [← lm_5_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_5_e_2
+    [(5, 7, 10, 1600, [1207178529918300, 3489658548781860, 3556142515947463, 1367125513122546, 121963016038643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_5_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 0 3).eval r := by
+  intro r hr
+  rw [← lm_5_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_5_e_3
+    [(5, 7, 10, 64000, [80675641763879670672507000, 432489053749305641193044100, 936412623664135198724040710, 1032280556724316608090596847, 593566996445820484059482281, 158003754071408256813158361, 12198102671195152640769317])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_5_e_0 : ScaledIPoly := ⟨[11, 0, -20, 0, 11], 1, 1⟩
+private theorem ug2_5_e_0_eq : ug2_5_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 21 ug2_5_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 42) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_e_0 : ScaledIPoly := ⟨[1], 16366244969383749, 1000000000000000⟩
+private theorem udw_5_e_0_eq : udw_5_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_e_0 detDPow0_s w2Pow5_s rfl
+  simpa [detDPow0_s_eq, w2Pow5_s_eq] using h
+private def ud_5_e_0 : ScaledIPoly := ⟨[225665842520083669, 1767554456693444892, 2589184818897814964, 0, -1100000000000000000], 1, 100000000000000000⟩
+private theorem ud_5_e_0_eq : ud_5_e_0.toRealPoly = upperDiag schedN10P2 5 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 147296204724453741 100000000000000000 ud_5_e_0 mu2_s udw_5_e_0 quadPow0_s ug2_5_e_0 rfl
+  rw [mu2_s_eq, udw_5_e_0_eq, quadPow0_s_eq, ug2_5_e_0_eq] at h; exact h
+private def ug2_5_e_1 : ScaledIPoly := ⟨[2, 0, -1, 0, 2], 4, 1⟩
+private theorem ug2_5_e_1_eq : ug2_5_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 3 5 ug2_5_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 262159444701, 4000000000000000000000⟩
+private theorem udw_5_e_1_eq : udw_5_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_e_1 detDPow2_s w2Pow3_s rfl
+  simpa [detDPow2_s_eq, w2Pow3_s_eq] using h
+private def ud_5_e_1 : ScaledIPoly := ⟨[192656817210862800781, 26357767607081217085508, -37874951454230462608802, 32510613478338108930016, -4655300940562797170347, 23069028727007105964508, -41295496859017394310764, 37403912000000000000000, -12330578000000000000000], 49, 400000000000000000000000⟩
+private theorem ud_5_e_1_eq : ud_5_e_1.toRealPoly = upperDiag schedN10P2 5 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 1000000000000000 ud_5_e_1 mu2_s udw_5_e_1 quadPow2_s ug2_5_e_1 rfl
+  rw [mu2_s_eq, udw_5_e_1_eq, quadPow2_s_eq, ug2_5_e_1_eq] at h; exact h
+private def ug2_5_e_2 : ScaledIPoly := ⟨[3, 0, 4, 0, 3], 3, 1⟩
+private theorem ug2_5_e_2_eq : ug2_5_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 5 1 ug2_5_e_2 (ScaledIPoly.ofNat 30) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_e_2 : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 4199349, 16000000000000000000000000000⟩
+private theorem udw_5_e_2_eq : udw_5_e_2.toRealPoly = (detDPoly schedN10P2) ^ 4 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_e_2 detDPow4_s w2Pow1_s rfl
+  simpa [detDPow4_s_eq, w2Pow1_s_eq] using h
+private def ud_5_e_2 : ScaledIPoly := ⟨[-31835602303899947379137577, 310239830099311870412531364, -1131205768910919293418811720, 2649527066012903840365079456, -4444199162237671586858437510, 5881976643851669872075810184, -6380938331909229891071717980, 5874412067876094338366507456, -4529585177046545486143682425, 2843266550633828740643245364, -1346290266580565254390727812, 432386113519815000000000000, -71270228350351875000000000], 7203, 1600000000000000000000000000000⟩
+private theorem ud_5_e_2_eq : ud_5_e_2.toRealPoly = upperDiag schedN10P2 5 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 5247 625000000000 ud_5_e_2 mu2_s udw_5_e_2 quadPow4_s ug2_5_e_2 rfl
+  rw [mu2_s_eq, udw_5_e_2_eq, quadPow4_s_eq, ug2_5_e_2_eq] at h; exact h
+private def uc2e_5_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 5, 2⟩
+private theorem uc2e_5_e_0_eq : uc2e_5_e_0.toRealPoly = Polynomial.C ((40 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_5_e_0 (ScaledIPoly.ofNat 40) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_5_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 49, 640000000⟩
+private theorem ue2_5_e_0_eq : ue2_5_e_0.toRealPoly = upperOffSq schedN10P2 5 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_5_e_0 quadPow2_s uc2e_5_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_5_e_0_eq] at h; exact h
+private def uc2e_5_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 9, 2⟩
+private theorem uc2e_5_e_1_eq : uc2e_5_e_1.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_5_e_1 (ScaledIPoly.ofNat 72) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_5_e_1 : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 53994652468278413304517, -77406167405729244456192, 74278055151251959727448, -27638865191523391912288, -54228999964212233337086, 134193940263453909362888, -167541212393826930362004, 134193940263453909362888, -54228999964212233337086, -27638865191523391912288, 74278055151251959727448, -77406167405729244456192, 53994652468278413304517, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 1058841, 8192000000000000000000000000⟩
+private theorem ue2_5_e_1_eq : ue2_5_e_1.toRealPoly = upperOffSq schedN10P2 5 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_5_e_1 quadPow6_s uc2e_5_e_1 rfl
+  rw [quadPow6_s_eq, uc2e_5_e_1_eq] at h; exact h
+private theorem um_5_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 5 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_5_e_1_eq : ud_5_e_0.toRealPoly = upperMinor schedN10P2 5 0 1 := ud_5_e_0_eq
+private def um_5_e_2 : ScaledIPoly := ⟨[-113951499842290963387463168437400484837, 2485817166624662473551681968934295143168, 12294482501146624481580098681016575552494, 3268166579917435380617593299993064770344, -13826034641226440573884372809845539599333, 16607363960812497950628657507168772320584, 21459986757994161313406719120702848302504, -14306898186328939317539291359840073706592, -12694883626283782138574005243148128490832, 16947871223525282338424264000000000000000, 3947272601361250766223736000000000000000, -13325143650000000000000000000000000000000, 4392768412500000000000000000000000000000], 147, 40000000000000000000000000000000000000000⟩
+private theorem um_5_e_2_eq : um_5_e_2.toRealPoly = upperMinor schedN10P2 5 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 62500000000000000000000000000000 um_5_e_2 ud_5_e_1 ud_5_e_0 ue2_5_e_0 ScaledIPoly.one rfl
+  rw [ud_5_e_1_eq, um_5_e_1_eq, ue2_5_e_0_eq, um_5_e_0_eq] at h; exact h
+private def um_5_e_3 : ScaledIPoly := ⟨[-503865455992390083708381838325085258341280108162500361274580051, -109252327805484867344288966091174106716124612776762230693652551604, 588436014598677210523918185368329433161870403356154205946076743754, 193166691953036514408165052531410731773847923313208988198853267696, -4482115806583498306868570643215239950060591091496349535272458331845, 11531908489246154501699134147869956784504799759651313320783078754716, -11249008637706254912956101895363914432527096656453114843711670718376, -3479136651733517482618455777255432543827998373292940856806315114144, 27416959849759001238280678161626723229488166311278545231356137690339, -42719483223967152332686900985433643369895907628209169868565421709820, 44627527456708104320538539199826141015121583693168585871377918213554, -40531581179455468797692265809739453042408321558828594942035667862704, 37158849530948100376139992640249651167682975217128777632253545572389, -27173157607506849219979184982790092418986950098587204916387615724844, 7074273268625406170999821303817245291412819312530651372734406439180, 16839847395169132186889679367417424164307759272171253787758940111456, -37378182093436874939327152200589966798489696986829210683183570253136, 54850528559422751321806648467574502574750189331527075359979421633856, -67599568346110825158776678895798561208573911203202355086554350580416, 67638796086058368701735098918861700414313193707070406980000000000000, -51855362084919324300643940981044011784712588225545720490000000000000, 29005505480020809480307483963229796366589062500000000000000000000000, -11188509172651821948897147649678367117926562500000000000000000000000, 2665785349436466701535000000000000000000000000000000000000000000000, -292934369917275040711250000000000000000000000000000000000000000000], 1058841, 64000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_5_e_3_eq : um_5_e_3.toRealPoly = upperMinor schedN10P2 5 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 78125000000000000000000000 um_5_e_3 ud_5_e_2 um_5_e_2 ue2_5_e_1 ud_5_e_0 rfl
+  rw [ud_5_e_2_eq, um_5_e_2_eq, ue2_5_e_1_eq, um_5_e_1_eq] at h; exact h
+theorem upper_5_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 0 1).eval r := by
+  intro r hr
+  rw [← um_5_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_5_e_0
+    [(5, 7, 10, 1600, [10549932972445374100, 46958155984270571220, 77809666322863922801, 56834596582697628342, 15422153271658902661])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_5_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 0 2).eval r := by
+  intro r hr
+  rw [← um_5_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_5_e_2
+    [(5, 7, 10, 2560000, [1746649943985928850939843249066557044218750000, 22344895052265766944614783409186626623462500000, 130932212872698613987794765462204430977285125000, 464730000351756508774043307471499962870030225000, 1112963796935758902179352603152318327015299391875, 1894828864755175946985323796500522073358001118000, 2351807614296880495902485344250272004754109843700, 2144354898131027395730181525499026102334081329600, 1425643712206782636008299736038958738917988050418, 674041329508074702515870987228540565788551194672, 215137092886969453443304561824721008691788902508, 41622642821167934005827182707339330775632870872, 3691551483420654043684728838573594349069174643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_5_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 0 3).eval r := by
+  intro r hr
+  rw [← um_5_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_5_e_3
+    [(5, 7, 10, 4096000000, [11536104761892178216056816348516584163946364773893886988736309051513671875000000, 291223273107534409059137149634796580970021194535708511023299004974365234375000000, 3521990870803287203119478727874959016002243219474902633265541692741394042968750000, 27157608254218262544561083959497424820941530739479247656158073679566650390625000000, 149905441854628103943955967214440291054984719066931305355413607585627420043945312500, 630426122448812809817648000072362478055153516453908711542754749236856348608398437500, 2098976673977778935796082763209199014659604181664776881135305175347649220490478515625, 5675315391891490467389223348508885430705540855970959395752977918659595330970996093750, 12682796400780852372020198479743033284489615251650527771439351379404627672291376953125, 23715746938613828754110500543371465933049670544570534757979087698176247053875625000000, 37425664562776202825848328470196100507713576919800259737109314598577382998507476562500, 50125796808933858322125310639793529845618354304572587704635865516022221603956023125000, 57162547045068669979163464495249869402079428332576796275225646191846414635738134437500, 55562940300057546896802348588770269779655819046690719330506256381337239221789856275000, 45988378258823486345176423380424329058150878114887092130633640454977387473922309168750, 32309597067994125785207748411631322055268814455442560954209614165790969194094159382500, 19161010957121669608124568528107763842248435669510493792274710443362608793200214938550, 9510992303973020560780778134892120617967441114600337152946480424457023333410616974240, 3903294071735822647647933469656864890806564229428395143873734833329351113795621761156, 1301467106447539790519343248937919280204839128728123425458534959172155358777236946696, 343725627927025379441849076262429385171893408827338524171992049534399642822997036040, 69204621392400599226220921927273549703433532729355952797290294903456095114268418220, 9980873822897279311119129708355986849009358053548135838069100442890497899301928305, 918472069489953417197876634993482917317060615331566808077348386442498229190363286, 40524484841080493480781153484377157385457258025415226688716416614678024670652141])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_5_o_0 : ScaledIPoly := ⟨[3, -4, 3], 3, 1⟩
+private theorem lg_5_o_0_eq : lg_5_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 5 lg_5_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 30) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_o_0 : ScaledIPoly := ⟨[1], 2327919, 1000000⟩
+private theorem lsh_5_o_0_eq : lsh_5_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_o_0 t1Pow1_s t2Pow4_s rfl
+  simpa [t1Pow1_s_eq, t2Pow4_s_eq] using h
+private def ld_5_o_0 : ScaledIPoly := ⟨[23016243, -44655838, 30000000], 3, 10000000⟩
+private theorem ld_5_o_0_eq : ld_5_o_0.toRealPoly = lowerDiag schedN10P2 5 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 10000000 2327919 ld_5_o_0 lg_5_o_0 ScaledIPoly.one mu_s lsh_5_o_0 rfl
+  rw [lg_5_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_o_0_eq] at h; exact h
+private def lg_5_o_1 : ScaledIPoly := ⟨[2, 1, 2], 4, 1⟩
+private theorem lg_5_o_1_eq : lg_5_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 5 3 lg_5_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_o_1 : ScaledIPoly := ⟨[1], 486381159, 100000000⟩
+private theorem lsh_5_o_1_eq : lsh_5_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_o_1 t1Pow3_s t2Pow2_s rfl
+  simpa [t1Pow3_s_eq, t2Pow2_s_eq] using h
+private def ld_5_o_1 : ScaledIPoly := ⟨[3622569569, 1081713046, 8000000000], 1, 1000000000⟩
+private theorem ld_5_o_1_eq : ld_5_o_1.toRealPoly = lowerDiag schedN10P2 5 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 4000000000 1459143477 ld_5_o_1 lg_5_o_1 ScaledIPoly.one mu_s lsh_5_o_1 rfl
+  rw [lg_5_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_o_1_eq] at h; exact h
+private def lg_5_o_2 : ScaledIPoly := ⟨[11, 20, 11], 1, 1⟩
+private theorem lg_5_o_2_eq : lg_5_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 21 1 lg_5_o_2 (ScaledIPoly.ofNat 42) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_5_o_2 : ScaledIPoly := ⟨[1], 101621504799, 10000000000⟩
+private theorem lsh_5_o_2_eq : lsh_5_o_2.toRealPoly = schedN10P2.t1 ^ 5 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_5_o_2 t1Pow5_s t2Pow0_s rfl
+  simpa [t1Pow5_s_eq, t2Pow0_s_eq] using h
+private def ld_5_o_2 : ScaledIPoly := ⟨[185406456809, 1390270971206, 1100000000000], 1, 100000000000⟩
+private theorem ld_5_o_2_eq : ld_5_o_2.toRealPoly = lowerDiag schedN10P2 5 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 100000000000 304864514397 ld_5_o_2 lg_5_o_2 ScaledIPoly.one mu_s lsh_5_o_2 rfl
+  rw [lg_5_o_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_5_o_2_eq] at h; exact h
+private def le2_5_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 9, 2⟩
+private theorem le2_5_o_0_eq : le2_5_o_0.toRealPoly = lowerOffSq 5 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_5_o_0 (ScaledIPoly.ofNat 72) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_5_o_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 5, 2⟩
+private theorem le2_5_o_1_eq : le2_5_o_1.toRealPoly = lowerOffSq 5 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_5_o_1 (ScaledIPoly.ofNat 40) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_5_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 5 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_5_o_1_eq : ld_5_o_0.toRealPoly = lowerMinor schedN10P2 5 1 1 := ld_5_o_0_eq
+private def lm_5_o_2 : ScaledIPoly := ⟨[68377941484509267, -136871909493987644, 274502228525337452, -324795312620000000, 225000000000000000], 3, 10000000000000000⟩
+private theorem lm_5_o_2_eq : lm_5_o_2.toRealPoly = lowerMinor schedN10P2 5 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 15000000000000000 lm_5_o_2 ld_5_o_1 ld_5_o_0 le2_5_o_0 ScaledIPoly.one rfl
+  rw [ld_5_o_1_eq, lm_5_o_1_eq, le2_5_o_0_eq, lm_5_o_0_eq] at h; exact h
+private def lm_5_o_3 : ScaledIPoly := ⟨[2307883701511998918198583001, 26950296946924452957977166002, -20056899944336171361751889332, 49508770768566721847115135704, -32879550436489197073240000000, -11099971953550000000000000000, 80000000000000000000000000000], 9, 1000000000000000000000000000⟩
+private theorem lm_5_o_3_eq : lm_5_o_3.toRealPoly = lowerMinor schedN10P2 5 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 250000000000000000000 lm_5_o_3 ld_5_o_2 lm_5_o_2 le2_5_o_1 ld_5_o_0 rfl
+  rw [ld_5_o_2_eq, lm_5_o_2_eq, le2_5_o_1_eq, lm_5_o_1_eq] at h; exact h
+theorem lower_5_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 1 1).eval r := by
+  intro r hr
+  rw [← lm_5_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_5_o_0
+    [(5, 7, 10, 40, [20470810, 33613701, 16142891])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_5_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 1 2).eval r := by
+  intro r hr
+  rw [← lm_5_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_5_o_2
+    [(5, 7, 10, 1600, [262691436195936300, 1058933037991682460, 1631852811698263943, 1143932488574225706, 310571278671707923])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_5_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 5 1 3).eval r := by
+  intro r hr
+  rw [← lm_5_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_5_o_3
+    [(5, 7, 10, 64000, [246961836080187663602516963000, 1604009949685139573630544366900, 4356879685730284548989380398390, 6346155935174959897664996576523, 5238845909783744076399565563229, 2329608525159407019224042933949, 437166978425290201528120952753])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_5_o_0 : ScaledIPoly := ⟨[3, 0, -4, 0, 3], 3, 1⟩
+private theorem ug2_5_o_0_eq : ug2_5_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 5 ug2_5_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 30) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 65502409826007, 2000000000000000000⟩
+private theorem udw_5_o_0_eq : udw_5_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_o_0 detDPow1_s w2Pow4_s rfl
+  simpa [detDPow1_s_eq, w2Pow4_s_eq] using h
+private def ud_5_o_0 : ScaledIPoly := ⟨[5704097306559287811, 66181062818783499648, 11020051322858236927, -39198714816422675852, 31503487691804127916, 56490000000000000000, -37245000000000000000], 21, 200000000000000000000⟩
+private theorem ud_5_o_0_eq : ud_5_o_0.toRealPoly = upperDiag schedN10P2 5 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 28072461354003 5000000000000000 ud_5_o_0 mu2_s udw_5_o_0 quadPow1_s ug2_5_o_0 rfl
+  rw [mu2_s_eq, udw_5_o_0_eq, quadPow1_s_eq, ug2_5_o_0_eq] at h; exact h
+private def ug2_5_o_1 : ScaledIPoly := ⟨[2, 0, 1, 0, 2], 4, 1⟩
+private theorem ug2_5_o_1_eq : ug2_5_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 5 3 ug2_5_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 1049237343, 8000000000000000000000000⟩
+private theorem udw_5_o_1_eq : udw_5_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_o_1 detDPow3_s w2Pow2_s rfl
+  simpa [detDPow3_s_eq, w2Pow2_s_eq] using h
+private def ud_5_o_1 : ScaledIPoly := ⟨[-313653004679344654034783, 4543649664363380143298856, -12642815986066847345549497, 22056093026327148997481068, -25512450490351175826848993, 26034427704839236033585568, -24828412963947697852238627, 22580308353299024764403356, -15381706792507486512904348, 6965543512200000000000000, -1530841258700000000000000], 343, 800000000000000000000000000⟩
+private theorem ud_5_o_1_eq : ud_5_o_1.toRealPoly = upperDiag schedN10P2 5 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 27531009 50000000000000 ud_5_o_1 mu2_s udw_5_o_1 quadPow3_s ug2_5_o_1 rfl
+  rw [mu2_s_eq, udw_5_o_1_eq, quadPow3_s_eq, ug2_5_o_1_eq] at h; exact h
+private def ug2_5_o_2 : ScaledIPoly := ⟨[11, 0, 20, 0, 11], 1, 1⟩
+private theorem ug2_5_o_2_eq : ug2_5_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 21 1 ug2_5_o_2 (ScaledIPoly.ofNat 42) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_5_o_2 : ScaledIPoly := ⟨[141956470057270875040833193, -786220706493329306800541500, 2451564176981499569071465965, -5074241787617007496832166000, 7713478570172732808510231930, -8812771236674652810063249000, 7713478570172732808510231930, -5074241787617007496832166000, 2451564176981499569071465965, -786220706493329306800541500, 141956470057270875040833193], 16807, 32000000000000000000000000000000⟩
+private theorem udw_5_o_2_eq : udw_5_o_2.toRealPoly = (detDPoly schedN10P2) ^ 5 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_5_o_2 detDPow5_s w2Pow0_s rfl
+  simpa [detDPow5_s_eq, w2Pow0_s_eq] using h
+private def ud_5_o_2 : ScaledIPoly := ⟨[-20944921707580405152942511367, 197684128177031978466066123344, -848764140397448321819449743887, 2388913365345023533671493384220, -4941203976704893564650722366930, 8030654232621026443505523903440, -10601330440482463396609883756190, 11610797448860486354913422638440, -10623784325832727595175466835355, 8112518071101060457410416486720, -5091390990052888736738328218627, 2550489317794184441959590490844, -962429002431670221779780005052, 246036706636806397812500000000, -32443395782219346031250000000], 16807, 3200000000000000000000000000000000⟩
+private theorem ud_5_o_2_eq : ud_5_o_2.toRealPoly = upperDiag schedN10P2 5 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 31250000000 ud_5_o_2 mu2_s udw_5_o_2 quadPow5_s ug2_5_o_2 rfl
+  rw [mu2_s_eq, udw_5_o_2_eq, quadPow5_s_eq, ug2_5_o_2_eq] at h; exact h
+private def uc2e_5_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 9, 2⟩
+private theorem uc2e_5_o_0_eq : uc2e_5_o_0.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_5_o_0 (ScaledIPoly.ofNat 72) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_5_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 21609, 5120000000000000000⟩
+private theorem ue2_5_o_0_eq : ue2_5_o_0.toRealPoly = upperOffSq schedN10P2 5 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_5_o_0 quadPow4_s uc2e_5_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_5_o_0_eq] at h; exact h
+private def uc2e_5_o_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 5, 2⟩
+private theorem uc2e_5_o_1_eq : uc2e_5_o_1.toRealPoly = Polynomial.C ((40 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_5_o_1 (ScaledIPoly.ofNat 40) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_5_o_1 : ScaledIPoly := ⟨[1444820038858325374777297441, -17531026230657924644096019856, 104621974223996729753687424120, -405018284538365486492640259760, 1131158221967389715576874958938, -2394006187608066497939940843376, 3900952257338009430145312780888, -4788210865650569747036929747920, 3932461642709089927280913241071, -757641980819193950210040521120, -4005574231562006159899000205008, 8362408344846853606323647392032, -10130129369430675936465130994900, 8362408344846853606323647392032, -4005574231562006159899000205008, -757641980819193950210040521120, 3932461642709089927280913241071, -4788210865650569747036929747920, 3900952257338009430145312780888, -2394006187608066497939940843376, 1131158221967389715576874958938, -405018284538365486492640259760, 104621974223996729753687424120, -17531026230657924644096019856, 1444820038858325374777297441], 5764801, 2621440000000000000000000000000000000⟩
+private theorem ue2_5_o_1_eq : ue2_5_o_1.toRealPoly = upperOffSq schedN10P2 5 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_5_o_1 quadPow8_s uc2e_5_o_1 rfl
+  rw [quadPow8_s_eq, uc2e_5_o_1_eq] at h; exact h
+private theorem um_5_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 5 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_5_o_1_eq : ud_5_o_0.toRealPoly = upperMinor schedN10P2 5 1 1 := ud_5_o_0_eq
+private def um_5_o_2 : ScaledIPoly := ⟨[-5352618676703271287325991169064264101930013, 26778836282451015240668718282082991230787832, 161691749245601116966084226281596614152489780, -533947444200669477406614963348239485272199280, 855376506314916927645088645808834699814736482, -604521415698284980783215232128997377122634240, 369142865280171385194652703915763697547811868, -623555040989866557773551160047124864844428720, 1295715389752336574153275027237085873846444707, -1406233277535313066423142195118928980295691000, 1099782666491246965735469184082078606694370760, -1011106963050322842966092363887836620070909408, 1294325346541064100942706806223299651535421232, -1315878870316321215613199131252400000000000000, 854708893943965321320337193390800000000000000, -324289585139861250000000000000000000000000000, 53452671262763906250000000000000000000000000], 7203, 160000000000000000000000000000000000000000000000⟩
+private theorem um_5_o_2_eq : um_5_o_2.toRealPoly = upperMinor schedN10P2 5 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 93750000000000000000000000000 um_5_o_2 ud_5_o_1 ud_5_o_0 ue2_5_o_0 ScaledIPoly.one rfl
+  rw [ud_5_o_1_eq, um_5_o_1_eq, ue2_5_o_0_eq, um_5_o_0_eq] at h; exact h
+private def um_5_o_3 : ScaledIPoly := ⟨[34687314232000642483545154417664489510643504465682007952728686630319257, -538244021300918096456923617688159553131116363195462041110836047779603272, 2328311353270848910913479822878255103963037871087051501482199015151200493, 1123299582616465316577322466578999291017664132719274539593028332024687412, -50750781748845539639415336623132922857821700848854890184667395605455025648, 264988831074883702461085203798915030400239591377446719903026323008035991456, -850946772478861779771718108161586699083398956259044264808644224864184150700, 2027671473025145332127043205080740473049106861102044530006423255651009595184, -3874495041297944816436788012740584778909410510127211416864693846740547132610, 6236814743169631078870893933137877950994376484830761946922257552281447678256, -8803738965660676892307947048331584528660495830686838447908762702984065824586, 11321234293326943196178923587444293974055230821465109203952767279737547296760, -13738601032918212972219364675060147337574193158432248268194846977329958697444, 16160601304796278320220112948327996558530135087058377540476895912952882883520, -18656045872971929159839560067484769485839798150115525822119050567488114545836, 21105964600957241264851289103813007847379870813314438242566865232201283529456, -23182142920346779523169429114330748956549575959166334479332370431458956316975, 24440772286118833480677742313643580032448551226797775168677995405684693556184, -24457753441944090654034804670786386320222865383308022002089083669586601587835, 22974208766586503919666210748193990394146022390556841080263456881714438032756, -20020417198527305303968331624279186299359850739285297725111362457717332776468, 15974422819056234482911163747214113121782612896596986884122759654852240478432, -11497846842759796596110880858273802750076280941892190907842079817789774076112, 7338362532313946315624339996000334508244153676966247099054029649095217843008, -4070988354700586841847892648840817413637270041191510814169436332031969354688, 1916475404713057116501716960969580525773238276910240296476311314000000000000, -742669515325230880360527057897810211305524143520187964829285928500000000000, 227169743434232675676451119977439910701359442243203906250000000000000000000, -51411072309652390554382866420316780733081424124435156250000000000000000000, 7651676624541262539484643666445937500000000000000000000000000000000000000, -560545024450815922745629616562968750000000000000000000000000000000000000], 363182463, 512000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_5_o_3_eq : um_5_o_3.toRealPoly = upperMinor schedN10P2 5 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 976562500000000000000000 um_5_o_3 ud_5_o_2 um_5_o_2 ue2_5_o_1 ud_5_o_0 rfl
+  rw [ud_5_o_2_eq, um_5_o_2_eq, ue2_5_o_1_eq, um_5_o_1_eq] at h; exact h
+theorem upper_5_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 1 1).eval r := by
+  intro r hr
+  rw [← um_5_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_5_o_0
+    [(5, 7, 10, 1600, [24876330968969075237500, 158535924485717800630500, 420413970972451134965575, 594182862214843966207200, 472312100870158770698566, 200298813370815630910332, 35413707459798416846391])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_5_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 1 2).eval r := by
+  intro r hr
+  rw [← um_5_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_5_o_2
+    [(5, 7, 10, 2560000, [79203015671948341221918785722031917131608886718750000, 1325497213947857762618449296778435098676802929687500000, 10398355115338341552033840763545084684756244822265625000, 50763880608991039663490783897496297708128197528828125000, 172634639591673182522925326262455239296745689735494921875, 433689931647299062519348638466482284854119404056379062500, 832629964763455075563613556086941258380566967535890718750, 1246275379060793240440355547758658402187851837850248937500, 1469907814534377043229080818300365905629882932997532898125, 1370745312783063217915834968665731089332942308505559825000, 1007393581454081198571387272918322001125789626044782365100, 577370264563727387529254454630410020979724608932977724320, 252997911561031780165642785525902036322051833633961625437, 81942079319513230892158423686304313204359519275809230548, 18500930873691913381125144939549544004962415052957258222, 2601739538995222779246523226185817105148147651060055548, 171683827011144563661452801243559109063508020946297907])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_5_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 5 1 3).eval r := by
+  intro r hr
+  rw [← um_5_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_5_o_3
+    [(5, 7, 10, 4096000000, [3168477037663452130391244364292797337219450269172041493629722424153238534927368164062500000, 99404133734087776375459860111537282547529057922908325260311564035765230655670166015625000000, 1506776087589838814705355294656257912770592866502124206154302363454870021343231201171875000000, 14697394532350395642121194355544594736102464879401504679139210068402589246869087219238281250000, 103659700880528201290355098688466285129426023802612749384527192271778290033364892005920410156250, 563144923646279888689370224663063912306746836091627643596774173725124403395446872711181640625000, 2451234514961192015835581368307042247417702233639474937885967785731558763877063609600067138671875, 8779487383596372607833147336793043732867217107155972341723787782920277096582871469650268554687500, 26369242672483095259606654360968446611546551052363772862420706281649362125587262526831054687500000, 67345852717226750796030010321023205858256836097862357311594300154376128467921387730812622070312500, 147783840781859467718563862849743945171411986120617796084521355184967822293167180826806677246093750, 280830910174525257380382121301538789885366059227528355454313068951751744414388073803768364257812500, 464836938960835679707815912320096284853245664629711013727306156532780939474325610297723160644531250, 673028789107146015701109916569605797236101894911289880850620029225077012959338475410837840039062500, 854861208352313135693479861603851330015894118936366898815475155017966179028686465213344497861328125, 954153916732728789364378932587106359846478896541464379431708116266525542660855333283658801921875000, 936379196206626960584967969115539753184983297245660045446114100049314340815560719567917272256250000, 807560293124012458012044178202245973066366111342213337840700455298901719583368821485677426408125000, 611062008142474002498093357319028559329643448300896945024450100310021239737136296419542201069312500, 404539042637036438308486163394108638931043209757367703870814472071805184335935548234592638949875000, 233340791111850418038930006076183962004716348252165008769223805985024104281007927793926136467898750, 116592413461563168449995903929885604909759435046534484813811517396471301252463932025614373921254000, 50076182861906125009813556032064698084062791046531047055707639315667566103858335544692101260833325, 18297294593642698874444865452563236244089161148887745351163065426082695600480789270597960500616060, 5609566955740757420363469418798582918451727081110838124590225674440330499433083799224843323588272, 1416014236985980437999231847659462041356810600453645143582845913073073655043935993157003160989572, 286596894480919117698604057082160633558581495715024420165551962226094561071857366206412821744630, 44716047512489036872218607702533380885111411372625270753739211659505952625139792865871426466340, 5049155493886060729806026126853475105233391048078609618776664239476512490251180779686506244790, 367237291860896577896246773344499208944592001723072603788364277387408401477289377176229206532, 12919109849408806621135922089420593411739985504682595763869892464635783460223537415355503987])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_6_e_0 : ScaledIPoly := ⟨[29, -54, 29], 1, 2⟩
+private theorem lg_6_e_0_eq : lg_6_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 28 lg_6_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 56) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_e_0 : ScaledIPoly := ⟨[1], 1771561, 1000000⟩
+private theorem lsh_6_e_0_eq : lsh_6_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_e_0 t1Pow0_s t2Pow6_s rfl
+  simpa [t1Pow0_s_eq, t2Pow6_s_eq] using h
+private def ld_6_e_0 : ScaledIPoly := ⟨[129055951, -280629366, 145000000], 1, 10000000⟩
+private theorem ld_6_e_0_eq : ld_6_e_0.toRealPoly = lowerDiag schedN10P2 6 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000 5314683 ld_6_e_0 lg_6_e_0 ScaledIPoly.one mu_s lsh_6_e_0 rfl
+  rw [lg_6_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_e_0_eq] at h; exact h
+private def lg_6_e_1 : ScaledIPoly := ⟨[7, -6, 7], 3, 2⟩
+private theorem lg_6_e_1_eq : lg_6_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 5 lg_6_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 30) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_e_1 : ScaledIPoly := ⟨[1], 370139121, 100000000⟩
+private theorem lsh_6_e_1_eq : lsh_6_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_e_1 t1Pow2_s t2Pow4_s rfl
+  simpa [t1Pow2_s_eq, t2Pow4_s_eq] using h
+private def ld_6_e_1 : ScaledIPoly := ⟨[2389582637, -3740278242, 3500000000], 3, 1000000000⟩
+private theorem ld_6_e_1_eq : ld_6_e_1.toRealPoly = lowerDiag schedN10P2 6 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000000 370139121 ld_6_e_1 lg_6_e_1 ScaledIPoly.one mu_s lsh_6_e_1 rfl
+  rw [lg_6_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_e_1_eq] at h; exact h
+private def lg_6_e_2 : ScaledIPoly := ⟨[7, 6, 7], 3, 2⟩
+private theorem lg_6_e_2_eq : lg_6_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 5 2 lg_6_e_2 (ScaledIPoly.ofNat 30) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_e_2 : ScaledIPoly := ⟨[1], 77334604281, 10000000000⟩
+private theorem lsh_6_e_2_eq : lsh_6_e_2.toRealPoly = schedN10P2.t1 ^ 4 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_e_2 t1Pow4_s t2Pow2_s rfl
+  simpa [t1Pow4_s_eq, t2Pow2_s_eq] using h
+private def ld_6_e_2 : ScaledIPoly := ⟨[117996187157, 145330791438, 350000000000], 3, 100000000000⟩
+private theorem ld_6_e_2_eq : ld_6_e_2.toRealPoly = lowerDiag schedN10P2 6 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000000 77334604281 ld_6_e_2 lg_6_e_2 ScaledIPoly.one mu_s lsh_6_e_2 rfl
+  rw [lg_6_e_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_e_2_eq] at h; exact h
+private def lg_6_e_3 : ScaledIPoly := ⟨[29, 54, 29], 1, 2⟩
+private theorem lg_6_e_3_eq : lg_6_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 28 1 lg_6_e_3 (ScaledIPoly.ofNat 56) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_e_3 : ScaledIPoly := ⟨[1], 16157819263041, 1000000000000⟩
+private theorem lsh_6_e_3_eq : lsh_6_e_3.toRealPoly = schedN10P2.t1 ^ 6 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_e_3 t1Pow6_s t2Pow0_s rfl
+  simpa [t1Pow6_s_eq, t2Pow0_s_eq] using h
+private def ld_6_e_3 : ScaledIPoly := ⟨[-420373367369, 173053084421754, 145000000000000], 1, 10000000000000⟩
+private theorem ld_6_e_3_eq : ld_6_e_3.toRealPoly = lowerDiag schedN10P2 6 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000000000 48473457789123 ld_6_e_3 lg_6_e_3 ScaledIPoly.one mu_s lsh_6_e_3 rfl
+  rw [lg_6_e_3_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_e_3_eq] at h; exact h
+private def le2_6_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 4⟩
+private theorem le2_6_e_0_eq : le2_6_e_0.toRealPoly = lowerOffSq 6 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_6_e_0 (ScaledIPoly.ofNat 60) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_6_e_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 9, 1⟩
+private theorem le2_6_e_1_eq : le2_6_e_1.toRealPoly = lowerOffSq 6 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_6_e_1 (ScaledIPoly.ofNat 144) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_6_e_2 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 4⟩
+private theorem le2_6_e_2_eq : le2_6_e_2.toRealPoly = lowerOffSq 6 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_6_e_2 (ScaledIPoly.ofNat 60) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_6_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 6 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_6_e_1_eq : ld_6_e_0.toRealPoly = lowerMinor schedN10P2 6 0 1 := ld_6_e_0_eq
+private def lm_6_e_2 : ScaledIPoly := ⟨[295889859711122787, -1153292225951836284, 1872817222581054572, -1524543126090000000, 495000000000000000], 3, 10000000000000000⟩
+private theorem lm_6_e_2_eq : lm_6_e_2.toRealPoly = lowerMinor schedN10P2 6 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 12500000000000000 lm_6_e_2 ld_6_e_1 ld_6_e_0 le2_6_e_0 ScaledIPoly.one rfl
+  rw [ld_6_e_1_eq, lm_6_e_1_eq, le2_6_e_0_eq, lm_6_e_0_eq] at h; exact h
+private def lm_6_e_3 : ScaledIPoly := ⟨[22008280164332118329459446559, -65019241249829741948381106882, 168249060648546927307017595412, -367490419141754522972701645464, 508425486350061773782580000000, -433588415769690000000000000000, 158750000000000000000000000000], 9, 1000000000000000000000000000⟩
+private theorem lm_6_e_3_eq : lm_6_e_3.toRealPoly = lowerMinor schedN10P2 6 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 100000000000000000000 lm_6_e_3 ld_6_e_2 lm_6_e_2 le2_6_e_1 ld_6_e_0 rfl
+  rw [ld_6_e_2_eq, lm_6_e_2_eq, le2_6_e_1_eq, lm_6_e_1_eq] at h; exact h
+private def lm_6_e_4 : ScaledIPoly := ⟨[-379114019481584145019035834503533929933271, 5277548405083543741414382794769103220177944, -9732603924347031261769461633394125124822056, 18865160442771861485228030868631818407856864, -35719534535823967213285001581581252777023856, 32511014325558260244893274834338245320000000, -2482372998023926695015736260000000000000000, -33492464227039102500000000000000000000000000, 22400000000000000000000000000000000000000000], 9, 10000000000000000000000000000000000000000⟩
+private theorem lm_6_e_4_eq : lm_6_e_4.toRealPoly = lowerMinor schedN10P2 6 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 1250000000000000000000000 lm_6_e_4 ld_6_e_3 lm_6_e_3 le2_6_e_2 lm_6_e_2 rfl
+  rw [ld_6_e_3_eq, lm_6_e_3_eq, le2_6_e_2_eq, lm_6_e_2_eq] at h; exact h
+theorem lower_6_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 0 1).eval r := by
+  intro r hr
+  rw [← lm_6_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_6_e_0
+    [(5, 7, 10, 40, [62478170, 57141657, 9163487])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_6_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 0 2).eval r := by
+  intro r hr
+  rw [← lm_6_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_6_e_2
+    [(5, 7, 10, 1600, [173860385120114300, 474963605557605060, 463854139313643023, 171531846130428066, 13730927254275803])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_6_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 0 3).eval r := by
+  intro r hr
+  rw [← lm_6_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_6_e_3
+    [(5, 7, 10, 64000, [98938218170479877685106817000, 518923038052266938049391697100, 1102100834422196089671503185010, 1193220384842480534968289403357, 672707429632882201437728316011, 173384469109803282520283578491, 11940159778992586743626360927])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_6_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 0 4).eval r := by
+  intro r hr
+  rw [← lm_6_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_6_e_4
+    [(5, 7, 10, 2560000, [29500218423310290423086928663015842485090000, 230259999805845551683130127421618280312256000, 771935677332575719248069737974938325683627400, 1444551590150983907652616842793694161132493760, 1637039967560544346638953796098005779913403809, 1134345109611378789674790637151774618303805636, 456822880067660378531457627129046198476376654, 91836217297346493871227278428749587829175236, 5696413481464008040196795930830501019232769])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_6_e_0 : ScaledIPoly := ⟨[29, 0, -54, 0, 29], 1, 2⟩
+private theorem ug2_6_e_0_eq : ug2_6_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 28 ug2_6_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 56) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_e_0 : ScaledIPoly := ⟨[1], 28624562451452177001, 1000000000000000000⟩
+private theorem udw_6_e_0_eq : udw_6_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_e_0 detDPow0_s w2Pow6_s rfl
+  simpa [detDPow0_s_eq, w2Pow6_s_eq] using h
+private def ud_6_e_0 : ScaledIPoly := ⟨[868589558567626337081, 3091452744756835116108, 3730484248252278372036, 0, -1450000000000000000000], 1, 100000000000000000000⟩
+private theorem ud_6_e_0_eq : ud_6_e_0.toRealPoly = upperDiag schedN10P2 6 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 257621062063069593009 50000000000000000000 ud_6_e_0 mu2_s udw_6_e_0 quadPow0_s ug2_6_e_0 rfl
+  rw [mu2_s_eq, udw_6_e_0_eq, quadPow0_s_eq, ug2_6_e_0_eq] at h; exact h
+private def ug2_6_e_1 : ScaledIPoly := ⟨[7, 0, -6, 0, 7], 3, 2⟩
+private theorem ug2_6_e_1_eq : ug2_6_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 5 ug2_6_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 30) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 458516868782049, 4000000000000000000000000⟩
+private theorem udw_6_e_1_eq : udw_6_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_e_1 detDPow2_s w2Pow4_s rfl
+  simpa [detDPow2_s_eq, w2Pow4_s_eq] using h
+private def ud_6_e_1 : ScaledIPoly := ⟨[1906418023433933012855323, 9924309318928349560851164, -13336113240816359700931566, 10388191809871117506199328, 5301884527651889249687699, 4883747899845142777308164, -15330291211807140883175412, 16364211500000000000000000, -5394627875000000000000000], 147, 400000000000000000000000000⟩
+private theorem ud_6_e_1_eq : ud_6_e_1.toRealPoly = upperDiag schedN10P2 6 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 28072461354003 125000000000000000 ud_6_e_1 mu2_s udw_6_e_1 quadPow2_s ug2_6_e_1 rfl
+  rw [mu2_s_eq, udw_6_e_1_eq, quadPow2_s_eq, ug2_6_e_1_eq] at h; exact h
+private def ug2_6_e_2 : ScaledIPoly := ⟨[7, 0, 6, 0, 7], 3, 2⟩
+private theorem ug2_6_e_2_eq : ug2_6_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 5 2 ug2_6_e_2 (ScaledIPoly.ofNat 30) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_e_2 : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 7344661401, 16000000000000000000000000000000⟩
+private theorem udw_6_e_2_eq : udw_6_e_2.toRealPoly = (detDPoly schedN10P2) ^ 4 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_e_2 detDPow4_s w2Pow2_s rfl
+  simpa [detDPow4_s_eq, w2Pow2_s_eq] using h
+private def ud_6_e_2 : ScaledIPoly := ⟨[-14177438786832766091111622173, 290816616070657526351517355636, -1144688354509860374189501698280, 2723476617631838691798523968544, -4427030897768374902290407204990, 5648461309121688066260592011816, -5989978289250616709484434747020, 5635230865740406457803021540544, -4576371037669095352140300561325, 3062326976233836342385036141636, -1520871140934071159929382943188, 504450465773117500000000000000, -83148599742077187500000000000], 7203, 1600000000000000000000000000000000⟩
+private theorem ud_6_e_2_eq : ud_6_e_2.toRealPoly = upperDiag schedN10P2 6 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 9177003 312500000000000 ud_6_e_2 mu2_s udw_6_e_2 quadPow4_s ug2_6_e_2 rfl
+  rw [mu2_s_eq, udw_6_e_2_eq, quadPow4_s_eq, ug2_6_e_2_eq] at h; exact h
+private def ug2_6_e_3 : ScaledIPoly := ⟨[29, 0, 54, 0, 29], 1, 2⟩
+private theorem ug2_6_e_3_eq : ug2_6_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 28 1 ug2_6_e_3 (ScaledIPoly.ofNat 56) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_e_3 : ScaledIPoly := ⟨[24131606214445647860816356977649, -160382419870704634621133341451400, 588925714384755612576524035215894, -1457867135286914853116091887257000, 2683465840325271936215742428064735, -3813143019801937798392548954514000, 4281919549024583860769069499652980, -3813143019801937798392548954514000, 2683465840325271936215742428064735, -1457867135286914853116091887257000, 588925714384755612576524035215894, -160382419870704634621133341451400, 24131606214445647860816356977649], 117649, 64000000000000000000000000000000000000⟩
+private theorem udw_6_e_3_eq : udw_6_e_3.toRealPoly = (detDPoly schedN10P2) ^ 6 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_e_3 detDPow6_s w2Pow0_s rfl
+  simpa [detDPow6_s_eq, w2Pow0_s_eq] using h
+private def ud_6_e_3 : ScaledIPoly := ⟨[-3354775351380512636165281334810431, 37932596920169013529978240896022692, -193701725270127368153482065173068422, 641800807477285519700540977643249152, -1558599240414317968341254796882740281, 2966901354566889997610671283974105380, -4594110679296177487703896430205290160, 5924278555550954082355821903284383840, -6442719487266376853363057085926761185, 5942422901657145253071455602000670380, -4638873384374381097717635249560938126, 3036564629559744120923120362204501152, -1633876964112344194100548285693789447, 698890281753132146613647991261335692, -224083406789256472233098111148804636, 48317359458535958965321875000000000, -5309435454750610112891406250000000], 117649, 6400000000000000000000000000000000000000⟩
+private theorem ud_6_e_3_eq : ud_6_e_3.toRealPoly = upperDiag schedN10P2 6 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 781250000000 ud_6_e_3 mu2_s udw_6_e_3 quadPow6_s ug2_6_e_3 rfl
+  rw [mu2_s_eq, udw_6_e_3_eq, quadPow6_s_eq, ug2_6_e_3_eq] at h; exact h
+private def uc2e_6_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 4⟩
+private theorem uc2e_6_e_0_eq : uc2e_6_e_0.toRealPoly = Polynomial.C ((60 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_6_e_0 (ScaledIPoly.ofNat 60) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_6_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 147, 1280000000⟩
+private theorem ue2_6_e_0_eq : ue2_6_e_0.toRealPoly = upperOffSq schedN10P2 6 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_6_e_0 quadPow2_s uc2e_6_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_6_e_0_eq] at h; exact h
+private def uc2e_6_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 9, 1⟩
+private theorem uc2e_6_e_1_eq : uc2e_6_e_1.toRealPoly = Polynomial.C ((144 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_6_e_1 (ScaledIPoly.ofNat 144) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_6_e_1 : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 53994652468278413304517, -77406167405729244456192, 74278055151251959727448, -27638865191523391912288, -54228999964212233337086, 134193940263453909362888, -167541212393826930362004, 134193940263453909362888, -54228999964212233337086, -27638865191523391912288, 74278055151251959727448, -77406167405729244456192, 53994652468278413304517, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 1058841, 4096000000000000000000000000⟩
+private theorem ue2_6_e_1_eq : ue2_6_e_1.toRealPoly = upperOffSq schedN10P2 6 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_6_e_1 quadPow6_s uc2e_6_e_1 rfl
+  rw [quadPow6_s_eq, uc2e_6_e_1_eq] at h; exact h
+private def uc2e_6_e_2 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 4⟩
+private theorem uc2e_6_e_2_eq : uc2e_6_e_2.toRealPoly = Polynomial.C ((60 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_6_e_2 (ScaledIPoly.ofNat 60) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_6_e_2 : ScaledIPoly := ⟨[8907733092552805991535349362725449, -135104803973233456963842632702472980, 1011196184302244691073726871157987310, -4945517247644417083078594047154303860, 17659201040420477087067175480353973507, -48717715766485932293609156940548255336, 107033531015406026562663052294773980620, -189601152975367003856818195997714294760, 268967437281220655090990051264109423169, -292882417816566669244813331506603196428, 207335940185645551500358341905066812274, 3315693932209024759949000851084375060, -286635546054733684984048762093826122125, 532966214677828231175334120273638148304, -630761334770707645508190242141997560408, 532966214677828231175334120273638148304, -286635546054733684984048762093826122125, 3315693932209024759949000851084375060, 207335940185645551500358341905066812274, -292882417816566669244813331506603196428, 268967437281220655090990051264109423169, -189601152975367003856818195997714294760, 107033531015406026562663052294773980620, -48717715766485932293609156940548255336, 17659201040420477087067175480353973507, -4945517247644417083078594047154303860, 1011196184302244691073726871157987310, -135104803973233456963842632702472980, 8907733092552805991535349362725449], 847425747, 8388608000000000000000000000000000000000000000⟩
+private theorem ue2_6_e_2_eq : ue2_6_e_2.toRealPoly = upperOffSq schedN10P2 6 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_6_e_2 quadPow10_s uc2e_6_e_2 rfl
+  rw [quadPow10_s_eq, uc2e_6_e_2_eq] at h; exact h
+private theorem um_6_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 6 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_6_e_1_eq : ud_6_e_0.toRealPoly = upperMinor schedN10P2 6 0 1 := ud_6_e_0_eq
+private def um_6_e_2 : ScaledIPoly := ⟨[1463229508169846597424616740005823479483132163, 15098188806615288146911119644067977777246055168, 25380245290472854651900159819341385631654698494, 5402026769787583322983060872084085125547066344, -15602035605367052920577320191966315479899246333, 43826363059976718076804321605478781697438776584, 42555189263941535432008557641318133660208038504, -31192093363076168822703725079890145308538634592, -18781008057738607200385289291392368201583578832, 37872197754932848795640873503500000000000000000, 1275806256750193342559321296500000000000000000, -23143670550000000000000000000000000000000000000, 7629545137500000000000000000000000000000000000], 147, 40000000000000000000000000000000000000000000000⟩
+private theorem um_6_e_2_eq : um_6_e_2.toRealPoly = upperMinor schedN10P2 6 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 31250000000000000000000000000000000000 um_6_e_2 ud_6_e_1 ud_6_e_0 ue2_6_e_0 ScaledIPoly.one rfl
+  rw [ud_6_e_1_eq, um_6_e_1_eq, ue2_6_e_0_eq, um_6_e_0_eq] at h; exact h
+private def um_6_e_3 : ScaledIPoly := ⟨[-52549813665131875891051942587156526755030294270937086839252212961880250199, 387712876251441936408404610229953384977422707266371419722482233082930880604, 1961279148015554902914052744534353167901991997698594151439711245680181839746, -5668861058145832130886427152185457965313633622829419842019906027057904863696, 7623456682100755887408692602218633375236265114524913910819785548558245208095, -1106873976725151082693827215980819962806195076549798547331183524622507245716, 6858809682545358483977686660392988104030494924699612068814574864619103744376, -35719023243771135043228981114391557461710828888305355205022070991102336141856, 77432777344471127024049656673522608994359050345961574212752233236247325151911, -83936770861053998763698740357306873611749182286384730292951235994006146095180, 64815231757705674988594935617611516378827227125061306119829355623621644319946, -56771415665410676388238488850255582420648282079885399913837363328411268333296, 78617076899569634464576701962247421538732048097082250136298723735936682407361, -77794457308684367814576407167707766516782579468362764941013264044458747956156, 33956569186633736564573716552202301129262939137511087849494357684969745505820, 16984426902969953775921841219211871191042963671423055288553820914237143032544, -35132623840653764292617406420084585819120303994276316719677275008635321710864, 39788190348725967889547319904173229189601915049279374410714791189670104110144, -59574617384344253195150721059990398521494207501736426390573852234745624603584, 82250257609143740252834629394578033359059574153567227045388810000000000000000, -79364784136708639892687706627789373538467537611492466409406905000000000000000, 51066272261851034442311483885173077394979217968750000000000000000000000000000, -21370414195826489627705651158579664173159399218750000000000000000000000000000, 5289917802787988610858515625000000000000000000000000000000000000000000000000, -581291640304592658911386718750000000000000000000000000000000000000000000000], 1058841, 64000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_6_e_3_eq : um_6_e_3.toRealPoly = upperMinor schedN10P2 6 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 156250000000000000000000000000000 um_6_e_3 ud_6_e_2 um_6_e_2 ue2_6_e_1 ud_6_e_0 rfl
+  rw [ud_6_e_2_eq, um_6_e_2_eq, ue2_6_e_1_eq, um_6_e_1_eq] at h; exact h
+private def um_6_e_4 : ScaledIPoly := ⟨[160382104378906274855196798304045025104058075894742847365757139185513744462899275079590308668054058515025769, -3216893650310235719070600144274343204855274196595830427830556448759397922989750566872503362646561527176296032, 18714187085323789429259071741084273640949732876051565569068885865651979728114509439445557031037357288901591420, -21089184331857194125216568380246427490138608778292872856084528533099296495883982336318025597569835504481738928, -260436699129716116678916589247092382771194475272118169448628412588515469468442303788487523343361066993499915662, 1794565203989459508012519115018187335725545143550260971924141224682204538014900052433898470735450904895040778096, -6626844874040152130526895821264188451069657611184159734019150663559573823244462542501927940983475513204183252676, 17667002918313298371797367103446997632932403003128027275057220474061935152555935113232449174805397246892816276976, -38166740817645150073000233175717157381287152034586977710875205371763027300953557643895900447577084070523693700857, 72888822777978435801952972015188768829357955370041855919297909758449957936071862956335381325905137368485072939312, -132480606612854376336881851913960434341375369192774202463886595722182034512048857029684392826082042844367131183832, 238272740921641754033152628620235400839318811331688014746454694994912502354679146689219381225584606271610991870304, -419771709992924287350183737895387657213248197476547163745734806302269468727620094951105922404611442449613490717156, 700065976590770934660869925154267724404608690118764671658021577574629245831965372487946319024680082141992631943264, -1075274879090600793493011484791039778039300073614049513382777650192583625713799300402285179054437965941233482001064, 1503405378965256087480046804213119272526412556225172879363261539160329821458436679619773514740887353678628709653472, -1912514257987628522200288380075328191353453553501770679568283778241385572451253461420297325433288576593667259465977, 2223031912605384797029797516557083221967480959379989573371495813547388271729249691998845147527749302985278534851072, -2368888471579898388419657369642559144731509588616132428848951622648028989127981502518876149025489975269346825112724, 2307949015826654967390488176168978312465092669051962973443772969449715920506477538017774628601779760661891397740304, -2024059809579478627613230048518905138647790466216650253349509639406687171638155942551951457342511091073779651726926, 1528530841874625735059259637033316689419924124310291649059225317867277074833878598370097325087668085273832509272624, -863361910028771733632957598076251700036202376014014192145668079961290521865054252108146949458647879384273677263252, 102107369168661202977674730311381050142851735155919578636810134226164616422642946266464756312507516867768702182192, 657109234622531503257588379670843116629523262118043002261128439750880025483409710616685335896312775388740798292073, -1307760147086145394137660040878369415181457096209920927658605024771651270996410588186226356286698302407390622044624, 1757364142136378538490523541263243289552279157328928864766777635608076047384829728275152253452298995666317544586224, -1950390752244802187826203712401109792385761641938335515935110186038773528391021290423739033554342277066223830003904, 1884380079379178655799341778762788773567770667929569342526428715692918190379385819782517937031860199104234146960608, -1611955865344255789565557408811327038668387139714686696987641793488031863919352613793930760475965614645171617611008, 1224837103145233480424461120724464125456655246527708174813819463223974065918470011531152324305809340585327678803200, -823700790207669707901493112382274630009691395272506047119466421111816852286134088296398326486457612414669932147712, 486391035001436705007162601974801402112983381091492643349379605095107306794041539088242018850532723914052961415424, -249329290387889596474956557476365321898526371864041783618726379765472824526093838596251945181544319650000000000000, 109286328775437084279174482203576316350651516445350878091500132582898535689175671135923556708184776550000000000000, -40147459420072558709511071569917193642237330340001879638725289454979977893155408937671875000000000000000000000000, 12025045501213103420970857006280943418632788342339120718112713834723722798350056506820312500000000000000000000000, -2820910855032477682098138868460215566241924155144020638280604031295166015625000000000000000000000000000000000000, 486069028666625423394310290825332953524982665225672381625896285567626953125000000000000000000000000000000000000, -54663010617031197061481875011761048950673812500000000000000000000000000000000000000000000000000000000000000000, 3003369077759082631962725607501387071705679687500000000000000000000000000000000000000000000000000000000000000], 124571584809, 409600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_6_e_4_eq : um_6_e_4.toRealPoly = upperMinor schedN10P2 6 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 1220703125000000000000000000 um_6_e_4 ud_6_e_3 um_6_e_3 ue2_6_e_2 um_6_e_2 rfl
+  rw [ud_6_e_3_eq, um_6_e_3_eq, ue2_6_e_2_eq, um_6_e_2_eq] at h; exact h
+theorem upper_6_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 0 1).eval r := by
+  intro r hr
+  rw [← um_6_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_6_e_0
+    [(5, 7, 10, 1600, [20351949956306959300900, 89028971066489229063780, 145364084523689000978949, 104904055673138151970158, 28202492259631420754089])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_6_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 0 2).eval r := by
+  intro r hr
+  rw [← um_6_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_6_e_2
+    [(5, 7, 10, 2560000, [6578412341036249989781635412886162494509700468750000, 83235540112795130215266279702509201394985910962500000, 482743126786743960276149343592051208897930549660125000, 1697128267933001875996952999285967260751416578305225000, 4028353282476894408785197878372722794570237230045016875, 6801766252559009857635190387029269055486698777963118000, 8377556077051156469036875130730543706264045515988143700, 7584418035783345697245632919816701674766994621327729600, 5009357276781121622218665710000687173650895614216712418, 2354122561076446985008909931927994306565506393052842672, 747219050869738228969047998909542139345147819560874508, 143835164430098675112732535688342362307492977630318872, 12698595600214554158967356432350676050328829302111643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_6_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 0 3).eval r := by
+  intro r hr
+  rw [← um_6_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_6_e_3
+    [(5, 7, 10, 4096000000, [92540744401504716407603772278907274441680463620154395155227196308979831695556640625000000, 2307072661893714274651941313511746144406065028207502345679170173403582365570068359375000000, 27570007278902522742436670903906065789528064719081773260565815879275376220695495605468750000, 210180211897071591362838650834358581611446193265817242737125571886061391121000976562500000000, 1147611157425326986613890288004303756510325376967730094685659252290541187984080831909179687500, 4776416940835636864676734593700587204018894010168757707640461061328024597305798491479492187500, 15745955672271991564685208339426221282181167332159719434825239464362178033245836586333251953125, 42173286250409666492813065009507921383727868660226460048557662363473077903477340808018261718750, 93396763947542138135167881833157276452120020904098160505272718621851812471500567849258916015625, 173140115049088377932438136973180000474347578471829032060659679855802249448251772726749375000000, 270982501578092326054534076731981304640195187675994251706881619775070429139248463448459320312500, 360083495100850519852528879908063799243954305929603095439997759007294179823802660732001320625000, 407545624311740174606370289979352497323013310358307269415002211374331078061070086306569224937500, 393295376019884925234536391780746165861423126175296809217632771176480338216185443748554024975000, 323289095656283367995571815703874528231948781775183254693814372459880792149262531925271529893750, 225641427188601129091996135870218482551385158265096373659593524563501265668669374653454942492500, 132978085164367429479804107237592989292804380406275202704756120278480420215409470321522471823950, 65612607979286671581850527304152539748018331214543491442392392200970752825732931055663917785760, 26774034441011923600915983415452368562635512942919194181730873196342268792521962428858441057844, 8878799380535735648329842366061007993321430335101452976740608366695471449794328193170963707304, 2332842374126209065530139238823870654962256546692247194860169539800906436133963418631027798960, 467381784379055823611392711539472507785113521604006552043686407743322207459126362851905986780, 67092871305484813467909193694791822274477005297011231488595428177135552828781167012722610445, 6146816960410085047602832258735895540922169447041788683781443210091401848483275873120513214, 270073201417583343672734981558588038289902133802548051830754895092120755695756667020150609])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_6_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 0 4).eval r := by
+  intro r hr
+  rw [← um_6_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_6_e_4
+    [(5, 7, 10, 6553600000000, [162298026009048843389062358433203119449313090170181599938468063627826983015729869020924461912960981639480451121926307678222656250000000, 6709812205273877743540541840531385963346243972487250965288505653358187064524815610319679430136499911753606284037232398986816406250000000, 135256590979421846333238491298851467925684439039573044796141959775299248403319750824524518872596679790761268523056060075759887695312500000, 1771417965773064782273522070882864499947650083329534576979914493542554553079008502652592197582810403840316139627248048782348632812500000000, 16945713438484687160494972701128822487620696677811666997424024699261649311522470597603985226592106587404427896100678481161594390869140625000, 126210595390869020317813596269377160312861093343743639924155445349636787712881093287025861352913240606683333325304691679775714874267578125000, 761783571182729056067046698266814667062671887791382816326571625034733434615462819010945717775558294725769764935009759990498423576354980468750, 3829620720040276430748008773305389064615363229902486090940156414255847027196167723344229707615826467458685457220801744583994150161743164062500, 16355193499901720962894309658039544176434387083851571897094921738357024233853744223710774323812807506020653240403270894885621964931488037109375, 60225422628731660715183633920190467117314404534438166742258009694269437237309949557064802847677858970635401416385221117516636848449707031250000, 193422370824652209063794256706293536689068771840334408273323807169072232534282511359663084969926546400181965021721310532353738784790039062500000, 546709080540581016971429708391088468314758526389390493660599724989042367198086302996325279883759500400825898188101141290963806037902832031250000, 1369799613964944702648523863135452125087317635147129553285787757713901702774830706259466962473300924109795742286109777482767243250274658203125000, 3060029053068222972409521611360175497869447529664895239093600573414676576419450642499008634672290748760946707193280373259545073022155761718750000, 6123384448941739681706294794396587049542776385858512006179486728505664074249956727696995210666650367730163467582729496617378565092254638671875000, 11017590372940804107453454607677828085048865178251174222344467252425282876963944714721780529837001064275642113906674716883672992337524414062500000, 17877571220410096763106546059132100615815492269868438236921380127842137737031330616172421239231772015686678720644391287030990532626563110351562500, 26222099147939600003829200548587732244168917915905240953732830923633442055794688717958618606903442557297022991021094632791527400649967285156250000, 34827301667251038318454683490027760566788809352056617494334655013644245126346935270359276636377353808759468513639484339863950039816892578125000000, 41936467806649741360573108028292873807838353254106861798896680686090688234964241942667497376561417318509376282870641937589747336179239550781250000, 45813689979549014522841187056590001182470461061863008196881572330516235154691866215715495141472602026839973805908641202536111423982394111328125000, 45418876657788665300300832207297512809495349952720918352799970696585963187682658876958209993828724664896395138537858306757438427604250734375000000, 40852528980636990771843494564907625657545369861164714262761429285760210920699590396696249064585187614461792670979210010926405563965311986601562500, 33315109577310817185766945687010039455439364468458581009613990185221850823392435839561386648305127057334877051897715404447558240427243921578125000, 24602948707847138879791309152747322033920508867336688703113268447766754468124642783807093173894445357073633478453824485344933423415578828960156250, 16425191428049439550706374929091856287652790289209794406896524471870223611186396170771169021411610106692427567639871440497081734911084637893750000, 9890335996088875949562835739364585225988766916128493581100304327539811645592830238249408135807589854769917735830337661976858798095625822594500000, 5355519283625929609154910542433645808505191827917748639890001223459846122211546694852441076188722199061360242575373151615189183788181672702150000, 2598129583289522719828947344061660382848977025317830980156626863267323545306580535035761000128101294785568504749746988895201252125742287875995000, 1124008289885928291521701104388352790341391002639515267937023678865991635496583197970165055954945638314382532884818764896650816875265178183074000, 431143427971466769059627229140529837699342997781415043154731832929490630212992342518242383992207451340412643027955521362276011520935956419535000, 145579412817609573260377630358951898666759738442611427347300686007193778314553575922513389073115496145914508401129513575028224753774453251592960, 42883974075714578872182441176824858143514321846188573466279862829588053329452891759697060409128873027071018641926179577859992175363950656286404, 10895313254393375577057599601572311958967083726480256514169347921297886447766120906799940623014201525429737363813635203462507124139343939114672, 2352323162545785708569569091851715469304152868947627492182344298744571286047140724843990977766776377545371253263440997532022518564905252200032, 423146833646243326698213760938793364356196210626228281901521572039170398922090641133694528975519137852608400990060440881657252983142701989744, 61708564416365603469761311498102318253974702548206674284153609919859222505238369191209885771938992683513401203483146324597783281488962671440, 7009218140871365769874353146094606799298551154658056395518085899607138060129838574036862524170415244263331446513297587993772019068922370424, 581775078143468279757598348181526536876746343376298280209410683040984027925169818024866617090206438177724956809419287892826416639403708702, 31387252108453206151858266819818635491720040580255186108291447977450583249141651134281919831133009895323859693995300060641040090526171252, 826064253478735810471356913526801815892611340381225973577278319408286519011866402934433452548012132833861174159122280024706958157269599])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_6_o_0 : ScaledIPoly := ⟨[2, -3, 2], 6, 1⟩
+private theorem lg_6_o_0_eq : lg_6_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 7 lg_6_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 42) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_o_0 : ScaledIPoly := ⟨[1], 25607109, 10000000⟩
+private theorem lsh_6_o_0_eq : lsh_6_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_o_0 t1Pow1_s t2Pow5_s rfl
+  simpa [t1Pow1_s_eq, t2Pow5_s_eq] using h
+private def ld_6_o_0 : ScaledIPoly := ⟨[323178673, -651214218, 400000000], 3, 100000000⟩
+private theorem ld_6_o_0_eq : ld_6_o_0.toRealPoly = lowerDiag schedN10P2 6 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 200000000 25607109 ld_6_o_0 lg_6_o_0 ScaledIPoly.one mu_s lsh_6_o_0 rfl
+  rw [lg_6_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_o_0_eq] at h; exact h
+private def lg_6_o_1 : ScaledIPoly := ⟨[1, 0, 1], 10, 1⟩
+private theorem lg_6_o_1_eq : lg_6_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 lg_6_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_o_1 : ScaledIPoly := ⟨[1], 5350192749, 1000000000⟩
+private theorem lsh_6_o_1_eq : lsh_6_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_o_1 t1Pow3_s t2Pow3_s rfl
+  simpa [t1Pow3_s_eq, t2Pow3_s_eq] using h
+private def ld_6_o_1 : ScaledIPoly := ⟨[51848265259, -32101156494, 100000000000], 1, 10000000000⟩
+private theorem ld_6_o_1_eq : ld_6_o_1.toRealPoly = lowerDiag schedN10P2 6 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 100000000000 16050578247 ld_6_o_1 lg_6_o_1 ScaledIPoly.one mu_s lsh_6_o_1 rfl
+  rw [lg_6_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_o_1_eq] at h; exact h
+private def lg_6_o_2 : ScaledIPoly := ⟨[2, 3, 2], 6, 1⟩
+private theorem lg_6_o_2_eq : lg_6_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 7 1 lg_6_o_2 (ScaledIPoly.ofNat 42) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_6_o_2 : ScaledIPoly := ⟨[1], 1117836552789, 100000000000⟩
+private theorem lsh_6_o_2_eq : lsh_6_o_2.toRealPoly = schedN10P2.t1 ^ 5 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_6_o_2 t1Pow5_s t2Pow1_s rfl
+  simpa [t1Pow5_s_eq, t2Pow1_s_eq] using h
+private def ld_6_o_2 : ScaledIPoly := ⟨[646490341633, 3764326894422, 4000000000000], 3, 1000000000000⟩
+private theorem ld_6_o_2_eq : ld_6_o_2.toRealPoly = lowerDiag schedN10P2 6 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 2000000000000 1117836552789 ld_6_o_2 lg_6_o_2 ScaledIPoly.one mu_s lsh_6_o_2 rfl
+  rw [lg_6_o_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_6_o_2_eq] at h; exact h
+private def le2_6_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 2⟩
+private theorem le2_6_o_0_eq : le2_6_o_0.toRealPoly = lowerOffSq 6 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_6_o_0 (ScaledIPoly.ofNat 120) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_6_o_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 2⟩
+private theorem le2_6_o_1_eq : le2_6_o_1.toRealPoly = lowerOffSq 6 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_6_o_1 (ScaledIPoly.ofNat 120) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_6_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 6 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_6_o_1_eq : ld_6_o_0.toRealPoly = lowerMinor schedN10P2 6 1 1 := ld_6_o_0_eq
+private def lm_6_o_2 : ScaledIPoly := ⟨[14256253563755621307, -44138736672792504924, 78961902926735831692, -77961884397600000000, 37500000000000000000], 3, 1000000000000000000⟩
+private theorem lm_6_o_2_eq : lm_6_o_2.toRealPoly = lowerMinor schedN10P2 6 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 2500000000000000000 lm_6_o_2 ld_6_o_1 ld_6_o_0 le2_6_o_0 ScaledIPoly.one rfl
+  rw [ld_6_o_1_eq, lm_6_o_1_eq, le2_6_o_0_eq, lm_6_o_0_eq] at h; exact h
+private def lm_6_o_3 : ScaledIPoly := ⟨[1137063411839045365286603974331, 41410287202902115689085807948662, -51920578039083735614855594700892, 37721151952124029805454845622024, 58537514515476242497812800000000, -154404923599575000000000000000000, 140000000000000000000000000000000], 9, 1000000000000000000000000000000⟩
+private theorem lm_6_o_3_eq : lm_6_o_3.toRealPoly = lowerMinor schedN10P2 6 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 25000000000000000000000 lm_6_o_3 ld_6_o_2 lm_6_o_2 le2_6_o_1 ld_6_o_0 rfl
+  rw [ld_6_o_2_eq, lm_6_o_2_eq, le2_6_o_1_eq, lm_6_o_1_eq] at h; exact h
+theorem lower_6_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 1 1).eval r := by
+  intro r hr
+  rw [← lm_6_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_6_o_0
+    [(5, 7, 10, 40, [243928910, 362250711, 158321801])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_6_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 1 2).eval r := by
+  intro r hr
+  rw [← lm_6_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_6_o_2
+    [(5, 7, 10, 1600, [28286721308395792300, 107024076428262327660, 155919170516996187103, 103764902762908560426, 26958087365778908683])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_6_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 6 1 3).eval r := by
+  intro r hr
+  rw [← lm_6_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_6_o_3
+    [(5, 7, 10, 64000, [228096051441644053717355702753000, 1446850657902309122857970927343900, 3832007059863664760304547766507090, 5436290673262466263835730903352113, 4368833598141754121061725163157799, 1892474410471089324848728262086119, 346819032188801776458801460364243])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_6_o_0 : ScaledIPoly := ⟨[2, 0, -3, 0, 2], 6, 1⟩
+private theorem ug2_6_o_0_eq : ug2_6_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 1 7 ug2_6_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 42) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 114563714785686243, 2000000000000000000000⟩
+private theorem udw_6_o_0_eq : udw_6_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_o_0 detDPow1_s w2Pow5_s rfl
+  simpa [detDPow1_s_eq, w2Pow5_s_eq] using h
+private def ud_6_o_0 : ScaledIPoly := ⟨[25457971189172194381439, 92269668870052340884352, 22390234763679056385323, -49803872213923260065148, 58215764972965419725084, 75320000000000000000000, -49660000000000000000000], 21, 200000000000000000000000⟩
+private theorem ud_6_o_0_eq : ud_6_o_0.toRealPoly = upperDiag schedN10P2 6 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 49098734908151247 10000000000000000000 ud_6_o_0 mu2_s udw_6_o_0 quadPow1_s ug2_6_o_0 rfl
+  rw [mu2_s_eq, udw_6_o_0_eq, quadPow1_s_eq, ug2_6_o_0_eq] at h; exact h
+private def ug2_6_o_1 : ScaledIPoly := ⟨[1, 0, 0, 0, 1], 10, 1⟩
+private theorem ug2_6_o_1_eq : ug2_6_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 ug2_6_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 1835116112907, 8000000000000000000000000000⟩
+private theorem udw_6_o_1_eq : udw_6_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_o_1 detDPow3_s w2Pow3_s rfl
+  simpa [detDPow3_s_eq, w2Pow3_s_eq] using h
+private def ud_6_o_1 : ScaledIPoly := ⟨[215310682907126200093164533, 4471037050383751870629699144, -13210092377368266007366070253, 22867854747561283596594387932, -23038891266926156521158888757, 21728963969805223822741158432, -21842509633246473543565358623, 23784707354435094312941469644, -18000412397832943911069704652, 8706929390250000000000000000, -1913551573375000000000000000], 343, 800000000000000000000000000000⟩
+private theorem ud_6_o_1_eq : ud_6_o_1.toRealPoly = upperDiag schedN10P2 6 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 125000000000000000 ud_6_o_1 mu2_s udw_6_o_1 quadPow3_s ug2_6_o_1 rfl
+  rw [mu2_s_eq, udw_6_o_1_eq, quadPow3_s_eq, ug2_6_o_1_eq] at h; exact h
+private def ug2_6_o_2 : ScaledIPoly := ⟨[2, 0, 3, 0, 2], 6, 1⟩
+private theorem ug2_6_o_2_eq : ug2_6_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 4 7 1 ug2_6_o_2 (ScaledIPoly.ofNat 42) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_6_o_2 : ScaledIPoly := ⟨[141956470057270875040833193, -786220706493329306800541500, 2451564176981499569071465965, -5074241787617007496832166000, 7713478570172732808510231930, -8812771236674652810063249000, 7713478570172732808510231930, -5074241787617007496832166000, 2451564176981499569071465965, -786220706493329306800541500, 141956470057270875040833193], 29395443, 32000000000000000000000000000000000⟩
+private theorem udw_6_o_2_eq : udw_6_o_2.toRealPoly = (detDPoly schedN10P2) ^ 5 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_6_o_2 detDPow5_s w2Pow1_s rfl
+  simpa [detDPow5_s_eq, w2Pow1_s_eq] using h
+private def ud_6_o_2 : ScaledIPoly := ⟨[-5093988080747077842946734126961, 61278340080426567271029049909552, -278832743657124118635270450686121, 801939096825704423977980643000260, -1655478219047941720096089889920190, 2661478333837476841311907935705520, -3469924518703300375681530979858770, 3782217317364586312104525398210520, -3483015133862504403445265915011965, 2709204951671336671418460311757760, -1743037247829822905423164101459541, 896137877103565233509941256162052, -345099358223075486312142992945316, 89467893322475053750000000000000, -11797598466261580375000000000000], 50421, 3200000000000000000000000000000000000⟩
+private theorem ud_6_o_2_eq : ud_6_o_2.toRealPoly = upperDiag schedN10P2 6 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 5247 62500000000000 ud_6_o_2 mu2_s udw_6_o_2 quadPow5_s ug2_6_o_2 rfl
+  rw [mu2_s_eq, udw_6_o_2_eq, quadPow5_s_eq, ug2_6_o_2_eq] at h; exact h
+private def uc2e_6_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 2⟩
+private theorem uc2e_6_o_0_eq : uc2e_6_o_0.toRealPoly = Polynomial.C ((120 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_6_o_0 (ScaledIPoly.ofNat 120) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_6_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 7203, 1024000000000000000⟩
+private theorem ue2_6_o_0_eq : ue2_6_o_0.toRealPoly = upperOffSq schedN10P2 6 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_6_o_0 quadPow4_s uc2e_6_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_6_o_0_eq] at h; exact h
+private def uc2e_6_o_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 2⟩
+private theorem uc2e_6_o_1_eq : uc2e_6_o_1.toRealPoly = Polynomial.C ((120 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_6_o_1 (ScaledIPoly.ofNat 120) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_6_o_1 : ScaledIPoly := ⟨[1444820038858325374777297441, -17531026230657924644096019856, 104621974223996729753687424120, -405018284538365486492640259760, 1131158221967389715576874958938, -2394006187608066497939940843376, 3900952257338009430145312780888, -4788210865650569747036929747920, 3932461642709089927280913241071, -757641980819193950210040521120, -4005574231562006159899000205008, 8362408344846853606323647392032, -10130129369430675936465130994900, 8362408344846853606323647392032, -4005574231562006159899000205008, -757641980819193950210040521120, 3932461642709089927280913241071, -4788210865650569747036929747920, 3900952257338009430145312780888, -2394006187608066497939940843376, 1131158221967389715576874958938, -405018284538365486492640259760, 104621974223996729753687424120, -17531026230657924644096019856, 1444820038858325374777297441], 17294403, 2621440000000000000000000000000000000⟩
+private theorem ue2_6_o_1_eq : ue2_6_o_1.toRealPoly = upperOffSq schedN10P2 6 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_6_o_1 quadPow8_s uc2e_6_o_1 rfl
+  rw [quadPow8_s_eq, uc2e_6_o_1_eq] at h; exact h
+private theorem um_6_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 6 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_6_o_1_eq : ud_6_o_0.toRealPoly = upperMinor schedN10P2 6 1 1 := ud_6_o_0_eq
+private def um_6_o_2 : ScaledIPoly := ⟨[-457812533692047395380766936739207252068011697013, 169722353957067606972948863972563035657971208875832, -24672669259935985739842988122179098060919610490220, -356351720659023637035509873008414133787142869719280, 798430404420494936717122763954685129267978713174482, -7261772123992368838676282565927337515515262794240, -543132538372273521275273764521617068737545947976132, -7633515682516429927191821437901286983972298908720, 1652455326170535706132561279564554347882148205157707, -1770722471071511843524896016257744217553499064691000, 781957348018080449916316606132027992406686849210760, -305794255371852531818963936495194694233531949981408, 1132633741652777528820998883902407519246505084109232, -1743771118007345960382009321757414500000000000000000, 1332575049698112426369319784864281500000000000000000, -540482641899768750000000000000000000000000000000000, 89087785437939843750000000000000000000000000000000], 7203, 160000000000000000000000000000000000000000000000000000⟩
+private theorem um_6_o_2_eq : um_6_o_2.toRealPoly = upperMinor schedN10P2 6 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 156250000000000000000000000000000000 um_6_o_2 ud_6_o_1 ud_6_o_0 ue2_6_o_0 ScaledIPoly.one rfl
+  rw [ud_6_o_1_eq, um_6_o_1_eq, ue2_6_o_0_eq, um_6_o_0_eq] at h; exact h
+private def um_6_o_3 : ScaledIPoly := ⟨[-33588012826947006335535562300086783370416995246517851922698921198287261393532507, -586962079548140319625959168821251250433170927533342686842352773616352288451074728, 9600679493798036141606519490109911088570955382346600848882280203552506047543825257, -46292242505635214066079612898017616919503012075891095570196412561309770419326024412, 122991162341479330309759100088456509167149975000267136891081344459371761338711373648, -181222608642336777708084857075879863229444660419127649052654650729120482843582847456, 57780670185573805200762721910492021913131229163184526242910952695416327155386725700, 432065037481282773169129255529128194223030555143386004652537752223228281932862120816, -1301828412853572500464857177040220553064286095475782236824284195469457533620263444890, 2356863670183350231868312519246075245674799372344480974710438519051489928803136165744, -3413142288373137819066809188817935313030109852716462798672675624327556436176223126914, 4588648867076646535442107664342862306181334960456488379122758179993628316169903193240, -6245547971349061000649253513703787916704599362808173604820579426887363868971873633556, 8669905134740949520183115065492058659083950186344231061659095370847790275429915596480, -11811521496850894760370422663619061459594146226902512774990191003212465241000695343164, 15349306014518418800204471237152174823805919884107992642101742494409434121288619114544, -18814818748047469506756078886679163005601147629897669339847423631490773580406140614275, 21655395231582958928658898060613949136445804313501284225077509302695818074520160909816, -23289661469159226883106997539716910145166966553005712008482982971618359103380453608415, 23299618253831891123956158750983746659906744150747990100022521488356177028960975686244, -21585666269775132764375997814078970911083408609436742615797719580795253512247881430532, 18383946552791451937473715212931322076494826148732920202489336384511066109798677289568, -14201136093747176330304804221943218649895593880227476534019576781096604605206346511888, 9752351119967905421880910057391165344479185709732036684045287650076157575486821948992, -5806893910986014293680906787604262853174262878301532686389573209148863531391946757312, 2913391191788537691673737528446922146600179721096314778030326197138888000000000000000, -1191059367789986398085702755312471671931125466657705619518177441901522000000000000000, 379879837644635929224579486346753068659148838037112246093750000000000000000000000000, -88540060009682961782427615800910481549787671535037714843750000000000000000000000000, 13390434092947209444098126416280390625000000000000000000000000000000000000000000000, -980953792788927864804851828985195312500000000000000000000000000000000000000000000], 363182463, 512000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_6_o_3_eq : um_6_o_3.toRealPoly = upperMinor schedN10P2 6 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 976562500000000000000000000000 um_6_o_3 ud_6_o_2 um_6_o_2 ue2_6_o_1 ud_6_o_0 rfl
+  rw [ud_6_o_2_eq, um_6_o_2_eq, ue2_6_o_1_eq, um_6_o_1_eq] at h; exact h
+theorem upper_6_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 1 1).eval r := by
+  intro r hr
+  rw [← um_6_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_6_o_0
+    [(5, 7, 10, 1600, [47613236311992537590387500, 300759559366926683302744500, 791664297752301410054790675, 1111980211868449596896392800, 879412188845892064951791934, 371407822132962788462170668, 65455884058153056064337859])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_6_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 1 2).eval r := by
+  intro r hr
+  rw [← um_6_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_6_o_2
+    [(5, 7, 10, 2560000, [306877950803278023668232375600641861504244555925292968750000, 5088173655311816996301892111702325417193871944185742187500000, 39571411506857521234512180832823644251321710397047556640625000, 191628619856365440706453356290849982609897160999742138203125000, 646784014501509547604731992254876043383988497999107764010546875, 1613457905406179770487059247383424791614883943159117608566562500, 3077401788043362591800030593925375591844276857965311932046968750, 4578193600213404151666101039499085376979694152306452475061437500, 5369092408049580832883195939568721154558385559688987695397273125, 4980473826785850670621948884369326900530733395256909760234825000, 3642332622123339846152899696456941083358176619069404362123265100, 2078053852319962165086597896111110943375782302843853416672604320, 906754495326408704688921819826437227381273632497351933673408437, 292544908291969262173665645938905754686275426687867212055562548, 65815648736856724510958078047366807207733996421043368358356222, 9225340348938156005034807549721948489495650106668235981387548, 606960639264667491551447225985829857294784710616683743810907])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_6_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 6 1 3).eval r := by
+  intro r hr
+  rw [← um_6_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_6_o_3
+    [(5, 7, 10, 4096000000, [27950996400624564741995620175345274585773051609884860082337777297470755155362188816070556640625000000, 863836859338626221309668989618075069061529543466269994666460014268753100926600992679595947265625000000, 12908744490395886879400969430795964925400747859406463733223305414203279645323351511359214782714843750000, 124219514448437362293881602687805020021278232737013269860987016466351445081850154697656631469726562500000, 864889136333141232341992174958638571849363798867566719369831213144300004248144303675493001937866210937500, 4641312645951139637524447949110416261570896104947163953439604584413923851854534609464726114273071289062500, 19967727367938050569302564836589622971875474705617453847657833992092883043356738253984974764347076416015625, 70725201283848404772710091266916832602512324628889881673382565546088302355871405316926935487594604492187500, 210178583400456907639333620513828172692527884599789996484744279167275862190974024986914896072640991210937500, 531372915492036707354466250625844863981257417328034594502621388834878652847229735523852904392051147460937500, 1154818423887287847621092450292626792821473657841926114657226751672341301149343266696790289979125939941406250, 2174300937833126358780585040680558259848173024412118392868706169056100114229515331777737935296855415039062500, 3567330349403767282189810871908975796704923759171252881873063727121249559238344841662360374348990767578125000, 5121711981984633405805436425468382921143046380145383774511103162840823751905481534662962952570637916796875000, 6453248367499853730817291921509275911753651203843835168053784882475117763382710742795475275061199755068359375, 7147548490063480815007002444226161772103714002759855045375862706035913998747906850399955469051900897296875000, 6962957465411810421410200332401245214075314747395129230596557708304557375448290223609252124542385559384375000, 5962947063464974191817951605847609789287061290710645612047705179103739945403810530447822294067105024841875000, 4481771989314892599117691269016876144831707590209068412692136564572551282638929005211724523988727922586937500, 2948031206929891685773102406938111660998958323678409624748373777282680398629448954200518480803017781487625000, 1690023587672003960270448984111842699608710591297065296130317098542742321822790961472976112035814036856007500, 839500915110751740827715872571868787676519752154308289661269995866769603253233457450717515701810059701308500, 358545734630280282000323011088407445294369330681126629589647460556807774893011860855555160243832052468029175, 130308295860174804490481984288014631815401216510206942178948237262167587050069604973382390288076739401198940, 39745846538179062194691508488643916287290107063168339663395963145481480271607496090153641235266134101777228, 9984100838520113747281576439789098470538442763561569236898771691367176527101767864719754865685467075888428, 2011360958105981561672128482694042087356494822938819143786161644313327570584458332187810093376647822875370, 312431099411592441297782788787097813520528728125056310989297184690235920558049499065911154153067085568660, 35129673361933632051003704397040246158609624209618815268137212915710504838513870185659062975578384058960, 2544814868889989512977453531803933129212066913130860260306348884777639291795354160153059348133865773968, 89183219629665888296063801798716223643987369934996372069851216645650125571982041249363966634523146513])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_7_e_0 : ScaledIPoly := ⟨[37, -70, 37], 1, 2⟩
+private theorem lg_7_e_0_eq : lg_7_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((72 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 36 lg_7_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 72) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_e_0 : ScaledIPoly := ⟨[1], 19487171, 10000000⟩
+private theorem lsh_7_e_0_eq : lsh_7_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_e_0 t1Pow0_s t2Pow7_s rfl
+  simpa [t1Pow0_s_eq, t2Pow7_s_eq] using h
+private def ld_7_e_0 : ScaledIPoly := ⟨[1674615461, -3616923026, 1850000000], 1, 100000000⟩
+private theorem ld_7_e_0_eq : ld_7_e_0.toRealPoly = lowerDiag schedN10P2 7 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000 58461513 ld_7_e_0 lg_7_e_0 ScaledIPoly.one mu_s lsh_7_e_0 rfl
+  rw [lg_7_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_e_0_eq] at h; exact h
+private def lg_7_e_1 : ScaledIPoly := ⟨[9, -10, 9], 3, 2⟩
+private theorem lg_7_e_1_eq : lg_7_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 7 lg_7_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 42) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_e_1 : ScaledIPoly := ⟨[1], 4071530331, 1000000000⟩
+private theorem lsh_7_e_1_eq : lsh_7_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_e_1 t1Pow2_s t2Pow5_s rfl
+  simpa [t1Pow2_s_eq, t2Pow5_s_eq] using h
+private def ld_7_e_1 : ScaledIPoly := ⟨[32785409007, -58143060662, 45000000000], 3, 10000000000⟩
+private theorem ld_7_e_1_eq : ld_7_e_1.toRealPoly = lowerDiag schedN10P2 7 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000000 4071530331 ld_7_e_1 lg_7_e_1 ScaledIPoly.one mu_s lsh_7_e_1 rfl
+  rw [lg_7_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_e_1_eq] at h; exact h
+private def lg_7_e_2 : ScaledIPoly := ⟨[5, 2, 5], 5, 2⟩
+private theorem lg_7_e_2_eq : lg_7_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 2 lg_7_e_2 (ScaledIPoly.ofNat 30) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_e_2 : ScaledIPoly := ⟨[1], 850680647091, 100000000000⟩
+private theorem lsh_7_e_2_eq : lsh_7_e_2.toRealPoly = schedN10P2.t1 ^ 4 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_e_2 t1Pow4_s t2Pow3_s rfl
+  simpa [t1Pow4_s_eq, t2Pow3_s_eq] using h
+private def ld_7_e_2 : ScaledIPoly := ⟨[4843874176181, -104083882546, 12500000000000], 1, 1000000000000⟩
+private theorem ld_7_e_2_eq : ld_7_e_2.toRealPoly = lowerDiag schedN10P2 7 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 2500000000000 2552041941273 ld_7_e_2 lg_7_e_2 ScaledIPoly.one mu_s lsh_7_e_2 rfl
+  rw [lg_7_e_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_e_2_eq] at h; exact h
+private def lg_7_e_3 : ScaledIPoly := ⟨[31, 50, 31], 1, 2⟩
+private theorem lg_7_e_3_eq : lg_7_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 28 3 lg_7_e_3 (ScaledIPoly.ofNat 56) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_e_3 : ScaledIPoly := ⟨[1], 177736011893451, 10000000000000⟩
+private theorem lsh_7_e_3_eq : lsh_7_e_3.toRealPoly = schedN10P2.t1 ^ 6 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_e_3 t1Pow6_s t2Pow1_s rfl
+  simpa [t1Pow6_s_eq, t2Pow1_s_eq] using h
+private def ld_7_e_3 : ScaledIPoly := ⟨[-49624107041059, 1433583928639294, 1550000000000000], 1, 100000000000000⟩
+private theorem ld_7_e_3_eq : ld_7_e_3.toRealPoly = lowerDiag schedN10P2 7 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000000000 533208035680353 ld_7_e_3 lg_7_e_3 ScaledIPoly.one mu_s lsh_7_e_3 rfl
+  rw [lg_7_e_3_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_e_3_eq] at h; exact h
+private def le2_7_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 21, 4⟩
+private theorem le2_7_e_0_eq : le2_7_e_0.toRealPoly = lowerOffSq 7 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_e_0 (ScaledIPoly.ofNat 84) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_7_e_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 1⟩
+private theorem le2_7_e_1_eq : le2_7_e_1.toRealPoly = lowerOffSq 7 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_e_1 (ScaledIPoly.ofNat 240) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_7_e_2 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 45, 4⟩
+private theorem le2_7_e_2_eq : le2_7_e_2.toRealPoly = lowerOffSq 7 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_e_2 (ScaledIPoly.ofNat 180) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_7_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 7 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_7_e_1_eq : ld_7_e_0.toRealPoly = lowerMinor schedN10P2 7 0 1 := ld_7_e_0_eq
+private def lm_7_e_2 : ScaledIPoly := ⟨[53152952818330857227, -215949569088692190364, 349809677318452603212, -270326198394700000000, 81500000000000000000], 3, 1000000000000000000⟩
+private theorem lm_7_e_2_eq : lm_7_e_2.toRealPoly = lowerMinor schedN10P2 7 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 1750000000000000000 lm_7_e_2 ld_7_e_1 ld_7_e_0 le2_7_e_0 ScaledIPoly.one rfl
+  rw [ld_7_e_1_eq, lm_7_e_1_eq, le2_7_e_0_eq, lm_7_e_0_eq] at h; exact h
+private def lm_7_e_3 : ScaledIPoly := ⟨[57911814164826647735308718370029, -290239585154749018380497163259942, 818761462818361170036438474493372, -1468965852375129795905942150112584, 1632267513024076562899635400000000, -1068904721687083000000000000000000, 308750000000000000000000000000000], 9, 1000000000000000000000000000000⟩
+private theorem lm_7_e_3_eq : lm_7_e_3.toRealPoly = lowerMinor schedN10P2 7 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 50000000000000000000000 lm_7_e_3 ld_7_e_2 lm_7_e_2 le2_7_e_1 ld_7_e_0 rfl
+  rw [ld_7_e_2_eq, lm_7_e_2_eq, le2_7_e_1_eq, lm_7_e_1_eq] at h; exact h
+private def lm_7_e_4 : ScaledIPoly := ⟨[-22806179371931345841586884847791225356658020711, 178405414714572295783772461599341046743645278104, -458263713629966693438891435419743531144304721896, 736198183775157740075339243661999849041942345824, -705942987420432504198409755325014523752626275696, -5624715332177760904467003075294486592400000000, 912274942886712370891688830598000000000000000000, -1112810956249584127500000000000000000000000000000, 448000000000000000000000000000000000000000000000], 9, 100000000000000000000000000000000000000000000⟩
+private theorem lm_7_e_4_eq : lm_7_e_4.toRealPoly = lowerMinor schedN10P2 7 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 375000000000000000000000000 lm_7_e_4 ld_7_e_3 lm_7_e_3 le2_7_e_2 lm_7_e_2 rfl
+  rw [ld_7_e_3_eq, lm_7_e_3_eq, le2_7_e_2_eq, lm_7_e_2_eq] at h; exact h
+theorem lower_7_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 0 1).eval r := by
+  intro r hr
+  rw [← lm_7_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_7_e_0
+    [(5, 7, 10, 40, [821634870, 759808227, 123173357])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 0 2).eval r := by
+  intro r hr
+  rw [← lm_7_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_e_2
+    [(5, 7, 10, 1600, [24584767526627580300, 63170894398679587260, 58646672967873930783, 20753422926484420986, 1507876830662497163])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 0 3).eval r := by
+  intro r hr
+  rw [← lm_7_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_e_3
+    [(5, 7, 10, 64000, [114051898538041374955534360927000, 580527467375403401846651161340100, 1202506469233226116479601861123310, 1272686970121612425299249130868167, 700463745869053197726123310360641, 173853239048969410972857031471521, 10354312905664548957497791268837])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 0 4).eval r := by
+  intro r hr
+  rw [← lm_7_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_e_4
+    [(5, 7, 10, 2560000, [268305619873252517906936600737140074952327690000, 2106593202079085851196225606988414454652677596000, 7079007176312533930862170556290293691011645013400, 13242157968061749205884586576583257353523894265160, 14962080772666213350283443472289660147360972042569, 10301551358844896703981817639426262977842075566676, 4094924955166658399696216654212272668465716091214, 797404280984232037149008291108091788349370755276, 43433085951305599462870830576659992577357345929])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_7_e_0 : ScaledIPoly := ⟨[37, 0, -70, 0, 37], 1, 2⟩
+private theorem ug2_7_e_0_eq : ug2_7_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((72 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 36 ug2_7_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 72) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_e_0 : ScaledIPoly := ⟨[1], 50064359727589857574749, 1000000000000000000000⟩
+private theorem udw_7_e_0_eq : udw_7_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_e_0 detDPow0_s w2Pow7_s rfl
+  simpa [detDPow0_s_eq, w2Pow7_s_eq] using h
+private def ud_7_e_0 : ScaledIPoly := ⟨[2205213137934778463554669, 5406950850579704618072892, 5302316950193234872690964, 0, -1850000000000000000000000], 1, 100000000000000000000000⟩
+private theorem ud_7_e_0_eq : ud_7_e_0.toRealPoly = upperDiag schedN10P2 7 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 450579237548308718172741 50000000000000000000000 ud_7_e_0 mu2_s udw_7_e_0 quadPow0_s ug2_7_e_0 rfl
+  rw [mu2_s_eq, udw_7_e_0_eq, quadPow0_s_eq, ug2_7_e_0_eq] at h; exact h
+private def ug2_7_e_1 : ScaledIPoly := ⟨[9, 0, -10, 0, 9], 3, 2⟩
+private theorem ug2_7_e_1_eq : ug2_7_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 7 ug2_7_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 42) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 801946003499803701, 4000000000000000000000000000⟩
+private theorem udw_7_e_1_eq : udw_7_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_e_1 detDPow2_s w2Pow5_s rfl
+  simpa [detDPow2_s_eq, w2Pow5_s_eq] using h
+private def ud_7_e_1 : ScaledIPoly := ⟨[5833579151360948839483959927, 9776311585305683381928685836, -12957725883687813116929308934, 11742487844964584518342624672, 12634305721113154297703785551, 2115215446329154717511978836, -16445543154950689404673795588, 21039700500000000000000000000, -6935950125000000000000000000], 147, 400000000000000000000000000000⟩
+private theorem ud_7_e_1_eq : ud_7_e_1.toRealPoly = upperDiag schedN10P2 7 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 49098734908151247 125000000000000000000 ud_7_e_1 mu2_s udw_7_e_1 quadPow2_s ug2_7_e_1 rfl
+  rw [mu2_s_eq, udw_7_e_1_eq, quadPow2_s_eq, ug2_7_e_1_eq] at h; exact h
+private def ug2_7_e_2 : ScaledIPoly := ⟨[5, 0, 2, 0, 5], 5, 2⟩
+private theorem ug2_7_e_2_eq : ug2_7_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 2 ug2_7_e_2 (ScaledIPoly.ofNat 30) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_e_2 : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 12845812790349, 16000000000000000000000000000000000⟩
+private theorem udw_7_e_2_eq : udw_7_e_2.toRealPoly = (detDPoly schedN10P2) ^ 4 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_e_2 detDPow4_s w2Pow3_s rfl
+  simpa [detDPow4_s_eq, w2Pow3_s_eq] using h
+private def ud_7_e_2 : ScaledIPoly := ⟨[64932396739034666632437318458269, 680671996943755018266411565022092, -3270736035834507891497315410875160, 8261853363916194153366855262950368, -13127437276887971032630266604582530, 16106582999620590968669326285998552, -16543483556332011798414829117613940, 16037162863199006369092454023234368, -13911024990947051232992657045272275, 10039801195500875825994284635164092, -5244567116202341884274472302907436, 1801608806332562500000000000000000, -296959284793132812500000000000000], 2401, 1600000000000000000000000000000000000⟩
+private theorem ud_7_e_2_eq : ud_7_e_2.toRealPoly = upperDiag schedN10P2 7 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 1562500000000000000 ud_7_e_2 mu2_s udw_7_e_2 quadPow4_s ug2_7_e_2 rfl
+  rw [mu2_s_eq, udw_7_e_2_eq, quadPow4_s_eq, ug2_7_e_2_eq] at h; exact h
+private def ug2_7_e_3 : ScaledIPoly := ⟨[31, 0, 50, 0, 31], 1, 2⟩
+private theorem ug2_7_e_3_eq : ug2_7_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 28 3 ug2_7_e_3 (ScaledIPoly.ofNat 56) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_e_3 : ScaledIPoly := ⟨[24131606214445647860816356977649, -160382419870704634621133341451400, 588925714384755612576524035215894, -1457867135286914853116091887257000, 2683465840325271936215742428064735, -3813143019801937798392548954514000, 4281919549024583860769069499652980, -3813143019801937798392548954514000, 2683465840325271936215742428064735, -1457867135286914853116091887257000, 588925714384755612576524035215894, -160382419870704634621133341451400, 24131606214445647860816356977649], 205768101, 64000000000000000000000000000000000000000⟩
+private theorem udw_7_e_3_eq : udw_7_e_3.toRealPoly = (detDPoly schedN10P2) ^ 6 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_e_3 detDPow6_s w2Pow1_s rfl
+  simpa [detDPow6_s_eq, w2Pow1_s_eq] using h
+private def ud_7_e_3 : ScaledIPoly := ⟨[-2256902896352903426986476273333443819, 33486641465727754775824608952143688308, -184394936266386271418330594487696670078, 632216766733234392644462991773042766848, -1553646973043765208852354180372912751469, 2959840728566792641924804016295710309620, -4560784527803105806461846543929052489840, 5851095766052948299394825480719387336160, -6351661979067512036977761463598405312565, 5882830227392676656976468819774172494620, -4639074498984883920375875738982080782374, 3081681796529294503598277454120672514848, -1685307711791613077705358492303437742803, 732066257241690143115487158591076125308, -237532497243343074453579058899259308364, 51649591145331542342240625000000000000, -5675603417147203913780468750000000000], 117649, 6400000000000000000000000000000000000000000⟩
+private theorem ud_7_e_3_eq : ud_7_e_3.toRealPoly = upperDiag schedN10P2 7 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 15741 781250000000000 ud_7_e_3 mu2_s udw_7_e_3 quadPow6_s ug2_7_e_3 rfl
+  rw [mu2_s_eq, udw_7_e_3_eq, quadPow6_s_eq, ug2_7_e_3_eq] at h; exact h
+private def uc2e_7_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 21, 4⟩
+private theorem uc2e_7_e_0_eq : uc2e_7_e_0.toRealPoly = Polynomial.C ((84 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_e_0 (ScaledIPoly.ofNat 84) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 1029, 6400000000⟩
+private theorem ue2_7_e_0_eq : ue2_7_e_0.toRealPoly = upperOffSq schedN10P2 7 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_e_0 quadPow2_s uc2e_7_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_7_e_0_eq] at h; exact h
+private def uc2e_7_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 1⟩
+private theorem uc2e_7_e_1_eq : uc2e_7_e_1.toRealPoly = Polynomial.C ((240 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_e_1 (ScaledIPoly.ofNat 240) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_e_1 : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 53994652468278413304517, -77406167405729244456192, 74278055151251959727448, -27638865191523391912288, -54228999964212233337086, 134193940263453909362888, -167541212393826930362004, 134193940263453909362888, -54228999964212233337086, -27638865191523391912288, 74278055151251959727448, -77406167405729244456192, 53994652468278413304517, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 352947, 819200000000000000000000000⟩
+private theorem ue2_7_e_1_eq : ue2_7_e_1.toRealPoly = upperOffSq schedN10P2 7 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_e_1 quadPow6_s uc2e_7_e_1 rfl
+  rw [quadPow6_s_eq, uc2e_7_e_1_eq] at h; exact h
+private def uc2e_7_e_2 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 45, 4⟩
+private theorem uc2e_7_e_2_eq : uc2e_7_e_2.toRealPoly = Polynomial.C ((180 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_e_2 (ScaledIPoly.ofNat 180) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_e_2 : ScaledIPoly := ⟨[8907733092552805991535349362725449, -135104803973233456963842632702472980, 1011196184302244691073726871157987310, -4945517247644417083078594047154303860, 17659201040420477087067175480353973507, -48717715766485932293609156940548255336, 107033531015406026562663052294773980620, -189601152975367003856818195997714294760, 268967437281220655090990051264109423169, -292882417816566669244813331506603196428, 207335940185645551500358341905066812274, 3315693932209024759949000851084375060, -286635546054733684984048762093826122125, 532966214677828231175334120273638148304, -630761334770707645508190242141997560408, 532966214677828231175334120273638148304, -286635546054733684984048762093826122125, 3315693932209024759949000851084375060, 207335940185645551500358341905066812274, -292882417816566669244813331506603196428, 268967437281220655090990051264109423169, -189601152975367003856818195997714294760, 107033531015406026562663052294773980620, -48717715766485932293609156940548255336, 17659201040420477087067175480353973507, -4945517247644417083078594047154303860, 1011196184302244691073726871157987310, -135104803973233456963842632702472980, 8907733092552805991535349362725449], 2542277241, 8388608000000000000000000000000000000000000000⟩
+private theorem ue2_7_e_2_eq : ue2_7_e_2.toRealPoly = upperOffSq schedN10P2 7 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_e_2 quadPow10_s uc2e_7_e_2 rfl
+  rw [quadPow10_s_eq, uc2e_7_e_2_eq] at h; exact h
+private theorem um_7_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 7 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_7_e_1_eq : ud_7_e_0.toRealPoly = upperMinor schedN10P2 7 0 1 := ud_7_e_0_eq
+private def um_7_e_2 : ScaledIPoly := ⟨[12594553992013579965748670360502636904562380769749163, 53918937077835188435927478437597067088573460004967168, 54057016137289908184826239019117319988617354347844494, 8488214683507690275810331736657123983133601493362344, 12124031980833106060736025611849686230672725568106667, 115517365712042658731538841766561159191246915009232584, 68453741119722219841546224006217935684710049991774504, -54667700537895797324900778258124013888964991755562592, -11837838241231837116638709296416486846012369230666832, 70961881159482984051990598243170500000000000000000000, -7512309439323610790748729004370500000000000000000000, -38105235350000000000000000000000000000000000000000000, 12561776337500000000000000000000000000000000000000000], 147, 40000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_e_2_eq : um_7_e_2.toRealPoly = upperMinor schedN10P2 7 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 43750000000000000000000000000000000000000000 um_7_e_2 ud_7_e_1 ud_7_e_0 ue2_7_e_0 ScaledIPoly.one rfl
+  rw [ud_7_e_1_eq, um_7_e_1_eq, ue2_7_e_0_eq, um_7_e_0_eq] at h; exact h
+private def um_7_e_3 : ScaledIPoly := ⟨[138018458625576777684323485256807760909660113335492884735793516938797284479004392949, 4919353496586436705500051822663615148621026285140264365028234037007122213075705540396, -3099481751644111068383633537854481692738606664761463057571033564256288547989470798246, -6557902405311553661649712367156020127723284493676006169357816381981150404878172540304, 30669894887186259075128428972956923583474715120945851382875502783022489666513865103155, -18751889495445261488079931254677999717463751775090186978340174606416611228229704513284, 17690057758398424272103169236302781661643368821223608097415183869782038000039224729624, -49979931935823829509430470934516003017036375112359456830738912986215452343118606602144, 148603514280041655667607915298235411769850008866353053658671214942417909873399555693339, -158963113881697710387921090585809100583467146353683556296444122812011475299866699849820, 103156780687038222454332984536376926193907580057906897611366678017796262060032125271554, -62887767398997654386235346636050680675279932597496352711316340479864533526693574470704, 149799905389060544398330827316235826371598159326809069675813210589236792688978686425389, -194176185144944393692753759571769560879979110519709456833324481537018196944644401112844, 106409122983188923273789453146179280137554054308329317305018428234884086189613501299180, 36158258070039109894576229967733136213652773493906604967889209538020703519192779823456, -69042465415970145635813127250628002786373134756546984623618507037356917790246847325136, 27046041960183909400062684998649685864885953021283103197429240817958962212167526145856, -25749479610736413277804969504851914122685341105043471122781326709269279113571116212416, 80823865398110624799919035052663280704688225766300019593034412957250000000000000000000, -113078239441974703783028723292622344799049286240679049686774505749125000000000000000000, 86717850310892496340803594208781191357174478775781250000000000000000000000000000000000, -39850674416687920043890165773877253429849818544531250000000000000000000000000000000000, 10288265332981363676236640625000000000000000000000000000000000000000000000000000000000, -1130543583899483360244980468750000000000000000000000000000000000000000000000000000000], 1058841, 64000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_e_3_eq : um_7_e_3.toRealPoly = upperMinor schedN10P2 7 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 781250000000000000000000000000000000000 um_7_e_3 ud_7_e_2 um_7_e_2 ue2_7_e_1 ud_7_e_0 rfl
+  rw [ud_7_e_2_eq, um_7_e_2_eq, ue2_7_e_1_eq, um_7_e_1_eq] at h; exact h
+private def um_7_e_4 : ScaledIPoly := ⟨[-722342374429707142948691225206265080691662307852768470820886408753515557441654378285273377551760099384465649179691232231, -2008233709937007417062521567744771322733608884133937501148317794806332531783751000478313911781711944649138133421692072032, 124552915891586811636565762398158664102028925391686241816289307729662478311948653463966073528294371966628328509950729151420, -853935685584595208746217525075365507719806322689852819136730518429931871956025991219030271197731395625783500317378611242928, 3144036861374519148495939823452227920301338175375673617979987097131066965264248659039580726668020232921950871253473807968338, -7205492189533132504400173066142425225299127514399846496713362912527716585302181016538111876720958901261549805848963391893904, 9628158648329453933756427805399312168277705380180281338982643866904227626551630082384242492460076959195654657372286788979324, -527707882995208834636917446370986514591587584768437034782575437951090689258183450109450705935654472967923758428217188555024, -35757513091499337198363383718731652914682743687703143932980387806888547506169956106512711190736258666820457385032490503826857, 117718916819300634578362760433191596793804064776022868179485241756405648417125238480026128855694937633180548673864670855755312, -266369568509066115211260863426619929546167552141734896018200167544405082505908510192034883453553332934841415902169959507359832, 509802291577367662982164002052314306785960734739897411828477095988261128210522007829857119881887308509509373958665892735742304, -880886481532637631990915250838424432334223067130876188115930814829223138833350637314499419830840502197203849610925246337125156, 1399154238641314900886604701730780872352715825388937157670157760837979659287407213491414775335117166660995446526422054505095264, -2044602377936483280697553942760134589744137059346031672759276862518041996393445631416594672028963198466564249828073100775553064, 2750263397176274152944145381625099638051730339179425083770714884436725870730982008067438230889303441615374876281867612683349472, -3420468167925073867504849917533546350264581229946362372613647708793474990196900503971783801922972287520724782155669035293751977, 3957569678332624687715820166240012162249208654880516567483401651410368597463490508523227269952086846659331006376680567025347072, -4273451686563603419318853463074357758110900256546773615600608726336547147063488114025365050139370079146136755531665887214544724, 4293592686681974634207632717191483264919025827457365337339653361788942613229246235845090749450285769212828260507167755801612304, -3969056700482825922036266776824372671787907876716789412542319368698901013091230434111389936153112123936279705290306372140994926, 3298454040682064189110072289092514409692243454221470286197846794346940302555129000545961345774249287706388421840990337566904624, -2340162816787318685063846061148772585555578742583970438452923946198089536348467714247520471741312428053606596751160608464999252, 1206921921031952367477623965717309696033590287130075304930584859373822129308181754999446511074191186479167664790739147704838192, -46285269069851665876823488741935810921656018881524843479472927031463034466842340268094774911192953093884039886546291436093927, -986151250707466231882252622070305060056980514776944905648716267880139541138741853725899879797507190397935624666264541775676624, 1759388570891327596154210835941259378200438471586262846345917508204838423561983436754964486752129116820538388390362100307018224, -2196191925460533338769079461485171949855375551311981512423816276698829723893823858602950411987718271133964868974141668538675904, 2286674528148689883297102832125605372687653698601782171019457720339752092418066784757202865255491408081425563413322603844704608, -2082886194046213556008851296667189411341053357542609352953222750152033713674415282551506663437156286104327830601496341612555008, 1681901140318754134667040685818467131476979988781516847385156952184270607799971104715940350961557603586809366570205359856403200, -1202201206280764867338657235393875726573116873426307240473240083302339872017647210806042724312556326496503391249338783106163712, 753809588120158191943719543804704686846591035912914553752286680894025427864004980253265859227220007136697441492932679469447424, -409047720395290773283942044575683969340955807182777205644031074499253298359316655675630924193991165866607561150000000000000000, 188837525273081937930436091738236218464539624587885128474567529718102542678505021330002579492758101529671717050000000000000000, -72591183882999901149241659150356533144790573153959135655766783415720964900711215885648663984375000000000000000000000000000000, 22584385455406307384850890885489742473060319459420896246201186071851913059536060749874835039062500000000000000000000000000000, -5459294480257501507673595587220814455756192974916025074138269925561688232421875000000000000000000000000000000000000000000000, 960976297165723761160067522294862160841319383094905693938180840860638427734375000000000000000000000000000000000000000000000, -109326021234062394122963750023522097901347625000000000000000000000000000000000000000000000000000000000000000000000000000000, 6006738155518165263925451215002774143411359375000000000000000000000000000000000000000000000000000000000000000000000000000], 124571584809, 409600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_e_4_eq : um_7_e_4.toRealPoly = upperMinor schedN10P2 7 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 3662109375000000000000000000000000 um_7_e_4 ud_7_e_3 um_7_e_3 ue2_7_e_2 um_7_e_2 rfl
+  rw [ud_7_e_3_eq, um_7_e_3_eq, ue2_7_e_2_eq, um_7_e_2_eq] at h; exact h
+theorem upper_7_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 0 1).eval r := by
+  intro r hr
+  rw [← um_7_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_7_e_0
+    [(5, 7, 10, 1600, [38241517504830871817274100, 165196404770289661632551220, 266771938519432062712181801, 190735732747318627795806342, 50900181493345354898901661])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 0 2).eval r := by
+  intro r hr
+  rw [← um_7_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_e_2
+    [(5, 7, 10, 2560000, [23128496784898333064937327050937530804401847931106718750000, 290403800344003966865341309417614416956224038807698462500000, 1672146118460588404728442918184106934725831720825247035125000, 5838831753788600952421961513767397232380563302733511580225000, 13771211269855252066823209103642524921043778919054311665641875, 23113828243777944081343053964284386808592765485987955925118000, 28309891120924309622215379572839213238872319446671997566443700, 25496019032200955859453740788296280461442029712073646174129600, 16757692120823944475740274698894053885391595541815787503374418, 7839552263364031389620368366006266252884830648417538786490672, 2477901173070321910776096721328961711227521219481409680846508, 475133614723149175007324793870695078559178963095373059766872, 41798408299469453503450393702842028750143455335863818048643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 0 3).eval r := by
+  intro r hr
+  rw [← um_7_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_e_3
+    [(5, 7, 10, 4096000000, [629770203780564291310717996588745841743018328944403069147323257851510684364084400177001953125000000, 15588813512281987729227894458266561641202839063518369322212824945752621580103400857391357421875000000, 185016966465543877333320041292034835491900963080899391594587116512607973842754931985862731933593750000, 1401214128008950223788245509157108977279345558259672585287599033394142117919221787453828125000000000000, 7602488615192220561652154100072511671275010615012131860897679151010071706302536898993684823608398437500, 31449764915632976973519709202596447123610061114620322944217217816531552961466294472408182715795898437500, 103071819369820880682772721844248508824536636636298879468264933202608549983739187340695198923371337890625, 274512238926104763076357948669458092307780823732158085195743354583979525511988644989567098559584277343750, 604648965866996011410965281445900748578557075670762170495733752782763635847916991277722089819498408203125, 1115081881409774927103171767738342974850770151732719493827234113124409451332942531898329028918406875000000, 1736500590859169093638167257095956194349035086292581104536297057806696640862555742688811124937093414062500, 2296389231317236684416737897335740259120934453175057510572219303794078732141171347686022216616299148125000, 2587070078463938473220901347767399349160687281215111251609489432685162509696852845948218335133803103187500, 2485529016680082097147290624807680993971323942199698150866998773994128838806975798819813638304447406275000, 2034393367048363837427503550497942581455056609052572845215892268134273689661060789405285265206959240418750, 1414099844357670829708246384265763714606312841754896623578136318693159060521271113600028381473147986882500, 830099148831465499518463714600562303234915016747423038502726292046007205401835667641824385840319719538550, 408032840892811762877670981497117596079777599737257426959969682314038661617737331107855586052680287454240, 165900218569696573980973452521563250719089084906776105804197895832781857600798869962463610320120858373156, 54824967616269140357995563238284643962404751428598467351103777751160100326928789060926633133222519138696, 14357031243941390785047584718437436759259450520768342672122962280496344456105335694716649621764784241040, 2867271571534419382286499704624598247393232699573690467439006270920069885208542509363732097081295858220, 410348292556885107367227865555669858512591262683942418077522012733993482365072149130422996073065663305, 37485733688666938919743829650301806589510038980436701387811636855320981963014192776850591144451485286, 1642464517309418271039769428167139716865669483743040695641463296250643092575501155760587732972234141])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 0 4).eval r := by
+  intro r hr
+  rw [← um_7_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_e_4
+    [(5, 7, 10, 6553600000000, [2258350836778772763576217180343798758511928016618579660589276821696195415617190700844596284551920119790907082483913109172135591506958007812500000000, 92529324148376849245564564384016558941303928188283310653887031824575696090120530029649657188063261555184406099590821657329797744750976562500000000000, 1849038473486692584366601761248637576660379365484634021592226424104412938905309245911926866126987250372192977597753951963968575000762939453125000000000, 24013162521188214998407383566073105515256894001815792412823801055049276389843590829770166140215806532012175668430024339730385690927505493164062500000000, 227848557511907891585144526842841892977160793998208713945755028549231007085828193861220835957139701595996393028255551966779523063451051712036132812500000, 1683654302500345988514144774776857036231669584555151430320290332584355880535718826041395442046396289137095835030435517628422490805387496948242187500000000, 10084804817117212177359799050636907618787449849608143050035228383416184883196690386921228942410565414872174691234169344919911599813401699066162109375000000, 50323903444282896168218338967038678263963492256323412771298712019226143312150473386412085017713405557312902841981381683647703147511437535285949707031250000, 213381508047899078329532944869552128664522292004221106773747153411402834475152295353791451169470341366038659125500070052105729260792295075953006744384765625, 780296351736971035440003839904709916626376551355097533757463004684790006083502150513040284181458007615406580143815807798648485697561820626258850097656250000, 2489187152084651802070510715785923816641107685731351336509682425615382270529128640170186903738851563102422220775949017217270077469760684708595275878906250000, 6989842097726511792681607915825622159893439071866295494523685162263432521529794067743200162196894828150538822445692321997497515800673239473228454589843750000, 17402603333211460290091035736659886586116173053205002674975607868220573686953372411164739439952143183558149011893075340379014853841803820000704193115234375000, 38637734042188127845931402777410373640826345979097546489773079184215141057995864252621072752117479627800013446540398730466810704980383101539162902832031250000, 76857534560804539807956710619300396529533363927618767700081666500542552226094023848719352568474649882049081178442511977903680405742442916990793395996093750000, 137488860082672887259610004391108586592130263238603857922227825766889309871185192692249060372441977622565258530402008343314364007347981757861546813964843750000, 221845127211527451208697140352949344749313011743104712095672822441135140412694676381909294513861734697726311747504681072733317388018577770534116889038085937500, 323624464045089875942935112567595301132973734145772225410714490725609401755026774786671020389224945863301329857085412138710239342340083762721392887207031250000, 427558830176824513631591403389372326063674562019641100096850964275187579990908057990878174124532198487208198425694811208425314051395026738139203428222656250000, 512197504200171243587650008545194398413732801399159406438751461200501305056977435609881163078670376890899314969006969962373925785126313242437273258105468750000, 556769818868741072200915317957157890913715756745134869955972925626807908220925355519707421600971353778165075046690790428828100782563094623751253766181640625000, 549306584669428104817749565375686041195230350882299572552555226133318307943969599946961997727855884633554322413770831856143423702211948565189988575441406250000, 491763874316423522458405062957908332714594673542714433528676978963217734384538524618419878015817867663498965169084502560549266997156906820605723487684843750000, 399206479103320811853586718959299792339815542018225919129149774932423008768817252009343070400644544941604946876660611432229729981195309773610690198392281250000, 293507899472839828443962485673821180776416741240953462070400650956922834463959610396462448709736040101862647850467776238594970530458822947742582866610796093750, 195108113161663049556803045933649089096961487237305147734913186719752688888513679077639748074592660125675564135034012093678753192523477814367618188522268750000, 116993720018609130474232088195406123853859125182348436297086522257029955345941272062432323736716395862359799276224527284561220400431610934224333067477500750000, 63094651318504948451356196038512348242865475859554638439764701151706107745859013338816673765135213193684684499569261630957026266162429135333002255818589650000, 30488959739321591683131332665362836513064139012866045173274934138498983249036328201607337273244656394282015627060712307545828196420702999925887002528879745000, 13139903195949548410093554282731635621393717773740092133194398574411123257412398679796166824249611221828658768989521431866851211861555921514846042576727574000, 5021505872279587622516809516970350619216518443852188815770291708957318638807236957782380222408568647026032108335052060512228996354866086515805087113971410000, 1689464908742049981859017832480369103355036559073164641165323167012656980027585172198384037368211819954508972551016731877102919220276525225293493933522122960, 495938148254465882530345280058378013286623051976680198172319327955816581645797365194029424889056612069759649799179384065787610125773101713977727823809333404, 125574263392989451383288977712002769546148249848214214381870410596645505140951396686460865832329549769197528362825493819170300436482231177332860705609410672, 27022804017786838969931842642418419797302235774514318132759254362491251457611414427773796139730855260076909328836986393004219306967107930848838523971226032, 4845516786804268384920176311556975897055991841100224998413070770265628847562427554238741275097481518654254758997549799194728761287079808650893786132281744, 704453200337505128520783206158569285347514166778697995173649780277517276863525537869797237066623549479702363201183707303935960513825893339334399613216440, 79776538461625382064833790159359603075627647034689032941162018546417621854363080429919102531694289629058266049153072635653707401659802322682374292277424, 6602372039462337717973837240294218589576874352909542476007570016290892463173559384656976057036989395181870661517461249903610524088740567481728611575952, 355203306067494926200870973197741877730690825495319217806866038409286257497218950630164385310505430516827013597401692449920258602545302438896950094752, 9322988692683770105709107012132063813522828789160038890950673303236871482944886006913488171704616368721608878259087918265455523008254207452999357849])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_7_o_0 : ScaledIPoly := ⟨[31, -50, 31], 1, 2⟩
+private theorem lg_7_o_0_eq : lg_7_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 28 lg_7_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 56) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_o_0 : ScaledIPoly := ⟨[1], 281678199, 100000000⟩
+private theorem lsh_7_o_0_eq : lsh_7_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_o_0 t1Pow1_s t2Pow6_s rfl
+  simpa [t1Pow1_s_eq, t2Pow6_s_eq] using h
+private def ld_7_o_0 : ScaledIPoly := ⟨[12964896209, -26690069194, 15500000000], 1, 1000000000⟩
+private theorem ld_7_o_0_eq : ld_7_o_0.toRealPoly = lowerDiag schedN10P2 7 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000000 845034597 ld_7_o_0 lg_7_o_0 ScaledIPoly.one mu_s lsh_7_o_0 rfl
+  rw [lg_7_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_o_0_eq] at h; exact h
+private def lg_7_o_1 : ScaledIPoly := ⟨[5, -2, 5], 5, 2⟩
+private theorem lg_7_o_1_eq : lg_7_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 3 lg_7_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 30) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_o_1 : ScaledIPoly := ⟨[1], 58852120239, 10000000000⟩
+private theorem lsh_7_o_1_eq : lsh_7_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_o_1 t1Pow3_s t2Pow4_s rfl
+  simpa [t1Pow3_s_eq, t2Pow4_s_eq] using h
+private def ld_7_o_1 : ScaledIPoly := ⟨[720330917849, -853112721434, 1250000000000], 1, 100000000000⟩
+private theorem ld_7_o_1_eq : ld_7_o_1.toRealPoly = lowerDiag schedN10P2 7 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 250000000000 176556360717 ld_7_o_1 lg_7_o_1 ScaledIPoly.one mu_s lsh_7_o_1 rfl
+  rw [lg_7_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_o_1_eq] at h; exact h
+private def lg_7_o_2 : ScaledIPoly := ⟨[9, 10, 9], 3, 2⟩
+private theorem lg_7_o_2_eq : lg_7_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 7 2 lg_7_o_2 (ScaledIPoly.ofNat 42) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_o_2 : ScaledIPoly := ⟨[1], 12296202080679, 1000000000000⟩
+private theorem lsh_7_o_2_eq : lsh_7_o_2.toRealPoly = schedN10P2.t1 ^ 5 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_o_2 t1Pow5_s t2Pow2_s rfl
+  simpa [t1Pow5_s_eq, t2Pow2_s_eq] using h
+private def ld_7_o_2 : ScaledIPoly := ⟨[8111393757963, 25407595838642, 45000000000000], 3, 10000000000000⟩
+private theorem ld_7_o_2_eq : ld_7_o_2.toRealPoly = lowerDiag schedN10P2 7 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000000000 12296202080679 ld_7_o_2 lg_7_o_2 ScaledIPoly.one mu_s lsh_7_o_2 rfl
+  rw [lg_7_o_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_o_2_eq] at h; exact h
+private def lg_7_o_3 : ScaledIPoly := ⟨[37, 70, 37], 1, 2⟩
+private theorem lg_7_o_3_eq : lg_7_o_3.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 36 1 lg_7_o_3 (ScaledIPoly.ofNat 72) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_7_o_3 : ScaledIPoly := ⟨[1], 2569093262823519, 100000000000000⟩
+private theorem lsh_7_o_3_eq : lsh_7_o_3.toRealPoly = schedN10P2.t1 ^ 7 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_7_o_3 t1Pow7_s t2Pow0_s rfl
+  simpa [t1Pow7_s_eq, t2Pow0_s_eq] using h
+private def ld_7_o_3 : ScaledIPoly := ⟨[-4621839365411671, 19585440423058886, 18500000000000000], 1, 1000000000000000⟩
+private theorem ld_7_o_3_eq : ld_7_o_3.toRealPoly = lowerDiag schedN10P2 7 7 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000000000000 7707279788470557 ld_7_o_3 lg_7_o_3 ScaledIPoly.one mu_s lsh_7_o_3 rfl
+  rw [lg_7_o_3_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_7_o_3_eq] at h; exact h
+private def le2_7_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 45, 4⟩
+private theorem le2_7_o_0_eq : le2_7_o_0.toRealPoly = lowerOffSq 7 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_o_0 (ScaledIPoly.ofNat 180) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_7_o_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 15, 1⟩
+private theorem le2_7_o_1_eq : le2_7_o_1.toRealPoly = lowerOffSq 7 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_o_1 (ScaledIPoly.ofNat 240) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_7_o_2 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 21, 4⟩
+private theorem le2_7_o_2_eq : le2_7_o_2.toRealPoly = lowerOffSq 7 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_7_o_2 (ScaledIPoly.ofNat 84) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_7_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 7 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_7_o_1_eq : ld_7_o_0.toRealPoly = lowerMinor schedN10P2 7 1 1 := ld_7_o_0_eq
+private def lm_7_o_2 : ScaledIPoly := ⟨[8214015586045990534441, -30286199927936679287412, 52390887053264606904196, -46585833674727000000000, 18250000000000000000000], 1, 100000000000000000000⟩
+private theorem lm_7_o_2_eq : lm_7_o_2.toRealPoly = lowerMinor schedN10P2 7 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 1125000000000000000000 lm_7_o_2 ld_7_o_1 ld_7_o_0 le2_7_o_0 ScaledIPoly.one rfl
+  rw [ld_7_o_1_eq, lm_7_o_1_eq, le2_7_o_0_eq, lm_7_o_0_eq] at h; exact h
+private def lm_7_o_3 : ScaledIPoly := ⟨[1802633707464240945308109769503683, 96485441144677597191864145539007366, 77243250422741044249768062859338244, -676529245298544822061688869031258168, 1412164338621069984483419266000000000, -1499223545337498500000000000000000000, 743750000000000000000000000000000000], 3, 1000000000000000000000000000000000⟩
+private theorem lm_7_o_3_eq : lm_7_o_3.toRealPoly = lowerMinor schedN10P2 7 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 5000000000000000000000000 lm_7_o_3 ld_7_o_2 lm_7_o_2 le2_7_o_1 ld_7_o_0 rfl
+  rw [ld_7_o_2_eq, lm_7_o_2_eq, le2_7_o_1_eq, lm_7_o_1_eq] at h; exact h
+private def lm_7_o_4 : ScaledIPoly := ⟨[-50692252062127016501524281773543044486267548561431, 39791221249816233959671729287939589055171203836184, 312234236461009631580644228339219338250274703836184, 2059956110005850070769343555672324084986707535038304, -5659119683997291004819340892549534484497128577493616, 6990248067708196058769044853531634678965892000000000, -2317832238340655263807594338557000000000000000000000, -4117904061595317762500000000000000000000000000000000, 4480000000000000000000000000000000000000000000000000], 9, 1000000000000000000000000000000000000000000000000⟩
+private theorem lm_7_o_4_eq : lm_7_o_4.toRealPoly = lowerMinor schedN10P2 7 1 4 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 17500000000000000000000000000 lm_7_o_4 ld_7_o_3 lm_7_o_3 le2_7_o_2 lm_7_o_2 rfl
+  rw [ld_7_o_3_eq, lm_7_o_3_eq, le2_7_o_2_eq, lm_7_o_2_eq] at h; exact h
+theorem lower_7_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 1 1).eval r := by
+  intro r hr
+  rw [← lm_7_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_7_o_0
+    [(5, 7, 10, 40, [8737154030, 11879273463, 4692119433])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 1 2).eval r := by
+  intro r hr
+  rw [← lm_7_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_o_2
+    [(5, 7, 10, 1600, [9287707350330797604900, 32513719237926537440580, 44286697747088353418389, 27678775497983934934638, 6800589638491321351929])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 1 3).eval r := by
+  intro r hr
+  rw [← lm_7_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_o_3
+    [(5, 7, 10, 64000, [590947505393597558612262402342729000, 3681184076068075151320684381634192700, 9544165351770572166720963159475310370, 13216160200348469438035400576284987209, 10342445869580696541165416034854091407, 4356497329492795537678635484639873167, 777026629164473860536078845886922299])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_7_o_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 7 1 4).eval r := by
+  intro r hr
+  rw [← lm_7_o_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_7_o_4
+    [(5, 7, 10, 2560000, [4633572230059728427282793701673306588431201566490000, 42122452199458440249009367241166398691619561908516000, 166267075292416063454939080787469643221032052216881400, 372903138318179665691732200597156731321018544814658360, 520739633039147809608350041276912176444419848052737449, 464585094663281618977546134511328729667084682977374196, 259210787056333742972471044463831190777376781726176494, 82929895935249867732992861165580762918391175131484796, 11689961498212248188237603285346305566854081269748009])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_7_o_0 : ScaledIPoly := ⟨[31, 0, -50, 0, 31], 1, 2⟩
+private theorem ug2_7_o_0_eq : ug2_7_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 28 ug2_7_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 56) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 200371937160165239007, 2000000000000000000000000⟩
+private theorem udw_7_o_0_eq : udw_7_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_o_0 detDPow1_s w2Pow6_s rfl
+  simpa [detDPow1_s_eq, w2Pow6_s_eq] using h
+private def ud_7_o_0 : ScaledIPoly := ⟨[201711494829586503919410433, 380799912561164632620194944, 105141051805024008853789781, -139264857506455345561831556, 293117608813149557297515748, 291865000000000000000000000, -192432500000000000000000000], 7, 200000000000000000000000000⟩
+private theorem ud_7_o_0_eq : ud_7_o_0.toRealPoly = upperDiag schedN10P2 7 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 257621062063069593009 2500000000000000000000 ud_7_o_0 mu2_s udw_7_o_0 quadPow1_s ug2_7_o_0 rfl
+  rw [mu2_s_eq, udw_7_o_0_eq, quadPow1_s_eq, ug2_7_o_0_eq] at h; exact h
+private def ug2_7_o_1 : ScaledIPoly := ⟨[5, 0, -2, 0, 5], 5, 2⟩
+private theorem ug2_7_o_1_eq : ug2_7_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 2 3 ug2_7_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 30) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 3209618081474343, 8000000000000000000000000000000⟩
+private theorem udw_7_o_1_eq : udw_7_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_o_1 detDPow3_s w2Pow4_s rfl
+  simpa [detDPow3_s_eq, w2Pow4_s_eq] using h
+private def ud_7_o_1 : ScaledIPoly := ⟨[1331440619518688723962944768217, 3475086035386432021731343802856, -12693335654417722246883256872497, 23621308065777185010443584493068, -20412531763515347755506896435993, 17269246867969836465974286097568, -18320060286209582227695812231627, 25224883275199479953334630407356, -21071605370210443900460913436348, 10883661737812500000000000000000, -2391939466718750000000000000000], 343, 800000000000000000000000000000000⟩
+private theorem ud_7_o_1_eq : ud_7_o_1.toRealPoly = upperDiag schedN10P2 7 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 84217384062009 31250000000000000000 ud_7_o_1 mu2_s udw_7_o_1 quadPow3_s ug2_7_o_1 rfl
+  rw [mu2_s_eq, udw_7_o_1_eq, quadPow3_s_eq, ug2_7_o_1_eq] at h; exact h
+private def ug2_7_o_2 : ScaledIPoly := ⟨[9, 0, 10, 0, 9], 3, 2⟩
+private theorem ug2_7_o_2_eq : ug2_7_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 7 2 ug2_7_o_2 (ScaledIPoly.ofNat 42) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_o_2 : ScaledIPoly := ⟨[141956470057270875040833193, -786220706493329306800541500, 2451564176981499569071465965, -5074241787617007496832166000, 7713478570172732808510231930, -8812771236674652810063249000, 7713478570172732808510231930, -5074241787617007496832166000, 2451564176981499569071465965, -786220706493329306800541500, 141956470057270875040833193], 51412629807, 32000000000000000000000000000000000000⟩
+private theorem udw_7_o_2_eq : udw_7_o_2.toRealPoly = (detDPoly schedN10P2) ^ 5 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_o_2 detDPow5_s w2Pow2_s rfl
+  simpa [detDPow5_s_eq, w2Pow2_s_eq] using h
+private def ud_7_o_2 : ScaledIPoly := ⟨[-1547683710279412993313837988054789, 51347851367441632617029808291806448, -265315885182538849918025518250025629, 799539896630459196731863144607454740, -1657834141651291549926248717470412310, 2634424129569860217199026979548954480, -3377211052654001771333872683772988730, 3656658572479584437105064921470199480, -3400106538567449615892645085355926785, 2717897984161281060055387085264322240, -1810974882990801743063301513452737209, 964293563336437752603262257027428948, -381216194058387791984875594661357684, 100651379987784435468750000000000000, -13272298274544277921875000000000000], 50421, 3200000000000000000000000000000000000000⟩
+private theorem ud_7_o_2_eq : ud_7_o_2.toRealPoly = upperDiag schedN10P2 7 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 9177003 15625000000000000 ud_7_o_2 mu2_s udw_7_o_2 quadPow5_s ug2_7_o_2 rfl
+  rw [mu2_s_eq, udw_7_o_2_eq, quadPow5_s_eq, ug2_7_o_2_eq] at h; exact h
+private def ug2_7_o_3 : ScaledIPoly := ⟨[37, 0, 70, 0, 37], 1, 2⟩
+private theorem ug2_7_o_3_eq : ug2_7_o_3.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 36 1 ug2_7_o_3 (ScaledIPoly.ofNat 72) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_7_o_3 : ScaledIPoly := ⟨[4102204135212259016803754971701486457, -31807870151260808445342040132239146900, 134415462762273702564684213485455575199, -385985808648558691427073604134979881400, 830800039134347779943603855262957065597, -1401331447027268034377332681819767203500, 1902081589120454923934156102163503725995, -2102700693811710765307104935634052938000, 1902081589120454923934156102163503725995, -1401331447027268034377332681819767203500, 830800039134347779943603855262957065597, -385985808648558691427073604134979881400, 134415462762273702564684213485455575199, -31807870151260808445342040132239146900, 4102204135212259016803754971701486457], 823543, 128000000000000000000000000000000000000000000⟩
+private theorem udw_7_o_3_eq : udw_7_o_3.toRealPoly = (detDPoly schedN10P2) ^ 7 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_7_o_3 detDPow7_s w2Pow0_s rfl
+  simpa [detDPow7_s_eq, w2Pow0_s_eq] using h
+private def ud_7_o_3 : ScaledIPoly := ⟨[-508726886881243746675872370729679596983, 6795551402197378835351755989357389638456, -40506032359040853036653208823916172761629, 155274949908310123918894107801735222439692, -434965215133247490525727162628551904170679, 953403491576423979795450476579638943870576, -1701000454452061452737628999540574601810913, 2533534426443074344541730069576788495103460, -3199813777190524789628134337298472781362585, 3458610888803106376051577918342181353155960, -3210839704086679653350953665885474201528823, 2556889924742790090975032964762954373365076, -1734524081742173522629928242133539471238589, 989125367055196564739018397244358555492192, -463676522410469296358770961839847606755019, 172465968477120742021315980217183151248956, -47958434866448855632295689781956246487548, 8928950837846580345609655703125000000000, -841005421833436727036976523437500000000], 823543, 12800000000000000000000000000000000000000000000⟩
+private theorem ud_7_o_3_eq : ud_7_o_3.toRealPoly = upperDiag schedN10P2 7 7 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 39062500000000 ud_7_o_3 mu2_s udw_7_o_3 quadPow7_s ug2_7_o_3 rfl
+  rw [mu2_s_eq, udw_7_o_3_eq, quadPow7_s_eq, ug2_7_o_3_eq] at h; exact h
+private def uc2e_7_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 45, 4⟩
+private theorem uc2e_7_o_0_eq : uc2e_7_o_0.toRealPoly = Polynomial.C ((180 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_o_0 (ScaledIPoly.ofNat 180) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 21609, 2048000000000000000⟩
+private theorem ue2_7_o_0_eq : ue2_7_o_0.toRealPoly = upperOffSq schedN10P2 7 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_o_0 quadPow4_s uc2e_7_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_7_o_0_eq] at h; exact h
+private def uc2e_7_o_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 15, 1⟩
+private theorem uc2e_7_o_1_eq : uc2e_7_o_1.toRealPoly = Polynomial.C ((240 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_o_1 (ScaledIPoly.ofNat 240) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_o_1 : ScaledIPoly := ⟨[1444820038858325374777297441, -17531026230657924644096019856, 104621974223996729753687424120, -405018284538365486492640259760, 1131158221967389715576874958938, -2394006187608066497939940843376, 3900952257338009430145312780888, -4788210865650569747036929747920, 3932461642709089927280913241071, -757641980819193950210040521120, -4005574231562006159899000205008, 8362408344846853606323647392032, -10130129369430675936465130994900, 8362408344846853606323647392032, -4005574231562006159899000205008, -757641980819193950210040521120, 3932461642709089927280913241071, -4788210865650569747036929747920, 3900952257338009430145312780888, -2394006187608066497939940843376, 1131158221967389715576874958938, -405018284538365486492640259760, 104621974223996729753687424120, -17531026230657924644096019856, 1444820038858325374777297441], 17294403, 1310720000000000000000000000000000000⟩
+private theorem ue2_7_o_1_eq : ue2_7_o_1.toRealPoly = upperOffSq schedN10P2 7 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_o_1 quadPow8_s uc2e_7_o_1 rfl
+  rw [quadPow8_s_eq, uc2e_7_o_1_eq] at h; exact h
+private def uc2e_7_o_2 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 21, 4⟩
+private theorem uc2e_7_o_2_eq : uc2e_7_o_2.toRealPoly = Polynomial.C ((84 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_7_o_2 (ScaledIPoly.ofNat 84) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_7_o_2 : ScaledIPoly := ⟨[54918748850451796698746982537168220739761, -999552194139999031981382857357916323669464, 8997214513882344616941702865941194167268436, -53150560457504403677198190835306566742887464, 230756748908057374223760474311887448271028864, -781486855270869217805185887766854441979550616, 2137938686118190989725880422145354677616411484, -4823103504174324204488055115942532806811123816, 9061980814542120632389781432216811921459954220, -14164975806640031085233955835162393087233060920, 18092788654166343948055903083865933121436055540, -17821597865833638502301728838884299094861090760, 10803702164823304893406431170271563603342319040, 3051153832314429697701961221779496756987450760, -20239724554798417282398725208877228993219735460, 34594160312256077714836144029669247156963932280, -40192989294044666703633343647565600282588083770, 34594160312256077714836144029669247156963932280, -20239724554798417282398725208877228993219735460, 3051153832314429697701961221779496756987450760, 10803702164823304893406431170271563603342319040, -17821597865833638502301728838884299094861090760, 18092788654166343948055903083865933121436055540, -14164975806640031085233955835162393087233060920, 9061980814542120632389781432216811921459954220, -4823103504174324204488055115942532806811123816, 2137938686118190989725880422145354677616411484, -781486855270869217805185887766854441979550616, 230756748908057374223760474311887448271028864, -53150560457504403677198190835306566742887464, 8997214513882344616941702865941194167268436, -999552194139999031981382857357916323669464, 54918748850451796698746982537168220739761], 290667031221, 67108864000000000000000000000000000000000000000000000000⟩
+private theorem ue2_7_o_2_eq : ue2_7_o_2.toRealPoly = upperOffSq schedN10P2 7 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_7_o_2 quadPow12_s uc2e_7_o_2 rfl
+  rw [quadPow12_s_eq, uc2e_7_o_2_eq] at h; exact h
+private theorem um_7_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 7 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_7_o_1_eq : ud_7_o_0.toRealPoly = upperMinor schedN10P2 7 1 1 := ud_7_o_0_eq
+private def um_7_o_2 : ScaledIPoly := ⟨[241840542008563479029322107999952289336275100452476607961, 1370122062922248704896555950528771464699558757767136891496, -1572886357123425800724362697040283761860353448227580410660, 970455116024720460972605676021349110987238523157558282160, 2463149420901275906222770236020088395616503454738360837446, 1903975837090028341139454691214217698900603886791471137280, -5041852692611548589871959542824849725277165377214807292396, 3763961788096518207033866133433424621755225260997779833840, 6403324273520535136876898791131907547605392725176892612121, -7623211368357570894901769356145687248117363577166501073000, 2007772390711758607957605351417333420047142435267692152280, 2426858112702987449545967652451025239241544594424768839776, 1957853348360566918501027310285595348532859896385674391696, -6621409888675359376601167857333321141875000000000000000000, 6054505883132321743680637259134736498125000000000000000000, -2630348857245541250000000000000000000000000000000000000000, 433560555797973906250000000000000000000000000000000000000], 2401, 160000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_o_2_eq : um_7_o_2.toRealPoly = upperMinor schedN10P2 7 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 703125000000000000000000000000000000000000 um_7_o_2 ud_7_o_1 ud_7_o_0 ue2_7_o_0 ScaledIPoly.one rfl
+  rw [ud_7_o_1_eq, um_7_o_1_eq, ue2_7_o_0_eq, um_7_o_0_eq] at h; exact h
+private def um_7_o_3 : ScaledIPoly := ⟨[-943505186488231498213782965041461269606732030978071108595722977523818962011235763341575229, 16129551143772334942371144400511226081661225286550289095537401619214646153692510646991758184, -19852669277437682647878556185276654599787580678931852439948206007616596577489568050826615521, -166675653109533972335420567871629111519592415745085838396246946180058288151620480828238165764, 986378373377021658991737184681464352459153597098390810190358739268180359918373435386077835056, -2803151787090027128793193189633579633167142941105726975549166372902924102823999054919592889632, 5480174102130208550502216346387320930767554828918587545885713306550579085502875818392975847900, -8345843597206738568373876430120265405365529609294580535970406002168386444063259629180424510448, 11198539185355682110738125483661385640997757090536784137763523008205581121041582143039282692170, -14395326273503883391218810649644935322692624443590524901818978952850965214733619912730367029232, 17742520016426533165074413105665376559482080616061973987452441107334508543910881595535831360242, -18999103259676088289048965448262714490451206558610713534440659562448850229489558200486218549720, 15455966532102023134857968855595447018624657750158592917963885910164693158216920177413217143668, -6294626130749747409962424950052362146462251425342292787074464482847267619370725154092082229440, -6758134815315546655795317190085751632540737280692968888532201895226382747264375436862298553508, 21958793434339006895324200036921881524461866967727340956390858065818645062018906068568327724368, -38302067998322916266939066305692708674100734916392472125758885847102267413440854218705532675925, 54153846105904451469213252933964772754302134393679496704646960385773120248451513662032418372552, -66138832229340943148523491217864256776160259952766743749302737444543220173064376289718455148505, 71351245452581675131514754256708604623989836166885955778783627346531151112126935236523843534268, -69444558785016968517222566621592920102837156691974944602786223752795138709882975698232160837404, 62126898974110638567202714381199192301313629849590157597449250212523241577288981753313060827296, -51137097847704884894574207394313369454469431862568919133167808798849791936449152770053859700336, 37908779249482779331187943432948884002060523954749857314152954117990234932756440809653138777024, -24437370204726963515580160897992904891595522959522603074939321212632557076981421253894175392064, 13187493344240245905534446987782109669709819963353858523550111471762880526747000000000000000000, -5731051403266588231547817303448931480549159461810264146396506454014357046136750000000000000000, 1916652736904335544700047619248159301384665748849382200544921875000000000000000000000000000000, -461897749763373962479984193316394819885666476388042691529296875000000000000000000000000000000, 71136681118782050171771296586489575195312500000000000000000000000000000000000000000000000000, -5211317024191179281775775341483850097656250000000000000000000000000000000000000000000000000], 121060821, 512000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_o_3_eq : um_7_o_3.toRealPoly = upperMinor schedN10P2 7 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 1953125000000000000000000000000000000 um_7_o_3 ud_7_o_2 um_7_o_2 ue2_7_o_1 ud_7_o_0 rfl
+  rw [ud_7_o_2_eq, um_7_o_2_eq, ue2_7_o_1_eq, um_7_o_1_eq] at h; exact h
+private def um_7_o_4 : ScaledIPoly := ⟨[141080474863211986019885647861263522193450434950102388355923742057748613118463333547063954587539475374820288323466569488365311369, -4635288582964711172805401279875375150733731035462548276362087488512416617364872654124416607607217941006301395684859334516515788432, 51616750903045156382088001162459486585244863506350035055379596763260544550291435685365991735466165186339105987528252615516233261696, -284886289809148162173661752018499846424368289828549758169245614029155942166570444978084972317610664542649083422186944292404938432256, 740446809493281124593230521523904476670968389487012303830637064789212424937043371518417405543077232116302733056720473623253966779032, 984899743852278755172654334531170991719969214472801624768247541550740050640398349855673231800950594692666676253739841711488964684992, -19334089461851234110552665226269167412000969480230172128798825733424952076840709750536392782410765887049270737555403927118630017589328, 106219480476703738098565880599892346032350392835854402001897243797276294340857061057155534397023842321434252248841963700901160327254464, -398419121372074758319059616307565374460320567933256307817227943601671885508087457639982416691398496850694184526676913359875303320730884, 1178615690137444639145695920126098773638220460923378864829258010778922372536544370566187746635049120023607843427350861155751451194891648, -2918607828845931875408722785563788765205966891494332998339377488726626449407221322172596378540217239044769651236316647229212618875220144, 6259707500957324723630366847052090621619965021974298932949345366418180223712553859462861739589969821864851078051366830112516355565449664, -11900230790075755828500673028843338291663019654453286676491503370347414804485642527279866467305266558496058308296818363591578737737638392, 20397732145606581593863400232737041467405600829109820456667048742576393521988666557608560066150094075637314208782254913328133983889058752, -31920650458391743929719759778386312860979246552839971402191388037223421503730188259062705229154939505413531037009573326198812981131781584, 45977912028715479626167991993104629116016484024735975475931680188599288944485867486047904624533837751554479339784013443217142485154038976, -61142570001032547765722451273650226411351520602979190828382507513724365370148859811495220300265591695638176710901147571544089011894550154, 74822435858665430749456757494029007948721118759013537596569825469117922255606041920066034209042090015978613505087551431367021121457653472, -83220878392950483327700575407831351259338438937609821301426889086134954684692331487583126675675657409250815225491199317623075859459549872, 81688745958351086779844158425975922886652595027588149032411901896249397494762978423890663445616122891272446843988868997730497810337787584, -65585452134560625001256311307562906305349111869232702579675990574176374381528407182650016588432845099115353216142244339230530772813885496, 31537651822317296948218796295574628802596851463478645180189211751793102269990537220647215873148142197955457421448664213239811289242428224, 21264747293361078338181190784572970901876543062397607284378160983506600822766088540161458428292899680979731162406685002104728798964317328, -90199100408933270486222552545630422003527247030850693765148848701487231552463573541017770793770597654664669092626456926587243712129435328, 169125184833919898133724376019547325133566852080714807169566184427518900126178657711822594152920185642108914184020049417833337787769251836, -249193413184056670062923237562498947572173435976953266563328514190197973914243330857345221608323609722838347035188434502466053004907751424, 320384421262009827850726321326828782859373999154193895745025828021964170577546068334267758531348891621184899976808671761752046120582769776, -373418636975886336930223161428733422266246701036238975321024208135470731204472721491946899109648609913828348254341955772006024620213050048, 401582181016155582332768201912388175574910690875474365632314149104567710758135833911265695124273208822951204528183667429487957101054439608, -402034385200260213862822639893479773702837771026610896417572561658226303571483079757944529440847839147243661798047186850117160840695338176, 376284514526728486434726659681118761439074441005641450623977159623848657644637156039557662153374012383416836570750418503753247155202166416, -329726083519623632221341808462992617506136506592570139427427533102987112252109814907146169899000242993940791744328221774444545542161959872, 270351749981018689784697084669639513783639370587154375970415374755016884080072954607915070370703145025322420939757326170729602018503580041, -206981827887721831982000950491270775362344365567282101239545841827284545573969532727131119579362176310958655397880864075198803134694096336, 147468213861980358433728340303539478895803121795254387756431213050703575455810284453676401027098090799964120405421086354529351732200227952, -97337632262102724903824451034480404214905539871899609216412216744568378428757409479324338724730613543491280119395784938297078157114185408, 59195123937079593456596653264573078167105559660259171813797218782469819032019328468319383154890100845982573978515216712190915620193696352, -32951778352318062142949056667787221260013972288388816032368055666518006194536209221122767550749982754333517081559492742900566076086669056, 16662835929150085098496972266752341915626255349405740551480317334639739097865235995411332882468353791795976794284258042236050895652324096, -7586220748470171821151297398987414811633519686026553800974278146996018277687929958238118039969147829359888453087205002253861612978394112, 3076977222381234614149770597990831349970895368838811661972012427978081312022557893525602810347134573868563639308724104276388685264673024, -1097724582366067589701247657113737202354300394774608912897491954350239329406108551234322174678800242526036187734656669162500000000000000, 339001564149359489084870265507138222276771573395960023736528720507066710447263008428468475327473235704269994418979193082500000000000000, -88768443564249301915563284875766672460292281426320906490724513867880101585368186811232793481273819408164062500000000000000000000000000, 19161409664579655065170234404529209602973382793792702913796994590349630038966031899938177969284903018769531250000000000000000000000000, -3273193627809103942150815977265254222420337504907638005304977629893027842181529643096923828125000000000000000000000000000000000000000, 414747074881973327640960858476638882209030210421516728184591892545898969939198014373779296875000000000000000000000000000000000000000, -34629735546609087648946933990581136258842790420796468646875000000000000000000000000000000000000000000000000000000000000000000000000, 1427005333281836906404926266240921424102274439306253844433593750000000000000000000000000000000000000000000000000000000000000000000], 299096375126409, 6553600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_7_o_4_eq : um_7_o_4.toRealPoly = upperMinor schedN10P2 7 1 4 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 4272460937500000000000000000000 um_7_o_4 ud_7_o_3 um_7_o_3 ue2_7_o_2 um_7_o_2 rfl
+  rw [ud_7_o_3_eq, um_7_o_3_eq, ue2_7_o_2_eq, um_7_o_2_eq] at h; exact h
+theorem upper_7_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 1 1).eval r := by
+  intro r hr
+  rw [← um_7_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_7_o_0
+    [(5, 7, 10, 1600, [265889050538399844736763212500, 1668231533779514307289500391500, 4365830559821950498557486671725, 6102265670311255034915373021600, 4806094389955020664802052277698, 2022833556096905751061009494996, 355509062572304085169580746173])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 1 2).eval r := by
+  intro r hr
+  rw [← um_7_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_o_2
+    [(5, 7, 10, 2560000, [3251152973606508826333412305875749049720401563812620412597656250000, 53591944166808393907072135611705303134249950988725771424414062500000, 414514225360806103192722196924683697328389549099179636011810546875000, 1997026245925873291011264995914035854019301128745015527297742734375000, 6707873644338235575383488356252960094842694101767704141007455703515625, 16657672445771668520316903962652873421405280718833110364918169762187500, 31636884070996260140528703430311609131403094824746191935783953359656250, 46878281633683372113521321034868900425709198277147440716589987121812500, 54771632930963672098261807537379828367890078943114915387858236659944375, 50629845111154908176717369306499827741508344007252621054466769729475000, 36905885400659142363298478225537835599700638483377767514027665192495300, 20991694141139595672176265335072674281333040448582131629333489862452960, 9133679137393948215032627213793717820929634661849920564329795246574311, 2939010652987101510208949211502265113007913557112742103010533669683644, 659590867331035058891359744324064539681955334966099042914115124362666, 92245771631797555502188284651119051590282038577193684262151472158644, 6056516444430269096042578074826190881403826753390008957628924971721])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 1 3).eval r := by
+  intro r hr
+  rw [← um_7_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_o_3
+    [(5, 7, 10, 4096000000, [587792949139698650780352422007773529518376322264561450514629481803444953899145402797006070613861083984375000000, 18035651974595550148804357278524939730013399064985859926670252961494070438368383607067471444606781005859375000000, 267659581265820235845311438167274011768483405630940386321006506307392535242697971564459530296921730041503906250000, 2558627315193704881580229546608443488084594173369588897009761926538875370397530840522081599355459213256835937500000, 17701508582415007113693937947716019719812703286812268550302404965644126020984500720151295510414539575576782226562500, 94413117192897171205077887567389699547493881733721998484947401560094363631285856706113495412098511266708374023437500, 403799717732952152644878707606667033168782192976130093750412609330067343805155265344014048073023711137294769287109375, 1422188137327762762569785800908676393582405233466417475935231817875561693983675870583708463404542367041091918945312500, 4203510654028169164422717463627270767405151550095824564485849454672065419994429133769890619436648101225283813476562500, 10571953877031831210669379996015184496540004226787341299612752134701259429550681880835350814549460970868615844726562500, 22860685054922592381723911316512622229612004418979456670100480384285160219696650424690775787384493648992862048339843750, 42835008688836626697639698682868379867888297220587266205177814783652179384156554073836346157037512096114508217773437500, 69953078807852584314885496660118992241979895550460982371651021034285873652940226295090795664143619175725219591796875000, 99986285133116134376156199187392955004879499916400858675529130642850742103185107548171917547286333453033591230078125000, 125441126515967605354943555079603311238782325298438436957942173015735699029091460210519593467121952673132386201103515625, 138365136298929917469326399767944200600540607993644481967488043756446690496057489403616788288011812563770190476078125000, 134258067242910069488446781345090983683382229980944579152774096710144041051842127719376381190733713534107791711690625000, 114538447992775309629351175048122527507174453558207253118236187541932552463643652825738497224965181309737487239693125000, 85772499664600353884780804279987030333978291000575412993582789141313057619991857963966698358092439901215633378848562500, 56221242422057417451090836741667197663211197884984120299923209606281613596083148432394533684654150801847129374693375000, 32121158831549104083701802155899988201167613458450056646767755957707603616065782106227120297343193368772801969518852500, 15904051582827292365271548686918679624674455666654924082597172672316523318987159228895489999838354252735366965036199500, 6771355166426114701783598346273723397596910694850064143324486223091817728526126655624327498637682363427895332966356225, 2453590574314125489580817142895266041802938342094942405892653443675052621807631918976033922426287213473165262083458180, 746231789397764093045677572438962953063530870916635440996369120985598865723161735027086256322832832061825147276759316, 186936624913822411013072750685340706885329796790893361997604470371191515692205681646862656737729673976692625655825716, 37560294424011857959086129209057539071371891691054009397072102893943366665243597019446639734890942988331760214076390, 5819632491210805243078576815433050355753053274399123746103033750464606730740151374669247768884268213012521820939020, 652777754455984118269573711572966615855586025501773376341419989732520749061718980500272741866865043002811191443120, 47178470306905448125615666624132275513382938850084462596131871752594988229626889428135136042460258377231099674096, 1649729415615492156258187138380467119064023175531075520368929084800845934475416120134486050815333169170801702711])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_7_o_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 7 1 4).eval r := by
+  intro r hr
+  rw [← um_7_o_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_7_o_4
+    [(5, 7, 10, 6553600000000, [4632231224577825317403837578211149350345553356579249881509674294566657299902452647540288810753727308036323334990902550207891863465192727744579315185546875000000000, 226697595747581161373167505602897654630125221631423010189337630343800758037805555201007890730680102105404691251091141092730808281885401811450719833374023437500000000, 5433910339380922917544738275241246928108069104472531355917071044942335187111099219960898337784077063666637440998763251259751285004995224880985915660858154296875000000, 85022497323588518919137331313752702978923677598400928278808950189550550720834355441471902801306583002961116649612167523127096855773743300233036279678344726562500000000, 976479241144141412294934464883507731291861615088727905558811038409821968729632878135308191768505130974820991341780219392575627130566147116041975095868110656738281250000, 8776446021956845845404044294831004876098249922855762610028488117826850978829772125584346201981288373303165743980406776229693769249651275003998307511210441589355468750000, 64270198059334463850505414914283880182857597530794891544328297985195126727806716494236077690427289294934673020785224357595504995101830654061814129818230867385864257812500, 394220878436988538830048882912624792864273338018035093153358504972681561406271592901200291215240528777484085429484997071194406767939424043843246181495487689971923828125000, 2066432899448965518496182255509924684680092777381650426898136774372438665501443400253041746411356502338799206855082448930262330215483535955829256636206991970539093017578125, 9398091204656919682395505315035359410287726040935457304904965173586408449862808315846456754787633276269023005322167581687445940439773312572364826337434351444244384765625000, 37525113752673909289837879233330017467971970878631490100791949979473349883331534754271875978790630829716169318667989935001394232671771381288735024456400424242019653320312500, 132785695711691086483840661633630878749518377911109549524334403437726428624540357775348005590058485479407010482793471377097128453331569313366429417957551777362823486328125000, 419598910644777462153429324984776447166958345068216557645099618814109673862260555324310624902340068976723393622903785928558128040410226724536146236756583675742149353027343750, 1191471877988940923257151930492173047692851684804019213678377316663271694281769746822361211872022800443326582057729851657205997895665465158294124858740307390689849853515625000, 3055942738854794233434148711844472491971629743864399925603065816316044656252002102157938332504447836369554301439196823482547250385030324561373300549462902545928955078125000000, 7110312498828815749958232839246596847506240224371220936694436986213183443134371521955494966275018830584300533929819636276397114177904189888864381827234193348884582519531250000, 15061772413915293498525089304488512244687918193274769138489339716339165686889895746434497950747806260282001489609951935498516855314030347620370270760373296037256717681884765625, 29134750901531464142089280123332691270741061999738609038462194057216446614599103011343016391775413499762136831836684481637486024611759664305917194152109127374649047851562500000, 51591533882756670433207980630567174014006198747228930105277369025808639082003572673426177473637354662559922561575211799413038840872900446300440509148540592330513000488281250000, 83805160585902919340340679996941213750606922833791996847758097263552119889114494945251700605392152068746945380084141764728218688528923939169926311160576597837417602539062500000, 125087248599000306095337287132220054742913140043918118542035141175808326949353518123917366774433930846573835052962642918924193479177276364356742264491254230420792388916015625000, 171782321022658497465486336664491097099182935853877107485513825992881874040305513622738726205245579900922488578113205962000683587412516296998530976507209178622108154296875000000, 217270815428040461582447148626850086767846482141878543211637153523461697224782257692333851775874996367740886168972672462605245854995659539757884467040716469436866302490234375000, 253271650643795870742916966389970889023251682122645487634228369922814020875825410517266512019568064292349569738689214794799097608684781810352368789101249470475166491699218750000, 272217139434155606396413198526050726441073175838605264559528704277474745912498382916922295875096334318646846963744159506508884168278489737695860394405956982302263834533691406250, 269804889558187012017515340585265219595431923483162693324790643252339140838906782039992234448407257253884931450013105459934974222512641670280851045009541716249087276855468750000, 246565846498982640078141652549559465360984849509464877914149268467247220893521484557386949869288495114568860818615942130149367098577355937253098134329184888497690109912109375000, 207676997679728732571070186773791874256471608882946780021955397791326460229230200027829413533668227018948502852102414068138450782400200996353102497388925259185919231933593750000, 161107798416981990871705079343620087677534261635926149378264775256851414253824369889096361129178224517038070315467753684628955113047031623360791579890259199484298002868164062500, 114997435388678336686822912432688459064293856693783354012854479066652157563243015655509202199865305911090360642186914222338716678182630782915483453273085454472988359614843750000, 75428434044562549478396979591596768612424780623222556212045731535820284461337102740411769297348441935557958954599990717823029742084439900381031176950046511204003925686093750000, 45387655567897153364201675410414991486569371823907429426839662692449826120996118146383522287171852173991466133866034408418961724270215494946229224150992760052375378863125000000, 25003915349925526728823179299093166559639575247672708682134948872224752315450566102294339103766241786647054378683675051804019036968314854204617367090654808817000220876378906250, 12579606338704687002386839566049799599565274076511002643795839045599680837297663782961527528251129595330663567881754379061090977087937808214411686638356273526824861009212500000, 5762569666447924875935044354999726259907488422199860539530676213296974762480946034998149827190096493525327168984889590080016214193261202649236777542687670362314055276061250000, 2394963487465482140974906494909819311458343841309638178179766763499786839811645701369158120099712251568785347729505819171356244086063579399481086197544754444577664093980500000, 899187922884400319360432486427362628889324903268391006385785733391503036743782490917918030401037708574642171236098641532526445485955769144423701516647003348655056741336895000, 303410603019914544975470614622839574836161698668464801224110414787262324453155583019354235571735450305405321439470540084704858530155192891083051558933836324939084673299810000, 91439254875473975502260178766951994740541261286770067254336316626689403740742049139442404760407058413475994111881198148087959813535590315084362481502759324512525222770149300, 24426147223724206411785573629029307113291413647298564372338739186387000116344674601188668920631522464358301374433990764503552926265257041820423739862024390647482028351450440, 5729548730997894186619653035209019577387413789764876223863744404208489238839604842272405615548261121967800449234511573179155813018234688906499150037651557087164178317309769, 1166292411461555070670496223818692383016860591223610966957245847164281129499029546595612169151191764359621313086175238283940362710849546617023737547593119094908103984718312, 202925672910616989279555813777374766163600488858427977205607864995385557926481168936605976324069736948064426348106287517697964940087141088949543906963548697214614843078612, 29580286555613323460967575858112534831685206181631649452207680339234720703109090376606901716212350476925687469484156268041887546861049814980089351629644319301069646222344, 3514034027466727853854669577290982361723602421819461207585961340442981681242036315412394753609413115228659901799270204049360589759102609247607175454941083051942732192070, 326772295043429689278006724113680849249421325059167202121085305487156249747790748669973434698861731230922049953906919864591416817545207002231611418915986233037173652264, 22310423381263830114942335850882590229276292656113746522797018097964091338648388493180422709093877367083478631072237478161238065342472800694188354484534160550205986992, 994599663286264014203685340258951594124005733473397494435866274971294974407466324039231639786628034495119922884962905215794691223798517046928962920029620372936864432, 21723331835271008012559004537471278280571958218931466812116381418085618084950291177055812369715136287823101971786109092320888255614003027791211823889370634748543549])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_8_e_0 : ScaledIPoly := ⟨[23, -44, 23], 1, 1⟩
+private theorem lg_8_e_0_eq : lg_8_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((90 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 45 lg_8_e_0 (ScaledIPoly.ofNat 2) cSq_s (ScaledIPoly.ofNat 90) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_e_0 : ScaledIPoly := ⟨[1], 214358881, 100000000⟩
+private theorem lsh_8_e_0_eq : lsh_8_e_0.toRealPoly = schedN10P2.t1 ^ 0 * schedN10P2.t2 ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_e_0 t1Pow0_s t2Pow8_s rfl
+  simpa [t1Pow0_s_eq, t2Pow8_s_eq] using h
+private def ld_8_e_0 : ScaledIPoly := ⟨[21070770071, -45286153286, 23000000000], 1, 1000000000⟩
+private theorem ld_8_e_0_eq : ld_8_e_0.toRealPoly = lowerDiag schedN10P2 8 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 1000000000 643076643 ld_8_e_0 lg_8_e_0 ScaledIPoly.one mu_s lsh_8_e_0 rfl
+  rw [lg_8_e_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_e_0_eq] at h; exact h
+private def lg_8_e_1 : ScaledIPoly := ⟨[17, -22, 17], 1, 1⟩
+private theorem lg_8_e_1_eq : lg_8_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 14 lg_8_e_1 (ScaledIPoly.ofNat 12) cSq_s (ScaledIPoly.ofNat 56) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_e_1 : ScaledIPoly := ⟨[1], 44786833641, 10000000000⟩
+private theorem lsh_8_e_1_eq : lsh_8_e_1.toRealPoly = schedN10P2.t1 ^ 2 * schedN10P2.t2 ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_e_1 t1Pow2_s t2Pow6_s rfl
+  simpa [t1Pow2_s_eq, t2Pow6_s_eq] using h
+private def ld_8_e_1 : ScaledIPoly := ⟨[1296918497231, -2468721001846, 1700000000000], 1, 100000000000⟩
+private theorem ld_8_e_1_eq : ld_8_e_1.toRealPoly = lowerDiag schedN10P2 8 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 100000000000 134360500923 ld_8_e_1 lg_8_e_1 ScaledIPoly.one mu_s lsh_8_e_1 rfl
+  rw [lg_8_e_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_e_1_eq] at h; exact h
+private def lg_8_e_2 : ScaledIPoly := ⟨[1, 0, 1], 15, 1⟩
+private theorem lg_8_e_2_eq : lg_8_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 lg_8_e_2 (ScaledIPoly.ofNat 30) cSq_s (ScaledIPoly.ofNat 30) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_e_2 : ScaledIPoly := ⟨[1], 9357487118001, 1000000000000⟩
+private theorem lsh_8_e_2_eq : lsh_8_e_2.toRealPoly = schedN10P2.t1 ^ 4 * schedN10P2.t2 ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_e_2 t1Pow4_s t2Pow4_s rfl
+  simpa [t1Pow4_s_eq, t2Pow4_s_eq] using h
+private def ld_8_e_2 : ScaledIPoly := ⟨[21927538645997, -18714974236002, 50000000000000], 3, 10000000000000⟩
+private theorem ld_8_e_2_eq : ld_8_e_2.toRealPoly = lowerDiag schedN10P2 8 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000000000 9357487118001 ld_8_e_2 lg_8_e_2 ScaledIPoly.one mu_s lsh_8_e_2 rfl
+  rw [lg_8_e_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_e_2_eq] at h; exact h
+private def lg_8_e_3 : ScaledIPoly := ⟨[17, 22, 17], 1, 1⟩
+private theorem lg_8_e_3_eq : lg_8_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 14 3 lg_8_e_3 (ScaledIPoly.ofNat 56) cSq_s (ScaledIPoly.ofNat 12) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_e_3 : ScaledIPoly := ⟨[1], 1955096130827961, 100000000000000⟩
+private theorem lsh_8_e_3_eq : lsh_8_e_3.toRealPoly = schedN10P2.t1 ^ 6 * schedN10P2.t2 ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_e_3 t1Pow6_s t2Pow2_s rfl
+  simpa [t1Pow6_s_eq, t2Pow2_s_eq] using h
+private def ld_8_e_3 : ScaledIPoly := ⟨[-595865177451649, 10269423215032234, 17000000000000000], 1, 1000000000000000⟩
+private theorem ld_8_e_3_eq : ld_8_e_3.toRealPoly = lowerDiag schedN10P2 8 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 1000000000000000 5865288392483883 ld_8_e_3 lg_8_e_3 ScaledIPoly.one mu_s lsh_8_e_3 rfl
+  rw [lg_8_e_3_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_e_3_eq] at h; exact h
+private def lg_8_e_4 : ScaledIPoly := ⟨[23, 44, 23], 1, 1⟩
+private theorem lg_8_e_4_eq : lg_8_e_4.toRealPoly = Polynomial.C ((90 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 45 1 lg_8_e_4 (ScaledIPoly.ofNat 90) cSq_s (ScaledIPoly.ofNat 2) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_e_4 : ScaledIPoly := ⟨[1], 408485828788939521, 10000000000000000⟩
+private theorem lsh_8_e_4_eq : lsh_8_e_4.toRealPoly = schedN10P2.t1 ^ 8 * schedN10P2.t2 ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_e_4 t1Pow8_s t2Pow0_s rfl
+  simpa [t1Pow8_s_eq, t2Pow0_s_eq] using h
+private def ld_8_e_4 : ScaledIPoly := ⟨[-1376372459100455689, 1949085027266362874, 2300000000000000000], 1, 100000000000000000⟩
+private theorem ld_8_e_4_eq : ld_8_e_4.toRealPoly = lowerDiag schedN10P2 8 8 := by
+  have h := ScaledIPoly.recurrence_eq 1 100000000000000000 1225457486366818563 ld_8_e_4 lg_8_e_4 ScaledIPoly.one mu_s lsh_8_e_4 rfl
+  rw [lg_8_e_4_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_e_4_eq] at h; exact h
+private def le2_8_e_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 7, 1⟩
+private theorem le2_8_e_0_eq : le2_8_e_0.toRealPoly = lowerOffSq 8 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_e_0 (ScaledIPoly.ofNat 112) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_8_e_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 45, 2⟩
+private theorem le2_8_e_1_eq : le2_8_e_1.toRealPoly = lowerOffSq 8 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_e_1 (ScaledIPoly.ofNat 360) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_8_e_2 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 45, 2⟩
+private theorem le2_8_e_2_eq : le2_8_e_2.toRealPoly = lowerOffSq 8 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_e_2 (ScaledIPoly.ofNat 360) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_8_e_3 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 7, 1⟩
+private theorem le2_8_e_3_eq : le2_8_e_3.toRealPoly = lowerOffSq 8 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_e_3 (ScaledIPoly.ofNat 112) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_8_e_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 8 0 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_8_e_1_eq : ld_8_e_0.toRealPoly = lowerMinor schedN10P2 8 0 1 := ld_8_e_0_eq
+private def lm_8_e_2 : ScaledIPoly := ⟨[8875690485327083724467, -36916767488132555034044, 59616104088992814988652, -44589014542886000000000, 12800000000000000000000], 3, 100000000000000000000⟩
+private theorem lm_8_e_2_eq : lm_8_e_2.toRealPoly = lowerMinor schedN10P2 8 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 700000000000000000000 lm_8_e_2 ld_8_e_1 ld_8_e_0 le2_8_e_0 ScaledIPoly.one rfl
+  rw [ld_8_e_1_eq, lm_8_e_1_eq, le2_8_e_0_eq, lm_8_e_0_eq] at h; exact h
+private def lm_8_e_3 : ScaledIPoly := ⟨[141945120949417497247271777000508599, -862386781325936655894642739998982802, 2489769153373400948541039631000678132, -4165710332488996789940842139999849304, 4158283032319732334546781772000000000, -2355787014150125600000000000000000000, 582500000000000000000000000000000000], 9, 1000000000000000000000000000000000⟩
+private theorem lm_8_e_3_eq : lm_8_e_3.toRealPoly = lowerMinor schedN10P2 8 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 2500000000000000000000000 lm_8_e_3 ld_8_e_2 lm_8_e_2 le2_8_e_1 ld_8_e_0 rfl
+  rw [ld_8_e_2_eq, lm_8_e_2_eq, le2_8_e_1_eq, lm_8_e_1_eq] at h; exact h
+private def lm_8_e_4 : ScaledIPoly := ⟨[-750256941082451716310851073383745636243659731229751, 4740318334435183641094842260069012997849046716720664, -11066568748609285115094718417932070564871710283279336, 11196780555160321906773539025486022324159388985209184, 4385595981787678819242519530800969514918024497534864, -30629770518132156222826233617895620224361352000000000, 43599938424110633250226470975409600000000000000000000, -30722264127079408895000000000000000000000000000000000, 8942500000000000000000000000000000000000000000000000], 9, 1000000000000000000000000000000000000000000000000⟩
+private theorem lm_8_e_4_eq : lm_8_e_4.toRealPoly = lowerMinor schedN10P2 8 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 75000000000000000000000000000 lm_8_e_4 ld_8_e_3 lm_8_e_3 le2_8_e_2 lm_8_e_2 rfl
+  rw [ld_8_e_3_eq, lm_8_e_3_eq, le2_8_e_2_eq, lm_8_e_2_eq] at h; exact h
+private def lm_8_e_5 : ScaledIPoly := ⟨[311090468763415840132638783108952831813453065573857229336649484667813, -2461029142141280925742050796366218625268529708975049991013613051107290, 7067099243309873003114424009846940063950843842109776824282114265190280, -8123078643251825548762303496200639460757644983648959742081121823206480, -3063442402263682145391058848458867303437612913831553149952363274402160, 24293064833894490845688336869576685774699026708350199370859549430079712, -35317300991639914849024684729842022219135801378844710444415216000000000, 18811562873039859761478506221270380721238591594396800000000000000000000, 8665348174503949052174849419516238590000000000000000000000000000000000, -17194154575349367512585000000000000000000000000000000000000000000000000, 6720000000000000000000000000000000000000000000000000000000000000000000], 27, 100000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem lm_8_e_5_eq : lm_8_e_5.toRealPoly = lowerMinor schedN10P2 8 0 5 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 700000000000000000000000000000000 lm_8_e_5 ld_8_e_4 lm_8_e_4 le2_8_e_3 lm_8_e_3 rfl
+  rw [ld_8_e_4_eq, lm_8_e_4_eq, le2_8_e_3_eq, lm_8_e_3_eq] at h; exact h
+theorem lower_8_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 0 1).eval r := by
+  intro r hr
+  rw [← lm_8_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_8_e_0
+    [(5, 7, 10, 40, [10444233570, 9745390497, 1601156927])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 0 2).eval r := by
+  intro r hr
+  rw [← lm_8_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_e_2
+    [(5, 7, 10, 1600, [3423162160301624716300, 8264618258326198808460, 7238027381834801874743, 2425397902753206189306, 156826618942978406723])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 0 3).eval r := by
+  intro r hr
+  rw [← lm_8_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_e_3
+    [(5, 7, 10, 64000, [122752107757291462527795437518837000, 596751543164588204742260662618673100, 1192468715358473626700589924686375610, 1222106359530735944829751998435530277, 649070364151486642155061054892513171, 151410006794717080078695125243594451, 6559222222789498267261369200072047])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 0 4).eval r := by
+  intro r hr
+  rw [← lm_8_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_e_4
+    [(5, 7, 10, 2560000, [1794531974878119944981312869534901353669685959290000, 14871699328674287158250332479317199996880674558036000, 51738723595312928648494541904454711939933389953689400, 98882263295922153847897124892794332133449855842457560, 112974230232104728216818556908550381636819937569002729, 77851519691118524323749490454559084673323278214203316, 30506421100775816040964788169620092466290877206464174, 5633113515123184377087635173579879283435496324245916, 225583177766556855725383148090408690375414250496489])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_e_5_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 0 5).eval r := by
+  intro r hr
+  rw [← lm_8_e_5_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_e_5
+    [(5, 7, 10, 102400000, [158270911563983566243296667770447829058049459560989249373218999100000, 3096296920581856634091489185895027766385728617981660985865674490550000, 20843118082057374670860969515372140703256801891288638346961287355360000, 72893242534336912552373429547116631289918972862471346423472441765071000, 153464448086377070007586715691693630627799977126347813117269127910116550, 206846419890806579069487986604379691294965066140857334989677218677958291, 181399884076307187583371899991638309817145006395753111134015922538628205, 101278398032418611896442956115532299389562041903414162705040314385735910, 33430375209005059881068119354094536537496573571991654896135333869984160, 5388785728987527091883015504218676456592121197338095400766414871614255, 207113941820811535147875736573260682667522277120393761067173517740541])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_8_e_0 : ScaledIPoly := ⟨[23, 0, -44, 0, 23], 1, 1⟩
+private theorem ug2_8_e_0_eq : ug2_8_e_0.toRealPoly = Polynomial.C ((2 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((90 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 45 ug2_8_e_0 (ScaledIPoly.ofNat 2) c2Sq_s (ScaledIPoly.ofNat 90) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_e_0 : ScaledIPoly := ⟨[1], 87562565163554660898236001, 1000000000000000000000000⟩
+private theorem udw_8_e_0_eq : udw_8_e_0.toRealPoly = (detDPoly schedN10P2) ^ 0 * (schedN10P2.t1 * schedN10P2.t2) ^ 8 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_e_0 detDPow0_s w2Pow8_s rfl
+  simpa [detDPow0_s_eq, w2Pow8_s_eq] using h
+private def ud_8_e_0 : ScaledIPoly := ⟨[4792567778247927532757116081, 9456757037663903377009488108, 7552252345887967792336496036, 0, -2300000000000000000000000000], 1, 100000000000000000000000000⟩
+private theorem ud_8_e_0_eq : ud_8_e_0.toRealPoly = upperDiag schedN10P2 8 0 := by
+  have h := ScaledIPoly.recurrence_eq 1 788063086471991948084124009 100000000000000000000000000 ud_8_e_0 mu2_s udw_8_e_0 quadPow0_s ug2_8_e_0 rfl
+  rw [mu2_s_eq, udw_8_e_0_eq, quadPow0_s_eq, ug2_8_e_0_eq] at h; exact h
+private def ug2_8_e_1 : ScaledIPoly := ⟨[17, 0, -22, 0, 17], 1, 1⟩
+private theorem ug2_8_e_1_eq : ug2_8_e_1.toRealPoly = Polynomial.C ((12 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((56 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 3 14 ug2_8_e_1 (ScaledIPoly.ofNat 12) c2Sq_s (ScaledIPoly.ofNat 56) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_e_1 : ScaledIPoly := ⟨[28897620049, -64019363800, 93252130098, -64019363800, 28897620049], 1402603560121156673049, 4000000000000000000000000000000⟩
+private theorem udw_8_e_1_eq : udw_8_e_1.toRealPoly = (detDPoly schedN10P2) ^ 2 * (schedN10P2.t1 * schedN10P2.t2) ^ 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_e_1 detDPow2_s w2Pow6_s rfl
+  simpa [detDPow2_s_eq, w2Pow6_s_eq] using h
+private def ud_8_e_1 : ScaledIPoly := ⟨[40799241863065898560772337736969, 20384311364598920704979814581492, -30693460505209955424528083976698, 50501534114029174967743751653984, 58602113857930720600051762786097, -12764161610925197214647047508, -48994037727526267306323405450236, 79483313000000000000000000000000, -26202478250000000000000000000000], 49, 400000000000000000000000000000000⟩
+private theorem ud_8_e_1_eq : ud_8_e_1.toRealPoly = upperDiag schedN10P2 8 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 257621062063069593009 250000000000000000000000 ud_8_e_1 mu2_s udw_8_e_1 quadPow2_s ug2_8_e_1 rfl
+  rw [mu2_s_eq, udw_8_e_1_eq, quadPow2_s_eq, ug2_8_e_1_eq] at h; exact h
+private def ug2_8_e_2 : ScaledIPoly := ⟨[1, 0, 0, 0, 1], 15, 1⟩
+private theorem ug2_8_e_2_eq : ug2_8_e_2.toRealPoly = Polynomial.C ((30 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((30 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 1 1 ug2_8_e_2 (ScaledIPoly.ofNat 30) c2Sq_s (ScaledIPoly.ofNat 30) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_e_2 : ScaledIPoly := ⟨[835072444496366762401, -3700014501742209652400, 9488008190020592709604, -15639898585479792957200, 18563062539520551894406, -15639898585479792957200, 9488008190020592709604, -3700014501742209652400, 835072444496366762401], 22467326570320401, 16000000000000000000000000000000000000⟩
+private theorem udw_8_e_2_eq : udw_8_e_2.toRealPoly = (detDPoly schedN10P2) ^ 4 * (schedN10P2.t1 * schedN10P2.t2) ^ 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_e_2 detDPow4_s w2Pow4_s rfl
+  simpa [detDPow4_s_eq, w2Pow4_s_eq] using h
+private def ud_8_e_2 : ScaledIPoly := ⟨[92199136416000515334210956661170827, 67137362659350238149317942407879636, -870135984294971997617934884540218280, 2649006384150675053912876618300064544, -4252311838744912466710945430471614990, 5086031518777478009734217224737155816, -5016295590985187784725845375568927020, 5045559579243694188180900695545636544, -4709143476041356223522219057393736325, 3685549969964544469054667942300665636, -2020879504149419215407017352595035188, 720643522533025000000000000000000000, -118783713917253125000000000000000000], 7203, 1600000000000000000000000000000000000000⟩
+private theorem ud_8_e_2_eq : ud_8_e_2.toRealPoly = upperDiag schedN10P2 8 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 28072461354003 3125000000000000000000 ud_8_e_2 mu2_s udw_8_e_2 quadPow4_s ug2_8_e_2 rfl
+  rw [mu2_s_eq, udw_8_e_2_eq, quadPow4_s_eq, ug2_8_e_2_eq] at h; exact h
+private def ug2_8_e_3 : ScaledIPoly := ⟨[17, 0, 22, 0, 17], 1, 1⟩
+private theorem ug2_8_e_3_eq : ug2_8_e_3.toRealPoly = Polynomial.C ((56 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((12 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 14 3 ug2_8_e_3 (ScaledIPoly.ofNat 56) c2Sq_s (ScaledIPoly.ofNat 12) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_e_3 : ScaledIPoly := ⟨[24131606214445647860816356977649, -160382419870704634621133341451400, 588925714384755612576524035215894, -1457867135286914853116091887257000, 2683465840325271936215742428064735, -3813143019801937798392548954514000, 4281919549024583860769069499652980, -3813143019801937798392548954514000, 2683465840325271936215742428064735, -1457867135286914853116091887257000, 588925714384755612576524035215894, -160382419870704634621133341451400, 24131606214445647860816356977649], 359888408649, 64000000000000000000000000000000000000000000⟩
+private theorem udw_8_e_3_eq : udw_8_e_3.toRealPoly = (detDPoly schedN10P2) ^ 6 * (schedN10P2.t1 * schedN10P2.t2) ^ 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_e_3 detDPow6_s w2Pow2_s rfl
+  simpa [detDPow6_s_eq, w2Pow2_s_eq] using h
+private def ud_8_e_3 : ScaledIPoly := ⟨[-245548149872863063711369658310193239431, 24880939685897892953957137932299310850692, -164606518302913917475870072258981475966422, 606602709653043839431554038236051799217152, -1531091026751223965691760933347224402319281, 2935908722014033196903494846376197331525380, -4504897988328257579769733792831912804730160, 5744363334408382587175451381403208450943840, -6222593499214649974366630510771110891676185, 5799866907291567484585745581410027693090380, -4641827147925187501005370854979659288372126, 3149008749880448952970399889132056228469152, -1761365658821209888315665474913712612162447, 781239468552332947005375306000792143163692, -257544112451611365984519636514804530328636, 56647938675524917407618750000000000000000, -6224855360742094615114062500000000000000], 117649, 6400000000000000000000000000000000000000000000⟩
+private theorem ud_8_e_3_eq : ud_8_e_3.toRealPoly = upperDiag schedN10P2 8 6 := by
+  have h := ScaledIPoly.recurrence_eq 1 27531009 1562500000000000000 ud_8_e_3 mu2_s udw_8_e_3 quadPow6_s ug2_8_e_3 rfl
+  rw [mu2_s_eq, udw_8_e_3_eq, quadPow6_s_eq, ug2_8_e_3_eq] at h; exact h
+private def ug2_8_e_4 : ScaledIPoly := ⟨[23, 0, 44, 0, 23], 1, 1⟩
+private theorem ug2_8_e_4_eq : ug2_8_e_4.toRealPoly = Polynomial.C ((90 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((2 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 2 45 1 ug2_8_e_4 (ScaledIPoly.ofNat 90) c2Sq_s (ScaledIPoly.ofNat 2) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_e_4 : ScaledIPoly := ⟨[697345987557137547043520718904450787284801, -6179560309283746982913176489371119198824800, 29536455698386741297379790378838131743358408, -96332432478353854434741590015228649087773600, 236761006582435977271749373329365621714454428, -460271069613098499563049043714320136655320800, 728441458107153246913543792429458513764148856, -953822898949022185271558197941214998918868000, 1042619651803452124876005855930053146011536070, -953822898949022185271558197941214998918868000, 728441458107153246913543792429458513764148856, -460271069613098499563049043714320136655320800, 236761006582435977271749373329365621714454428, -96332432478353854434741590015228649087773600, 29536455698386741297379790378838131743358408, -6179560309283746982913176489371119198824800, 697345987557137547043520718904450787284801], 5764801, 256000000000000000000000000000000000000000000000000⟩
+private theorem udw_8_e_4_eq : udw_8_e_4.toRealPoly = (detDPoly schedN10P2) ^ 8 * (schedN10P2.t1 * schedN10P2.t2) ^ 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_e_4 detDPow8_s w2Pow0_s rfl
+  simpa [detDPow8_s_eq, w2Pow0_s_eq] using h
+private def ud_8_e_4 : ScaledIPoly := ⟨[-73323025374049529079622638733583236229931119, 1149822119514860266707734725940120029921949708, -7897794087147242539970995802738756973918794516, 34566052648432995934795225966626137361015353664, -110161771245073620129680049091933374749847837444, 274244434989697179488034372683288324708920243824, -555771668323843589789425860347565772762158229656, 941694272381829996846800691309302579654508219648, -1357615392146650199447214787639786096060793963514, 1684408563719006539386926730427823584895738339560, -1810498157216514470750589610173351917011926388144, 1690455016976016079109370069062137848456367843648, -1369586344841272749346640574073937140404394478916, 958049511401284666523269039288497441649459867824, -573077600708401255070477939514164143048547158344, 288645595747828856961793462969852226206018049664, -119546417558999234542583754492588116366942106831, 39254355830410060938972977634586820393869065708, -9622854485313923910904135762572564771657747164, 1575053137910672917243001783937500000000000000, -129808050366177670390147816964843750000000000], 5764801, 25600000000000000000000000000000000000000000000000000⟩
+private theorem ud_8_e_4_eq : ud_8_e_4.toRealPoly = upperDiag schedN10P2 8 8 := by
+  have h := ScaledIPoly.recurrence_eq 1 9 3906250000000000 ud_8_e_4 mu2_s udw_8_e_4 quadPow8_s ug2_8_e_4 rfl
+  rw [mu2_s_eq, udw_8_e_4_eq, quadPow8_s_eq, ug2_8_e_4_eq] at h; exact h
+private def uc2e_8_e_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 7, 1⟩
+private theorem uc2e_8_e_0_eq : uc2e_8_e_0.toRealPoly = Polynomial.C ((112 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_e_0 (ScaledIPoly.ofNat 112) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_e_0 : ScaledIPoly := ⟨[6165289, -18701956, 26513334, -18701956, -6165289, 37403912, -53026668, 37403912, -6165289, -18701956, 26513334, -18701956, 6165289], 343, 1600000000⟩
+private theorem ue2_8_e_0_eq : ue2_8_e_0.toRealPoly = upperOffSq schedN10P2 8 0 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_e_0 quadPow2_s uc2e_8_e_0 rfl
+  rw [quadPow2_s_eq, uc2e_8_e_0_eq] at h; exact h
+private def uc2e_8_e_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 45, 2⟩
+private theorem uc2e_8_e_1_eq : uc2e_8_e_1.toRealPoly = Polynomial.C ((360 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_e_1 (ScaledIPoly.ofNat 360) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_e_1 : ScaledIPoly := ⟨[234347495933820032569, -2132628279549173361228, 9492551045661505453554, -27016279386652099633180, 53994652468278413304517, -77406167405729244456192, 74278055151251959727448, -27638865191523391912288, -54228999964212233337086, 134193940263453909362888, -167541212393826930362004, 134193940263453909362888, -54228999964212233337086, -27638865191523391912288, 74278055151251959727448, -77406167405729244456192, 53994652468278413304517, -27016279386652099633180, 9492551045661505453554, -2132628279549173361228, 234347495933820032569], 1058841, 1638400000000000000000000000⟩
+private theorem ue2_8_e_1_eq : ue2_8_e_1.toRealPoly = upperOffSq schedN10P2 8 2 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_e_1 quadPow6_s uc2e_8_e_1 rfl
+  rw [quadPow6_s_eq, uc2e_8_e_1_eq] at h; exact h
+private def uc2e_8_e_2 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 45, 2⟩
+private theorem uc2e_8_e_2_eq : uc2e_8_e_2.toRealPoly = Polynomial.C ((360 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_e_2 (ScaledIPoly.ofNat 360) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_e_2 : ScaledIPoly := ⟨[8907733092552805991535349362725449, -135104803973233456963842632702472980, 1011196184302244691073726871157987310, -4945517247644417083078594047154303860, 17659201040420477087067175480353973507, -48717715766485932293609156940548255336, 107033531015406026562663052294773980620, -189601152975367003856818195997714294760, 268967437281220655090990051264109423169, -292882417816566669244813331506603196428, 207335940185645551500358341905066812274, 3315693932209024759949000851084375060, -286635546054733684984048762093826122125, 532966214677828231175334120273638148304, -630761334770707645508190242141997560408, 532966214677828231175334120273638148304, -286635546054733684984048762093826122125, 3315693932209024759949000851084375060, 207335940185645551500358341905066812274, -292882417816566669244813331506603196428, 268967437281220655090990051264109423169, -189601152975367003856818195997714294760, 107033531015406026562663052294773980620, -48717715766485932293609156940548255336, 17659201040420477087067175480353973507, -4945517247644417083078594047154303860, 1011196184302244691073726871157987310, -135104803973233456963842632702472980, 8907733092552805991535349362725449], 2542277241, 4194304000000000000000000000000000000000000000⟩
+private theorem ue2_8_e_2_eq : ue2_8_e_2.toRealPoly = upperOffSq schedN10P2 8 4 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_e_2 quadPow10_s uc2e_8_e_2 rfl
+  rw [quadPow10_s_eq, uc2e_8_e_2_eq] at h; exact h
+private def uc2e_8_e_3 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 7, 1⟩
+private theorem uc2e_8_e_3_eq : uc2e_8_e_3.toRealPoly = Polynomial.C ((112 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_e_3 (ScaledIPoly.ofNat 112) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_e_3 : ScaledIPoly := ⟨[338589958181453107217021085219595322476420355929, -7189616172033400573866379257800219002113083707612, 75620087958723030833972285467617854833931333262762, -523482624891918702822050135142270180933774742603404, 2674279813359096780423285621907506639775052344534417, -10717321477033272327040369109235657029179137700766896, 34963963273331226649898877480836416090513496170053936, -95082575359547873757452357030284062602820253643294352, 218793097436767137493826845592530000638459850961287924, -429486217666025363379395726244369482483668325249253472, 720105828565963198313611508588437996885856924214043032, -1023019166722090665732825271737640625940789353252450304, 1200389318742852633412825938137846029456298195256128580, -1081450800847950735788200799898892714487902681688608560, 549441878055950087065739435474450929915215037691622480, 360776030946603214418886989874332668994989368780950640, -1421857034582937049140183286373368756329855574982306850, 2279510723367108648669423450660489943949306270579733960, -2609174579966406470120167587658385921492838778817964420, 2279510723367108648669423450660489943949306270579733960, -1421857034582937049140183286373368756329855574982306850, 360776030946603214418886989874332668994989368780950640, 549441878055950087065739435474450929915215037691622480, -1081450800847950735788200799898892714487902681688608560, 1200389318742852633412825938137846029456298195256128580, -1023019166722090665732825271737640625940789353252450304, 720105828565963198313611508588437996885856924214043032, -429486217666025363379395726244369482483668325249253472, 218793097436767137493826845592530000638459850961287924, -95082575359547873757452357030284062602820253643294352, 34963963273331226649898877480836416090513496170053936, -10717321477033272327040369109235657029179137700766896, 2674279813359096780423285621907506639775052344534417, -523482624891918702822050135142270180933774742603404, 75620087958723030833972285467617854833931333262762, -7189616172033400573866379257800219002113083707612, 338589958181453107217021085219595322476420355929], 4747561509943, 26843545600000000000000000000000000000000000000000000000000000000⟩
+private theorem ue2_8_e_3_eq : ue2_8_e_3.toRealPoly = upperOffSq schedN10P2 8 6 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_e_3 quadPow14_s uc2e_8_e_3 rfl
+  rw [quadPow14_s_eq, uc2e_8_e_3_eq] at h; exact h
+private theorem um_8_e_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 8 0 0 := ScaledIPoly.one_toRealPoly
+private theorem um_8_e_1_eq : ud_8_e_0.toRealPoly = upperMinor schedN10P2 8 0 1 := ud_8_e_0_eq
+private def um_8_e_2 : ScaledIPoly := ⟨[64818068784957856368814950974200432752318227337043459366163, 162264851249216670116489820769448229298013302728654571879168, 116385108918566185268807688279041648962500475567410654990494, 36330577375561456696723488847523749844029670101796903658344, 144623750314820359007754430103436455861064098185563862459667, 294031836094451794835701725852308415608683504260157483688584, 95841541268394756375013525236116424817963727634888199510504, -68397052507632237917700486008446784412857798745257724490592, 40785317985975389473332775793305178312186316511020930245168, 118596588779993291959867247256137339000000000000000000000000, -29947091502776846070284573842986139000000000000000000000000, -59846259200000000000000000000000000000000000000000000000000, 19728924800000000000000000000000000000000000000000000000000], 147, 40000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_e_2_eq : um_8_e_2.toRealPoly = upperMinor schedN10P2 8 0 2 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 175000000000000000000000000000000000000000000000000 um_8_e_2 ud_8_e_1 ud_8_e_0 ue2_8_e_0 ScaledIPoly.one rfl
+  rw [ud_8_e_1_eq, um_8_e_1_eq, ue2_8_e_0_eq, um_8_e_0_eq] at h; exact h
+private def um_8_e_3 : ScaledIPoly := ⟨[5537448771623880614480847941710398940958585874470478250451035670020138877864522045894886526801, 22439189535851037496218454517598358990985542839452154479510848430542953291441972770285805788604, -45360189558680384729232392702744423303885059337226545560494757282078724532405005193122991118254, 63477065062100199350936515735841395516853112127025391321331755636940227803992387046494628944304, 39639179343426565673603271038902860973626499848392791251083305211397778829653659182864018023095, -23584738070906179156794221251400534269452987683110236272520880098284547758476549193384630977716, 331539497604373494556885954957525479657229700245595426750449970780733579039821864015810296376, 59353798537668400725001379545413913544944874940955974195420042250204325978041770910225643346144, 227120270985279955156000117669193001579739705664130931199590464319350533796632185850323985398911, -346843806455880946592100890137611196946250885842090707238446476114789822719464418203066352955180, 297889277004664231933281743619133332492435612535959909121281462242752693883050179334927866761946, -46013140778968461152033375095397090098574316349001025637470846521996946125483360078052053725296, 197731204114225195027982272499681132919567434409998883719872697517568699071058730328660957304361, -379826788723486179107987755646500546984724365090903424112901686981689276099840429217385499568156, 330063909265007532529673562019759479966297173759918817616630192055994020644073693763374915645820, 18956010187503207656586935648072484948450522410352092106116604197274701003213992944607791320544, -165769812687305784101300382688641814627728026598554963961022553144936272364103722979052672638864, 68282600395119922817444942198057496746741303476708836273646651660220614129141197958826687598144, 23571339511315231862208020659766862720867429301960665028275065062185028390752166544495573028416, 47925952751407725961493714645672273735411950783940455739162577105803082300000000000000000000000, -144385856470269957268132724287591245618365018292509876863563032855312232150000000000000000000000, 139138830806107147177044892423948840850911207244604687500000000000000000000000000000000000000000, -71603256440981151893844391444344856942423545772317187500000000000000000000000000000000000000000, 19410249575584273170551718750000000000000000000000000000000000000000000000000000000000000000000, -2132928380960158890178789062500000000000000000000000000000000000000000000000000000000000000000], 1058841, 64000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_e_3_eq : um_8_e_3.toRealPoly = upperMinor schedN10P2 8 0 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 390625000000000000000000000000000000000000000 um_8_e_3 ud_8_e_2 um_8_e_2 ue2_8_e_1 ud_8_e_0 rfl
+  rw [ud_8_e_2_eq, um_8_e_2_eq, ue2_8_e_1_eq, um_8_e_1_eq] at h; exact h
+private def um_8_e_4 : ScaledIPoly := ⟨[-5588582783635559329139081574686326723471789511979492045757550486859686014762002838233862086007020343074959536944885711124558591490231, 185820400168643006945791838936142339671930136639343265606991665439313183137345727595359464431888521789150463151950863373564410224151968, -669137063292164469326479794092675833586348615765939969609489480802738175683322472296293347458118215939052937824920741905182827863288580, -219925330032705668182993859341019716869873913124595558264400651840585878080146398873475899433725488281983498419525919612871107212746928, 10828100745501107294537776236412389118106452441286100076795919996169067364089867086388275058039169642877478696641402482067413310677852338, -48859716549884730201338427157669526470141578010573895813327112763064649495940504366446736708196142748845308262250506139709766266120565904, 134340205910147859201170108326325497466618948857193358651630253217162788728876844056766141334280551856609009810583738863770480985137211324, -268922760703023991528690615975179889248865879916966926283839577877821494576159073061598437572511363749400172784609177021599492331369387024, 422049592365841456161874385729084995242100119372232013061846852861832428601522438989752700456205548501046227211070312694843917179568047143, -535270316224896351836920243200513013752306316244779844835391327009261789269150294259284822369103878894781450415334719893729517129073428688, 540237367760702372589452186731782695647345569548789043699698115477202059390672189548093759153219927693038694478732051910760638409848464168, -354405154919407713366284858503176496556328222209704605147801736213084135855932634127745241571849384496096448618867544361209821259624385696, -121734160143686137952604175895161789858647812478254816266792181413738204292588382442411334425177705938495312536797783455616726420077533156, 975579597978082724991224864940922816861991714042325098763256125976651859316329446127386993431937402331192845510438969057752345297314247264, -2204826684612678113969247391294689378028156918319992354199890831072244020603446945904941878197861659752416172112281186802316053806205105064, 3687355169869615856859804042500482328353548352611148695328828477396401277873633422073798726394301078890755510222287929215575464944785045472, -5221902546261751790420235780542840604914889003831058582049453072086894190468529339295589236578927129157017626657611543443901358449826037977, 6601124282393144400988941119663352687969632275782694725538709949843132733190996637022215313151480937364133351214106025562222486286043843072, -7616796578553327185308396926578424763235818940206906731130779648588634612402287529920289212091523985391006061141272824273879510452079976724, 8060742842426045099270339585494215747619933238296756934335605064603059306782519137373726905226282214835144977429694487682142191066101484304, -7778754989963697833527500028843908978434620262928883348107243386850192011220953848718650068240514105230018667593960400562887062370504262926, 6769572065306594793114775597005310438296867411176683327038033380934093308936273838819677385774425690329917424154398152910575597552200536624, -5195243238051198650356870066003576538376386921355598135117912703288115532940709007013306278211616099850644807247324435391017165078100735252, 3304666704164357089751630360972672006507735730262096912866183481456824841460262459438675883745395336896623483173822043033032137062115494192, -1354186969208477996378991437207789727143572793526760400489296127545477739445529607803203602144487433366073283297151590704870907181968479927, -407836534830232187559138731373450722296332444958627478819965223573017188960894142423455246056287792395557190377143483516301869355505308624, 1760834825696932199282403429950536344312046102139361174947528247110247949555369271664285377878969485640254139021682399773760675671545450224, -2571362529189380352793867654325845428443683849574884159805614406334894392090625669682481184459667977033316186214379506957312923125543347904, 2842259911896830290040486766154415464536926652632932977258095899048459809328319393492240404665597421854859570842730337404175058229084448608, -2686048202741545542340307097130709860997504337782889567494413859653980284259051080800107498769896657029824361362149390373565455767999499008, 2254508543578270676476007703559427432619945490467140593985441836841972648931649280211292999671864684487828503433436265372858104173834003200, -1691457226437392548887789723914975351544491122822320740115973580426550793244403496959515544701671599937133195023112386100397300222168179712, 1122596166576553795827350404922011771978754181988559747904419478167030220774628529734268885275015945172721299508925305483932777337753479424, -646908671216984245471670928797811825193443919049261961459537056843520034087152611869012531486750261865332914825440678900000000000000000000, 316570535022339987693034089105903837899756124352542725927547224118148102577920644034964053721884662335378061942969006300000000000000000000, -128294438313067960498473533130552014293555378054740829793798027340323672986650698613205751988543671875000000000000000000000000000000000000, 41759625233872716490626543662619008733686447113492318113551928294298738953133684462127046657320195312500000000000000000000000000000000000, -10467133782521820950052568923842870996949568149115332388225376049840557451171875000000000000000000000000000000000000000000000000000000000, 1891210608828001699790288464024580948382576287899092874001221568003431865234375000000000000000000000000000000000000000000000000000000000, -218224987697679232018884672898514812607768110839843750000000000000000000000000000000000000000000000000000000000000000000000000000000000, 11990012490116337694788693636196943700325018127441406250000000000000000000000000000000000000000000000000000000000000000000000000000000], 124571584809, 409600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_e_4_eq : um_8_e_4.toRealPoly = upperMinor schedN10P2 8 0 4 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 7324218750000000000000000000000000000000 um_8_e_4 ud_8_e_3 um_8_e_3 ue2_8_e_2 um_8_e_2 rfl
+  rw [ud_8_e_3_eq, um_8_e_3_eq, ue2_8_e_2_eq, um_8_e_2_eq] at h; exact h
+private def um_8_e_5 : ScaledIPoly := ⟨[36629597591989055914854765551513858240557227887380784111878078139966310762872506570418364973788845377274563649570004904667733481737372258392961045400607994707136076658743488721, -2074937817100877451778674875061718172867625545771107608661693674403299880424017162173884321943788895029906116369433922111679756584409097370934562141915464032931018734751064843860, 32946593762677964453026115246373823832636870131225557656434762215616771555331377806920579256567364218100241914178667606864398493615606867198019747290595618473989161084896352768840, -264167813031062869052016903039622466108263285576544397950582303387059301711618102064286818684270249572794616285163022513439688114724371177105494788637498653079633557047508694105120, 1256806154185721856544472118446659761832141939472857857664127969222866948503166363305107279717819639700213376463327121931251400141537513337704489664195543528149782389772424765827150, -3177541378264051523205466236622113769139469369948841884148262798194700180626677094002759454148739132650755945267273051231262673456764017117763499005610634557035750301770717932744392, -2544537595235043625020386972649550110801266865600510975289449341861131533287646782429106272734714575166714058230816379571076290001535848021693737339408317785353142987481824094060500, 69828019484247417346913913225254785220726623072305417132875241635471382692593359104990337916521913757531907724105169073728373482799364105272421772897568451061489151022097499457395840, -406395284078267113825920839280951295974670251611198951088071046128596944156370397429662612374988141378381600522015537012213144062344350095543420951667692472358316616895216830462443635, 1611996699592309111117736784523274511476355239500408247035958247467047732450519325646469515793741824498957262733750249237144180757609902022253885266053691870394643555297094990769310060, -5069155685263570858407252769519838295837437871340709236815380915129780877168182379493978302600585592758888637949811249121830290870997633509826967873878528560553333464889107348523535020, 13381037915885254589885341921876933007139570754150495840456344494238145126930777393264232645998758278522006007110458064103208272124379380375214276298639223594414728968970230011191673280, -30537773957193107956712983509052872400562061776933287883771183507405263817209892487023657823157421809035327949715150231743500767401319786472198226835450694061673796108263295377809898040, 61299871100106647067043814666946866255496742231050552834848662584373524971956267051922824918550855292274843538862302240012050067375484585045067038062828107214859442543455097695610373280, -109291245994403115156045308567961139821063280122599113986476096861599028143387646414711354864146941000939077527000569972268368862997097794729355782814802314581685052698535027993285219600, 173626547871706772216733684410262729119143378884682274375572654805751985753024603168481576632253159867292167096115885359638305991706998105064283604490170032637920727294232098592429362432, -244526604388102301277755919604094069632262990258326332624694852163545828983398304935061236311876771822580257786683896894772512842997494436267228226704814541300573268550541037545015489550, 299099722432030737168245578186479113208118308064965182188982129756666634299181420712675079396684372334241198173625280834955105369741038327397861616358145207110997514095942955761791139800, -299014407293621916676717295993246069849123039736013654193618411478885913495649548789767259298610809256711695443738925434077521828049899333108946121228027187386210405768244713779013320640, 191922545028564794585324917500227685747926209727479000442046689846846300107252062141981364595148170847604543349478485402961253524077108620040562762558566436763434520403158252620551110720, 81975377171352107656087828895179128945796282488855194935943799200545023649695606736060526949109452629569490691871255150439775245773602621876604449461024720042616988881360354888724099860, -578006995087115417977628534420022561922433604850820411888386896496258703719879179221337581255047129676692550671073422115822213170941658797747314096102880513072963595061302744948817943600, 1331304262357133602863831311585039708906688834927372600129203176249504929502864091376778635624924896691247227370565027857672451497065216914403382402525276360168638814272847122005111860840, -2340717997979068795856138241806352478358535705229002484373442908119682421916578348516979807932449012329168945071874721719877209592669514800624014426448820792966048396469126360110786263040, 3557008116657932561918105160229016814071490034144784071908912519189934235289283554204393484363877036143928502752896927789766471814319834006819690998165709604446175438934278807986603196050, -4879764216229571089985142226712743636435620515246550084390578799656072668614772096974868160342848629280084759585712507821384600643428060490462491518751017067976827897491027425603497473352, 6165782714551109678139736889836331983380066479035501154742036021780649160718611529772523730748665662966125634024883258550052481483456265124950218280348537619786212007271190148628152844600, -7248821372722600230418996187615374219978157863147657640465987748066760341628775875383747302616135363090539964656594075366451214913124823229376419184621344274804202374495947123837865162240, 7967598215950032448050586451936353498443543493874429688962748192877635544261676159514577730772049601976947037384059664803661089395203830389831254773932861263743230778771463491921702721640, -8196423595630927316814849828728312068775632700635320603273345710792138106061042087818161641229340723844734448444850754574770229705317841983003183391538013932267490997217645231121381368800, 7871599666363363607414219238798886032225894300368985785396571657554164002546275575245763106627870734682071963044461442869631873047556863382425119716503553946678725401012476374111769338160, -7007117529098226609493638536500011006678627026542655122567229592630674442757968170946244877616517800151806239268241890956868678231797600702654870554519007749421368196811099493992135220480, 5695335190044341189868062447366606947518997429956074073874866001409398335251837393841119432449042129894152014441067459978370849212983851194511702008216090001521609226756065583486809604285, -4091837277355297250820506426857092745483127006345911064725656732241603087436913784259768848854354919891353896185643291755134794681833337822884410553839670430016895983601990130643142704900, 2387637719791477498835626699618613389858434909156423164740737762909050686974544906756263793386844441948927506590345236782881618928398620462537203269208210323526747322568477324883858687000, -775094653991984244276324653115387325664288456532934699142753730933090914806309509085518010419101049103727520305192685786156578159984144595680945530124692918735996437168794849663023521568, -584640919639645948523837976267585426917394629072625716788324559135881967658348412576602332185571443934143014834545511707092787266118395730580562286601239782745624743445208492489545961650, 1585543563987016689701309745803460267297467765873712203099724505982236513727374592979027191816869647659803725017758844356801882701306697654650369460843885592687664935672606913562160535480, -2187492870900858923601864813285026803974681945140577474566633039256836255319007813672179181466076844138007738773122940470457670916155499373732839853492445974745570195208611457282225004340, 2412995196312453359103321127197326149431735655393425708660661092707536774445921356072813579324910697222543463404946598001330413903762824914513040120130826766672984111319477157937985988480, -2332394437642550050147600242875905676661030382860994368384929288866627816741900537788785346017441805965334801071841127171533293216945357543060679594251403140406501816156589181780379265695, 2042497475146987559351409911981248388062911504310771793104137611927983975172578533115454670866960880450863076561144911574126173119054673228970648374824939243846541127804402253710486695260, -1644320198917056099687490982228428747827788988959044392176811891589331516519383657197961097390808386909003750517926659349742769438849367222149173920334177568395443044541406445149489814060, 1224884916307615830689167604813671428891406671150022331845812606917977660893386606547481741175321805059381474302182280955057880358185453244473125009024080840283604827182073311960087519040, -846142925528391819347157490806064127476489567419459452437199821010787840884959952790455881250293778575766442856777099558891234106817469591477042393673546407593655751499748672971550680800, 541817715103098998802890260795121917312874163033631742672132896455339570438650010175051560390142539557902118224522794635942291066422456813099500523640603030966883058158817562719291988608, -320899769744982060625446044823899091395847196287447140624031565615211361051574094270250093123233440612373907591383738930273836923173767132892711940347352056295531590594268671469490172800, 175165093112446343742265678161474543847925873932589658445505911844402832362890524218358805209955336690919962263525941382975178205159538516529320094622093729111445189964586010750151111680, -87708455457410132565679146446497006192693388179559646319916131152922356688548442844532871926353602941571020189258793659741638398983667434422955368968582338692258730971728662151935087360, 40052224602614594943829342645308020813876210964010884443376269284063885065570016266573808006995055834625078203471247095694184702932763795038779832115970178834463728659758443605076925440, -16564089579442900604836632040664119716814129453713422194439187573161156563452668670284412818106473005624760942956499974985580294566200366206551451994084796741582084194489621458474261504, 6152146938794996367774994743830288131376092828094753453915813817680487083971266209871673971831408236572559477852908405065593656767679832785758974014905132559007798732000000000000000000, -2031432635320741213314787896989925915685328872456679905025353380720509391854141954171649027217276671303435972759759205229574856494623052636623305132138527693541194983000000000000000000, 588935303747388674022416724240479060322643518959393369568645804403565760187823486533661590155501038682141664138124602133926262875021655390812705256250000000000000000000000000000000000, -147554628006959751828555791739842341320712705413180747395741214169496172557739651536531077012103400286587982680742248412018923627218460997069015243750000000000000000000000000000000000, 31294185370047178700986449699034508815472564253831239775900811595281440899136500708271425129090420299013711880400911471721678161621093750000000000000000000000000000000000000000000000, -5461280484213032998651078031054461227921810268429897054199691093871319889245526681935247500970285724962152568458110949833474273681640625000000000000000000000000000000000000000000000, 752628881895381021542041695513003559777812585886147442081872945731068431731684551055455571183098949918746948242187500000000000000000000000000000000000000000000000000000000000000000, -76744352754546752298306600573992439304682069934014538379367533790177793877349219726033781738798786382675170898437500000000000000000000000000000000000000000000000000000000000000000, 5141810750248181423168907698453265693266929411171744200449405252732019042968750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, -169504993266944164547642031535574332400183028783051524823630818408571472167968750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000], 6463173570106572081, 10485760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_e_5_eq : um_8_e_5.toRealPoly = upperMinor schedN10P2 8 0 5 := by
+  have h := ScaledIPoly.recurrence_eq 9 1 42724609375000000000000000000000000 um_8_e_5 ud_8_e_4 um_8_e_4 ue2_8_e_3 um_8_e_3 rfl
+  rw [ud_8_e_4_eq, um_8_e_4_eq, ue2_8_e_3_eq, um_8_e_3_eq] at h; exact h
+theorem upper_8_e_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 0 1).eval r := by
+  intro r hr
+  rw [← um_8_e_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_8_e_0
+    [(5, 7, 10, 1600, [70407871147199194808412400900, 301455246318236618195332083780, 482944075157986677683605969949, 342923895950060280014865292158, 91004195963111025718179005089])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_e_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 0 2).eval r := by
+  intro r hr
+  rw [← um_8_e_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_e_2
+    [(5, 7, 10, 2560000, [77779705634165161061456605948220458565525769137165883762968750000, 971340091633805256552610350379024767630167057538350904485962500000, 5564422620465698675368253478812366017011607750119354630694410125000, 19336179855526977507641852628996161791859749095402458407419855225000, 45397618406042963794547131893054149494048313404871136564510161266875, 75868595546045658333029567569934435604522260034715143162891887118000, 92547895722527285842317520310867310771123528376974243477748844743700, 83031741529353235390998967151530273775924729968333308220308620529600, 54379014559893592520153944914218990129907658883693629538609848036418, 25354370672655962213417389861811185050133792365544587065413752138672, 7988896556661404588618240448277435167008143736491492320119148818508, 1527407414371464354045085774809495273326560566561303035199921214872, 134007538393558753298925686282104225732481166808128380274616985643])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_e_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 0 3).eval r := by
+  intro r hr
+  rw [← um_8_e_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_e_3
+    [(5, 7, 10, 4096000000, [3920863138575439231174081787594545998517814530669957200461971058502662857426408106944424472808837890625000000, 96614871308877828852782666214280575676379287501233369254768993024613568836088255999474971678314208984375000000, 1141676288712693308515927918420313161288860336861047453142860565804358685518500175042292386512748718261718750000, 8609998404853350789004839741782711168601982061778793168172358239806921734717169451679243394338164062500000000000, 46524927390732364047673155130852249843298073113601902985397251062224052298427346438098693392712974874877929687500, 191708173221737144682093404985580154378930771901058351586557017559195214325282767404557617775395003740502929687500, 625916261048238447553521358697189248076816582261902568762071082673207033324318896542599576443214944476225830078125, 1660920249201037682963211189211050023094450460132091197314082690642085733802400595085348083134611906817686230468750, 3645498424971447334056349747124619909474156195875043126797467122596784405501953335051498739081695310393213994140625, 6700092549982040885065575435242340243920243068549465701918539608232012374806480775381169939315794040881749375000000, 10399718463795883114392893539596989509532708969528806750969729981669550872864831827393948177720703663490342132812500, 13709299536462795901496988392641407055682552173049885115943285796375955900549517074145984319630149767513251945625000, 15397493541089244864060593621419882710511166660346121074123383011356321671622206710047457682789499965670586287437500, 14749599971169026197851397834674517697946451168922275592742713721672990760183564584216909325575336409691862099975000, 12038212931315349557700410633223578859560743615303691838453357355443978061361806245929947602788927128833193973643750, 8344833603254454536257185315552835529470118667068702722125758336545702193076967997854527841295519055435198614992500, 4885642926989088346968518493011972287242003421426490406116715677019034819391531003684295673317314696644988835973950, 2395430275889066389283702977951953703761151014791146407051881597921804902422372731595175515494584277827910517305760, 971568696382001779479241078423685405509923768320596622785287672285041670852637999363669263574887810271715167445844, 320319668571758008476759671903760950075958485219027996555028632269425430340279112963894197131181718211865064515304, 83692818180405307893465806282606730955891694630494907525665536563626103766949087708992460364206030487774176218960, 16678214947339851540464280375220479378575838439126988325209637961073584950592004082304328398337542070422376046780, 2381928492320134166220117165820012456478102526782679045306432968587897229514557687348997474891320995390286375445, 217157577594008826135408602123650935642587571431299590871398026929103998505734814059517796603794666909437391214, 9496746450315994728144996733236707063963188567804716631118264787284196963698820603300154490591434382008443609])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_e_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 0 4).eval r := by
+  intro r hr
+  rw [← um_8_e_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_e_4
+    [(5, 7, 10, 6553600000000, [26649535032076748126701531872663049215176519608642806109236795012650520989904057664884096468844508858055148173701234562206941204203758388757705688476562500000000, 1086523824392155038119934499201854165997540102556053589313838906850155417028212518139521640982051492373560652174159050298106205911142751574516296386718750000000000, 21608603311416150224994046974797344441564411919532451059160413633341714582390419243670527357299264525321234343975557322595281405949031468480825424194335937500000000, 279324018554799821784892111630436119231661055870663891978535223200600987499446190637174208870323381891051743057810872966472231849113392177969217300415039062500000000, 2638388767302745675145202188570357149051454427409521455451776633627916978091632804953749971661410277654751936819581729101577698936371272203978151082992553710937500000, 19410317288987288075635500547637491484818937139471616586494868093303602146502551957788732393282238233092606888008657402227305231079615976665653288364410400390625000000, 115767409660415973042419877374656845263019517163969287268610686201493718370561615944477453060185326122520901386392226470927515528690956996164333447813987731933593750000, 575284284605661687423492026225364534894459925921787574696217253388601202309007020949161217484443210024341910926365664948932410324004640631121783956885337829589843750000, 2429422403818290080259328521455977510219443201111348559393219300407919753425692201320511624161343951120325279371508772432982986246564866540880477140285074710845947265625, 8848936454470997420043397350889522163051210593572450916186760523851611235027411208423361514336059918245258558555006038867667631763710873076732861360192298889160156250000, 28120306026549497771542424748422566827868705859962891683911184864889594812873861750145726863309581833792482319242238898785962846247964209386697390963295936584472656250000, 78669286576564599528663139737012351069941251865784722895626723451782320668546608552044182971612391064310700836971914218215476030816091161908923978815645103454589843750000, 195150856461434988004051345394148372432841585259993756901324117915865568491888713635776840834183011174968026306835211509574621406524894442259548352244426973724365234375000, 431745732178537585075358125919118238681036396660105742938215014737980492813111604592429334938919003580190472786179597887315332892253164405163042287869352883605957031250000, 855861660139895816126346216709838222182612849348294340271261123502799597234152823705704510051850114850205286941259744520518634576761869495581895176879733377624511718750000, 1525895318655379398432577142481732406933310842905169235605976970542013208651552128661868935141595326461075075208039492748452621251234003981636378975832304234802246093750000, 2454061829460686616963255929699316306519900997755085302296171163414555438119094691411768724845313408596680158428511916376153241592379432723857793025774331936713256835937500, 3568556084047614133566755580586103335500991594941397127842860994629262306573445132801339992817084265798249453141157047334852214823877253951841097101429359182926269531250000, 4700010298225272600758720296770571732298545521704509502749444659929924827827768927564708413481695543954009104902399857373666955812969180245494518546179054073057128906250000, 5613417188172523873179890839210979993238005803800714258649594271494476713618744986351644272375319617377313523115647867095805006597022671173088266979160472965054980468750000, 6083965200960912982421400078213724635345762263947607651177495223364752834325096515210554510870489504226763130211774098424090683090114022776229416909839565746207587890625000, 5985223199548383422048648535044619744094065881601338115789594211696878909294982634069343314172641072400608584225382915330213323159619288224508895321675349128454347656250000, 5343294905629385800211193332014692057683880286318034799348748724918582988846983925615922612299391357277077657666236311161059073192616063339067638925287657804952567656250000, 4325822712804882690074021620094095116220501440815337393836812240026943626170609490387495169897077193181636576870862686846554399640347041326251689999773305849220001656250000, 3172052605411868087597475171534614940258753350961866733801837684063510643611404830349658214063006293664532834178018784918388721288549128737936704252731661689334495171093750, 2103175153453422817098515751201631268446741373856294717602501400179194304305995187839823794412734821506941750272952518832510734689535816686941922436480830060650609768750000, 1257973623139582336610710829800356518048207244483583542329011565115922626239533220239956290114336460876633894914660670271128537618786670963561972596019273427805159750750000, 676766800257379793170736274534905870664075664869434026027872795850308536544997824000030027704388907785927301205819535716159988478039524035503465758556337647254259789650000, 326253064815978853964253384165501945109256722197971804831800680697247524097749953138896688850976252427864871809174226709170664141680645365952456465201547678596310039745000, 140280397491904676019644050165037145157685631306805951841022539083203099406574117609308382560618247459581220977296733468383847313437369967468985207232959633647655959574000, 53488245343569807530106290871170435372280953776992826097729484789031154065058088437794432670385778075913244899806804711225564770828581836792175837589435858359363476410000, 17956399066629993954809779578844557351232283169982436329152053646001087884220729613907564705667413316281277866611498924582337308648316554329875350590310484315614301402960, 5259795655799702373484125078962429740564710419008978584865299001841858276042851344360530628026528548385337894129002937750334097753207691639033296175064644066186524005404, 1329040864589278064259780927883440821796199243083434299269057275569828142496016837963351058401619664404934303494160754141101447047148469025341475503065636141642332706672, 285423021035966834664147788252012358947466431020038432428560808447766907162559457299498297763020229596911530683421080067137826820345917782975369794359938772348977002032, 51079149198694205541799614260802602727110272564591442216241425731188879759602892760909319533413303545755596926685038073368094677404842755640614118004667474400206073744, 7411810095326524600122482291505492235241308787353868721181747511163304027243951527026265421541465883518175802931351112846696180983527644789974129941031656979808136440, 837797574427221049093100000243787133674251360242376879636241222278692186403534481423512456314840233315542920476207800934055410530580802384396217139997702539641309424, 69211531568906242833936780569682976690904415720266992751158549071065644372006240567375201772717305953648392282250068100485688984315496587887713639639219946416661952, 3716998811565528674069496951303358640480181474888675331601471455216552579715409505562456805679157803270966786081221590189051174006733370231087843515363561667330752, 97393410948269138225018158964745671819250543169074089925031868816780779058155796254495895716151872783991291607880471407809134585450050291836018144461957532289849])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_e_5_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 0 5).eval r := by
+  intro r hr
+  rw [← um_8_e_5_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_e_5
+    [(5, 7, 10, 10485760000000000, [898678725232376885390915623322204397422838128746768370026881236570415146277674344483309011905111862935991000102382633808710150141680356997650343763394886915583588387736527214322279633051948621869087219238281250000000000, 54737979532699447155493947464876685488016708854266367775142268089009426432650762225288355957029686088215054669409965275500946008449927886211543147030536466967293010716115800318171125127264531329274177551269531250000000000, 1639951644246335686962356518019832630703848759413419878293687730148030508329597899884503564101034342822761705940001309587791618134419091743753054625127929295025168553607271496735942051259371510241180658340454101562500000000, 32214197564998004089660055710268163594591960164943969798876208643562978602320813220691340230812285500433625367381828609793399665146883236108821857027748177286464367554839048514436772308044965029694139957427978515625000000000, 466619623529212979160300468020329398544450535871586877342225341034934018335724621214830000869380372214070910475172465400700924042636109490808377134022731079038227022723594929242738049701699765137163922190666198730468750000000, 5314654977136891056156024631288860352077081590381108968690056352283310879367510333053699921829238099874763080191556131104440198615768090024198495433820199073965592459047889089615840041425087747484212741255760192871093750000000, 49565068934375643883226809070101260041814578145418825016869040074314536465504574728651622045864616180190881855522862831757929030880268292998003683352984267705411914403717127396724324134291705945543071720749139785766601562500000, 389186386905872452936733768632558856613299001315703969510125714602004757049862376233282936144680949864314779705553661434973615615778603509312852645299359089968304002105734223623388888075425029455800540745258331298828125000000000, 2625599939569700268305604101421638229997588356763981289804088660306410335746850666436674508280688038000684238039271382877328638602967390773329770558599416585218716659930819610682413396774649294584946801478508859872817993164062500, 15455213722307268595969008261088490651480203058295479835073234787664496052697184415211558912879850357529508244541139426424238729061035947601657321663436470332987727308089494430206146560962633929037224334024358540773391723632812500, 80340244223220683442952672406487696279594211289125077367718850397732272174159612603541462613593378624511661964926617420407546907328042339212269693131141307374554059120325706441294787625809076354688187393549014814198017120361328125, 372393802792914822883767393704700550752464161608816960055846686939401362070201687604308656252331573165549300633319154537307381444941648829054188233890001101071982525872592928148197578560430191480854489327612100169062614440917968750, 1551368374092528591609883594708100125989333884002541422639453014184742599753430027921255850758205314714850071775108775263000197936745817779081851168653652404636097116565706376680842695774789138728713311365936533547937870025634765625, 5846793670968034818857698334580550008052045171983802729289378441443274278431601066540957070756972251416651503699388590478905915615813301546592236010407588285565996336624575455485121775612593737425866493140347301959991455078125000000, 20044785703492317462730899545903945582468218168309592597708826884432030032414205179891021347857075238434390681486634175732527761551846523417918765484425747461637031283836466096130916742389006956375134463996801059693098068237304687500, 62804714387547210505283690563146388760265321330913517720968260257717100570060722271570942294482757320505732696100368810629164051933001528572880863504460400374467665392288746947749057802027819892091740310352179221808910369873046875000, 180559762911080489107519896068348701489479990339803372057047198592597474199529439372998486727313695449673611355830199798500343811811289257540712392763587985045749337291634533551159219610800692896749853538647585082799196243286132812500, 477941082002699003060113234438313589002565196776152831330513698336854224869889386418947584924031272639679516316328784808257473489375697643872787632566592521719448633640113998362153256446221101471804961050080019049346446990966796875000, 1168247427497295866944885462672691716866977044301692519316960595593520642208898944981173200737872214164781864775618494868852740246971265159988732555272523799873303625265621843793765609973094220294142913247209676774218678474426269531250, 2643695069659821648031705926846519286817083738893404468612787971538559911588617693575831708316593039324141257813942753186996679189349347723393714938422190180819200963192500750364123289394027985570383218846006700303405523300170898437500, 5550904811639875086665892301138038978392803676482980364247572783660480451551300135257977507642436732905402285955677832029804652188729317448404434076825227671368102285281963792017082469767671876337372337239761261964216828346252441406250, 10834830703396511354934920719812136412258561956673194414267966963725615243979344990457782964481694564088778814167739328035600786510911591681335463873341439718591614689974945824296611347016690558987097095518858619779348373413085937500000, 19692559001025849238043028752474917317423525950757163100398954430341812458243481220826816083141521487767906155528764032850055139910636503871669521500414749038379544479493672366115169360818337857457290855707967550718039274215698242187500, 33374732121164870703863274548289257370985611162755715884351225440469838903368164137442170610140751928854690286761269545942242997677702458791242120052891734462506283634217994005467806552256708187545997159061988305314481258392333984375000, 52806966615873914200993790223232749247574841036161468544516353442118021801914465968414085322920213052064168747781271119704425630824747630156324183381128016783960760079368753958635638112928741879984069712939333406641304492950439453125000, 78083814907906647252673177856591423285029175861753387976072769284053242527819567271059933114488172621139561032065076470736221393520990880013856876367273219321777936638720863181019192549640267355222985570625045902846616506576538085937500, 107991270705539243259284590926754798603775470830127109561276782948454805913501818975784352409586585495359628448822005361985435202519472878313376040548279877872297289022971193223068545521735211004088344172824649914322585761547088623046875, 139785974789353847494055531417431613085836395121741849657423700656277422442591039046850259001088673979558413613934550410951286836292645351294099541921456102028455611967650887402741184161713931077208075895470836507945668339729309082031250, 169436662698175463189873449687407338441021301783336893447381607642152117905040213808349414355518287895425602307385319813981212401811847516067160617975331287976762930423613074937034679303985287476312741552226622851166377580165863037109375, 192387362372241900749419223629149603447276947638492885704499017940600730809848120413969854815258407027707873318109390604964313041648048710781882636528203725328840587401781158274602912159286360131674276643796762285199563598632812500000000, 204674919580113066941433421524963319729420542181864087271781221546509500841250466731749834453551621856304565893918285925382640226479786026346413545512525254759175344350135028564807396748480791012907161146002367400231192293548583984375000, 204034442733899430850392354583624626070429101325413689876088106513514463292719003668822814680938876274816452792541528119721969253339010736764285883302770012486658581298814885176079725582118905906711121940795558502626827366638183593750000, 190573980678009219413801108970544630286781708622545966374056677577877368211655051580405588814704334995581157779113005797261408299913797199299448382156479074024729073971054215131597531927987576378027308039865457174052726425323486328125000, 166745353007487794486398188947632963640433538350963560858777308633995902470950472455695785904272719393013957819298891580362968921023979326170292328634859348447857698047889421133238994552355743083503617828188454128989097980285644531250000, 136621703879620552037478707793371775397015805301919302119904885730643748515616879331581442213793295916001363932622971716032209676661332194790474226349855102809549166768057536300131603355319303503845476942124828359763936277767944335937500, 104771290167908576505634399865143749872908488988833077678723209049718824375630141535560694932907708950236771304992820800347471430141950057566172047158889565193901307672330703285350214868161275455682213334694509252221859407010986328125000, 75150931841370085944711752734111482889161581025067464244507914533627655957156869891442386351871263884288037917221019235932947917643932079372581686701112861029805465935135529609257070096401330517449989122113412494828018769809448242187500, 50377524631234241822735082044057931890703171702222518237203848412006234867777684411243503830054863992970329229689544664542290498036001509702433584877476158330116703096403240138309459121015649486240441893156830944439307885787109375000000, 31529235557162203036742807598712885661979339283828593250492164412314314275968050543899631186631768785814749291855045658107653523937920275087719617107241419005488961214281373239700647810570340563976984201959615536905200346192412109375000, 18401125969627361124378397392912170537832511839152319334559886088904316087724663542574672116296025003433595289349060701799098119123798328995667658620675096709230775964276786802749277364936935287237760199165971418789749978505089843750000, 10000417810340851939739949934332701458213211242753641507077403579910500382877611764400023875048443117802566888274743219365387699783440490056857297686523073739591707132012332593131649216183107521720238057863728222143933605413455507812500, 5052674609353553991967701493777285161796776743081252400021039396122213624499746405757588214521999085269340634623534930083007963689499769849162364590557074430302451149170392763869933407634730083711488838562789595283432845765565429687500, 2368788723215912477146442198159151418340308462284211515035230769900465417451692555669364422709146184708677612846928884679925125000586080889440729646050877860705385564279460471517392493789993501313457524437422983157128468568063138671875, 1028195567009504620829792029702598847873157344060780858523821499203820611838862411461646783088808078261855966292833721487977083764354926621904125036874781025588426587878549453688290843730069755322255301745833516475670814545200569531250, 412157309087680592460295166693249460052205454074283740721113079569472914023475245622575198175550444775021157481990183187537879555004264873065812516758762779160761215131534616512005633797362411153887108846644287121509777790505425234375, 152127666100032119757534072821298441941103145182637801818443149721015732067467652209378730907494726795071733620275801188568397796297724278068788266188480772605672437029964108913059925597237755433872212335740251799171728639065844600000, 51526074227961250776549813425894980779270003122758672545095390345834699664709693239441039492660927287066613549543104598061194506735022078048792625367511521830708711072015240863152341634669295087984064514229288233514734112250964137500, 15951126220681258860731271128974718503666953288446731499073561556907926727943852167090194035430722530586577612392921995206008765486935869778674815824634281122203872740329276086145609778713018773260864780403654245420687271521584975000, 4492388122694508891265618324597174167283753648893514578332034872447632805921795569680308504637417778419144499298892069708866623481761313965129668001254404484628718540450886374646968785374592757856130417665468718821341589393683254500, 1144713777667347603402463494253572067518903053588766409017608783411780266837454021608628705710865689839307417531551323994030487980274054970557098790800326555163288107608254568273323014040622545213068303024584109499575228135041279800, 262183715642324930705620466056873480791287355947292566698427529681418485208830867304391858896252871216345213841973017325249870185373855892635779049889699144779611271137617087008109575066736420553171766634453150330313728370093068754, 53551826196122213250425947628720589517688141229243768932740046292025747007233619622256950122947042732549284238806163931059874101024971410211477239931507130643783748087776640999619619300917817453830540829269012195862185741318188540, 9660637673635776102644791050245171707322927378314947662772080268183244599545093147914882458046022945284448397599359913091390207894522543559483559000334541237151679979126529517903784205462160175727910126327770320921904431525329930, 1520781482364515682477195200667868034933588554874110853410998929249821580101434734496105179695880891845296644634673248364056535059323161496562782996343203657667938211718992226325778717174133920911121665026334551401908339095632480, 205718583326521424945530253468513067979018553651419755794840538847659923142659667245687784966459543272485366709514292802133001481360408679886671870279520031453895701560322157779672817704904881015386020292186522510738820153822940, 23432628061558779889131475065021831896888866273394648667840115795942048266426107604496798487378037915789405698427476452687958817591195619515340981223944635936444342636628770297317987731208866959322138173245975208052212416398008, 2185844842335560535432340031222629454510251669951658093297893144825386137602226662451483992016576291652448396997928508385354269036558608118402328035683180265529367900850544160017624956185637143774602540514540512800396368411840, 160353785704931712014206101208964086791917199839765899267448809519536765663233640177700287963870166846662456617787070184071753198523619308797424504952247200920466290465265396921296533313277328862918889690154185576501813838980, 8675740977498354171668692856445271306097360062364484264996777885674078547345931480465159869667193499169889263137124225382405050813705861369890978789559177056871754990361738317717734474796564140984325775530691941893642220805, 307807330680637882988706386863720824575924783840259142852083577956344624617152491310043397585292874651789170239410301172284609408619576217123213449554883084352944493562873421616456910411770460455827983801331400334274448590, 5372585721286104502019787262918316704927099747716128364966429759964675692070747732941239041437595480188623467618212396803205729180597542985196462119701734211551631355934012044805061865143873044580291646196586288839740129])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def lg_8_o_0 : ScaledIPoly := ⟨[13, -22, 13], 3, 2⟩
+private theorem lg_8_o_0_eq : lg_8_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((72 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 12 lg_8_o_0 (ScaledIPoly.ofNat 6) cSq_s (ScaledIPoly.ofNat 72) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_o_0 : ScaledIPoly := ⟨[1], 3098460189, 1000000000⟩
+private theorem lsh_8_o_0_eq : lsh_8_o_0.toRealPoly = schedN10P2.t1 ^ 1 * schedN10P2.t2 ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_o_0 t1Pow1_s t2Pow7_s rfl
+  simpa [t1Pow1_s_eq, t2Pow7_s_eq] using h
+private def ld_8_o_0 : ScaledIPoly := ⟨[55704619433, -116196920378, 65000000000], 3, 10000000000⟩
+private theorem ld_8_o_0_eq : ld_8_o_0.toRealPoly = lowerDiag schedN10P2 8 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000000 3098460189 ld_8_o_0 lg_8_o_0 ScaledIPoly.one mu_s lsh_8_o_0 rfl
+  rw [lg_8_o_0_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_o_0_eq] at h; exact h
+private def lg_8_o_1 : ScaledIPoly := ⟨[31, -22, 31], 1, 2⟩
+private theorem lg_8_o_1_eq : lg_8_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 21 lg_8_o_1 (ScaledIPoly.ofNat 20) cSq_s (ScaledIPoly.ofNat 42) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_o_1 : ScaledIPoly := ⟨[1], 647373322629, 100000000000⟩
+private theorem lsh_8_o_1_eq : lsh_8_o_1.toRealPoly = schedN10P2.t1 ^ 3 * schedN10P2.t2 ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_o_1 t1Pow3_s t2Pow5_s rfl
+  simpa [t1Pow3_s_eq, t2Pow5_s_eq] using h
+private def ld_8_o_1 : ScaledIPoly := ⟨[9673640096339, -14884239935774, 15500000000000], 1, 1000000000000⟩
+private theorem ld_8_o_1_eq : ld_8_o_1.toRealPoly = lowerDiag schedN10P2 8 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 500000000000 1942119967887 ld_8_o_1 lg_8_o_1 ScaledIPoly.one mu_s lsh_8_o_1 rfl
+  rw [lg_8_o_1_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_o_1_eq] at h; exact h
+private def lg_8_o_2 : ScaledIPoly := ⟨[31, 22, 31], 1, 2⟩
+private theorem lg_8_o_2_eq : lg_8_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 21 10 lg_8_o_2 (ScaledIPoly.ofNat 42) cSq_s (ScaledIPoly.ofNat 20) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_o_2 : ScaledIPoly := ⟨[1], 135258222887469, 10000000000000⟩
+private theorem lsh_8_o_2_eq : lsh_8_o_2.toRealPoly = schedN10P2.t1 ^ 5 * schedN10P2.t2 ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_o_2 t1Pow5_s t2Pow3_s rfl
+  simpa [t1Pow5_s_eq, t2Pow3_s_eq] using h
+private def ld_8_o_2 : ScaledIPoly := ⟨[332675994012779, 288450662675186, 1550000000000000], 1, 100000000000000⟩
+private theorem ld_8_o_2_eq : ld_8_o_2.toRealPoly = lowerDiag schedN10P2 8 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 50000000000000 405774668662407 ld_8_o_2 lg_8_o_2 ScaledIPoly.one mu_s lsh_8_o_2 rfl
+  rw [lg_8_o_2_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_o_2_eq] at h; exact h
+private def lg_8_o_3 : ScaledIPoly := ⟨[13, 22, 13], 3, 2⟩
+private theorem lg_8_o_3_eq : lg_8_o_3.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * cPoly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * sPoly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 12 1 lg_8_o_3 (ScaledIPoly.ofNat 72) cSq_s (ScaledIPoly.ofNat 6) sSq_s rfl
+  simpa [cSq_s_eq, sSq_s_eq] using h
+private def lsh_8_o_3 : ScaledIPoly := ⟨[1], 28260025891058709, 1000000000000000⟩
+private theorem lsh_8_o_3_eq : lsh_8_o_3.toRealPoly = schedN10P2.t1 ^ 7 * schedN10P2.t2 ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 lsh_8_o_3 t1Pow7_s t2Pow1_s rfl
+  simpa [t1Pow7_s_eq, t2Pow1_s_eq] using h
+private def ld_8_o_3 : ScaledIPoly := ⟨[-19780077673176127, 53479948217882582, 65000000000000000], 3, 10000000000000000⟩
+private theorem ld_8_o_3_eq : ld_8_o_3.toRealPoly = lowerDiag schedN10P2 8 7 := by
+  have h := ScaledIPoly.recurrence_eq 1 5000000000000000 28260025891058709 ld_8_o_3 lg_8_o_3 ScaledIPoly.one mu_s lsh_8_o_3 rfl
+  rw [lg_8_o_3_eq, ScaledIPoly.one_toRealPoly, mul_one, mu_s_eq, lsh_8_o_3_eq] at h; exact h
+private def le2_8_o_0 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 63, 4⟩
+private theorem le2_8_o_0_eq : le2_8_o_0.toRealPoly = lowerOffSq 8 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_o_0 (ScaledIPoly.ofNat 252) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_8_o_1 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 25, 1⟩
+private theorem le2_8_o_1_eq : le2_8_o_1.toRealPoly = lowerOffSq 8 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_o_1 (ScaledIPoly.ofNat 400) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private def le2_8_o_2 : ScaledIPoly := ⟨[1, 0, -2, 0, 1], 63, 4⟩
+private theorem le2_8_o_2_eq : le2_8_o_2.toRealPoly = lowerOffSq 8 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 le2_8_o_2 (ScaledIPoly.ofNat 252) csSq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, csSq_s_eq] at h; exact h
+private theorem lm_8_o_0_eq : ScaledIPoly.one.toRealPoly = lowerMinor schedN10P2 8 1 0 := ScaledIPoly.one_toRealPoly
+private theorem lm_8_o_1_eq : ld_8_o_0.toRealPoly = lowerMinor schedN10P2 8 1 1 := ld_8_o_0_eq
+private def lm_8_o_2 : ScaledIPoly := ⟨[486366440098373451555787, -1953168109211482064592284, 3326711050177714311802572, -2768527861684310000000000, 955000000000000000000000], 3, 10000000000000000000000⟩
+private theorem lm_8_o_2_eq : lm_8_o_2.toRealPoly = lowerMinor schedN10P2 8 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 52500000000000000000000 lm_8_o_2 ld_8_o_1 ld_8_o_0 le2_8_o_0 ScaledIPoly.one rfl
+  rw [ld_8_o_1_eq, lm_8_o_1_eq, le2_8_o_0_eq, lm_8_o_0_eq] at h; exact h
+private def lm_8_o_3 : ScaledIPoly := ⟨[7513630110561040839183133671569800691, -72995706437214302956757248796860398618, 471071783103517937743267541297093067588, -1189941974184357641035009158486201540536, 1620420819045868740320528022780000000000, -1241751833936959290000000000000000000000, 439250000000000000000000000000000000000], 9, 1000000000000000000000000000000000000⟩
+private theorem lm_8_o_3_eq : lm_8_o_3.toRealPoly = lowerMinor schedN10P2 8 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 2500000000000000000000000000 lm_8_o_3 ld_8_o_2 lm_8_o_2 le2_8_o_1 ld_8_o_0 rfl
+  rw [ld_8_o_2_eq, lm_8_o_2_eq, le2_8_o_1_eq, lm_8_o_1_eq] at h; exact h
+private def lm_8_o_4 : ScaledIPoly := ⟨[-333253819122188619586625840111691712431093882109767919, 1754577827832560993880917194275273073899479574373952216, -5617572966699788919717841181557589293252586960626047784, 13998051233503105263541377823681618512930009785277312096, -18649773839481622535973393603926554195598049404120447984, 9201312524358553980030549420736032837273739320000000000, 9250295334606180133897661715537740000000000000000000000, -17459292731083295735500000000000000000000000000000000000, 8960000000000000000000000000000000000000000000000000000], 81, 10000000000000000000000000000000000000000000000000000⟩
+private theorem lm_8_o_4_eq : lm_8_o_4.toRealPoly = lowerMinor schedN10P2 8 1 4 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 1750000000000000000000000000000 lm_8_o_4 ld_8_o_3 lm_8_o_3 le2_8_o_2 lm_8_o_2 rfl
+  rw [ld_8_o_3_eq, lm_8_o_3_eq, le2_8_o_2_eq, lm_8_o_2_eq] at h; exact h
+theorem lower_8_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 1 1).eval r := by
+  intro r hr
+  rw [← lm_8_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ld_8_o_0
+    [(5, 7, 10, 40, [34640398110, 43682336031, 15541937921])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 1 2).eval r := by
+  intro r hr
+  rw [← lm_8_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_o_2
+    [(5, 7, 10, 1600, [344260408290764045064300, 1095350439041805864270060, 1372093681793645650375023, 792251286540714388197066, 180797635498110557027803])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 1 3).eval r := by
+  intro r hr
+  rw [← lm_8_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_o_3
+    [(5, 7, 10, 64000, [146497086322273236324660175162307433000, 910676056826358155590203035428786827900, 2341172197406808154438328698295441867490, 3193450582692238490170243803024272658393, 2446703555420436317795900146722923554239, 1003726377023553626381329551384707061759, 173919427392632563582887369657093693323])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem lower_8_o_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (lowerMinor schedN10P2 8 1 4).eval r := by
+  intro r hr
+  rw [← lm_8_o_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 lm_8_o_4
+    [(5, 7, 10, 2560000, [2127482377627715836063260666196030928190494299720010000, 21479911858191735880908103643310099606722538680148084000, 90853899560641902593740903072043830444188817495609508600, 213282799099197982025108110622388917344789229498941727640, 306594757518988175968870307374742204629167281566340721201, 278071264803377138884106511189172365356397929908773400404, 156200546253943588886013246472607655181089604774500005406, 49945396408884004306374664023382978929307487203714599804, 7003582458449477811809671892664640054580987155407566641])]
+    rfl rfl rfl r (by simpa using hr)
+
+private def ug2_8_o_0 : ScaledIPoly := ⟨[13, 0, -22, 0, 13], 3, 2⟩
+private theorem ug2_8_o_0_eq : ug2_8_o_0.toRealPoly = Polynomial.C ((6 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((72 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 1 12 ug2_8_o_0 (ScaledIPoly.ofNat 6) c2Sq_s (ScaledIPoly.ofNat 72) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_o_0 : ScaledIPoly := ⟨[169993, -188300, 169993], 350450518093129003023243, 2000000000000000000000000000⟩
+private theorem udw_8_o_0_eq : udw_8_o_0.toRealPoly = (detDPoly schedN10P2) ^ 1 * (schedN10P2.t1 * schedN10P2.t2) ^ 7 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_o_0 detDPow1_s w2Pow7_s rfl
+  simpa [detDPow1_s_eq, w2Pow7_s_eq] using h
+private def ud_8_o_0 : ScaledIPoly := ⟨[149088448985648931785016282439, 174244054023158980817573652352, 48404255702328997161759442323, -13874161926263466462547797148, 157994588438066191904451681084, 122395000000000000000000000000, -80697500000000000000000000000], 21, 200000000000000000000000000000⟩
+private theorem ud_8_o_0_eq : ud_8_o_0.toRealPoly = upperDiag schedN10P2 8 1 := by
+  have h := ScaledIPoly.recurrence_eq 1 150193079182769572724247 2500000000000000000000000 ud_8_o_0 mu2_s udw_8_o_0 quadPow1_s ug2_8_o_0 rfl
+  rw [mu2_s_eq, udw_8_o_0_eq, quadPow1_s_eq, ug2_8_o_0_eq] at h; exact h
+private def ug2_8_o_1 : ScaledIPoly := ⟨[31, 0, -22, 0, 31], 1, 2⟩
+private theorem ug2_8_o_1_eq : ug2_8_o_1.toRealPoly = Polynomial.C ((20 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((42 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 10 21 ug2_8_o_1 (ScaledIPoly.ofNat 20) c2Sq_s (ScaledIPoly.ofNat 42) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_o_1 : ScaledIPoly := ⟨[4912393124989657, -16324265565680100, 32819448680278971, -39325063518360200, 32819448680278971, -16324265565680100, 4912393124989657], 5613622024498625907, 8000000000000000000000000000000000⟩
+private theorem udw_8_o_1_eq : udw_8_o_1.toRealPoly = (detDPoly schedN10P2) ^ 3 * (schedN10P2.t1 * schedN10P2.t2) ^ 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_o_1 detDPow3_s w2Pow5_s rfl
+  simpa [detDPow3_s_eq, w2Pow5_s_eq] using h
+private def ud_8_o_1 : ScaledIPoly := ⟨[3546186832098030328211190399611533, 538141651344307106008120311195144, -9714380853632877459798816269997253, 24022743849221046583265829278375932, -18156811237839905724381561866551757, 13691961914714868978989026384646432, -14497078624032121816239975593115623, 26827396890500640438382268582465644, -24367974586554347631906137600172652, 13495740554887500000000000000000000, -2966004938731250000000000000000000], 343, 800000000000000000000000000000000000⟩
+private theorem ud_8_o_1_eq : ud_8_o_1.toRealPoly = upperDiag schedN10P2 8 3 := by
+  have h := ScaledIPoly.recurrence_eq 1 147296204724453741 6250000000000000000000 ud_8_o_1 mu2_s udw_8_o_1 quadPow3_s ug2_8_o_1 rfl
+  rw [mu2_s_eq, udw_8_o_1_eq, quadPow3_s_eq, ug2_8_o_1_eq] at h; exact h
+private def ug2_8_o_2 : ScaledIPoly := ⟨[31, 0, 22, 0, 31], 1, 2⟩
+private theorem ug2_8_o_2_eq : ug2_8_o_2.toRealPoly = Polynomial.C ((42 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((20 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 21 10 ug2_8_o_2 (ScaledIPoly.ofNat 42) c2Sq_s (ScaledIPoly.ofNat 20) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_o_2 : ScaledIPoly := ⟨[141956470057270875040833193, -786220706493329306800541500, 2451564176981499569071465965, -5074241787617007496832166000, 7713478570172732808510231930, -8812771236674652810063249000, 7713478570172732808510231930, -5074241787617007496832166000, 2451564176981499569071465965, -786220706493329306800541500, 141956470057270875040833193], 89920689532443, 32000000000000000000000000000000000000000⟩
+private theorem udw_8_o_2_eq : udw_8_o_2.toRealPoly = (detDPoly schedN10P2) ^ 5 * (schedN10P2.t1 * schedN10P2.t2) ^ 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_o_2 detDPow5_s w2Pow3_s rfl
+  simpa [detDPow5_s_eq, w2Pow3_s_eq] using h
+private def ud_8_o_2 : ScaledIPoly := ⟨[15803358561934122327035417076676522117, 87992471953652146718274154107108432656, -677204252751099109883708019257884475363, 2293977031536653773302398419755315020780, -4893063382037949573392261395567253390570, 7760504728998495091469575811693364156560, -9787625567458334229246720596756871866310, 10524797208468776557079650642954136671560, -9907758182046195069646599387862547840895, 8198492044039680253936897286381898793280, -5696592851846359556782377416086512135623, 3158439520742923255959629562622919690156, -1285333173422678508908470370188143767948, 346688086624590833281250000000000000000, -45715694056763623953125000000000000000], 16807, 3200000000000000000000000000000000000000000⟩
+private theorem ud_8_o_2_eq : ud_8_o_2.toRealPoly = upperDiag schedN10P2 8 5 := by
+  have h := ScaledIPoly.recurrence_eq 1 48151734741 15625000000000000000 ud_8_o_2 mu2_s udw_8_o_2 quadPow5_s ug2_8_o_2 rfl
+  rw [mu2_s_eq, udw_8_o_2_eq, quadPow5_s_eq, ug2_8_o_2_eq] at h; exact h
+private def ug2_8_o_3 : ScaledIPoly := ⟨[13, 0, 22, 0, 13], 3, 2⟩
+private theorem ug2_8_o_3_eq : ug2_8_o_3.toRealPoly = Polynomial.C ((72 : ℕ) : ℝ) * c2Poly ^ 2 + Polynomial.C ((6 : ℕ) : ℝ) * s2Poly ^ 2 := by
+  have h := ScaledIPoly.addProd_eq 1 12 1 ug2_8_o_3 (ScaledIPoly.ofNat 72) c2Sq_s (ScaledIPoly.ofNat 6) s2Sq_s rfl
+  simpa [c2Sq_s_eq, s2Sq_s_eq] using h
+private def udw_8_o_3 : ScaledIPoly := ⟨[4102204135212259016803754971701486457, -31807870151260808445342040132239146900, 134415462762273702564684213485455575199, -385985808648558691427073604134979881400, 830800039134347779943603855262957065597, -1401331447027268034377332681819767203500, 1902081589120454923934156102163503725995, -2102700693811710765307104935634052938000, 1902081589120454923934156102163503725995, -1401331447027268034377332681819767203500, 830800039134347779943603855262957065597, -385985808648558691427073604134979881400, 134415462762273702564684213485455575199, -31807870151260808445342040132239146900, 4102204135212259016803754971701486457], 1440376707, 128000000000000000000000000000000000000000000000⟩
+private theorem udw_8_o_3_eq : udw_8_o_3.toRealPoly = (detDPoly schedN10P2) ^ 7 * (schedN10P2.t1 * schedN10P2.t2) ^ 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 udw_8_o_3 detDPow7_s w2Pow1_s rfl
+  simpa [detDPow7_s_eq, w2Pow1_s_eq] using h
+private def ud_8_o_3 : ScaledIPoly := ⟨[-101770005577862774921927489908840705041089, 1893427072043692397706820794998483159219848, -12412325701510236855616027290554066220029707, 49785024080824849207810306896536634682340436, -142510714211670608736259152624789510131505857, 315293110455842200768708770793117004276545808, -563682606431887523196986324120123742855762279, 838466900446273570585017079490142692645317180, -1056963189603203138210290223360712756534387055, 1142241240816896627855494843162710478889924680, -1063391304983661423760693891926934584491303809, 852083155955007850755632667383677399671839308, -583226881142022859944196782551822261732097387, 336118963859966617790808868540648537851947936, -159249406354290921536923687564974904738176077, 59807387906441439561522258514742777178141348, -16757076363329102368875593689091429202240484, 3137198943027176878187176328125000000000000, -295488391454991282472451210937500000000000], 2470629, 12800000000000000000000000000000000000000000000000⟩
+private theorem ud_8_o_3_eq : ud_8_o_3.toRealPoly = upperDiag schedN10P2 8 7 := by
+  have h := ScaledIPoly.recurrence_eq 1 5247 39062500000000000 ud_8_o_3 mu2_s udw_8_o_3 quadPow7_s ug2_8_o_3 rfl
+  rw [mu2_s_eq, udw_8_o_3_eq, quadPow7_s_eq, ug2_8_o_3_eq] at h; exact h
+private def uc2e_8_o_0 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 63, 4⟩
+private theorem uc2e_8_o_0_eq : uc2e_8_o_0.toRealPoly = Polynomial.C ((252 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_o_0 (ScaledIPoly.ofNat 252) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_o_0 : ScaledIPoly := ⟨[38010788453521, -230605927210568, 676687891152988, -1222308338973176, 1402483196247428, -761096484552040, -676687891152988, 2214010750735784, -2880987969401898, 2214010750735784, -676687891152988, -761096484552040, 1402483196247428, -1222308338973176, 676687891152988, -230605927210568, 38010788453521], 151263, 10240000000000000000⟩
+private theorem ue2_8_o_0_eq : ue2_8_o_0.toRealPoly = upperOffSq schedN10P2 8 1 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_o_0 quadPow4_s uc2e_8_o_0 rfl
+  rw [quadPow4_s_eq, uc2e_8_o_0_eq] at h; exact h
+private def uc2e_8_o_1 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 25, 1⟩
+private theorem uc2e_8_o_1_eq : uc2e_8_o_1.toRealPoly = Polynomial.C ((400 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_o_1 (ScaledIPoly.ofNat 400) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_o_1 : ScaledIPoly := ⟨[1444820038858325374777297441, -17531026230657924644096019856, 104621974223996729753687424120, -405018284538365486492640259760, 1131158221967389715576874958938, -2394006187608066497939940843376, 3900952257338009430145312780888, -4788210865650569747036929747920, 3932461642709089927280913241071, -757641980819193950210040521120, -4005574231562006159899000205008, 8362408344846853606323647392032, -10130129369430675936465130994900, 8362408344846853606323647392032, -4005574231562006159899000205008, -757641980819193950210040521120, 3932461642709089927280913241071, -4788210865650569747036929747920, 3900952257338009430145312780888, -2394006187608066497939940843376, 1131158221967389715576874958938, -405018284538365486492640259760, 104621974223996729753687424120, -17531026230657924644096019856, 1444820038858325374777297441], 5764801, 262144000000000000000000000000000000⟩
+private theorem ue2_8_o_1_eq : ue2_8_o_1.toRealPoly = upperOffSq schedN10P2 8 3 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_o_1 quadPow8_s uc2e_8_o_1 rfl
+  rw [quadPow8_s_eq, uc2e_8_o_1_eq] at h; exact h
+private def uc2e_8_o_2 : ScaledIPoly := ⟨[1, 0, 0, 0, -2, 0, 0, 0, 1], 63, 4⟩
+private theorem uc2e_8_o_2_eq : uc2e_8_o_2.toRealPoly = Polynomial.C ((252 : ℕ) : ℝ) * (c2Poly ^ 2 * s2Poly ^ 2) := by
+  have h := ScaledIPoly.mul_eq 1 1 uc2e_8_o_2 (ScaledIPoly.ofNat 252) c2s2Sq_s rfl
+  rw [ScaledIPoly.ofNat_toRealPoly, c2s2Sq_s_eq] at h; exact h
+private def ue2_8_o_2 : ScaledIPoly := ⟨[54918748850451796698746982537168220739761, -999552194139999031981382857357916323669464, 8997214513882344616941702865941194167268436, -53150560457504403677198190835306566742887464, 230756748908057374223760474311887448271028864, -781486855270869217805185887766854441979550616, 2137938686118190989725880422145354677616411484, -4823103504174324204488055115942532806811123816, 9061980814542120632389781432216811921459954220, -14164975806640031085233955835162393087233060920, 18092788654166343948055903083865933121436055540, -17821597865833638502301728838884299094861090760, 10803702164823304893406431170271563603342319040, 3051153832314429697701961221779496756987450760, -20239724554798417282398725208877228993219735460, 34594160312256077714836144029669247156963932280, -40192989294044666703633343647565600282588083770, 34594160312256077714836144029669247156963932280, -20239724554798417282398725208877228993219735460, 3051153832314429697701961221779496756987450760, 10803702164823304893406431170271563603342319040, -17821597865833638502301728838884299094861090760, 18092788654166343948055903083865933121436055540, -14164975806640031085233955835162393087233060920, 9061980814542120632389781432216811921459954220, -4823103504174324204488055115942532806811123816, 2137938686118190989725880422145354677616411484, -781486855270869217805185887766854441979550616, 230756748908057374223760474311887448271028864, -53150560457504403677198190835306566742887464, 8997214513882344616941702865941194167268436, -999552194139999031981382857357916323669464, 54918748850451796698746982537168220739761], 872001093663, 67108864000000000000000000000000000000000000000000000000⟩
+private theorem ue2_8_o_2_eq : ue2_8_o_2.toRealPoly = upperOffSq schedN10P2 8 5 := by
+  have h := ScaledIPoly.mul_eq 1 1 ue2_8_o_2 quadPow12_s uc2e_8_o_2 rfl
+  rw [quadPow12_s_eq, uc2e_8_o_2_eq] at h; exact h
+private theorem um_8_o_0_eq : ScaledIPoly.one.toRealPoly = upperMinor schedN10P2 8 1 0 := ScaledIPoly.one_toRealPoly
+private theorem um_8_o_1_eq : ud_8_o_0.toRealPoly = upperMinor schedN10P2 8 1 1 := ud_8_o_0_eq
+private def um_8_o_2 : ScaledIPoly := ⟨[516223204649515610332451476885252264551978029103075465409768987, 773800243947770431489222049175446128966684042356143172741051832, -1404921671450529642399050927476795727912808956993872234596450220, 2266758418089960748337845797779261564437036480692497980895240720, 1101254342127488296231876304835296016872483821932700180036050482, 943972686180683600285806494896339804266083813432999000136885760, -2520850342384634437434379893332318990127629888688490907415552132, 4224857926083957837409739592270034283963566151205823169832131280, 1950682300661894096626094281298864241232215577652946559123583707, -3458315331038446483713861268914940650783253204138634649602691000, 1430249345918208451731557049139448861936349398042101853838890760, 2083569056934578603920284543196078722382311239463320768547874592, -187590021207007617447759756746338837154374941782108550042514768, -2572947378936497300197971721399910307243475000000000000000000000, 2927594850529235267870950325882257100185325000000000000000000000, -1376429128038077750000000000000000000000000000000000000000000000, 226876893581953468750000000000000000000000000000000000000000000], 7203, 160000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_o_2_eq : um_8_o_2.toRealPoly = upperMinor schedN10P2 8 1 2 := by
+  have h := ScaledIPoly.recurrence_eq 1 1 328125000000000000000000000000000000000000000000 um_8_o_2 ud_8_o_1 ud_8_o_0 ue2_8_o_0 ScaledIPoly.one rfl
+  rw [ud_8_o_1_eq, um_8_o_1_eq, ue2_8_o_0_eq, um_8_o_0_eq] at h; exact h
+private def um_8_o_3 : ScaledIPoly := ⟨[2018162130248982253414294428219995721642300594068218118668436078414917063349108711141599733188728493, 26906015046384071103278757220716579238423278290873944056251324763213287728096250238140617766266069272, -142292693645634850777475608920441889590179914047618148979258529176437475888849293319323832272221685743, 330841324857516407405489664586801130976305140629263059773130974534611994029595034759184717028129051588, -198110837591510019453400225724091478787028837640736514145933768002906710153398816506890242111256930352, -878165452075735133106177393626199835820843454612197654697429876010118758491844296303917468713694559456, 3329792725500819074043988288520685536169409576978673415666063177622867759871871971560195696322235625700, -6766147494719137536501709941241756240380913985422528887177204322533655585352602532142470342846921447184, 10777766551348056969314075130557843296730073628660572912183124429972409160927503394912873277269711025110, -15260173483984342869020083872431527146406964532758849993356165220036326075663462190557819990635239146256, 20166110069407416757899192505464984624514742828595548037858185673227193258643442833939628987751185095086, -23764293879466039946321341841601297829642875984246483655765750584005258806966862322162076586380413326760, 23875280735944067775301534899151719679887545747406313641325141208373037554141513540256756396271674954444, -19745948477437013416326787976264550908001357680183190165685322442389830991202526177221434507420547443520, 13207865073526342205512688616706844979236383823176896127841155399217049497030441754083988905849436628836, -5715969518024902125430436895313722305476942043842876873775706504942047316978417884307712066010218597456, -2718871104531776216687039017467529818054917476065827477225481627033362759744050321593659737972167289275, 12215028229567013535084405791404002531011089649864062012804653883221667014018044800875812543254030341816, -20634871470599425171402051480334064616293297575281280419367301872623685916937965440563478787337723063415, 25323672919033854244032576570627068364988615616259495108467035995347335546308383898633218380883728874244, -25655795917127202545050310303015232661101544741189842422747660317363818444723856297722988635293549594532, 23330335594774927322050651202646170017681578233561995355028038121544459979231295498637958671731666825568, -19934430599891306147084149460494770285684938092234941332392419435644877442884559152061855044400326687888, 15839108127356674687892395613782092100603896148960491874959357359255736708363963304643595763308177532992, -11108148676903773903042700293884845768443192389591837378435356106271279501790681284664076731985014981312, 6500233282923276117766962424274113962035264000000648236186049013739602871580720397000000000000000000000, -3025039285007694819082046721371921757835512487153586952041357017927620676191002249250000000000000000000, 1067115928244793786428459420509470810285395709831677851557952734375000000000000000000000000000000000000, -267155831175039840962626716788515868651931188509634398246149609375000000000000000000000000000000000000, 42012486966621869630857871631079725585937500000000000000000000000000000000000000000000000000000000000, -3077742524875261175825222613441050292968750000000000000000000000000000000000000000000000000000000000], 363182463, 512000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_o_3_eq : um_8_o_3.toRealPoly = upperMinor schedN10P2 8 1 3 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 9765625000000000000000000000000000000000000 um_8_o_3 ud_8_o_2 um_8_o_2 ue2_8_o_1 ud_8_o_0 rfl
+  rw [ud_8_o_2_eq, um_8_o_2_eq, ue2_8_o_1_eq, um_8_o_1_eq] at h; exact h
+private def um_8_o_4 : ScaledIPoly := ⟨[-108838019846293601020939927668915203872382571480466757890129882287313389910337311301611525165232739588785694383803629608465723356233076682959, 1035336743307511690526091879131154734234117980489440479845931348257550669234397977635103220552211726776825277410946784136274387628200562803952, 8055357071921700658315432120441498910119342375572230148444782586559716387408746230255934671103711972801041596908131646202266408696898229487744, -151877795930720254862897874247540747619773960244745005203437697492704170675310622383864773055053974235601554752757263578257737062243935068515584, 1064958872153408983229494407825651026052354564416264155957532262413391531904839572326474953983304532817578576588535551208381272551787620441839448, -4705116558946864446863461710276107469369049406928000689829878918854947081095291605465313732869057024668085196838709980295502701837268077011362112, 14760901525093683931336455620725074435655007342603302507311746790210161525018555034959053383773790265344482262050168438405673471121629160633967408, -33536779941837916278531879744561702477723961360051636324563631472797551260474838957828223055078860081888969572418187815308870513683573627964221504, 49941559826115098178974139466399308006717494811214131506677219815408124587509987922035314372610429537153537186066709926492731825374511007991884124, -14627040414614041690839063642642381392731029108695164490439713136526983873744109354083084507822328059371692159807175055924098452521209164779404928, -193484540144278225904365020316750396501919519291554967120948516538038337124072597735409309176604952104463090657580514608509321666764380223664468016, 793085335123898777303154115658312767179270853898569847078533077121363443890002410021059776968499023866123817520813324909699419438946948956999311296, -2095854047378331094272663512435657072019574830730314150200735092485931846037366479286981013466432934903209213735139074795544079704373855763330210488, 4454614248786789419580649354777483318148859463020077149103748108876479068441964171254963702593207893012961610327706027384611217192805549663227310528, -8163946493424754262016006986846267981729201590032013278562770125780844005777051408024557890169325086390053092914246854522275241088130782850085188176, 13330536596164488134384552465533192031208298970467525737549944170704432985037937685123509403557288541363444503029582921301992319088377220119451689664, -19744064478210909524955439473330017809301204288136211947214970555897286978358825929889889508945580898736330979830804324388110240721384886260756746906, 26791096441908300443537179079686045069925118314245748439043550055512493214068529170243936410368513891484344088024433449458265127772784352679936816608, -33460085276320266241827653844455871816475496241975844935358857558722800215202344282120766555360334808147109408387555492583109312025922386269778716208, 38472266609767615435847981315405438843364678574539962842208325839631472828355408855211624351503282581667556428576037279169662238740938320828964522176, -40532033418190214604574146447276470732630412218682420122209827750482978343121868877262556512215441244637815731760868898326850259070019079777206045944, 38638103965938864726246115835294797599074695047819769346561542839054662410475804583303537924000079837646129984429054690079910288184638523212095651136, -32363844869784851067029574217388561549997040332692213680193545728360742022900485146748647049729325065242512355184345458272987013218300841141872775408, 22021031887885837133350102032606573221610236530973561618855929460848809223245524966832173340858199373677413552466950265484732730684780633434862873408, -8657100715116666174447371683558075803876001712653148177626182979109273289475249605758120322186693327387955664287820782105023878032700256288264677796, -6117211391774409557226355113727519201665993268359456037354368914822069500699816136152399881613572229073671687968886481508587980593688246547895975936, 20429916832344127606408759334017827455751747651798928458306763107037749034301434642887811824053324388055321863980660452495018303563190090588925370864, -32506876920412212271172389813833584754306067812445239519034332647021054101093104521080224563363666305058883713345045841629413248212131064085499412672, 41001486189765782765649768929921872504931712362801644609805812865288616059168395010416134070254372690704375284598567854997683142621073613824447131512, -45218260450450645222646018011387718993308031288073995567779208736525335030350821869988069697907908733455874201876669518345480070151968395046034678464, 45184553116526241347634161575441892697915729486999988513346752661195432060435998822060846831836743154683881874513739017880671240691134546729714583824, -41565527880095517405524603519291168879787187821098174150593654425481674018659382592155315101359049802110642152423067039711230056242649088046121206208, 35457184801544530156854411145907974792834666969824631616884851251532498523216532440207628975764696573505654467201184083014553512687479888443935046449, -28119692607915657460515798152051876949014732524470491498606195969757470012294117502301195416312343618636569469090935517570084527574106128170077082704, 20720789174289077163388590526828005846002233402634666303143347377630803127645695440632596293338854659481442123570501127687256736367915712484524729328, -14145551138761738503725521448814852650436569322083333741639942249879947585928262127153447055049703521219730504536417060069260588945045813661743147712, 8902978204146761524266000476148284991702925137579181954373333558849615051909884325738221197902647863332528906591197843774617433155969183911254136928, -5132249730903607745382992080671875515695566981714649175566433424620285933120461869538413364269106705600985641005730918826800295188801619763923030784, 2688010215961070834138849288142732255259864456994388694076234312317583564572403415152313834611387215918552859039638029590637093708047626914071961344, -1266898421352514966352568032537157588197248254371936032945899313627715734943180277976390499577411442923431031522203769759311569678278152997780845568, 531296091927262503307676367640870860534906145758337702651684590388457201919320868146501429341115289309464872139499054715163083277952361805263278336, -195596269399431696285887685584462899517186573878847793387073245547489131074238494504533166893063444629829522811852621964414178137500000000000000000, 62174940073319081798969552540889291616253903984094444420164084341774260737809193919777485288521103960087581823663384323805856777500000000000000000, -16706174402016872702496077841547987630688589118508646186703981591074499294070015901812486254928896919052979570312500000000000000000000000000000000, 3687143895640790594300923870509158659636387978405523969037270066456986850942975976386630522113458557444805722656250000000000000000000000000000000, -641327696366792113267160883459993644837434460082152799596436788620351861045309316587493896484375000000000000000000000000000000000000000000000000, 82343569074353019940322849465803821190768496186836342625181005152148702415656942857574462890625000000000000000000000000000000000000000000000000, -6925947109321817529789386798116227251768558084159293729375000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 285401066656367381280985253248184284820454887861250768886718750000000000000000000000000000000000000000000000000000000000000000000000000000000], 2691867376137681, 6553600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000⟩
+private theorem um_8_o_4_eq : um_8_o_4.toRealPoly = upperMinor schedN10P2 8 1 4 := by
+  have h := ScaledIPoly.recurrence_eq 3 1 4272460937500000000000000000000000000 um_8_o_4 ud_8_o_3 um_8_o_3 ue2_8_o_2 um_8_o_2 rfl
+  rw [ud_8_o_3_eq, um_8_o_3_eq, ue2_8_o_2_eq, um_8_o_2_eq] at h; exact h
+theorem upper_8_o_1_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 1 1).eval r := by
+  intro r hr
+  rw [← um_8_o_1_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 ud_8_o_0
+    [(5, 7, 10, 1600, [161884922982441796981532952887500, 1010604242738378716149778728244500, 2633295487435767453159014729615675, 3666869775832867935355662471592800, 2878766351994597360079596477897934, 1208369710936417927868568535582668, 211893739194857969153865575018859])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_o_2_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 1 2).eval r := by
+  intro r hr
+  rw [← um_8_o_2_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_o_2
+    [(5, 7, 10, 2560000, [3633763124762180112868111711998392606880214009370595142080339355468750000, 59663055224732958671579476218181428380210941072371242587033638867187500000, 459758520705445907584048174091117208627709618815942146310227481150390625000, 2207246813392416437798458180777411027612952889419648377189709003231953125000, 7389521698998903233257662560242861532637638005524862869059098553586666796875, 18293345034038444069147278409458556267818008629879306786113452906900441562500, 34641658361711916055883875246782753524744212193047785816571832776630609468750, 51189127182309392610349353174781536554545194447341603873470779586037186437500, 59653248246129545789963259199739558519561113287855032959247787569085501023125, 55007936257596296777568010637028220250066889969107605711387545814744584825000, 40005496516508693137770847320051010794231562827111973819569309002586105065100, 22705913639727604625503005635781267086271923746105444014094427545077822364320, 9859715321595489816067989761213668106548912101275122446320910735938687974437, 3166681370677419020143574273452226936836928940188051399524660585365312226548, 709443658326665870693563625897383194194282092975816794964056245263506552222, 99056644578125280774435247763889864139259972781140832138230517661588051548, 6493910443015596670056733539738142519059195279264789320536894289139836907])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_o_3_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 1 3).eval r := by
+  intro r hr
+  rw [← um_8_o_3_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_o_3
+    [(5, 7, 10, 4096000000, [1229564686847978845992959946657262069724754999943316304650121720341660794810821120031199931520201265811920166015625000000, 37570900435060009757573997725511365881974978599473588420530387929138242852233189829681323766294740736484527587890625000000, 555341918790074797114995227968456424203042265082977598718918026047064893195000762107248839796654034146666526794433593750000, 5288167253899061937365357373781053746741465767606277851157538644343088541866252700070274286224170268594980239868164062500000, 36449289005990063217735021068339764717613364011164269458679594355332704143945271236841624333734039565212329626083374023437500, 193708900383317807880007063413912359995590132096158812650955788966277982907938096764059112533781670625745901727676391601562500, 825614550216410655862844957892031957463193172461921176652850584754954747185440899232076113703619172752022822760105133056640625, 2898117653568109515951417542144123410772032019549935515553661633890581304777370188288140568269273451373426239000167846679687500, 8538278426092187321141191692885503309546810586143036795040609137823162957944482215705087929360050266253802585864511108398437500, 21407320284401804632174159573410011590420294272105833989368885313189539323569876666670267226044414840845302165243003295898437500, 46152271162272752712564091380902934737772735517438820543150919687068402600356597581396994005765370272790484194989733850097656250, 86227480296290385169560314917839976437101892408542707856158566270018582890877909797598227767245359175518235251791254829101562500, 140423977264362067399064297581085365988666106434424327782416487373956278521471802069343167248636377770903504414463143111328125000, 200173020267063882153098786387285845400908290141031319575975590989833166301674497524022128716989098302503246694496657057421875000, 250482478086032878959173722910648300441464593355853706196954981252102191766521428560469953460288811292842767473096684745302734375, 275598357782956677242582467319169911385461393609853559863489155716070653807357827087519663918015482053667490830553753694171875000, 266772972458390179466569502916683307137467796251222189881374383955246993688603206250356689171345181729585015929613095031259375000, 227060673810532289331897706767064237847000510833820904890077907234388795135826036588896407073803978547559965827732763911716875000, 169654122591398754029491054245540431290149418942739523787723149177365453165350338534990758659116787622859251846132141873024437500, 110962933992751031003776851104963066455053936455955254777633121535470801832347008710807132319385047531064564206701231966112625000, 63265101316553029952024975130673112300622512050621112942794274961740420366393468774406401570158282643228441866750168643308507500, 31261489214377406181365514777883405703632307978997107622567360998525926006456047222279638315287489764828762464739873227055808500, 13284303837933172434262009066756774604399499804274831722148173075673242640020768825588016337453457436023634440567451396357004175, 4804610327517715171960728716025104246828035025865170653272407304552265873454209563466017629215794608348178223183028987493578940, 1458657765190420750006782499988121354865161239166862343548884565812579157641371134518570935498683509343471602022284564977133228, 364777112228653381936846711434701388952611674360914448150732931140386533373710515176094772948642492147828722955671809283644428, 73171994751282139766080840097991988974811009726062763674893646384951629799204711006656229163805901843800609813759240253365370, 11319381753683243603134655509623154739854011331669769825693407928830027337069083075172560159572161562982834005759907058388660, 1267744146782904042405106661776410679352241257582767988127608589494152989124968812579706242350633416384887283691026114978960, 91490612428463862052407928856106844967173341584852542803037126637434093547476097139326653309228677181368905996683644109968, 3194762331711634456535565563915907561975561575328087091353113491175862597397902968991054993828089034714374482115206947513])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem upper_8_o_4_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)), 0 < (upperMinor schedN10P2 8 1 4).eval r := by
+  intro r hr
+  rw [← um_8_o_4_eq]
+  exact ScaledIPoly.pos_of_checkPosOnIcc 1 2 7 10 um_8_o_4
+    [(5, 7, 10, 6553600000000, [6207608056736332461320761118208359297777477341836715559316607925317846105184229364227997751583701831218177366601108790996414763014016457987054309342056512832641601562500000000, 302226284942845418791412019042363641970863881873598267699865141040524922791217764313223215631224358538656500814363658166151832787867104514134553028270602226257324218750000000000, 7207980038825819465436305624731085848656116867884698644363799374162185534019410251414628361108496244487231543969859090262851456102580532413526270829606801271438598632812500000000, 112231054912421113345455735167239814336903072286854609889208130465487426408160455043650548372841099332563961728624890223581431184870609807605092100857291370630264282226562500000000, 1282863475582802527124911390686930867910179257926242258826796948271438330304198939001580584571406025436647959240294547603614709911322589144141936117193836253136396408081054687500000, 11477107911139199228625248773887397942246022182256455330089922040167587528223397120481005758689830475389708217863101558308550178820791359499517788417506380937993526458740234375000000, 83671188150400773308068930184504595289327627687461501235871614466673509519337890763361653932312897428406816796410835976964493568303409320138790899572359194280579686164855957031250000, 510990396508518639598188239430866046872094755082314454175544353844212743899231833036978523911523241651326020937319540809791509116429831180345209680551615747390314936637878417968750000, 2667188798401268847742102519056911044091268881142998231652864035910878107913379466463141255538907745933926327793772282498714077464252768683814678413517665330800809897482395172119140625, 12080425946540587006838503078602972175637245025156406264328070355407776688077264129725617827395940093921752223088065769502417856234212975614632813332473376198322512209415435791015625000, 48042314486843425176736759767271724822352942540236086642756474968120775921010758022637394930901922142145848026389863575542939920214841730038800298199813593404076527804136276245117187500, 169340217919163970171403206330983921544989856315837215020454405890342782618531027912096856948083060964255805793282134580402961691253430808392573091274051205020952038466930389404296875000, 533084668489668467654166774510199802599660406086232441628885707692843729108105178393416460717348132041861277770158226543808054304866817428225181166067484566226375056430697441101074218750, 1508145767340911296880890330290420805778452549108346830185223765882592408904693916185908011203220277915161427727622835897159248426864243744460058291911497652410129867494106292724609375000, 3854301659080923379471287189632222851265396336176583703859424079198895720079951801570665599278417813712172579982504025926197303273204357620548029886391877875804034330695867538452148437500, 8936595563556194226614791073392975601558918592253378710921790438992732142801048593876853966577507167694235410508101903865987694605184558826332561635476232214887965553796291351318359375000, 18866142547403725903625775863808801364570499126791347773374202219715254607808520784495127428926764602795854736771359050584142789189275056912916394512605616647809926912835896015167236328125, 36373192820298567633679939666840927009849576976699671170131041802314486033018264728726982986249013357423876710569393051500488771068683179377937455612916482427740897052377700805664062500000, 64202204486955268709883479839853485346123703837290676079328089250618208944946688772579085008037938257215274144853833912166238921246155309173559872964711318049862734242701377868652343750000, 103963483584659930857966469131588107987132125621178355689593865778471084688470450177410441804467499945083175099050316618327450248298976391651337886071252887352890310728642990112304687500000, 154702651431522066599661405476666611324872271574625707413343040841650760355075778787302824451116107249596152581045171328471262104021243812873180304736604269172040452902277640533447265625000, 211822894776403621359260469655405516180977121999558955457877222083737669119753580272110462478567440700464830443404139942164428434302642604718878007698241880635749363563438319702148437500000, 267140419883962140346045908102909267081747863754709948559539430694748099238118160598463459873367903146586539044453829142601974854713491707204794183842364596173382734266164895324707031250000, 310528648116160680202768888977765205422139023005129915898730128814318896123162745637513741360947829433858783919897196443858963662673100416714247083835535818101851504150580672558593750000000, 332843149773608256348076075152280002868068544575424598004326635454685932334816346772866562738656526904325515316330671118249507527115387958070193976089980116689344254562537288738098144531250, 329013968813039085341992146437552720935085157549530027547892338634910142433650681410368756079768197415368685430720977977209217718785196735514387479398697173786460855170493567151855468750000, 299894327720300861296010418053047865840048364659396137694304268629333860636037704454574027895862787989292530064585407714102036004813701816677024285367122352420463931453616896933056640625000, 251955688853223816879282848059314168242590356520607120255530126160524953989505210285239456355485477633678454374195223018195521082938446872901278368316498818818270409902508154830566406250000, 194976206479831656216092562826823405056397762825149938783279219111407877617395347213894027211605114474275319019508612549105005940317752391616220893168317431043275790051971528717278320312500, 138838711541862324356953667155867228093122102693952720665197947089908841028671829612474384149514446245922247846765724347059125456807031109686284329669501150883086901670574894274744531250000, 90853619529437934299334857485250573165792072894899557911380090071342887347921833188076624205591408470229632917403660101979889341335572080879190097212973166764934133295565937509302578125000, 54545166539555862458832716382052477925727150222043744336576631230293329772683612072627239378274297139338759569314003095269387749985363022987334682454631844491779297447965967401212656250000, 29982228090160093098158047669040481663514943941405633934571566467176149494037001703153812994940076357560537868540829565385910950046015079212714497552196611557581048670392553916942644531250, 15051702714014345976317862205373654622824533763060091464488390071475090246974519121384385362940971411871261685416300928958361914346775354540794088408814165227151984164641803004127412500000, 6880534553357705712248514566944757597371439996147444998796410408119484217030022936180183517043394506114980387328032191891358498543188179431279951553716273635909873935471598964548138750000, 2853753202510133499636144057471859699889175825724041590786455711550576327297444608927354014745936265019753293328400628400629016457559550938427378544052550620771578620957447586096789500000, 1069308556819988479788603364974748191945110106279310998956332546277867380038529871051751096463929411517338218349350203246009729467449221825477618204969209156749278868502466530997893405000, 360115137294614223794079878824981535154471386707992476069800289994643472550617650897775237123980270322714610736614605330127924012074086466314402764651043239157328094804317721039212340000, 108323778777169841537753296517659235505670863340871354628235510625121185229068311633156317285957132076239761708353891967634982398053010957458756539519027524013211568767251915557976915200, 28883414683248116096132375119887173337726611999240880180806146972616774418748346820716547480995838377855120449385384495872542484399729906537499867039935958446666732512818231360290166160, 6762976470404937656951771648633921328614579149236223647093379143303345558308900795818718272077973106304721084942089687826284471580251128915940564037750587004717816398495864663915582141, 1374262777312686457051069261947441124658260001992267000915058638549888944857128321769923052997566896215308860084170562972825706387867601289663382766865199623149929110603402675646059368, 238706767905026409320677704093463302359744992298309766452176504571667758615367249764019456593403311477674828251768765174889154532790289987311416629770804387859404570926292148974741068, 34738864174215550012792941892302291893932013714244397028454674458912995272858467029994383339067106594455941358198805107027151191728915352246841454568159789384762174368018399667173816, 4120257715166371037238992726675164406310608673372375091568468469821412982596377517339403832524820193793894975962208782285232568042124594338725425924540961143532436465955058632175230, 382549916268633352640380048874101981350936988160877613653221645964568454022066411157604097772435785094281437332858821607640001402960767568348468607372375249882238348727654839172696, 26079187803795207773824911937287976665839200245009189246900743976177131142304395014373458061817762523213071111553541193871394081601540940770017400953771463089087834063039578303388, 1160904417846237039368047831270667892933994036413904765034479517960011033840958208336898675935136458618149143169828594824977630730472473290552068693952387125065819505865704385048, 25319474640483237501028917254156331194751899141769185027467686475945761668692240467810884101967628842170275599650807193985255123408176129153194311067707336558187602488193612561])]
+    rfl rfl rfl r (by simpa using hr)
+
+theorem params_pos : ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)),
+    0 < (schedN10P2.t1 - 1).eval r ∧
+    0 < (schedN10P2.t2 - 1).eval r ∧
+    0 < c2Poly.eval r ∧
+    0 < (d00Poly schedN10P2).eval r ∧
+    0 < (detDPoly schedN10P2).eval r ∧
+    0 < (quadPoly schedN10P2).eval r ∧
+    0 < (trLamPoly schedN10P2).eval r :=
+  fun r hr => ⟨param_t1_pos r hr, param_t2_pos r hr, param_c2_pos r hr,
+    param_d00_pos r hr, param_detD_pos r hr, param_quad_pos r hr, param_trLam_pos r hr⟩
+
+theorem minors_pos : ∀ (k parity j : ℕ), 0 ≤ k → k ≤ 8 → parity ≤ 1 →
+    1 ≤ j → j ≤ blockLen k parity →
+    ∀ r ∈ Set.Icc ((1 : ℝ) / (2 : ℝ)) ((7 : ℝ) / (10 : ℝ)),
+      0 < (lowerMinor schedN10P2 k parity j).eval r ∧
+      0 < (upperMinor schedN10P2 k parity j).eval r := by
+  intro k parity j hk_lo hk_hi hpar hj_lo hj_hi r hr
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 := by omega
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · have hj1 : j = 1 := by simp [blockLen] at hj_hi; omega
+      subst hj1; exact ⟨lower_0_e_1_pos r hr, upper_0_e_1_pos r hr⟩
+    · simp [blockLen] at hj_hi; omega
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · have hj1 : j = 1 := by simp [blockLen] at hj_hi; omega
+      subst hj1; exact ⟨lower_1_e_1_pos r hr, upper_1_e_1_pos r hr⟩
+    · have hj1 : j = 1 := by simp [blockLen] at hj_hi; omega
+      subst hj1; exact ⟨lower_1_o_1_pos r hr, upper_1_o_1_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl : j = 1 ∨ j = 2 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_2_e_1_pos r hr, upper_2_e_1_pos r hr⟩
+      · exact ⟨lower_2_e_2_pos r hr, upper_2_e_2_pos r hr⟩
+    · have hj1 : j = 1 := by simp [blockLen] at hj_hi; omega
+      subst hj1; exact ⟨lower_2_o_1_pos r hr, upper_2_o_1_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl : j = 1 ∨ j = 2 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_3_e_1_pos r hr, upper_3_e_1_pos r hr⟩
+      · exact ⟨lower_3_e_2_pos r hr, upper_3_e_2_pos r hr⟩
+    · obtain rfl | rfl : j = 1 ∨ j = 2 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_3_o_1_pos r hr, upper_3_o_1_pos r hr⟩
+      · exact ⟨lower_3_o_2_pos r hr, upper_3_o_2_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_4_e_1_pos r hr, upper_4_e_1_pos r hr⟩
+      · exact ⟨lower_4_e_2_pos r hr, upper_4_e_2_pos r hr⟩
+      · exact ⟨lower_4_e_3_pos r hr, upper_4_e_3_pos r hr⟩
+    · obtain rfl | rfl : j = 1 ∨ j = 2 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_4_o_1_pos r hr, upper_4_o_1_pos r hr⟩
+      · exact ⟨lower_4_o_2_pos r hr, upper_4_o_2_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_5_e_1_pos r hr, upper_5_e_1_pos r hr⟩
+      · exact ⟨lower_5_e_2_pos r hr, upper_5_e_2_pos r hr⟩
+      · exact ⟨lower_5_e_3_pos r hr, upper_5_e_3_pos r hr⟩
+    · obtain rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_5_o_1_pos r hr, upper_5_o_1_pos r hr⟩
+      · exact ⟨lower_5_o_2_pos r hr, upper_5_o_2_pos r hr⟩
+      · exact ⟨lower_5_o_3_pos r hr, upper_5_o_3_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_6_e_1_pos r hr, upper_6_e_1_pos r hr⟩
+      · exact ⟨lower_6_e_2_pos r hr, upper_6_e_2_pos r hr⟩
+      · exact ⟨lower_6_e_3_pos r hr, upper_6_e_3_pos r hr⟩
+      · exact ⟨lower_6_e_4_pos r hr, upper_6_e_4_pos r hr⟩
+    · obtain rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_6_o_1_pos r hr, upper_6_o_1_pos r hr⟩
+      · exact ⟨lower_6_o_2_pos r hr, upper_6_o_2_pos r hr⟩
+      · exact ⟨lower_6_o_3_pos r hr, upper_6_o_3_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_7_e_1_pos r hr, upper_7_e_1_pos r hr⟩
+      · exact ⟨lower_7_e_2_pos r hr, upper_7_e_2_pos r hr⟩
+      · exact ⟨lower_7_e_3_pos r hr, upper_7_e_3_pos r hr⟩
+      · exact ⟨lower_7_e_4_pos r hr, upper_7_e_4_pos r hr⟩
+    · obtain rfl | rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_7_o_1_pos r hr, upper_7_o_1_pos r hr⟩
+      · exact ⟨lower_7_o_2_pos r hr, upper_7_o_2_pos r hr⟩
+      · exact ⟨lower_7_o_3_pos r hr, upper_7_o_3_pos r hr⟩
+      · exact ⟨lower_7_o_4_pos r hr, upper_7_o_4_pos r hr⟩
+  · obtain rfl | rfl : parity = 0 ∨ parity = 1 := by omega
+    · obtain rfl | rfl | rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_8_e_1_pos r hr, upper_8_e_1_pos r hr⟩
+      · exact ⟨lower_8_e_2_pos r hr, upper_8_e_2_pos r hr⟩
+      · exact ⟨lower_8_e_3_pos r hr, upper_8_e_3_pos r hr⟩
+      · exact ⟨lower_8_e_4_pos r hr, upper_8_e_4_pos r hr⟩
+      · exact ⟨lower_8_e_5_pos r hr, upper_8_e_5_pos r hr⟩
+    · obtain rfl | rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by simp [blockLen] at hj_hi; omega
+      · exact ⟨lower_8_o_1_pos r hr, upper_8_o_1_pos r hr⟩
+      · exact ⟨lower_8_o_2_pos r hr, upper_8_o_2_pos r hr⟩
+      · exact ⟨lower_8_o_3_pos r hr, upper_8_o_3_pos r hr⟩
+      · exact ⟨lower_8_o_4_pos r hr, upper_8_o_4_pos r hr⟩
+
+end CholletOrder10.CertsN10P2

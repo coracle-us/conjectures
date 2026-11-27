@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use these proofs, Lean 4 formalizations, or verification artifacts, please cite this repository and the primary publications of the original conjectures."
 title: "Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra: Verified Proofs, Counterexamples, and Lean 4 Formalizations"
 type: software
-version: "0.1.0"
+version: "0.2.0"
 doi: "10.5281/zenodo.24575056"
-date-released: "2026-11-26"
+date-released: "2026-11-27"
 license: MIT
 repository-code: "https://github.com/coracle-us/conjectures"
 url: "https://github.com/coracle-us/conjectures"
@@ -16,27 +16,28 @@ authors:
     orcid: "https://orcid.org/0009-0000-7524-4470"
 abstract: >-
   A collection of four independently verified mathematical results with
-  standalone LaTeX preprints, Lean 4.27.0 kernel-verified formalizations
-  (zero Mathlib), and zero-floating-point exact rational/integer verification
+  standalone LaTeX preprints, complete Lean 4.33.1 + Mathlib formalizations
+  (formal/, 33 track modules, 56,562 LOC, zero sorry/axiom/native_decide,
+  46/46 headline theorems verified strictly on [propext, Classical.choice,
+  Quot.sound]), and zero-floating-point exact rational/integer verification
   artifacts: (1) proof of Chollet's permanent conjecture for all complex
   Hermitian PSD matrices through order n = 10 (advancing n <= 6 by four
-  orders); (2) complete resolution of Lieb's general subgroup permanental
-  dominance conjecture in order 5 (all 156 subgroups and 78 irreducible
-  characters across the 19 subgroup conjugacy classes of S_5, settling all 16
-  transitive proper-subgroup characters outside prior S_n immanants: 13
-  remaining character cases across C_5, D_5(1,sgn), F_20 degree-1, and
-  A_5(phi_pm) plus 3 elementary Lieb + AM-GM cases D_5(rho_1,rho_2) and
-  F_20(theta_4)); (3) disproof of unimodality of order-complex h-polynomials of
-  geometric lattices for all ranks r >= 11 and rank r = 10 over q in [27..73]
-  across the Gabidulin absorption families, with companion low-rank unimodality
-  barriers, strict log-concavity of chain polynomials for rank-4 geometric
-  lattices that are orientable or whose lines all have equal size, and Whittle
-  q-lift zeta identity; and (4) smaller,
-  bipartite, and first end-to-end Lean 4.27.0 kernel-verified counterexamples
-  to the Levit-Mandrescu very well-covered unimodality and log-concavity
-  conjectures (crediting Lucas Baker's July 2026 4,074-vertex corona disproof),
-  together with a Universal VWC representation, strict L-modality (arbitrarily
-  many strict interior peaks), and alpha <= 7 strict log-concavity exhaustion.
+  orders; all 480/480 real-interval Bernstein certificates + analytic bridge
+  formalized in Lean 4 + Mathlib); (2) complete resolution of Lieb's general
+  subgroup permanental dominance conjecture in order 5 (all 156 subgroups and
+  78 irreducible characters across the 19 subgroup conjugacy classes of S_5,
+  formalized unconditionally in Lean 4 + Mathlib including a self-contained
+  zero-external-axiom proof of Zeng's A_4(omega, omega_bar)); (3) disproof of
+  unimodality of order-complex h-polynomials of geometric lattices for every
+  rank r >= 10 and exact global rank-10 window q in [27..73] across the
+  Gabidulin absorption families, with companion low-rank unimodality barriers,
+  rank-4 strict log-concavity, and Whittle q-lift zeta identity formalized on
+  Mathlib Matroid; and (4) smaller, connected bipartite, and Lean 4 + Mathlib
+  verified counterexamples to the Levit-Mandrescu very well-covered
+  unimodality and log-concavity conjectures (crediting Lucas Baker's July 2026
+  4,074-vertex corona disproof), together with full Favaron & Universal VWC
+  equivalences, Ferrers Lemma 4.1, unconditional strict L-modality for all
+  L >= 1, trimodal witness alpha = 7602, and alpha <= 7 strict-LC exhaustion.
 keywords:
   - combinatorics
   - multilinear algebra

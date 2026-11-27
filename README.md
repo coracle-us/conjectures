@@ -1,5 +1,7 @@
 # Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24575056.svg)](https://doi.org/10.5281/zenodo.24575056) [![Release](https://img.shields.io/github/v/release/coracle-us/conjectures)](https://github.com/coracle-us/conjectures/releases/tag/v0.1.0) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Mathematical proofs, explicit counterexamples, frontier advances, Lean 4.27.0 kernel-verified formalizations, and zero-floating-point verification artifacts in multilinear algebra, matroid theory, and graph theory.
 
 [Full Catalogue & Scope Notes](CONTENTS.md) · [Standalone Preprints](preprints/) · [Literature Provenance](sources/PROVENANCE.md) · [Citation Metadata](CITATION.cff) · [License](LICENSE)
@@ -122,4 +124,4 @@ Earlier commits on `main` also archive three standalone computational counterexa
 
 ## How to Cite
 
-Machine-readable citation metadata is staged in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) for archiving upon release tagging (`v0.1.0`). When citing an individual theorem or counterexample, please cite both the corresponding manuscript/directory (with release tag or Zenodo DOI once minted) and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json) (archived release `v0.1.0`, DOI: [`10.5281/zenodo.24575056`](https://doi.org/10.5281/zenodo.24575056)). When citing an individual theorem or counterexample, please cite both the corresponding manuscript/directory (with DOI `10.5281/zenodo.24575056`) and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

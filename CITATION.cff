@@ -3,6 +3,7 @@ message: "If you use these proofs, Lean 4 formalizations, or verification artifa
 title: "Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra: Verified Proofs, Counterexamples, and Lean 4 Formalizations"
 type: software
 version: "0.1.0"
+doi: "10.5281/zenodo.24575056"
 date-released: "2026-11-26"
 license: MIT
 repository-code: "https://github.com/coracle-us/conjectures"

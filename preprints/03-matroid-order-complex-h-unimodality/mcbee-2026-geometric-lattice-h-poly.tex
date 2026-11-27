@@ -1,0 +1,572 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\PG}{PG}
+\DeclareMathOperator{\AG}{AG}
+\DeclareMathOperator{\spanop}{span}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+
+\title[Order-Complex $h$-Polynomials of Geometric Lattices]{Order-Complex $h$-Polynomials of Geometric Lattices Are Not Unimodal}
+
+\author{Jon McBee}
+\address{Independent Researcher}
+\email{jon.mcbee@gmail.com}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{05B35, 05A20, 06C10, 52B05}
+\keywords{Geometric lattice, matroid, chain polynomial, order complex, $h$-polynomial, unimodality, log-concavity, hyperplane absorption, Gabidulin code, Whittle $q$-lift}
+
+\begin{document}
+
+\begin{abstract}
+For a finite geometric lattice $L$ of rank $r$ with proper part $\bar{L} = L \setminus \{\hat{0}, \hat{1}\}$, let $c_{\bar{L}}(t) = \sum_{k=0}^{r-1} c_k(\bar{L}) t^k$ be its proper chain polynomial, $c_L(t) = (1+t)^2 c_{\bar{L}}(t)$ its full chain polynomial, and $h_L(t) = (1-t)^{r-1} c_{\bar{L}}\bigl(t/(1-t)\bigr) = \sum_{j=0}^{r-1} h_j(L) t^j$ the $h$-polynomial of the Cohen--Macaulay order complex $\Delta(\bar{L})$. Following the disproof of real-rootedness and log-concavity of chain and $h$-polynomials by B\'erczi, Coron, Eur, and Li (2026), unimodality of $h_L(t)$ remained open beyond the strong flawlessness inequalities of Nyman--Swartz (2004) (recently extended to arbitrary nested set complexes by Coron--Ferroni--Li, 2026).
+
+We prove that $h_L(t)$ is \emph{not} unimodal in general. Analyzing both the projective Gabidulin absorption family $\mathcal{G}_{r,q}$ of B\'erczi--Coron--Eur--Li and a smaller affine Gabidulin counterpart $\mathcal{A}_{r,q}$ on $q^{2(r-2)} + q^{r-2}$ elements, we establish the exact leading asymptotics as $q \to \infty$ for every rank $r \ge 4$:
+\begin{align*}
+  h_{r-3} &= \frac{(r-3)^2}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-2} &= \frac{7r - 18}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-1} &= q^{E_0} + O(q^{E_0 - 1}).
+\end{align*}
+Consequently, $h_L(t)$ exhibits a strict upper-half valley $h_{r-4} < h_{r-3} > h_{r-2} < h_{r-1}$ (with valley ratio $O(1/r) \to 0$) for every rank $r \ge 11$ and all sufficiently large prime powers $q$. At rank $r = 10$, exact rational polynomial arithmetic and a global Taylor shift at $q = 75$ certify that both $\mathcal{A}_{10,q}$ and $\mathcal{G}_{10,q}$ fail unimodality precisely on the finite set of $16$ prime powers $q \in \{27, 29, 31, 32, \dots, 73\}$, giving the smallest witness $\mathcal{A}_{10,27}$ within the two complete families $\{\mathcal{G}_{r,q}, \mathcal{A}_{r,q}\}$.
+
+We complement this disproof with three structural theorems on the remaining frontier: (i)~a universal double-counting inequality proving that $c_{\bar{L}}(t)$ is unimodal for all geometric lattices of rank $r \le 6$ and $c_L(t)$ is unimodal for all $r \le 8$; (ii)~strict log-concavity $c_2(\bar{L})^2 > 2 c_1(\bar{L}) c_3(\bar{L})$ for every rank-$4$ orientable (in particular $\R$-realizable, regular, or graphic) matroid via Melchior's inequality and for every constant-line-size rank-$4$ geometric lattice; and (iii)~an exact multichain zeta-polynomial identity for Whittle's $q$-lift $L_q(M)$ factoring termwise under direct sums, accompanied by exact integer/rational certifications of real-rootedness and ultra-log-concavity across graphic, binary, ternary, Coxeter, and Whittle-lift matroids up to rank $153$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $L$ be a finite geometric lattice of rank $r \ge 2$ (equivalently, the lattice of flats of a finite simple matroid $M$ of rank $r$) with bottom element $\hat{0}$, top element $\hat{1}$, and proper part $\bar{L} = L \setminus \{\hat{0}, \hat{1}\}$. The \emph{proper chain polynomial} and \emph{full chain polynomial} of $L$ are
+\[
+  c_{\bar{L}}(t) = \sum_{k=0}^{r-1} c_k(\bar{L})\,t^k, \qquad
+  c_L(t) = (1 + t)^2 c_{\bar{L}}(t),
+\]
+where $c_k(\bar{L})$ counts $k$-element chains $\hat{0} < x_1 < \dots < x_k < \hat{1}$ in $\bar{L}$ (with $c_0(\bar{L}) = 1$). By Bj\"orner~\cite{Bjorner1980}, the $(r-2)$-dimensional order complex $\Delta(\bar{L})$ is EL-shellable and hence Cohen--Macaulay; its \emph{$h$-polynomial}
+\begin{align*}
+  h_L(t) &= \sum_{j=0}^{r-1} h_j(L)\,t^j = (1 - t)^{r-1} c_{\bar{L}}\!\left(\frac{t}{1 - t}\right), \\
+  h_j(L) &= \sum_{k=0}^{j} (-1)^{j-k}\binom{r - 1 - k}{j - k} c_k(\bar{L}),
+\end{align*}
+has strictly positive integer coefficients $h_j(L) > 0$ for $0 \le j \le r - 1$. The three polynomials $c_{\bar{L}}(t)$, $c_L(t)$, and $h_L(t)$ are simultaneously real-rooted or not.
+
+Athanasiadis and Kalampogia-Evangelinou~\cite{AKE2023} conjectured that $c_L(t)$ is real-rooted for every geometric lattice $L$, proving the conjecture for partition lattices and subspace lattices. Br\"and\'en and Saud Maia Leite~\cite{BSM2026} subsequently proved real-rootedness for all paving matroids (and hence all geometric lattices of rank $r \le 3$), Dowling lattices, and perfect matroid designs. On the unimodality side, Nyman and Swartz~\cite{NS2004} proved that $\Delta(\bar{L})$ admits a convex ear decomposition and hence that $h_L(t)$ is \emph{strongly flawless},
+\[
+  h_0 \le h_1 \le \dots \le h_{\lfloor (r-1)/2 \rfloor}
+  \qquad\text{and}\qquad
+  h_i \le h_{r - 1 - i} \quad \bigl(0 \le i \le \lfloor (r-1)/2 \rfloor\bigr),
+\]
+and Coron, Ferroni, and Li~\cite{CFL2026} recently extended convex ear decompositions and strong flawlessness to nested set complexes of matroids with arbitrary building sets. Notice that strong flawlessness places no monotonicity constraint on the upper half $j > (r - 1)/2$.
+
+In October 2026, B\'erczi, Coron, Eur, and Li~\cite{BCEL2026} disproved the real-rootedness conjecture of~\cite{AKE2023}---and indeed \emph{log-concavity} of Chow, augmented Chow, chain, and $h$-polynomials---by introducing \emph{hyperplane coalescence} and \emph{hyperplane absorption} (\cite[\S 3.2]{BCEL2026}) on finite geometries, including the affine packing matroids $\mathcal{M}_q^{\mathrm{pk}}$ and the projective Gabidulin absorption family $\mathrm{Gab}_{k,q}$ (\cite[\S 4.2]{BCEL2026}, denoted $\mathcal{G}_{r,q}$ below with $r = k$). While~\cite{BCEL2026} defines $\mathrm{Gab}_{k,q}$ for general $k \ge 4$, their analysis evaluates rank $4$ in Theorem~B(c) (with log-concavity data through ranks $5, 6$) and addresses \emph{log-concavity} only; unimodality of $h_L(t)$ and of $c_{\bar{L}}(t), c_L(t)$, as well as real-rootedness for representable and graphic matroids, remained open.
+
+The purpose of this note is to resolve the unimodality question for $h_L(t)$ in the negative and to map out exact structural barriers and computational frontiers for the remaining open problems.
+
+\begin{theorem}[Disproof of unimodality of $h_L(t)$]\label{thm:main-h}
+Let $r \ge 4$, let $q$ be a prime power, and let $L_{r,q}$ denote either the projective Gabidulin absorption geometric lattice $\mathcal{G}_{r,q} = \mathrm{Gab}_{r,q}$ of~\cite[\S 4.2]{BCEL2026} (on $\frac{q^{2(r-1)} - 1}{q - 1} + q^{r-1}$ elements, with $E_0 = \frac{(r-1)(3r-4)}{2}$) or the smaller affine Gabidulin absorption geometric lattice $\mathcal{A}_{r,q}$ defined in Lemma~\ref{lem:gabidulin} (on $q^{2(r-2)} + q^{r-2}$ elements, with $E_0 = \frac{3(r-2)(r-1)}{2}$). As $q \to \infty$ over prime powers,
+\begin{align*}
+  c_k(\overline{L_{r,q}}) &= O(q^{E_0 - 2}) \qquad (0 \le k \le r - 4), \\
+  c_{r-3}(\overline{L_{r,q}}) &= \frac{(r - 3)^2}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  c_{r-2}(\overline{L_{r,q}}) &= \frac{r(2r - 5)}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  c_{r-1}(\overline{L_{r,q}}) &= q^{E_0} + O(q^{E_0 - 1}),
+\end{align*}
+and therefore the order-complex $h$-polynomial satisfies
+\begin{align*}
+  h_{r-3}(L_{r,q}) &= \frac{(r-3)^2}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-2}(L_{r,q}) &= \frac{7r - 18}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-1}(L_{r,q}) &= q^{E_0} + O(q^{E_0 - 1}).
+\end{align*}
+In particular:
+\begin{enumerate}
+  \item For \emph{every rank $r \ge 11$} and all sufficiently large prime powers $q$, since $(r-3)^2 - (7r-18) = r^2 - 13r + 27 > 0$, $h_{L_{r,q}}(t)$ is strictly non-unimodal with dip $h_{r-4} < h_{r-3} > h_{r-2} < h_{r-1}$, valley ratio $h_{r-2}/h_{r-3} \to \frac{7r-18}{(r-3)^2} = O(1/r)$, and final jump $h_{r-1}/h_{r-2} \sim \frac{2q}{7r-18} \to \infty$.
+  \item At rank $r = 10$, both $\mathcal{A}_{10,q}$ and $\mathcal{G}_{10,q}$ have strictly non-unimodal $h$-polynomials ($h_6 < h_7 > h_8 < h_9$) if and only if $q$ belongs to the exact finite set of $16$ prime powers
+  \[
+    \{27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64, 67, 71, 73\}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The valley in Theorem~\ref{thm:main-h} occurs at index $r - 2 > (r - 1)/2$, precisely in the upper half left unconstrained by strong flawlessness~\cite{NS2004,CFL2026}. By contrast, the chain polynomials $c_{\bar{L}}(t)$ and $c_L(t)$ obey a universal low-rank unimodality barrier.
+
+\begin{theorem}[Universal low-rank unimodality of chain polynomials]\label{thm:low-rank}
+Every finite geometric lattice $L$ of rank $r \ge 2$ satisfies
+\[
+  (k + 1)\,c_{k+1}(\bar{L}) \ge 2(r - 1 - k)\,c_k(\bar{L}) \qquad (0 \le k \le r - 2).
+\]
+Consequently, $c_{\bar{L}}(t)$ is unimodal for every geometric lattice of rank $r \le 6$, and $c_L(t) = (1 + t)^2 c_{\bar{L}}(t)$ is unimodal for every geometric lattice of rank $r \le 8$.
+\end{theorem}
+
+At rank $4$, all counterexamples in~\cite{BCEL2026} (and $\mathcal{A}_{4,q}$) are non-orientable and have variable line sizes. Our third theorem proves that both features are strictly necessary.
+
+\begin{theorem}[Rank-$4$ strict log-concavity barriers]\label{thm:rank4-lc}
+Let $L$ be a rank-$4$ geometric lattice (simple rank-$4$ matroid $M$). Assume that either:
+\begin{enumerate}
+  \item $M$ is orientable (in particular, $\R$-realizable, $\Q$-representable, regular, or graphic); or
+  \item every line (rank-$2$ flat) of $L$ has the same cardinality $a \ge 2$.
+\end{enumerate}
+Then $c_1(\bar{L})^2 > 2 c_0(\bar{L}) c_2(\bar{L})$ and $c_2(\bar{L})^2 > 2 c_1(\bar{L}) c_3(\bar{L})$. In particular, both $c_{\bar{L}}(t)$ and $c_L(t)$ are strictly log-concave.
+\end{theorem}
+
+Finally, to probe the representable frontier---specifically the $\F_q$-representable Whittle $q$-lifts~\cite{Whittle1989} of Matt Larson's generalized theta graphs used by Divoux, Lowen, and Wang~\cite{DLW2026} and Divoux, Larson, Lowen, and Wang~\cite{DLLW2026} to disprove Rota's unimodality conjecture for Whitney numbers $W_k$---we build on the maximal-flag (catenary-data) framework of Bonin and Kung~\cite{BK2018} to prove an exact multichain identity for $L_q(M)$ covering chains of all lengths.
+
+\begin{theorem}[Exact Whittle $q$-lift zeta-polynomial identity]\label{thm:whittle}
+Let $M$ be a simple $\F_q$-representable matroid of rank $r$ realized by $\{v_e : e \in E(M)\} \subset \F_q^r$, and let $L_q(M)$ be Whittle's $q$-lift on $E(L_q(M)) = \{e_0\} \cup \{(\lambda, v_e) : \lambda \in \F_q,\, e \in E(M)\} \subset \F_q \oplus \F_q^r$ with $e_0 = (1, 0)$. The zeta polynomial $Z_{L_q(M)}(m)$ counting $m$-multichains $\hat{0} \le F_1 \le \dots \le F_m \le \hat{1}$ in the full lattice $L(L_q(M))$ is
+\begin{align*}
+  Z_{L_q(M)}(m) &= \sum_{j=0}^{m} S_M(m, j; q), \\
+  S_M(m, j; q) &:= \sum_{\hat{0} \le G_1 \le \dots \le G_m \le E(M)} q^{\rk_M(G_j)}
+\end{align*}
+(with $G_0 := \hat{0}$). Moreover, for any direct sum $M_1 \oplus M_2$,
+\[
+  S_{M_1 \oplus M_2}(m, j; q) = S_{M_1}(m, j; q)\, S_{M_2}(m, j; q).
+\]
+\end{theorem}
+
+Section~\ref{sec:thmA} proves Lemmas~\ref{lem:absorption}--\ref{lem:gabidulin} and Theorem~\ref{thm:main-h}. Sections~\ref{sec:thmB}, \ref{sec:thmC}, and~\ref{sec:thmD} prove Theorems~\ref{thm:low-rank}, \ref{thm:rank4-lc}, and~\ref{thm:whittle}, respectively. Section~\ref{sec:computations} records our zero-floating-point computational certifications and exact frontier tables, and Section~\ref{sec:data} summarizes reproducibility and verification scope.
+
+\section{Non-Unimodal Order-Complex $h$-Polynomials}\label{sec:thmA}
+
+\subsection{Sequential Crapo modular-cut absorption and Gabidulin families}
+
+We recall the flat structure of sequential hyperplane absorption via Crapo single-element extensions (cf.~\cite[\S 3.2]{BCEL2026} and~\cite[Prop.~7.2.3]{Oxley2011}).
+
+\begin{lemma}[Sequential Crapo modular-cut absorption]\label{lem:absorption}
+Let $M_0$ be a simple rank-$r$ matroid ($r \ge 3$) on ground set $E_0$, and let $\mathcal{H}_1, \dots, \mathcal{H}_m$ be pairwise disjoint collections of hyperplanes (rank-$(r-1)$ flats) of $M_0$ such that for every $1 \le i \le m$ and all distinct $H, H' \in \mathcal{H}_i$,
+\[
+  \rk_{M_0}(H \cap H') \le r - 3.
+\]
+Define $M_i$ inductively on $E_i = E_0 \cup \{p_1, \dots, p_i\}$ ($p_1, \dots, p_m$ distinct new elements) as the Crapo extension of $M_{i-1}$ along $\widetilde{\mathcal{M}}_i = \mathcal{H}_i \cup \{E_{i-1}\}$. Then:
+\begin{enumerate}
+  \item For every $1 \le i \le m$, $\widetilde{\mathcal{M}}_i$ is a valid modular cut of $M_{i-1}$, so $M_m$ is a simple rank-$r$ matroid on $E_0 \cup P$ ($P = \{p_1, \dots, p_m\}$), independent of the ordering of $\mathcal{H}_1, \dots, \mathcal{H}_m$.
+  \item The proper flats (rank $0 \le \rk \le r - 1$) of $M_m$ are the disjoint union of:
+  \begin{itemize}
+    \item \emph{Type~I:} $F \cup S$, where $F \in L(M_0)$ has rank $d \in \{0, \dots, r-2\}$, $S \subseteq P$ has size $s = |S|$ with $d + s \le r - 1$, excluding precisely the pairs $(F, \{p_j\})$ with $d = r - 2$, $s = 1$ such that $F \subset H$ for some (necessarily unique) $H \in \mathcal{H}_j$. Each valid Type~I flat has rank $d + s$ and lower interval $[\hat{0}, F \cup S]_{L(M_m)} \cong [\hat{0}, F]_{L(M_0)} \times 2^S$.
+    \item \emph{Type~II:} $H \in \mathcal{F}_{r-1}(M_0) \setminus \bigcup_{j=1}^m \mathcal{H}_j$, of rank $r - 1$, with lower interval $[\hat{0}, H]_{L(M_0)}$.
+    \item \emph{Type~III:} $H \cup \{p_j\}$ for $1 \le j \le m$ and $H \in \mathcal{H}_j$, of rank $r - 1$, whose proper subflats in $L(M_m)$ are all $F \subsetneq H$ ($\rk(F) \in \{0, \dots, r-2\}$) together with all $F \cup \{p_j\}$ for $F \subsetneq H$ with $\rk(F) \in \{0, \dots, r-3\}$.
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $i = 0, \dots, m$, the base case $i = 0$ being immediate. Assume the flat classification holds for $M_{i-1}$. Because $\mathcal{H}_i$ is disjoint from $\mathcal{H}_1, \dots, \mathcal{H}_{i-1}$, every $H \in \mathcal{H}_i$ is a Type~II hyperplane of $M_{i-1}$; thus $\widetilde{\mathcal{M}}_i = \mathcal{H}_i \cup \{E_{i-1}\}$ is an upper order ideal in $L(M_{i-1})$. For any distinct $H, H' \in \mathcal{H}_i$, their intersection in $L(M_{i-1})$ lies in $E_0$ and coincides with $H \cap H'$ in $M_0$ (since $M_{i-1}|_{E_0} = M_0$), so $\rk_{M_{i-1}}(H \cap H') \le r - 3 < (r-1)+(r-1)-r = r - 2$. Hence no two distinct hyperplanes in $\mathcal{H}_i$ form a modular pair in $L(M_{i-1})$, proving that $\widetilde{\mathcal{M}}_i$ is a modular cut of $M_{i-1}$.
+
+By Crapo's theorem~\cite[Prop.~7.2.3]{Oxley2011}, the flats of $M_i = M_{i-1} +_{p_i} \widetilde{\mathcal{M}}_i$ are: (a)~$X \cup \{p_i\}$ for $X \in \widetilde{\mathcal{M}}_i$; (b)~$X$ for $X \notin \widetilde{\mathcal{M}}_i$; and (c)~$X \cup \{p_i\}$ (of rank $\rk(X) + 1$) for $X \notin \widetilde{\mathcal{M}}_i$ not covered by any member of $\widetilde{\mathcal{M}}_i$. Rule~(a) turns each $H \in \mathcal{H}_i$ into a Type~III hyperplane $H \cup \{p_i\}$ and sends $E_{i-1}$ to $E_i$. A proper flat $X \notin \widetilde{\mathcal{M}}_i$ of rank $r - 1$ is covered by $E_{i-1} \in \widetilde{\mathcal{M}}_i$, so $X \cup \{p_i\}$ is not a flat. A proper flat $X$ of rank $\le r - 2$ is covered by some $H \in \mathcal{H}_i$ if and only if $\rk(X) = r - 2$ and $X \subset H \subseteq E_0$, which forces $X \cap P_{i-1} = \emptyset$, i.e., $X = F \in \mathcal{F}_{r-2}(M_0)$ with $F \subset H \in \mathcal{H}_i$ (with $H$ unique since distinct hyperplanes in $\mathcal{H}_i$ meet in rank $\le r - 3$). Every other flat $X = F \cup S$ of rank $d + |S| \le r - 2$ (none of which was excluded at steps $< i$, as exclusions occur only at rank $r - 1$) yields $F \cup (S \cup \{p_i\})$ of rank $d + |S| + 1 \le r - 1$.
+
+For any valid Type~I flat $F \cup S$, every proper subflat has rank $\le r - 2$ and thus cannot be excluded, giving $[\hat{0}, F \cup S]_{L(M_m)} \cong [\hat{0}, F]_{L(M_0)} \times 2^S$. For a Type~III flat $H \cup \{p_j\}$, $H$ itself is no longer a flat, and $F \cup \{p_j\}$ is excluded precisely when $F \subsetneq H$ has rank $r - 2$.
+\end{proof}
+
+\begin{lemma}[Projective and affine Gabidulin modular-cut families]\label{lem:gabidulin}
+Let $r \ge 4$ and let $q$ be any prime power.
+\begin{enumerate}
+  \item \emph{Projective family $\mathcal{G}_{r,q} = \mathrm{Gab}_{r,q}$ (\cite[\S 4.2]{BCEL2026}):} Set $n = r - 1 \ge 3$ and $M_0 = T_r(\PG(2n - 1, q))$ on $E_0 = \mathbb{P}(\F_{q^n} \oplus \F_{q^n})$ ($|E_0| = \frac{q^{2n} - 1}{q - 1}$). Let $C = \bigl\{\sum_{j=0}^{n-2} c_j x^{q^j} : c_j \in \F_{q^n}\bigr\} \subset \End_{\F_q}(\F_{q^n})$. For each $\alpha \in \F_{q^n}$, define $\mathcal{H}_\alpha = \{H_f : f \in \alpha x^{q^{n-1}} + C\}$, where $H_f = \{(x, f(x)) : x \in \F_{q^n}\}$ is the graph of $f$. Then $\{\mathcal{H}_\alpha\}_{\alpha \in \F_{q^n}}$ consists of $m = q^n$ pairwise disjoint hyperplane families of size $s_{\mathrm{cut}} = q^{n(n-1)}$ each ($m s_{\mathrm{cut}} = q^{n^2}$), satisfying $\rk_{M_0}(H_f \cap H_g) = \dim_{\F_q} \ker(f - g) \le n - 2 = r - 3$ for distinct $H_f, H_g \in \mathcal{H}_\alpha$. Lemma~\ref{lem:absorption} yields the simple rank-$r$ geometric lattice $\mathcal{G}_{r,q}$ on $\frac{q^{2(r-1)} - 1}{q - 1} + q^{r-1}$ elements.
+  \item \emph{Affine family $\mathcal{A}_{r,q}$:} Set $n_{\mathrm{aff}} = r - 2 \ge 2$ and $M_0 = T_r(\AG(2n_{\mathrm{aff}}, q))$ on $E_0 = \F_{q^{n_{\mathrm{aff}}}} \oplus \F_{q^{n_{\mathrm{aff}}}}$ ($|E_0| = q^{2n_{\mathrm{aff}}}$), where rank-$d$ flats ($1 \le d \le r - 1$) are $(d - 1)$-dimensional affine $\F_q$-subspaces. Let $C_{\mathrm{aff}} = \bigl\{\sum_{j=0}^{n_{\mathrm{aff}}-2} c_j x^{q^j} : c_j \in \F_{q^{n_{\mathrm{aff}}}}\bigr\}$. For each $\alpha \in \F_{q^{n_{\mathrm{aff}}}}$, define
+  \begin{align*}
+    \mathcal{H}_\alpha &= \bigl\{H_{f,b} : f \in \alpha x^{q^{n_{\mathrm{aff}}-1}} + C_{\mathrm{aff}},\; b \in \F_{q^{n_{\mathrm{aff}}}}\bigr\}, \\
+    H_{f,b} &= \bigl\{(x, f(x) + b) : x \in \F_{q^{n_{\mathrm{aff}}}}\bigr\}.
+  \end{align*}
+  Then $\{\mathcal{H}_\alpha\}$ consists of $m = q^{n_{\mathrm{aff}}}$ pairwise disjoint hyperplane families of size $s_{\mathrm{cut}} = q^{n_{\mathrm{aff}}^2}$ ($m s_{\mathrm{cut}} = q^{n_{\mathrm{aff}}(n_{\mathrm{aff}}+1)}$). For distinct $H_{f,b}, H_{g,b'} \in \mathcal{H}_\alpha$, the intersection is empty (rank $0$) if $f = g$, and otherwise either empty or a coset of $\ker(f - g)$ of affine dimension $\le n_{\mathrm{aff}} - 2$, hence matroid rank $\le (n_{\mathrm{aff}} - 2) + 1 = r - 3$. Lemma~\ref{lem:absorption} yields the simple rank-$r$ geometric lattice $\mathcal{A}_{r,q}$ on $q^{2(r-2)} + q^{r-2}$ elements.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both constructions, distinct cosets of $C$ (resp.\ $C_{\mathrm{aff}}$) are disjoint and the graph map $f \mapsto H_f$ (resp.\ $(f, b) \mapsto H_{f,b}$) is injective. A nonzero $q$-linearized polynomial of $q$-degree $\le d - 2$ has ordinary degree $\le q^{d-2}$ in $\F_{q^d}[x]$, hence at most $q^{d-2}$ roots in $\F_{q^d}$, so $\dim_{\F_q}\ker(f - g) \le d - 2$. Both families therefore satisfy the hypotheses of Lemma~\ref{lem:absorption}.
+\end{proof}
+
+\subsection{Exact closed-form multichain formula}
+
+In the setting of Lemma~\ref{lem:absorption}, let $\mathcal{H} := \bigsqcup_{j=1}^m \mathcal{H}_j$ denote the set of all absorbed hyperplanes (of total size $M := |\mathcal{H}| = \sum_{j=1}^m |\mathcal{H}_j|$) and let $\mathcal{U} := \mathcal{F}_{r-1}(M_0) \setminus \mathcal{H}$ denote the set of unabsorbed hyperplanes. Let $A(t)$ count $t$-multichains $\hat{0} \le X_1 \le \dots \le X_t < \hat{1}$ in $L(M_m) \setminus \{\hat{1}\}$ ($t \ge 1$, $A(0) = 1$). Let $N_0(d, t)$ be the number of $t$-multichains in $L(M_0)$ ending at rank $d$, and for each hyperplane $H \in \mathcal{F}_{r-1}(M_0)$ let $N_H(d, t)$ be the number of $t$-multichains in $[\hat{0}, H]_{L(M_0)}$ ending at rank $d$.
+
+Partitioning by the top flat $X_t$ according to Lemma~\ref{lem:absorption}(2) yields the unconditional identity (valid for every simple rank-$r$ matroid $M_0$ and arbitrary cut sizes $|\mathcal{H}_j|$):
+\begin{equation}\label{eq:A-multichain}
+\begin{aligned}
+  A(t) &= \sum_{d=0}^{r-2} \sum_{s=0}^{r-1-d} N_0(d, t)\binom{m}{s} t^s
+          - \sum_{H \in \mathcal{H}} N_H(r - 2, t)\,t \\
+       &\quad + \sum_{H \in \mathcal{U}} N_H(r - 1, t)
+          + \sum_{H \in \mathcal{H}} B_H^{\mathrm{abs}}(t),
+\end{aligned}
+\end{equation}
+where $B_H^{\mathrm{abs}}(1) = 1$ and, for $t \ge 2$,
+\[
+  B_H^{\mathrm{abs}}(t) = B_H^{\mathrm{abs}}(t - 1) + \sum_{d=0}^{r-2} N_H(d, t - 1) + (t - 1) \sum_{d=0}^{r-3} N_H(d, t - 1).
+\]
+Indeed, each excluded Type~I flat $(F, \{p_j\})$ corresponds uniquely to a pair $(H, F)$ with $H \in \mathcal{H}_j$ and $F \subset H$ of rank $r - 2$, contributing $B_{M_0}(F, t)\,t$ to the unrestricted Type~I sum; summing $B_{M_0}(F, t)$ over all rank-$(r-2)$ flats $F \subset H$ equals $N_H(r - 2, t)$ identically. (Replacing $N_H(r - 2, t)$ by a global average $\kappa_H N_0(r - 2, t)/W_{r-2}(M_0)$ requires ridge-homogeneity and fails otherwise, e.g., on $M_0 = U_{2,3} \oplus U_{2,3}$ with a singleton cut, where $A(2) = 208$ matches~\eqref{eq:A-multichain}.)
+
+When all hyperplanes $H \in \mathcal{F}_{r-1}(M_0)$ have isomorphic lower intervals $[\hat{0}, H]_{L(M_0)}$, the quantities $N_H(d, t)$ and $B_H^{\mathrm{abs}}(t)$ are independent of $H$, and~\eqref{eq:A-multichain} collapses with $u = W_{r-1}(M_0) - M$ to
+\begin{equation}\label{eq:A-multichain-hom}
+\begin{aligned}
+  A(t) &= \sum_{d=0}^{r-2} \sum_{s=0}^{r-1-d} N_0(d, t)\binom{m}{s} t^s
+          - M\, N_H(r - 2, t)\,t \\
+       &\quad + u\, N_H(r - 1, t) + M\, B_H^{\mathrm{abs}}(t),
+\end{aligned}
+\end{equation}
+with $M = m s_{\mathrm{cut}}$ whenever $|\mathcal{H}_j| = s_{\mathrm{cut}}$ for all $j$. In both $T_r(\PG(D - 1, q))$ and $T_r(\AG(D, q))$, the groups $\mathrm{GL}_D(\F_q)$ and $\mathrm{AGL}_D(\F_q)$ act transitively on flats of every fixed rank $d \in \{1, \dots, r - 1\}$, so both families are hyperplane-homogeneous (and in fact ridge-homogeneous, satisfying $N_H(r - 2, t) = \kappa_H N_0(r - 2, t)/W_{r-2}(M_0)$ where $\kappa_H$ is the number of rank-$(r-2)$ subflats of $H$). Binomial inversion yields $c_k(\overline{M_m}) = \sum_{t=0}^k (-1)^{k-t}\binom{k}{t} A(t)$ ($0 \le k \le r - 1$).
+
+\subsection{Proof of Theorem~\ref{thm:main-h}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-h}]
+We first prove the asymptotic formulas for $\mathcal{G}_{r,q}$ ($n = r - 1 \ge 3$, $D = 2n$, $E_0 = n^2 + \binom{n}{2} = \frac{(r-1)(3r-4)}{2}$).
+
+\medskip
+\noindent\emph{Step 1: Flags in $M_0 = T_r(\PG(2n - 1, q))$.}
+For any strict rank sequence $0 < d_1 < \dots < d_a \le n$, the number of strict flags $F_1 < \dots < F_a$ in $M_0$ is $\qbin{2n}{d_a} \prod_{i=1}^{a-1}\qbin{d_{i+1}}{d_i}$, a monic polynomial in $q$ of degree
+\begin{align*}
+  \Phi(d_1, \dots, d_a)
+  &= d_a(2n - d_a) + \sum_{i=1}^{a-1} d_i(d_{i+1} - d_i) \\
+  &= d_a(2n - d_a) + \binom{d_a}{2} - \Delta(d_1, \dots, d_a),
+\end{align*}
+where $\Delta(d_1, \dots, d_a) := \frac{1}{2}\sum_{u=1}^a \delta_u(\delta_u - 1) \ge 0$ with $\delta_1 = d_1$ and $\delta_u = d_u - d_{u-1}$ ($u \ge 2$). Thus:
+\begin{itemize}
+  \item $\Delta = 0$ if and only if $(d_1, \dots, d_a) = (1, 2, \dots, d_a)$ (the complete flag up to $d_a$);
+  \item $\Delta = 1$ if and only if $(d_1, \dots, d_a)$ omits precisely one rank $j \in \{1, \dots, d_a - 1\}$;
+  \item $\Delta \ge 2$ otherwise.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step 2: Strict chains $\hat{0} < X_1 < \dots < X_k$ in $\overline{\mathcal{G}_{r,q}}$ by top flat $X_k$.}
+
+\smallskip
+\emph{Case A: $X_k = F \cup S$ is Type~I ($\rk(F) = d \in \{0, \dots, n-1\}$, $|S| = s \ge 0$, $1 \le d + s \le n$).}
+If $d = 0$, the number of subsets $S \subseteq P$ is $\binom{q^n}{s} = O(q^{n^2})$, and $E_0 - n^2 = \binom{n}{2} \ge 3$ since $n \ge 3$, so $d = 0$ contributes $O(q^{E_0 - 3})$. For $1 \le d \le n - 1$, $\binom{q^n}{s} = \frac{1}{s!} q^{ns}(1 + O(q^{-n}))$, and the maximum $q$-degree of chains ending at $(d, s)$ is
+\[
+  E_{\mathrm{I}}(d, s) = d(2n - d) + \binom{d}{2} + n s = E_0 - \binom{n - d}{2} - n(n - d - s).
+\]
+Whenever $d + s \le n - 1$, $E_0 - E_{\mathrm{I}}(d, s) \ge n \ge 3$. Thus only Type~I hyperplanes ($s = n - d \ge 1$) can reach $q^{E_0}$ or $q^{E_0 - 1}$:
+\begin{itemize}
+  \item For $s \ge 3$, $\binom{n - d}{2} = \binom{s}{2} \ge 3$, giving $O(q^{E_0 - 3})$.
+  \item For $s = 1$, $d = n - 1$: although $E_{\mathrm{I}}(n-1, 1) = E_0$, absorption excludes $q^{n^2}\qbin{n}{n-1}$ pairs $(F_{n-1}, \{p_\alpha\})$. Using $\qbin{2n}{n-1} = q^{n^2 - 1}(1 + q^{-1} + 2q^{-2} + O(q^{-3}))$ for $n \ge 3$ and $\qbin{n}{n-1} = q^{n-1}(1 + q^{-1} + q^{-2} + \dots)$, the count of \emph{valid} $(n - 1, 1)$ Type~I hyperplanes is
+  \[
+    q^n \qbin{2n}{n-1} - q^{n^2}\qbin{n}{n-1}
+    = q^{n^2 + n - 3}\bigl(1 + O(q^{-1})\bigr).
+  \]
+  Both the $q^{n^2 + n - 1}$ and $q^{n^2 + n - 2}$ terms cancel identically. Multiplying by $q^{\binom{n-1}{2}}$ yields degree $(n^2 + n - 3) + \binom{n-1}{2} = E_0 - 2$, so all valid $(n-1, 1)$ flats contribute $O(q^{E_0 - 2})$.
+  \item For $s = 2$, $d = n - 2$: $\binom{2}{2} = 1$, so $E_{\mathrm{I}}(n-2, 2) = E_0 - 1$. Choices of $(F_{n-2}, \{a, b\})$ together with a complete flag $F_1 < \dots < F_{n-2}$ inside $F_{n-2}$ have count $\frac{1}{2} q^{E_0 - 1} + O(q^{E_0 - 2})$ (any incomplete flag drops to $O(q^{E_0 - 2})$). Fixing $F_1 < \dots < F_{n-2}$ and $\{a, b\}$, a strict chain $X_1 < \dots < X_k = F_{n-2} \cup \{a, b\}$ in $\{0, 1, \dots, n - 2\} \times 2^{\{a,b\}}$ whose $M_0$-ranks cover $\{1, \dots, n - 2\}$ has length $k \in \{n - 2, n - 1, n\}$:
+  \begin{itemize}
+    \item $k = n - 2 = r - 3$: no repeated $M_0$-ranks, so $X_j = (j, S_j)$ with $\emptyset \subseteq S_1 \subseteq \dots \subseteq S_{n-2} = \{a, b\}$. Each of $a, b$ independently picks its first appearance in $\{1, \dots, n - 2\}$, giving $(n - 2)^2 = (r - 3)^2$ chains and contributing $\frac{(r-3)^2}{2} q^{E_0 - 1}$ to $c_{r-3}$.
+    \item $k = n - 1 = r - 2$: either (i)~$X_1 = (0, S_1)$ ($S_1 \ne \emptyset$) followed by $M_0$-ranks $1, \dots, n - 2$, giving $(n - 1)^2 - (n - 2)^2 = 2n - 3$ chains; or (ii)~one rank $j \in \{1, \dots, n - 2\}$ repeats as $(j, S') < (j, S'')$, giving $(n - 1)^2 - (n - 2)^2 = 2n - 3$ chains for each of the $n - 2$ choices of $j$. Total: $(n - 1)(2n - 3) = (r - 2)(2r - 5)$ chains, contributing $\frac{(r-2)(2r-5)}{2} q^{E_0 - 1}$ to $c_{r-2}$.
+    \item $k = n = r - 1$: contributes $O(q^{E_0 - 1})$ to $c_{r-1}$ (subleading to $q^{E_0}$).
+  \end{itemize}
+\end{itemize}
+
+\smallskip
+\emph{Case B: $X_k = H$ is Type~II (unabsorbed hyperplane).}
+There are $u = \qbin{2n}{n} - q^{n^2} = q^{n^2 - 1} + O(q^{n^2 - 2})$ unabsorbed hyperplanes. Inside $H$, a strict flag reaches degree $\binom{n}{2}$ only when complete ($k = n = r - 1$). Thus Type~II contributes $O(q^{E_0 - 1})$ to $c_{r-1}$ and $O(q^{E_0 - 2})$ to $c_k$ for all $k \le r - 2$.
+
+\smallskip
+\emph{Case C: $X_k = H \cup \{p_\alpha\}$ is Type~III (absorbed hyperplane, count $q^{n^2}$).}
+Let the distinct nonzero $M_0$-ranks among $X_1, \dots, X_{k-1}$ be $0 < d_1 < \dots < d_a \le n - 1$; the flag count in $H$ has degree $\binom{n}{2} - \Delta(d_1, \dots, d_a, n)$.
+\begin{itemize}
+  \item $\Delta = 0$ ($q^{E_0}$): $(d_1, \dots, d_a) = (1, \dots, n - 1)$. Since $(F_{n-1}, \{p_\alpha\})$ is excluded, $X_{k-1} = F_{n-1}$ cannot contain $p_\alpha$, forcing $X_1, \dots, X_{k-1}$ all to avoid $p_\alpha$. This gives the unique chain $F_1 < \dots < F_{n-1} < H \cup \{p_\alpha\}$ (length $k = r - 1$), contributing $q^{E_0}$ to $c_{r-1}$ and $0$ at $q^{E_0}$ to $c_k$ ($k \le r - 2$).
+  \item $\Delta = 1$ ($q^{E_0 - 1}$): one rank $j \in \{1, \dots, n - 1\}$ is omitted. If $j \le n - 2$, rank $n - 1$ is present and forces all $X_i$ ($i < k$) to avoid $p_\alpha$, yielding $1$ chain of length $r - 2$ for each of the $n - 2 = r - 3$ choices of $j$. If $j = n - 1$, then $(d_1, \dots, d_a) = (1, \dots, n - 2)$ and $p_\alpha$ is permitted; for $k = r - 2$ (no repeated $M_0$-ranks), the indicator of $p_\alpha$ is any weak binary sequence $0 \le b_1 \le \dots \le b_{n-2} \le 1$, giving $(n - 2) + 1 = r - 2$ chains (while $k = r - 1$ contributes $O(q^{E_0 - 1})$ to $c_{r-1}$). Thus Type~III contributes $(r - 3) + (r - 2) = 2r - 5$ at $q^{E_0 - 1}$ to $c_{r-2}$, and $0$ to $c_k$ for $k \le r - 3$.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step 3: Summation and $h$-vector transformation.}
+Combining Cases A, B, and C gives $c_k = O(q^{E_0 - 2})$ for $k \le r - 4$, $c_{r-3} = \frac{(r-3)^2}{2} q^{E_0 - 1} + O(q^{E_0 - 2})$, $c_{r-2} = \bigl(\frac{(r-2)(2r-5)}{2} + (2r - 5)\bigr) q^{E_0 - 1} + O(q^{E_0 - 2}) = \frac{r(2r - 5)}{2} q^{E_0 - 1} + O(q^{E_0 - 2})$, and $c_{r-1} = q^{E_0} + O(q^{E_0 - 1})$. Applying $h_j = \sum_{k=0}^j (-1)^{j-k}\binom{r-1-k}{j-k} c_k$ yields
+\begin{align*}
+  h_{r-3} &= c_{r-3} + O(q^{E_0 - 2}) = \frac{(r - 3)^2}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-2} &= c_{r-2} - 2 c_{r-3} + O(q^{E_0 - 2}) \\
+          &= \frac{r(2r - 5) - 2(r - 3)^2}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}) \\
+          &= \frac{7r - 18}{2}\,q^{E_0 - 1} + O(q^{E_0 - 2}), \\
+  h_{r-1} &= c_{r-1} + O(q^{E_0 - 1}) = q^{E_0} + O(q^{E_0 - 1}).
+\end{align*}
+
+For the affine family $\mathcal{A}_{r,q}$ ($n_{\mathrm{aff}} = r - 2 \ge 2$, $D = 2n_{\mathrm{aff}}$), affine flags of dimensions $0 \le a_1 < \dots < a_k \le n_{\mathrm{aff}}$ (ranks $d_i = a_i + 1$) have count $q^{2n_{\mathrm{aff}} - a_1}\qbin{2n_{\mathrm{aff}}}{a_k}\prod_{i=1}^{k-1}\qbin{a_{i+1}}{a_i}$, with maximum degree $E_0^{\mathrm{aff}} = 2n_{\mathrm{aff}} + n_{\mathrm{aff}}^2 + \binom{n_{\mathrm{aff}}}{2} = \frac{3(r-2)(r-1)}{2}$ at the complete flag, deficit $1$ for omitting any single rank $j \in \{1, \dots, d - 1\}$, Type~I exponent ($1 \le d \le r - 2$, $a = d - 1$)
+\begin{align*}
+  E_{\mathrm{I}}^{\mathrm{aff}}(d, s)
+  &= 2n_{\mathrm{aff}} + a(2n_{\mathrm{aff}} - a) + \binom{a}{2} + n_{\mathrm{aff}} s \\
+  &= E_0^{\mathrm{aff}} - \binom{r - 1 - d}{2} - n_{\mathrm{aff}}(r - 1 - d - s)
+\end{align*}
+(and deficit $\binom{r-1}{2} \ge 3$ for $d = 0$), and the identical double cancellation
+\begin{align*}
+  q^{n_{\mathrm{aff}}} \cdot q^{n_{\mathrm{aff}}+1} \qbin{2n_{\mathrm{aff}}}{n_{\mathrm{aff}} - 1}
+  &- q^{n_{\mathrm{aff}}(n_{\mathrm{aff}}+1)} \cdot q \qbin{n_{\mathrm{aff}}}{n_{\mathrm{aff}} - 1} \\
+  &= O\bigl(q^{n_{\mathrm{aff}}^2 + 2n_{\mathrm{aff}} - 2}\bigr)
+\end{align*}
+at $(r - 2, 1)$. All chain counts agree identically, giving the same formulas with $E_0 = E_0^{\mathrm{aff}}$.
+
+Part~(1) follows immediately from $(r - 3)^2 - (7r - 18) = r^2 - 13r + 27 > 0$ for all $r \ge 11$ (note $h_{r-4} = O(q^{E_0 - 2}) < h_{r-3}$). Part~(2) follows from exact polynomial arithmetic in $\Q[q]$ using~\eqref{eq:A-multichain}: at $r = 10$, we have $h_7 - h_8 = -\frac{3}{2} q^{116} + \frac{211}{2} q^{115} + O(q^{114})$ for $\mathcal{G}_{10,q}$ and $-\frac{3}{2} q^{107} + 106 q^{106} + O(q^{105})$ for $\mathcal{A}_{10,q}$. Evaluating exact integer $h$-vectors for all prime powers $q < 75$ gives the $16$ prime powers in $[27, 73]$, while expanding $h_{j+1}(75 + u) - h_j(75 + u) \in \Q[u]$ for all $0 \le j \le 8$ verifies strictly positive coefficients in $u$ for every $j$, proving $h_0 < h_1 < \dots < h_9$ for all real $q \ge 75$ (Section~\ref{sec:computations}).
+\end{proof}
+
+\section{Universal Low-Rank Unimodality of Chain Polynomials}\label{sec:thmB}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low-rank}]
+Count pairs $(C, y)$ where $C = (x_1 < \dots < x_k)$ is a $k$-chain in $\bar{L}$ and $y \in \bar{L} \setminus C$ is comparable with every element of $C$. Each $(k + 1)$-chain in $\bar{L}$ arises from exactly $k + 1$ such pairs, yielding $(k + 1)\,c_{k+1}(\bar{L})$. On the other hand, fix $C$ and set $x_0 = \hat{0}$, $x_{k+1} = \hat{1}$, and $g_i = \rk(x_i) - \rk(x_{i-1}) \ge 1$, so $\sum_{i=1}^{k+1} g_i = r$. Each interval $[x_{i-1}, x_i]$ is a geometric lattice of rank $g_i$, and the closures of subsets of any basis of atoms in $[x_{i-1}, x_i]$ embed the Boolean lattice $B_{g_i}$ into $[x_{i-1}, x_i]$. Thus $|(x_{i-1}, x_i)| \ge 2^{g_i} - 2 \ge 2(g_i - 1)$ for all $g_i \ge 1$. Summing over $i = 1, \dots, k + 1$ gives at least $2\sum_{i=1}^{k+1}(g_i - 1) = 2(r - 1 - k)$ choices for $y$, proving
+\[
+  (k + 1)\,c_{k+1}(\bar{L}) \ge 2(r - 1 - k)\,c_k(\bar{L}) \qquad (0 \le k \le r - 2).
+\]
+
+For $c_{\bar{L}}(t)$, the ratio $\frac{2(r-1-k)}{k+1} \ge 1$ holds whenever $k \le \lfloor (2r - 3)/3 \rfloor$. For $r \le 6$, this covers all $k \le r - 3$, so $c_0 \le c_1 \le \dots \le c_{r-2}$, making $(c_0, \dots, c_{r-1})$ unimodal regardless of $c_{r-1}$.
+
+For $c_L(t) = (1 + t)^2 c_{\bar{L}}(t) = \sum_{j=0}^{r+1} d_j t^j$, where $d_j = c_j + 2 c_{j-1} + c_{j-2}$ (setting $c_k = 0$ outside $0 \le k \le r - 1$): when $r \le 6$, multiplying a unimodal nonnegative sequence by the log-concave sequence $(1, 2, 1)$ preserves unimodality~\cite{Ibragimov1956}.
+\begin{itemize}
+  \item At $r = 7$, the inequality gives $c_0 < c_1 < c_2 < c_3 < c_4$ with $c_3 \ge \frac{8}{3} c_2$, $c_4 \ge \frac{3}{2} c_3$, and $c_5 \ge \frac{4}{5} c_4$. Thus $d_0 < \dots < d_4$; also $c_5 \ge \frac{4}{5}\cdot\frac{3}{2}\cdot\frac{8}{3} c_2 = \frac{16}{5} c_2 > c_2$, so $d_5 - d_4 = (c_4 - c_3) + (c_5 - c_2) > 0$. Since $d_7 = 2 c_6 + c_5 > c_6 = d_8$, the only possible valley is $d_5 > d_6 < d_7$, which is equivalent to $c_4 + c_3 > c_6 + c_5$ and $c_6 > c_5 + c_4$. Adding these forces $c_3 > 2 c_5$, contradicting $2 c_5 \ge 2 \cdot \frac{4}{5} \cdot \frac{3}{2} c_3 = \frac{12}{5} c_3 > c_3$.
+  \item At $r = 8$, the inequality gives $c_0 < \dots < c_5$ with $c_4 \ge 2 c_3$, $c_5 \ge \frac{6}{5} c_4$, and $c_6 \ge \frac{2}{3} c_5$. Thus $d_0 < \dots < d_5$; also $c_6 \ge \frac{2}{3}\cdot\frac{6}{5}\cdot 2 c_3 = \frac{8}{5} c_3 > c_3$, so $d_6 - d_5 = (c_5 - c_4) + (c_6 - c_3) > 0$. Since $d_8 = 2 c_7 + c_6 > c_7 = d_9$, the only possible valley is $d_6 > d_7 < d_8$, i.e., $c_5 + c_4 > c_7 + c_6$ and $c_7 > c_6 + c_5$. Adding these forces $c_4 > 2 c_6$, contradicting $2 c_6 \ge 2 \cdot \frac{2}{3} \cdot \frac{6}{5} c_4 = \frac{8}{5} c_4 > c_4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Strict Log-Concavity of Rank-$4$ Orientable and Constant-Line-Size Lattices}\label{sec:thmC}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank4-lc}]
+Let $W_1, W_2, W_3$ denote the numbers of points, lines, and planes of $L$, and $f_{12}, f_{13}, f_{23}, f_{123}$ the flag counts, so $c_0 = 1$, $c_1 = W_1 + W_2 + W_3$, $c_2 = f_{12} + f_{13} + f_{23}$, and $c_3 = f_{123}$. Since $f_{ij} \le W_i W_j$, we always have $c_1^2 > 2(W_1 W_2 + W_1 W_3 + W_2 W_3) \ge 2 c_2 = 2 c_0 c_2$. Set $x = f_{12} > 0$, $y = f_{13} > 0$, $z = f_{23} > 0$.
+
+\medskip
+\noindent\emph{Case~(1): $M$ is orientable.}
+Extending any point $p$ to a basis $\{p, a, b, c\}$ gives three distinct planes $\cl(p,a,b)$, $\cl(p,a,c)$, $\cl(p,b,c)$ through $p$, so $f_{13} \ge 3 W_1$. Every line contains $\ge 2$ points ($f_{12} \ge 2 W_2$) and every plane contains $\ge 3$ points ($f_{13} \ge 3 W_3$), whence $c_1 \le \frac{1}{2} x + \frac{2}{3} y$.
+
+For each plane $H$, the restriction $M|_H$ is a simple rank-$3$ orientable matroid. By the Folkman--Lawrence Topological Representation Theorem~\cite{FL1978}, $M|_H$ corresponds to a simple essential arrangement of $|H|$ pseudolines in $\mathbb{RP}^2$ whose vertices $V = \ell_H$ correspond to lines $\ell \subset H$, each of degree $2|\ell|$. Thus the number of edges is $E = \frac{1}{2}\sum_{\ell \subset H} 2|\ell| = f_{12}(H)$. Because the arrangement is essential and any two distinct pseudolines meet in a unique point in $\mathbb{RP}^2$, there are no $1$-gons or $2$-gons, so $3F \le 2E$. By Euler's formula $\chi(\mathbb{RP}^2) = 1$ (Melchior's inequality~\cite{Melchior1941}),
+\[
+  1 = V - E + F \le \ell_H - \frac{1}{3} f_{12}(H) \implies f_{12}(H) \le 3\ell_H - 3.
+\]
+Summing over all planes $H$ gives $c_3 = f_{123} \le 3 f_{23} - 3 W_3 < 3z$, so $2 c_1 c_3 < 3xz + 4yz$ and
+\[
+  c_2^2 - 2 c_1 c_3 > (x + y + z)^2 - (3xz + 4yz) = (x + y - z)^2 + xz > 0.
+\]
+
+\medskip
+\noindent\emph{Case~(2): Constant line size $a \ge 2$.}
+Here $x = a W_2$ and $c_3 = a f_{23} = az$. Every plane contains a line plus at least one external point, so $y = f_{13} \ge (a + 1) W_3 > a W_3$. By Basterfield--Kelly~\cite{BK1968} and Greene~\cite{Greene1970}, $W_1 \le W_3$, whence $a W_1 \le a W_3 < y$. Thus $c_1 c_3 = (a W_2 + a W_1 + a W_3) z < (x + 2y)z$, and
+\[
+  c_2^2 - 2 c_1 c_3 > (x + y + z)^2 - (2xz + 4yz) = (x + y - z)^2 + 2xz > 0.
+\]
+
+In both cases, $c_{\bar{L}}(t)$ is strictly log-concave; multiplication by the strictly log-concave positive polynomial $(1 + t)^2$ preserves strict log-concavity~\cite{Hoggar1974}, so $c_L(t)$ is also strictly log-concave.
+\end{proof}
+
+\section{Exact Whittle $q$-Lift Multichain Identity}\label{sec:thmD}
+
+Bonin and Kung~\cite{BK2018} introduced catenary data (counts of maximal flags of flats) and studied their behavior under matroid operations; Theorem~\ref{thm:whittle} gives the corresponding exact multichain identity for Whittle's $q$-lift $L_q(M)$ across all chain lengths $m \ge 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:whittle}]
+The flats $F$ of $L_q(M)$ partition into two types:
+\begin{itemize}
+  \item \emph{Type~A ($e_0 \in F$):} Since $(\mu, v_e) = (\lambda, v_e) + (\mu - \lambda)e_0$, $F = \{e_0\} \cup (\F_q \times H)$ for a unique flat $H \in L(M)$, of rank $\rk_M(H) + 1$.
+  \item \emph{Type~B ($e_0 \notin F$):} Because $e_0 = (1, 0) \notin \spanop_{\F_q}(F)$, the projection $\pi \colon \F_q \oplus \F_q^r \to \F_q^r$ restricts to an $\F_q$-linear isomorphism $\spanop_{\F_q}(F) \xrightarrow{\sim} W_G := \spanop_{\F_q}\{v_e : e \in G\}$ for a unique flat $G \in L(M)$. Thus $F = F_{G,\varphi} := \{(\varphi(v_e), v_e) : e \in G\}$ for a unique linear functional $\varphi \in W_G^* = \Hom_{\F_q}(W_G, \F_q)$, giving exactly $q^{\rk_M(G)}$ Type~B flats above $G$.
+\end{itemize}
+Inclusion in $L(L_q(M))$ holds if and only if: $F_{G,\varphi} \le F_{G',\varphi'} \iff G \le G'$ and $\varphi'|_{W_G} = \varphi$; $F_{G,\varphi} \le \{e_0\} \cup (\F_q \times H) \iff G \le H$; Type~A $\le$ Type~A iff $H \le H'$; and never Type~A $\le$ Type~B.
+
+Split any $m$-multichain $\hat{0} \le F_1 \le \dots \le F_m \le \hat{1}$ in $L(L_q(M))$ by the last index $j \in \{0, \dots, m\}$ such that $F_j$ is Type~B ($j = 0$ if all $F_i$ are Type~A). Projecting yields an $m$-multichain $\hat{0} \le G_1 \le \dots \le G_m \le E(M)$ in $L(M)$. Conversely, for any such multichain in $L(M)$ and any $j \in \{0, \dots, m\}$: there is $1 = q^0$ lift for $j = 0$, and for $j \ge 1$ there are $q^{\rk_M(G_j)}$ choices for $\varphi_j \in W_{G_j}^*$, which uniquely determine $\varphi_i = \varphi_j|_{W_{G_i}}$ ($1 \le i \le j$) as well as $F_{j+1}, \dots, F_m$. Summing over $j = 0, \dots, m$ yields $Z_{L_q(M)}(m) = \sum_{j=0}^m S_M(m, j; q)$. For $M = M_1 \oplus M_2$, the additive rank $\rk_{M_1 \oplus M_2}(G_j^{(1)} \cup G_j^{(2)}) = \rk_{M_1}(G_j^{(1)}) + \rk_{M_2}(G_j^{(2)})$ directly gives $S_{M_1 \oplus M_2}(m, j; q) = S_{M_1}(m, j; q) S_{M_2}(m, j; q)$.
+\end{proof}
+
+\section{Exact Computational Certifications and Frontier Tables}\label{sec:computations}
+
+All numerical certifications below use exact integer/rational arithmetic (\texttt{int}, \texttt{fractions.Fraction}, or C++20 \texttt{\_\_int128}), with zero floating-point reliance for any decision.
+
+\subsection{Concrete zero-trust matroid cross-checks}
+
+To eliminate formula or indexing errors, we constructed small concrete absorption matroids explicitly on their ground sets, verified all matroid flat axioms (F1)--(F3) from scratch, and matched brute-force flat-poset DP against~\eqref{eq:A-multichain}--\eqref{eq:A-multichain-hom}; we also cross-checked Theorem~\ref{thm:whittle} on three explicit $\F_q$-linear Whittle lifts (Table~\ref{tab:concrete}). For the $q = 2$ seven-spread Denniston packing of $\PG(3, 2)$ on $16 + 7 = 23$ elements, note that there are two valid rank-$4$ geometric lattices: (a)~the uncoalesced seven-spread absorption keeping all $\binom{7}{3} = 35$ extension-only triples as separate rank-$3$ flats ($W_3 = 511$, $c_{\bar{L}}(t) = [1, 787, 4832, 5026]$); and (b)~coalescing those $35$ triples into a single rank-$3$ hyperplane $P$ ($W_3 = 477$, $c_{\bar{L}}(t) = [1, 753, 4650, 4858]$, which is the concrete $q = 2$ packing checked in \texttt{verify\_\allowbreak all.py}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Zero-trust concrete matroid axiom and formula cross-checks.}
+\label{tab:concrete}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Concrete Matroid & $r$ & $|E|$ & $(W_1, W_2, W_3, \dots)$ & Brute-Force $c_{\bar{L}}(t) = \text{Formula}$ \\
+\midrule
+$U_{4,6} + 2$ cuts & $4$ & $8$ & $(8, 28, 44)$ & $[1, 80, 336, 288]$ \\
+$U_{5,8} + 2$ cuts & $5$ & $10$ & $(10, 45, 120, 194)$ & $[1, 369, 3570, 7880, 4800]$ \\
+$\mathcal{A}_{4,2}$ ($4$ cosets, $\F_4$) & $4$ & $20$ & $(20, 190, 336)$ & $[1, 546, 3276, 3368]$ \\
+$q=2$ packing (uncoal.) & $4$ & $23$ & $(23, 253, 511)$ & $[1, 787, 4832, 5026]$ \\
+$q=2$ packing (coal.\ $P$) & $4$ & $23$ & $(23, 253, 477)$ & $[1, 753, 4650, 4858]$ \\
+$\mathcal{G}_{4,2}$ ($8$ cosets, $\F_8$) & $4$ & $71$ & $(71, 1183, 4839)$ & $[1, 6093, 50555, 61999]$ \\
+$L_2(K_4)$ & $4$ & $13$ & --- & $[1, 62, 283, 270]$ \\
+$L_3(U_{3,4})$ & $4$ & $13$ & --- & $[1, 104, 502, 480]$ \\
+$L_2(\Theta(1,2,2))$ & $4$ & $11$ & --- & $[1, 54, 231, 210]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact non-unimodal $h_L(t)$ witnesses and rank-$10$ global window}
+
+Exact symbolic arithmetic in $\Q[q]$ confirms the leading coefficients of Theorem~\ref{thm:main-h} for both $\mathcal{G}_{r,q}$ and $\mathcal{A}_{r,q}$ across all $4 \le r \le 14$. At rank $10$, the full exact polynomials $h_j(\mathcal{G}_{10,q})$ (degree $\le 117$) and $h_j(\mathcal{A}_{10,q})$ (degree $\le 108$) satisfy that every Taylor coefficient of $h_{j+1}(75 + u) - h_j(75 + u)$ ($0 \le j \le 8$) is strictly positive, proving unimodality globally for all real $q \ge 75$; exact integer evaluation for all prime powers $q < 75$ certifies the exact $16$-element non-unimodal window $[27, 73]$. For $11 \le r \le 14$ and $q \le 101$, both $\mathcal{G}_{r,q}$ and $\mathcal{A}_{r,q}$ fail unimodality for every prime power $q \ge q_0(r)$ with $q_0(11) = 31$, $q_0(12) = q_0(13) = 37$, and $q_0(14) = 41$. Representative exact witnesses are listed in Table~\ref{tab:witnesses}. Note that $\mathcal{A}_{10,27}$ is minimal strictly within the two complete families $\{\mathcal{G}_{r,q}, \mathcal{A}_{r,q}\}$: deleting even a single auxiliary point from $\mathcal{A}_{10,27}$ (keeping $m = 27^8 - 1$ cuts) still yields a strict valley $h_6 < h_7 > h_8 < h_9$ on $27^{16} + 27^8 - 1 = 79{,}766{,}443{,}077{,}154{,}939{,}399{,}841$ elements.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Certified non-unimodal order-complex $h$-polynomial witnesses (exact integer arithmetic; ratios shown to $6$ decimal places).}
+\label{tab:witnesses}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+Witness & $r$ & $q$ & Strict Dip & $h_{r-2}/h_{r-3}$ & $h_{r-1}/h_{r-2}$ & Digits \\
+\midrule
+$\mathcal{A}_{10,27}$ (min in fam.) & $10$ & $27$ & $h_6 < h_7 > h_8 < h_9$ & $0.902044$ & $1.023914$ & $155$ \\
+$\mathcal{G}_{10,27}$ & $10$ & $27$ & $h_6 < h_7 > h_8 < h_9$ & $0.901838$ & $1.025673$ & $168$ \\
+$\mathcal{A}_{10,29}$ (min prime, fam.) & $10$ & $29$ & $h_6 < h_7 > h_8 < h_9$ & $0.912101$ & $1.101025$ & $158$ \\
+$\mathcal{A}_{11,31}$ & $11$ & $31$ & $h_7 < h_8 > h_9 < h_{10}$ & $0.795498$ & $1.037539$ & $202$ \\
+$\mathcal{G}_{11,31}$ & $11$ & $31$ & $h_7 < h_8 > h_9 < h_{10}$ & $0.795275$ & $1.038874$ & $217$ \\
+$\mathcal{G}_{12,37}$ & $12$ & $37$ & $h_8 < h_9 > h_{10} < h_{11}$ & $0.717034$ & $1.110104$ & $276$ \\
+$\mathcal{G}_{14,41}$ & $14$ & $41$ & $h_{10} < h_{11} > h_{12} < h_{13}$ & $0.586096$ & $1.015128$ & $399$ \\
+$\mathcal{G}_{20,101}$ & $20$ & $101$ & $h_{16} < h_{17} > h_{18} < h_{19}$ & $0.400493$ & $1.648842$ & $1067$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rank-$4$ thresholds and representable/graphic frontier}
+
+Table~\ref{tab:rank4} records exact rank-$4$ real-rootedness and log-concavity prime-power thresholds. The named affine packing family $\mathcal{M}_q^{\mathrm{pk}}$ of~\cite[\S 4.1]{BCEL2026} (keeping the extension-only triples separate) is defined for \emph{odd} prime powers $q$: on that domain ($q \le 101$ odd), the full chain polynomial $c_L(t)$ log-concavity threshold ($79/81$) independently reproduces~\cite[Theorem~B(b)]{BCEL2026}, while our exact Sturm and log-concavity calculations from their flag counts yield the real-rootedness threshold $11/13$ and the proper chain polynomial $c_{\bar{L}}(t)$ log-concavity threshold $61/67$ (evaluating the same formula on even prime powers or coalescing $P$ also passes at $q = 64$, with identical first failure $q = 67$). Likewise, for $\mathcal{G}_{4,q} = \mathrm{Gab}_{4,q}$ (defined for all prime powers $q$), the $c_L(t)$ log-concavity threshold ($79/81$) reproduces~\cite[Theorem~B(c)]{BCEL2026}, while the $11/13$ real-rootedness threshold, the $64/67$ $c_{\bar{L}}(t)$ log-concavity threshold, and the affine family $\mathcal{A}_{4,q}$ are computed here.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact rank-$4$ prime-power thresholds (last pass / first fail for $q \le 101$).}
+\label{tab:rank4}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rank-$4$ Family & Sturm RR & $c_{\bar{L}}$ LC & $c_L$ LC & Attribution \\
+\midrule
+$\mathcal{M}_q^{\mathrm{pk}}$ (odd $q$, uncoal.) & $11 / 13$ & $61 / 67$ & $79 / 81$ & $c_L$:~\cite[Thm~B(b)]{BCEL2026}; RR, $c_{\bar{L}}$: here \\
+$\mathcal{G}_{4,q} = \mathrm{Gab}_{4,q}$ (all $q$) & $11 / 13$ & $64 / 67$ & $79 / 81$ & $c_L$:~\cite[Thm~B(c)]{BCEL2026}; RR, $c_{\bar{L}}$: here \\
+$\mathcal{A}_{4,q}$ (affine, all $q$) & $11 / 13$ & $67 / 71$ & $79 / 81$ & New family \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:frontier} summarizes our exact-arithmetic search across graphic, binary, ternary, Coxeter, and Whittle $q$-lift representable matroids. Every entry reports zero failures of real-rootedness or ultra-log-concavity (ULC). In particular, Matt Larson's generalized theta graph $\Theta(1, 26, 26, 26)$ (rank $76$, which fails Whitney-number log-concavity at rank $74$ while retaining a unique Whitney peak at rank $39$) and all seven sampled $\F_q$-representable Whittle lifts $L_q(\Theta(a_1, a_2, a_3, a_4)^{\oplus K})$ up to rank $153$ ($q \le 101$, each likewise having a unique Whitney peak, inside the family whose much larger parameters break Whitney unimodality in~\cite{DLW2026,DLLW2026}) remain strictly ultra-log-concave in both $c_{\bar{L}}(t)$ and $h_L(t)$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Exact integer/rational certifications on representable and graphic matroids (zero failures throughout).}
+\label{tab:frontier}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matroid Class & Exact Scope & Exact Certification \\
+\midrule
+Graphic ($n = 5$) & All $1{,}024$ ($728$ rk-$4$, exh.) & \texttt{\_\_int128} cubic + ULC \\
+Graphic ($n = 6$, rk $5$) & All $112$ conn.\ (exhaustive) & \texttt{\_\_int128} quartic + ULC ($c_{\bar{L}}, H_M$) \\
+Graphic ($n = 7$--$9$) & $1{,}708$ ($1{,}217/452/39$; $1{,}424$ $H_M$) & \texttt{\_\_int128} ULC + \texttt{Fraction} Sturm \\
+Binary $\PG(3,2)$ & All $31{,}232$ rk-$4$ (incl.\ $840$ $B_4$) & \texttt{\_\_int128} cubic + ULC \\
+$\PG(4,2)$ / $\PG(3,3)$ & $2{,}977$ rk-$5$ + $2{,}499$ rk-$4$ & \texttt{\_\_int128} quartic/cubic + ULC \\
+Coxeter / $\Q,\R$ rk $4$ & $A_4$--$H_4$ ($\Q(\sqrt{5})$), Reye, $[k]^3$ & \texttt{Fraction} Sturm + Melchior \\
+Larson $\Theta$ \& lifts & $\Theta(1,26^3)$ \& $L_q(\Theta^{\oplus K})$, rk $\le 153$ & Exact \texttt{int} ULC ($c_{\bar{L}}, h_L$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Remaining open problems]
+Two natural questions remain open: (1)~whether $c_{\bar{L}}(t)$ (for $r \ge 7$) or $c_L(t)$ (for $r \ge 9$) can fail unimodality (in $\mathcal{G}_{r,q}$ and $\mathcal{A}_{r,q}$, Theorem~\ref{thm:main-h} gives $c_{r-3} < c_{r-2} < c_{r-1}$ asymptotically as $q \to \infty$, whereas the subtraction $-2 c_{r-3}$ in $h_{r-2}$ creates the dip; at small $q$, $c_{\bar{L}}$ can peak before the top rank, e.g., $c_{\bar{L}}(\mathcal{A}_{5,2}) = [1, 128266, 2339756,\allowbreak 7052488, 5252688]$); and (2)~whether every representable---or in particular graphic, regular, or binary---matroid of rank $r \ge 5$ has a real-rooted or log-concave chain polynomial.
+\end{remark}
+
+\section{Data Availability and Methodology}\label{sec:data}
+
+All standalone Python and C++20 verification scripts and source code are publicly archived at \url{https://github.com/coracle-us/conjectures} under \texttt{results/\allowbreak matroid-\allowbreak order-\allowbreak complex-\allowbreak h-\allowbreak unimodality/}. Running \texttt{python3 -W error verify\_\allowbreak all.py} (Python~3.10+ standard library plus a C++20 compiler supporting \texttt{\_\_int128}, zero third-party dependencies) reproduces Tables~\ref{tab:concrete}--\ref{tab:rank4} (with the coalesced $q=2$ concrete packing in Table~\ref{tab:concrete}, and both packing formulas in Table~\ref{tab:rank4}) and the graphic/binary rows of Table~\ref{tab:frontier} in approximately $20$ seconds; \texttt{test\_\allowbreak coxeter\_\allowbreak and\_\allowbreak realizable.py} and \texttt{test\_\allowbreak whittle\_\allowbreak qlift.py} reproduce the remaining rows of Table~\ref{tab:frontier}.
+
+This work was carried out using an AI-assisted, error-corrected mathematical research and adversarial refereeing workflow inspired by Loader, Oppenheim, and Osborne~\cite{LOO2026}. Every theorem and exact numerical witness was audited independently from scratch without code reuse: Theorems~\ref{thm:main-h}--\ref{thm:whittle} (including the global rank-$10$ Taylor shift at $q = 75$ for all $0 \le j \le 8$), concrete matroids $\mathcal{A}_{4,2}$ and $\mathcal{G}_{4,2}$, Table~\ref{tab:rank4}, Coxeter $H_4$, all $1{,}024$ graphs on $n = 5$, all $112$ connected graphs on $n = 6$, and all $31{,}232$ rank-$4$ subsets of $\PG(3,2)$ were independently re-executed from scratch by an adversarial referee; the rank $6$--$8$ graphic sweep ($1{,}708$ chain and $1{,}424$ Chow polynomials) and the $\PG(4,2)$ / $\PG(3,3)$ samples were code-audited and verified end-to-end by \texttt{verify\_\allowbreak all.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKE2023}
+C.~A.~Athanasiadis and K.~Kalampogia-Evangelinou,
+\emph{Chain enumeration, partition lattices and polynomials with only real roots},
+Comb.\ Theory \textbf{3} (2023), no.~1, Paper No.~12, \texttt{arXiv:2205.03796}.
+
+\bibitem{BK1968}
+J.~G.~Basterfield and L.~M.~Kelly,
+\emph{A characterization of sets of $n$ points which determine $n$ hyperplanes},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{64} (1968), 585--588.
+
+\bibitem{BCEL2026}
+G.~B\'erczi, B.~Coron, C.~Eur, and S.~Li,
+\emph{Chow and chain polynomials of matroids are not log-concave},
+preprint (October 2026), \texttt{arXiv:2610.17135}.
+
+\bibitem{Bjorner1980}
+A.~Bj\"orner,
+\emph{Shellable and Cohen--Macaulay partially ordered sets},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{260} (1980), 159--183.
+
+\bibitem{BK2018}
+J.~E.~Bonin and J.~P.~S.~Kung,
+\emph{The $\mathcal{G}$-invariant and catenary data of a matroid},
+Adv.\ Appl.\ Math.\ \textbf{94} (2018), 39--70, \texttt{arXiv:1510.00682}.
+
+\bibitem{BSM2026}
+P.~Br\"and\'en and L.~Saud Maia Leite,
+\emph{On chain polynomials of geometric lattices},
+Algebraic Combinatorics \textbf{9} (2026), no.~5, 1405--1424, \texttt{arXiv:2508.13810}.
+
+\bibitem{CFL2026}
+B.~Coron, L.~Ferroni, and S.~Li,
+\emph{Structural properties of nested set complexes},
+preprint (January 2026), \texttt{arXiv:2601.05188}.
+
+\bibitem{DLLW2026}
+A.~Divoux, M.~Larson, C.~Lowen, and S.~Wang,
+\emph{Matroid flat counts can have many peaks},
+preprint (August 2026), \texttt{arXiv:2608.07342}.
+
+\bibitem{DLW2026}
+A.~Divoux, C.~Lowen, and S.~Wang,
+\emph{Matroid flat counts are not unimodal},
+preprint (July 2026), \texttt{arXiv:2607.22515}.
+
+\bibitem{FL1978}
+J.~Folkman and J.~Lawrence,
+\emph{Oriented matroids},
+J.\ Combin.\ Theory Ser.\ B \textbf{25} (1978), 199--236.
+
+\bibitem{Greene1970}
+C.~Greene,
+\emph{A rank inequality for geometric lattices},
+J.\ Combin.\ Theory \textbf{9} (1970), 357--364.
+
+\bibitem{Hoggar1974}
+S.~G.~Hoggar,
+\emph{Chromatic polynomials and logarithmic concavity},
+J.\ Combin.\ Theory Ser.\ B \textbf{16} (1974), 248--254.
+
+\bibitem{Ibragimov1956}
+I.~A.~Ibragimov,
+\emph{On the composition of unimodal distributions},
+Theory Probab.\ Appl.\ \textbf{1} (1956), 255--260.
+
+\bibitem{LOO2026}
+D.~Loader, J.~Oppenheim, and T.~J.~Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{Melchior1941}
+E.~Melchior,
+\emph{\"Uber Vielseite der projektiven Ebene},
+Deutsche Math.\ \textbf{5} (1941), 461--475.
+
+\bibitem{NS2004}
+K.~Nyman and E.~Swartz,
+\emph{Inequalities for the $h$- and flag $h$-vectors of geometric lattices},
+Discrete Comput.\ Geom.\ \textbf{32} (2004), 533--548, \texttt{arXiv:math/0405535}.
+
+\bibitem{Oxley2011}
+J.~Oxley,
+\emph{Matroid Theory}, 2nd ed.,
+Oxford University Press, Oxford, 2011.
+
+\bibitem{Whittle1989}
+G.~Whittle,
+\emph{$q$-Lifts of tangential $k$-blocks},
+J.\ London Math.\ Soc.\ (2) \textbf{39} (1989), no.~1, 9--15.
+
+\end{thebibliography}
+
+\end{document}

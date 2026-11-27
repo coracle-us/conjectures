@@ -1,0 +1,561 @@
+==============================================================================
+PART 1: EXACT RATIONAL CHECKS FOR SINGLE-BORDER (n=1..6) & r=1 EDGE CASE (n=7..10)
+==============================================================================
+  [PASS] Single-border at t = sqrt(2): (k+1) <= 2^k and 2^m <= (m+1)^2 for 0 <= k,m <= 5 => Chollet(1..6)!
+  [PASS] r=1 single-rank double-border at t = 5/3, M = 54/25:
+         (k+2)(k+1) <= (54/25)*(5/3)^{2k} and (54/25)*(5/3)^{2m} <= ((m+2)(m+1))^2 for 0 <= k,m <= 8
+         (tightest: k=1 equality 6 = 6; m=8 ratio 7656.5610 <= 8100) => r=1 for n=7,8,9,10!
+
+==============================================================================
+PART 2: EXACT RATIONAL SMALL-ENTRY BOUNDS (n = 8, 9, 10)
+==============================================================================
+  [PASS] n = 8, eps = 7/20 = 0.35: C_aa(8, 7/20) = 0.2530219443 < 2/7 = 0.2857142857
+  [PASS] n = 9, eps = 8/25 = 0.32: C_aa(9, 8/25) = 0.2116708466 < 2/9 = 0.2222222222
+  n = 10, eps = 9/25 = 0.36 (E = 81/625, c3 = 19/25, M = 4617/15625, u_max = 1539/1250):
+    Rational constants verified: (19/2)^2 > 90, (17/20)^2 > 64/90, (19/20)^2 > 9/10, L6(M) = 0.8760596595
+    [PASS] u in [0        , 3/5      ] R1 frob=[3, 4, 5, 6, 7, 8, 9, 10] deg= 8, sub=1
+    [PASS] u in [3/5      , 4/5      ] R1 frob=[3, 4, 5, 6, 7]          deg= 5, sub=1
+    [PASS] u in [4/5      , 1        ] R2 frob=[3, 4, 5]                deg=10, sub=1
+    [PASS] u in [1        , 1539/1250] R2 frob=[]                       deg=10, sub=1
+  [PASS] n = 10 small-entry regime [0, 9/25] CERTIFIED (4 pieces, 4 total Bernstein subintervals)!
+
+==============================================================================
+CERTIFYING ORDER n = 7 (q = 5 -> 7) ON r in [0, 1]
+  t1(r) = 71/50 + (4/5)*r + (-9/20)*r^2
+  t2(r) = 71/50 + (-3/5)*r + (11/50)*r^2
+  mu(r) = 1 + (1/2)*r^2
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  6, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg= 10, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  6, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg= 12, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg= 30, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg= 12, sub=2
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg= 24, sub=3
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg= 36, sub=3
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg= 12, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg= 24, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg= 36, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg= 14, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 36, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg= 18, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg= 16, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 44, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg= 22, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 56, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg= 20, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 52, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 96, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg= 26, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 64, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 60, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg=108, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg= 30, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 72, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg=126, sub=1
+  ==> Order n = 7 Summary: 47 exact rational minors, max deg=126, max Bernstein subintervals=3, VERDICT=PASS
+  [PASS] Order n = 7 k = 0 exact identities verified on [0, 1]!
+
+==============================================================================
+CERTIFYING ORDER n = 8 (q = 6 -> 8) ON r in [3/10, 1]
+  t1(r) = 69/50 + (13/20)*r + (-7/25)*r^2
+  t2(r) = 7/5 + (-3/5)*r + (11/50)*r^2
+  mu(r) = 1 + (3/5)*r^2
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  6, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg= 10, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  6, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg= 12, sub=1
+  [PASS] [Lower ] k=0 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg= 30, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg= 12, sub=1
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg= 24, sub=1
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg= 36, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg= 12, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg= 24, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg= 36, sub=1
+  [PASS] [Lower ] k=6 (even) minor 1x1: deg= 14, sub=1
+  [PASS] [Lower ] k=6 (even) minor 2x2: deg= 28, sub=1
+  [PASS] [Lower ] k=6 (even) minor 3x3: deg= 42, sub=1
+  [PASS] [Lower ] k=6 (even) minor 4x4: deg= 56, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 1x1: deg= 14, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 2x2: deg= 28, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 3x3: deg= 42, sub=1
+  [PASS] [Upper ] k=0 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg= 14, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 36, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg= 18, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg= 16, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 44, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg= 22, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 56, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg= 20, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 52, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 96, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg= 26, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 64, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 60, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg=108, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg= 30, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 72, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg=126, sub=1
+  [PASS] [Upper ] k=6 (even) minor 1x1: deg= 28, sub=1
+  [PASS] [Upper ] k=6 (even) minor 2x2: deg= 68, sub=1
+  [PASS] [Upper ] k=6 (even) minor 3x3: deg=120, sub=1
+  [PASS] [Upper ] k=6 (even) minor 4x4: deg=184, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 1x1: deg= 34, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 2x2: deg= 80, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 3x3: deg=138, sub=1
+  ==> Order n = 8 Summary: 63 exact rational minors, max deg=184, max Bernstein subintervals=1, VERDICT=PASS
+
+==============================================================================
+CERTIFYING ORDER n = 9 (q = 7 -> 9) ON r in [8/25, 1]
+  t1(r) = 34/25 + (29/50)*r + (-13/50)*r^2
+  t2(r) = 34/25 + (-14/25)*r + (11/50)*r^2
+  mu(r) = 103/100 + (11/20)*r^2
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  2, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  6, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg= 10, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  6, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg= 12, sub=1
+  [PASS] [Lower ] k=0 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  8, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg= 30, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg= 10, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg= 20, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg= 12, sub=1
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg= 24, sub=1
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg= 36, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg= 12, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg= 24, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg= 36, sub=1
+  [PASS] [Lower ] k=6 (even) minor 1x1: deg= 14, sub=1
+  [PASS] [Lower ] k=6 (even) minor 2x2: deg= 28, sub=1
+  [PASS] [Lower ] k=6 (even) minor 3x3: deg= 42, sub=1
+  [PASS] [Lower ] k=6 (even) minor 4x4: deg= 56, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 1x1: deg= 14, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 2x2: deg= 28, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 3x3: deg= 42, sub=1
+  [PASS] [Lower ] k=7 (even) minor 1x1: deg= 16, sub=1
+  [PASS] [Lower ] k=7 (even) minor 2x2: deg= 32, sub=1
+  [PASS] [Lower ] k=7 (even) minor 3x3: deg= 48, sub=1
+  [PASS] [Lower ] k=7 (even) minor 4x4: deg= 64, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 1x1: deg= 16, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 2x2: deg= 32, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 3x3: deg= 48, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 4x4: deg= 64, sub=1
+  [PASS] [Upper ] k=0 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  8, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg= 14, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 36, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg= 18, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg= 16, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 44, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg= 22, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 56, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg= 20, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 52, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 96, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg= 26, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 64, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 60, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg=108, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg= 30, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 72, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg=126, sub=1
+  [PASS] [Upper ] k=6 (even) minor 1x1: deg= 28, sub=1
+  [PASS] [Upper ] k=6 (even) minor 2x2: deg= 68, sub=1
+  [PASS] [Upper ] k=6 (even) minor 3x3: deg=120, sub=1
+  [PASS] [Upper ] k=6 (even) minor 4x4: deg=184, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 1x1: deg= 34, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 2x2: deg= 80, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 3x3: deg=138, sub=1
+  [PASS] [Upper ] k=7 (even) minor 1x1: deg= 32, sub=1
+  [PASS] [Upper ] k=7 (even) minor 2x2: deg= 76, sub=1
+  [PASS] [Upper ] k=7 (even) minor 3x3: deg=132, sub=1
+  [PASS] [Upper ] k=7 (even) minor 4x4: deg=200, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 1x1: deg= 38, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 2x2: deg= 88, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 3x3: deg=150, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 4x4: deg=224, sub=1
+  ==> Order n = 9 Summary: 79 exact rational minors, max deg=224, max Bernstein subintervals=1, VERDICT=PASS
+
+==============================================================================
+CERTIFYING ORDER n = 10 (q = 8 -> 10) (Piece 1/3) ON r in [9/25, 1/2]
+  t1(r) = 3/2
+  t2(r) = 117/100
+  mu(r) = 519/500 + (1/4)*r
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  2, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg=  2, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  2, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg=  4, sub=1
+  [PASS] [Lower ] k=0 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=6 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=7 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=7 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=8 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=8 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=8 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=8 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=8 (even) minor 5x5: deg= 10, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Upper ] k=0 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=6 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=6 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=6 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=6 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=7 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=7 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=7 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 4x4: deg= 48, sub=1
+  [PASS] [Upper ] k=8 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=8 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=8 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=8 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=8 (even) minor 5x5: deg= 60, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 4x4: deg= 48, sub=1
+  ==> Order n = 10 (Piece 1/3) Summary: 97 exact rational minors, max deg=60, max Bernstein subintervals=1, VERDICT=PASS
+
+==============================================================================
+CERTIFYING ORDER n = 10 (q = 8 -> 10) (Piece 2/3) ON r in [1/2, 7/10]
+  t1(r) = 159/100
+  t2(r) = 11/10
+  mu(r) = 9/10 + (3/5)*r
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  2, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg=  2, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  2, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg=  4, sub=1
+  [PASS] [Lower ] k=0 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=6 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=7 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=7 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=8 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=8 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=8 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=8 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=8 (even) minor 5x5: deg= 10, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Upper ] k=0 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=6 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=6 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=6 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=6 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=7 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=7 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=7 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 4x4: deg= 48, sub=1
+  [PASS] [Upper ] k=8 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=8 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=8 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=8 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=8 (even) minor 5x5: deg= 60, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 4x4: deg= 48, sub=1
+  ==> Order n = 10 (Piece 2/3) Summary: 97 exact rational minors, max deg=60, max Bernstein subintervals=1, VERDICT=PASS
+
+==============================================================================
+CERTIFYING ORDER n = 10 (q = 8 -> 10) (Piece 3/3) ON r in [7/10, 1]
+  t1(r) = 161/100
+  t2(r) = 103/100
+  mu(r) = 21/20 + (1/2)*r
+==============================================================================
+  [PASS] [Param ] t1(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] t2(r) - 1 > 0                              deg=  0, sub=1
+  [PASS] [Param ] c2(r) > 0                                  deg=  2, sub=1
+  [PASS] [Param ] d00_num(r) > 0                             deg=  2, sub=1
+  [PASS] [Param ] detD_num(r) > 0 (w1 num)                   deg=  2, sub=1
+  [PASS] [Param ] quad_num(r) > 0 (w1 den)                   deg=  2, sub=1
+  [PASS] [Param ] tr(Lambda)_num(r) > 0 (with det=0 => PSD)  deg=  4, sub=1
+  [PASS] [Lower ] k=0 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=1 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=2 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=2 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=3 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=4 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=4 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 1x1: deg=  2, sub=2
+  [PASS] [Lower ] k=5 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=5 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 1x1: deg=  2, sub=2
+  [PASS] [Lower ] k=6 (even) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=6 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=6 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 1x1: deg=  2, sub=3
+  [PASS] [Lower ] k=7 (even) minor 2x2: deg=  4, sub=2
+  [PASS] [Lower ] k=7 (even) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (even) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=7 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Lower ] k=8 (even) minor 1x1: deg=  2, sub=4
+  [PASS] [Lower ] k=8 (even) minor 2x2: deg=  4, sub=3
+  [PASS] [Lower ] k=8 (even) minor 3x3: deg=  6, sub=3
+  [PASS] [Lower ] k=8 (even) minor 4x4: deg=  8, sub=3
+  [PASS] [Lower ] k=8 (even) minor 5x5: deg= 10, sub=2
+  [PASS] [Lower ] k=8 (odd ) minor 1x1: deg=  2, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 2x2: deg=  4, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 3x3: deg=  6, sub=1
+  [PASS] [Lower ] k=8 (odd ) minor 4x4: deg=  8, sub=1
+  [PASS] [Upper ] k=0 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=1 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=2 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=2 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=2 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=3 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=3 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=4 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=4 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=4 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=4 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=5 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=5 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=5 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=6 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=6 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=6 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=6 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=6 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=7 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=7 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=7 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=7 (odd ) minor 4x4: deg= 48, sub=1
+  [PASS] [Upper ] k=8 (even) minor 1x1: deg=  4, sub=1
+  [PASS] [Upper ] k=8 (even) minor 2x2: deg= 12, sub=1
+  [PASS] [Upper ] k=8 (even) minor 3x3: deg= 24, sub=1
+  [PASS] [Upper ] k=8 (even) minor 4x4: deg= 40, sub=1
+  [PASS] [Upper ] k=8 (even) minor 5x5: deg= 60, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 1x1: deg=  6, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 2x2: deg= 16, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 3x3: deg= 30, sub=1
+  [PASS] [Upper ] k=8 (odd ) minor 4x4: deg= 48, sub=1
+  ==> Order n = 10 (Piece 3/3) Summary: 97 exact rational minors, max deg=60, max Bernstein subintervals=4, VERDICT=PASS
+
+==============================================================================
+*** COMPLETE EXACT RATIONAL PROOF OF CHOLLET'S CONJECTURE FOR ALL 1 <= n <= 10 CERTIFIED! ***
+    Total double-border Sylvester & parameter minors certified: 480
+    Orders 1..6: Single-Border Induction (t = sqrt(2))
+    Order  7:    Double-Border on [0, 1] + r=1 (t = 5/3)
+    Order  8:    2x2 Lieb [0, 7/20] + Double-Border [3/10, 1] + r=1
+    Order  9:    2x2 Lieb [0, 8/25] + Double-Border [8/25, 1] + r=1
+    Order 10:    3x3 Triangle-Packing Lieb & 2-Line SOS Frobenius-Derangement [0, 9/25]
+                 + 3-Piece Constant-(t1,t2) Double-Border [9/25, 1] + r=1
+    Elapsed exact-rational verification time: 6.00 s
+==============================================================================

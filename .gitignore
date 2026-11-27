@@ -1,6 +1,24 @@
+# Python / C / build / OS artifacts
 __pycache__/
+*.py[cod]
 *.o
 *.out
+.DS_Store
+
+# LaTeX intermediates
+*.aux
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Compiled C / C++ search and verification binaries
 search
 sf
 inv
+results/levit-mandrescu-vwc/exhaust_m7
+results/chollet-permanent-through-10/audit_chollet
+results/matroid-order-complex-h-unimodality/verify_gabidulin_concrete
+results/matroid-order-complex-h-unimodality/hunt_graphic_binary
+results/matroid-order-complex-h-unimodality/exhaust_graphic_r5_r8

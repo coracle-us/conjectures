@@ -1,0 +1,703 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Lieb's Permanental Dominance Conjecture for All Subgroups of S\_5},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\RePart}{Re}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+
+\begin{document}
+
+\title[Lieb's Permanental Dominance Conjecture for All Subgroups of $S_5$]%
+  {Lieb's Permanental Dominance Conjecture for All Subgroups of \texorpdfstring{$S_5$}{S\_5}}
+
+\author{Jon McBee}
+\address{Independent Researcher}
+\email{jon.mcbee@gmail.com}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{15A15, 15B48, 20C30}
+\keywords{Permanental dominance conjecture, generalized matrix functions, immanants, positive semidefinite matrices, walled Brauer algebra, sum of squares, symmetric group $S_5$}
+
+\begin{abstract}
+We prove Lieb's General Subgroup Permanental Dominance Conjecture (1966) at order $n = 5$: for every subgroup $H \le S_5$ (all $156$ subgroups in $19$ conjugacy classes), every irreducible complex character $\chi \in \Irr(H)$ ($78$ irreducible characters summed across the $19$ subgroup conjugacy classes, corresponding to $617$ labelled subgroup--character pairs in $65$ simultaneous $S_5$-conjugacy orbits), and every $5 \times 5$ complex Hermitian positive semidefinite matrix $A$, the normalized generalized matrix function satisfies $d_\chi^H(A) \le \per(A)$. This advances the general-subgroup frontier beyond $n \le 3$ (Tabata, 2015) and $n = 4$ (Zeng, 2026), resolving all $16$ transitive proper-subgroup characters outside prior $S_n$ immanants across $C_5$ ($5$), $D_5$ ($4$), $F_{20} = \AGL(1,5)$ ($5$), and $A_5(\phi_+), A_5(\phi_-)$ ($2$): three of these ($D_5(\rho_1,\rho_2)$ and $F_{20}(\theta_4)$) follow directly from Lieb's block inequality and AM--GM, while the remaining $13$ characters ($C_5$ ($5$), $D_5(\mathbf{1},\sgn)$ ($2$), degree-$1$ characters of $F_{20}$ ($4$), and the real-valued Galois-conjugate three-dimensional pair $A_5(\phi_+), A_5(\phi_-)$ over $\QQ(\sqrt{5})$ ($2$)) are settled here via exact degree-$5$ Walled-Brauer sum-of-squares certificates and elementary proofs.
+
+Our primary mechanism is a dimension-independent, zero-constant-term vector-norm sum-of-squares (SOS) representation in partial-transpose contraction sectors of the walled Brauer algebra $B_{n-|J|, |J|}$. Using exact arithmetic over $\QQ$, $\QQ(i)$, $\QQ(\sqrt{5})$, and $\QQ(\zeta_5)$ (zero floating point), we construct compact positive-weight SOS identities covering all $11$ master cases of the transitive subgroups $C_5, D_5, F_{20}, A_5, S_5$ (settling all $26$ transitive subgroup characters without external theorems) as well as $8$ rational master certificates for $S_4$ and $D_4$. We also give short paper-and-pencil elementary proofs for $C_5$ and $A_5(\phi_+)$, self-contained proofs of Lieb's $(1,4)$ and $(2,3)$ block permanent inequalities, and a self-contained reduction for $S_3 \times S_2$ (including the subdirect product $S_3^{\mathrm{diag}}$). In total, $76$ of the $78$ irreducible characters across the $19$ subgroup conjugacy classes of $S_5$ are proved without external theorems, while the remaining complex-conjugate pair $A_4(\omega), A_4(\bar\omega)$ in $A_4 \times S_1$ reduces in one line to Zeng's order-4 theorem. All symbolic certificates and lattice enumerations are verified by a standalone standard-library Python script.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+For a subgroup $H \le S_n$ of the symmetric group on $\{0,1,\dots,n-1\}$, an irreducible complex character $\chi \in \Irr(H)$, and an $n \times n$ complex Hermitian positive semidefinite (PSD) matrix $A \succeq 0$, the \emph{normalized generalized matrix function} (or subgroup immanant) is defined by
+\[
+  d_\chi^H(A) := \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma) \prod_{i=0}^{n-1} A_{i,\sigma(i)}.
+\]
+Schur~\cite{schur1918} proved that $d_\chi^H(A) \ge 0$ for all $A \succeq 0$ (and hence $\det(A) \le d_\chi^H(A)$ for $H = S_n$). At the opposite extreme lies the permanent $\per(A) := d_{\mathbf{1}}^{S_n}(A)$, given by $\sum_{\sigma \in S_n} \prod_{i=0}^{n-1} A_{i,\sigma(i)}$. In 1966, Lieb~\cite{lieb1966} proved the block permanent inequality $\per(A) \ge \per(B)\per(D)$ for partitioned Hermitian PSD matrices $A = \bigl(\begin{smallmatrix} B & C \\ C^* & D \end{smallmatrix}\bigr) \succeq 0$ and conjectured that the permanent dominates every normalized generalized matrix function:
+\begin{equation}\label{eq:pdc}
+  d_\chi^H(A) \le \per(A) \qquad \text{for all } n \ge 1,\; H \le S_n,\; \chi \in \Irr(H),\; A \succeq 0.
+\end{equation}
+
+The main result of this paper is the complete resolution of~\eqref{eq:pdc} at order $n = 5$.
+
+\begin{theorem}[Order-5 General Subgroup Permanental Dominance Conjecture]\label{thm:main}
+For every subgroup $H \le S_5$ (all $156$ subgroups across $19$ conjugacy classes), every irreducible complex character $\chi \in \Irr(H)$ ($78$ irreducible characters across the $19$ subgroup conjugacy classes, comprising $617$ labelled pairs $(H,\chi)$ in $65$ simultaneous $S_5$-conjugacy orbits), and every $5 \times 5$ complex Hermitian positive semidefinite matrix $A \succeq 0$,
+\[
+  d_\chi^H(A) := \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma) \prod_{i=0}^{4} A_{i,\sigma(i)} \;\le\; \per(A) := \sum_{\sigma \in S_5} \prod_{i=0}^{4} A_{i,\sigma(i)}.
+\]
+\end{theorem}
+
+\subsection{Literature Context and New vs.\ Known Classes}
+
+Work on Lieb's permanental dominance conjecture~\eqref{eq:pdc} has progressed along two distinct frontiers:
+\begin{itemize}
+  \item \textbf{Ordinary immanants ($H = S_n$).} Following Merris and Watkins~\cite{merriswatkins1985}, Merris~\cite{merris1987}, Heyfron~\cite{heyfron1988}, Soules~\cite{soules1994}, and Barrett, Hall, and Loewy~\cite{barretthallloewy1999}, Pate~\cite{pate1991,pate1998,pate1999} established $d_\lambda^{S_n}(A) \le \per(A)$ for all partitions of $n \le 13$. Recently, Y.~Li~\cite{li2026} extended ordinary $S_n$ immanants through $n \le 15$, explicitly noting that proper subgroups $H < S_n$ are not covered. Y.~Lavi~\cite{lavi2026quadratic} also studied a quadratic permanental dominance conjecture for ordinary $S_n$ characters (proving it through $n \le 5$), which does not subsume~\eqref{eq:pdc} for proper subgroups $H < S_5$. For surveys and related matrix-class or weight-space approaches, see Cheon and Wanless~\cite{cheonwanless2005}, Zhang~\cite{zhang2016}, Wanless~\cite{wanless2022}, Rodtes~\cite{rodtes2024}, and Jing, Liu, and Zhang~\cite{jingliuzhang2025}.
+  \item \textbf{General subgroups ($H \le S_n$).} For arbitrary subgroups $H \le S_n$, \eqref{eq:pdc} was previously established through order $n \le 3$ by Tabata~\cite{tabata2015} (cf.~\cite{wanless2022}) and resolved in order $n = 4$ (all $11$ subgroup classes and $37$ subgroup characters) by Zeng~\cite{zeng2026} (with Lean~4 formal verification). For degree-one characters (Minc's Problem~2), Lavi's public status tracker~\cite{lavi2026tracker} reports $38$ of $45$ order-$5$ symmetry cases without a dated complete proof of those $38$; outside ordinary $S_n$ immanants (which also cover the $A_5$ characters $\mathbf{1},\chi_4,\chi_5$ as $S_5$ averages), Lieb-induced intransitive reductions ($S_4 \times S_1$, $S_3 \times S_2$), and elementary Lieb + AM--GM bounds (for $D_5(\rho_1,\rho_2)$ and $F_{20}(\theta_4)$), the remaining $11$ transitive degree-$1$ characters ($C_5$, $D_5(\mathbf{1},\sgn)$, $F_{20}$) and the three-dimensional Galois-conjugate pair $A_5(\phi_+,\phi_-)$ lacked a published proof. Order $n = 5$ is therefore the first open general-subgroup order.
+\end{itemize}
+
+Note two further immediate reductions beyond the direct products in $S_4 \times S_1$ and $S_3 \times S_2$. First, among intransitive subgroups, the unique non-direct-product class in $S_3 \times S_2$ --- namely $S_3^{\mathrm{diag}} := \{(\sigma,\sgn(\sigma)) : \sigma \in S_3\} = \ker(\sgn \otimes \sgn)$ (Class~\#11, $3$ characters) --- follows directly from prior order-$\le 3$ results and Lieb's $(3,2)$ block inequality: multiplying by its subgroup indicator $\frac{1}{2}(1 + \sgn \otimes \sgn)$ expresses each normalized character function on $S_3^{\mathrm{diag}}$ as the average $\frac{1}{2}\bigl(d_{\tilde\chi}^{S_3}(A_1)\per(A_2) + d_{\tilde\chi\cdot\sgn}^{S_3}(A_1)\det(A_2)\bigr)$ of two products of known order-$3$ and order-$2$ character functions (see Remark~\ref{rem:s3diag-indicator}). Second, among the $16$ transitive proper-subgroup characters outside prior $S_n$ immanants, three higher-dimensional characters --- $F_{20}(\theta_4)$ (degree~$4$) and $D_5(\rho_1), D_5(\rho_2)$ (degree~$2$) --- are supported exclusively on $C_5$ and already follow directly from Lieb's block inequality and AM--GM: after diagonal scaling ($A_{ii} = 1$, $|A_{ij}| \le 1$), averaging Lieb's $(2,1,1,1)$ inequality $\per(A) \ge 1 + |A_{ij}|^2$ over the $5$ edges of a $5$-cycle $\sigma$ yields $|a_\sigma| \le |a_\sigma|^{2/5} \le \per(A) - 1$, giving $d_{\theta_4}^{F_{20}}(A) \le 1 + \frac{4}{4}(\per(A)-1) = \per(A)$, while averaging Lieb's $(2,2,1)$ inequality $\per(A) \ge (1+|A_{ij}|^2)(1+|A_{kl}|^2)$ over the $5$ cyclic shifts gives $\per(A) - 1 \ge 2|z|^{2/5} + |z|^{4/5} \ge 3|z|$ for both $5$-cycle products $z_1, z_2$, whence $d_{\rho_k}^{D_5}(A) \le 1 + 2|\cos(2\pi k/5)|\,|z_1| + 2|\cos(4\pi k/5)|\,|z_2| \le 1 + \sqrt{5}\max(|z_1|,|z_2|) \le 1 + \frac{\sqrt{5}}{3}(\per(A)-1) \le \per(A)$ for both $k \in \{1,2\}$ (since $2|\cos(2\pi k/5)| + 2|\cos(4\pi k/5)| = \sqrt{5}$). Table~\ref{tab:known-new} summarizes the resulting exact status across all $19$ conjugacy classes ($78$ subgroup characters; note that $S_5$ itself has $7$ irreducible characters).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact known-vs.-new status of all $19$ subgroup conjugacy classes ($78$ irreducible subgroup characters) of $S_5$.}
+\label{tab:known-new}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.7cm}p{4.7cm}cc p{4.4cm}@{}}
+\toprule
+Literature Status & Conjugacy Classes of $S_5$ & Classes & Chars & Attribution / Contribution \\
+\midrule
+Already known ($S_n$ immanants) &
+  \#19 $S_5$ ($7$); plus $3$ of $5$ chars of \#18 $A_5$ ($\mathbf{1},\chi_4,\chi_5$, averages of $S_5$) &
+  1 + part. & 10 &
+  Merris--Watkins~\cite{merriswatkins1985}, Heyfron~\cite{heyfron1988}, Pate~\cite{pate1999} ($n \le 13$), Li~\cite{li2026} ($n \le 15$). Re-proved here via $1$--$6$ term SOS. \\
+\addlinespace
+Immediate (Lieb~\cite{lieb1966} + order $\le 3$) &
+  \#1 $\{e\}$ ($1$), \#2 $C_2^{\mathrm{t}}$ ($2$), \#3 $C_2^{\mathrm{d}}$ ($2$), \#4 $C_3$ ($3$), \#6 $C_2^2$ ($4$), \#9 $S_3$ ($3$), \#10 $C_3{\times}C_2$ ($6$), \#11 $S_3^{\mathrm{diag}}$ ($3$), \#15 $S_3{\times}C_2$ ($6$) &
+  9 & 30 &
+  Lieb's block inequality~\cite{lieb1966} + Schur~\cite{schur1918} + order $\le 3$ (Tabata~\cite{tabata2015}); \#11 via indicator $\frac{1}{2}(1+\sgn\otimes\sgn)$ (and Lemma~\ref{lem:subdirect}). \\
+\addlinespace
+Immediate (Lieb~\cite{lieb1966} + Zeng~\cite{zeng2026}) &
+  \#5 $V_4$ ($4$), \#7 $C_4$ ($4$), \#12 $D_4$ ($5$), \#14 $A_4$ ($4$), \#17 $S_4$ ($5$) inside $S_4{\times}S_1$ &
+  5 & 22 &
+  $\per(A) \ge A_{00}\per(A_{\{0\}^c})$ + Zeng~\cite{zeng2026} ($S_4$ also~\cite{barretthallloewy1999,pate1999}); $20/22$ also re-proved via exact rational SOS. \\
+\addlinespace
+Elementary (Lieb~\cite{lieb1966} + AM--GM) &
+  \#13 $D_5(\rho_1,\rho_2)$ ($2$); \#16 $F_{20}(\theta_4)$ ($1$) &
+  part. & 3 &
+  Direct $5$-cycle Lieb $(2,2,1)$/$(2,1,1,1)$ + AM--GM ($\sum_{\sigma\ne e}|\chi(\sigma)|/\chi(1) \le \sqrt{5} < 3$); also certified by SOS / $C_5$ average here. \\
+\addlinespace
+\textbf{Non-trivial transitive (this work)} &
+  \#8 $C_5$ ($5$), \#13 $D_5(\mathbf{1},\sgn)$ ($2$), \#16 $F_{20}$ deg.\ $1$ ($4$), \#18 $A_5(\phi_+,\phi_-)$ ($2$) &
+  \textbf{1 + 3 comp.} & \textbf{13} &
+  \textbf{First complete proof of all $13$ remaining transitive proper-subgroup chars:} degree-$5$ Walled-Brauer SOS + elementary $C_5, A_5(\phi_+)$ proofs. \\
+\midrule
+\textbf{Total} & \textbf{All 156 subgroups of $S_5$} & \textbf{19} & \textbf{78} & $76/78$ zero external theorems; $2/78$ ($A_4(\omega,\bar\omega){\times}S_1$) reduced to~\cite{zeng2026}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Complete Classification of Subgroups of \texorpdfstring{$S_5$}{S\_5}}
+
+Direct enumeration of the subgroup lattice of $S_5$ (recomputed from scratch in the companion script \nolinkurl{verify_order5_lieb.py}) yields exactly $156$ subgroups partitioned into $19$ conjugacy classes. Summing $|\Irr(H)|$ over one representative per class gives $78$ irreducible subgroup characters (corresponding to $617$ labelled subgroup--character pairs $(H,\chi)$ falling into $65$ simultaneous $S_5$-conjugacy orbits; Table~\ref{tab:s5-classes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete classification of all $19$ subgroup conjugacy classes of $S_5$ ($156$ subgroups, $78$ irreducible subgroup characters). Newly proved/completed classes are marked with~$*$.}
+\label{tab:s5-classes}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrc l l l@{}}
+\toprule
+\# & $|H|$ & Conj & $|\Irr|$ & Orbits & Structure & Prior Status & Proof Route \\
+\midrule
+1 & 1 & 1 & 1 & $(1^5)$ & $\{e\} \le S_4{\times}S_1$ & Lieb + $n \le 3$ & Intrans.\ ($S_4{\times}S_1$) \\
+2 & 2 & 10 & 2 & $(1^3,2)$ & $C_2^{\mathrm{t}} \le S_4{\times}S_1$ & Lieb + $n \le 3$ & Intrans.\ ($S_4{\times}S_1$) \\
+3 & 2 & 15 & 2 & $(1,2^2)$ & $C_2^{\mathrm{d}} \le S_4{\times}S_1$ & Lieb + $n \le 3$ & Intrans.\ ($S_4{\times}S_1$) \\
+4 & 3 & 10 & 3 & $(1^2,3)$ & $C_3 \le S_4{\times}S_1$ & Lieb + Tabata~\cite{tabata2015} & Intrans.\ ($S_4{\times}S_1$) \\
+5 & 4 & 5 & 4 & $(1,4)$ & $V_4 \le S_4{\times}S_1$ & Lieb + Zeng~\cite{zeng2026} & Intrans.\ ($S_4{\times}S_1$) \\
+6 & 4 & 15 & 4 & $(1,2^2)$ & $C_2^2 \le S_4{\times}S_1$ & Lieb + $n \le 3$ & Intrans.\ ($S_4{\times}S_1$) \\
+7 & 4 & 15 & 4 & $(1,4)$ & $C_4 \le S_4{\times}S_1$ & Lieb + Zeng~\cite{zeng2026} & Intrans.\ ($S_4{\times}S_1$) \\
+9 & 6 & 10 & 3 & $(1^2,3)$ & $S_3 \le S_4{\times}S_1$ & Lieb + Tabata~\cite{tabata2015} & Intrans.\ ($S_4{\times}S_1$) \\
+12 & 8 & 15 & 5 & $(1,4)$ & $D_4 \le S_4{\times}S_1$ & Lieb + Zeng~\cite{zeng2026} & Intrans.\ ($S_4{\times}S_1$) \\
+14 & 12 & 5 & 4 & $(1,4)$ & $A_4 \le S_4{\times}S_1$ & Lieb + Zeng~\cite{zeng2026} & Intrans.\ ($S_4{\times}S_1$) \\
+17 & 24 & 5 & 5 & $(1,4)$ & $S_4 \le S_4{\times}S_1$ & Lieb + Pate/Zeng & Intrans.\ ($S_4{\times}S_1$) \\
+10 & 6 & 10 & 6 & $(2,3)$ & $C_3{\times}C_2 \le S_3{\times}S_2$ & Lieb + Tabata~\cite{tabata2015} & Direct prod.\ ($S_3{\times}S_2$) \\
+11 & 6 & 10 & 3 & $(2,3)$ & $S_3^{\mathrm{diag}} \le S_3{\times}S_2$ & Lieb + Tabata (indic.) & Subdirect Lemma (\S\ref{sec:subdirect}) \\
+15 & 12 & 10 & 6 & $(2,3)$ & $S_3{\times}C_2 \le S_3{\times}S_2$ & Lieb + Tabata~\cite{tabata2015} & Direct prod.\ ($S_3{\times}S_2$) \\
+\textbf{8*} & 5 & 6 & 5 & $(5)$ & $C_5$ & \textbf{NEW (5 deg-1)} & WB SOS ($\QQ(\zeta_5)$) + \S\ref{sec:elementary} \\
+\textbf{13*} & 10 & 6 & 4 & $(5)$ & $D_5$ & 2 Lieb+AMGM + \textbf{2 NEW} & Avg.\ of $F_{20}$ and $C_5$ \\
+\textbf{16*} & 20 & 6 & 5 & $(5)$ & $F_{20} = \AGL(1,5)$ & 1 Lieb+AMGM + \textbf{4 NEW} & WB SOS ($\QQ, \QQ(i)$) \\
+\textbf{18*} & 60 & 1 & 5 & $(5)$ & $A_5$ & 3 known + \textbf{2 NEW} ($\phi_\pm$) & WB SOS ($\QQ(\sqrt{5})$) + \S\ref{sec:elementary} \\
+19 & 120 & 1 & 7 & $(5)$ & $S_5$ & Known~\cite{pate1999,li2026} & WB SOS ($\QQ$, $1$--$6$ terms) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For any permutation $\pi \in S_n$, let $P_\pi$ be the permutation matrix acting by $(P_\pi A P_\pi^T)_{i,j} = A_{\pi(i),\pi(j)}$. Then $\per(P_\pi A P_\pi^T) = \per(A)$ and
+\[
+  d_\chi^H(P_\pi A P_\pi^T) = d_{\chi \circ \Ad_{\pi^{-1}}}^{\pi H \pi^{-1}}(A),
+\]
+where $\Ad_{\pi^{-1}}(\tau) = \pi^{-1} \tau \pi \in H$ for $\tau \in \pi H \pi^{-1}$. Moreover, for Hermitian $A$ we have $A^T = \bar A \succeq 0$ and $d_{\bar\chi}^H(A) = d_\chi^H(A^T) = d_\chi^H(\bar A)$. Consequently, it suffices to prove~\eqref{eq:pdc} for one representative subgroup per conjugacy class and one character per $N_{S_5}(H)$-orbit and complex-conjugate pair.
+
+\section{The Walled-Brauer Partial-Transpose Vector-Norm SOS Method}\label{sec:wb}
+
+Let $A \succeq 0$ be any $n \times n$ complex Hermitian PSD matrix. Choose a Gram factorization $A = U^* U$ with $U = [u_0, \dots, u_{n-1}] \in \CC^{r \times n}$ ($r \ge 1$), so that
+\[
+  A_{ij} = \langle u_i, u_j \rangle := \sum_{k=1}^r \overline{U_{ki}} U_{kj},
+  \qquad
+  P_\sigma(A) := \prod_{i=0}^{n-1} A_{i,\sigma(i)} \qquad (\sigma \in S_n).
+\]
+In $(\CC^r)^{\otimes n}$, each permutation product satisfies $P_\sigma(A) = \tr\bigl(P_\sigma(u_0 u_0^* \otimes \dots \otimes u_{n-1} u_{n-1}^*)\bigr)$. While $\per - d_\chi^H$ is never positive semidefinite as an element of the group algebra $\CC[S_n]$ for nontrivial $\chi$ (by Frobenius reciprocity, $\chi$ has a negative multiplicity on its own isotypic component), each rank-$1$ factor $u_j u_j^*$ remains PSD under transposition. Taking partial transposes on a subset $J \subset \{0,\dots,n-1\}$ produces contraction tensors in the walled Brauer algebra $B_{n-|J|, |J|}$ whose Gram matrices expand purely into linear combinations of the permutation monomials $P_\sigma(A)$, with \emph{zero dependence on the ambient rank $r$} and \emph{zero coefficient on the identity permutation $e$} in every positive-contraction sector.
+
+\subsection{Explicit Contraction Tensor Families for \texorpdfstring{$n = 5$}{n = 5} and \texorpdfstring{$n = 4$}{n = 4}}
+
+For $n = 5$, we use three contraction sectors:
+\begin{enumerate}
+  \item \textbf{Sector $B_{3,2}^{(2)}(j_0, j_1)$ ($6$ vectors in $\CC^r$).} Fix $J = \{j_0, j_1\}$ and $J^c = \{0,1,2,3,4\} \setminus J$. For each of the $6$ orderings $(i,j,k)$ of $J^c$, set
+  \[
+    v_{i,j,k}(U) := A_{j_0, i} A_{j_1, j}\, u_k \in \CC^r.
+  \]
+  Then $\langle v_{i,j,k}, v_{i',j',k'} \rangle = A_{i,j_0} A_{j,j_1} A_{j_0,i'} A_{j_1,j'} A_{k,k'} = P_\sigma(A)$, where $\sigma \in S_5$ is the unique permutation mapping $i \mapsto j_0$, $j \mapsto j_1$, $j_0 \mapsto i'$, $j_1 \mapsto j'$, $k \mapsto k'$.
+
+  \item \textbf{Sector $B_{3,2}^{(1)}(j_0, j_1)$ ($12$ vectors in $(\CC^r)^{\otimes 2} \otimes \overline{\CC^r}$).} For $J = \{j_0, j_1\}$, $a \in \{0,1\}$, $x \in J^c$, and each ordering $(c,d)$ of $J^c \setminus \{x\}$, set
+  \[
+    v_{a,x,c,d}(U) := A_{j_a, x} \bigl(u_c \otimes u_d \otimes \overline{u_{j_{1-a}}}\bigr) \in (\CC^r)^{\otimes 2} \otimes \overline{\CC^r}.
+  \]
+  Since $\langle \overline{u}, \overline{v} \rangle = \langle v, u \rangle$, we have
+  \[
+    \langle v_{a,x,c,d}, v_{a',x',c',d'} \rangle = A_{x,j_a} A_{j_{a'}, x'} A_{c,c'} A_{d,d'} A_{j_{1-a'}, j_{1-a}} = P_\sigma(A),
+  \]
+  where $\sigma$ maps $x \mapsto j_a$, $j_{a'} \mapsto x'$, $c \mapsto c'$, $d \mapsto d'$, $j_{1-a'} \mapsto j_{1-a}$.
+
+  \item \textbf{Sector $B_{4,1}^{(1)}(j_0)$ ($24$ vectors in $(\CC^r)^{\otimes 3}$).} Fix $j_0 \in \{0,\dots,4\}$ and $J^c = \{0,\dots,4\} \setminus \{j_0\}$. For each $x \in J^c$ and each ordering $(c,d,e)$ of $J^c \setminus \{x\}$, set
+  \[
+    v_{x,c,d,e}(U) := A_{j_0, x} \bigl(u_c \otimes u_d \otimes u_e\bigr) \in (\CC^r)^{\otimes 3}.
+  \]
+  Then $\langle v_{x,c,d,e}, v_{x',c',d',e'} \rangle = A_{x,j_0} A_{j_0,x'} A_{c,c'} A_{d,d'} A_{e,e'} = P_\sigma(A)$, where $\sigma$ maps $x \mapsto j_0$, $j_0 \mapsto x'$, $c \mapsto c'$, $d \mapsto d'$, $e \mapsto e'$.
+\end{enumerate}
+
+Analogously, for the self-contained order-$4$ certificates in Section~\ref{sec:order4}, we use the $n = 4$ sectors (with $J^c := \{0,1,2,3\} \setminus J$):
+\begin{itemize}
+  \item $B_{2,2}^{(2)}(j_0, j_1)$ ($2$ scalars in $\CC$): $v_{i,j}(U) := A_{j_0, i} A_{j_1, j}$ for $(i,j)$ an ordering of $J^c$;
+  \item $B_{2,2}^{(1)}(j_0, j_1)$ ($4$ vectors in $\CC^r \otimes \overline{\CC^r}$): $v_{a,x,y}(U) := A_{j_a, x}(u_y \otimes \overline{u_{j_{1-a}}})$ for $a \in \{0,1\}$ and $\{x,y\} = J^c$;
+  \item $B_{3,1}^{(1)}(j_0)$ ($6$ vectors in $(\CC^r)^{\otimes 2}$): $v_{x,c,d}(U) := A_{j_0, x}(u_c \otimes u_d)$ for $x \in J^c$ and $(c,d)$ an ordering of $J^c \setminus \{x\}$.
+\end{itemize}
+
+For each sector $B$ with $m$ basis vectors $\{v_\alpha(U)\}_{\alpha=1}^m$, denote by $\mathrm{tbl}_B(\alpha,\beta) \in S_n$ the unique permutation determined above such that $\langle v_\alpha(U), v_\beta(U) \rangle = P_{\mathrm{tbl}_B(\alpha,\beta)}(A)$.
+
+\begin{proposition}[Vector-Norm SOS Positivity]\label{prop:sos}
+For any contraction sector $B$ of size $m$, any $c \in \CC^m$, any real $w > 0$, and any $g \in S_n$, setting $U_g := [u_{g(0)}, \dots, u_{g(n-1)}]$, we have
+\[
+  w \left\| \sum_{\alpha=1}^m c_\alpha \, v_\alpha^{(B)}(U_g) \right\|^2
+  = w \sum_{\alpha,\beta=1}^m \overline{c_\alpha} c_\beta \, P_{g \cdot \mathrm{tbl}_B(\alpha,\beta) \cdot g^{-1}}(A) \;\ge\; 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Replacing $u_k$ by $u_{g(k)}$ replaces $A_{i,j} = \langle u_i, u_j \rangle$ by $A_{g(i), g(j)}$. For any $\pi \in S_n$, re-indexing $m = g(i)$ gives
+\[
+  \prod_{i=0}^{n-1} A_{g(i),\, g(\pi(i))} = \prod_{m=0}^{n-1} A_{m,\, (g\pi g^{-1})(m)} = P_{g\pi g^{-1}}(A).
+\]
+Expanding the squared Hilbert-space norm yields the identity immediately.
+\end{proof}
+
+\section{Complete Self-Contained Proof for All Five Transitive Subgroups of \texorpdfstring{$S_5$}{S\_5}}\label{sec:transitive}
+
+Fix the canonical transitive subgroups on $\{0,1,2,3,4\} = \ZZ/5\ZZ$ generated by
+\[
+  a(x) := x + 1 \pmod{5}, \qquad b(x) := 2x \pmod{5}, \qquad b^2(x) = -x \pmod{5},
+\]
+namely $C_5 := \langle a \rangle$ (order $5$), $D_5 := \langle a, b^2 \rangle$ (order $10$), $F_{20} := \langle a, b \rangle = \AGL(1,5)$ (order $20$), $A_5$ (order $60$), and $S_5$ (order $120$), which form the two chains $C_5 < D_5 < F_{20} < S_5$ and $C_5 < D_5 < A_5 < S_5$ with $F_{20} \cap A_5 = D_5$ (note $b$ is an odd $4$-cycle, so $F_{20} \not\subset A_5$). Every element of $F_{20}$ is written uniquely as $p_{r,s}(x) = 2^s x + r \pmod{5}$ ($r \in \{0,\dots,4\}$, $s \in \{0,\dots,3\}$). With $\zeta_5 := e^{2\pi i/5}$, the $26$ irreducible characters of the five transitive subgroups are:
+\begin{itemize}
+  \item $C_5$ ($5$ characters): $\chi_k(p_{r,0}) = \zeta_5^{kr}$ ($k = 0,1,2,3,4$);
+  \item $D_5$ ($4$ characters): $\mathbf{1}_{D_5}$, $\sgn_{D_5}(p_{r,2t}) = (-1)^t$, and the two $2$-dimensional characters $\rho_1, \rho_2$ with $\rho_k(p_{r,0}) = 2\cos(2\pi k r/5)$ and $\rho_k(p_{r,2}) = 0$;
+  \item $F_{20}$ ($5$ characters): $\varepsilon_m(p_{r,s}) = i^{ms}$ ($m = 0,1,2,3$; with $\varepsilon_3 = \overline{\varepsilon_1}$ complex-conjugate), and the $4$-dimensional character $\psi_4$ taking $\psi_4(e) = 4$, $\psi_4(p_{r,0}) = -1$ ($r \neq 0$), and $\psi_4 = 0$ outside $C_5$;
+  \item $A_5$ ($5$ characters): $\mathbf{1}_{A_5}$, $\chi_4$ (4D), $\chi_5$ (5D), and the real-valued, $\QQ(\sqrt{5})$-Galois-conjugate (and $S_5$-conjugate) $3$-dimensional pair $\phi_+, \phi_-$ taking values $3, -1, 0, \frac{1\pm\sqrt{5}}{2}, \frac{1\mp\sqrt{5}}{2}$ on the conjugacy classes $(1^5), (2^2,1), (3,1^2), C_{5a}, C_{5b}$;
+  \item $S_5$ ($7$ characters): the ordinary symmetric-group characters indexed by partitions $(5)$, $(1^5)$, $(4,1)$, $(2,1^3)$, $(3,2)$, $(2^2,1)$, $(3,1^2)$.
+\end{itemize}
+
+\begin{theorem}[Exact Walled-Brauer SOS Certificates for All $11$ Master Cases]\label{thm:wb-s5}
+For each of the $11$ master irreducible characters $(H,\chi)$ listed in Table~\ref{tab:s5-certs}, the certificate file \nolinkurl{certificates.json} specifies an explicit finite list of triples $(B_t, w_t, c_t)_{t=1}^K$ with strictly positive exact weights $w_t$ (in $\QQ_{>0}$ or $\QQ(\sqrt{5})_{>0}$) and exact coefficient vectors $c_t$ (in $\ZZ^m$, $\ZZ[i]^m$, or $\ZZ[\zeta_5]^m$) such that the polynomial identity
+\begin{equation}\label{eq:wb-cert}
+  \per(A) - d_\chi^H(A) \;\equiv\; \frac{1}{|H|} \sum_{g \in H} \sum_{t=1}^{K} w_t \left\| \sum_{\alpha} c_{t,\alpha} \, v_\alpha^{(B_t)}(U_g) \right\|^2 \;\ge\; 0
+\end{equation}
+holds identically on all $120$ permutations $\sigma \in S_5$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:sos}, expanding the right-hand side of~\eqref{eq:wb-cert} yields a linear combination $\sum_{\sigma \in S_5} \gamma_\sigma P_\sigma(A)$ whose coefficients $\gamma_\sigma$ lie in the exact number field ($\QQ$, $\QQ(i)$, $\QQ(\sqrt{5})$, or $\QQ(\zeta_5)$) generated by the certificate entries. The standalone verifier \nolinkurl{verify_order5_lieb.py} checks with zero floating-point arithmetic that: (i) every weight $w_t$ is strictly positive (in $\QQ$, or via exact integer inequalities for $a + b\sqrt{5} > 0$ in $\QQ(\sqrt{5})$), and (ii) $\gamma_\sigma = 1 - \frac{1}{\chi(1)}\chi(\sigma)\mathbf{1}_{\sigma \in H}$ identically for all $120$ permutations $\sigma \in S_5$. Nonnegativity for every $A = U^* U \succeq 0$ follows immediately from Proposition~\ref{prop:sos}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $11$ master exact Walled-Brauer SOS certificates for $S_5$ in \nolinkurl{certificates.json} (zero floating point).}
+\label{tab:s5-certs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr l@{}}
+\toprule
+Master Case & Key & $H$ & Field & $K$ & Sectors / Highlights \\
+\midrule
+$F_{20}(\varepsilon_0)$ & \texttt{F20\_eps0} & $F_{20}$ & $\QQ$ & $9$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$; rational SOS \\
+$F_{20}(\varepsilon_2)$ & \texttt{F20\_eps2} & $F_{20}$ & $\QQ$ & $9$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$; rational SOS \\
+$F_{20}(\varepsilon_1)$ & \texttt{F20\_eps1} & $F_{20}$ & $\QQ(i)$ & $10$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$; Gaussian-rational SOS \\
+$A_5(\phi_+)$ & \texttt{A5\_phi+} & $A_5$ & $\QQ(\sqrt{5})$ & $7$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$ (+ \S\ref{sec:elementary} 10-line proof) \\
+$C_5(\chi_1)$ & \texttt{C5\_chi1} & $C_5$ & $\QQ(\zeta_5)$ & $27$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$ (+ \S\ref{sec:elementary} 5-line proof) \\
+$S_5(\det)$ & \texttt{S5\_det} & $S_5$ & $\QQ$ & $6$ & $B_{4,1}^{(1)}$; rational SOS \\
+$S_5(4,1)$ & \texttt{S5\_41} & $S_5$ & $\QQ$ & $1$ & Closed-form 1-term: $w = \frac{5}{24}$ on $B_{4,1}^{(1)}(0)$, $c = \mathbf{1}_{24}$ \\
+$S_5(2,1^3)$ & \texttt{S5\_2111} & $S_5$ & $\QQ$ & $6$ & $B_{3,2}^{(2)}, B_{4,1}^{(1)}$; rational SOS \\
+$S_5(3,2)$ & \texttt{S5\_32} & $S_5$ & $\QQ$ & $2$ & Closed-form 2-term: $\frac{1}{2}$ on $B_{3,2}^{(1)}(0,1)$ + $\frac{1}{12}$ on $B_{4,1}^{(1)}(0)$ \\
+$S_5(2^2,1)$ & \texttt{S5\_221} & $S_5$ & $\QQ$ & $6$ & $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$; rational SOS \\
+$S_5(3,1^2)$ & \texttt{S5\_311} & $S_5$ & $\QQ$ & $6$ & $B_{3,2}^{(2)}, B_{4,1}^{(1)}$; rational SOS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular, the two shortest certificates in Table~\ref{tab:s5-certs} give explicit closed-form vector-norm identities for the $S_5$ immanants $(4,1)$ and $(3,2)$:
+\begin{align*}
+  \per(A) - d_{(4,1)}^{S_5}(A)
+  &= \frac{1}{24} \sum_{p=0}^{4} \left\| \sum_{x \neq p} A_{p,x} \sum_{\tau \in S_{[5]\setminus\{p,x\}}} u_{\tau(1)} \otimes u_{\tau(2)} \otimes u_{\tau(3)} \right\|^2 \ge 0, \\
+  \per(A) - d_{(3,2)}^{S_5}(A)
+  &= \frac{1}{20} \sum_{\{a,b\}} \left\| \sum_{j \in \{a,b\}} \sum_{x \notin \{a,b\}} A_{j,x} \sum_{(c,d)} u_c \otimes u_d \otimes \overline{u_{\{a,b\}\setminus\{j\}}} \right\|^2 \\
+  &\quad + \frac{1}{60} \sum_{p=0}^{4} \left\| \sum_{x \neq p} A_{p,x} \sum_{\tau \in S_{[5]\setminus\{p,x\}}} u_{\tau(1)} \otimes u_{\tau(2)} \otimes u_{\tau(3)} \right\|^2 \ge 0,
+\end{align*}
+where $[5] := \{0,1,2,3,4\}$ and $(c,d)$ ranges over ordered pairs of distinct elements in $[5] \setminus \{a,b,x\}$.
+
+\begin{remark}[Certificate discovery vs.\ proof verification]
+The certificates in \nolinkurl{certificates.json} were discovered by locating strictly positive-definite interior points of the $H$-invariant Walled-Brauer SDP cone via accelerated proximal gradient (FISTA), extracting small-support extreme rays via Carath\'eodory compression, and solving the resulting sparse linear systems exactly over the relevant number fields. The mathematical proof of Theorem~\ref{thm:wb-s5} is completely independent of this numerical discovery step: it relies solely on exact verification of~\eqref{eq:wb-cert} and $w_t > 0$.
+\end{remark}
+
+\begin{theorem}[Exact Algebraic Implications for the Remaining $15$ Transitive Characters]\label{thm:trans-implications}
+All remaining $15$ irreducible characters of $C_5, D_5, F_{20}, A_5, S_5$ satisfy $d_\chi^H(A) \le \per(A)$ as direct consequences of Theorem~\ref{thm:wb-s5} via exact identities in $\CC[S_5]$:
+\begin{enumerate}
+  \item $S_5(5)$: $d_{(5)}^{S_5}(A) = \per(A)$ identically.
+  \item $A_5(\mathbf{1})$, $A_5(\chi_4)$, $A_5(\chi_5)$: since $S_5 = A_5 \sqcup (01)A_5$,
+  \[
+    d_{\mathbf{1}}^{A_5} = \tfrac{1}{2}(\per + \det), \qquad
+    d_{\chi_4}^{A_5} = \tfrac{1}{2}\bigl(d_{(4,1)}^{S_5} + d_{(2,1^3)}^{S_5}\bigr), \qquad
+    d_{\chi_5}^{A_5} = \tfrac{1}{2}\bigl(d_{(3,2)}^{S_5} + d_{(2^2,1)}^{S_5}\bigr).
+  \]
+  \item $A_5(\phi_-)$: $\phi_-$ is the $\QQ(\sqrt{5})$-Galois conjugate of the real character $\phi_+$, and conjugation by $(01) \in S_5 \setminus A_5$ swaps $C_{5a} \leftrightarrow C_{5b}$, so $d_{\phi_-}^{A_5}(A) = d_{\phi_+}^{A_5}(P_{(01)} A P_{(01)}^T) \le \per(A)$.
+  \item $F_{20}(\varepsilon_3)$: since $\varepsilon_3 = \overline{\varepsilon_1}$ (complex conjugation), $d_{\varepsilon_3}^{F_{20}}(A) = d_{\varepsilon_1}^{F_{20}}(A^T) \le \per(A^T) = \per(A)$.
+  \item $D_5(\mathbf{1})$, $D_5(\sgn)$, $C_5(\chi_0)$:
+  \[
+    d_{\mathbf{1}}^{D_5} = \tfrac{1}{2}\bigl(d_{\varepsilon_0}^{F_{20}} + d_{\varepsilon_2}^{F_{20}}\bigr), \qquad
+    d_{\sgn}^{D_5} = \tfrac{1}{2}\bigl(d_{\varepsilon_1}^{F_{20}} + d_{\varepsilon_3}^{F_{20}}\bigr), \qquad
+    d_{\chi_0}^{C_5} = \tfrac{1}{2}\bigl(d_{\mathbf{1}}^{D_5} + d_{\sgn}^{D_5}\bigr).
+  \]
+  \item $C_5(\chi_2,\chi_3,\chi_4)$, $D_5(\rho_1,\rho_2)$, $F_{20}(\psi_4)$: conjugation by powers of $b \in F_{20}$ acts transitively on $\{\chi_1, \chi_2,\allowbreak \chi_4, \chi_3\}$, yielding $d_{\chi_k}^{C_5}(A) \le \per(A)$ for $k \in \{1,2,3,4\}$, and
+  \[
+    d_{\rho_1}^{D_5} = \tfrac{1}{2}\bigl(d_{\chi_1}^{C_5} + d_{\chi_4}^{C_5}\bigr), \qquad
+    d_{\rho_2}^{D_5} = \tfrac{1}{2}\bigl(d_{\chi_2}^{C_5} + d_{\chi_3}^{C_5}\bigr), \qquad
+    d_{\psi_4}^{F_{20}} = \tfrac{1}{2}\bigl(d_{\rho_1}^{D_5} + d_{\rho_2}^{D_5}\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each convex-combination identity is checked coefficient-by-coefficient on all $120$ permutations of $S_5$ (and independently confirmed in \nolinkurl{verify_order5_lieb.py}); each term in the average is at most $\per(A)$ by Theorem~\ref{thm:wb-s5}.
+\end{proof}
+
+Theorems~\ref{thm:wb-s5} and~\ref{thm:trans-implications} complete a $100\%$ self-contained proof of~\eqref{eq:pdc} for all $26$ irreducible characters of the five transitive subgroups of $S_5$.
+
+\section{Independent Paper-and-Pencil Elementary Proofs for \texorpdfstring{$C_5$}{C\_5} and \texorpdfstring{$A_5(\phi_+)$}{A\_5(phi\_+)}}\label{sec:elementary}
+
+As an independent human-readable cross-check requiring no computer certificates, both $C_5$ (hence also $D_5(\rho_1,\rho_2)$ and $F_{20}(\psi_4)$) and $A_5(\phi_\pm)$ admit short elementary proofs. If any diagonal entry $A_{ii} = 0$, then $A \succeq 0$ forces the entire $i$-th row and column to vanish, so $d_\chi^H(A) = \per(A) = 0$. Otherwise, replacing $A$ by $D^{-1} A D^{-1}$ with $D = \operatorname{diag}(\sqrt{A_{00}},\dots,\sqrt{A_{44}})$ divides both sides of~\eqref{eq:pdc} by $\prod_{i=0}^4 A_{ii} > 0$, so we may assume $A_{ii} = 1$ for all $i$ (and hence $|A_{ij}| \le 1$).
+
+Write $S_2(M) := \sum_{i < j} |M_{ij}|^2$ and $S_{2,2}(M) := \sum_{\{e_1, e_2\},\, e_1 \cap e_2 = \emptyset} |M_{e_1}|^2 |M_{e_2}|^2$, where $M_e := M_{ij}$ for an edge $e = \{i,j\}$.
+
+\begin{lemma}[Sharp $3 \times 3$ Permanent Bound]\label{lem:3x3}
+For every $3 \times 3$ Hermitian PSD matrix $B$ with $B_{ii} = 1$, writing $s := |B_{01}|^2 + |B_{12}|^2 + |B_{20}|^2$, we have
+\[
+  \per(B) \;\ge\; 1 + \frac{2}{3} s.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\det(B) = 1 - s + 2\RePart(B_{01}B_{12}B_{20}) \ge 0$, we have $\per(B) = \det(B) + 2s \ge 2s$.
+If $s \ge \frac{3}{4}$, then $2s = 1 + \frac{2}{3}s + \frac{4}{3}(s - \frac{3}{4}) \ge 1 + \frac{2}{3}s$.
+If $s \le \frac{3}{4}$, AM--GM yields $|B_{01}B_{12}B_{20}| \le (s/3)^{3/2} = \frac{s}{3}\sqrt{s/3} \le \frac{s}{6}$, whence
+\[
+  \per(B) = 1 + s + 2\RePart(B_{01}B_{12}B_{20}) \ge 1 + s - 2|B_{01}B_{12}B_{20}| \ge 1 + \frac{2}{3}s. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Averaged $3 + 2$ Lieb Bound]\label{lem:3plus2}
+For every $5 \times 5$ Hermitian PSD matrix $A$ with $A_{ii} = 1$,
+\[
+  \per(A) \;\ge\; 1 + \frac{3}{10} S_2(A) + \frac{2}{15} S_{2,2}(A).
+\]
+\end{lemma}
+
+\begin{proof}
+For each of the $10$ partitions $\{0,1,2,3,4\} = T \sqcup e$ with $|T|=3$ and $|e|=2$, Lieb's block inequality (proved self-contained in Lemma~\ref{lem:lieb-block}) and Lemma~\ref{lem:3x3} give
+\[
+  \per(A) \;\ge\; \per(A_T)\per(A_e) \;\ge\; \left(1 + \frac{2}{3}\sum_{f \subset T} |A_f|^2\right)(1 + |A_e|^2).
+\]
+Averaging over all $10$ partitions: each of the $10$ edges appears once as $e$ and three times inside $T$, giving coefficient $(1 + 3\cdot\frac{2}{3})/10 = \frac{3}{10}$; each of the $15$ disjoint edge pairs appears twice (once with $e_1 = e$, $e_2 \subset T$ and once reversed), giving coefficient $2\cdot\frac{2}{3}/10 = \frac{2}{15}$.
+\end{proof}
+
+\begin{proposition}[Elementary Proof for $C_5$]\label{prop:c5-elem}
+For every $k \in \{0,1,2,3,4\}$ and every $5 \times 5$ Hermitian PSD matrix $A$ with $A_{ii} = 1$, $|d_{\chi_k}^{C_5}(A)| \le \per(A)$.
+\end{proposition}
+
+\begin{proof}
+Let $x_i := |A_{i,i+1}|^2$, $y_i := |A_{i,i+2}|^2$ (indices modulo $5$), $z_1 := \prod_{i=0}^4 A_{i,i+1}$, and $z_2 := \prod_{i=0}^4 A_{i,i+2}$. Observe that the $15$ vertex-disjoint edge pairs of $K_5$ decompose into:
+\begin{itemize}
+  \item $5$ outer-cycle disjoint pairs $\bigl\{\{i,i+1\},\{i+2,i+3\}\bigr\}$ with weights $x_i x_{i+2}$ ($i \in \ZZ/5\ZZ$),
+  \item $5$ inner-star disjoint pairs $\bigl\{\{i,i+2\},\{i+1,i+3\}\bigr\}$ with weights $y_i y_{i+1}$ ($i \in \ZZ/5\ZZ$),
+  \item $5$ mixed disjoint pairs (one outer edge and one inner chord).
+\end{itemize}
+Since $|z_1|, |z_2| \le 1$, $\prod_{i=0}^4 x_i x_{i+2} = |z_1|^4$, and $\prod_{i=0}^4 y_i y_{i+1} = |z_2|^4$, AM--GM yields
+\begin{align*}
+  \frac{3}{10}\sum_{i=0}^4 x_i + \frac{2}{15}\sum_{i=0}^4 x_i x_{i+2}
+  &\;\ge\; \frac{3}{2}|z_1|^{2/5} + \frac{2}{3}|z_1|^{4/5}
+  \;\ge\; \frac{13}{6}|z_1| \;\ge\; 2|z_1|, \\
+  \frac{3}{10}\sum_{i=0}^4 y_i + \frac{2}{15}\sum_{i=0}^4 y_i y_{i+1}
+  &\;\ge\; \frac{3}{2}|z_2|^{2/5} + \frac{2}{3}|z_2|^{4/5}
+  \;\ge\; \frac{13}{6}|z_2| \;\ge\; 2|z_2|.
+\end{align*}
+Dropping the $5$ nonnegative mixed disjoint edge pairs in Lemma~\ref{lem:3plus2} gives $\per(A) \ge 1 + 2|z_1| + 2|z_2| \ge |d_{\chi_k}^{C_5}(A)|$.
+\end{proof}
+
+\begin{proposition}[Elementary Proof for $A_5(\phi_+)$]\label{prop:a5-elem}
+For every $5 \times 5$ Hermitian PSD matrix $A$ with $A_{ii} = 1$, $d_{\phi_+}^{A_5}(A) \le \per(A)$.
+\end{proposition}
+
+\begin{proof}
+The $24$ five-cycles of $A_5$ pair into $6$ undirected cycles $C_r^{(a)}$ from $C_{5a}$ (with oriented cycle products $z_r$) and $6$ undirected cycles $C_r^{(b)}$ from $C_{5b}$ (with oriented cycle products $w_r$). Since $\phi_+$ vanishes on $3$-cycles, takes value $-1$ on double transpositions, and takes values $\frac{1\pm\sqrt{5}}{2}$ on $C_{5a}, C_{5b}$,
+\[
+  d_{\phi_+}^{A_5}(A) \;\le\; 1 - \frac{1}{3} S_{2,2}(A) + \frac{1+\sqrt{5}}{3}\sum_{r=1}^6 |z_r| + \frac{\sqrt{5}-1}{3}\sum_{r=1}^6 |w_r|.
+\]
+By Lemma~\ref{lem:3plus2}, it suffices to show
+\[
+  \frac{3}{10} S_2(A) + \frac{7}{15} S_{2,2}(A)
+  \;\ge\; \frac{1+\sqrt{5}}{3}\sum_{r=1}^6 |z_r| + \frac{\sqrt{5}-1}{3}\sum_{r=1}^6 |w_r|.
+\]
+By $A_5$-transitivity, every edge of $K_5$ belongs to $3$ cycles in $C_{5a}$ (and $3$ in $C_{5b}$), and every disjoint pair of edges belongs to $2$ cycles in $C_{5a}$ (and $2$ in $C_{5b}$). Allocating weight $p = \frac{1}{10}$ of $S_2$ to $C_{5a}$, weight $u = \frac{2}{15}$ of $S_{2,2}$ to $C_{5a}$, and weight $v = \frac{1}{10}$ of $S_{2,2}$ to $C_{5b}$ satisfies $3p = \frac{3}{10}$ and $2u + 2v = \frac{7}{15}$. Applying AM--GM to the $5$ edges and $5$ non-adjacent edge pairs of each $5$-cycle (and $|z_r|, |w_r| \le 1$) gives
+\[
+  \frac{3}{10} S_2(A) + \frac{7}{15} S_{2,2}(A)
+  \;\ge\; (5p + 5u)\sum_{r=1}^6 |z_r| + 5v\sum_{r=1}^6 |w_r|
+  = \frac{7}{6}\sum_{r=1}^6 |z_r| + \frac{1}{2}\sum_{r=1}^6 |w_r|.
+\]
+Since $\frac{7}{6} > \frac{1+\sqrt{5}}{3}$ and $\frac{1}{2} > \frac{\sqrt{5}-1}{3}$ (both equivalent to $25 > 20$), we obtain $d_{\phi_+}^{A_5}(A) \le \per(A)$.
+\end{proof}
+
+\section{Complete Proof for All Fourteen Intransitive Subgroups of \texorpdfstring{$S_5$}{S\_5}}\label{sec:intransitive}
+
+Every intransitive subgroup $H \le S_5$ is conjugate to a subgroup of $S_4 \times S_1$ ($11$ classes, $37$ subgroup characters) or $S_3 \times S_2$ ($3$ classes, $15$ subgroup characters).
+
+\subsection{Self-Contained Proof of Lieb's Block Inequality for \texorpdfstring{$n_1 \in \{1,2\}$}{n\_1 in \{1,2\}}}
+
+\begin{lemma}[Lieb~\cite{lieb1966}, self-contained for $n_1 \in \{1,2\}$]\label{lem:lieb-block}
+For any Hermitian PSD block matrix $A = \bigl(\begin{smallmatrix} B & C \\ C^* & D \end{smallmatrix}\bigr) \succeq 0$ with $B$ of size $n_1 \times n_1$ ($n_1 \in \{1,2\}$) and $D$ of size $n_2 \times n_2$, we have $\per(A) \ge \per(B)\per(D)$.
+\end{lemma}
+
+\begin{proof}
+By continuity we may assume $B \succ 0$. Decompose $A = R + (0 \oplus S)$ where $R = \bigl(\begin{smallmatrix} B & C \\ C^* & E \end{smallmatrix}\bigr) \succeq 0$, $E := C^* B^{-1} C \succeq 0$, and $S := D - E \succeq 0$ is the Schur complement. Factor $B = V^* V$ with $V = [v_1,\dots,v_{n_1}] \in \CC^{n_1 \times n_1}$ and set $W := (V^*)^{-1} C = [w_1,\dots,w_{n_2}] \in \CC^{n_1 \times n_2}$, so that $R = [V,W]^*[V,W]$ and $E = W^* W$.
+
+By Laplace expansion of the permanent of $R + (0 \oplus S)$,
+\[
+  \per(A) - \per(B)\per(D)
+  = \sum_{m=0}^{n_2} \sum_{|I|=|J|=m}
+    \Bigl(\per\bigl(R_{[n_1]\cup I^c,\, [n_1]\cup J^c}\bigr) - \per(B)\per(E_{I^c, J^c})\Bigr)\per(S_{I,J}),
+\]
+where $I, J \subseteq \{1,\dots,n_2\}$ and $I^c := \{1,\dots,n_2\} \setminus I$. Writing $S = Y^* Y$ with $Y = [y_1,\dots,y_{n_2}]$, the $\binom{n_2}{m} \times \binom{n_2}{m}$ matrix $Q^{(m)}_{I,J} := \per(S_{I,J})$ is $\frac{1}{m!}$ times the Gram matrix of the symmetric tensors $\sum_{\pi \in S_m} y_{i_{\pi(1)}} \otimes \dots \otimes y_{i_{\pi(m)}}$, hence $Q^{(m)} \succeq 0$. By the Schur product theorem, it suffices to show that for every $k = n_2 - m \in \{0,\dots,n_2\}$, the $\binom{n_2}{k} \times \binom{n_2}{k}$ matrix
+\[
+  M^{(k)}_{I^c, J^c} := \per\bigl(R_{[n_1]\cup I^c,\, [n_1]\cup J^c}\bigr) - \per(B)\per(E_{I^c, J^c})
+\]
+is Hermitian PSD. For any $T \subseteq \{1,\dots,n_2\}$ of cardinality $t$, define $\psi_T := \sum_{\tau \in S_t} w_{t_{\tau(1)}} \otimes \dots \otimes w_{t_{\tau(t)}} \in (\CC^{n_1})^{\otimes t}$, so that $\langle \psi_S, \psi_T \rangle = t!\,\per(E_{S,T})$.
+
+\emph{Case $n_1 = 1$.} Here $v_1 \in \CC$ is a scalar, so $\per(R_{\{1\}\cup I^c,\, \{1\}\cup J^c}) = (k+1)B_{11}\per(E_{I^c, J^c})$, whence $M^{(k)}_{I^c, J^c} = k B_{11} \per(E_{I^c, J^c}) = \frac{k B_{11}}{k!}\langle \psi_{I^c}, \psi_{J^c} \rangle$, which is PSD.
+
+\emph{Case $n_1 = 2$.} Partition the $(k+2)!$ bijections $\pi: \{1,2\}\cup I^c \to \{1,2\}\cup J^c$ by the number $s \in \{0,1,2\}$ of elements of $\{1,2\}$ mapped into $J^c$:
+\begin{itemize}
+  \item $s = 0$: $\pi$ preserves $\{1,2\}$ and maps $I^c \to J^c$, contributing $\per(B)\per(E_{I^c, J^c})$, which cancels the subtracted term identically.
+  \item $s = 1$ (present when $k \ge 1$): $\pi$ maps some $a' \in \{1,2\}$ to $j \in J^c$, some $i \in I^c$ to $a \in \{1,2\}$, $3 - a'$ to $3 - a$, and bijects $I^c \setminus \{i\} \to J^c \setminus \{j\}$. Defining
+  \[
+    \Psi_{I^c} := \sum_{a \in \{1,2\}} \sum_{i \in I^c} \langle v_a, w_i \rangle \bigl(\overline{v_{3-a}} \otimes \psi_{I^c \setminus \{i\}}\bigr) \in \overline{\CC^2} \otimes (\CC^2)^{\otimes (k-1)},
+  \]
+  and using $\langle \overline{v_{3-a}}, \overline{v_{3-a'}} \rangle = \langle v_{3-a'}, v_{3-a} \rangle$, we compute
+  \begin{align*}
+    \frac{1}{(k-1)!}\langle \Psi_{I^c}, \Psi_{J^c} \rangle
+    &= \sum_{a,a' \in \{1,2\}} \sum_{i \in I^c,\, j \in J^c}
+      \langle w_i, v_a \rangle \langle v_{a'}, w_j \rangle \langle v_{3-a'}, v_{3-a} \rangle \\
+    &\qquad \times \per(E_{I^c\setminus\{i\},\, J^c\setminus\{j\}}),
+  \end{align*}
+  which is the exact $s = 1$ contribution to $M^{(k)}_{I^c, J^c}$ and is therefore PSD.
+  \item $s = 2$ (present when $k \ge 2$): $\pi$ maps $\{1,2\}$ onto $\{j_1 < j_2\} \subseteq J^c$ and $\{i_1 < i_2\} \subseteq I^c$ onto $\{1,2\}$. Defining
+  \[
+    \Omega_{I^c} := \sum_{\{i_1 < i_2\} \subseteq I^c} \per\bigl([v_1, v_2]^*[w_{i_1}, w_{i_2}]\bigr)\, \psi_{I^c \setminus \{i_1, i_2\}} \in (\CC^2)^{\otimes (k-2)},
+  \]
+  and using $\overline{\per([v_1, v_2]^*[w_{i_1}, w_{i_2}])} = \per([w_{i_1}, w_{i_2}]^*[v_1, v_2])$, we compute
+  \begin{align*}
+    \frac{1}{(k-2)!}\langle \Omega_{I^c}, \Omega_{J^c} \rangle
+    &= \sum_{\substack{\{i_1<i_2\} \subseteq I^c \\ \{j_1<j_2\} \subseteq J^c}}
+      \per(R_{\{i_1,i_2\},\{1,2\}})\per(R_{\{1,2\},\{j_1,j_2\}}) \\
+    &\qquad \times \per(E_{I^c\setminus\{i_1,i_2\},\, J^c\setminus\{j_1,j_2\}}),
+  \end{align*}
+  which is the exact $s = 2$ contribution to $M^{(k)}_{I^c, J^c}$ and is therefore PSD.
+\end{itemize}
+Hence $M^{(k)} \succeq 0$ for every $k$, and $\per(A) - \per(B)\per(D) = \sum_{m=0}^{n_2} \sum_{I,J} M^{(n_2-m)}_{I^c, J^c} Q^{(m)}_{I,J} \ge 0$.
+\end{proof}
+
+\subsection{Reduction for Orbit-Type \texorpdfstring{$(2,3)$}{(2,3)} Subgroups in \texorpdfstring{$S_3 \times S_2$}{S\_3 x S\_2}}\label{sec:subdirect}
+
+\begin{lemma}[Subdirect-Product Reduction for Orbit Type $(2,3)$]\label{lem:subdirect}
+For every subgroup $H \le S_3 \times S_2$ having orbit partition $(2,3)$ (Classes \#10, \#11, and \#15) and every $\chi \in \Irr(H)$, $d_\chi^H(A) \le \per(A)$ follows from order-$\le 3$ subgroup permanental dominance and Lemma~\ref{lem:lieb-block}.
+\end{lemma}
+
+\begin{proof}
+Write $A_1 := A_{\{0,1,2\}}$ and $A_2 := A_{\{3,4\}} = \bigl(\begin{smallmatrix} a & b \\ \bar b & c \end{smallmatrix}\bigr) \succeq 0$ (so $ac \ge |b|^2 \ge 0$), and let $\tau := (34)$ generate $S_2$.
+
+\emph{Case 1: Direct products (Classes \#10 and \#15).} Here $(e,\tau) \in H$, so $H = H_1 \times S_2$ with $H_1 \in \{C_3, S_3\}$. Every $\chi \in \Irr(H)$ factors as $\chi_1 \boxtimes \chi_2$, so $d_\chi^H(A) = d_{\chi_1}^{H_1}(A_1)\, d_{\chi_2}^{S_2}(A_2)$. Since $d_\psi^K(M) \ge 0$ for every PSD $M$ by Schur~\cite{schur1918}, order-$3$ and order-$2$ dominance together with Lemma~\ref{lem:lieb-block} give $d_\chi^H(A) \le \per(A_1)\per(A_2) \le \per(A)$.
+
+\emph{Case 2: Subdirect product (Class \#11, $H = S_3^{\mathrm{diag}} = \{(\sigma, \sgn(\sigma)) : \sigma \in S_3\}$).} Here $(e,\tau) \notin H$, the projection $\pi_1: H \xrightarrow{\sim} S_3$ is an isomorphism, and $K := H \cap (S_3 \times \{e\}) = A_3 \times \{e\}$ has index $2$ in $H$. Writing $ac = (ac - |b|^2) + |b|^2$ yields the exact decomposition
+\[
+  d_\chi^H(A)
+  = (ac - |b|^2)\left[\frac{1}{\chi(1)}\sum_{\sigma \in A_3} \chi(\sigma, e) P_\sigma(A_1)\right]
+    + |b|^2 \, d_{\chi \circ \pi_1^{-1}}^{S_3}(A_1).
+\]
+Restricting $\chi$ to $A_3$ decomposes $\chi|_{A_3} = \sum_j m_j \psi_j$ with $\sum_j m_j \psi_j(1) = \chi(1)$, so the bracketed expression is a convex combination of $d_{\psi_j}^{A_3}(A_1) \le \per(A_1)$, while the second term satisfies $d_{\chi \circ \pi_1^{-1}}^{S_3}(A_1) \le \per(A_1)$. Since $ac - |b|^2 \ge 0$ and $|b|^2 \ge 0$,
+\begin{align*}
+  d_\chi^H(A)
+  &\le (ac - |b|^2)\per(A_1) + |b|^2\per(A_1) = ac\,\per(A_1) \\
+  &\le (ac + |b|^2)\per(A_1) = \per(A_1)\per(A_2) \le \per(A). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[Direct indicator reduction for $S_3^{\mathrm{diag}}$]\label{rem:s3diag-indicator}
+Class~\#11 ($S_3^{\mathrm{diag}} = \ker(\sgn \otimes \sgn) \le S_3 \times S_2$) also follows directly from prior order-$\le 3$ results and Lieb's $(3,2)$ block inequality: setting $\tilde\chi := \chi \circ \pi_1^{-1} \in \Irr(S_3)$ and inserting the subgroup indicator $\mathbf{1}_{S_3^{\mathrm{diag}}}(\sigma,\tau) = \frac{1}{2}(1 + \sgn(\sigma)\sgn(\tau))$ yields
+\[
+  d_\chi^{S_3^{\mathrm{diag}}}(A)
+  = \frac{1}{2}\Bigl(d_{\tilde\chi}^{S_3}(A_1)\per(A_2) + d_{\tilde\chi \cdot \sgn}^{S_3}(A_1)\det(A_2)\Bigr)
+  \le \per(A_1)\per(A_2) \le \per(A),
+\]
+since $\tilde\chi \cdot \sgn \in \Irr(S_3)$ has the same degree as $\tilde\chi$ and $0 \le \det(A_2) \le \per(A_2)$. For this reason Class~\#11 is classified with the prior-implied classes in Table~\ref{tab:known-new}.
+\end{remark}
+
+\subsection{Reduction of \texorpdfstring{$S_4 \times S_1$}{S\_4 x S\_1} and Order-\texorpdfstring{$\le 4$}{<= 4} Verification}\label{sec:order4}
+
+For any $H \le S_4 \times S_1$ (fixing vertex $0$), $d_\chi^H(A) = A_{00}\, d_\chi^{H_1}(A_{\{0\}^c}) \le A_{00}\per(A_{\{0\}^c}) \le \per(A)$ by Lemma~\ref{lem:lieb-block}, reducing all $11$ classes ($37$ subgroup characters) to order $\le 4$. For completeness, we verify $35$ of the $37$ order-$4$ characters (and all order-$\le 3$ characters) completely from scratch:
+
+\begin{itemize}
+  \item \textbf{Order $\le 3$ (all $4$ classes of $S_3$, $9$ subgroup characters, $100\%$ self-contained).}
+  For $\{e\}$ and $C_2$, $1 \pm |A_{01}|^2 \le 1 + |A_{01}|^2$.
+  For $S_3$, $\per(B) - \det(B) = 2S_2(B) \ge 0$ and $\per(B) - d_{(2,1)}^{S_3}(B) = \frac{1}{2}\sum_{\text{cyc}} \|B_{20} u_1 + B_{21} u_0\|^2 \ge 0$.
+  For $C_3(\chi_k)$, normalizing $B_{ii} = 1$ gives $|B_{01}B_{12}B_{20}| \le \frac{1}{3}S_2(B)$ by AM--GM, so $d_{\chi_k}^{C_3}(B) \le 1 + 2|B_{01}B_{12}B_{20}| \le 1 + \frac{2}{3}S_2(B) \le \per(B)$ by Lemma~\ref{lem:3x3}.
+
+  \item \textbf{Order $4$, intransitive ($6$ classes of $S_4$).}
+  All $6$ intransitive classes reduce to order $\le 3$ via Lemma~\ref{lem:lieb-block} (for the subdirect product $C_2^{\mathrm{diag}} = \langle(01)(23)\rangle \le S_2 \times S_2$, $1 \pm |B_{01}|^2|B_{23}|^2 \le (1+|B_{01}|^2)(1+|B_{23}|^2) \le \per(B)$).
+
+  \item \textbf{Order $4$, $S_4$ ($5$ characters) and $D_4$ ($5$ characters).}
+  Table~\ref{tab:s4-certs} lists the $8$ exact rational Walled-Brauer SOS certificates in \nolinkurl{certificates.json} (verified identically on all $24$ permutations of $S_4$ in \nolinkurl{verify_order5_lieb.py}) covering all $4$ nontrivial $S_4$ immanants and all $4$ linear characters of $D_4$. The $2$-dimensional character of $D_4$ is $\frac{1}{2}(d_{\chi_1}^{C_4} + d_{\chi_3}^{C_4})$.
+
+  \item \textbf{Order $4$, $V_4$ and $C_4$ ($8$ characters).}
+  By AM--GM on $4$-cycles ($2|B_{01}B_{12}B_{23}B_{30}| \le |B_{01}|^2|B_{23}|^2 + |B_{12}|^2|B_{30}|^2$), every irreducible character of $V_4$ or $C_4$ satisfies (for $B_{ii} = 1$)
+  \[
+    d_\chi^H(B) \;\le\; 1 + S_{2,2}(B) \;=\; \frac{1}{6}\per(B) + \frac{1}{6}\det(B) + \frac{2}{3}d_{(2,2)}^{S_4}(B) \;\le\; \per(B),
+  \]
+  where the identity holds identically on all $24$ permutations of $S_4$.
+
+  \item \textbf{Order $4$, $A_4$ ($4$ characters).}
+  The characters $\mathbf{1}_{A_4}$ and $\chi_3$ satisfy $d_{\mathbf{1}}^{A_4} = \frac{1}{2}(\per + \det)$ and $d_{\chi_3}^{A_4} = \frac{1}{2}(d_{(3,1)}^{S_4} + d_{(2,1,1)}^{S_4})$, both $\le \per$ from $S_4$. Finally, for the complex-conjugate pair $A_4(\omega), A_4(\bar\omega)$ inside $A_4 \times S_1$, Lemma~\ref{lem:lieb-block} gives
+  \[
+    d_{\omega}^{A_4 \times S_1}(A) = A_{00}\, d_{\omega}^{A_4}(A_{\{0\}^c}) \le A_{00}\per(A_{\{0\}^c}) \le \per(A)
+  \]
+  directly by Zeng's order-4 theorem~\cite{zeng2026}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $8$ exact rational Walled-Brauer SOS certificates for $S_4$ and $D_4$ in \nolinkurl{certificates.json} (verified identically on all $24$ permutations of $S_4$).}
+\label{tab:s4-certs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllr l@{}}
+\toprule
+Master Case & Key & $H$ & Field & $K$ & Sectors / Explicit Structure \\
+\midrule
+$S_4(\det)$ & \texttt{S4\_det} & $S_4$ & $\QQ$ & $2$ & $\frac{3}{2}$ on $B_{2,2}^{(1)}(0,1)$ with $[1,1,1,1]$ and $[1,-1,-1,1]$ \\
+$S_4(3,1)$ & \texttt{S4\_31} & $S_4$ & $\QQ$ & $1$ & $\frac{2}{3}$ on $B_{3,1}^{(1)}(0)$ with $\mathbf{1}_6$ \\
+$S_4(2,1,1)$ & \texttt{S4\_211} & $S_4$ & $\QQ$ & $2$ & $\frac{2}{3}$ on $B_{3,1}^{(1)}(0)$ ($\mathbf{1}_6$) + $1$ on $B_{2,2}^{(1)}(0,1)$ ($[1,-1,1,-1]$) \\
+$S_4(2,2)$ & \texttt{S4\_22} & $S_4$ & $\QQ$ & $1$ & $\frac{3}{2}$ on $B_{2,2}^{(1)}(0,1)$ with $\mathbf{1}_4$ \\
+$D_4(+,+)$ & \texttt{D4\_++} & $D_4$ & $\QQ$ & $1$ & $B_{2,2}^{(1)}$; rational SOS \\
+$D_4(+,-)$ & \texttt{D4\_+-} & $D_4$ & $\QQ$ & $7$ & $B_{2,2}^{(2)}, B_{2,2}^{(1)}, B_{3,1}^{(1)}$; rational SOS \\
+$D_4(-,+)$ & \texttt{D4\_-+} & $D_4$ & $\QQ$ & $2$ & $B_{2,2}^{(2)}, B_{2,2}^{(1)}$; rational SOS \\
+$D_4(-,-)$ & \texttt{D4\_--} & $D_4$ & $\QQ$ & $6$ & $B_{2,2}^{(1)}, B_{3,1}^{(1)}$; rational SOS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Structural contrast between $n = 4$ and $n = 5$]\label{rem:n4-vs-n5}
+At order $n = 4$, the non-real character $A_4(\omega)$ cannot lie in the Walled-Brauer SOS cone generated by $B_{2,2}^{(2)}, B_{2,2}^{(1)}, B_{3,1}^{(1)}$ for a simple coefficient obstruction. In $B_{2,2}^{(2)}$, neither transpositions ($T_2$) nor $3$-cycles ($C_3$) appear; in both $B_{2,2}^{(1)}$ and $B_{3,1}^{(1)}$, every diagonal entry is a transposition (contributing $w_t |c_{t,\alpha}|^2$ to $\sum_{\tau \in T_2} \gamma_\tau$), no off-diagonal entry is a transposition, and each row $\alpha$ and column $\beta$ contains exactly two off-diagonal $3$-cycle entries. By the triangle inequality and $|c_{t,\alpha}||c_{t,\beta}| \le \frac{1}{2}(|c_{t,\alpha}|^2 + |c_{t,\beta}|^2)$, every element $\sum_{\sigma \in S_4} \gamma_\sigma P_\sigma$ in this cone must satisfy
+\[
+  \frac{1}{2} \sum_{\sigma \in C_3} |\gamma_\sigma| \;\le\; \sum_{\tau \in T_2} \gamma_\tau.
+\]
+For $\per - d_\omega^{A_4}$, however, the left-hand side is $\frac{1}{2} \cdot 8|1 - \omega| = 4\sqrt{3}$ while the right-hand side is $6$, contradicting $4\sqrt{3} > 6$. (Moreover, as originally observed by James~\cite{james1992} --- cf.~\cite{cheonwanless2005,wanless2022,zeng2026} --- on the rank-$2$ PSD matrix $B = J_4 + 2(0 \oplus v v^*)$ with $v = (1, \omega, \omega^2)^T$, one has $\per(B) = d_\omega^{A_4}(B) = 72$, a nontrivial boundary zero.) By contrast, at order $n = 5$, Theorem~\ref{thm:wb-s5} and Theorem~\ref{thm:trans-implications} show that $\per - d_\chi^H$ lies inside the degree-$5$ Walled-Brauer SOS cone generated by $B_{3,2}^{(2)}, B_{3,2}^{(1)}, B_{4,1}^{(1)}$ for \emph{every} transitive subgroup character of $S_5$ (with strictly positive exact weights establishing nonnegativity for all complex Hermitian PSD matrices $A \succeq 0$).
+\end{remark}
+
+Combining Sections~\ref{sec:transitive} and~\ref{sec:intransitive} completes the proof of Theorem~\ref{thm:main}.
+
+\section{Computational Verification, Data Availability, and Methodology}\label{sec:data}
+
+All exact certificates and verification routines are publicly archived in the companion repository at
+\begin{center}
+  \url{https://github.com/coracle-us/conjectures} \\
+  \nolinkurl{results/lieb-permanental-dominance-order-5/}
+\end{center}
+The verification artifact consists of two files:
+\begin{enumerate}
+  \item \nolinkurl{certificates.json} ($32{,}518$ bytes): all $19$ exact Carath\'eodory-compressed Walled-Brauer vector-norm SOS certificates ($11$ master cases for $S_5$ and $8$ master cases for $S_4/D_4$; $111$ strictly positive weights and $1{,}512$ exact coefficients in total), stored purely as exact integers and rational strings with zero floating-point data.
+  \item \nolinkurl{verify_order5_lieb.py}: a standalone Python~3 (standard library only) verifier that (a) enumerates the complete subgroup lattices of $S_4$ ($30$ subgroups, $11$ classes, $37$ subgroup characters) and $S_5$ ($156$ subgroups, $19$ classes, $78$ subgroup characters) from scratch; (b) checks exact weight positivity $w_t > 0$ and exact permutation-by-permutation polynomial equality for all $11$ $S_5$ certificates (on all $120$ permutations) and all $8$ $S_4/D_4$ certificates (on all $24$ permutations) in exact arithmetic over $\QQ$, $\QQ(i)$, $\QQ(\sqrt{5})$, and $\QQ(\zeta_5)$; (c) checks all algebraic implication identities of Theorem~\ref{thm:trans-implications} and Section~\ref{sec:order4}; and (d) performs an independent numerical Hilbert-space evaluation of the literal vector-norm sums on random complex PSD matrices across ranks $1$--$5$ (maximum relative error $3.45 \times 10^{-15}$ for $S_5$ and $6.05 \times 10^{-16}$ for $S_4$).
+\end{enumerate}
+
+\noindent\textbf{Methodology Note.} Discovery of the Walled-Brauer SOS certificates, the elementary proofs in Section~\ref{sec:elementary}, and the subdirect-product reduction in Section~\ref{sec:subdirect} was carried out using an error-corrected, multi-agent AI-assisted mathematical research workflow modeled on Loader, Oppenheim, and Osborne~\cite{loader2026}, including independent zero-trust referee audits that re-derived the subgroup lattices, character tables, contraction Gram tables, and exact quotient-field certificate checks without code reuse. The validity of Theorem~\ref{thm:main} depends solely on the self-contained mathematical arguments presented above, exact symbolic verification of \nolinkurl{certificates.json} (covering $76$ of the $78$ subgroup characters directly), and Zeng's order-$4$ theorem~\cite{zeng2026} (used in one line via Lemma~\ref{lem:lieb-block} for the remaining complex-conjugate pair $A_4(\omega), A_4(\bar\omega)$ in $A_4 \times S_1$).
+
+\begin{thebibliography}{22}
+
+\bibitem{barretthallloewy1999}
+W.~Barrett, H.~T. Hall, and R.~Loewy,
+\emph{The cone of class function inequalities for the $4$-by-$4$ positive semidefinite matrices},
+Proc.\ London Math.\ Soc.\ (3) \textbf{79} (1999), no.~1, 107--130.
+
+\bibitem{cheonwanless2005}
+G.-S. Cheon and I.~M. Wanless,
+\emph{An update on Minc's survey of open problems involving permanents},
+Linear Algebra Appl.\ \textbf{403} (2005), 314--342.
+
+\bibitem{heyfron1988}
+P.~Heyfron,
+\emph{Immanant dominance orderings for hook partitions},
+Linear Multilinear Algebra \textbf{24} (1988), no.~1, 65--78.
+
+\bibitem{james1992}
+G.~D. James,
+\emph{Immanants},
+Linear Multilinear Algebra \textbf{32} (1992), no.~3--4, 197--210.
+
+\bibitem{jingliuzhang2025}
+N.~Jing, Y.~Liu, and J.~Zhang,
+\emph{Immanant inequalities and weight spaces},
+arXiv:2508.20382 (2025).
+
+\bibitem{lavi2026quadratic}
+Y.~Lavi,
+\emph{A conjecture on the permanent of positive semidefinite matrices},
+Hexagon Math preprint \texttt{hexagon:2611.00429v1} (Nov~13, 2026),
+\url{https://hexagonmath.org/2611.00429v1}.
+
+\bibitem{lavi2026tracker}
+Y.~Lavi,
+\emph{Minc's list of open problems on permanents --- Problem~2 (Permanent dominance for degree-one characters)},
+online status tracker,
+\url{https://yair-lavi.com/mincs-list/problem-2/index.html}.
+
+\bibitem{li2026}
+Y.~Li,
+\emph{Lieb's permanental dominance conjecture for ordinary immanants through order fifteen},
+arXiv:2609.13412 (2026).
+
+\bibitem{lieb1966}
+E.~H. Lieb,
+\emph{Proofs of some conjectures on permanents},
+J.\ Math.\ Mech.\ \textbf{16} (1966), no.~2, 127--134.
+
+\bibitem{loader2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{merris1987}
+R.~Merris,
+\emph{The permanental dominance conjecture},
+in Current Trends in Matrix Theory (R.~Grone and F.~Uhlig, eds.), North-Holland, New York, 1987, pp.~213--223.
+
+\bibitem{merriswatkins1985}
+R.~Merris and W.~Watkins,
+\emph{Inequalities and identities for generalized matrix functions},
+Linear Algebra Appl.\ \textbf{64} (1985), 223--242.
+
+\bibitem{pate1991}
+T.~H. Pate,
+\emph{Partitions, irreducible characters, and inequalities for generalized matrix functions},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{325} (1991), no.~2, 875--894.
+
+\bibitem{pate1998}
+T.~H. Pate,
+\emph{Row appending maps, $\Psi$-functions, and immanant inequalities for Hermitian positive semi-definite matrices},
+Proc.\ London Math.\ Soc.\ (3) \textbf{76} (1998), no.~2, 307--358.
+
+\bibitem{pate1999}
+T.~H. Pate,
+\emph{Tensor inequalities, $\xi$-functions and inequalities involving immanants},
+Linear Algebra Appl.\ \textbf{295} (1999), no.~1--3, 31--59.
+
+\bibitem{rodtes2024}
+K.~Rodtes,
+\emph{Some remarks on permanental dominance conjecture},
+Adv.\ Appl.\ Math.\ \textbf{160} (2024), 102758 (arXiv:2303.00316).
+
+\bibitem{schur1918}
+I.~Schur,
+\emph{\"Uber endliche Gruppen und Hermitesche Formen},
+Math.\ Z.\ \textbf{1} (1918), no.~2--3, 184--207.
+
+\bibitem{soules1994}
+G.~W. Soules,
+\emph{An approach to the permanental-dominance conjecture},
+Linear Algebra Appl.\ \textbf{201} (1994), 211--229.
+
+\bibitem{tabata2015}
+R.~Tabata,
+\emph{The values of the generalized matrix functions of $3 \times 3$ matrices},
+Hiroshima Math.\ J.\ \textbf{45} (2015), no.~1, 1--8.
+
+\bibitem{wanless2022}
+I.~M. Wanless,
+\emph{Lieb's permanental dominance conjecture},
+in The Physics and Mathematics of Elliott Lieb: The 90th Anniversary, Vol.~2, EMS Press, Berlin, 2022, pp.~501--516 (arXiv:2202.01867).
+
+\bibitem{zeng2026}
+S.~Zeng,
+\emph{The general subgroup permanental-dominance conjecture in order four},
+arXiv:2608.21749 (2026).
+
+\bibitem{zhang2016}
+F.~Zhang,
+\emph{An update on a few permanent conjectures},
+Special Matrices \textbf{4} (2016), no.~1, 305--316.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,606 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\hypersetup{hidelinks}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\detD}{\mathrm{detD}}
+\newcommand{\quadN}{\mathrm{quad}}
+
+\begin{document}
+
+\title{Chollet's Permanent Conjecture Through Order Ten}
+
+\author{Jon McBee}
+\address{Independent Researcher}
+\email{jon.mcbee@gmail.com}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{15A15, 15B48, 15A45}
+\keywords{Chollet's permanent conjecture, Hadamard product, positive semidefinite matrices, Lieb's permanental inequality, border induction, Bernstein polynomials}
+
+\begin{abstract}
+We prove Chollet's permanent conjecture, $\per(A \circ B) \le \per(A)\per(B)$, for all $n \times n$ complex Hermitian positive semidefinite matrices $A$ and $B$ of every order $1 \le n \le 10$. This advances the unrestricted complex positive semidefinite frontier by four orders beyond the August 2026 record of $n \le 6$ due to Li, Zhao, and Luo. Our proof combines two new ingredients: (i) a two-parameter double-border spectral induction ($q \to q + 2$) that scales the two orthogonal eigendirections of a maximal $2 \times 2$ principal block independently and reduces positivity of the resulting tridiagonal border operators on $\Sym^k(\C^2)$ to univariate rational polynomials certified in the Bernstein basis; and (ii) for small off-diagonal entries at $n = 10$, a $3 \times 3$ triangle-packing Lieb lower bound paired with Okumura's sharp traceless cubic bound (proved via a two-line sum-of-squares identity) and a cycle-index Frobenius--derangement upper bound. All polynomial inequalities are verified in zero-floating-point exact rational arithmetic, with a substantial core (207 of 480 double-border checks plus all prerequisite, $r = 1$, and $n = 10$ small-entry Bernstein certificates) kernel-verified in Lean~4.27.0. We also report the observed limits of our schedule search at orders $n = 11$ and $n = 12$, where an uncertified intermediate off-diagonal gap remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $n \times n$ complex matrices $A = (A_{ij})$ and $B = (B_{ij})$, let $A \circ B = (A_{ij} B_{ij})$ denote their Hadamard (entrywise) product and let
+\[
+\per(A) = \sum_{\sigma \in S_n} \prod_{i=1}^n A_{i,\sigma(i)}
+\]
+denote the permanent of $A$. In 1982, Chollet~\cite{Chollet1982} conjectured that for all $n \times n$ complex Hermitian positive semidefinite (PSD) matrices $A$ and $B$,
+\begin{equation}\label{eq:chollet}
+\per(A \circ B) \le \per(A)\per(B).
+\end{equation}
+The problem was studied shortly thereafter by Bapat and Sunder~\cite{BapatSunder1985} alongside their stronger determinantal-permanental conjecture. Our main result establishes~\eqref{eq:chollet} unconditionally through order ten.
+
+\begin{theorem}\label{thm:main}
+For every integer $1 \le n \le 10$ and all $n \times n$ complex Hermitian positive semidefinite matrices $A$ and $B$,
+\[
+\per(A \circ B) \le \per(A)\per(B).
+\]
+\end{theorem}
+
+\subsection*{Literature context and relation to prior work}
+Unrestricted progress on Chollet's conjecture has proceeded order by order:
+\begin{itemize}
+\item Orders $n \le 3$ were settled by Gregorac and Hentzel~\cite{GregoracHentzel1987}.
+\item Order $n = 4$ was proved for real PSD matrices by Hutchinson~\cite{Hutchinson2021} and for complex Hermitian PSD matrices by Rodtes~\cite{Rodtes2024}.
+\item Orders $1 \le n \le 6$ were established in August 2026 by Li, Zhao, and Luo~\cite{LiZhaoLuo2026}, who introduced single-border induction ($q \to q + 1$) through order six.
+\end{itemize}
+Complementary restricted-class results include Sa-nguansin and Rodtes~\cite{SanguansinRodtes2025} for correlation matrices whose off-diagonal entries lie in specified annuli, Pant and Singh~\cite{PantSingh2026} for bipartite-support symmetric $Z$-matrices and hereditary closure under one-point sums, and Ma~\cite{Ma2026}, who established quantitative bounds strictly for matrices of rank at most four ($n \ge 10$ and order-nine tight frames) while noting that orders $7$--$9$ and unrestricted ranks remained open.
+
+Single-border induction hits an algebraic obstruction at $n = 7$: scaling a single rank-$1$ border direction by $t = \sqrt{2}$ requires $2^m \le (m+1)^2$, which fails at $m = 6$ ($64 > 49$), and more generally no positive measure $\nu$ on $[0, \infty)$ can satisfy the single-border moment inequalities $k + 1 \le m_{2k}$ and $m_k \le k + 1$ ($0 \le k \le 6$), since $m_0 \le 1$ and $m_2 \ge 2$ force $m_6 \ge m_2^3 / m_0^2 \ge 8 > 7$ by H\"older's inequality (Remark~\ref{rem:holder}).
+
+\subsection*{Overview of the proof}
+Section~\ref{sec:prelim} records the standard self-conjugate Cauchy--Schwarz reduction to correlation matrices ($A_{ii} = 1$), Loewner monotonicity of the permanent, Lieb's permanental inequality~\cite{Lieb1966}, and a self-contained exposition of the single-border induction for $1 \le n \le 6$ after Li, Zhao, and Luo~\cite{LiZhaoLuo2026}. Our new contributions resolve unrestricted orders $n = 7, 8, 9, 10$ via two complementary regimes classified by the maximum off-diagonal modulus $r = \max_{a \ne b} |A_{ab}| \in [0, 1]$ (summarized in Table~\ref{tab:overview}):
+
+\begin{enumerate}
+\item \emph{Small off-diagonal entries ($r \le \varepsilon_n$, Section~\ref{sec:small}).} For $n = 8$ ($\varepsilon_8 = \frac{7}{20}$) and $n = 9$ ($\varepsilon_9 = \frac{8}{25}$), averaging Lieb's inequality over $2 \times 2$ matchings in $K_n$ beats an elementary derangement-counting upper bound on $\per(A \circ \bar{A})$. At $n = 10$, the $2 \times 2$ matching threshold saturates near $0.3110$, short of our double-border regime at $r = \frac{9}{25} = 0.36$. We bridge this gap by combining a $3 \times 3$ triangle-packing Lieb lower bound (using both polynomial and convex Jensen--exponential Taylor bounds) with Okumura's sharp traceless cubic bound~\cite{Okumura1974} (proved via an elementary two-line sum-of-squares identity) and a cycle-index exponential bound, pushing the small-entry regime to $\varepsilon_{10} = \frac{9}{25} = 0.36$ so that it meets our double-border schedule seamlessly.
+\item \emph{Two-parameter double-border induction ($r \in [r_{\mathrm{lo}}, 1]$, Section~\ref{sec:double}).} Permuting a maximal off-diagonal pair to $(n-1, n)$ and phase-normalizing $A_{n-1,n} = r$, the boundary case $r = 1$ (equal border rows) is closed uniformly for all $7 \le n \le 10$ at pure rational $t = \frac{5}{3}$, $M = \frac{54}{25}$. For $r \in [r_{\mathrm{lo}}, 1)$, we scale the two orthogonal eigendirections of the $2 \times 2$ principal block $\bigl(\begin{smallmatrix} 1 & r \\ r & 1 \end{smallmatrix}\bigr)$ by two distinct rational functions $(t_1(r), t_2(r))$ with $t_1, t_2 > 1$. The induced operators on $\Sym^k(\C^2)$ decouple into even- and odd-index real symmetric tridiagonal blocks of size at most $\lceil(q+1)/2\rceil \le 5$. Positive diagonal congruence clears all denominators and square roots, reducing Sylvester's criterion to strictly positive univariate polynomials in $\Q[r]$. At $n = 10$, choosing three piecewise-constant pairs $(t_1, t_2)$ and piecewise-linear multipliers $\mu(r)$ on $[\frac{9}{25}, \frac{1}{2}]$, $[\frac{1}{2}, \frac{7}{10}]$, and $[\frac{7}{10}, 1]$ reduces the maximum $5 \times 5$ minor degree from $300$ down to $60$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of regimes closing Chollet's conjecture for all $1 \le n \le 10$.}
+\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$n$ & Small-entry regime & Border-induction regime & $r = 1$ \\
+\midrule
+$1\text{--}6$ & --- & Single-border ($q \to q+1$, $t = \sqrt{2}$)~\cite{LiZhaoLuo2026} & incl. \\
+$7$ & not needed & $5 \to 7$ on $[0, 1]$ (1 quadratic piece) & $t = \frac{5}{3},\, M = \frac{54}{25}$ \\
+$8$ & $2\times 2$ Lieb $[0, \frac{7}{20}]$ & $6 \to 8$ on $[\frac{3}{10}, 1]$ (overlaps $[0.30, 0.35]$) & $t = \frac{5}{3},\, M = \frac{54}{25}$ \\
+$9$ & $2\times 2$ Lieb $[0, \frac{8}{25}]$ & $7 \to 9$ on $[\frac{8}{25}, 1]$ (meets at $0.32$) & $t = \frac{5}{3},\, M = \frac{54}{25}$ \\
+$10$ & $3\times 3$ Lieb + SOS $[0, \frac{9}{25}]$ & $8 \to 10$ on $[\frac{9}{25}, 1]$ (3 const.-$(t_1,t_2)$) & $t = \frac{5}{3},\, M = \frac{54}{25}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:verify} details the zero-floating-point exact rational Bernstein certification, the exact scope boundary of the \texttt{leanprover/lean4:v4.27.0} kernel verification (\texttt{CholletCertificates.lean}), and an independent C++20 empirical floating-point diagnostic across $7{,}000$ complex PSD matrices. Section~\ref{sec:barrier} documents the observed limits of our schedule search and remaining open gaps at $n = 11$ and $n = 12$.
+
+\section{Preliminaries and Self-Contained Base Cases ($1 \le n \le 6$)}\label{sec:prelim}
+
+Throughout, we write $X \succeq 0$ (respectively $X \succ 0$) to indicate that a Hermitian matrix $X$ is positive semidefinite (respectively positive definite), and we denote by $\mathrm{Chollet}(n)$ the assertion that~\eqref{eq:chollet} holds for all $n \times n$ complex Hermitian PSD matrices $A$ and $B$.
+
+\begin{lemma}[Self-conjugate equivalence and correlation normalization]\label{lem:selfconj}
+Let $n \ge 1$ and let $A, B \in \C^{n \times n}$ be Hermitian PSD.
+\begin{enumerate}
+\item $\per(A) \ge 0$, $\per(B) \ge 0$, and $\per(A \circ B) \ge 0$.
+\item $|\per(A \circ B)|^2 \le \per(A \circ \bar{A})\,\per(B \circ \bar{B})$.
+\end{enumerate}
+Consequently, $\mathrm{Chollet}(n)$ holds if and only if
+\begin{equation}\label{eq:selfchollet}
+\per(A \circ \bar{A}) \le \per(A)^2
+\end{equation}
+for every $n \times n$ Hermitian PSD correlation matrix $A$ (meaning $A_{ii} = 1$ for all $1 \le i \le n$).
+\end{lemma}
+
+\begin{proof}
+Write $A = U^* U$ with columns $u_1, \dots, u_n \in \C^n$. On the symmetric tensor power $\Sym^n(\C^n)$ equipped with the inner product $\langle x_1 \vee \cdots \vee x_n,\, y_1 \vee \cdots \vee y_n \rangle = \per(\langle x_i, y_j \rangle)$ (linear in the first slot, conjugate-linear in the second), we have $\per(A) = \|u_1 \vee \cdots \vee u_n\|^2 \ge 0$. By Schur's product theorem, $A \circ B \succeq 0$, proving~(1). For~(2), set $x_\sigma = \prod_{i=1}^n A_{i,\sigma(i)}$ and $y_\sigma = \prod_{i=1}^n B_{i,\sigma(i)}$; Cauchy--Schwarz on $\C^{n!}$ yields
+\[
+|\per(A \circ B)|^2 = \left|\sum_{\sigma \in S_n} x_\sigma y_\sigma\right|^2 \le \left(\sum_{\sigma \in S_n} |x_\sigma|^2\right)\left(\sum_{\sigma \in S_n} |y_\sigma|^2\right) = \per(A \circ \bar{A})\,\per(B \circ \bar{B}).
+\]
+Thus~\eqref{eq:selfchollet} for all PSD $A$ implies~\eqref{eq:chollet} for all PSD $(A, B)$, and conversely taking $B = \bar{A}$ recovers~\eqref{eq:selfchollet}. If any $A_{ii} = 0$, then row and column $i$ of $A$ vanish and both sides of~\eqref{eq:selfchollet} are $0$. Otherwise, replacing $A$ by $D A D$ with $D = \diag(A_{11}^{-1/2}, \dots, A_{nn}^{-1/2})$ scales both sides of~\eqref{eq:selfchollet} by $\prod_{i=1}^n A_{ii}^{-2}$ and preserves Hermitian PSD. Finally, simultaneous permutation $A \mapsto P A P^T$ and diagonal unitary conjugation $A \mapsto \Theta A \Theta^*$ ($|\Theta_{ii}| = 1$) preserve both $\per(A)$ and $A \circ \bar{A}$.
+\end{proof}
+
+\begin{lemma}[Loewner monotonicity of the permanent]\label{lem:loewner}
+If $X, Z \in \C^{q \times q}$ are Hermitian PSD, then $\per(X + Z) \ge \per(X)$.
+\end{lemma}
+
+\begin{proof}
+Realize $X$ as the Gram matrix of $x_1, \dots, x_q \in \mathcal{H}_1$ and $Z$ as the Gram matrix of $z_1, \dots, z_q \in \mathcal{H}_2$ with $\mathcal{H}_1 \perp \mathcal{H}_2$. Then $X + Z$ is the Gram matrix of $x_i \oplus z_i \in \mathcal{H}_1 \oplus \mathcal{H}_2$. Decomposing $\bigvee_{i=1}^q (x_i \oplus z_i)$ into mutually orthogonal sectors $\Sym^{q-k}(\mathcal{H}_1) \otimes \Sym^k(\mathcal{H}_2)$ for $0 \le k \le q$ yields
+\[
+\per(X + Z) = \|x_1 \vee \cdots \vee x_q\|^2 + \sum_{k=1}^q \|\text{degree-$k$ sector}\|^2 \ge \per(X). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Lieb's Permanental Inequality~\cite{Lieb1966}, Theorem~1]\label{lem:lieb}
+If $A = \bigl(\begin{smallmatrix} A_{11} & A_{12} \\ A_{12}^* & A_{22} \end{smallmatrix}\bigr)$ is Hermitian PSD with square diagonal blocks $A_{11}$ and $A_{22}$, then $\per(A) \ge \per(A_{11})\per(A_{22})$. By induction, for any partition $\{1, \dots, n\} = \bigsqcup_{r=1}^m B_r$, $\per(A) \ge \prod_{r=1}^m \per(A[B_r])$.
+\end{lemma}
+
+The base cases $1 \le n \le 6$ were proved via single-border induction by Li, Zhao, and Luo~\cite{LiZhaoLuo2026}. We include a concise self-contained proof to establish notation for Section~\ref{sec:double}.
+
+\begin{proposition}[Orders $1 \le n \le 6$, after Li, Zhao, and Luo~\cite{LiZhaoLuo2026}]\label{prop:n1to6}
+$\mathrm{Chollet}(n)$ holds for all $1 \le n \le 6$.
+\end{proposition}
+
+\begin{proof}
+The base $n = 1$ is trivial ($\per([a \bar{a}]) = a^2 = \per([a])^2$). Assume $\mathrm{Chollet}(q)$ for some $1 \le q \le 5$, and let $A = \bigl(\begin{smallmatrix} B & v \\ v^* & 1 \end{smallmatrix}\bigr)$ be a $(q+1) \times (q+1)$ correlation matrix. By Schur complement, $S := B - v v^* \succeq 0$. Realizing $S$ as the Gram matrix of $w_1, \dots, w_q \in \mathcal{H}_S$ with a unit vector $e_1 \perp \mathcal{H}_S$, $A$ is the Gram matrix of $u_i = w_i + v_i e_1$ ($1 \le i \le q$) and $u_{q+1} = e_1$. Expanding $u_1 \vee \cdots \vee u_q = \sum_{k=0}^q \Phi_k \vee (e_1^k / \sqrt{k!})$ with $\Phi_k \in \Sym^{q-k}(\mathcal{H}_S)$ and setting $p_k := \|\Phi_k\|^2 \ge 0$, we have
+\[
+\per(S + t v v^*) = \sum_{k=0}^q p_k t^k \quad (t \ge 0), \qquad \per(A) = \sum_{k=0}^q (k + 1) p_k.
+\]
+Similarly, $A \circ \bar{A} = \bigl(\begin{smallmatrix} T + w w^T & w \\ w^T & 1 \end{smallmatrix}\bigr)$, where $w = v \circ \bar{v}$ and $T = (S \circ \bar{S}) + (S \circ \bar{v} v^T) + (\bar{S} \circ v v^*) \succeq 0$ by Schur's product theorem. Writing $\per(T + t w w^T) = \sum_{k=0}^q \tilde{p}_k t^k$ ($\tilde{p}_k \ge 0$) and defining $B(\sqrt{2}) := S + \sqrt{2}\, v v^* \succeq 0$, we observe
+\[
+B(\sqrt{2}) \circ \overline{B(\sqrt{2})} = (S \circ \bar{S}) + \sqrt{2}(S \circ \bar{v} v^T + \bar{S} \circ v v^*) + 2 w w^T \succeq T + 2 w w^T.
+\]
+Because $k + 1 \le 2^k$ and $2^m \le (m + 1)^2$ hold for every $0 \le k, m \le 5$, Lemma~\ref{lem:loewner} and $\mathrm{Chollet}(q)$ yield
+\begin{align*}
+\per(A \circ \bar{A}) &= \sum_{k=0}^q (k+1)\tilde{p}_k \le \sum_{k=0}^q 2^k \tilde{p}_k = \per(T + 2 w w^T) \\
+&\le \per\bigl(B(\sqrt{2}) \circ \overline{B(\sqrt{2})}\bigr) \le \per\bigl(B(\sqrt{2})\bigr)^2 \le \per(A)^2. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[Single-border obstruction at $n = 7$]\label{rem:holder}
+Any single-border moment system for a positive measure $\nu$ on $[0, \infty)$ with moments $m_j = \int_0^\infty t^j\, d\nu(t)$ requiring $k + 1 \le m_{2k}$ and $m_k \le k + 1$ for $0 \le k \le q$ fails at $q = 6$ ($n = 7$): since $m_0 \le 1$ and $m_2 \ge 2$, H\"older's inequality (equivalently, Jensen's inequality for $u \mapsto u^3$ under $\nu/m_0$) forces $m_6 \ge m_2^3 / m_0^2 \ge 8$, contradicting $m_6 \le 7$. Likewise, averaging $\per(B(t))^2$ directly via $\per(A \circ \bar{A}) \le \int_1^\infty \per(B(t) \circ \overline{B(t)})\, d\nu(t) \le \int_1^\infty \per(B(t))^2\, d\nu(t) \le \per(A)^2$ requires $k + 1 \le m_{2k} \le (k+1)^2$ for $0 \le k \le q$ (testing single-sector weights $p = e_k$), which also fails at $q = 6$ because $m_0 = 1$ and $m_2 \ge 2$ force $m_{12} \ge m_2^6 / m_0^5 \ge 64 > 49 = 7^2$.
+\end{remark}
+
+\section{Small Off-Diagonal Entry Regimes ($n = 8, 9, 10$)}\label{sec:small}
+
+For an $n \times n$ correlation matrix $A$ with $\max_{i \ne j} |A_{ij}| \le \varepsilon$, define the nonnegative real symmetric hollow matrix $X$ by $X_{ij} = |A_{ij}|^2 \in [0, \varepsilon^2]$ ($i \ne j$) and $X_{ii} = 0$, so that $A \circ \bar{A} = I_n + X$. Write $s := \sum_{1 \le i < j \le n} X_{ij}$ and let $d_m = m! \sum_{j=0}^m (-1)^j / j!$ denote the number of derangements of $m$ elements. Expanding by support size $m = |\supp(\sigma)|$ gives
+\begin{align*}
+\per(A \circ \bar{A}) &= \per(I_n + X) = 1 + \sum_{m=2}^n T_m(X), \\
+T_m(X) &:= \sum_{\substack{\sigma \in S_n \\ |\supp(\sigma)| = m}} \prod_{i \in \supp(\sigma)} X_{i,\sigma(i)}.
+\end{align*}
+
+\begin{proposition}[$2 \times 2$ matching-averaged Lieb bound for $n = 8, 9$]\label{prop:lieb89}
+Let $A$ be an $n \times n$ correlation matrix with $\max_{i \ne j} |A_{ij}| \le \varepsilon$, and set $D_n := n - 1$ for $n$ even and $D_n := n$ for $n$ odd. Then
+\[
+\per(A)^2 \ge \left(1 + \frac{s}{D_n}\right)^2 \ge 1 + \frac{2}{D_n} s
+\quad\text{and}\quad
+\per(A \circ \bar{A}) \le 1 + C_{aa}(n, \varepsilon)\, s,
+\]
+where
+\[
+C_{aa}(n, \varepsilon) := \frac{2}{n(n-1)} \sum_{m=2}^n \binom{n}{m} d_m\, \varepsilon^{2(m-1)}.
+\]
+In particular, $\per(A \circ \bar{A}) \le \per(A)^2$ holds for all $8 \times 8$ correlation matrices with $\max_{i \ne j} |A_{ij}| \le \frac{7}{20}$ and all $9 \times 9$ correlation matrices with $\max_{i \ne j} |A_{ij}| \le \frac{8}{25}$.
+\end{proposition}
+
+\begin{proof}
+For every matching $M$ of $\lfloor n/2 \rfloor$ disjoint pairs in $K_n$, Lemma~\ref{lem:lieb} yields
+\[
+\per(A) \ge \prod_{\{i,j\} \in M} \per(A[\{i,j\}]) = \prod_{e \in M} (1 + X_e) \ge 1 + \sum_{e \in M} X_e.
+\]
+By $S_n$-symmetry, a uniformly random matching of size $\lfloor n/2 \rfloor$ contains each edge of $K_n$ with probability $\lfloor n/2 \rfloor / \binom{n}{2} = 1/D_n$. Averaging over $M$ gives $\per(A) \ge 1 + s/D_n$, proving the lower bound.
+
+For the upper bound, for each $\sigma \in S_n$ with $|\supp(\sigma)| = m \ge 2$ and every $r \in \supp(\sigma)$, we have $\prod_{i \in \supp(\sigma)} X_{i,\sigma(i)} \le \varepsilon^{2(m-1)} X_{r,\sigma(r)}$. Averaging over $r \in \supp(\sigma)$ and summing over all $\binom{n}{m} d_m$ permutations of support size $m$, each of the $n(n-1)$ directed off-diagonal edges appears $m \binom{n}{m} d_m / (n(n-1))$ times, whence
+\begin{equation}\label{eq:edgecount}
+T_m(X) \le \frac{2 \binom{n}{m} d_m}{n(n-1)}\, \varepsilon^{2(m-1)} s \qquad (2 \le m \le n).
+\end{equation}
+Summing over $m = 2, \dots, n$ gives $\per(A \circ \bar{A}) \le 1 + C_{aa}(n, \varepsilon)\, s$. Exact rational evaluation confirms
+\begin{align*}
+C_{aa}\!\left(8, \frac{7}{20}\right) &= \frac{1658204613950637431}{6553600000000000000} \approx 0.253022 < \frac{2}{7} \approx 0.285714, \\
+C_{aa}\!\left(9, \frac{8}{25}\right) &= \frac{44355113516753224353344}{209547579288482666015625} \approx 0.211671 < \frac{2}{9} \approx 0.222222. \qedhere
+\end{align*}
+\end{proof}
+
+At $n = 10$, Proposition~\ref{prop:lieb89} holds only up to $\varepsilon \approx 0.3110$ (exact threshold $\approx 0.311033$), whereas our certified double-border schedule of Section~\ref{sec:double} begins at $r = \frac{9}{25} = 0.36$ (with numerical schedule search reaching near $0.356$--$0.357$). To close the gap at $n = 10$, we sharpen both sides: we replace edge-counting at small Frobenius norm by a traceless spectral cycle-index bound incorporating Okumura's sharp cubic inequality~\cite{Okumura1974}, and we replace $2 \times 2$ matchings by $3 \times 3$ triangle packings.
+
+\begin{lemma}[Traceless symmetric spectral bounds; cubic bound due to Okumura~\cite{Okumura1974}]\label{lem:traceless}
+Let $X \in \R^{n \times n}$ ($n \ge 2$) be real symmetric with $\tr(X) = 0$ and Frobenius norm $N := \|X\|_F = \sqrt{\tr(X^2)}$. Then
+\[
+\tr(X^L) \le \left(\frac{n-1}{n}\right)^{\!(L-2)/2} N^L \quad (L \ge 2),
+\qquad\text{and}\qquad
+\tr(X^3) \le \frac{n-2}{\sqrt{n(n-1)}}\, N^3.
+\]
+\end{lemma}
+
+\begin{proof}
+If $N = 0$ then $X = 0$ and both bounds are trivial. Otherwise let $\lambda_1, \dots, \lambda_n \in \R$ be the eigenvalues of $X$ and set $x_i := \lambda_i / N$, so $\sum_{i=1}^n x_i = 0$ and $\sum_{i=1}^n x_i^2 = 1$. For every $i$, Cauchy--Schwarz gives
+\[
+x_i^2 = \left(-\sum_{j \ne i} x_j\right)^{\!2} \le (n - 1) \sum_{j \ne i} x_j^2 = (n - 1)(1 - x_i^2),
+\]
+so $|x_i| \le \sqrt{(n-1)/n}$. Hence for every $L \ge 2$,
+\[
+\sum_{i=1}^n x_i^L \le \sum_{i=1}^n |x_i|^{L-2} x_i^2 \le \left(\frac{n-1}{n}\right)^{\!(L-2)/2} \sum_{i=1}^n x_i^2 = \left(\frac{n-1}{n}\right)^{\!(L-2)/2}.
+\]
+For $L = 3$, the sharp bound is Okumura's inequality~\cite{Okumura1974}; we include a self-contained two-line sum-of-squares proof. Set $a := 1/\sqrt{n(n-1)}$ and $b := (n-1)a = \sqrt{(n-1)/n}$. Since $x_i \le |x_i| \le b$ for every $i$, each summand $(b - x_i)(x_i + a)^2 \ge 0$, and summing over $i = 1, \dots, n$ using $\sum 1 = n$, $\sum x_i = 0$, $\sum x_i^2 = 1$ yields
+\begin{align*}
+0 \le \sum_{i=1}^n (b - x_i)(x_i + a)^2 &= \sum_{i=1}^n \bigl(b a^2 + (2ab - a^2) x_i + (b - 2a) x_i^2 - x_i^3\bigr) \\
+&= n b a^2 + (b - 2a) - \sum_{i=1}^n x_i^3 = \frac{n-2}{\sqrt{n(n-1)}} - \sum_{i=1}^n x_i^3. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Cycle-index exponential bound]\label{lem:cycle}
+Let $X \in \R_{\ge 0}^{n \times n}$ be real symmetric with zero diagonal and Frobenius norm $N = \|X\|_F$, and let $\rho_2, \dots, \rho_n \ge 0$ satisfy $\tr(X^L) \le \rho_L N^L$ for all $2 \le L \le n$. Define $P_0 = 1$, $P_1 = 0$, and $P_m = \frac{1}{m} \sum_{L=2}^m \rho_L P_{m-L}$ for $2 \le m \le n$. Then
+\[
+T_m(X) \le P_m N^m \qquad (2 \le m \le n).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $W_L(X)$ be the sum of cycle weights over all simple directed $L$-cycles in $K_n$ (counting each undirected $L$-cycle of length $L \ge 3$ twice, once per orientation, and each $2$-cycle $\{i,j\}$ once). Each simple directed $L$-cycle appears $L$ times in $\tr(X^L)$ (once per starting vertex), and every remaining closed walk has nonnegative weight since $X_{ij} \ge 0$; thus $W_L(X) \le \frac{1}{L}\tr(X^L) \le \frac{\rho_L}{L} N^L$.
+
+Decomposing every $\sigma \in S_n$ with $|\supp(\sigma)| = m$ into its vertex-disjoint directed cycles (say $c_L$ cycles of length $L$, with $\sum_{L \ge 2} L c_L = m$) and dropping vertex-disjointness (each unordered set of $c_L$ disjoint $L$-cycles occurs $c_L!$ times in $W_L(X)^{c_L}$), we obtain
+\begin{align*}
+T_m(X) &\le \sum_{\sum_{L \ge 2} L c_L = m} \prod_{L=2}^m \frac{W_L(X)^{c_L}}{c_L!} = [z^m] \exp\!\left(\sum_{L=2}^m W_L(X)\, z^L\right) \\
+&\le [z^m] \exp\!\left(\sum_{L=2}^m \frac{\rho_L}{L} (N z)^L\right) = P_m N^m,
+\end{align*}
+where the recurrence for $P_m$ follows by differentiating $P(z) = \exp\bigl(\sum_{L \ge 2} \frac{\rho_L}{L} z^L\bigr)$.
+\end{proof}
+
+\begin{theorem}[Small-entry closure at $n = 10$]\label{thm:small10}
+Let $A$ be a $10 \times 10$ complex Hermitian PSD correlation matrix with $\max_{i \ne j} |A_{ij}| \le \varepsilon := \frac{9}{25} = 0.36$. Then $\per(A \circ \bar{A}) \le \per(A)^2$.
+\end{theorem}
+
+\begin{proof}
+Set $E := \varepsilon^2 = \frac{81}{625}$, $X_{ij} := |A_{ij}|^2 \in [0, E]$ ($i \ne j$), $X_{ii} := 0$, $s := \sum_{1 \le i < j \le 10} X_{ij} \in [0, 45 E]$, $N := \|X\|_F = \sqrt{2 \sum_{i<j} X_{ij}^2}$, and $u := \sqrt{2 E s}$. Since $X_{ij}^2 \le E X_{ij}$, we have $N \le u$, $s = u^2 / (2E)$, and $u \le \sqrt{90}\, E < \frac{19}{2} E =: u_{\max} = \frac{1539}{1250}$ (as $19^2 = 361 > 360 = 90 \cdot 2^2$). If $u = 0$ then $A = I_{10}$ and both sides equal $1$; assume $u \in (0, u_{\max}]$.
+
+\emph{Step 1: $3 \times 3$ triangle-packing Lieb lower bounds.}
+For any $3 \times 3$ principal submatrix $C = \bigl(\begin{smallmatrix} 1 & a & b \\ \bar{a} & 1 & c \\ \bar{b} & \bar{c} & 1 \end{smallmatrix}\bigr)$ of $A$, we have $|a|, |b|, |c| \le \varepsilon$ and
+\[
+\per(C) = 1 + |a|^2 + |b|^2 + |c|^2 + 2\re(a c \bar{b}) \ge 1 + |a|^2 + |b|^2 + |c|^2 - 2|a||b||c|.
+\]
+Applying $2xy \le x^2 + y^2$ symmetrically to each pair yields
+\[
+3|a||b||c| = |a|(|b||c|) + |b|(|c||a|) + |c|(|a||b|) \le \varepsilon(|a|^2 + |b|^2 + |c|^2),
+\]
+so setting $c_3 := 1 - \frac{2\varepsilon}{3} = \frac{19}{25}$ and $S_T := |a|^2 + |b|^2 + |c|^2 \in [0, 3E]$, we obtain $\per(C) \ge 1 + c_3 S_T$.
+
+Let $\mathcal{P}$ be the set of all partitions of $\{1, \dots, 10\}$ into three disjoint triangles $T_1, T_2, T_3$ and one singleton $\{v_0\}$. For every $P = (T_1, T_2, T_3, \{v_0\}) \in \mathcal{P}$, Lemma~\ref{lem:lieb} yields
+\[
+\per(A) \ge \prod_{r=1}^3 \per(A[T_r]) \ge \prod_{r=1}^3 (1 + c_3 S_{T_r}).
+\]
+Write $S_P := S_{T_1} + S_{T_2} + S_{T_3}$. By $S_{10}$-symmetry, each of the $45$ edges of $K_{10}$ lies in a uniformly random $P \in \mathcal{P}$ with probability $\frac{9}{45} = \frac{1}{5}$, so $\E_{P \in \mathcal{P}}[S_P] = \frac{1}{5} s$. This yields two polynomial lower bounds on $\per(A)^2$:
+\begin{itemize}
+\item \emph{Polynomial bound $R_1$:} Expanding $\prod_{r=1}^3 (1 + c_3 S_{T_r}) \ge 1 + c_3 S_P$, averaging over $\mathcal{P}$, and squaring gives
+\[
+\per(A)^2 \ge \left(1 + \frac{c_3}{5} s\right)^{\!2} = \left(1 + a_1 u^2\right)^2 =: R_1(u), \qquad a_1 := \frac{c_3}{10 E} = \frac{95}{162}.
+\]
+\item \emph{Convex exponential--Taylor bound $R_2$:} Set $M := 3 c_3 E = \frac{4617}{15625} \in (0, 1)$. By concavity of $y \mapsto \log(1 + y)$ on $[0, M]$, $\log(1 + y) \ge \frac{\log(1 + M)}{M} y$ for all $y \in [0, M]$. Because $M \in (0, 1)$, the alternating series $\frac{\log(1+M)}{M} = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k} M^{k-1}$ has terms strictly decreasing in magnitude, so its sixth partial sum
+\[
+L_6(M) := 1 - \frac{M}{2} + \frac{M^2}{3} - \frac{M^3}{4} + \frac{M^4}{5} - \frac{M^5}{6} \in \left(0,\, \frac{\log(1+M)}{M}\right)
+\]
+is an exact positive rational lower bound ($L_6(M) \approx 0.876060$). Since $c_3 S_{T_r} \in [0, M]$,
+\[
+\per(A) \ge \exp\!\left(\sum_{r=1}^3 \log(1 + c_3 S_{T_r})\right) \ge \exp\bigl(c_3 L_6(M)\, S_P\bigr).
+\]
+Averaging over $\mathcal{P}$ and applying Jensen's inequality to the convex function $\exp$ gives $\per(A) \ge \exp\bigl(\frac{c_3 L_6(M)}{5} s\bigr)$. Squaring and truncating $\exp(z) \ge \sum_{j=0}^6 z^j / j!$ ($z \ge 0$) yields
+\[
+\per(A)^2 \ge \exp(a_2 u^2) \ge \sum_{j=0}^6 \frac{(a_2 u^2)^j}{j!} =: R_2(u), \qquad a_2 := \frac{c_3 L_6(M)}{5 E}.
+\]
+\end{itemize}
+
+\emph{Step 2: Hybrid upper bound on $\per(A \circ \bar{A})$.}
+By~\eqref{eq:edgecount} with $n = 10$ and $s = u^2 / (2E)$, every $2 \le m \le 10$ satisfies
+\[
+T_m(X) \le b_1(m)\, u^2, \qquad b_1(m) := \frac{\binom{10}{m} d_m}{90}\, E^{m-2} \quad \bigl(b_1(2) = \tfrac{1}{2}\bigr).
+\]
+On the other hand, define exact rational constants
+\begin{align*}
+\rho_2 &:= 1, & \rho_3 &:= \frac{17}{20}, \\
+\rho_{2j} &:= \left(\frac{9}{10}\right)^{\!j-1}\ (j \ge 2), & \rho_{2j+1} &:= \left(\frac{9}{10}\right)^{\!j-1}\!\frac{19}{20}\ (j \ge 2).
+\end{align*}
+Since $17^2 \cdot 90 = 26010 > 25600 = 64 \cdot 20^2$ and $19^2 \cdot 10 = 3610 > 3600 = 9 \cdot 20^2$, we have $\rho_3 > 8 / \sqrt{90}$ and $\frac{19}{20} > \sqrt{\frac{9}{10}}$. Hence Lemmas~\ref{lem:traceless} and~\ref{lem:cycle} together with $N \le u$ give $T_m(X) \le P_m u^m$ for all $2 \le m \le 10$.
+
+\emph{Step 3: Exact rational piecewise Bernstein certification.}
+For any choice $R \in \{R_1, R_2\}$ and subset $F \subseteq \{3, \dots, 10\}$, we have $\per(A)^2 - \per(A \circ \bar{A}) \ge u^2 D_{R, F}(u)$, where
+\[
+D_{R, F}(u) := \frac{R(u) - 1}{u^2} - b_1(2) - \sum_{m \in \{3, \dots, 10\} \setminus F} b_1(m) - \sum_{m \in F} P_m u^{m-2} \in \Q[u].
+\]
+We partition $[0, u_{\max}]$ into four contiguous subintervals with choices listed in Table~\ref{tab:small10}. On each subinterval $[u_a, u_b]$, the reparameterized polynomial $q(v) = D_{R, F}(u_a + (u_b - u_a)v)$ ($v \in [0, 1]$) has all exact rational Bernstein coefficients strictly positive without subdivision (verified independently in \texttt{prove\_\allowbreak chollet\_\allowbreak through\_\allowbreak 10.py} and kernel-proved in Lean~4.27.0 via \texttt{n10\_\allowbreak small\_\allowbreak entry\_\allowbreak bernstein\_\allowbreak all\_\allowbreak 4\_\allowbreak pieces}). Hence $D_{R, F}(u) > 0$ on all of $[0, u_{\max}]$, so $\per(A \circ \bar{A}) \le \per(A)^2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact four-piece Bernstein certification of Theorem~\ref{thm:small10} on $[0, \frac{1539}{1250}]$.}
+\label{tab:small10}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Subinterval $[u_a, u_b]$ & Lower bound $R$ & Frobenius set $F$ & $\deg D_{R,F}$ & Bernstein subintervals \\
+\midrule
+$[0,\; \frac{3}{5}]$ & $R_1$ & $\{3, 4, 5, 6, 7, 8, 9, 10\}$ & $8$ & $1$ \\
+$[\frac{3}{5},\; \frac{4}{5}]$ & $R_1$ & $\{3, 4, 5, 6, 7\}$ & $5$ & $1$ \\
+$[\frac{4}{5},\; 1]$ & $R_2$ & $\{3, 4, 5\}$ & $10$ & $1$ \\
+$[1,\; \frac{1539}{1250}]$ & $R_2$ & $\emptyset$ & $10$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two-Parameter Double-Border Induction ($n = 7, 8, 9, 10$)}\label{sec:double}
+
+Let $q \in \{5, 6, 7, 8\}$ (so $n = q + 2 \in \{7, 8, 9, 10\}$), assume $\mathrm{Chollet}(q)$, and let $A$ be an $n \times n$ complex Hermitian PSD correlation matrix. By Lemma~\ref{lem:selfconj}, permute a pair $(i, j)$ achieving $r := \max_{a \ne b} |A_{ab}| \in [0, 1]$ to positions $(n-1, n)$ and phase-conjugate row and column $n$ so that $A_{n-1, n} = r \in [0, 1]$. We treat the boundary case $r = 1$ and the generic case $r \in [r_{\mathrm{lo}}, 1)$ separately.
+
+\begin{theorem}[Unified $r = 1$ double border for $7 \le n \le 10$]\label{thm:r1}
+Let $5 \le q \le 8$, assume $\mathrm{Chollet}(q)$, and let $A$ be a $(q+2) \times (q+2)$ Hermitian PSD correlation matrix with $A_{n-1, n} = 1$. Then $\per(A \circ \bar{A}) \le \per(A)^2$.
+\end{theorem}
+
+\begin{proof}
+Since $A \succeq 0$ and the $2 \times 2$ principal block $\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$ annihilates $(1, -1)^T$, the last two rows and columns of $A$ coincide:
+\[
+A = \begin{pmatrix} S + v v^* & v & v \\ v^* & 1 & 1 \\ v^* & 1 & 1 \end{pmatrix}, \qquad S \succeq 0 \text{ of order } q.
+\]
+Realizing $S$ as the Gram matrix of $w_1, \dots, w_q \in \mathcal{H}_S$ with unit vector $e_1 \perp \mathcal{H}_S$, we have $u_{n-1} = u_n = e_1$, so wedging with $u_{n-1} \vee u_n = e_1^2$ multiplies the squared norm of the degree-$k$ sector in $\Sym^{q-k}(\mathcal{H}_S) \otimes \Sym^k(\C e_1)$ by $(k+2)!/k! = (k+2)(k+1)$. Thus, with $p_m, \tilde{p}_k \ge 0$ and $T, w$ as in Proposition~\ref{prop:n1to6},
+\[
+\per(A) = \sum_{m=0}^q (m+2)(m+1) p_m, \qquad \per(A \circ \bar{A}) = \sum_{k=0}^q (k+2)(k+1) \tilde{p}_k.
+\]
+Set $t := \frac{5}{3}$, $M := \frac{54}{25}$, and $B(t) := S + t v v^* \succeq 0$. Since $t > 1$, $B(t) \circ \overline{B(t)} \succeq T + t^2 w w^T$. Direct exact rational verification confirms that for every $0 \le k, m \le 8$,
+\[
+(k+2)(k+1) \le \frac{54}{25}\left(\frac{5}{3}\right)^{\!2k}
+\qquad\text{and}\qquad
+\frac{54}{25}\left(\frac{5}{3}\right)^{\!2m} \le \bigl((m+2)(m+1)\bigr)^2
+\]
+(equality $6 = 6$ holds at $k = 1$; at $m = 8$, $\frac{54}{25}(\frac{5}{3})^{16} \approx 7656.5610 < 8100 = 90^2$). Applying Lemma~\ref{lem:loewner} and $\mathrm{Chollet}(q)$ yields
+\begin{align*}
+\per(A \circ \bar{A}) &\le M \sum_{k=0}^q t^{2k} \tilde{p}_k = M \per(T + t^2 w w^T) \le M \per\bigl(B(t) \circ \overline{B(t)}\bigr) \\
+&\le M \per\bigl(B(t)\bigr)^2 = \left(\sum_{m=0}^q \sqrt{M}\, t^m p_m\right)^{\!2} \le \per(A)^2. \qedhere
+\end{align*}
+\end{proof}
+
+Now consider $r \in [0, 1)$, and partition $A = \bigl(\begin{smallmatrix} B & V \\ V^* & C \end{smallmatrix}\bigr)$ with $B \in \C^{q \times q}$, $V = [v_{n-1}, v_n] \in \C^{q \times 2}$, and $C = \bigl(\begin{smallmatrix} 1 & r \\ r & 1 \end{smallmatrix}\bigr) \succ 0$. Define the spectral weights
+\begin{align*}
+c &:= \frac{1 + r}{2} \in \Bigl[\frac{1}{2}, 1\Bigr), &
+s &:= \frac{1 - r}{2} \in \Bigl(0, \frac{1}{2}\Bigr], \\
+c_2 &:= c^2 + s^2 = \frac{1 + r^2}{2}, &
+s_2 &:= 2cs = \frac{1 - r^2}{2} > 0,
+\end{align*}
+and the two rank-$1$ border projections
+\begin{align*}
+x_+ &:= \frac{v_{n-1} + v_n}{2\sqrt{c}}, &
+x_- &:= \frac{v_{n-1} - v_n}{2\sqrt{s}}, \\
+R_+ &:= x_+ x_+^*, &
+R_- &:= x_- x_-^*.
+\end{align*}
+Then $v_{n-1} = \sqrt{c}\, x_+ + \sqrt{s}\, x_-$, $v_n = \sqrt{c}\, x_+ - \sqrt{s}\, x_-$, $V C^{-1} V^* = R_+ + R_-$, and the Schur complement $S := B - R_+ - R_- \succeq 0$ is $q \times q$ Hermitian PSD. For any parameters $t_1, t_2 > 1$, define
+\[
+B(t_1, t_2) := S + t_1 R_+ + t_2 R_- \succeq 0.
+\]
+
+For any $\rho \in [0, 1)$ with $c_\rho = \frac{1+\rho}{2}$ and $s_\rho = \frac{1-\rho}{2}$, let $L_{k,\rho} : \Sym^k(\C^2) \to \Sym^{k+2}(\C^2)$ be multiplication by $c_\rho e_1^2 - s_\rho e_2^2$ in the orthonormal basis $\eta_a = e_1^a e_2^{k-a}/\sqrt{a!(k-a)!}$ ($0 \le a \le k$). Since
+\[
+L_{k,\rho}(\eta_a) = c_\rho \sqrt{(a+2)(a+1)}\, \eta_{a+2}^{(k+2)} - s_\rho \sqrt{(k-a+2)(k-a+1)}\, \eta_a^{(k+2)},
+\]
+the Gram operator $G_{k,\rho} := L_{k,\rho}^* L_{k,\rho}$ is real symmetric with nonzero entries only at
+\begin{align}
+(G_{k,\rho})_{a,a} &= c_\rho^2 (a+2)(a+1) + s_\rho^2 (k-a+2)(k-a+1), \label{eq:Gdiag}\\
+(G_{k,\rho})_{a,a+2} = (G_{k,\rho})_{a+2,a} &= -c_\rho s_\rho \sqrt{(a+2)(a+1)(k-a)(k-a-1)}. \label{eq:Goff}
+\end{align}
+For positive scalars $\alpha, \beta > 0$, let $D_k(\alpha, \beta) := \diag(\alpha^{a/2} \beta^{(k-a)/2})_{a=0}^k$ on $\Sym^k(\C^2)$.
+
+\begin{theorem}[Two-parameter double-border induction]\label{thm:db}
+Let $q \ge 1$, assume $\mathrm{Chollet}(q)$, and fix $r \in [0, 1)$. Suppose $t_1, t_2 > 1$ and $\mu > 0$ satisfy:
+\begin{enumerate}
+\item[(a)] \emph{Loewner positivity:} $d_{00} := c_2 t_1^2 - s^2 > 0$, $\detD := c_2 t_1^2 t_2^2 - c^2 t_1^2 - s^2 t_2^2 > 0$, $\quadN := c^2 t_2^2 + s^2 t_1^2 - c_2 > 0$, and with $w_1 := \detD / \quadN$ and $w_2 := t_1 t_2$, the $2 \times 2$ matrix
+\[
+\Lambda := \begin{pmatrix} t_1^2 & 0 \\ 0 & t_2^2 \end{pmatrix} - \frac{1}{c_2}\begin{pmatrix} s \\ -c \end{pmatrix}\begin{pmatrix} s & -c \end{pmatrix} - \frac{w_1}{c_2}\begin{pmatrix} c \\ s \end{pmatrix}\begin{pmatrix} c & s \end{pmatrix}
+\]
+satisfies $\tr(\Lambda) > 0$.
+\item[(b)] \emph{Lower spectral bound:} $G_{k,r} - \mu\, D_k(t_1, t_2)^2 \succeq 0$ for every $0 \le k \le q$.
+\item[(c)] \emph{Upper spectral bound:} $\mu^2 D_k(w_1, w_2)^2 - G_{k,r^2} \succeq 0$ for every $0 \le k \le q$.
+\end{enumerate}
+Then every $(q+2) \times (q+2)$ Hermitian PSD correlation matrix $A$ with $A_{n-1,n} = r$ satisfies $\per(A \circ \bar{A}) \le \per(A)^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Lower bound $\per(A) \ge \mu \per(B(t_1, t_2))$.}
+Realize $S$ as the Gram matrix of $w_1, \dots, w_q \in \mathcal{H}_S$ and choose orthonormal $e_1, e_2 \perp \mathcal{H}_S$. Then $A$ is the Gram matrix of $u_i = w_i + (x_+)_i e_1 + (x_-)_i e_2$ ($1 \le i \le q$), $u_{n-1} = \sqrt{c}\, e_1 + \sqrt{s}\, e_2$, and $u_n = \sqrt{c}\, e_1 - \sqrt{s}\, e_2$. Since $u_{n-1} \vee u_n = c e_1^2 - s e_2^2$, decomposing $u_1 \vee \cdots \vee u_q = \sum_{k=0}^q \Psi_k$ into orthogonal sectors $\Psi_k \in \Sym^{q-k}(\mathcal{H}_S) \otimes \Sym^k(\C^2)$ gives
+\[
+\per\bigl(B(t_1, t_2)\bigr) = \sum_{k=0}^q \|(I \otimes D_k(t_1, t_2)) \Psi_k\|^2,
+\qquad
+\per(A) = \sum_{k=0}^q \|(I \otimes L_{k,r}) \Psi_k\|^2.
+\]
+Condition~(b) directly implies $\per(A) \ge \mu \per(B(t_1, t_2))$.
+
+\emph{Step 2: Exact Schur and Loewner decomposition of $A \circ \bar{A}$.}
+In $A \circ \bar{A}$, the lower-right block is $C \circ \bar{C} = \bigl(\begin{smallmatrix} 1 & r^2 \\ r^2 & 1 \end{smallmatrix}\bigr) \succ 0$ with spectral weights $(c_2, s_2)$. Define $a := |x_+|^2$, $b := |x_-|^2 \in \R_{\ge 0}^q$ and $u := x_+ \circ \bar{x}_- \in \C^q$. Since $|v_{n-1}|^2 = c a + s b + 2\sqrt{cs}\re(u)$ and $|v_n|^2 = c a + s b - 2\sqrt{cs}\re(u)$, the border projections of $A \circ \bar{A}$ are $R_2^+ := y_+ y_+^T$ and $R_2^- := y_- y_-^T$, where
+\[
+y_+ := \frac{|v_{n-1}|^2 + |v_n|^2}{2\sqrt{c_2}} = \frac{c a + s b}{\sqrt{c_2}},
+\qquad
+y_- := \frac{|v_{n-1}|^2 - |v_n|^2}{2\sqrt{s_2}} = \sqrt{2}\re(u).
+\]
+Expanding $(S + R_+ + R_-) \circ (\bar{S} + \bar{R}_+ + \bar{R}_-) = (S \circ \bar{S}) + M_{S+} + M_{S-} + a a^T + b b^T + (u u^* + \bar{u}\bar{u}^*)$, where $M_{S\pm} := 2\re(S \circ \bar{R}_\pm) \succeq 0$ by Schur's product theorem, we obtain the exact PSD remainder identities
+\begin{align*}
+E_+ &:= a a^T + b b^T - R_2^+ = \frac{1}{c_2}(s a - c b)(s a - c b)^T \succeq 0, \\
+E_- &:= (u u^* + \bar{u}\bar{u}^*) - R_2^- = 2\im(u)\im(u)^T \succeq 0.
+\end{align*}
+Hence the Schur complement of $C \circ \bar{C}$ in $A \circ \bar{A}$ is $T_0 := (S \circ \bar{S}) + M_{S+} + M_{S-} + E_+ + E_- \succeq 0$.
+
+Now consider the $2 \times 2$ matrix $D := \bigl(\begin{smallmatrix} t_1^2 & 0 \\ 0 & t_2^2 \end{smallmatrix}\bigr) - \frac{1}{c_2}\bigl(\begin{smallmatrix} s \\ -c \end{smallmatrix}\bigr)\bigl(\begin{smallmatrix} s & -c \end{smallmatrix}\bigr) = \frac{1}{c_2}\bigl(\begin{smallmatrix} d_{00} & cs \\ cs & d_{11} \end{smallmatrix}\bigr)$, where $d_{11} := c_2 t_2^2 - c^2$. Direct algebra using $c^2 + s^2 = c_2$ yields
+\[
+d_{00} d_{11} - (cs)^2 = c_2\, \detD,
+\qquad
+d_{11} c^2 - 2 (cs)^2 + d_{00} s^2 = c_2\, \quadN.
+\]
+Consequently, $\Lambda = D - \frac{w_1}{c_2} \bigl(\begin{smallmatrix} c \\ s \end{smallmatrix}\bigr)\bigl(\begin{smallmatrix} c & s \end{smallmatrix}\bigr)$ satisfies the exact polynomial identity
+\[
+\det(\Lambda) = \frac{1}{c_2^2}\bigl(c_2\,\detD - w_1 \cdot c_2\,\quadN\bigr) \equiv 0.
+\]
+Together with $\tr(\Lambda) > 0$ from~(a), this forces $\Lambda \succeq 0$. Since $t_1, t_2 > 1$ and $w_2 = t_1 t_2$, we obtain the exact Loewner domination
+\begin{align*}
+&B(t_1, t_2) \circ \overline{B(t_1, t_2)} - (T_0 + w_1 R_2^+ + w_2 R_2^-) \\
+&\qquad = (t_1 - 1) M_{S+} + (t_2 - 1) M_{S-} + [a\; b]\,\Lambda\,[a\; b]^T + (t_1 t_2 - 1) E_- \succeq 0.
+\end{align*}
+
+\emph{Step 3: Upper bound and inductive closure.}
+Applying the symmetric-tensor decomposition of Step~1 to $A \circ \bar{A}$ (with $r$ replaced by $r^2$, $S \mapsto T_0$, $R_\pm \mapsto R_2^\pm$) and invoking condition~(c), Lemma~\ref{lem:loewner}, $\mathrm{Chollet}(q)$, and Step~1 yields
+\begin{align*}
+\per(A \circ \bar{A}) &\le \mu^2 \per(T_0 + w_1 R_2^+ + w_2 R_2^-) \le \mu^2 \per\bigl(B(t_1, t_2) \circ \overline{B(t_1, t_2)}\bigr) \\
+&\le \mu^2 \per\bigl(B(t_1, t_2)\bigr)^2 \le \per(A)^2. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{Exact polynomial reduction via tridiagonal Sylvester minors}
+Because $(G_{k,\rho})_{a,a'}$ vanishes unless $a' \in \{a, a \pm 2\}$, both $G_{k,r} - \mu D_k(t_1, t_2)^2$ and $\mu^2 D_k(w_1, w_2)^2 - G_{k,r^2}$ split into two independent symmetric tridiagonal blocks indexed by even $a \in \{0, 2, \dots\}$ and odd $a \in \{1, 3, \dots\}$, each of size $m \le \lceil (q+1)/2 \rceil \le 5$. For any symmetric tridiagonal matrix with diagonal entries $d_0, \dots, d_{m-1}$ and squared off-diagonal entries $e_j^2$ ($0 \le j \le m - 2$), the leading principal minors satisfy the three-term recurrence
+\[
+M_0 = 1, \qquad M_1 = d_0, \qquad M_j = d_{j-1} M_{j-1} - e_{j-2}^2 M_{j-2} \quad (2 \le j \le m).
+\]
+Crucially, by~\eqref{eq:Goff}, the off-diagonal entries enter $M_j$ \emph{only through their squares}, so all square roots disappear identically. In condition~(c), because $w_1 = \detD / \quadN$ with $\quadN > 0$, conjugating by the positive diagonal matrix $\diag(\quadN^{a/2})$ replaces the $a$-th diagonal entry by $\mu^2 (\detD)^a w_2^{k-a} - (\quadN)^a (G_{k,r^2})_{a,a}$ and multiplies the $(a, a+2)$ squared off-diagonal entry by $(\quadN)^{2a+2}$. Thus, for any polynomial schedule $(t_1(r), t_2(r), \mu(r)) \in \Q[r]^3$, every Sylvester minor in conditions~(a)--(c) is a pure univariate polynomial in $\Q[r]$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Orders $1 \le n \le 6$ follow from Proposition~\ref{prop:n1to6}. For each $n \in \{7, 8, 9, 10\}$, assume $\mathrm{Chollet}(n - 2)$ inductively and let $A$ be an $n \times n$ correlation matrix with $r = \max_{a \ne b} |A_{ab}| \in [0, 1]$:
+\begin{itemize}
+\item If $r = 1$, Theorem~\ref{thm:r1} closes all four orders $n = 7, 8, 9, 10$.
+\item If $n = 8$ and $r \le \frac{7}{20}$, or $n = 9$ and $r \le \frac{8}{25}$, Proposition~\ref{prop:lieb89} closes the inequality. If $n = 10$ and $r \le \frac{9}{25}$, Theorem~\ref{thm:small10} closes the inequality.
+\item In the remaining range $r \in [r_{\mathrm{lo}}, 1)$ (with $r_{\mathrm{lo}} = 0$ for $n = 7$, $\frac{3}{10}$ for $n = 8$, $\frac{8}{25}$ for $n = 9$, and $\frac{9}{25}$ for $n = 10$), we apply Theorem~\ref{thm:db} using the explicit rational schedules listed in Table~\ref{tab:schedules}. For $n = 7$ at $k = 0$, the exact identities $(1 + r^2) - \mu_7(r) = \frac{1}{2} r^2 \ge 0$ and $\mu_7(r)^2 - (1 + r^4) = r^2(1 - \frac{3}{4} r^2) \ge 0$ hold on $[0, 1]$. For all remaining sectors and all seven Loewner parameter inequalities in each schedule, every resulting univariate polynomial is certified strictly positive on its interval via exact rational Bernstein basis expansions (with independent monomial re-expansion verification).
+\end{itemize}
+Because $[0, \frac{7}{20}] \cup [\frac{3}{10}, 1] = [0, 1]$, $[0, \frac{8}{25}] \cup [\frac{8}{25}, 1] = [0, 1]$, and $[0, \frac{9}{25}] \cup [\frac{9}{25}, \frac{1}{2}] \cup [\frac{1}{2}, \frac{7}{10}] \cup [\frac{7}{10}, 1] = [0, 1]$, all cases are exhausted and $\mathrm{Chollet}(n)$ holds for all $1 \le n \le 10$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Explicit certified rational schedules for Theorem~\ref{thm:db} ($n = 7, 8, 9, 10$).}
+\label{tab:schedules}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Order / Piece & $[r_{\mathrm{lo}}, r_{\mathrm{hi}}]$ & $t_1(r)$ & $t_2(r)$ & $\mu(r)$ & Minors & Deg / sub \\
+\midrule
+$n = 7$ & $[0, 1]$ & $\frac{71}{50} + \frac{4}{5}r - \frac{9}{20}r^2$ & $\frac{71}{50} - \frac{3}{5}r + \frac{11}{50}r^2$ & $1 + \frac{1}{2}r^2$ & $47^*$ & $126 \,/\, 3$ \\
+$n = 8$ & $[\frac{3}{10}, 1]$ & $\frac{69}{50} + \frac{13}{20}r - \frac{7}{25}r^2$ & $\frac{7}{5} - \frac{3}{5}r + \frac{11}{50}r^2$ & $1 + \frac{3}{5}r^2$ & $63$ & $184 \,/\, 1$ \\
+$n = 9$ & $[\frac{8}{25}, 1]$ & $\frac{34}{25} + \frac{29}{50}r - \frac{13}{50}r^2$ & $\frac{34}{25} - \frac{14}{25}r + \frac{11}{50}r^2$ & $\frac{103}{100} + \frac{11}{20}r^2$ & $79$ & $224 \,/\, 1$ \\
+$n = 10$ (P1) & $[\frac{9}{25}, \frac{1}{2}]$ & $\frac{3}{2}$ & $\frac{117}{100}$ & $\frac{519}{500} + \frac{1}{4}r$ & $97$ & $60 \,/\, 1$ \\
+$n = 10$ (P2) & $[\frac{1}{2}, \frac{7}{10}]$ & $\frac{159}{100}$ & $\frac{11}{10}$ & $\frac{9}{10} + \frac{3}{5}r$ & $97$ & $60 \,/\, 1$ \\
+$n = 10$ (P3) & $[\frac{7}{10}, 1]$ & $\frac{161}{100}$ & $\frac{103}{100}$ & $\frac{21}{20} + \frac{1}{2}r$ & $97$ & $60 \,/\, 4$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\scriptsize $^*$Plus exact $k = 0$ identities verified algebraically on $[0, 1]$. Total double-border checks certified: $47 + 63 + 79 + 291 = 480$ ($438$ Sylvester minors plus $42$ scalar Schur/Loewner parameter checks).}
+\end{table}
+
+\section{Exact Certification, Lean~4 Scope, and Empirical Audit}\label{sec:verify}
+
+All computational components of the proof are archived as standalone, zero-dependency verification artifacts:
+\begin{enumerate}
+\item \emph{Zero-floating-point exact rational certifier} (\texttt{prove\_\allowbreak chollet\_\allowbreak through\_\allowbreak 10.py}). Using Python~3 standard-library \texttt{fractions.\allowbreak Fraction} exclusively, the script certifies Proposition~\ref{prop:n1to6}, Theorem~\ref{thm:r1}, Proposition~\ref{prop:lieb89}, all four piecewise polynomials of Theorem~\ref{thm:small10}, and all $480$ double-border checks ($438$ Sylvester minors plus $42$ scalar Schur/Loewner parameter checks) of Table~\ref{tab:schedules} in $6.00\,\mathrm{s}$. On every Bernstein certificate $b_0, \dots, b_d$, the script independently re-expands $\sum_{j=0}^d b_j \binom{d}{j} u^j (1-u)^{d-j}$ back into the monomial basis and asserts exact rational equality. All $480$ checks ($438$ minors plus $42$ scalar checks) and all $4$ small-entry polynomials were also independently re-certified without tridiagonal shortcuts via full $m \times m$ cofactor determinants, pure-integer M\"obius--Descartes sign-change checks, and exact rational Sturm sequences on all degree $\le 20$ minors.
+\item \emph{Lean~4.27.0 kernel verification} (\texttt{Chollet\allowbreak Certificates.lean}) \emph{and exact scope boundary.} Written in pure Lean~4 (\texttt{Init} only, zero Mathlib imports, zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_\allowbreak decide}), \texttt{Chollet\allowbreak Certificates.lean} compiles cleanly under \texttt{leanprover/\allowbreak lean4:v4.27.0} (exit~$0$, $0$ errors, $0$ warnings, $\approx 24\,\mathrm{s}$). Across all $49$ named theorems in the file (including private helper lemmas), axiom inspection confirms $23$ use zero axioms (including \texttt{single\_\allowbreak border\_\allowbreak n1\_\allowbreak to\_\allowbreak 6}, \texttt{r1\_\allowbreak edge\_\allowbreak case\_\allowbreak n7\_\allowbreak to\_\allowbreak 10}, \texttt{lieb\_\allowbreak matching\_\allowbreak n8}, and \texttt{lieb\_\allowbreak matching\_\allowbreak n9}) and $26$ depend only on \texttt{[propext]}. Using zero-GCD pure-integer homogenized polynomials (\texttt{IPoly}) and tail-recursive $O(k)$ binomials (\texttt{combFast}), the Lean kernel verifies:
+\begin{itemize}
+\item the standalone structural soundness lemma \texttt{bernsteinSum\_\allowbreak pos} (strictly positive cleared-denominator Bernstein coefficients imply strict positivity at every rational barycentric point in $[0,1]$);
+\item all prerequisite and small-entry certificates: $1 \le n \le 6$ single-border, $r = 1$ ($7 \le n \le 10$), $n = 8, 9$ Lieb bounds, all rational constants and exact divisibility for $n = 10$, all four $n = 10$ small-entry Bernstein pieces, and $n = 7$, $k = 0$;
+\item \textbf{207 of 480} exact rational/integer double-border checks via \texttt{by decide}: all $42$ Schur-complement and Loewner scalar parameter checks ($7 \le n \le 10$), all $135$ Lower Sylvester minors for $n = 10$ ($0 \le k \le 8$), and $30$ Upper Sylvester minors for $n = 10$ ($0 \le k \le 3$).
+\end{itemize}
+The remaining \textbf{273 of 480} double-border minors ($n = 10$ Upper $4 \le k \le 8$, $105$ minors of degree $\le 60$; $n = 7$ L/U $1 \le k \le 5$, $40$ minors of degree $\le 126$; $n = 8$ L/U $0 \le k \le 6$, $56$ minors of degree $\le 184$; $n = 9$ L/U $0 \le k \le 7$, $72$ minors of degree $\le 224$) are certified in zero-floating-point Python and M\"obius--Descartes/Sturm audits and encoded in Lean as the unproved executable Boolean \texttt{verifyAll\allowbreak DoubleBorder\allowbreak Through10 : Bool}. Crucially, neither the standalone rational lemma \texttt{bernsteinSum\_\allowbreak pos} nor \texttt{verifyAll\allowbreak DoubleBorder\allowbreak Through10} is formally linked inside Lean to real-interval positivity of \texttt{IPoly.\allowbreak certifyPositive} or to complex matrix permanents; the analytical matrix-permanent reductions reside in Sections~\ref{sec:prelim}--\ref{sec:double}.
+\item \emph{Independent C++20 empirical floating-point diagnostic} (\texttt{audit\_\allowbreak chollet\_\allowbreak through\_\allowbreak 10.cpp}). Separate from the exact proof, every intermediate matrix ($S$, $T_0$, $B \circ \bar{B} - M_{\mathrm{mid}}$), spectral bound, Lieb bound ($R_1$, $R_2$), traceless Frobenius bound ($\tr(X^L) \le \rho_L N^L$), and forced $r = 1$ case was independently evaluated in double precision via Glynn's permanent formula across $7{,}000$ complex Hermitian PSD matrices ($3{,}000$ at $n = 7$, $2{,}000$ at $n = 8$, $1{,}200$ at $n = 9$, and $800$ at $n = 10$) spanning ranks $2, \dots, n$, returning exit status~$0$ with zero violations (and nonzero exit status upon any violation).
+\end{enumerate}
+
+\section{Observed Schedule-Search Limits at Orders $n = 11$ and $n = 12$}\label{sec:barrier}
+
+To probe where the present two-regime proof architecture encounters an intermediate off-diagonal gap, Table~\ref{tab:barrier} records the exact $2 \times 2$ matching Lieb threshold alongside the observed reach of our initial numerical search over block-Lieb packings ($[3,3,3,2]$ at $n = 11$, $[3,3,3,3]$ at $n = 12$, paired with Lemmas~\ref{lem:traceless}--\ref{lem:cycle}) and two-parameter double-border schedules for $n = 7, \dots, 12$.
+
+\begin{table}[ht]
+\centering
+\caption{Observed reach of our initial schedule search vs.\ small-entry regimes ($n = 7, \dots, 12$).}
+\label{tab:barrier}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rcccl@{}}
+\toprule
+$n$ & $2\times 2$ Lieb $\varepsilon$ & Block-Lieb + SOS & DB $r$ (search) & Seam status \\
+\midrule
+$7$ & $0.3804$ & --- & $0.0000$ & Closed ($[0,1]$ certified) \\
+$8$ & $0.3608$ & --- & $0.1930$ & Closed (certified seam $[0.30, 0.35]$) \\
+$9$ & $0.3239$ & --- & $0.2948$ & Closed (certified seam at $0.32$) \\
+$10$ & $0.3110$ & $0.3612$ & $0.3573$ & Closed (certified seam at $0.36$) \\
+$11$ & $0.2863$ & $0.3445$ & $0.4181$ & Open (refined gap $\subseteq (0.345, 0.417)$) \\
+$12$ & $0.2771$ & $0.3326$ & $0.4585$ & Open (refined DB reaches $0.457$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We emphasize that the block-Lieb and double-border figures in Table~\ref{tab:barrier} reflect the observed limits of our particular numerical schedule search rather than proved lower bounds over all admissible two-parameter double-border schedules or block-Lieb refinements. Indeed, further rational schedule refinement improves slightly on every entry for $8 \le n \le 12$: valid rational double-border schedules extend down to $r = 0.192$, $0.294$, $0.356$, $0.417$, and $0.457$ for $n = 8, 9, 10, 11, 12$, respectively, and $[3,3,3,2]$ triangle-packing reaches $\varepsilon = \frac{69}{200} = 0.345$ at $n = 11$. While these refinements narrow the uncertified intermediate gap at $n = 11$ to a subset of $(0.345, 0.417)$ (width at most $0.072$), an appreciable gap persists at both $n = 11$ and $n = 12$ even though the single-rank $r = 1$ edge case of Theorem~\ref{thm:r1} still closes at $n = 11$ ($t = 1.56$) and $n = 12$ ($t = 1.52$). Extending this framework to $n \ge 11$ naturally points toward anisotropic three-parameter triple-border induction ($q \to q + 3$, bordering by a $3 \times 3$ principal block) or sharper multi-cycle permanental upper bounds.
+
+\section*{Data Availability and Methodology}
+All exact rational verification scripts, certificate logs, empirical C++20 diagnostic code, and the Lean~4.27.0 file \texttt{CholletCertificates.lean} are publicly available at \url{https://github.com/coracle-us/conjectures} (package \texttt{chollet-permanent-through-10}). This proof was developed using AI-assisted mathematical discovery combined with independent zero-trust computational and Lean~4 kernel verification following the methodology of Loader, Oppenheim, and Osborne~\cite{LoaderOppenheimOsborne2026}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BapatSunder1985}
+R.~B. Bapat and V.~S. Sunder,
+\emph{On majorization and Schur products},
+Linear Algebra Appl.\ \textbf{72} (1985), 107--117.
+
+\bibitem{Chollet1982}
+J.~Chollet,
+\emph{Is there a permanental analogue to Oppenheim's inequality?},
+Amer.\ Math.\ Monthly \textbf{89} (1982), no.~1, 57--58.
+
+\bibitem{GregoracHentzel1987}
+R.~J. Gregorac and I.~R. Hentzel,
+\emph{A note on the analogue of Oppenheim's inequality for permanents},
+Linear Algebra Appl.\ \textbf{94} (1987), 109--112.
+
+\bibitem{Hutchinson2021}
+G.~Hutchinson,
+\emph{An elementary proof of Chollet's permanent conjecture for $4 \times 4$ real matrices},
+Special Matrices \textbf{9} (2021), 83--102, \texttt{doi:10.1515/spma-2020-0126}.
+
+\bibitem{LiZhaoLuo2026}
+Q.~Li, Q.~Zhao, and W.~Luo,
+\emph{Chollet's permanent conjecture through order six via border induction},
+Preprints.org, 31 August 2026, \texttt{doi:10.20944/\allowbreak preprints202608.2196.v1}, \url{https://www.preprints.org/manuscript/202608.2196}.
+
+\bibitem{Lieb1966}
+E.~H. Lieb,
+\emph{Proofs of some conjectures on permanents},
+J.\ Math.\ Mech.\ \textbf{16} (1966), 127--134.
+
+\bibitem{LoaderOppenheimOsborne2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{Ma2026}
+Y.~Ma,
+\emph{Quantitative Chollet inequalities for matrices of rank at most four: Spectral bounds and an order-nine tight-frame construction},
+arXiv:2609.37461 (28 September 2026).
+
+\bibitem{Okumura1974}
+M.~Okumura,
+\emph{Hypersurfaces and a pinching problem on the second fundamental tensor},
+Amer.\ J.\ Math.\ \textbf{96} (1974), no.~1, 207--213.
+
+\bibitem{PantSingh2026}
+P.~Pant and R.~Singh,
+\emph{Structural classes for Chollet's permanent conjecture},
+arXiv:2604.24192v3 (21 November 2026).
+
+\bibitem{Rodtes2024}
+K.~Rodtes,
+\emph{Chollet's permanent conjecture for $4 \times 4$ matrices},
+Linear Multilinear Algebra \textbf{72} (2024), no.~16, 2633--2638; arXiv:2211.02839.
+
+\bibitem{SanguansinRodtes2025}
+S.~Sa-nguansin and K.~Rodtes,
+\emph{Permanents of correlation matrices and the Chollet permanental conjecture},
+Linear Multilinear Algebra \textbf{73} (2025), no.~18, 4084--4096, \texttt{doi:10.1080/03081087.2025.2588584}.
+
+\end{thebibliography}
+
+\end{document}

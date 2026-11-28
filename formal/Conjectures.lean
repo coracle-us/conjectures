@@ -2,12 +2,14 @@ import Conjectures.LiebOrder5.Main
 import Conjectures.CholletOrder10.Main
 import Conjectures.VWC.Main
 import Conjectures.GeometricLatticeHPoly.Main
+import Conjectures.LiebOrder6.Main
+import Conjectures.GyiresConjecture20.Main
 
 /-!
-# Unified Lean 4 + Mathlib Entrypoint — All Four Conjecture Papers
+# Unified Lean 4 + Mathlib Entrypoint — All Six Conjecture Papers
 
 Imports the complete, zero-`sorry`, zero-`native_decide`, adversarially audited Lean 4.33.1 +
-Mathlib formalizations of all four papers in `coracle-us/conjectures`:
+Mathlib formalizations of all six papers in `coracle-us/conjectures`:
 
 1. `Conjectures.LiebOrder5.Main` — Lieb's General Subgroup Permanental Dominance Conjecture
    for all 156 subgroups (19 conjugacy classes, 78 irreducible characters) of `S_5`.
@@ -20,4 +22,10 @@ Mathlib formalizations of all four papers in `coracle-us/conjectures`:
    `h`-polynomial unimodality for every rank `r ≥ 10`, exact rank-10 prime-power window
    `{27, ..., 73}`, low-rank barriers (`r ≤ 6` / `r ≤ 8`), rank-4 strict log-concavity, and
    Whittle `q`-lift multiplicativity.
+5. `Conjectures.LiebOrder6.Main` — Lieb's General Subgroup Permanental Dominance Conjecture
+   for all 1,455 subgroups (56 conjugacy classes, 317 irreducible characters) of `S_6`.
+6. `Conjectures.GyiresConjecture20.Main` — Gyires's Permanent Ratio Conjecture (Minc Conjecture 20)
+   and stronger single-term inequality for `n ≤ 4` (complete on `Ω_4` with equality iff `A = J_4`),
+   all-`n` explicit Frobenius / Schatten-1 / low-rank neighborhoods, uniform-plus-identity family,
+   and truncated Gaussian mother inequality.
 -/

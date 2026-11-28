@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Gyires's Permanent Ratio Conjecture at Order Four and Quantitative All-n Neighborhoods},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\CapOp}{Cap}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\clamp}{clamp}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\BF}{\mathrm{BF}}
+
+\begin{document}
+
+\title[Gyires's Permanent Ratio Conjecture at Order $4$ and All-$n$ Neighborhoods]%
+  {Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-\texorpdfstring{$n$}{n} Theorems}
+
+\author{Jon McBee}
+\address{Independent Researcher}
+\email{jon.mcbee@gmail.com}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{15A15, 15B51, 26D15, 68V20}
+\keywords{Permanent, doubly stochastic matrix, Gyires conjecture, Minc Conjecture 20, van der Waerden theorem, Lorentzian polynomials, Bargmann--Fock norm, Walsh--Hadamard transform, Lean 4}
+
+\begin{abstract}
+Let $\Omega_n$ denote the Birkhoff polytope of $n \times n$ doubly stochastic matrices, $J_n := \frac{1}{n}\one\one^T$, and $d_n := \frac{n!}{n^n} = \per(J_n)$. Gyires's Permanent Ratio Conjecture (1978; Minc's Conjecture~20) asserts that $4\per(A)^2 \ge d_n\bigl(\per(AA^T) + \per(A^TA) + 2\per(A^2)\bigr)$ for all $A \in \Omega_n$, with equality if and only if $A = J_n$. Previously, D.~K.~Chang (1990) proved the $3$-term inequality for $n \le 3$ and on an entrywise neighborhood of $J_n$ of Frobenius radius $O(n^{-2})$, while Y.~Lavi (2026) resolved $n = 4$ on the boundary $\partial\Omega_4$ and near $J_4$, leaving the interior of the $9$-dimensional polytope $\Omega_4$ open.
+
+In this paper we resolve the stronger single-term inequality $\mathcal{G}_n(A) : \per(A)^2 \ge d_n \per(AA^T)$ (and hence Gyires's Conjecture~20) completely on all of $\Omega_4$ --- interior and boundary uniformly, with equality iff $A = J_4$ --- and establish a suite of quantitative all-$n$ theorems:
+\begin{enumerate}
+  \item \textbf{Complete resolution on $\Omega_4$:} Walsh--Hadamard conjugation collapses $\Omega_4$ rigorously to four scalars $(a,b,c,K)$, combining an exact analytic ball ($0 < \|A - J_4\|_F^2 \le \frac{1}{4}$ in Lean~4, extending analytically to $\frac{9}{20}$) with an outward-rounded fixed-point branch-and-bound certificate compressed $829\times$ from $3{,}923{,}214$ Q30 leaves to just $4{,}726$ Q20 leaves ($27$ shards) verified purely inside the Lean~4 kernel.
+  \item \textbf{All-$n$ structural equivalences and depth barrier:} Global $\mathcal{G}_n$ is equivalent to submultiplicativity of $\per(A)/d_n$ on $\Omega_n$ and to the Bargmann--Fock bound $([x_1\cdots x_n]P_A)^2 \ge d_n\|P_A\|_{\BF}^2$, implies Gyires's Conjecture~20 and van der Waerden's theorem, and is strictly closed under block direct sums.
+  \item \textbf{All-$n$ exact families:} We prove $\mathcal{G}_n(A)$ for every $A \in \Omega_n$ permutation-equivalent to a symmetric PSD matrix, for every $S_n$-symmetric Lorentzian polynomial $P \in L_n^n$ (via Robin Hood majorization), and hence for all $A_\beta = (1-\beta)J_n + \beta I_n \in \Omega_n$ including negative eigenvalues $\beta \in [-\frac{1}{n-1}, 0)$, plus a zero-computer proof of $\per(A) \ge \per(AA^T)$ (with all $22$ equality cases), van der Waerden, and $\mathcal{G}_3$ on all of $\Omega_3$.
+  \item \textbf{All-$n$ quantitative $J_n$-neighborhoods:} Using complex-Gaussian Wick representations and Parseval--Jensen tail bounds, we prove strict $\mathcal{G}_n(A)$ for all $n \ge 4$ whenever $0 < \|A-J_n\|_F \le \frac{1}{10}n^{-5/12}$ (improving Chang's $O(n^{-2})$ radius by $> n^{1.58}$), and dimension-independently whenever $\|A-J_n\|_F \le \frac{1}{20}$ and $\|A-J_n\|_{S_1} \le \frac{1}{10}\|A-J_n\|_F^{2/5}$ (in particular $\|A-J_n\|_F \le \frac{1}{50}r^{-5/6}$ when $\rank(A) \le r+1$).
+  \item \textbf{Continuous 1D Gaussian mother inequality and conditional reduction:} We prove $\int_I e^{-2mx}\,dw < 1$ for every centered exponentially tilted half-line Gaussian via a $4$-line proof of $\lambda''(x) > 0$ for the inverse Mills ratio, and reduce unrestricted all-$n$ Gyires Conjecture~20 to a $1$-step capacity-balanced Lorentzian inequality (\texttt{BAL-AVG}).
+\end{enumerate}
+All unconditional theorems are formalized end-to-end in Lean~4.33.1 + Mathlib ($16$ modules, $13{,}761$ LOC, $45/45$ headline theorems strictly \texttt{[propext, Classical.choice, Quot.sound]}, zero \texttt{sorry}, zero \texttt{native\_decide}). Unrestricted Gyires Conjecture~20 on the interior of $\Omega_n$ away from $J_n$ remains open for general $n \ge 5$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Summary of Main Results}
+
+Let $\Omega_n := \{A \in \RR_{\ge 0}^{n\times n} : A\one = \one,\; A^T\one = \one\}$ be the Birkhoff polytope, $J_n := \frac{1}{n}\one\one^T$, and $d_n := \frac{n!}{n^n} = \per(J_n)$. In 1978, B.~Gyires~\cite{gyires1978} conjectured (cataloged as Conjecture~20 in Minc's monograph and surveys~\cite{minc1978,minc1983,minc1987}) that for every $A \in \Omega_n$,
+\begin{equation}\label{eq:gyires20}
+  4\,\per(A)^2 \;\ge\; d_n\bigl(\per(AA^T) + \per(A^TA) + 2\per(A^2)\bigr),
+\end{equation}
+with equality if and only if $A = J_n$. A strictly stronger, cleaner single-term form is
+\begin{equation}\label{eq:single}
+  \mathcal{G}_n(A):\qquad \per(A)^2 \;\ge\; d_n\,\per(AA^T), \qquad \text{equality iff } A = J_n.
+\end{equation}
+
+Previously, D.~K.~Chang~\cite{chang1990} proved~\eqref{eq:gyires20} for $n = 2, 3$ and on the entrywise ball $\min_{i,j} A_{ij} \ge \frac{n-2}{(n-1)^2}$ (equivalently $\|A - J_n\|_\infty \le \frac{1}{n(n-1)^2}$, yielding Frobenius radius $\|A - J_n\|_F \le \frac{1}{(n-1)^2} = O(n^{-2})$). On his public Minc's-list tracker~\cite{lavi2026minc}, Y.~Lavi reported resolving $n = 4$ on the boundary $\partial\Omega_4$ and in a neighborhood of $J_n$, leaving the full interior of $\Omega_4$ open.
+
+Our first main theorem completely resolves both~\eqref{eq:single} and~\eqref{eq:gyires20} at order $n = 4$.
+
+\begin{theorem}[Complete Resolution of Gyires's Conjecture~20 on $\Omega_4$]\label{thm:n4}
+For every $4\times 4$ doubly stochastic matrix $A \in \Omega_4$,
+\[
+  G_4(A) := 32\,\per(A)^2 - 3\,\per(AA^T) \;\ge\; 0,
+\]
+and consequently
+\[
+  F_4(A) := 128\,\per(A)^2 - 3\bigl(\per(AA^T) + \per(A^TA) + 2\per(A^2)\bigr) \;\ge\; 0,
+\]
+with equality in either inequality if and only if $A = J_4$.
+\end{theorem}
+
+We complement Theorem~\ref{thm:n4} with five general-$n$ and $n = 3$ results (Sections~\ref{sec:struct}--\ref{sec:gaussian}) that illuminate the structure, exact families, quantitative neighborhoods around $J_n$, and inductive frontier of~\eqref{eq:single}. Unrestricted $\mathcal{G}_n(A)$ and~\eqref{eq:gyires20} on the interior of $\Omega_n$ away from $J_n$ remain open for general $n \ge 5$.
+
+\section{Structural Equivalences, Exact Families, and Zero-Computer \texorpdfstring{$n = 3$}{n = 3}}\label{sec:struct}
+
+For $A \in \RR^{n\times n}$ and $c \in \NN_0^n$ with $|c| := \sum_{j=1}^n c_j = n$, write $A[\cdot \mid c]$ for the matrix with $c_j$ copies of column~$j$, $q_c(A) := \per(A[\cdot \mid c])$, and $P_A(x) := \prod_{i=1}^n (Ax)_i = \sum_{|c|=n} a_c x^c$.
+
+\begin{lemma}[Cauchy--Binet and Bargmann--Fock Identities]\label{lem:cb-bf}
+For all $A, B \in \RR^{n\times n}$:
+\begin{enumerate}
+  \item $q_c(A) = c!\,a_c = \partial^c P_A$, and $q_{\one}(A) = \per(A) = [x_1\cdots x_n]P_A$.
+  \item $\per(AB^T) = \sum_{|c|=n} \frac{1}{c!} q_c(A) q_c(B)$, and $\per(AA^T) = \sum_{|c|=n} \frac{1}{c!} q_c(A)^2 = \|P_A\|_{\BF}^2 = \EE_{z \sim \mathcal{CN}(0,I_n)}[|P_A(z)|^2]$.
+  \item $\per(AA^T) + \per(A^TA) - 2\per(A^2) = \sum_{|c|=n} \frac{1}{c!}(q_c(A) - q_c(A^T))^2 \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding $P_A(x)$ over maps $\phi : [n] \to [n]$ with fiber sizes $c_j = |\phi^{-1}(j)|$ shows each map corresponds to $c!$ column permutations of $A[\cdot \mid c]$, giving (1). Writing $\per(AB^T) = \sum_{\phi} (\prod_i A_{i,\phi(i)}) \sum_{\pi \in S_n} \prod_i B_{\pi(i),\phi(i)}$ and grouping by fiber profile $c$ yields (2); monomial orthogonality $\EE[z^c \bar{z}^{c'}] = \delta_{c,c'} c!$ gives the Gaussian expectation. Applying (2) to $(A,A)$, $(A^T,A^T)$, and $(A,A^T)$ yields (3).
+\end{proof}
+
+\begin{theorem}[Equivalences, Implication, Depth Barrier, and Block Closure]\label{thm:struct}
+Fix $n \ge 1$ and set $\Phi(A) := \per(A)/d_n$. Then:
+\begin{enumerate}
+  \item $\mathcal{G}_n(A)$ holds for all $A \in \Omega_n$ iff $\Phi(AB) \le \Phi(A)\Phi(B)$ for all $A, B \in \Omega_n$.
+  \item If $\mathcal{G}_n(A)$ and $\mathcal{G}_n(A^T)$ hold (with equality iff $A = J_n$), then~\eqref{eq:gyires20} holds at $A$ (with equality iff $A = J_n$).
+  \item $\mathcal{G}_n(A)$ is equivalent to $\EE_{C \sim \mathrm{Mult}(n; 1/n,\dots,1/n)}[q_C(A)^2] \le q_{\one}(A)^2$.
+  \item \emph{(Depth barrier)} If $\mathcal{G}_n(B)$ holds for all $B \in \Omega_n$, then $\per(A) \ge d_n$ for all $A \in \Omega_n$ (van der Waerden's theorem~\cite{egorychev1981,falikman1981}).
+  \item \emph{(Strict block closure)} If $B \in \Omega_m$ satisfies $\mathcal{G}_m(B)$ and $C \in \Omega_k$ satisfies $\mathcal{G}_k(C)$, then $A = B \oplus C \in \Omega_{m+k}$ satisfies $\mathcal{G}_{m+k}(A)$ strictly.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) ($\Rightarrow$) Cauchy--Schwarz on Lemma~\ref{lem:cb-bf}(2) gives $\per(AB)^2 \le \per(AA^T)\per(B^TB)$, so $\Phi(AB)^2 \le \Phi(AA^T)\Phi(B^TB) \le \Phi(A)^2\Phi(B)^2$; ($\Leftarrow$) set $B = A^T$.
+(2) Immediate from Lemma~\ref{lem:cb-bf}(3): $4\per(A)^2 \ge 2d_n(\per(AA^T)+\per(A^TA)) \ge d_n(\per(AA^T)+\per(A^TA)+2\per(A^2))$.
+(3) Multiply Lemma~\ref{lem:cb-bf}(2) by $d_n = n!/n^n$.
+(4) For any $A \in \Omega_n$ and $\varepsilon \in (0,1)$, set $G_0 := (1-\varepsilon)A + \varepsilon J_n$, $G_1 := G_0 G_0^T$, and $G_{k+1} := G_k^2$. Since $G_1$ is strictly positive symmetric doubly stochastic, Perron--Frobenius gives $G_k = G_1^{2^{k-1}} \to J_n$; induction on $\Phi(G_k)^2 \ge \Phi(G_{k+1})$ yields $\Phi(G_0) \ge \Phi(G_k)^{2^{-k}} \to 1$, and $\varepsilon \downarrow 0$ gives $\Phi(A) \ge 1$.
+(5) Follows from $d_{m+k}/(d_m d_k) = \binom{m+k}{m}(\frac{m}{m+k})^m(\frac{k}{m+k})^k < 1$ (dropping the strictly positive $j=0$ binomial term) and $\per(BB^T)\per(CC^T) > 0$.
+\end{proof}
+
+\begin{theorem}[All-$n$ Permutation-Equivalent PSD Matrices]\label{thm:psd}
+If $A \in \Omega_n$ is permutation-equivalent to a symmetric PSD matrix ($B = PAQ = B^T \succeq 0$), then $\per(A) \ge \per(AA^T)$ and $\per(A)^2 \ge d_n \per(AA^T)$ with equality iff $A = J_n$.
+\end{theorem}
+
+\begin{proof}
+Since $B \in \Omega_n$ is symmetric PSD, its eigenvalues lie in $[0,1]$, so $B^2 \succeq 0$ and $B - B^2 \succeq 0$. For $v := \frac{1}{\sqrt{n!}}\sum_{\pi \in S_n} e_{\pi(1)}\otimes\dots\otimes e_{\pi(n)}$, $\per(H) = \langle v, H^{\otimes n} v\rangle$; telescoping $(H_1+H_2)^{\otimes n} - H_1^{\otimes n} = \sum_{k=0}^{n-1}(H_1+H_2)^{\otimes k}\otimes H_2 \otimes H_1^{\otimes(n-1-k)} \succeq 0$ yields $\per(B) \ge \per(B^2) = \per(AA^T)$. Multiplying by $\per(A) \ge d_n$ (van der Waerden~\cite{egorychev1981,falikman1981}, strict for $A \neq J_n$) completes the proof.
+\end{proof}
+
+\begin{theorem}[All-$n$ $S_n$-Symmetric Lorentzian Polynomials and $A_\beta = (1-\beta)J_n + \beta I_n$]\label{thm:sym-lor}
+Let $P \in L_n^n$ be a nonzero $S_n$-symmetric homogeneous degree-$n$ Lorentzian polynomial~\cite{brandenhuh2020} with $q_c := \partial^c P$. Then $q_c \le q_{\one}$ for all $|c|=n$, and $([x_1\cdots x_n]P)^2 \ge d_n\|P\|_{\BF}^2$, with equality iff $P(x) = \gamma(\sum_j x_j)^n$ ($\gamma > 0$). In particular, for every $n \ge 1$ and every $\beta \in [-\frac{1}{n-1}, 1]$ (including negative eigenvalues $\beta < 0$, e.g.\ the derangement matrix), $A_\beta := (1-\beta)J_n + \beta I_n \in \Omega_n$ satisfies $\mathcal{G}_n(A_\beta)$ with equality iff $\beta = 0$.
+\end{theorem}
+
+\begin{proof}
+By Br\"and\'en--Huh~\cite{brandenhuh2020}, $\supp(P)$ is $M$-convex and every degree-$2$ derivative $\partial^\beta P$ has at most one positive Hessian eigenvalue, giving $q_{\beta+e_i+e_j}^2 \ge q_{\beta+2e_i}q_{\beta+2e_j}$. Fix $c$ with $c_i \ge c_j+2$, set $m = c_i+c_j$, and define $f(k) := q_{c+(k-c_i)e_i+(c_i-k)e_j}$. Then $f(k) = f(m-k)$ by $S_n$-symmetry, $f$ is log-concave, and $M$-convexity prevents internal zeros. If $f(c_i) > 0$, then $f(k) > 0$ on $[c_j,c_i]$ and the ratios $r_k := f(k+1)/f(k)$ are non-increasing, so $r_{c_i-1} \le r_{c_j} = 1/r_{c_i-1}$, whence $r_{c_i-1} \le 1$, i.e.\ $q_c \le q_{c-e_i+e_j}$. Iterating strictly decreases $\sum_i c_i^2$ until $c = \one$, yielding $q_c \le q_{\one}$ and $d_n\|P\|_{\BF}^2 = \sum \frac{n!}{c!n^n} q_c^2 \le q_{\one}^2$. For $A_\beta$, $P_{A_\beta}$ is a product of nonnegative linear forms (hence Lorentzian) and $S_n$-symmetric.
+\end{proof}
+
+\begin{theorem}[Zero-Computer Contraction, Van der Waerden, and $\mathcal{G}_3$ on All of $\Omega_3$]\label{thm:n3}
+For every $A \in \Omega_3$: (1) $\per(A) \ge \frac{2}{9}$ (equality iff $A = J_3$); (2) $\per(A) \ge \per(AA^T)$, with equality iff $A$ is $J_3$, a permutation matrix $P$, or an edge midpoint $\frac{1}{2}(P_1+P_2)$ ($22$ matrices in total); and (3) $\per(A)^2 \ge \frac{2}{9}\per(AA^T)$ (equality iff $A = J_3$).
+\end{theorem}
+
+\begin{proof}
+For $A = J_3 + X \in \Omega_3$, $\per(A) = \frac{2}{9} + \frac{1}{6}\|X\|_F^2 + \frac{2}{3}\sum_{i,j} X_{ij}^3$. For $Y = XX^T \succeq 0$ ($Y\one = 0$) with diagonal $(x,y,z)$, the off-diagonal entries are $-\frac{x+y-z}{2}$ etc., and Schur's cubic inequality gives $\sum_{i,j} Y_{ij}^3 = \frac{3}{4}(x^3+y^3+z^3 - \sum_{u\neq v} u^2 v + 6xyz) \ge \frac{9}{4}xyz \ge 0$. Hence along any ray $A_t = (1-t)J_3 + tB$ ($B \in \partial\Omega_3 \setminus \{J_3\}$, $X_0 = B-J_3 \neq 0$), $F_B(t) := 9(\per(A_t) - \per(A_tA_t^T))/t^2$ satisfies $F_B''(t) = -3\|Y_0\|_F^2 - 72(\sum Y_{0,ij}^3)t^2 < 0$, so $F_B$ is strictly concave on $[0,1]$ with $F_B(0) = \frac{3}{2}\|X_0\|_F^2 > 0$. On $\partial\Omega_3$, permuting rows and columns puts $B_{33} = 0$, giving $B(a,b,c,d)$ with $a+b+c+d=1$. In coordinates $x=a+d$, $y=b+c$ ($x+y=1$), $u=a-d$, $v=b-c$, $p=x^2-u^2$, $q=y^2-v^2$: directly $4\per(B) = 1 + (3x+y)u^2 + (x+3y)v^2 \ge 1 > \frac{8}{9}$ (giving (1) immediately along every ray!), and $64(\per(B) - \per(BB^T)) = E(x,y,p,q) + 96uvpq$. For $x,y > 0$, substituting $p = sx^2$, $q = ty^2$ ($s,t \in [0,1]$) and $|uv| \le xy(1-\frac{s+t}{2})$ yields a polynomial whose $16$ degree-$(3,3)$ Bernstein coefficients $B_{i,j}(x,y)$ are explicit positive homogeneous sextics (strictly positive for $(i,j)\neq (0,0)$, and $B_{0,0} = 128xy(x^2-y^2)^2 \ge 0$; verified in \nolinkurl{verify_alln.py} and \nolinkurl{Order3.lean}). Thus $F_B(1) \ge 0$ with exact boundary zeros at the $4$ vertices and $6$ edge midpoints, giving (2), and (1)+(2) give (3).
+\end{proof}
+
+\section{Complete Exact Proof on All of \texorpdfstring{$\Omega_4$}{Omega\_4} (Theorem~\ref{thm:n4})}\label{sec:n4}
+
+Let $H := \frac{1}{2}\bigl(\begin{smallmatrix} 1&1&1&1 \\ 1&1&-1&-1 \\ 1&-1&1&-1 \\ 1&-1&-1&1 \end{smallmatrix}\bigr)$ be the symmetric orthogonal Walsh--Hadamard matrix ($H^2 = I_4$, $HJ_4H = \diag(1,0,0,0)$). For $X \in \RR^{3\times 3}$, set $Q_{\mathrm{row}}(X) := \sum_{i=1}^3 \sum_{j_1<j_2} x_{ij_1}^2 x_{ij_2}^2$, $Q_{\mathrm{col}}(X) := Q_{\mathrm{row}}(X^T)$, and $Q(X) := Q_{\mathrm{row}}(X) + Q_{\mathrm{col}}(X)$.
+
+\begin{lemma}[Walsh--Hadamard Reduction and Exact Degree-4 Permanent Identity]\label{lem:wh4}
+For every $A = J_4 + E \in \Omega_4$:
+\begin{enumerate}
+  \item $HAH = \diag(1,Y)$ and $H(AA^T)H = \diag(1,Z)$ with $Z = YY^T$, $0 \preceq Z \preceq I_3$, $s := \|Y\|_F^2 = \|E\|_F^2 = \tr(Z) \in [0,3]$, and $u := \|Z\|_F^2 \in [s^2/3, u_{\max}(s)]$ where $u_{\max}(s) := \lfloor s \rfloor + (s-\lfloor s\rfloor)^2$.
+  \item Every row and every column of $Y$ has $\ell_1$-norm at most $1$: $\sum_j |y_{ij}| \le 1$ and $\sum_i |y_{ij}| \le 1$.
+  \item By left-multiplying $A$ by a permutation matrix in $\Stab_{S_4}(1) \cong S_3$ (which conjugates to $P_\pi Y$ without changing $\per(A)$ or $\per(AA^T)$), we may assume WLOG that the row squared norms $R_i = z_{ii}$ satisfy $1 \ge a \ge b \ge c \ge 0$ where $(a,b,c) = (R_1,R_2,R_3)$.
+  \item Identically in $\QQ[x_{11},\dots,x_{33}]$ ($70$ monomials; verified in \nolinkurl{verify_all_n4.py} and in \nolinkurl{Order4Analytic.lean}),
+  \begin{equation}\label{eq:perm4-wh}
+    \per(A) = \frac{3}{32} + \frac{s}{16} + \frac{1}{4}\per(Y) + \frac{s^2}{32} + \frac{u}{16} - \frac{3}{8}Q(Y),
+    \qquad
+    \frac{1}{4}\per(Y) = \frac{1}{6}\sum_{i,j=1}^4 E_{ij}^3,
+  \end{equation}
+  and $\per(AA^T) = P(Z)$ is given by the identical formula with $Z$ in place of $Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $A\one = A^T\one = \one$, $HAH = \diag(1,Y)$; $AA^T \in \Omega_4$ has spectral radius $1$, so $0 \preceq Z \preceq I_3$ and convexity of $\sum \lambda_i^2$ on $\{\lambda \in [0,1]^3 : \sum \lambda_i = s\}$ yields $u \le u_{\max}(s)$.
+(2) Summing $2A_{ij} = \frac{1}{2} + 2\sum_{a,b} H_{ia}H_{jb} y_{ab} \ge 0$ over the two rows $i$ where $H_{ia} = +\frac{1}{2}$ (resp.\ $-\frac{1}{2}$) cancels all $a' \neq a$, yielding $|\sum_{b=1}^3 (2H_{jb}) y_{ab}| \le 1$ for all $j$; as $j$ varies, $\pm(2H_{j1},2H_{j2},2H_{j3})$ exhaust $\{\pm 1\}^3$, giving $\sum_b |y_{ab}| \le 1$ (and symmetrically for $A^T$).
+(3) Direct conjugation check on $\Stab_{S_4}(1) \cong S_3$.
+(4) Exact symbolic expansion in $\QQ[X]$.
+\end{proof}
+
+\begin{lemma}[Sharp $3$-Vector Quartic Bound, Cubic Bounds, and $Q(Y)$ Bounds]\label{lem:n4-toolbox}
+Under Lemma~\ref{lem:wh4}:
+\begin{enumerate}
+  \item For $x,y,z \ge 0$ with $x+y+z \le 1$ and $x^2+y^2+z^2 = R \in [0,1]$, $x^2y^2+x^2z^2+y^2z^2 \le q^*(R)$, where
+  \[
+    q^*(R) := \begin{cases}
+      R^2/3, & 0 \le R \le \tfrac{1}{3}, \\
+      \frac{16 + 8(6R-2)^{3/2} + 3(6R-2)^2}{432}, & \tfrac{1}{3} \le R \le \tfrac{1}{2}, \\
+      (1-R)^2/4, & \tfrac{1}{2} \le R \le 1.
+    \end{cases}
+  \]
+  Moreover $q^*$ is continuous and convex on each of $[0,\frac{1}{3}]$, $[\frac{1}{3},\frac{1}{2}]$, and $[\frac{1}{2},1]$, while $s_{\min}(R) := \sqrt{R^2 - 2q^*(R)}$ is strictly increasing on $[0,1]$.
+  \item Letting $C_1,C_2,C_3$ be the column squared norms of $Y$,
+  \[
+    \frac{1}{4}\per(Y) \;\ge\; \max\!\left(-\sqrt{\frac{R_1R_2R_3}{12}},\; -\sqrt{\frac{C_1C_2C_3}{12}},\; -\frac{1}{18}s^{3/2},\; \frac{s^2-s}{24}\right).
+  \]
+  \item $Q(Y) \le \frac{1}{3}s^2$ (rook-graph Motzkin--Straus bound on $K_3 \square K_3$), $Q_{\mathrm{row}}(Y), Q_{\mathrm{col}}(Y) \le \frac{1}{3}u$ (hence $Q(Y) \le \frac{2}{3}u$), and for $(a,b,c)$ in a box $[A_{\mathrm{lo}},A_{\mathrm{hi}}]\times[B_{\mathrm{lo}},B_{\mathrm{hi}}]\times[C_{\mathrm{lo}},C_{\mathrm{hi}}]$, $Q(Y) \le \frac{1}{2}(A_{\mathrm{hi}}^2+B_{\mathrm{hi}}^2+C_{\mathrm{hi}}^2) + \max_{\mathcal{E}(L,U)} g(v)$ on the $12$ edges of $\prod [L_i, U_i]$ ($L_i = s_{\min}(\text{lo}_i)$, $U_i = \text{hi}_i$, $g(v) = -\frac{1}{2}\sum v_i^2 + v_1v_2 + v_1v_3 + v_2v_3$).
+  \item Writing $Z = \bigl(\begin{smallmatrix} a&d&e \\ d&b&f \\ e&f&c \end{smallmatrix}\bigr)$, $D = a^2+b^2+c^2$, $K = u - D = 2(d^2+e^2+f^2) \ge 0$, and $d_0 = \sqrt{(3u-s^2)/2}$, we have $0 \le \det(Z) \le \min\bigl(abc,\; \frac{(s-1)^2+1-u}{2},\; \frac{(s-d_0)^2(s+2d_0)}{27}\bigr)$ and
+  \[
+    \per(AA^T) = P(Z) \;\le\; \frac{3}{32} + \frac{u}{16} + \frac{3u^2 - (s^2-u)^2}{32} + \frac{1+s}{4}\det(Z) + w_d d^2 + w_e e^2 + w_f f^2,
+  \]
+  where $w_d = \frac{c}{2} - \frac{3}{4}(a^2+b^2)$ (and cyclic permutations), bounded cleanly on any $4$D box $(a,b,c,K)$ via Abel summation using $d^2 \le \min(ab, (1-a)(1-b))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+(1) For $R \in [\frac{1}{3},\frac{1}{2}]$ and $2R < p_1^2 \le 1$, requiring $w^3 - p_1w^2 + p_2w = p_3$ to have three real roots forces $p_3 \ge g(w_+) = \frac{p_1^3(2+u)^2(1-u)}{108}$ ($u = \sqrt{6R/p_1^2-2} \ge \sqrt{6R-2}$), whence $q = p_2^2 - 2p_1p_3 \le R^2 h(u) \le q^*(R)$.
+(2) The first three bounds follow from $|\per(X)| \le \|u\|_2\|v\star w\|_2$ and the identity $\|v\star w\|_2^2 = \|v\|_2^2\|w\|_2^2 + \frac{1}{3}\langle v,w\rangle^2 - \frac{2}{3}\sum_{j<k}(v_jw_j-v_kw_k)^2 \le \frac{4}{3}\|v\|_2^2\|w\|_2^2$; the fourth follows from Cauchy--Schwarz $(1+s)^2 = (\sum A_{ij}^2)^2 \le (\sum A_{ij})(\sum A_{ij}^3) = 4(\frac{1}{4}+\frac{3}{4}s + S_3(E))$ and~\eqref{eq:perm4-wh}.
+(3) Motzkin--Straus on $K_3\square K_3$ (max clique $3$) gives $Q(Y) \le \frac{1}{3}s^2$; Cauchy--Schwarz on rows/columns gives $Q_{\mathrm{row}}, Q_{\mathrm{col}} \le \frac{1}{3}u$; setting $v_i = \|(y_{i1}^2,y_{i2}^2,y_{i3}^2)\|_2 \in [s_{\min}(R_i), R_i]$ gives $Q_{\mathrm{row}} = \frac{1}{2}\sum(R_i^2-v_i^2)$ and $Q_{\mathrm{col}} \le v_1v_2+v_1v_3+v_2v_3$, whose Hessian has positive eigenvalue $+1$ and positive face-ray slope $2v_i \ge 0$, pushing the maximum onto the $12$ box edges.
+(4) Newton's quartic identity gives $\|Z^2\|_F^2 = \frac{u^2+2s^2u-s^4}{2} + 4s\det(Z)$, and $0 \preceq Z \preceq I_3$ gives $\det(Z) \le abc$, $\det(I_3-Z) \ge 0$, and the $3$-eigenvalue Schur-extremal bound $\frac{(s-d_0)^2(s+2d_0)}{27}$.
+\end{proof}
+
+\begin{proposition}[Pure Analytic Ball: $0 < \|A - J_4\|_F^2 \le \frac{9}{20}$]\label{prop:n4-ball}
+For every $A \in \Omega_4$ with $0 < s = \|A - J_4\|_F^2 \le \frac{9}{20}$ (and in particular on $0 < s \le \frac{1}{4}$), $G_4(A) > 0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:wh4}(4) and Lemma~\ref{lem:n4-toolbox}(2), $P(Z) \le U(u) := \frac{3}{32} + \frac{u}{16} + \frac{u^{3/2}}{18} + \frac{3}{32}u^2$. Setting $c(s) := -\frac{1}{18}s^{3/2}$ on $(0,\frac{1}{4}]$ and $\frac{s^2-s}{24}$ on $(\frac{1}{4},\frac{9}{20}]$, let $L_{\mathrm{mid}}(s) := \frac{3}{32}+\frac{s}{16}+c(s)-\frac{s^2}{16} > 0$ and $L_0(s) := L_{\mathrm{mid}}(s) - \frac{s^2}{32}$. If $u \le \frac{1}{2}s^2$, $Q(Y) \le \frac{2}{3}u$ gives $\per(A) \ge L_{\mathrm{mid}}(s)$ and $P(Z) \le U(\frac{s^2}{2})$. If $\frac{1}{2}s^2 \le u \le s^2$, $Q(Y) \le \frac{1}{3}s^2$ gives $\per(A) \ge L_0(s) + \frac{u}{16}$, and $F(s,u) := 32(L_0(s)+\frac{u}{16})^2 - 3U(u)$ satisfies $\partial_u F(s,u) \ge \partial_u F(s,s^2) \ge \frac{9}{1280} > 0$, so $G_4(A) \ge F(s,\frac{s^2}{2})$ as well. Using $\frac{1}{36\sqrt{2}} < \frac{1}{50}$, $G_4(A) \ge G_{\mathrm{mid}}(s) := 32 L_{\mathrm{mid}}(s)^2 - 3(\frac{3}{32}+\frac{s^2}{32}+\frac{s^3}{50}+\frac{3}{128}s^4)$. On $s = t^2 \in (0,\frac{1}{4}]$, $G_{\mathrm{mid}}(t^2) = t^2 P_1(t)$ with $P_1(t) > \frac{21103}{259200} > 0$; on $(\frac{1}{4},\frac{9}{20}]$, $G_{\mathrm{mid}}(s) = s P_2(s)$ with $P_2(s) \ge P_2(\frac{9}{20}) = \frac{50667}{5120000} > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:n4}]
+If $s = 0$, $A = J_4$ and $G_4(J_4) = F_4(J_4) = 0$. On $0 < s \le \frac{1}{4}$ (and up to $\frac{9}{20}$), Proposition~\ref{prop:n4-ball} gives $G_4(A) > 0$. On the outer region $s \ge \frac{1}{4}$ (and $s \ge \frac{9}{20}$), Lemma~\ref{lem:wh4} and Lemma~\ref{lem:n4-toolbox} (augmented by the piecewise-convex capped column-penalty ladder for $\frac{3}{8}Q_{\mathrm{col}}(Y) - \frac{1}{4}\per(Y)$) collapse $\Omega_4$ to the $4$D feasible domain $(a,b,c,K) \in [0,1]^3 \times [0,3]$ with $1 \ge a \ge b \ge c \ge 0$, $a+b+c \ge s_0$. We provide two independent zero-floating-point exact certificates:
+\begin{enumerate}
+  \item \textbf{Standalone Q30 C++20 certifier (\nolinkurl{certify_4d_exact.cpp}, $s_0 = \frac{9}{20}$):} Outward-rounded \texttt{\_\_int128} arithmetic at scale $2^{30}$ (with self-checked exact \texttt{div\_floor}, \texttt{div\_ceil}, and \texttt{isqrt128}) covers $s \ge \frac{9}{20}$ with $3{,}923{,}214$ certified leaves and $4{,}753$ infeasible leaves (exact binary-tree conservation, min $\mathrm{gap\_lo} \ge 2^{-30} > 0$).
+  \item \textbf{Compressed $829\times$ Q20 Lean~4 kernel certificate (\nolinkurl{emit_lean_trees.cpp} $\to$ \nolinkurl{Order4Tree1..4.lean}, \nolinkurl{Order4TreeTop.lean}, $s_0 = \frac{1}{4}$):} At scale $2^{20}$ with precomputed integer square-root witnesses and adaptive splitting, the entire outer region $s \ge \frac{1}{4}$ is certified by just \textbf{$4{,}726$ exact leaves} across $27$ shards, verified purely inside the Lean~4 kernel by \texttt{decide} (\texttt{Order4.rootCertTree\_ok} depends strictly on \texttt{[propext]}) and combined with \texttt{Order4.checkTree\_sound} to yield $G_4(A) > 0$ for all $A \in \Omega_4 \setminus \{J_4\}$.
+\end{enumerate}
+Finally, Theorem~\ref{thm:struct}(2) yields $F_4(A) \ge 0$ with equality iff $A = J_4$.
+\end{proof}
+
+\section{Quantitative All-\texorpdfstring{$n$}{n} Neighborhood Around \texorpdfstring{$J_n$}{J\_n}}\label{sec:neighborhood}
+
+For $A = J_n + X \in \Omega_n$ ($X\one = X^T\one = 0$, $\rho := \|X\|_F$) and $Y := XX^T \succeq 0$, expanding $\per(J_n + M)$ in powers of $M$ yields
+\[
+  \Phi(J_n + M) = 1 + \sum_{k=2}^n c_{n,k} T_k(M),
+  \qquad c_{n,k} := \frac{n^k(n-k)!}{n!},
+  \qquad T_k(M) := \sum_{|I|=|J|=k} \per(M[I,J]).
+\]
+
+\begin{lemma}[Complex-Gaussian Wick, Parseval--Jensen, and Tail Bounds]\label{lem:tail-bounds}
+Let $X \in \RR^{n\times n}$ satisfy $X\one = X^T\one = 0$, $\rho = \|X\|_F$, and $\|X\|_{S_1} = \tr((XX^T)^{1/2})$. Then for all $1 \le k \le n$:
+\begin{enumerate}
+  \item For $y \sim \mathcal{CN}(0,I_n)$ and $\tilde y = (I_n-J_n)y$, $T_k(X) = \EE[e_k(X\tilde y)\overline{e_k(\tilde y)}]$ and $T_k(XX^T) = \EE[|e_k(X\tilde y)|^2] \ge 0$. Moreover $T_2(X) = \frac{1}{2}\rho^2$, $|T_3(X)| = \frac{2}{3}|\sum X_{ij}^3| \le \frac{2}{3}\rho^3$, and $T_4(X) \ge -\frac{3}{2}\rho^4$.
+  \item For every symmetric $H \succeq 0$ with $H\one = 0$, $T_k(H) \le (e/k)^k k! (\tr H)^k \le e\sqrt{k}(\tr H)^k$.
+  \item $1 \le c_{n,k} \le e^k$ and $c_{n,k} T_k(I_n-J_n) \le \bigl(\frac{4e^{3/4}n}{k}\bigr)^{k/2}$.
+  \item Consequently, $c_{n,k}|T_k(X)| \le e^{1/2}k^{1/4}\bigl(\frac{4e^{11/4}n}{k}\bigr)^{k/4}\rho^k$ (so $c_{n,k}|T_k(X)| \le e^{1/2}k^{1/4}(2n^{1/4}\rho)^k$ for $k \ge 5$), and dimension-independently $c_{n,k}|T_k(X)| \le e\sqrt{k}(e\|X\|_{S_1})^k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Wick's theorem gives $T_k(X) = \EE[e_k(Xy)\overline{e_k(y)}]$; orthogonal splitting $y = \bar{y}\one + \tilde y$ kills positive powers of $\bar y$. Since $p_1(X\tilde y) = p_1(\tilde y) = 0$, Newton's identities $e_2 = -\frac{1}{2}p_2$, $e_3 = \frac{1}{3}p_3$, $e_4 = \frac{1}{8}p_2^2 - \frac{1}{4}p_4$ and Wick counting give exact closed forms for $T_2, T_3, T_4$.
+(2) For $w \sim \mathcal{CN}(0,H)$ ($\sum w_i = 0$), $|(1+\zeta)e^{-\zeta}|^2 \le e^{|\zeta|^2}$ gives $|\sum_{j=0}^n e_j(w)z^j|^2 \le e^{|z|^2\|w\|_2^2}$; Parseval on $|z|^2 = k/\|w\|_2^2$ yields $|e_k(w)|^2 \le (e/k)^k\|w\|_2^{2k}$, and Jensen on $\|w\|_2^2 \stackrel{d}{=} \sum \lambda_i E_i$ ($E_i \sim \mathrm{Exp}(1)$) gives $\EE[\|w\|_2^{2k}] \le k!(\tr H)^k$.
+(3) $\ln c_{n,k} = \sum_{j=0}^{k-1} (-\ln(1-j/n)) \le n\int_0^{k/n}(-\ln(1-t))\,dt \le k$; evaluating $\Phi((1-r)J_n + rI_n) < (1-r)^n \exp(\frac{nr}{1-r})$ at $r = \frac{1}{2}\sqrt{k/n} \in (0,\frac{1}{2}]$ yields the $I_n-J_n$ bound.
+(4) Apply Cauchy--Schwarz to (1) with (2)--(3) for the Frobenius bound, and apply Wick + Cauchy--Schwarz to the SVD factorization $X = (U\Sigma^{1/2})(V\Sigma^{1/2})^T$ for the Schatten-$1$ bound.
+\end{proof}
+
+\begin{theorem}[All-$n$ Quantitative $J_n$-Neighborhoods]\label{thm:neighborhood}
+Let $n \ge 4$ and $A = J_n + X \in \Omega_n$ with $\rho := \|X\|_F > 0$.
+\begin{enumerate}
+  \item \textbf{(Unconditional Frobenius ball)} If $\rho \le \frac{1}{10}n^{-5/12}$, then $\Phi(A)^2 - \Phi(AA^T) > \frac{1}{4}\rho^2 > 0$.
+  \item \textbf{(Dimension-independent Schatten-$1$ and low-rank ball)} If $\rho \le \frac{1}{20}$ and $\|X\|_{S_1} \le \frac{1}{10}\rho^{2/5}$, then $\Phi(A)^2 - \Phi(AA^T) > \frac{1}{2}\rho^2 > 0$. In particular, whenever $\rank(A) \le r+1$ ($r \ge 1$) and $0 < \|A-J_n\|_F \le \frac{1}{50}r^{-5/6}$, $\mathcal{G}_n(A)$ holds strictly independently of $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using $e < \frac{68}{25}$, $c_{n,2} \le \frac{4}{3}$, $c_{n,3} \le \frac{8}{3}$, $c_{n,4} \le \frac{32}{3}$, and geometric summation of Lemma~\ref{lem:tail-bounds}(2) for $Y = XX^T$ ($\rho \le \frac{1}{17}$), $(\Phi(AA^T)-1)/\rho^2 \le \frac{2}{3}\rho^2 + 6(\frac{68}{25})^4\rho^4$. For (1), $\rho \le \frac{1}{10}n^{-5/12} < \frac{1}{17}$ and $q := 2n^{1/4}\rho \le \frac{1}{5}$ bound $\sum_{k=5}^n c_{n,k}|T_k(X)| \le \frac{68}{625}\rho^2$, yielding $(\Phi(A)-1)/\rho^2 > \frac{751889}{3251250} > 0$ and $(\Phi(A)^2-\Phi(AA^T))/\rho^2 > 0.456 > \frac{1}{4}$. For (2), $s_1 := \|X\|_{S_1} < \frac{1}{30}$ bounds $\sum_{k=5}^n c_{n,k}|T_k(X)| \le \frac{15}{4}(\frac{68}{25})^6 10^{-5}\rho^2$, yielding $(\Phi(A)^2-\Phi(AA^T))/\rho^2 > 0.708 > \frac{1}{2}$; if $\rank(A) \le r+1$, then $\rank(X) \le r$, so $\|X\|_{S_1} \le \sqrt{r}\rho < \frac{1}{10}\rho^{2/5}$ whenever $\rho \le \frac{1}{50}r^{-5/6}$.
+\end{proof}
+
+\section{1D Truncated-Gaussian Mother Inequality and Open Inductive Frontier}\label{sec:gaussian}
+
+By Theorem~\ref{thm:struct}(3), $\mathcal{G}_n(A)$ reads $\EE_w[(q_C/q_{\one})^2] \le 1$ under the multinomial measure $w$. Its continuous $1$D limit for convex log-densities $\phi(x) = mx$ on a half-line $I = [L,\infty)$ holds unconditionally.
+
+\begin{theorem}[Continuous $1$D Truncated-Gaussian Mother Inequality]\label{thm:gaussian}
+Let $\varphi(x) = (2\pi)^{-1/2}e^{-x^2/2}$, $\Phi(x) = \int_{-\infty}^x \varphi(t)\,dt$, and $\lambda(x) = \varphi(x)/\Phi(x)$. Then $\lambda''(x) > 0$ for every $x \in \RR$. Consequently, whenever $m > 0$ and $L \in \RR$ satisfy $\int_L^\infty x e^{-mx}\varphi(x)\,dx = 0$,
+\[
+  \int_L^\infty e^{-2mx}\varphi(x)\,dx \;<\; \int_L^\infty \varphi(x)\,dx \;<\; 1.
+\]
+\end{theorem}
+
+\begin{proof}
+Integrating $I_k(x) := \int_{-\infty}^x (x-t)^k \varphi(t)\,dt$ by parts ($k=0,1,2,3$) gives $I_1 = \Phi(x+\lambda)$, $I_2 = \Phi(x^2+1+x\lambda)$, $I_3 = \Phi(x^3+3x+(x^2+2)\lambda)$. Strict Cauchy--Schwarz $I_1 I_3 > I_2^2$ expands identically to $2\lambda^2 + 3x\lambda + x^2 - 1 > 0$, whence $\lambda''(x) = \lambda(2\lambda^2+3x\lambda+x^2-1) > 0$. The log-Laplace transform $\Lambda(s) := \ln\int_L^\infty e^{-smx}\varphi(x)\,dx = \frac{1}{2}s^2m^2 + \ln\Phi(-L-sm)$ satisfies $\Lambda'''(s) = -m^3\lambda''(-L-sm) < 0$ and $\Lambda'(1) = 0$. Strict concavity of $\Lambda'$ gives $\Lambda'(1+t)+\Lambda'(1-t) < 2\Lambda'(1) = 0$ for all $t > 0$, so $\Lambda(2)-\Lambda(0) = \int_0^1 (\Lambda'(1+t)+\Lambda'(1-t))\,dt < 0$.
+\end{proof}
+
+We also record the clean open inductive reduction for general $n \ge 5$:
+
+\begin{conjecture}[\texttt{BAL-AVG}: $1$-Step Balanced Lorentzian Induction]\label{conj:balavg}
+For every $n \ge 2$ and every balanced Lorentzian polynomial $P \in L_n^n$ ($\nabla P(\one) = \one$), let $Q_j := \partial_j P|_{x_j=0} \in L_{n-1}^{n-1}$ and let $\widehat Q_j \in L_{n-1}^{n-1}$ be its unique determinant-$1$ capacity-balanced limit ($\nabla\widehat Q_j(\one) = \CapOp(Q_j)\one$). Then
+\[
+  \frac{1}{n}\sum_{j=1}^n d_{n-1}\|\widehat Q_j\|_{\BF}^2 \;\ge\; d_n \|P\|_{\BF}^2.
+\]
+\end{conjecture}
+
+\begin{proposition}[Conditional All-$n$ Implication]\label{prop:balavg}
+If Conjecture~\ref{conj:balavg} holds for all $2 \le m \le n$, then every balanced $P \in L_n^n$ satisfies $([x_1\cdots x_n]P)^2 \ge d_n\|P\|_{\BF}^2$, and hence both $\mathcal{G}_n(A)$ and Gyires's Conjecture~20 hold for all $A \in \Omega_n$.
+\end{proposition}
+
+\begin{proof}
+Base case $n=1$ is $P(x_1)=x_1$. For the inductive step, if $\CapOp(Q_j) > 0$, applying the inductive hypothesis to the balanced polynomial $\widehat Q_j/\CapOp(Q_j)$ and using $[x_{-j}]\widehat Q_j = [x_1\cdots x_n]P$ gives $([x_1\cdots x_n]P)^2 \ge d_{n-1}\|\widehat Q_j\|_{\BF}^2$ (trivial if $\CapOp(Q_j)=0$). Averaging over $j=1,\dots,n$ and applying Conjecture~\ref{conj:balavg} closes the induction; specializing to $P_A(x) = \prod_i (Ax)_i$ yields $\mathcal{G}_n(A)$.
+\end{proof}
+
+\section{Lean~4.33.1 Formalization and Reproducibility}\label{sec:lean}
+
+Theorems~\ref{thm:n4}, \ref{thm:struct}, \ref{thm:psd}, \ref{thm:sym-lor}, \ref{thm:n3}, \ref{thm:neighborhood}, and~\ref{thm:gaussian} are formalized end-to-end in Lean~4.33.1 + Mathlib in \nolinkurl{formal/Conjectures/GyiresConjecture20/} ($16$ modules, $13{,}761$ LOC, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms). All $45/45$ audited headline theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (with \texttt{Order4.rootCertTree\_ok} depending solely on \texttt{[propext]}). All standalone zero-floating-point verifiers (\nolinkurl{verify_alln.py}, \nolinkurl{verify_all_n4.py}, \nolinkurl{certify_4d_exact.cpp}, \nolinkurl{emit_lean_trees.cpp}) and Lean~4 source files are archived at \url{https://github.com/coracle-us/conjectures} (release \texttt{v0.3.0}).
+
+\noindent\textbf{Methodology Note.} Proof discovery, Q20/Q30 interval certification, and Lean~4 formalization were conducted using an error-corrected multi-agent AI research workflow inspired by Loader, Oppenheim, and Osborne~\cite{loader2026}, with independent adversarial referee audits and complete Lean~4 kernel verification.
+
+\begin{thebibliography}{10}
+
+\bibitem{brandenhuh2020}
+P.~Br\"and\'en and J.~Huh,
+\emph{Lorentzian polynomials},
+Ann.\ of Math.\ (2) \textbf{192} (2020), no.~3, 821--891.
+
+\bibitem{chang1990}
+D.~K. Chang,
+\emph{On a conjecture of Gyires},
+Linear Multilinear Algebra \textbf{26} (1990), no.~3, 207--213.
+
+\bibitem{egorychev1981}
+G.~P. Egorychev,
+\emph{The solution of van der Waerden's problem for permanents},
+Adv.\ Math.\ \textbf{42} (1981), no.~3, 299--305.
+
+\bibitem{falikman1981}
+D.~I. Falikman,
+\emph{Proof of the van der Waerden conjecture regarding the permanent of a doubly stochastic matrix},
+Mat.\ Zametki \textbf{29} (1981), no.~6, 931--938.
+
+\bibitem{gyires1978}
+B.~Gyires,
+\emph{On permanent identities},
+in Combinatorics (Proc.\ Fifth Hungarian Colloq., Keszthely, 1976), Vol.~I, Colloq.\ Math.\ Soc.\ J\'anos Bolyai \textbf{18}, North-Holland, 1978, pp.~477--490.
+
+\bibitem{lavi2026minc}
+Y.~Lavi,
+\emph{Minc's list of open problems on permanents --- Conjecture~20 (Gyires's ratio inequality)},
+online status tracker, \url{https://yair-lavi.com/mincs-list/}.
+
+\bibitem{loader2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{minc1978}
+H.~Minc,
+\emph{Permanents},
+Encyclopedia of Mathematics and its Applications, Vol.~6, Addison-Wesley, Reading, MA, 1978.
+
+\bibitem{minc1983}
+H.~Minc,
+\emph{Theory of permanents 1978--1981},
+Linear Multilinear Algebra \textbf{12} (1983), no.~4, 227--263.
+
+\bibitem{minc1987}
+H.~Minc,
+\emph{Theory of permanents 1982--1985},
+Linear Multilinear Algebra \textbf{21} (1987), no.~2, 109--148.
+
+\end{thebibliography}
+
+\end{document}

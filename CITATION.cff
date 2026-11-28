@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "If you use these proofs, Lean 4 formalizations, or verification artifacts, please cite this repository and the primary publications of the original conjectures."
 title: "Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra: Verified Proofs, Counterexamples, and Lean 4 Formalizations"
 type: software
-version: "0.2.0"
+version: "0.3.0"
 doi: "10.5281/zenodo.24591428"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24591428"
-    description: "Zenodo software & Lean 4 + Mathlib archive (v0.2.0)"
+    description: "Zenodo software & Lean 4 + Mathlib archive (concept / v0.2.0)"
   - type: doi
     value: "10.5281/zenodo.24575056"
     description: "Zenodo software archive (v0.1.0)"
@@ -23,7 +23,13 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24596030"
     description: "Preprint 4: Smaller, Bipartite, and Lean 4-Verified Counterexamples to the Levit-Mandrescu Conjectures for Very Well-Covered Graphs"
-date-released: "2026-11-27"
+  - type: doi
+    value: "10.5281/zenodo.24633502"
+    description: "Preprint 5: Lieb's Permanental Dominance Conjecture for All Subgroups of S_6"
+  - type: doi
+    value: "10.5281/zenodo.24633504"
+    description: "Preprint 6: Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-n Theorems"
+date-released: "2026-11-28"
 license: MIT
 repository-code: "https://github.com/coracle-us/conjectures"
 url: "https://github.com/coracle-us/conjectures"
@@ -34,36 +40,43 @@ authors:
     email: "jon.mcbee@gmail.com"
     orcid: "https://orcid.org/0009-0000-7524-4470"
 abstract: >-
-  A collection of four independently verified mathematical results with
+  A collection of six independently verified mathematical results with
   standalone LaTeX preprints, complete Lean 4.33.1 + Mathlib formalizations
-  (formal/, 33 track modules, 56,562 LOC, zero sorry/axiom/native_decide,
-  46/46 headline theorems verified strictly on [propext, Classical.choice,
-  Quot.sound]), and zero-floating-point exact rational/integer verification
-  artifacts: (1) proof of Chollet's permanent conjecture for all complex
-  Hermitian PSD matrices through order n = 10 (advancing n <= 6 by four
-  orders; all 480/480 real-interval Bernstein certificates + analytic bridge
-  formalized in Lean 4 + Mathlib); (2) complete resolution of Lieb's general
-  subgroup permanental dominance conjecture in order 5 (all 156 subgroups and
-  78 irreducible characters across the 19 subgroup conjugacy classes of S_5,
-  formalized unconditionally in Lean 4 + Mathlib including a self-contained
-  zero-external-axiom proof of Zeng's A_4(omega, omega_bar)); (3) disproof of
-  unimodality of order-complex h-polynomials of geometric lattices for every
-  rank r >= 10 and exact global rank-10 window q in [27..73] across the
-  Gabidulin absorption families, with companion low-rank unimodality barriers,
-  rank-4 strict log-concavity, and Whittle q-lift zeta identity formalized on
-  Mathlib Matroid; and (4) smaller, connected bipartite, and Lean 4 + Mathlib
-  verified counterexamples to the Levit-Mandrescu very well-covered
-  unimodality and log-concavity conjectures (crediting Lucas Baker's July 2026
-  4,074-vertex corona disproof), together with full Favaron & Universal VWC
-  equivalences, Ferrers Lemma 4.1, unconditional strict L-modality for all
-  L >= 1, trimodal witness alpha = 7602, and alpha <= 7 strict-LC exhaustion.
+  (formal/, 85 track modules + unified root Conjectures.lean, 105,667 track
+  LOC / 105,698 total LOC, zero sorry/axiom/native_decide, 146/146 headline
+  theorems verified strictly on [propext, Classical.choice, Quot.sound]), and
+  zero-floating-point exact rational/integer verification artifacts:
+  (1) Chollet's permanent conjecture for all complex Hermitian PSD matrices
+  through order n = 10; (2) complete resolution of Lieb's general subgroup
+  permanental dominance conjecture in order 5 (all 156 subgroups, 78 irreps);
+  (3) disproof of unimodality of order-complex h-polynomials of geometric
+  lattices for every rank r >= 10 with companion low-rank barriers, rank-4
+  strict log-concavity, and Whittle q-lift zeta identity; (4) smaller,
+  connected bipartite, and Lean 4-verified counterexamples to the
+  Levit-Mandrescu VWC conjectures (crediting Lucas Baker's July 2026 corona
+  disproof) plus Favaron/Universal VWC theorems, strict L-modality, and
+  alpha <= 7 exhaustion; (5) complete resolution of Lieb's general subgroup
+  permanental dominance conjecture in order 6 (all 1,455 subgroups, 56
+  conjugacy classes, 317 irreps, crediting Daniel Tubbenhauer arXiv:2611.22058
+  for prior priority on Core #2 Marcus m=3, k=2, alongside new elementary
+  Core #1 and Multilinear Mixed-Degree WB-Schur certificates for Cores #3-#4
+  PGL(2,5)); and (6) complete exact resolution of Gyires's Permanent Ratio
+  Conjecture (Minc Conjecture 20) and its stronger single-term form on all of
+  Omega_4 (with an 829x compressed 4,726-leaf Q20 kernel tree) plus all-n
+  structural equivalences, PSD and S_n-symmetric Lorentzian families, exact
+  n = 3, explicit all-n J_n-neighborhoods (Frobenius radius (1/10) n^{-5/12}
+  and dimension-independent Schatten-1/low-rank balls), and the continuous 1D
+  truncated-Gaussian mother inequality.
 keywords:
   - combinatorics
   - multilinear algebra
   - permanent
   - Chollet conjecture
   - Lieb permanental dominance conjecture
+  - Gyires conjecture
+  - Minc Conjecture 20
   - immanants
+  - Lorentzian polynomials
   - matroids
   - geometric lattices
   - chain polynomials
@@ -71,6 +84,7 @@ keywords:
   - independence polynomials
   - very well-covered graphs
   - Lean 4
+  - Mathlib
   - computer-assisted proof
 references:
   - type: article

@@ -1,8 +1,8 @@
 # Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24591428.svg)](https://doi.org/10.5281/zenodo.24591428) [![Release](https://img.shields.io/github/v/release/coracle-us/conjectures)](https://github.com/coracle-us/conjectures/releases/tag/v0.2.0) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24591428.svg)](https://doi.org/10.5281/zenodo.24591428) [![Release](https://img.shields.io/github/v/release/coracle-us/conjectures)](https://github.com/coracle-us/conjectures/releases/tag/v0.3.0) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 4.33.1 + Mathlib kernel-verified formalizations for all four papers (56,562 LOC, 0 `sorry`, 0 `native_decide`), and zero-floating-point verification artifacts in multilinear algebra, matroid theory, and graph theory.
+Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 4.33.1 + Mathlib kernel-verified formalizations for all six papers (85 track modules + unified root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, 146/146 headline theorems strictly `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`), and zero-floating-point verification artifacts in multilinear algebra, matroid theory, and graph theory.
 
 [Lean 4 + Mathlib Formalizations](formal/) · [Full Catalogue & Scope Notes](CONTENTS.md) · [Standalone Preprints](preprints/) · [Literature Provenance](sources/PROVENANCE.md) · [Citation Metadata](CITATION.cff) · [License](LICENSE)
 
@@ -10,18 +10,20 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 ---
 
-## Verified Results Scoreboard (`v0.2.0` — All 4 Papers Formalized in Lean 4 + Mathlib)
+## Verified Results Scoreboard (`v0.3.0` — All 6 Papers Formalized in Lean 4 + Mathlib)
 
 | # | Result | Exact Scope | Lean 4.33.1 + Mathlib | Primary Artifact & One-Command Verifier |
 |---:|:---|:---|:---:|:---|
 | **1** | [**Chollet's Permanent Conjecture Through Order $n = 10$**](results/chollet-permanent-through-10/) | **Frontier Advance ($1 \le n \le 10$)** *(all complex Hermitian PSD matrices $1 \le n \le 10$, advancing Li–Zhao–Luo Aug 2026 $n \le 6$ by four orders; $n \ge 11$ remains open)* | ✅ | [`formal/Conjectures/CholletOrder10/Main.lean`](formal/Conjectures/CholletOrder10/Main.lean) *(12 modules, 22,335 LOC; 480/480 real-interval certs + full analytic bridge)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24596018) · [Preprint PDF](preprints/01-chollet-permanent-through-10/mcbee-2026-chollet-order-10.pdf) · [`PROOF.md`](results/chollet-permanent-through-10/PROOF.md) · `python3 prove_chollet_through_10.py` (~6s) |
-| **2** | [**Lieb's Permanental Dominance Conjecture in Order Five**](results/lieb-permanental-dominance-order-5/) | **Full Resolution (Order 5)** *(all 156 subgroups / 19 subgroup conjugacy classes / 78 irreducible characters across the 19 subgroup conjugacy classes of $S_5$ for complex Hermitian PSD matrices, resolving all 16 transitive proper-subgroup characters outside prior $S_n$ immanants; Lean formalization proves all 78/78 characters from scratch including Zeng's $A_4(\omega, \bar\omega)$; $n \ge 6$ remains open)* | ✅ | [`formal/Conjectures/LiebOrder5/Main.lean`](formal/Conjectures/LiebOrder5/Main.lean) *(8 modules, 13,670 LOC; all 156 subgroups & 78 irreps, zero external axioms)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24596022) · [Preprint PDF](preprints/02-lieb-permanental-dominance-order-5/mcbee-2026-lieb-order-5.pdf) · [`PROOF.md`](results/lieb-permanental-dominance-order-5/PROOF.md) · `python3 verify_order5_lieb.py` (~58s) |
+| **2** | [**Lieb's Permanental Dominance Conjecture in Order Five**](results/lieb-permanental-dominance-order-5/) | **Full Resolution (Order 5)** *(all 156 subgroups / 19 conjugacy classes / 78 irreducible characters of $S_5$ for complex Hermitian PSD matrices, resolving all 16 transitive proper-subgroup characters outside prior $S_n$ immanants; Lean formalization proves all 78/78 characters from scratch including Zeng's $A_4(\omega, \bar\omega)$)* | ✅ | [`formal/Conjectures/LiebOrder5/Main.lean`](formal/Conjectures/LiebOrder5/Main.lean) *(8 modules, 13,670 LOC; all 156 subgroups & 78 irreps, zero external axioms)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24596022) · [Preprint PDF](preprints/02-lieb-permanental-dominance-order-5/mcbee-2026-lieb-order-5.pdf) · [`PROOF.md`](results/lieb-permanental-dominance-order-5/PROOF.md) · `python3 verify_order5_lieb.py` (~58s) |
 | **3** | [**Order-Complex $h$-Polynomials of Geometric Lattices**](results/matroid-order-complex-h-unimodality/) | **Disproof (Order-Complex $h$-Poly Unimodality)** *(strict non-unimodality of $h_L(t)$ for every rank $r \ge 10$ on genuine Mathlib `Matroid`s and exact global rank-10 window $q \in [27..73]$ across $\{\mathcal{G}_{r,q}, \mathcal{A}_{r,q}\}$, with smallest complete-family witness $\mathcal{A}_{10,27}$; universal chain-poly barriers $c_{\bar L}$ $r \le 6$, $c_L$ $r \le 8$; strict LC of rank-4 chain polynomials under Melchior/constant-line-size; Whittle $q$-lift zeta identity)* | ✅ | [`formal/Conjectures/GeometricLatticeHPoly/Main.lean`](formal/Conjectures/GeometricLatticeHPoly/Main.lean) *(7 modules, 12,016 LOC; Theorems A–D on Mathlib `Matroid`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24596028) · [Preprint PDF](preprints/03-matroid-order-complex-h-unimodality/mcbee-2026-geometric-lattice-h-poly.pdf) · [`PROOF.md`](results/matroid-order-complex-h-unimodality/PROOF.md) · `python3 -W error verify_all.py` (~20s) |
 | **4** | [**Smaller, Bipartite, and Lean 4-Verified VWC Counterexamples**](results/levit-mandrescu-vwc/) | **Smaller, Bipartite & Lean 4-Verified Counterexamples** *(following **Lucas Baker's July 2026** 4,074-vertex corona disproof, provides connected bipartite VWC witnesses at $\alpha = 694$ LC / $\alpha = 704$ uni, smaller coronas at $\alpha = 1{,}721$ LC / $\alpha = 1{,}973$ uni, Baker's $\alpha = 2{,}037$, full Favaron & Universal VWC equivalences, Ferrers Lemma 4.1, unconditional strict $L$-modality $\forall L \ge 1$ + trimodal witness $\alpha = 7{,}602$, and $\alpha \le 7$ strict-LC exhaustion)* | ✅ | [`formal/Conjectures/VWC/Main.lean`](formal/Conjectures/VWC/Main.lean) *(6 modules, 8,541 LOC; all disproofs + Favaron + Universal + strict $L$-modality on Mathlib `SimpleGraph`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24596030) · [Preprint PDF](preprints/04-levit-mandrescu-vwc/mcbee-2026-vwc-counterexamples.pdf) · [`PROOF.md`](results/levit-mandrescu-vwc/PROOF.md) · `python3 verify_counterexamples.py` (~65s) |
+| **5** | [**Lieb's Permanental Dominance Conjecture in Order Six**](results/lieb-permanental-dominance-order-6/) | **Full Resolution (Order 6)** *(all 1,455 subgroups / 56 conjugacy classes / 317 irreducible characters of $S_6$ on all $6 \times 6$ complex Hermitian PSD matrices: all 40 intransitive classes incl. 11 subdirect classes, 23 deg-6 WB-SOS masters + 5 elementary masters, new elementary CORE #1 $C_3 \wr C_2(\omega,+1)$, **CORE #2 $C_2 \wr S_3(\mathbf{1})$ prior-proved by Daniel Tubbenhauer `arXiv:2611.22058`** with independent 51-term WB-Schur cert, and new 23-block Multilinear Mixed-Degree WB-Schur certs for CORES #3–#4 $\operatorname{PGL}(2,5)$; $n \ge 7$ remains open)* | ✅ | [`formal/Conjectures/LiebOrder6/Main.lean`](formal/Conjectures/LiebOrder6/Main.lean) *(36 modules, 35,344 LOC; all 1,455 subgroups & 317 irreps, 55/55 audited theorems, pure kernel `decide +kernel`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24633502) · [Preprint PDF](preprints/05-lieb-permanental-dominance-order-6/mcbee-2026-lieb-order-6.pdf) · [`PROOF.md`](results/lieb-permanental-dominance-order-6/PROOF.md) · `python3 verify_lieb6_hard.py` (~9s) |
+| **6** | [**Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Order 4 & All-$n$**](results/gyires-conjecture-20/) | **Full Resolution at Order 4 + All-$n$ Neighborhoods & Families** *(proves stronger single-term $32\operatorname{per}(A)^2 \ge 3\operatorname{per}(AA^T)$ and Gyires Conj. 20 on **all** of $\Omega_4$ with equality iff $A = J_4$, advancing beyond Chang 1990 $n \le 3$ and Lavi 2026 $\partial\Omega_4$; plus all-$n$ structural equivalences & VdW depth barrier, all-$n$ perm-equiv PSD, all-$n$ $S_n$-symmetric Lorentzian & uniform-plus-identity incl. negative $\beta$, zero-computer $n=3$, explicit all-$n$ Frobenius $\|A-J_n\|_F \le \frac{1}{10}n^{-5/12}$ & Schatten-1 / low-rank balls, and 1D truncated-Gaussian mother inequality; unrestricted interior $n \ge 5$ remains open)* | ✅ | [`formal/Conjectures/GyiresConjecture20/Main.lean`](formal/Conjectures/GyiresConjecture20/Main.lean) *(16 modules, 13,761 LOC; 45/45 audited theorems; 829× Q20 compressed 4,726-leaf kernel tree `[propext]`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24633504) · [Preprint PDF](preprints/06-gyires-conjecture-20/mcbee-2026-gyires-conjecture-20.pdf) · [`PROOF.md`](results/gyires-conjecture-20/PROOF.md) · `python3 verify_alln.py && python3 verify_all_n4.py` (~15s) |
 
 ### Verification Status Legend
 
-- ✅ **Fully formalized in Lean 4.33.1 + Mathlib v4.33.1 (`formal/`):** All four papers build together under `cd formal && lake build Conjectures` (**33 track modules + root `Conjectures.lean`, 56,562 LOC, 0 errors, 0 warnings, 0 escape tokens**). Running `lake env lean audit_all_axioms.lean` verifies that all **46 / 46** headline theorems depend **strictly on `[propext, Classical.choice, Quot.sound]`**. Every track passed an independent adversarial Definition Fidelity & soundness audit against Mathlib v4.33.1 source (see [`formal/README.md`](formal/README.md) for exact scope boundaries — e.g., `theorem_A_projective_G` is on the closed-form evaluator `evalG_h`, `theorem_C_rank4_melchior` takes Melchior's inequality as explicit hypothesis, and VWC $\alpha \le 7$ exhaustive strict-LC search remains verified by exact C++20 `__int128`).
+- ✅ **Fully formalized in Lean 4.33.1 + Mathlib v4.33.1 (`formal/`):** All six papers build together under `cd formal && lake build Conjectures` (**85 track modules + root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, 0 errors, 0 warnings, 0 escape tokens**). Running `lake env lean audit_all_axioms.lean` verifies that all **146 / 146** headline theorems depend **strictly on `[propext, Classical.choice, Quot.sound]`** (with `GyiresConjecture20.Order4.rootCertTree_ok` depending solely on `[propext]`). Every track passed an independent adversarial Definition Fidelity & soundness audit against Mathlib v4.33.1 source (see [`formal/README.md`](formal/README.md) for exact scope boundaries).
 - Lightweight zero-Mathlib Lean 4.27.0 companions ([`VWCDisproof.lean`](results/levit-mandrescu-vwc/VWCDisproof.lean) and [`CholletCertificates.lean`](results/chollet-permanent-through-10/CholletCertificates.lean)) are preserved unchanged inside `results/`.
 
 ---
@@ -33,13 +35,13 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 - **Python 3.10+** (standard library only; 3.10+ is required for `int.bit_count()`).
 - **C++20 compiler with `__int128` support** (e.g., Clang or GCC on 64-bit platforms).
 
-### Unified Lean 4 + Mathlib Verification (All 4 Papers)
+### Unified Lean 4 + Mathlib Verification (All 6 Papers)
 
 ```bash
 cd formal
 lake exe cache get                     # download prebuilt Mathlib v4.33.1 oleans
-lake build Conjectures                 # compile all 34 Lean modules across all 4 papers
-lake env lean audit_all_axioms.lean    # confirm [propext, Classical.choice, Quot.sound] on 46/46 headline theorems
+lake build Conjectures                 # compile all 86 Lean modules across all 6 papers
+lake env lean audit_all_axioms.lean    # confirm [propext, Classical.choice, Quot.sound] on 146/146 headline theorems
 ```
 
 ### Independent Exact Python / C++ / Zero-Mathlib Verifiers
@@ -61,6 +63,14 @@ lake env lean audit_all_axioms.lean    # confirm [propext, Classical.choice, Quo
 (cd results/levit-mandrescu-vwc && elan run leanprover/lean4:v4.27.0 lean VWCDisproof.lean)                   # ~19s (zero-Mathlib v4.27.0 companion)
 (cd results/levit-mandrescu-vwc && python3 verify_counterexamples.py)                                         # ~65s (exact int)
 (cd results/levit-mandrescu-vwc && c++ -O3 -std=c++20 -pthread exhaust_certify_m2_to_m7.cpp -o exhaust_m7 && ./exhaust_m7) # ~13s (exact __int128)
+
+# 5. Lieb's Permanental Dominance Conjecture in Order 6
+(cd results/lieb-permanental-dominance-order-6 && python3 verify_lieb6_hard.py)                               # ~9s  (exact Q, Q(i,omega), Z Gershgorin PD)
+(cd results/lieb-permanental-dominance-order-6 && python3 verify_core2_exact.py)                              # ~4s  (independent CORE #2 cert + Hilbert cross-check)
+
+# 6. Gyires's Permanent Ratio Conjecture (Minc Conjecture 20: Order 4 & All-n)
+(cd results/gyires-conjecture-20 && python3 verify_alln.py)                                                   # ~2s  (exact Q identities, Bernstein, constant chains)
+(cd results/gyires-conjecture-20 && python3 verify_all_n4.py)                                                 # ~13s (exact Q + C++20 __int128 Q30 4D certifier)
 ```
 
 ### Optional Empirical Diagnostic (Separate from Exact Proofs)
@@ -80,11 +90,11 @@ This collection was produced using an error-corrected, AI-assisted mathematical 
 
 Every result included under `results/` passed five independent pre-release gates:
 
-1. **Zero-Floating-Point Exact Certification:** Every finite case, polynomial positivity bound, Sylvester minor, Walled-Brauer SOS identity, Sturm root count, and counterexample polynomial coefficient is certified in exact arbitrary-precision integer, rational (`fractions.Fraction`), or algebraic number field ($\mathbb{Q}(i), \mathbb{Q}(\sqrt{5}), \mathbb{Q}(\zeta_5)$) arithmetic — never floating-point tolerances.
+1. **Zero-Floating-Point Exact Certification:** Every finite case, polynomial positivity bound, Sylvester minor, Walled-Brauer SOS identity, Schur-complement Gershgorin witness, outward-rounded fixed-point branch-and-bound leaf, Sturm root count, and counterexample polynomial coefficient is certified in exact arbitrary-precision integer, rational (`fractions.Fraction`), or algebraic number field ($\mathbb{Q}(i), \mathbb{Q}(\sqrt{5}), \mathbb{Q}(\omega), \mathbb{Q}(\zeta_5)$) arithmetic — never floating-point tolerances.
 2. **Independent Zero-Code-Reuse Adversarial Refereeing:** Separate referee agents re-derived analytical steps line-by-line and independently re-implemented computational checks from scratch without reusing the author's code.
-3. **Lean 4.33.1 + Mathlib Kernel & Definition Fidelity Audits:** All four papers are formalized end-to-end in [`formal/`](formal/) (33 track modules + root `Conjectures.lean`, 56,562 LOC, `lake build Conjectures` exit 0, 0 errors, 0 warnings, 0 escape tokens: `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `native_decide`, `partial`, `Lean.trustCompiler`, `Lean.ofReduceBool`), with all 46 headline theorems verified via `#print axioms` (`audit_all_axioms.lean`) to depend strictly on `[propext, Classical.choice, Quot.sound]`, and adversarially audited line-by-line against Mathlib v4.33.1 source definitions. Lightweight zero-Mathlib Lean 4.27.0 companions (`VWCDisproof.lean` and `CholletCertificates.lean`) also remain verified in `results/`.
-4. **Cross-Model Blind Refereeing:** An independent cross-model blind review audited every manuscript, proof, verifier, and literature claim prior to release — catching prior-priority records (resulting in holding back an earlier split-positroid result after Luis Ferroni's November 19, 2026 full polypositroid proof `hexagon:2611.00653v1`, and explicitly crediting Lucas Baker's July 2026 VWC corona disproof) as well as tightening several technical and citation details.
-5. **Verbatim Literature Provenance:** Competing 2024–November 2026 arXiv `.tex` sources, Preprints.org releases, Hexagon Math preprints, and public priority records audited during screening are logged transparently in [`sources/PROVENANCE.md`](sources/PROVENANCE.md).
+3. **Lean 4.33.1 + Mathlib Kernel & Definition Fidelity Audits:** All six papers are formalized end-to-end in [`formal/`](formal/) (85 track modules + root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, `lake build Conjectures` exit 0, 0 errors, 0 warnings, 0 escape tokens: `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `native_decide`, `partial`, `Lean.trustCompiler`, `Lean.ofReduceBool`), with all 146 headline theorems verified via `#print axioms` (`audit_all_axioms.lean`) to depend strictly on `[propext, Classical.choice, Quot.sound]`, and adversarially audited line-by-line against Mathlib v4.33.1 source definitions.
+4. **Priority & Scope Discipline:** Pre-release literature screening audited arXiv, Hexagon Math, Preprints.org, and public trackers — holding back an earlier split-positroid result after Luis Ferroni's full polypositroid proof (`hexagon:2611.00653v1`), crediting Lucas Baker's July 2026 VWC corona disproof, crediting Daniel Tubbenhauer (`arXiv:2611.22058`) for prior priority on Lieb Order 6 Core #2 (Marcus $m=3, k=2$), and crediting D. K. Chang (1990) and Yair Lavi (2026) on Gyires Conjecture 20.
+5. **Verbatim Literature Provenance:** Audited 2024–November 2026 arXiv sources, Preprints.org releases, Hexagon Math preprints, and public priority records are logged transparently in [`sources/PROVENANCE.md`](sources/PROVENANCE.md).
 
 Unsolved exploratory probes and superseded drafts are deliberately excluded from `results/`.
 
@@ -99,25 +109,31 @@ Unsolved exploratory probes and superseded drafts are deliberately excluded from
 ├── LICENSE                   # MIT License (Copyright (c) 2026 Jon McBee)
 ├── CITATION.cff              # Machine-readable GitHub citation metadata
 ├── .zenodo.json              # Zenodo DOI release metadata
-├── formal/                   # Unified Lean 4.33.1 + Mathlib formalizations (all 4 papers, 56,562 LOC)
-│   ├── Conjectures.lean      # Root entrypoint importing all 4 tracks
-│   ├── audit_all_axioms.lean # #print axioms verification for all 46 headline theorems
+├── formal/                   # Unified Lean 4.33.1 + Mathlib formalizations (all 6 papers, 105,667 track LOC)
+│   ├── Conjectures.lean      # Root entrypoint importing all 6 tracks
+│   ├── audit_all_axioms.lean # #print axioms verification for all 146 headline theorems
 │   ├── Conjectures/
-│   │   ├── CholletOrder10/   # 12 modules, 22,335 LOC
-│   │   ├── LiebOrder5/       # 8 modules, 13,670 LOC
+│   │   ├── CholletOrder10/        # 12 modules, 22,335 LOC
+│   │   ├── LiebOrder5/            # 8 modules, 13,670 LOC
 │   │   ├── GeometricLatticeHPoly/ # 7 modules, 12,016 LOC
-│   │   └── VWC/              # 6 modules, 8,541 LOC
+│   │   ├── VWC/                   # 6 modules, 8,541 LOC
+│   │   ├── LiebOrder6/            # 36 modules, 35,344 LOC
+│   │   └── GyiresConjecture20/    # 16 modules, 13,761 LOC
 │   └── README.md             # Build instructions, theorem index, and honest scope notes
-├── results/                  # 4 self-contained, independently verified result packages
+├── results/                  # 6 self-contained, independently verified result packages
 │   ├── chollet-permanent-through-10/
 │   ├── lieb-permanental-dominance-order-5/
 │   ├── matroid-order-complex-h-unimodality/
-│   └── levit-mandrescu-vwc/
-├── preprints/                # 4 standalone publication-ready LaTeX manuscripts & PDFs
+│   ├── levit-mandrescu-vwc/
+│   ├── lieb-permanental-dominance-order-6/
+│   └── gyires-conjecture-20/
+├── preprints/                # 6 standalone publication-ready LaTeX manuscripts & PDFs
 │   ├── 01-chollet-permanent-through-10/
 │   ├── 02-lieb-permanental-dominance-order-5/
 │   ├── 03-matroid-order-complex-h-unimodality/
-│   └── 04-levit-mandrescu-vwc/
+│   ├── 04-levit-mandrescu-vwc/
+│   ├── 05-lieb-permanental-dominance-order-6/
+│   └── 06-gyires-conjecture-20/
 ├── sources/
 │   └── PROVENANCE.md         # Verbatim arXiv / Hexagon Math / priority screening manifest
 ├── ooooooob-version-c/       # Computational counterexample search (arXiv:2605.23213)
@@ -143,10 +159,12 @@ Earlier commits on `main` also archive three standalone computational counterexa
 
 Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json):
 
-- **Software & Lean 4 + Mathlib Archive (`v0.2.0`):** DOI [`10.5281/zenodo.24591428`](https://doi.org/10.5281/zenodo.24591428) *(supersedes `v0.1.0` DOI [`10.5281/zenodo.24575056`](https://doi.org/10.5281/zenodo.24575056))*
+- **Software & Lean 4 + Mathlib Archive:** Concept / latest release DOI [`10.5281/zenodo.24591428`](https://doi.org/10.5281/zenodo.24591428) (`v0.2.0`, superseding `v0.1.0` DOI [`10.5281/zenodo.24575056`](https://doi.org/10.5281/zenodo.24575056); `v0.3.0` software archive linked via GitHub Release & Zenodo)
 - **Preprint 1 (Chollet Through Order 10):** DOI [`10.5281/zenodo.24596018`](https://doi.org/10.5281/zenodo.24596018)
 - **Preprint 2 (Lieb Order 5):** DOI [`10.5281/zenodo.24596022`](https://doi.org/10.5281/zenodo.24596022)
 - **Preprint 3 (Geometric-Lattice $h$-Polynomials):** DOI [`10.5281/zenodo.24596028`](https://doi.org/10.5281/zenodo.24596028)
 - **Preprint 4 (Levit–Mandrescu VWC Counterexamples):** DOI [`10.5281/zenodo.24596030`](https://doi.org/10.5281/zenodo.24596030)
+- **Preprint 5 (Lieb Order 6):** DOI [`10.5281/zenodo.24633502`](https://doi.org/10.5281/zenodo.24633502)
+- **Preprint 6 (Gyires Conjecture 20 — Order 4 & All-$n$):** DOI [`10.5281/zenodo.24633504`](https://doi.org/10.5281/zenodo.24633504)
 
 When citing an individual theorem or counterexample, please cite both the corresponding preprint DOI / software archive and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

@@ -1,6 +1,6 @@
 # Lean 4 + Mathlib Formalizations (`formal/`)
 
-Complete, zero-`sorry`, zero-`native_decide`, adversarially audited Lean 4.33.1 + Mathlib formalizations for **all four papers** in [`coracle-us/conjectures`](https://github.com/coracle-us/conjectures).
+Complete, zero-`sorry`, zero-`native_decide`, adversarially audited Lean 4.33.1 + Mathlib formalizations for **all six papers** in [`coracle-us/conjectures`](https://github.com/coracle-us/conjectures).
 
 ## Quick Verification
 
@@ -9,11 +9,11 @@ Requires `elan` (`leanprover/lean4:v4.33.1`, pinned in [`lean-toolchain`](lean-t
 ```bash
 cd formal
 lake exe cache get                     # fetch prebuilt Mathlib v4.33.1 oleans
-lake build Conjectures                 # build all 4 papers (34 files, 56,562 LOC)
-lake env lean audit_all_axioms.lean    # verify #print axioms on all 46 headline theorems
+lake build Conjectures                 # build all 6 papers (86 files, 105,667 LOC)
+lake env lean audit_all_axioms.lean    # verify #print axioms on all 146 headline theorems
 ```
 
-Every one of the **46 headline theorems** in [`audit_all_axioms.lean`](audit_all_axioms.lean) depends **strictly on the three standard Lean 4 / Mathlib axioms** `[propext, Classical.choice, Quot.sound]`, with **zero escape tokens** (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `partial`, `Lean.trustCompiler`, `Lean.ofReduceBool`) across all 56,562 lines of code and **zero `set_option` overrides** in any proof module *(only resource limits `maxRecDepth 8192` / `maxHeartbeats 2000000` in the 6 generated Bernstein certificate modules `CholletOrder10/CertsN7.lean`–`CertsN10P3.lean`)*.
+Every one of the **146 headline theorems** in [`audit_all_axioms.lean`](audit_all_axioms.lean) depends **strictly on the three standard Lean 4 / Mathlib axioms** `[propext, Classical.choice, Quot.sound]` (with `GyiresConjecture20.Order4.rootCertTree_ok` depending solely on `[propext]`), with **zero escape tokens** (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `partial`, `Lean.trustCompiler`, `Lean.ofReduceBool`) across all 105,667 lines of code. All finite computational certificates are checked inside Lean 4's pure C++ kernel (`decide` / `decide +kernel`).
 
 ---
 
@@ -25,7 +25,9 @@ Every one of the **46 headline theorems** in [`audit_all_axioms.lean`](audit_all
 | **2** | **Lieb's General Subgroup Permanental Dominance Conjecture (Order 5)** | [`Conjectures/LiebOrder5/Main.lean`](Conjectures/LiebOrder5/Main.lean) | 8 | 13,670 | `Matrix.PosSemidef`, `Matrix.permanent`, `Subgroup (Equiv.Perm (Fin 5))`, `Representation ℂ H V`, `Representation.IsIrreducible`, `Representation.character` | 10 |
 | **3** | **Order-Complex $h$-Polynomials of Geometric Lattices** | [`Conjectures/GeometricLatticeHPoly/Main.lean`](Conjectures/GeometricLatticeHPoly/Main.lean) | 7 | 12,016 | `Matroid`, `Matroid.IsFlat`, `Matroid.eRank`, `GaloisField`, `Polynomial ℕ` | 13 |
 | **4** | **Levit–Mandrescu VWC Independence Polynomials** | [`Conjectures/VWC/Main.lean`](Conjectures/VWC/Main.lean) | 6 | 8,541 | `SimpleGraph`, `SimpleGraph.IsIndepSet`, `SimpleGraph.indepNum`, `SimpleGraph.Connected`, `SimpleGraph.IsBipartite`, `Polynomial ℕ` | 17 |
-| | **Unified Root** | [`Conjectures.lean`](Conjectures.lean) | **33 (+1)** | **56,562** | All four papers imported & compiled together | **46 / 46** |
+| **5** | **Lieb's General Subgroup Permanental Dominance Conjecture (Order 6)** | [`Conjectures/LiebOrder6/Main.lean`](Conjectures/LiebOrder6/Main.lean) | 36 | 35,344 | `Matrix.PosSemidef`, `Matrix.permanent`, `Subgroup (Equiv.Perm (Fin 6))`, `Representation ℂ H V`, `Representation.IsIrreducible`, `Representation.character` | 55 |
+| **6** | **Gyires's Permanent Ratio Conjecture (Minc Conjecture 20: Order 4 & All-$n$)** | [`Conjectures/GyiresConjecture20/Main.lean`](Conjectures/GyiresConjecture20/Main.lean) | 16 | 13,761 | `Matrix.permanent`, `Matrix.PosSemidef`, `Real.exp`, `MeasureTheory.integral`, `Finset`, `Equiv.Perm` | 45 |
+| | **Unified Root** | [`Conjectures.lean`](Conjectures.lean) | **85 (+1)** | **105,667** | All six papers imported & compiled together | **146 / 146** |
 
 ---
 
@@ -51,3 +53,15 @@ Every one of the **46 headline theorems** in [`audit_all_axioms.lean`](audit_all
 ### 4. Levit–Mandrescu VWC Independence Polynomials (`Conjectures/VWC/`)
 - **Headline theorems:** `disproof_log_concavity_bip_694`, `disproof_unimodality_bip_704`, `disproof_corona_lc_1721`, `disproof_corona_uni_1973`, `baker_corona_uni_2037`, `trimodal_bip_7602`, `favaron_iff_isVeryWellCovered` (full `↔`), `universal_vwc_theorem` (full `↔`), `indepPoly_acyclic_vwc_eq_corona`, `indepPoly_ferrers_corona`, `indepPoly_ferrers_vwc`, `exists_tie_free_ferrers_t`, `strict_L_modality_bipartite` (unconditional $\forall L \ge 1$), `strict_L_modality_corona` (unconditional $\forall L \ge 1$), and existential summary theorems `exists_bipartite_vwc_not_logConcave`, `exists_bipartite_vwc_not_unimodal`, `exists_corona_not_unimodal`.
 - **Honest scope notes:** Every theorem above is proved directly on Mathlib `SimpleGraph` and `Polynomial ℕ`. The exhaustive finite check that all connected VWC graphs with $\alpha \le 7$ ($|V| \le 14$) are strictly log-concave remains verified by exact C++20 `__int128` in [`../results/levit-mandrescu-vwc/exhaust_certify_m2_to_m7.cpp`](../results/levit-mandrescu-vwc/exhaust_certify_m2_to_m7.cpp). The lightweight zero-Mathlib Lean 4.27.0 companion [`../results/levit-mandrescu-vwc/VWCDisproof.lean`](../results/levit-mandrescu-vwc/VWCDisproof.lean) is also retained.
+
+### 5. Lieb's Permanental Dominance Conjecture in Order 6 (`Conjectures/LiebOrder6/`)
+- **Headline theorems (55 audited):** `LiebOrder6.lieb_order6_all_subgroups`, `order6_all_subgroups`, `order6_intransitive_dominance`, `transitive_subgroup_S6_classify`, `transitive_subgroup_S6_classify_canon`, `char_complete_C41..C56`, `core1_dominance`, `core2_dominance`, `core3_dominance`, `core4_dominance`, and all 28 master certificate theorems (`cert_S6_det_nonneg` .. `cert_D6_mm_nonneg`).
+- **What is formalized:** Unconditional quantification over **every** `H : Subgroup (Equiv.Perm (Fin 6))` (all 1,455 subgroups across 56 conjugacy classes), **every** finite-dimensional irreducible complex `ρ : Representation ℂ H V`, and **every** $6 \times 6$ complex Hermitian PSD `A : Matrix (Fin 6) (Fin 6) ℂ`. Includes all 40 intransitive classes (`Intransitive.lean`, including all 11 subdirect-product classes), complete 16-class transitive classification (`TransitiveClassify.lean`), complete character tables (`CharTableEngine/Small/Big.lean`), all 23 degree-6 WB-SOS masters deduplicated into 333 unique terms across 18 LPT-balanced shards (`CertsS6_01..18.lean`, `FastWBSOS.lean`, `FastWBSOSGen.lean`, `OrbitsS6.lean`, pure kernel `decide +kernel`), all 5 elementary analytic masters (`CertsS6E.lean`), CORE #1 (`Core1.lean`), independent 51-term sparse WB-Schur certificate for CORE #2 (`Core2.lean`), and 23-block exact integer Gershgorin WB-Schur certificates for CORES #3–#4 (`Cores34.lean`, `SchurEngine.lean`).
+- **Honest scope & prior-priority notes:** Full prior priority for **CORE #2 (`#51 ch0`: $C_2 \wr S_3$ trivial = Marcus's block-permanent conjecture at $m=3, k=2$)** and `#53 ch0` ($m=2, k=3$) belongs to **Daniel Tubbenhauer** (`arXiv:2611.22058`, Nov 2026); `Core2.lean` provides an independent zero-external-axiom proof so `lieb_order6_all_subgroups` depends strictly on standard Lean axioms. Orders $n \ge 7$ remain open for general subgroups.
+
+### 6. Gyires's Permanent Ratio Conjecture / Minc Conjecture 20 (`Conjectures/GyiresConjecture20/`)
+- **Headline theorems (45 audited):**
+  - **Complete Order $n = 4$ (`Order4Analytic`, `Order4Outer`, `Order4Tree1..4`, `Order4TreeTop`, `Order4Complete`):** `gyires_single_term_order4` ($\forall A \in \Omega_4,\; 3\operatorname{per}(AA^T) \le 32\operatorname{per}(A)^2$ with equality $\iff A = J_4$), `gyires_conjecture20_order4` (equality $\iff A = J_4$), `Order4.order4_ball_strict` ($0 < \|A - J_4\|_F^2 \le 1/4$), `Order4.checkTree_sound`, and `Order4.rootCertTree_ok` (4,726 Q20 leaves across 27 shards verified in pure kernel `decide`, `[propext]` only).
+  - **All-$n$ Structural & Exact Families (`Structural`, `Order3`, `UniformId`, `GaussianMother`):** Cauchy–Binet & Bargmann–Fock identities, submultiplicativity equivalence, $\mathcal{G}_n \implies$ Gyires Conj. 20 & Van der Waerden depth barrier, strict block-direct-sum closure, all-$n$ permutation-equivalent PSD (`gyiresSingleTerm_of_perm_equiv_posSemidef_of_vdw`), complete zero-computer $n = 3$ (`vanDerWaerden_order3`, `permanent_contraction_order3`, `gyires_single_term_order3`, `gyires_conjecture20_order3`), Robin Hood majorization & all-$n$ uniform-plus-identity matrices (`robinHood_bargmann_fock`, `uniform_add_id_gyiresSingleTerm`, `uniform_add_id_gyiresConj20`), and 1D truncated-Gaussian mother inequality (`invMills_second_deriv_pos`, `truncated_gaussian_mother`).
+  - **All-$n$ Quantitative $J_n$-Neighborhoods (`SubmatrixPerm`, `AllNNeighborhood`):** `tail_bound_frob`, `tail_bound_frob_ge5`, `tail_bound_schatten1`, `gyires_neighborhood_frob` ($\|A - J_n\|_F \le \frac{1}{10}n^{-5/12}$), `gyires_neighborhood_frob_conj20`, `gyires_neighborhood_schatten1`, and `gyires_neighborhood_lowRank` ($\operatorname{rank}(A) \le r+1$, $\|A - J_n\|_F \le \frac{1}{50}r^{-5/6}$).
+- **Honest scope note:** Unrestricted all-$n$ Gyires Conjecture 20 on the interior of $\Omega_n$ away from $J_n$ remains open for general $n \ge 5$. `gyiresSingleTerm_of_perm_equiv_posSemidef_of_vdw` takes Van der Waerden's theorem as an explicit hypothesis for general $n$ (and is instantiated unconditionally at $n = 3$ in `gyiresSingleTerm_of_perm_equiv_posSemidef_order3`).

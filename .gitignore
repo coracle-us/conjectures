@@ -25,3 +25,5 @@ results/chollet-permanent-through-10/audit_chollet
 results/matroid-order-complex-h-unimodality/verify_gabidulin_concrete
 results/matroid-order-complex-h-unimodality/hunt_graphic_binary
 results/matroid-order-complex-h-unimodality/exhaust_graphic_r5_r8
+results/gyires-conjecture-20/certify_4d_exact
+results/gyires-conjecture-20/emit_lean_trees

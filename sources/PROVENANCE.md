@@ -1,7 +1,7 @@
 # Pre-Release Literature, Priority, and Source Provenance Manifest
 
-**Audit Cutoff Date:** November 26, 2026  
-**Purpose:** Record the exact verbatim `.tex` sources, non-arXiv preprints, and public priority announcements audited during pre-flight literature review and cross-model blind refereeing prior to staging the 4-paper `v0.1.0` release.
+**Audit Cutoff Date:** November 28, 2026 (`v0.3.0`; initial `v0.1.0`/`v0.2.0` cutoff November 26, 2026)  
+**Purpose:** Record the exact verbatim `.tex` sources, non-arXiv preprints, and public priority announcements audited during pre-flight literature review and cross-model blind refereeing across releases `v0.1.0`–`v0.3.0`.
 
 ---
 
@@ -31,6 +31,7 @@ Cross-model blind refereeing (GPT-6.2 Astra) supplemented our initial arXiv audi
 | 7 | [`arXiv:2605.22673`](https://arxiv.org/abs/2605.22673) | Luis Ferroni, Alejandro H. Morales, and Greta Panova | *Ehrhart positivity for lattice path matroids* (v2, Sep 2026) | `2605.22673/main-Lattice-path-matroids.tex` (1,153 lines, full text) | *(Held-back Paper 5)* | Audited during initial screening for split-positroid Ehrhart positivity (held back after `hexagon:2611.00653v1`). |
 | 8 | [`arXiv:2610.03122`](https://arxiv.org/abs/2610.03122) | Yao Li and Sihong Shao | *Series-parallel extensions and Ehrhart positivity* (Oct 2026) | `2610.03122/series_parallel_ehrhart.tex` (3,266 lines; Intro + §§2, 6–8 audited) | *(Held-back Paper 5)* | Audited during initial screening for split-positroid Ehrhart positivity (held back after `hexagon:2611.00653v1`). |
 | 9 | [`arXiv:2610.21501`](https://arxiv.org/abs/2610.21501) | Feihu Liu and Zihao Zhang | *Ehrhart positivity for paving positroids* (Oct 2026) | `2610.21501/PavingPositroids11.tex` (1,523 lines, full text) | *(Held-back Paper 5)* | Audited during initial screening for split-positroid Ehrhart positivity (held back after `hexagon:2611.00653v1`). |
+| 10 | [`arXiv:2611.22058`](https://arxiv.org/abs/2611.22058) | Daniel Tubbenhauer | *Positivity in symmetric webs and block permanents* (Nov 2026; code `github.com/dtubbenhauer/permanents`) | Abstract, theorem statements, & public Lean/Python repository audited Nov 27–28, 2026 | `lieb-permanental-dominance-order-6` | Proves and Lean-verifies Marcus's block-permanent inequality $\operatorname{per}(A) \ge \operatorname{per}(G)$ for all $m \le 4$ blocks of arbitrary size $k \ge 1$ (plus $m=5, k \ge 3$ and asymptotic $k \ge 2\log_2 m$). **Prior-settles CORE #2 (`#51 ch0`: $C_2 \wr S_3$ trivial, $m=3, k=2$)** and `#53 ch0` ($S_3 \wr C_2$ trivial, $m=2, k=3$). Full priority credited to Tubbenhauer throughout Paper #5, `PROOF.md`, and `Core2.lean` (no novelty claimed for CORE #2). |
 
 ---
 
@@ -44,6 +45,9 @@ Cross-model blind refereeing (GPT-6.2 Astra) supplemented our initial arXiv audi
 | [`arXiv:2610.41102`](https://arxiv.org/abs/2610.41102) | Vadim E. Levit (30 Oct 2026) | *Variance Bounds and Strict Log-Concavity for Forest Coronas* | `levit-mandrescu-vwc` | Proves strict log-concavity for forest coronas $F \circ K_1$ (contrasting with our non-tree corona and bipartite VWC counterexamples and $\alpha \le 7$ strict-LC exhaustion). |
 | [`hexagon:2611.00653v1`](https://hexagonmath.org/2611.00653v1) | Luis Ferroni (Hexagon Math, 19 Nov 2026) | *Ehrhart positivity for polypositroids* | *(Held-back Paper 5)* | Full proof of Ehrhart positivity for all integral polypositroids / positroids; prompted holding back our partial split-positroid result from `v0.1.0`. |
 | [`1337isnot1337/solved-conjectures`](https://github.com/1337isnot1337/solved-conjectures) (`CONTENTS.md`) | C. Davis & GPT-6.2 Astra (snapshot audited 26 Nov 2026, 512 lines) | *Mathematical conjectures: catalogue of results* | All candidates | Audited for overlap; `brown-cameron-stability` addresses a separate root-sector conjecture, `caiolo-ferroni-hoster` addresses dual Chow real-rootedness, and Chollet Issue #156 remained open. |
+| [`yair-lavi.com/mincs-list/`](https://yair-lavi.com/mincs-list/) | Yair Lavi (2026) | *Minc's list of open problems on permanents — Conjecture 20 (Gyires's ratio inequality)* | `gyires-conjecture-20` | Reports Gyires Conjecture 20 open overall; known for $n \le 3$ (Chang 1990) and resolved by Lavi on the boundary $\partial\Omega_4$ and near $J_n$, leaving the interior of $\Omega_4$ open. Credited in Paper #6; our Theorem T1 resolves all of $\Omega_4$ (interior and boundary uniformly) and Theorem T5 establishes explicit all-$n$ $J_n$-neighborhoods ($\|A - J_n\|_F \le \frac{1}{10}n^{-5/12}$ and dimension-independent Schatten-1 / low-rank balls). |
+| *Linear Multilinear Algebra* **26**(3):207–213 (1990) | D. K. Chang (1990) | *On a conjecture of Gyires* | `gyires-conjecture-20` | Classical prior benchmark: proves 3-term Gyires Conjecture 20 for $n = 2, 3$ and on the entrywise ball $\min A_{ij} \ge \frac{n-2}{(n-1)^2}$ (Frobenius radius $O(n^{-2})$). Credited in Paper #6. |
+| [`doi:10.5281/zenodo.24596022`](https://doi.org/10.5281/zenodo.24596022) / [`hexagon:2611.01248v1`](https://hexagonmath.org/2611.01248v1) | Jon McBee (Nov 2026) | *Lieb's Permanental Dominance Conjecture for All Subgroups of $S_5$* | `lieb-permanental-dominance-order-6` | Our prior order-5 resolution; provides the $S_5 \times S_1$ intransitive base for order 6 and is extended in Paper #5 by our Multilinear Mixed-Degree WB-Schur cone and pure-kernel sharded verification. |
 
 ---
 

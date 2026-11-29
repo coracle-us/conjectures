@@ -3,11 +3,14 @@ message: "If you use these proofs, Lean 4 formalizations, or verification artifa
 title: "Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra: Verified Proofs, Counterexamples, and Lean 4 Formalizations"
 type: software
 version: "0.3.0"
-doi: "10.5281/zenodo.24591428"
+doi: "10.5281/zenodo.24633991"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24633991"
+    description: "Zenodo software & Lean 4 + Mathlib archive (v0.3.0)"
+  - type: doi
     value: "10.5281/zenodo.24591428"
-    description: "Zenodo software & Lean 4 + Mathlib archive (concept / v0.2.0)"
+    description: "Zenodo software & Lean 4 + Mathlib archive (v0.2.0)"
   - type: doi
     value: "10.5281/zenodo.24575056"
     description: "Zenodo software archive (v0.1.0)"

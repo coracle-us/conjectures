@@ -1,6 +1,6 @@
 # Conjectures in Combinatorics, Matroid Theory, and Multilinear Algebra
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24591428.svg)](https://doi.org/10.5281/zenodo.24591428) [![Release](https://img.shields.io/github/v/release/coracle-us/conjectures)](https://github.com/coracle-us/conjectures/releases/tag/v0.3.0) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24633991.svg)](https://doi.org/10.5281/zenodo.24633991) [![Release](https://img.shields.io/github/v/release/coracle-us/conjectures)](https://github.com/coracle-us/conjectures/releases/tag/v0.3.0) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 4.33.1 + Mathlib kernel-verified formalizations for all six papers (85 track modules + unified root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, 146/146 headline theorems strictly `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`), and zero-floating-point verification artifacts in multilinear algebra, matroid theory, and graph theory.
 
@@ -159,12 +159,12 @@ Earlier commits on `main` also archive three standalone computational counterexa
 
 Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json):
 
-- **Software & Lean 4 + Mathlib Archive:** Concept / latest release DOI [`10.5281/zenodo.24591428`](https://doi.org/10.5281/zenodo.24591428) (`v0.2.0`, superseding `v0.1.0` DOI [`10.5281/zenodo.24575056`](https://doi.org/10.5281/zenodo.24575056); `v0.3.0` software archive linked via GitHub Release & Zenodo)
-- **Preprint 1 (Chollet Through Order 10):** DOI [`10.5281/zenodo.24596018`](https://doi.org/10.5281/zenodo.24596018)
-- **Preprint 2 (Lieb Order 5):** DOI [`10.5281/zenodo.24596022`](https://doi.org/10.5281/zenodo.24596022)
-- **Preprint 3 (Geometric-Lattice $h$-Polynomials):** DOI [`10.5281/zenodo.24596028`](https://doi.org/10.5281/zenodo.24596028)
-- **Preprint 4 (Levit–Mandrescu VWC Counterexamples):** DOI [`10.5281/zenodo.24596030`](https://doi.org/10.5281/zenodo.24596030)
-- **Preprint 5 (Lieb Order 6):** DOI [`10.5281/zenodo.24633502`](https://doi.org/10.5281/zenodo.24633502)
+- **Software & Lean 4 + Mathlib Archive (`v0.3.0`):** DOI [`10.5281/zenodo.24633991`](https://doi.org/10.5281/zenodo.24633991) *(supersedes `v0.2.0` DOI [`10.5281/zenodo.24591428`](https://doi.org/10.5281/zenodo.24591428) and `v0.1.0` DOI [`10.5281/zenodo.24575056`](https://doi.org/10.5281/zenodo.24575056))*
+- **Preprint 1 (Chollet Through Order 10):** DOI [`10.5281/zenodo.24596018`](https://doi.org/10.5281/zenodo.24596018) · Hexagon [`2611.01163v1`](https://hexagonmath.org/abs/2611.01163)
+- **Preprint 2 (Lieb Order 5):** DOI [`10.5281/zenodo.24596022`](https://doi.org/10.5281/zenodo.24596022) · Hexagon [`2611.01248v1`](https://hexagonmath.org/abs/2611.01248)
+- **Preprint 3 (Geometric-Lattice $h$-Polynomials):** DOI [`10.5281/zenodo.24596028`](https://doi.org/10.5281/zenodo.24596028) · Hexagon [`2611.01249v1`](https://hexagonmath.org/abs/2611.01249)
+- **Preprint 4 (Levit–Mandrescu VWC Counterexamples):** DOI [`10.5281/zenodo.24596030`](https://doi.org/10.5281/zenodo.24596030) · Hexagon [`2611.01250v1`](https://hexagonmath.org/abs/2611.01250)
+- **Preprint 5 (Lieb Order 6):** DOI [`10.5281/zenodo.24633502`](https://doi.org/10.5281/zenodo.24633502) · Hexagon [`2611.01309v1`](https://hexagonmath.org/abs/2611.01309)
 - **Preprint 6 (Gyires Conjecture 20 — Order 4 & All-$n$):** DOI [`10.5281/zenodo.24633504`](https://doi.org/10.5281/zenodo.24633504)
 
 When citing an individual theorem or counterexample, please cite both the corresponding preprint DOI / software archive and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

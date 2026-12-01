@@ -165,6 +165,6 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 - **Preprint 3 (Geometric-Lattice $h$-Polynomials):** DOI [`10.5281/zenodo.24596028`](https://doi.org/10.5281/zenodo.24596028) · Hexagon [`2611.01249v1`](https://hexagonmath.org/abs/2611.01249)
 - **Preprint 4 (Levit–Mandrescu VWC Counterexamples):** DOI [`10.5281/zenodo.24596030`](https://doi.org/10.5281/zenodo.24596030) · Hexagon [`2611.01250v1`](https://hexagonmath.org/abs/2611.01250)
 - **Preprint 5 (Lieb Order 6):** DOI [`10.5281/zenodo.24633502`](https://doi.org/10.5281/zenodo.24633502) · Hexagon [`2611.01309v1`](https://hexagonmath.org/abs/2611.01309)
-- **Preprint 6 (Gyires Conjecture 20 — Order 4 & All-$n$):** DOI [`10.5281/zenodo.24633504`](https://doi.org/10.5281/zenodo.24633504)
+- **Preprint 6 (Gyires Conjecture 20 — Order 4 & All-$n$):** DOI [`10.5281/zenodo.24633504`](https://doi.org/10.5281/zenodo.24633504) · Hexagon [`2612.00116v1`](https://hexagonmath.org/abs/2612.00116)
 
 When citing an individual theorem or counterexample, please cite both the corresponding preprint DOI / software archive and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

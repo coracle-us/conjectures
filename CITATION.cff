@@ -32,6 +32,15 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24633504"
     description: "Preprint 6: Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Complete Exact Resolution at Order Four and Quantitative All-n Theorems"
+  - type: doi
+    value: "10.5281/zenodo.24937938"
+    description: "Preprint 7: Disproof of Boulanger's Modulo-Two Orbit Conjecture for the Heptagonal Hecke Group"
+  - type: doi
+    value: "10.5281/zenodo.24938156"
+    description: "Preprint 8: Disproof of the Billey-Pawlowski Conjecture on Multiplicity-Free Stanley Symmetric Functions (Conjecture 3 / OEIS A224287)"
+  - type: doi
+    value: "10.5281/zenodo.24938332"
+    description: "Preprint 9: Proof of Colin Barker's Conjecture for OEIS A206198"
 date-released: "2026-11-28"
 license: MIT
 repository-code: "https://github.com/coracle-us/conjectures"

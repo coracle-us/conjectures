@@ -14,7 +14,7 @@ $$w = (4,5,6,1,2,3,11,12,9,10,7,8) = 456123 \oplus 563412 \in S_{12}.$$
 
 2. **All proper patterns ($k \le 11$) are multiplicity-free:** Every pattern of $w$ has the form $a(r,c) \oplus b(x,y,z)$ with $r,c \le 3$ and $x,y,z \le 2$. For $r+c+x+y+z \le 11$, any Edelman-Greene tableau splits cleanly across the direct-sum boundary $p = r+c$, and every resulting proper configuration is multiplicity-free. (In particular, $w$ avoids all 189 minimal patterns of sizes 6-11 listed on your companion page.)
 
-We have written a short note detailing the counterexample and proof (attached), and formalized the complete disproof end-to-end in Lean 4.33.1 + Mathlib (1,997 lines, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`):
+We have written a short note detailing the counterexample and proof (attached; Zenodo DOI `10.5281/zenodo.24938156`: https://doi.org/10.5281/zenodo.24938156), and formalized the complete disproof end-to-end in Lean 4.33.1 + Mathlib (1,997 lines, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`):
 - Left to Solve PR #186861: https://github.com/lefttosolve2/open-math-agents/pull/186861
 
 We hope this is helpful for updating the OEIS A224287 entry and your forthcoming Handbook chapter (arXiv:2506.21064).

@@ -21,7 +21,7 @@ $$x = 5 + 2\lambda + 3\lambda^2, \qquad y = -2 - 6\lambda + 4\lambda^2 \qquad (x
    $$\operatorname{tr}(W) = 936053182 - 1349582976\lambda - 1693572160\lambda^2 < -2.$$
    By the $7$-torsion normal form of $G_7$, every matrix entry in $G_7$ lies in $\{0\} \cup (-\infty,-1] \cup [1,\infty)$, which forces any element of $G_7$ fixing a cusp in $G_7 \cdot [1:0]$ to have trace in $[-2, 2]$. Hence $[x:y] \notin G_7 \cdot [1:0]$ and $x/y \notin \mathcal{H}_7 \cdot \infty$.
 
-I have attached a short preprint (`mcbee-2026-boulanger-heptagon.pdf`) containing the complete self-contained proof, the $9$-step anti-palindromic factorization $W = -(JV_1)^2$, and the full $18$-step trajectory. The disproof is also machine-checked end-to-end in Lean 4.33.1 + Mathlib (519 lines, standard axioms `[propext, Classical.choice, Quot.sound]`):
+I have attached a short preprint (`mcbee-2026-boulanger-heptagon.pdf`, Zenodo DOI `10.5281/zenodo.24937938`: https://doi.org/10.5281/zenodo.24937938) containing the complete self-contained proof, the $9$-step anti-palindromic factorization $W = -(JV_1)^2$, and the full $18$-step trajectory. The disproof is also machine-checked end-to-end in Lean 4.33.1 + Mathlib (519 lines, standard axioms `[propext, Classical.choice, Quot.sound]`):
 
 - Lean proof: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2501.14657.lean
 - Statement: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2501.14657.lean

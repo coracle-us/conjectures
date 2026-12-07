@@ -70,6 +70,21 @@
       "scheme": "doi"
     },
     {
+      "identifier": "10.5281/zenodo.24937938",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24938156",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24938332",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
       "identifier": "10.5281/zenodo.22670687",
       "relation": "cites",
       "scheme": "doi"

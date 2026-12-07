@@ -1,0 +1,429 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Disproof of the Billey-Pawlowski Conjecture on Multiplicity-Free Stanley Symmetric Functions (Conjecture 3 / OEIS A224287)},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\shape}{shape}
+\DeclareMathOperator{\colword}{colword}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EG}{\mathcal{EG}}
+\newcommand{\SSYT}{\mathrm{SSYT}}
+
+\begin{document}
+
+\title[Disproof of Billey--Pawlowski Conjecture~3]%
+  {Disproof of the Billey--Pawlowski Conjecture on Multiplicity-Free Stanley Symmetric Functions (Conjecture~3 / OEIS~A224287)}
+
+\author{Jon McBee}
+\address{Independent Researcher (Coracle)}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{05E05, 05A05, 05E10, 68V20}
+\keywords{Stanley symmetric function, multiplicity-free permutation, Edelman--Greene correspondence, permutation patterns, Young tableaux, Lean~4}
+
+\begin{abstract}
+A permutation $w \in S_n$ is \emph{multiplicity-free} if every Schur coefficient in its Stanley symmetric function $F_w = \sum_\lambda a_{w\lambda} s_\lambda$ lies in $\{0,1\}$; equivalently, by the Edelman--Greene correspondence, $w$ admits at most one semistandard Young tableau of each shape whose column reading word is a reduced word for~$w$. Billey and Pawlowski (2014, Conjecture~3; OEIS~A224287) and Billey, Gao, and Pawlowski (2025, Conjecture~4.152) conjectured that the multiplicity-free permutations are characterized by avoiding $189$ minimal patterns of size at most~$11$, and in particular that $w \in S_n$ is multiplicity-free if and only if every pattern of size $k \le 11$ contained in~$w$ is multiplicity-free.
+
+We disprove this conjecture by exhibiting the explicit $S_{12}$ involution
+\[
+  w = (4,5,6,1,2,3,11,12,9,10,7,8) = 456123 \oplus 563412.
+\]
+We exhibit two distinct Edelman--Greene tableaux of the self-conjugate staircase shape $\delta_6 = (6,5,4,3,2,1)$ for~$w$ (yielding $[s_{\delta_6}]F_w \ge 2$, and in fact $[s_{\delta_6}]F_w = 2$ in $F_w = s_{(3,3,3)}s_{(4,4,2,2)}$), while proving unconditionally that every proper pattern $v$ of~$w$ (of size $k \le 11$) is multiplicity-free. The proof classifies all proper patterns of~$w$ into a two-block direct-sum family $a(r,c)\oplus b(x,y,z)$, establishes a clean reduced-word and tableau splitting across the block boundary, and certifies uniqueness of the Schur shapes for all $119$ nontrivial proper configurations via a verified skew-tableau enumerator. The complete disproof is formalized end-to-end in Lean~4.33.1 + Mathlib ($1{,}997$~lines, zero \texttt{sorry}, standard axioms only, Left to Solve PR~\texttt{\#186861}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Definitions}
+
+In~\cite{stanley1984}, Stanley introduced the symmetric function $F_w$ associated with a permutation $w \in S_n$, whose coefficient of $x_1\cdots x_\ell$ ($\ell = \ell(w)$) counts reduced decompositions of~$w$ into simple transpositions. Expanding $F_w = \sum_\lambda a_{w\lambda} s_\lambda$ in the Schur basis, Edelman and Greene~\cite{edelmangreene1987} proved that the coefficients $a_{w\lambda}$ are nonnegative integers by establishing a bijection between reduced words of~$w$ and pairs $(P,Q)$, where $Q$ is a standard Young tableau of $\shape(P)$ and $P$ belongs to the set $\EG(w)$ of \emph{Edelman--Greene tableaux} of~$w$---semistandard Young tableaux whose column word is a reduced word for~$w$. Consequently,
+\[
+  F_w = \sum_{T \in \EG(w)} s_{\shape(T)^t},
+\]
+where $\lambda^t$ denotes the conjugate (transpose) partition of $\lambda$. We say that $w$ is \emph{multiplicity-free} if $a_{w\lambda} \in \{0,1\}$ for every partition~$\lambda$, i.e., no two distinct tableaux in $\EG(w)$ share the same shape.
+
+To match the formal specification in~\nolinkurl{oeis-a224287.lean} verbatim, we state the definitions using zero-based indexing in parts and one-based simple transpositions.
+
+\begin{definition}[Inversions, Column Word, and Edelman--Greene Tableaux]\label{def:eg}
+Let $n \ge 0$ and $w \in S_n = \mathrm{Perm}(\{0,\dots,n-1\})$ (written in one-based one-line notation as $(w_1,\dots,w_n)$ where $w_k = w(k-1)+1$).
+\begin{enumerate}
+  \item The \emph{inversion count} (Coxeter length) of~$w$ is
+  \[
+    \ell(w) := \bigl|\{(i,j) \in [n]^2 : i < j \text{ and } w_i > w_j\}\bigr|.
+  \]
+  \item For $i \in \NN$, the \emph{simple transposition} $s_i \in S_n$ is the adjacent swap $(i, i+1)$ if $1 \le i < n$, and the identity otherwise.
+  \item For a Young diagram $D$ and a semistandard Young tableau $T \in \SSYT(D)$ (weakly increasing left-to-right along rows, strictly increasing top-to-bottom down columns, and $0$ outside~$D$), its \emph{column word} $\colword(T)$ is obtained by reading each column from bottom to top, proceeding from the leftmost column ($j=0$) rightward:
+  \[
+    \colword(T) := \bigl(T(D_{\mathrm{col}}(j)-1, j), \dots, T(1,j), T(0,j)\bigr)_{j \ge 0}.
+  \]
+  \item A tableau $T \in \SSYT(D)$ is an \emph{Edelman--Greene tableau} for~$w$ (written $T \in \EG(w)$) if $\colword(T)$ has length $\ell(w)$, every entry of $\colword(T)$ lies in $\{1,\dots,n-1\}$, and the product $\prod_{i \in \colword(T)} s_i$ (with $(a\cdot b)(x) = a(b(x))$) equals~$w$.
+  \item We say $w$ is \emph{multiplicity-free} if for every Young diagram $D$, the set $\{T \in \SSYT(D) : T \in \EG(w)\}$ has at most one element.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Pattern Containment]\label{def:pattern}
+Given $w \in S_n$ and $v \in S_k$, we say $w$ \emph{contains $v$ as a pattern} if there exists a strictly order-preserving injection $f : \{0,\dots,k-1\} \hookrightarrow \{0,\dots,n-1\}$ such that
+\[
+  v(i) < v(j) \iff w(f(i)) < w(f(j)) \qquad \text{for all } 0 \le i,j < k.
+\]
+\end{definition}
+
+In~\cite[Corollary~4.4]{billeypawlowski2014}, Billey and Pawlowski proved that if $w$ is multiplicity-free and $v$ is a pattern contained in~$w$, then $v$ is multiplicity-free. Based on exhaustive computations reported through $S_{12}$ and an explicit list of $189$ minimal non-multiplicity-free patterns in $S_6 \cup \dots \cup S_{11}$ (cataloged in~\cite{billeypawlowski2014,tenner2015}), they formulated the following conjecture.
+
+\begin{conjecture}[Billey--Pawlowski Conjecture~3~\cite{billeypawlowski2014}; OEIS~A224287~\cite{oeisA224287}; {\cite[Conjecture~4.152]{billeygaopawlowski2025}}]\label{conj:bp3}
+Every minimal non-multiplicity-free permutation has size at most~$11$. Equivalently, for every $n \ge 0$ and every $w \in S_n$,
+\[
+  w \text{ is multiplicity-free} \iff \text{every pattern } v \in S_k \text{ ($k \le 11$) contained in } w \text{ is multiplicity-free}.
+\]
+\end{conjecture}
+
+Our main theorem refutes Conjecture~\ref{conj:bp3} at the very next symmetric group $S_{12}$.
+
+\begin{theorem}[Disproof of Conjecture~\ref{conj:bp3}]\label{thm:main}
+Conjecture~\ref{conj:bp3} is false. Specifically, the involution
+\[
+  w := (4,5,6,1,2,3,11,12,9,10,7,8) = 456123 \oplus 563412 \in S_{12}
+\]
+is not multiplicity-free, whereas every pattern $v \in S_k$ with $k \le 11$ contained in~$w$ is multiplicity-free.
+\end{theorem}
+
+\section{The Counterexample in \texorpdfstring{$S_{12}$}{S\_12}}
+
+Consider the permutation $w \in S_{12}$ given in one-based one-line notation by
+\[
+  w = (4, 5, 6, 1, 2, 3, 11, 12, 9, 10, 7, 8).
+\]
+Viewing $w$ as a direct sum $u_1 \oplus u_2$ (acting as $u_1$ on $\{1,\dots,6\}$ and as $u_2$ shifted by $+6$ on $\{7,\dots,12\}$), we have $w = 456123 \oplus 563412$. Notice that $w^2 = \mathrm{id}$, and its inversion count is
+\[
+  \ell(w) = \ell(456123) + \ell(563412) = 9 + 12 = 21.
+\]
+
+Let $\delta_6 = (6,5,4,3,2,1)$ denote the self-conjugate staircase Young diagram of size~$21$, whose column lengths and row lengths are both $(6,5,4,3,2,1)$.
+
+\begin{proposition}[Two Distinct Edelman--Greene Tableaux for $w$]\label{prop:notfree}
+Let $T_L, T_R \in \SSYT(\delta_6)$ be the tableaux with columns (from left to right, top to bottom)
+\begin{align*}
+  \text{Cols}(T_L) &= \bigl[[1,2,3,7,8,10],\; [2,3,4,9,11],\; [3,4,5,10],\; [7,8,11],\; [8,9],\; [10]\bigr],\\
+  \text{Cols}(T_R) &= \bigl[[1,2,3,7,8,10],\; [2,3,4,8,9],\; [3,4,5,11],\; [7,9,10],\; [8,11],\; [10]\bigr].
+\end{align*}
+Then $T_L, T_R \in \EG(w)$ and $T_L \neq T_R$ (since $T_L(3,1) = 9 \neq 8 = T_R(3,1)$ in zero-based `(row, col)` coordinates). Consequently, $w$ is not multiplicity-free.
+\end{proposition}
+
+\begin{proof}
+Each column of $T_L$ and $T_R$ is strictly increasing, and each row is weakly increasing:
+\[
+  T_L =
+  \begin{array}{|c|c|c|c|c|c|}
+    \cline{1-6}
+    1 & 2 & 3 & 7 & 8 & 10 \\ \cline{1-6}
+    2 & 3 & 4 & 8 & 9 & \multicolumn{1}{c}{} \\ \cline{1-5}
+    3 & 4 & 5 & 11 & \multicolumn{2}{c}{} \\ \cline{1-4}
+    7 & 9 & 10 & \multicolumn{3}{c}{} \\ \cline{1-3}
+    8 & 11 & \multicolumn{4}{c}{} \\ \cline{1-2}
+    10 & \multicolumn{5}{c}{} \\ \cline{1-1}
+  \end{array}
+  \qquad\qquad
+  T_R =
+  \begin{array}{|c|c|c|c|c|c|}
+    \cline{1-6}
+    1 & 2 & 3 & 7 & 8 & 10 \\ \cline{1-6}
+    2 & 3 & 4 & 9 & 11 & \multicolumn{1}{c}{} \\ \cline{1-5}
+    3 & 4 & 5 & 10 & \multicolumn{2}{c}{} \\ \cline{1-4}
+    7 & 8 & 11 & \multicolumn{3}{c}{} \\ \cline{1-3}
+    8 & 9 & \multicolumn{4}{c}{} \\ \cline{1-2}
+    10 & \multicolumn{5}{c}{} \\ \cline{1-1}
+  \end{array}
+\]
+Their column reading words have length $21 = \ell(w)$ with all letters in $\{1,\dots,11\}$:
+\begin{align*}
+  \colword(T_L) &= (10,8,7,3,2,1,\; 11,9,4,3,2,\; 10,5,4,3,\; 11,8,7,\; 9,8,\; 10),\\
+  \colword(T_R) &= (10,8,7,3,2,1,\; 9,8,4,3,2,\; 11,5,4,3,\; 10,9,7,\; 11,8,\; 10).
+\end{align*}
+Since every letter in $\{1,\dots,5\}$ commutes with every letter in $\{7,\dots,11\}$ and the letter~$6$ never appears, the product splits into two commuting factors:
+\begin{itemize}
+  \item Letters $< 6$ in both words form $(3,2,1, 4,3,2, 5,4,3)$, whose product
+  \[
+    (s_3 s_2 s_1)(s_4 s_3 s_2)(s_5 s_4 s_3)
+  \]
+  sends $(1,2,3,4,5,6) \mapsto (4,5,6,1,2,3)$.
+  \item Letters $> 6$ form $(10,8,7,\allowbreak 11,9,\allowbreak 10,\allowbreak 11,8,7,\allowbreak 9,8,\allowbreak 10)$ in $\colword(T_L)$ and $(10,8,7,\allowbreak 9,8,\allowbreak 11,\allowbreak 10,9,7,\allowbreak 11,8,\allowbreak 10)$ in $\colword(T_R)$; direct evaluation (verified both by hand and by kernel \texttt{decide} in \nolinkurl{proof.lean}) shows that both products send $(7,8,9,10,11,12) \mapsto (11,12,9,10,7,8)$.
+\end{itemize}
+Hence both $T_L$ and $T_R$ lie in $\EG(w)$ and share the diagram $\delta_6$, while $T_L(3,1) = 9 \neq 8 = T_R(3,1)$.
+\end{proof}
+
+\begin{remark}[Representation-Theoretic Origin of $w$]\label{rem:stembridge}
+The blocks of $w = 456123 \oplus 563412$ are both $2143$-avoiding (vexillary): $456123$ is Grassmannian with $F_{456123} = s_{(3,3,3)}$, and $563412$ has code $(4,4,2,2,0,0)$ and $F_{563412} = s_{(4,4,2,2)}$. Thus $F_w = s_{(3,3,3)}\,s_{(4,4,2,2)}$. By Stembridge's classification of multiplicity-free Schur products~\cite[Theorem~3.1]{stembridge2001}, this product is not multiplicity-free because $(3,3,3)$ is a $3\times 3$ rectangle and $(4,4,2,2)$ is a fat hook with two distinct nonzero part sizes of multiplicity~$2$. Exhaustive enumeration of $\EG(w)$ gives $|\EG(w)| = 76$ tableaux across $75$ distinct shapes, with $\delta_6 = (6,5,4,3,2,1)$ the unique shape of multiplicity~$2$.
+\end{remark}
+
+\section{Classification of All Proper Patterns of \texorpdfstring{$w$}{w}}
+
+To prove that every proper pattern $v \in S_k$ ($k \le 11$) of~$w$ is multiplicity-free, we first classify all patterns contained in~$w$ into a five-parameter direct-sum family.
+
+For $r, c, x, y, z \in \NN$, define the two block permutations $a(r,c) \in S_{r+c}$ and $b(x,y,z) \in S_{x+y+z}$ (in one-based one-line notation) by
+\begin{align*}
+  a(r,c) &:= (c+1, \dots, c+r,\; 1, \dots, c),\\
+  b(x,y,z) &:= (y+z+1, \dots, x+y+z,\; z+1, \dots, z+y,\; 1, \dots, z),
+\end{align*}
+and define their direct sum $\mathrm{blockPerm}(r,c,x,y,z) := a(r,c) \oplus b(x,y,z) \in S_k$ with $k = r+c+x+y+z$. Explicitly, in zero-based coordinates on $\{0,\dots,k-1\}$, this is the bijection $\mathrm{blockVal}(r,c,x,y,z;\cdot)$ given by
+\[
+  \mathrm{blockVal}(r,c,x,y,z; i) :=
+  \begin{cases}
+    c + i, & i < r,\\
+    i - r, & r \le i < r+c,\\
+    r+c+y+z + (i-r-c), & r+c \le i < r+c+x,\\
+    r+c+z + (i-r-c-x), & r+c+x \le i < r+c+x+y,\\
+    r+c + (i-r-c-x-y), & r+c+x+y \le i < k,
+  \end{cases}
+\]
+whose inverse \texttt{blockInvVal r c x y z} is $\mathrm{blockVal}(c,r,z,y,x)$ (or more precisely, swaps $(r,c)$ and reverses the $(x,y,z)$ order: $a(r,c)^{-1} = a(c,r)$ and $b(x,y,z)^{-1} = b(z,y,x)$). Note that $w = \mathrm{blockPerm}(3,3,2,2,2)$.
+
+\begin{proposition}[Pattern Classification, \texttt{pattern\_eq\_blockPerm}]\label{prop:classify}
+Let $k \in \NN$ and $v \in S_k$ be a pattern contained in~$w$. Then there exist $r,c,x,y,z \in \NN$ satisfying
+\[
+  r \le 3,\quad c \le 3,\quad x \le 2,\quad y \le 2,\quad z \le 2,\qquad k = r+c+x+y+z,
+\]
+such that $v = \mathrm{blockPerm}(r,c,x,y,z)$.
+\end{proposition}
+
+\begin{proof}
+Let $f : \{0,\dots,k-1\} \hookrightarrow \{0,\dots,11\}$ witness $v \le w$. Partition the image of~$f$ across the five contiguous blocks of~$w$ by defining
+\begin{align*}
+  B_0 &:= \{i : 0 \le f(i) < 3\}, &
+  B_1 &:= \{i : 3 \le f(i) < 6\}, &
+  B_2 &:= \{i : 6 \le f(i) < 8\}, \\
+  B_3 &:= \{i : 8 \le f(i) < 10\}, &
+  B_4 &:= \{i : 10 \le f(i) < 12\},
+\end{align*}
+and set $(r,c,x,y,z) := (|B_0|, |B_1|, |B_2|, |B_3|, |B_4|)$. Clearly $r,c \le 3$, $x,y,z \le 2$, and $r+c+x+y+z = k$. Because $f$ is strictly increasing, the sets $B_0,\dots,B_4$ correspond to the consecutive intervals $[0,r)$, $[r,r+c)$, $[r+c,r+c+x)$, $[r+c+x,r+c+x+y)$, and $[r+c+x+y,k)$ in $\{0,\dots,k-1\}$.
+
+On $\{0,\dots,11\}$, the value $w(t)$ is given piecewise by $t+3$ ($t<3$), $t-3$ ($3\le t<6$), $t+4$ ($6\le t<8$), $t$ ($8\le t<10$), and $t-4$ ($10\le t<12$). Thus $w$ is strictly increasing within each block $B_m$, and the relative order between blocks satisfies $B_1 < B_0 < B_4 < B_3 < B_2$ for both $w(f(\cdot))$ and $\mathrm{blockVal}(r,c,x,y,z;\cdot)$. Hence for all $i,j \in \{0,\dots,k-1\}$,
+\[
+  v(i) < v(j) \iff w(f(i)) < w(f(j)) \iff \mathrm{blockVal}(r,c,x,y,z; i) < \mathrm{blockVal}(r,c,x,y,z; j).
+\]
+Since a permutation $u \in S_k$ is uniquely determined by the relation $\{(i,j) : u(i) < u(j)\}$ (via $u(i) = |\{j : u(j) < u(i)\}|$, \texttt{perm\_eq\_of\_lt\_iff}), we obtain $v = \mathrm{blockPerm}(r,c,x,y,z)$.
+\end{proof}
+
+\section{Reduced-Word Unwinding and Direct-Sum Tableau Splitting}
+
+To analyze all Edelman--Greene tableaux of $\mathrm{blockPerm}(r,c,x,y,z)$, we translate the reduced-word condition $\prod_{i \in \ell} s_i = v$ with $|\ell| = \ell(v)$ into a deterministic sequence of inversion-reducing adjacent swaps on lists (\texttt{runList}), and show that it splits cleanly across the direct-sum cut $p = r+c$.
+
+For a list $q \in \NN^n$, let $\inv(q) := |\{(i,j) : 0 \le i < j < n \text{ and } q[j] < q[i]\}|$ (\texttt{invs}/\texttt{invList}). Define the partial execution function $\mathrm{runList}(q, \ell) \in \mathrm{Option}(\NN^n)$ recursively by $\mathrm{runList}(q, []) = \mathrm{some}(q)$ and, for $\ell = i :: \ell'$,
+\[
+  \mathrm{runList}(q, i :: \ell') :=
+  \begin{cases}
+    \mathrm{runList}(\mathrm{swapAt}(q, i-1), \ell'), & \text{if } 1 \le i < |q| \text{ and } q[i] < q[i-1],\\
+    \mathrm{none}, & \text{otherwise},
+  \end{cases}
+\]
+where $\mathrm{swapAt}(q, k)$ exchanges entries at indices $k$ and $k+1$.
+
+\begin{lemma}[Reduced-Word Unwinding, \texttt{runList\_of\_eg}]\label{lem:unwind}
+Let $v \in S_n$ and let $\ell \in \NN^*$ satisfy $|\ell| = \ell(v)$, $1 \le i < n$ for all $i \in \ell$, and $\prod_{i \in \ell} s_i = v$. Let $q_v := (v^{-1}(0), v^{-1}(1), \dots, v^{-1}(n-1))$ be the list of zero-based values of $v^{-1}$. Then
+\[
+  \mathrm{runList}(q_v, \ell) = \mathrm{some}(0, 1, \dots, n-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Right-composition by $s_i$ (which swaps positions $i-1$ and $i$) changes the inversion count of any $q : [n] \to \NN$ by at most~$1$, with $\inv(q \circ s_i) = \inv(q) - 1$ if and only if $q(i) < q(i-1)$ (\texttt{inv\_step}). Writing $\mathrm{moves}(q, \ell) := q \circ \prod_{i \in \ell} s_i$, induction on~$\ell$ gives $\inv(q) \le \inv(\mathrm{moves}(q,\ell)) + |\ell|$ (\texttt{inv\_bound}). Now $\inv(q_v) = \ell(v) = |\ell|$ (\texttt{inversionCount\_eq\_invs\_inv}), while $\mathrm{moves}(q_v, \ell) = v^{-1} \circ v = \mathrm{id}$ has $\inv(\mathrm{id}) = 0$. Therefore every single step in $\ell$ must strictly decrease $\inv$ by~$1$, forcing $q_{t-1}[i_t] < q_{t-1}[i_t-1]$ at every step and leaving the sorted list $(0,1,\dots,n-1)$.
+\end{proof}
+
+\begin{lemma}[Direct-Sum Word Splitting, \texttt{runList\_split}]\label{lem:word-split}
+Let $p, q \in \NN$, let $q_L \in \NN^p$ have all entries $< p$, and let $q_R \in \NN^q$. Suppose $\ell \in \NN^*$ satisfies
+\[
+  \mathrm{runList}\bigl(q_L \,\mathbin{+\!\!+}\, (q_R + p),\, \ell\bigr) = \mathrm{some}(0, 1, \dots, p+q-1),
+\]
+where $(q_R+p)$ shifts every entry of $q_R$ by $+p$. Then:
+\begin{enumerate}
+  \item No letter of $\ell$ equals $p$ (i.e., $i \neq p$ for all $i \in \ell$).
+  \item $\mathrm{runList}\bigl(q_L,\, \ell_{< p}\bigr) = \mathrm{some}(0, \dots, p-1)$ and $\mathrm{runList}\bigl(q_R,\, (\ell_{> p}) - p\bigr) = \mathrm{some}(0, \dots, q-1)$, where $\ell_{< p}$ (resp.\ $\ell_{> p}$) denotes the sublist of letters $< p$ (resp.\ $> p$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on~$\ell$. If $\ell = []$, the result follows by comparing prefixes of length~$p$ in $(0,\dots,p+q-1) = (0,\dots,p-1) \mathbin{+\!\!+} ((0,\dots,q-1)+p)$. For $\ell = i :: \ell'$, write $Q = q_L \mathbin{+\!\!+} (q_R+p)$. The head condition requires $Q[i] < Q[i-1]$. If $i = p$, then $Q[p-1] = q_L[p-1] < p$ while $Q[p] = q_R[0] + p \ge p$, contradicting $Q[p] < Q[p-1]$. Hence $i \neq p$. If $i < p$, the swap occurs wholly inside $q_L$, preserving the invariant $\forall a \in q_L,\, a < p$; if $i > p$, the swap occurs wholly inside $q_R + p$ at index $i-p-1$. In both cases the inductive hypothesis applies directly.
+\end{proof}
+
+Applying Lemmas~\ref{lem:unwind} and~\ref{lem:word-split} to $v = \mathrm{blockPerm}(r,c,x,y,z)$ with $p = r+c$, $q = x+y+z$, $q_L = \mathrm{permAInv}(r,c)$ (the inverse values of $a(r,c)$), and $q_R = \mathrm{permBInv}(x,y,z)$ (the inverse values of $b(x,y,z)$) yields the structural decomposition of every Edelman--Greene tableau of~$v$.
+
+\begin{proposition}[Tableau Splitting, \texttt{split\_tableau}]\label{prop:tab-split}
+Let $r,c \le 3$, $x,y,z \le 2$ with $r+c+x+y+z \le 11$, and set $p = r+c$, $q = x+y+z$. Let $D$ be a Young diagram and $T \in \EG(\mathrm{blockPerm}(r,c,x,y,z))$ with $T \in \SSYT(D)$. For each column $j \ge 0$, let $\mathrm{raw}_j := (T(0,j), \dots, T(D_{\mathrm{col}}(j)-1, j))$, and split $\mathrm{raw}_j$ into its entries $< p$ and $> p$:
+\[
+  c_1(j) := (\mathrm{raw}_j)_{< p}, \qquad c_2(j) := (\mathrm{raw}_j)_{> p} - p.
+\]
+Then:
+\begin{enumerate}
+  \item Every cell entry of~$T$ avoids~$p$, and since $\mathrm{raw}_j$ is strictly increasing, $\mathrm{raw}_j = c_1(j) \mathbin{+\!\!+} (c_2(j)+p)$ for every~$j$. Moreover, $|c_1(j)|$ is weakly decreasing in~$j$.
+  \item Let $L_1$ be the number of columns with $|c_1(j)| > 0$. Then $(c_1(0),\dots,c_1(L_1-1))$ is a valid Edelman--Greene column-list for $q_L = \mathrm{permAInv}(r,c)$ starting from the empty shape~$[]$.
+  \item If $\inv(\mathrm{permBInv}(x,y,z)) = 0$, then $c_2(j) = []$ for all~$j$. If $\inv(\mathrm{permBInv}(x,y,z)) > 0$, let $L_2 = D_{\mathrm{row}}(0)$ be the number of nonempty columns of~$D$; then $(c_2(0),\dots,c_2(L_2-1))$ is a valid skew Edelman--Greene column-list for $q_R = \mathrm{permBInv}(x,y,z)$ extending the column-length shape of~$c_1$, with total column lengths agreeing with $(D_{\mathrm{col}}(j))_j$ up to trailing zeros.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:unwind} and Lemma~\ref{lem:word-split}, $\colword(T)$ avoids~$p$, its restriction to $< p$ satisfies
+\[
+  \mathrm{runList}(q_L, \colword(T)_{<p}) = \mathrm{some}(0,\dots,p-1),
+\]
+and its shifted restriction $>p$ satisfies $\mathrm{runList}(q_R, \colword(T)_{>p}-p) = \mathrm{some}(0,\dots,q-1)$. Since each $\mathrm{raw}_j$ is strictly increasing and avoids~$p$, all entries $<p$ precede all entries $>p$ in column~$j$, giving $\mathrm{raw}_j = c_1(j) \mathbin{+\!\!+} (c_2(j)+p)$. If $|c_1(j_1)| < |c_1(j_2)|$ for some $j_1 < j_2$, then at row $i = |c_1(j_1)|$ we would have $T(i, j_1) > p > T(i, j_2)$, violating weak row-monotonicity $T(i, j_1) \le T(i, j_2)$. Thus $|c_1(j)|$ is weakly decreasing.
+
+Reading the reversed columns $c_1(j)^{\mathrm{rev}}$ for $0 \le j < L_1$ reproduces $\colword(T)_{<p}$ exactly, and weak row-monotonicity of~$T$ preserves $c_1(j)[t] \le c_1(j+1)[t]$. Likewise, when $\inv(q_R) > 0$, reading $c_2(j)^{\mathrm{rev}}$ for $0 \le j < L_2$ reproduces $\colword(T)_{>p}-p$; at any cell $(r_0(j+1)+t, j+1)$ of $c_2(j+1)$ (where $r_0(j) = |c_1(j)|$) satisfying $r_0(j) \le r_0(j+1)+t$, weak row-monotonicity of~$T$ gives $c_2(j)[r_0(j+1)+t-r_0(j)] \le c_2(j+1)[t]$ (whereas if $r_0(j+1)+t < r_0(j)$, column~$j$ holds an entry $<p$ at that row, so the skew row inequality $T(r_0(j+1)+t, j) \le T(r_0(j+1)+t, j+1)$ holds automatically without constraining $c_2$). When $\inv(q_R)=0$, $\mathrm{runList}$ length preservation forces $\colword(T)_{>p} = []$, so $c_2(j) = []$ for all~$j$.
+\end{proof}
+
+\section{Skew-Tableau Enumerator and Kernel Verification}
+
+To convert Proposition~\ref{prop:tab-split} into an exact finitary uniqueness proof inside Lean's kernel, \nolinkurl{proof.lean} defines a constructive skew Edelman--Greene tableau enumerator \texttt{enumSkew n q col1}, proves its completeness, and executes it via \texttt{decide +kernel}.
+
+Given initial column heights $\mathrm{col}_1 = (r_0(0), r_0(1), \dots)$, target permutation inverse-list $q \in \NN^n$ with $\mathrm{rem} = \inv(q)$ inversions remaining, and current column $j$:
+\begin{itemize}
+  \item \texttt{enumCols} chooses the extension height $h_2 \in [\min H_2, \max H_2]$ above $r_0 = \mathrm{col}_1[j]$ (defaulting to~$0$ for $j \ge |\mathrm{col}_1|$), where $H = r_0 + h_2 \le \mathrm{prevH}$ enforces weak monotonicity of total column heights, $h_2 \le \min(\mathrm{rem}, n-1)$, and $h_2 \ge 1$ once $j \ge |\mathrm{col}_1|$. When $\mathrm{rem}=0$, it appends empty extensions over the remaining tail of $\mathrm{col}_1$.
+  \item \texttt{fillCol} builds a strictly increasing column of height $h_2$ top-to-bottom (equivalently choosing values bottom-to-top in reverse order so $\mathrm{runList}$ steps match), ensuring each entry $v$ at row $\mathrm{curRow} = r_0 + \mathrm{need}$ satisfies $v \ge \mathrm{need}+1$, $v \ge \mathrm{prev\_col}[\mathrm{curRow} - \mathrm{prev\_r0}]$ (if $\mathrm{prev\_r0} \le \mathrm{curRow}$), $v \le \mathrm{maxVal}$ (strict column increase), and $q[v] < q[v-1]$ (valid $\mathrm{runList}$ descent), updating $q \mapsto \mathrm{swapAt}(q, v-1)$.
+\end{itemize}
+
+\begin{proposition}[Completeness of \texttt{enumSkew}, \texttt{mem\_fillCol} and \texttt{mem\_enumCols}]\label{prop:enum-complete}
+Suppose $q \in \NN^n$ has length~$n$, $\mathrm{col}_1$ is weakly decreasing, and $\mathrm{cols}$ is a list of strictly increasing columns with entries in $\{1,\dots,n-1\}$ satisfying the skew semistandard row inequalities above $\mathrm{col}_1$, weakly decreasing total column heights $H_j = \mathrm{col}_1.\mathrm{getD}(j,0) + |\mathrm{cols}[j]|$, no trailing empty columns beyond $|\mathrm{col}_1|$ when $\inv(q)>0$, and $\mathrm{runList}(q, \mathrm{cols}.\mathrm{flatMap}(\mathrm{reverse})) = \mathrm{some}(0,\dots,n-1)$. Then
+\[
+  \bigl(\mathrm{cols},\; (H_j)_j\bigr) \in \mathrm{enumSkew}(n, q, \mathrm{col}_1).
+\]
+\end{proposition}
+
+\begin{proof}
+By structural induction on the column height $h_2$ (\texttt{mem\_fillCol}) and the recursion fuel $\mathrm{rem} + |\mathrm{col}_1| + 1$ (\texttt{mem\_enumCols}), verifying at each step that the actual tableau column $\mathrm{curCol}$ and height $H$ fall within the enumerated bounds $[\mathrm{lo}, \mathrm{hi}]$ and $[\min H_2, \max H_2]$ and satisfy the $\mathrm{runList}$ descent check.
+\end{proof}
+
+Executing \texttt{enumSkew} inside the Lean~4 kernel (\texttt{checkAllA\_true} and \texttt{checkAllProper\_true}, both proved by \texttt{decide +kernel}) yields the two finite uniqueness lemmas:
+
+\begin{proposition}[Kernel Enumeration of All Proper Cases]\label{prop:kernel-checks}
+Let $\mathrm{trimZeros}(s)$ remove trailing zeros from a column-height list $s$, and let $\mathrm{rectShape}(r,c)$ equal $[]$ if $r=0$ or $c=0$ and $(c,c,\dots,c)$ ($r$ copies of $c$) otherwise.
+\begin{enumerate}
+  \item \textup{(\texttt{unique\_A})} For all $0 \le r, c \le 3$ ($16$ cases), $\mathrm{enumSkew}(r+c, \mathrm{permAInv}(r,c), [])$ contains exactly one pair, and its trimmed shape equals $\mathrm{rectShape}(r,c)$.
+  \item \textup{(\texttt{nodup\_proper\_B})} Since $\mathrm{rectShape}(r,c) = []$ whenever $rc=0$, and $\mathrm{permBInv}(x,y,z)$ has positive inversion count for $12$ nontrivial triples $(x,y,z) \in \{0,1,2\}^3$ (namely $(1,1,0)$, $(1,2,0)$, $(2,1,0)$, $(2,2,0)$, $(1,1,1)$, $(1,1,2)$, $(1,2,1)$, $(2,1,1)$, $(1,2,2)$, $(2,1,2)$, $(2,2,1)$, and $(2,2,2)$ after normalizing zero entries), consider all $r,c \le 3$ and $x,y,z \le 2$ with $r+c+x+y+z \le 11$ and $\inv(\mathrm{permBInv}(x,y,z)) > 0$ ($119$ cases, $824$ skew tableaux, at most $37$ per case). In every such case, the list of trimmed shapes
+  \[
+    \mathrm{enumSkew}\bigl(x+y+z,\, \mathrm{permBInv}(x,y,z),\, \mathrm{rectShape}(r,c)\bigr).\mathrm{map}(\mathrm{trimZeros} \circ \mathrm{snd})
+  \]
+  has no duplicates (\texttt{Nodup}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose for contradiction that Conjecture~\ref{conj:bp3} held. By Proposition~\ref{prop:notfree}, $w \in S_{12}$ is not multiplicity-free, so $w$ would have to contain some non-multiplicity-free pattern $v \in S_k$ with $k \le 11$. By Proposition~\ref{prop:classify}, $v = \mathrm{blockPerm}(r,c,x,y,z)$ for some $r,c \le 3$ and $x,y,z \le 2$ with $r+c+x+y+z = k \le 11$.
+
+Let $D$ be any Young diagram and let $T_1, T_2 \in \SSYT(D)$ both belong to $\EG(v)$. Applying Proposition~\ref{prop:tab-split} and Proposition~\ref{prop:enum-complete} to $T_1$ and $T_2$:
+\begin{itemize}
+  \item Both $T_1$ and $T_2$ have identical $< p$ column prefixes $c_1(j)$, uniquely determined by the single element of $\mathrm{enumSkew}(r+c, \mathrm{permAInv}(r,c), [])$ (Proposition~\ref{prop:kernel-checks}(1)), with trimmed shape $\mathrm{rectShape}(r,c)$.
+  \item If $\inv(\mathrm{permBInv}(x,y,z)) = 0$, then $c_2^{(1)}(j) = c_2^{(2)}(j) = []$ for all~$j$.
+  \item If $\inv(\mathrm{permBInv}(x,y,z)) > 0$, both $(c_2^{(1)}, H^{(1)})$ and $(c_2^{(2)}, H^{(2)})$ lie in $\mathrm{enumSkew}(x+y+z, \mathrm{permBInv}(x,y,z), \mathrm{rectShape}(r,c))$, and both $\mathrm{trimZeros}(H^{(1)})$ and $\mathrm{trimZeros}(H^{(2)})$ equal $\mathrm{trimZeros}((D_{\mathrm{col}}(j))_{j < |D|})$. By Proposition~\ref{prop:kernel-checks}(2) (\texttt{nodup\_proper\_B}), no two distinct elements of this enumeration have the same trimmed shape, so $c_2^{(1)} = c_2^{(2)}$.
+\end{itemize}
+Hence $\mathrm{raw}_j(T_1) = \mathrm{raw}_j(T_2)$ for all~$j$, and both vanish outside~$D$, so $T_1 = T_2$ (formalized as \nolinkurl{multiplicityFree_blockPerm}). Thus every pattern $v$ of~$w$ of size $k \le 11$ is multiplicity-free, contradicting the assumption (\texttt{OMA.disproof}).
+\end{proof}
+
+\begin{remark}[Avoidance of the $189$ Conjectured Patterns]
+As an independent sanity check outside the Lean proof, direct Python inspection confirms that $w$ has $183$ distinct nonempty proper patterns ($184$ including the empty permutation) and avoids all $189$ minimal patterns of sizes $6$ through~$11$ tabulated in~\cite{billeypawlowski2014,tenner2015} (specifically $2$ patterns in $S_6$, $10$ in $S_7$, $23$ in $S_8$, $40$ in $S_9$, $66$ in $S_{10}$, and $48$ in $S_{11}$). Notably, in~\cite[Section~7]{billeypawlowski2014} Billey and Pawlowski reported having tested Conjecture~3 through $S_{12}$; the involution $w = 456123 \oplus 563412 \in S_{12}$ provides a minimal counterexample missed by those earlier checks.
+\end{remark}
+
+\section{Lean~4.33.1 Formalization and Reproducibility}\label{sec:lean}
+
+The entire disproof is formally verified in Lean~4.33.1 + Mathlib against the pinned upstream formalization \nolinkurl{statements/oeis-a224287.lean} ($56$~lines) in the Left to Solve repository:
+\begin{center}
+  \url{https://github.com/lefttosolve2/open-math-agents} \quad (PR~\texttt{\#186861}, branch \texttt{oma/oeis-a224287}).
+\end{center}
+Table~\ref{tab:lean-audit} summarizes the verified module structure.
+
+\begin{table}[h]
+\centering
+\caption{Lean~4.33.1 + Mathlib formalization (\texttt{oeis-a224287}, $1{,}997$~lines).}
+\label{tab:lean-audit}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Section / Declaration & Lines & Role in Proof \\
+\midrule
+\texttt{OMA.S\_oeis\_a224287.main} & 1--56 & Statement (\texttt{MultiplicityFree}, \texttt{ContainsPattern}) \\
+Sec.~1 (\texttt{notFree}, \texttt{leftTab}, \texttt{rightTab}) & 16--122 & $w \in S_{12}$ and two $\EG(w)$ tableaux on $\delta_6$ \\
+Sec.~2 (\texttt{pattern\_eq\_blockPerm}) & 123--302 & Pattern classification $\mathrm{blockPerm}(r,c,x,y,z)$ \\
+Sec.~3 (\texttt{runList\_of\_eg}, \texttt{runList\_split}) & 303--679 & Unwinding and direct-sum word split \\
+Sec.~4 (\texttt{enumSkew}, \texttt{mem\_enumCols}) & 680--1165 & Skew-tableau enumerator and completeness \\
+Sec.~5 (\texttt{checkAllA\_true}, \texttt{checkAllProper\_true}) & 1166--1260 & Kernel checks (\texttt{decide +kernel}, $16{+}119$ cases) \\
+Sec.~6 (\texttt{split\_tableau}, \nolinkurl{multiplicityFree_blockPerm}) & 1261--1983 & Splitting, completeness, and uniqueness \\
+\texttt{OMA.disproof} & 1985--1997 & Disproof of \texttt{OMA.S\_oeis\_a224287.main} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compiling \nolinkurl{proof.lean} directly with \texttt{lake env lean} under Lean~4.33.1 exits with status~$0$, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms; \texttt{\#print axioms OMA.disproof} reports strictly
+\[
+  \text{\texttt{[propext, Classical.choice, Quot.sound]}}.
+\]
+To reproduce the verification locally, clone the Left to Solve repository at \url{https://github.com/lefttosolve2/open-math-agents}, check out PR~\texttt{\#186861} (branch \texttt{oma/oeis-a224287}), fetch the pinned \texttt{formal-conjectures} Mathlib cache as documented in \nolinkurl{VERIFY.md}, and run \texttt{tools/check.sh proofs/oeis-a224287.lean}.
+
+\medskip
+\noindent\textbf{Methodology Note.} Counterexample discovery, proof structuring, and Lean~4 formalization were carried out within an error-corrected automated mathematical research workflow inspired by Loader, Oppenheim, and Osborne~\cite{loader2026}, with independent Python cross-verification and full Lean~4 kernel checking.
+
+\begin{thebibliography}{10}
+
+\bibitem{billeypawlowski2014}
+S.~Billey and B.~Pawlowski,
+\emph{Permutation patterns, Stanley symmetric functions, and generalized Specht modules},
+J.\ Combin.\ Theory Ser.\ A \textbf{127} (2014), 85--120, \texttt{arXiv:1304.7870}.
+
+\bibitem{billeygaopawlowski2025}
+S.~C. Billey, Y.~Gao, and B.~Pawlowski,
+\emph{Introduction to the cohomology of the flag variety},
+\texttt{arXiv:2506.21064} [math.CO], June 2025.
+
+\bibitem{edelmangreene1987}
+P.~Edelman and C.~Greene,
+\emph{Balanced tableaux},
+Adv.\ Math.\ \textbf{63} (1987), 42--99.
+
+\bibitem{loader2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{oeisA224287}
+OEIS Foundation Inc.,
+\emph{Sequence A224287: Number of multiplicity-free permutations of length~$n$},
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A224287}.
+
+\bibitem{stanley1984}
+R.~P. Stanley,
+\emph{On the number of reduced decompositions of elements of Coxeter groups},
+European J.\ Combin.\ \textbf{5} (1984), 359--372.
+
+\bibitem{stembridge2001}
+J.~R. Stembridge,
+\emph{Multiplicity-free products of Schur functions},
+Ann.\ Combin.\ \textbf{5} (2001), no.~2, 113--121.
+
+\bibitem{tenner2015}
+B.~E. Tenner,
+\emph{Database of permutation pattern avoidance},
+\url{http://math.depaul.edu/bridget/patterns.html}, Pattern~\texttt{P0045}.
+
+\end{thebibliography}
+
+\end{document}

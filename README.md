@@ -21,6 +21,14 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 | **5** | [**Lieb's Permanental Dominance Conjecture in Order Six**](results/lieb-permanental-dominance-order-6/) | **Full Resolution (Order 6)** *(all 1,455 subgroups / 56 conjugacy classes / 317 irreducible characters of $S_6$ on all $6 \times 6$ complex Hermitian PSD matrices: all 40 intransitive classes incl. 11 subdirect classes, 23 deg-6 WB-SOS masters + 5 elementary masters, new elementary CORE #1 $C_3 \wr C_2(\omega,+1)$, **CORE #2 $C_2 \wr S_3(\mathbf{1})$ prior-proved by Daniel Tubbenhauer `arXiv:2611.22058`** with independent 51-term WB-Schur cert, and new 23-block Multilinear Mixed-Degree WB-Schur certs for CORES #3–#4 $\operatorname{PGL}(2,5)$; $n \ge 7$ remains open)* | ✅ | [`formal/Conjectures/LiebOrder6/Main.lean`](formal/Conjectures/LiebOrder6/Main.lean) *(36 modules, 35,344 LOC; all 1,455 subgroups & 317 irreps, 55/55 audited theorems, pure kernel `decide +kernel`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24633502) · [Preprint PDF](preprints/05-lieb-permanental-dominance-order-6/mcbee-2026-lieb-order-6.pdf) · [`PROOF.md`](results/lieb-permanental-dominance-order-6/PROOF.md) · `python3 verify_lieb6_hard.py` (~9s) |
 | **6** | [**Gyires's Permanent Ratio Conjecture (Minc Conjecture 20): Order 4 & All-$n$**](results/gyires-conjecture-20/) | **Full Resolution at Order 4 + All-$n$ Neighborhoods & Families** *(proves stronger single-term $32\operatorname{per}(A)^2 \ge 3\operatorname{per}(AA^T)$ and Gyires Conj. 20 on **all** of $\Omega_4$ with equality iff $A = J_4$, advancing beyond Chang 1990 $n \le 3$ and Lavi 2026 $\partial\Omega_4$; plus all-$n$ structural equivalences & VdW depth barrier, all-$n$ perm-equiv PSD, all-$n$ $S_n$-symmetric Lorentzian & uniform-plus-identity incl. negative $\beta$, zero-computer $n=3$, explicit all-$n$ Frobenius $\|A-J_n\|_F \le \frac{1}{10}n^{-5/12}$ & Schatten-1 / low-rank balls, and 1D truncated-Gaussian mother inequality; unrestricted interior $n \ge 5$ remains open)* | ✅ | [`formal/Conjectures/GyiresConjecture20/Main.lean`](formal/Conjectures/GyiresConjecture20/Main.lean) *(16 modules, 13,761 LOC; 45/45 audited theorems; 829× Q20 compressed 4,726-leaf kernel tree `[propext]`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24633504) · [Preprint PDF](preprints/06-gyires-conjecture-20/mcbee-2026-gyires-conjecture-20.pdf) · [`PROOF.md`](results/gyires-conjecture-20/PROOF.md) · `python3 verify_alln.py && python3 verify_all_n4.py` (~15s) |
 
+### Standalone Preprints 07–09 (Lean 4.33.1 Formalizations for Left to Solve)
+
+| # | Result | Exact Scope | Lean 4.33.1 + Mathlib | Primary Artifacts & Verifiers |
+|---:|:---|:---|:---:|:---|
+| **7** | [**Disproof of Boulanger's Conjecture 3.6 (`arXiv:2501.14657`)**](preprints/07-boulanger-heptagon-conjecture-3-6/) | **Disproof (Heptagonal Hecke Group)** *(explicit coprime pair $x = 5 + 2\lambda + 3\lambda^2, y = -2 - 6\lambda + 4\lambda^2$ over $\mathbb{Z}[2\cos(\pi/7)]$ mapping to $[\bar{1}:\bar{0}] \pmod 2$ with 18-step hyperbolic stabilizer of trace $< -2$)* | ✅ | [`arxiv-2501.14657.lean`](preprints/07-boulanger-heptagon-conjecture-3-6/arxiv-2501.14657.lean) *(519 LOC, `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`)* · [Preprint PDF](preprints/07-boulanger-heptagon-conjecture-3-6/mcbee-2026-boulanger-heptagon.pdf) · [Receipt `#11109` (merged on `upstream/main`)](https://lefttosolve.com/p/arxiv-2501.14657) |
+| **8** | [**Disproof of Billey–Pawlowski Conjecture 3 (OEIS A224287)**](preprints/08-billey-pawlowski-conjecture-3/) | **Disproof (Minimal Non-Multiplicity-Free Permutations)** *(explicit $S_{12}$ involution $w = 456123 \oplus 563412$ with $[s_{\delta_6}]F_w = 2$ while all proper patterns $k \le 11$ are multiplicity-free across $119$ nontrivial reduced configurations)* | ✅ | [`oeis-a224287.lean`](preprints/08-billey-pawlowski-conjecture-3/oeis-a224287.lean) *(1,997 LOC, `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`)* · [Preprint PDF](preprints/08-billey-pawlowski-conjecture-3/mcbee-2026-billey-pawlowski-conj-3.pdf) · [PR `#186861`](https://github.com/lefttosolve2/open-math-agents/pull/186861) |
+| **9** | [**Proof of Colin Barker's Conjecture for OEIS A206198**](preprints/09-barker-oeis-a206198/) | **Full Proof ($a(n) = 100\,a(n-3)$ for $n > 7$)** *(proves exact rational g.f. and closed formula $2(2 \cdot 25792\, w(m-6) w(m-7) + 876\, w(m-5)^2)$ via interior rigidity certificates & $10$-way corner-arc decoupling bijection)* | ✅ | [`oeis-a206198.lean`](preprints/09-barker-oeis-a206198/oeis-a206198.lean) *(10,286 LOC, `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`)* · [Preprint PDF](preprints/09-barker-oeis-a206198/mcbee-2026-barker-a206198.pdf) · [Receipt `#55739`](https://lefttosolve.com/r/55739) · `python3 verify_all_checks.py` |
+
 ### Verification Status Legend
 
 - ✅ **Fully formalized in Lean 4.33.1 + Mathlib v4.33.1 (`formal/`):** All six papers build together under `cd formal && lake build Conjectures` (**85 track modules + root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, 0 errors, 0 warnings, 0 escape tokens**). Running `lake env lean audit_all_axioms.lean` verifies that all **146 / 146** headline theorems depend **strictly on `[propext, Classical.choice, Quot.sound]`** (with `GyiresConjecture20.Order4.rootCertTree_ok` depending solely on `[propext]`). Every track passed an independent adversarial Definition Fidelity & soundness audit against Mathlib v4.33.1 source (see [`formal/README.md`](formal/README.md) for exact scope boundaries).
@@ -127,13 +135,16 @@ Unsolved exploratory probes and superseded drafts are deliberately excluded from
 │   ├── levit-mandrescu-vwc/
 │   ├── lieb-permanental-dominance-order-6/
 │   └── gyires-conjecture-20/
-├── preprints/                # 6 standalone publication-ready LaTeX manuscripts & PDFs
+├── preprints/                # 9 standalone publication-ready LaTeX manuscripts & PDFs
 │   ├── 01-chollet-permanent-through-10/
 │   ├── 02-lieb-permanental-dominance-order-5/
 │   ├── 03-matroid-order-complex-h-unimodality/
 │   ├── 04-levit-mandrescu-vwc/
 │   ├── 05-lieb-permanental-dominance-order-6/
-│   └── 06-gyires-conjecture-20/
+│   ├── 06-gyires-conjecture-20/
+│   ├── 07-boulanger-heptagon-conjecture-3-6/
+│   ├── 08-billey-pawlowski-conjecture-3/
+│   └── 09-barker-oeis-a206198/
 ├── sources/
 │   └── PROVENANCE.md         # Verbatim arXiv / Hexagon Math / priority screening manifest
 ├── ooooooob-version-c/       # Computational counterexample search (arXiv:2605.23213)

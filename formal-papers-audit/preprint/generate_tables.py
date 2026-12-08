@@ -260,7 +260,7 @@ def write_kernel_spotcheck_table(kspot: dict, out_path: Path) -> None:
         r"arXiv ID & Build Jobs & Build Wall (s) & Audited Decls & \texttt{\#print axioms} Checked & Axioms Observed \\",
         r"\midrule",
     ]
-    for aid in ("2601.18450", "2603.00210", "2608.19538"):
+    for aid in ("2601.10753", "2601.18450", "2603.00210", "2604.06657", "2608.19538"):
         p = kspot["papers"][aid]
         # Extract audited declaration count from lake exe axioms stdout
         m = re.search(r"audited (\d+) declaration", p["lake_exe_axioms_stdout"])
@@ -481,7 +481,17 @@ def write_bibliography(cohort1: dict, cohort2: dict, prov: dict, arm1_hist: dict
 }}"""
         )
 
-    out_path.write_text("\n\n".join(entries) + "\n", encoding="utf-8")
+    bib_text = "\n\n".join(entries) + "\n"
+    for ch, rep in [("ć", r"{\'{c}}"), ("ö", r'{\"{o}}'), ("á", r"{\'{a}}")]:
+        bib_text = bib_text.replace(ch, rep)
+    out_path.write_text(bib_text, encoding="utf-8")
+
+
+def ascii_tex_accents(s: str) -> str:
+    """Convert non-ASCII Latin accents to 7-bit pdflatex sequences."""
+    for ch, rep in [("ć", r"\'c"), ("ö", r'\"o'), ("á", r"\'a")]:
+        s = s.replace(ch, rep)
+    return s
 
 
 def tex_escape_preserve_math(s: str) -> str:
@@ -544,7 +554,7 @@ def write_latex_bibliography(cohort1: dict, cohort2: dict, prov: dict, arm1_hist
 
     lines = [
         r"\begin{thebibliography}{36}",
-        *items,
+        *(ascii_tex_accents(it) for it in items),
         r"\end{thebibliography}",
         "",
     ]

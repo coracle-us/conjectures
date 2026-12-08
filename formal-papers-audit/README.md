@@ -21,7 +21,7 @@
   - **0** mathematical bugs detected across **15** selected targets (**14** megatheorem-bearing files + **1** cohort metadata anomaly `MomentCurve.lean` with 0 `@[megatheorem]` declarations; **152 / 159** flagged `PaperLib` files carry automated sanity checks).
 
 - **Lean `v4.36.0` Kernel Spot-Check & Blind Cross-Family Integrity Audit (CoE I1–I4):**
-  - **3 / 3** pivotal packages (`2601.18450`, `2603.00210`, `2608.19538`) built (`exit 0`, **2,204** audited declarations, 0 duplicates, 0 megatheorems, **15 / 15** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
+  - **5 / 5** pivotal packages (`2601.10753`, `2601.18450`, `2603.00210`, `2604.06657`, `2608.19538`) built (`exit 0`, **3,446** audited declarations, 0 duplicates, 0 megatheorems, **26 / 26** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
   - **33 / 33** exact zero-float Python verifier/differential test scripts exit `0` with `0` AST float flags and `0` markdown table diffs.
 
 ---

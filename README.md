@@ -29,6 +29,12 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 | **8** | [**Disproof of Billey–Pawlowski Conjecture 3 (OEIS A224287)**](preprints/08-billey-pawlowski-conjecture-3/) | **Disproof (Minimal Non-Multiplicity-Free Permutations)** *(explicit $S_{12}$ involution $w = 456123 \oplus 563412$ with $[s_{\delta_6}]F_w = 2$ while all proper patterns $k \le 11$ are multiplicity-free across $119$ nontrivial reduced configurations)* | ✅ | [`oeis-a224287.lean`](preprints/08-billey-pawlowski-conjecture-3/oeis-a224287.lean) *(1,997 LOC, `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24938156) · Hexagon `2612.00697v1` *(reserved)* · [Preprint PDF](preprints/08-billey-pawlowski-conjecture-3/mcbee-2026-billey-pawlowski-conj-3.pdf) · [PR `#186861`](https://github.com/lefttosolve2/open-math-agents/pull/186861) |
 | **9** | [**Proof of Colin Barker's Conjecture for OEIS A206198**](preprints/09-barker-oeis-a206198/) | **Full Proof ($a(n) = 100\,a(n-3)$ for $n > 7$)** *(proves exact rational g.f. and closed formula $2(2 \cdot 25792\, w(m-6) w(m-7) + 876\, w(m-5)^2)$ via interior rigidity certificates & $10$-way corner-arc decoupling bijection)* | ✅ | [`oeis-a206198.lean`](preprints/09-barker-oeis-a206198/oeis-a206198.lean) *(10,286 LOC, `[propext, Classical.choice, Quot.sound]`, 0 `sorry`, 0 `native_decide`)* · [Zenodo DOI](https://doi.org/10.5281/zenodo.24938332) · Hexagon `2612.00699v1` *(reserved)* · [Preprint PDF](preprints/09-barker-oeis-a206198/mcbee-2026-barker-a206198.pdf) · [Receipt `#55739`](https://lefttosolve.com/r/55739) · `python3 verify_all_checks.py` |
 
+### Independent Forensic Audit (2026)
+
+| # | Study | Exact Scope | Verification | Primary Artifacts & Reproducer |
+|---:|:---|:---|:---:|:---|
+| **Audit** | [**When AI Formalizes Research Mathematics: Independent Forensic Audit of `formal-papers-2026` & `PaperLib`**](formal-papers-audit/) | **Forensic Audit (2026-12-07 Snapshot)** *(Play B N=30: 30/30 formalized `[27 MAIN, 3 MINOR]`, 28/30 live `[25 MAIN, 3 MINOR, 1 SHIFT, 1 WITHDRAWN]`, 6/30 claim caveats; Play A N=15: 0 bugs, 152/159 flagged files checked; 5/30 independent Lean `v4.36.0` kernel spot-check: 3,446 decls, 26/26 standard axioms)* | ✅ | [Zenodo DOI](https://doi.org/10.5281/zenodo.24988499) · [GitHub Release](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0) · [Preprint PDF](formal-papers-audit/preprint/main.pdf) · [`formal-papers-audit/README.md`](formal-papers-audit/README.md) · `python3 formal-papers-audit/reproduce_all.py` |
+
 ### Verification Status Legend
 
 - ✅ **Fully formalized in Lean 4.33.1 + Mathlib v4.33.1 (`formal/`):** All six papers build together under `cd formal && lake build Conjectures` (**85 track modules + root `Conjectures.lean`, 105,667 track LOC / 105,698 total LOC, 0 errors, 0 warnings, 0 escape tokens**). Running `lake env lean audit_all_axioms.lean` verifies that all **146 / 146** headline theorems depend **strictly on `[propext, Classical.choice, Quot.sound]`** (with `GyiresConjecture20.Order4.rootCertTree_ok` depending solely on `[propext]`). Every track passed an independent adversarial Definition Fidelity & soundness audit against Mathlib v4.33.1 source (see [`formal/README.md`](formal/README.md) for exact scope boundaries).
@@ -145,6 +151,7 @@ Unsolved exploratory probes and superseded drafts are deliberately excluded from
 │   ├── 07-boulanger-heptagon-conjecture-3-6/
 │   ├── 08-billey-pawlowski-conjecture-3/
 │   └── 09-barker-oeis-a206198/
+├── formal-papers-audit/      # Independent forensic audit of formal-papers-2026 & PaperLib (DOI 10.5281/zenodo.24988499)
 ├── sources/
 │   └── PROVENANCE.md         # Verbatim arXiv / Hexagon Math / priority screening manifest
 ├── ooooooob-version-c/       # Computational counterexample search (arXiv:2605.23213)
@@ -180,5 +187,6 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 - **Preprint 7 (Boulanger Conjecture 3.6 / `arXiv:2501.14657`):** DOI [`10.5281/zenodo.24937938`](https://doi.org/10.5281/zenodo.24937938) · Hexagon [`2612.00696v1`](https://hexagonmath.org/abs/2612.00696) *(reserved)*
 - **Preprint 8 (Billey–Pawlowski Conjecture 3 / OEIS A224287):** DOI [`10.5281/zenodo.24938156`](https://doi.org/10.5281/zenodo.24938156) · Hexagon [`2612.00697v1`](https://hexagonmath.org/abs/2612.00697) *(reserved)*
 - **Preprint 9 (Barker Conjecture / OEIS A206198):** DOI [`10.5281/zenodo.24938332`](https://doi.org/10.5281/zenodo.24938332) · Hexagon [`2612.00699v1`](https://hexagonmath.org/abs/2612.00699) *(reserved)*
+- **Independent Forensic Audit (`formal-papers-2026` & `PaperLib`):** DOI [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499) · GitHub Release [`formal-papers-audit-v1.0`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0)
 
 When citing an individual theorem or counterexample, please cite both the corresponding preprint DOI / software archive and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

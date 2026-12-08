@@ -1,8 +1,12 @@
 # Forensic Audit of Autonomous Lean 4 Formalizations (`formal-papers-2026` & `PaperLib`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988499.svg)](https://doi.org/10.5281/zenodo.24988499) [![Release](https://img.shields.io/badge/GitHub%20Release-formal--papers--audit--v1.0-blue)](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0)
+
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Repository:** `https://github.com/coracle-us/conjectures` (`formal-papers-audit/`)  
 **Preprint:** [`preprint/main.pdf`](preprint/main.pdf) ([`preprint/main.tex`](preprint/main.tex))  
+**Zenodo Preprint DOI:** [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499) ([Zenodo Record](https://zenodo.org/records/24988499))  
+**GitHub Release:** [`formal-papers-audit-v1.0`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0)  
 **Audit Snapshot Date:** December 7, 2026  
 **Pinned Upstream Commits Audited:**
 - `google-deepmind/formal-papers-2026`: `8cd73ceae7ea5b64c09aafdc37ce69971b5175cc`

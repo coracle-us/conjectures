@@ -1,0 +1,63 @@
+# Forensic Audit of Autonomous Lean 4 Formalizations (`formal-papers-2026` & `PaperLib`)
+
+**Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
+**Repository:** `https://github.com/coracle-us/conjectures` (`formal-papers-audit/`)  
+**Preprint:** [`preprint/main.pdf`](preprint/main.pdf) ([`preprint/main.tex`](preprint/main.tex))  
+**Audit Snapshot Date:** December 7, 2026  
+**Pinned Upstream Commits Audited:**
+- `google-deepmind/formal-papers-2026`: `8cd73ceae7ea5b64c09aafdc37ce69971b5175cc`
+- `google-deepmind/formal-papers` (`PaperLib`): `d081ab71d92aad862e8210b75907fd7dde874dd7`
+
+---
+
+## Headline Verified Findings
+
+- **Play B — Refutation Fidelity ($N = 30$: Arm 1 $N = 12$ curated + Arm 2 $N = 18$ uniform sample from 97-paper pool, seed `20261207`):**
+  - **Paper-level vs. formalized arXiv revisions:** **30 / 30 (100.0%, descriptive Wilson score 95% CI [88.65%, 100.00%])** contain at least one genuine mathematical error (**27 / 30** `GENUINE_MAIN_REFUTATION` [`11/12` Arm 1, `16/18` Arm 2]; **3 / 30** `GENUINE_MINOR_ERRATUM` [`1/12` Arm 1, `2/18` Arm 2]; two-sided Fisher exact $p = 1.0000$).
+  - **Paper-level vs. live arXiv (2026-12-07):** **28 / 30 (93.3%, descriptive Wilson score 95% CI [78.68%, 98.15%])** remain genuine (**25 / 30** `MAIN`, **3 / 30** `MINOR`), with **1** `AI_SEMANTIC_SHIFT` (`2601.12383` patched in live `v2`) and **1** `WITHDRAWN` (`2603.00210` withdrawn at `v2`). Uniform Arm 2 achieves **18 / 18 (100.0%, [82.41%, 100.00%])** against both versions, characterizing the 97-paper remaining pool (`ce_hits == 0`: **5/5**; `ce_hits > 0`: **13/13**; Fisher $p = 0.4902$ on `MAIN`).
+  - **Claim-level fidelity caveats:** **6 / 30 (20.0%)** papers mix valid refutations with subsidiary claim-level caveats (repaired premise, stripped `w.h.p.` quantifier, unconstrained ambient set, notation caveat, or indexing shift).
+
+- **Play A — `PaperLib` Megatheorem Integrity ($N = 15$ selected targets):**
+  - **0** mathematical bugs detected across **15** selected targets (**14** megatheorem-bearing files + **1** cohort metadata anomaly `MomentCurve.lean` with 0 `@[megatheorem]` declarations; **152 / 159** flagged `PaperLib` files carry automated sanity checks).
+
+- **Lean `v4.36.0` Kernel Spot-Check & Blind Cross-Family Integrity Audit (CoE I1–I4):**
+  - **3 / 3** pivotal packages (`2601.18450`, `2603.00210`, `2608.19538`) built (`exit 0`, **2,204** audited declarations, 0 duplicates, 0 megatheorems, **15 / 15** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
+  - **33 / 33** exact zero-float Python verifier/differential test scripts exit `0` with `0` AST float flags and `0` markdown table diffs.
+
+---
+
+## One-Command Offline Reproduction
+
+No network access is required to reproduce all Python checks, statistics, table generation, and PDF compilation:
+
+```bash
+# 1. Run all 33 zero-float verifiers, AST checks, stats, markdown diffs, preregistration & firewall lints
+python3 formal-papers-audit/reproduce_all.py
+
+# 2. Regenerate LaTeX tables and synchronized bibliography from JSON artifacts
+python3 formal-papers-audit/preprint/generate_tables.py
+
+# 3. Compile manuscript offline via Tectonic (uses tables/bibliography.tex; exit 0 offline)
+cd formal-papers-audit/preprint && tectonic main.tex
+```
+
+*(Note: `repos/` [~1.5 GB upstream checkouts] and `sources/` [~50 MB raw arXiv `.tex` tarballs], as well as local `release/` upload bundles, are excluded via `.gitignore` and can be re-cloned/fetched at the pinned commit SHAs and arXiv versions listed above.)*
+
+---
+
+## Repository Layout (`formal-papers-audit/`)
+
+| Path | Purpose |
+|---|---|
+| [`preprint/`](preprint/) | LaTeX source (`main.tex`), offline compiled `main.pdf`, deterministic generator (`generate_tables.py`), `tables/*.tex`, and `references.bib` |
+| [`reproduce_all.py`](reproduce_all.py) | Master offline pipeline writing [`repro_check.json`](repro_check.json) |
+| [`compute_stats.py`](compute_stats.py) | Wilson score 95% CIs, two-sided Fisher exact tests, and markdown diff verification |
+| [`PREREGISTERED_COHORT.json`](PREREGISTERED_COHORT.json) | Frozen Arm 1 ($N=12$) and Play A ($N=15$) preregistration |
+| [`PREREGISTERED_COHORT_ARM2.json`](PREREGISTERED_COHORT_ARM2.json) | Frozen Arm 2 ($N=18$, seed `20261207`) preregistration |
+| [`PLAY_B_FORENSIC_AUDIT_N30.md`](PLAY_B_FORENSIC_AUDIT_N30.md) | Complete $N=30$ Play B forensic audit report (with [`PLAY_B_FORENSIC_AUDIT.md`](PLAY_B_FORENSIC_AUDIT.md) archival Arm 1 log) |
+| [`PLAY_A_MEGATHEOREM_AUDIT.md`](PLAY_A_MEGATHEOREM_AUDIT.md) | Complete $N=15$ Play A megatheorem audit report |
+| [`play_b/`](play_b/) | Firewall-separated `specs/`, `lean/`, and `verdicts/` (adjudication memos + 31 zero-float `verify_*.py` scripts) |
+| [`play_a/`](play_a/) | Structural extractions and both zero-float differential Python suites (`oracle/test_*.py`) |
+| [`lean_kernel_spotcheck.json`](lean_kernel_spotcheck.json) | Lean `v4.36.0` `lake build`, `lake exe axioms --root Papers`, and `#print axioms` logs |
+| [`arm1_version_history.json`](arm1_version_history.json), [`version_provenance_reconciliation.json`](version_provenance_reconciliation.json) | arXiv version histories and YAML provenance reconciliations |
+| [`ASTRA_FINAL_SIGNOFF.md`](ASTRA_FINAL_SIGNOFF.md) | Multi-pass read-only GPT-6.2 Astra pre-submission audit record |

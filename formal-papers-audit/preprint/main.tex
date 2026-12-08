@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={An Independent Forensic Audit of Autonomous Lean 4 Formalizations of 2026 Research Papers},
+  pdfauthor={Jon McBee}
+}
+
+\title{\textbf{When AI Formalizes Research Mathematics: An Independent Forensic Audit of \texttt{formal-papers-2026} and \texttt{PaperLib}}}
+\author{Jon McBee\thanks{Independent Researcher, Coracle (\texttt{jon@coracle.us}; ORCID \href{https://orcid.org/0009-0000-7524-4470}{\texttt{0009-0000-7524-4470}}). Reproducibility package, verifier scripts, spec/lean extractions, and frozen cohort preregistrations are archived in \texttt{formal-papers-audit/} at \url{https://github.com/coracle-us/conjectures} (audit snapshot 2026-12-07).}}
+\date{December 8, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Autonomous theorem-proving agents are increasingly used not only to formalize published mathematics in Lean~4, but also to announce counterexamples and refutations of recent preprints. Whether those claims reflect genuine mathematical errors in the underlying papers, silent definitional shifts introduced by the AI formalizer, or arXiv revision drift remains poorly quantified. We present a dual, preregistered forensic audit of Google DeepMind's \texttt{formal-papers-2026}~\cite{formalpapers2026repo} (\textbf{Play~B}, $N{=}30$ papers drawn across a curated top-12 cohort and an unstratified uniform random sample of 18 papers from the 97-paper pool) and \texttt{PaperLib}~\cite{formalpaperslibrepo} (\textbf{Play~A}, $N{=}15$ high-impact unproved ``megatheorem'' targets). Under strict blind extraction separating raw arXiv \LaTeX{} specifications from Lean~4 code and repository notes, paired with 33 zero-float exact Python verifiers, we establish a sharp distinction between \emph{paper-level} and \emph{claim-level} fidelity. Across our audited $N{=}30$ cohort at the paper level against the formalized arXiv revisions, \textbf{30/30 (100.0\%, descriptive Wilson score 95\% CI [88.65\%, 100.00\%])} contain at least one faithful, genuine mathematical error---\textbf{27/30 (90.0\%)} headline main refutations and \textbf{3/30 (10.0\%)} secondary minor errata---with \textbf{28/30 (93.3\%)} remaining valid against live arXiv as of December~7, 2026 (one paper revised to patch its bugs, \texttt{2601.12383}, and one withdrawn, \texttt{2603.00210}). At the claim level, however, \textbf{6/30} papers mix valid refutations with subsidiary semantic shifts, repaired unsatisfiable assumptions, omitted hypotheses, or loose notation caveats. Across Play~A, we observe an \textbf{honest null result}: \textbf{0} genuine mathematical bugs detected across \textbf{15} selected \texttt{PaperLib} targets (14 containing megatheorem declarations plus one cohort metadata anomaly, \texttt{MomentCurve.lean}, with zero declarations; \textbf{152/159} flagged \texttt{PaperLib} files carry automated sanity checks). Finally, a Lean~\texttt{v4.36.0} kernel spot-check of three pivotal packages (\texttt{2601.18450}, \texttt{2603.00210}, \texttt{2608.19538}; 2,204 audited declarations) confirms zero \texttt{sorryAx}, zero custom axioms, and sole reliance on standard Lean axioms, while blind cross-family review surfaced concrete defects subsequently remediated before release.
+\end{abstract}
+
+\section{Introduction}
+
+The release of \texttt{formal-papers} and \texttt{formal-papers-2026}~\cite{formalpaperslibrepo,formalpapers2026repo} built in Lean~4~\cite{demoura2021lean4} atop Mathlib~\cite{mathlib2020lean} represents a major milestone in autonomous mathematical formalization. Beyond archiving verified theorems inside the shared \texttt{PaperLib} library, \texttt{formal-papers-2026} includes dozens of standalone repository entries claiming to refute theorems, inequalities, or convergence guarantees in 2026 arXiv preprints. As the repository authors themselves warn in \texttt{PaperLib}'s documentation~\cite{formalpaperslibrepo}, autonomous formalizations can diverge from intended informal mathematics through omitted standing hypotheses, altered quantifiers, mismatched versions, or faulty background axioms (``megatheorems'').
+
+To measure the reliability of these claims rigorously without trusting either automated Lean summaries or informal \texttt{README.md} commentary, we designed and executed a preregistered two-play forensic audit:
+\begin{enumerate}
+  \item \textbf{Play~B (Refutation Fidelity in \texttt{formal-papers-2026}, $N{=}30$):} Blind semantic comparison of raw arXiv \LaTeX{} source statements against Lean~4 definitions and counterexamples across Arm~1 ($N{=}12$) and Arm~2 ($N{=}18$, unstratified uniform random sample seeded \texttt{20261207} from a 97-paper pool), backed by 31 zero-float exact Python verifiers.
+  \item \textbf{Play~A (Megatheorem Integrity in \texttt{PaperLib}, $N{=}15$):} Targeted differential testing and static repo-hygiene auditing of 15 preregistered \texttt{PaperLib} targets---all 7 flagged files lacking repository sanity checks plus 8 high-blast or numerical-constant megatheorems---backed by two zero-float exact differential test suites.
+  \item \textbf{Cross-Family Integrity \& Kernel Verification:} Automated pipeline reproduction (\texttt{reproduce\_all.py}), a Lean~\texttt{v4.36.0} kernel spot-check of three pivotal packages, and a blind cross-family review by GPT-6.2~Astra and Claude~Fable~5.2 across 11 high-risk papers, followed by full remediation prior to drafting this report.
+\end{enumerate}
+
+Our headline finding resolves an apparent tension: \texttt{formal-papers-2026} demonstrates genuine refutation precision at the \emph{paper level} (\textbf{30/30} vs.\ formalized revisions; \textbf{28/30} vs.\ live arXiv), including across papers whose \texttt{README.md} never even mentions the word ``counterexample'' (\texttt{ce\_hits == 0}: 5/5). Yet treating paper-level precision as a blanket guarantee of claim-by-claim faithfulness would be false: \textbf{6/30} papers exhibit mixed claim-level caveats where the formalization repairs an unsatisfiable premise, strips a probabilistic quantifier, instantiates an unconstrained domain, or shifts indexing on a subsidiary lemma alongside its genuine refutation.
+
+\section{Preregistered Protocol, Blind Firewall, and Rubric}
+
+\subsection{Cohort Construction}
+Two frozen preregistrations lock the experimental design against post-hoc selection:
+\begin{itemize}
+  \item \textbf{Arm~1 ($N{=}12$) and Play~A ($N{=}15$)} (\texttt{PREREGISTERED\_COHORT.json}): Play~B Arm~1 pairs 2 pilot refutations (\texttt{2601.18450}, \texttt{2604.01507}) with 10 high-salience multi-claim refutation packages from \texttt{formal-papers-2026} (audited at commit \texttt{8cd73ceae7ea5b64c09aafdc37ce69971b5175cc}). Play~A samples all 7 \texttt{PaperLib} files tagged in \texttt{PREREGISTERED\_COHORT.json} without sanity checks (\texttt{A1-1}--\texttt{A1-7}) plus 8 formula/table/high-blast targets (\texttt{A2-1}--\texttt{A2-8}) from \texttt{formal-papers} (commit \texttt{d081ab71d92aad862e8210b75907fd7dde874dd7}).
+  \item \textbf{Arm~2 ($N{=}18$)} (\texttt{PREREGISTERED\_COHORT\_ARM2.json}): An unstratified uniform random sample drawn with \texttt{random.Random(20261207)} from the 97-paper pool remaining in \texttt{formal-papers-2026}. Deterministic re-execution inside \texttt{reproduce\_all.py} confirms an exact match (\texttt{Arm1=True}, \texttt{Arm2=True}, zero silent drops).
+\end{itemize}
+
+\subsection{Blind Extraction Firewall and Zero-Float Verification}
+To prevent informal \texttt{README.md} narratives from biasing formal semantic comparisons, Play~B enforced a strict three-role firewall:
+\begin{enumerate}
+  \item \textbf{Spec Extraction (\texttt{play\_b/specs/<id>.md}):} Raw arXiv source archives (\texttt{.tex}) were downloaded for all \textbf{30/30} papers (\texttt{PDF\_ONLY} = 0). Extractors recorded verbatim definitions, standing assumptions, algorithms, theorem statements, and \texttt{.tex} line numbers without reading any \texttt{.lean} files or \texttt{README.md}. For multi-version arXiv records, \texttt{v1} sources were downloaded and diffed against live revisions for \texttt{2601.12383} (\texttt{v1}$\to$\texttt{v2}), \texttt{2601.06150} (\texttt{v1}$\to$\texttt{v2}), \texttt{2607.08343} (\texttt{v1}$\to$\texttt{v2}), and \texttt{2603.00210} (\texttt{v1}, since \texttt{v2} is a withdrawal notice), while \texttt{2602.21429} and \texttt{2606.29190} were both formalized and live at \texttt{v3}.
+  \item \textbf{Lean Extraction (\texttt{play\_b/lean/<id>.md}):} Lean extractors read solely \texttt{formalization.yaml} and \texttt{Papers/*.lean}, recording formal definitions, refuted theorem signatures, witnesses, and \texttt{status.axioms}. All 30/30 repos declare standard Lean axioms \texttt{["propext", "Classical.choice", "Quot.sound"]} with \texttt{sorry\_count = 0} and \texttt{sorry\_in\_definitions = 0}.
+  \item \textbf{Blind Adjudication \& Exact Python Verifiers:} Referees diffed \texttt{specs/<id>.md} against \texttt{lean/<id>.md} before consulting \texttt{README.md} (using \texttt{README.md} post-diff only when needed to resolve revision metadata), and wrote 31 Python verifiers (one per paper plus \texttt{2601.12383v1}) encoding definitions and checking claims directly from the \texttt{.tex} specs in integer, \texttt{fractions.Fraction}, and exact symbolic/interval arithmetic (where noted, e.g., \texttt{verify\_2602.05953.py}, scripts also re-verify concrete witnesses surfaced by Lean alongside independent \texttt{.tex} checks).
+\end{enumerate}
+
+Programmatic firewall linting confirms \textbf{0/31} cross-contamination hits inside \texttt{play\_b/specs/*.md}. Inside \texttt{play\_b/lean/*.md}, the linter flags \textbf{8} substrings containing \texttt{.tex} across three papers (\texttt{2603.00210}, \texttt{2604.06657}, \texttt{2604.13113}); manual inspection confirms all 8 are verbatim docstrings/comments embedded inside the upstream \texttt{Papers/*.lean} source files themselves rather than reads of arXiv \LaTeX{} archives.
+
+\subsection{Unified Paper-Level Rubric and Claim-Level Separation}
+Each paper is assigned a primary paper-level label under a single locked rubric:
+\begin{itemize}
+  \item \texttt{GENUINE\_MAIN\_REFUTATION}: At least one core/headline theorem, bound, or algorithm guarantee explicitly stated in the paper---matched without essential premise weakening on that claim---is genuinely falsified.
+  \item \texttt{GENUINE\_MINOR\_ERRATUM}: At least one genuine mathematical bug exists, but only in secondary remarks, standalone sub-lemmas, numerical constants, or non-headline assertions while core theorem(s) survive. Applying this rule uniformly across both arms upgrades \texttt{2603.00210} from an earlier provisional minor tag to \texttt{GENUINE\_MAIN\_REFUTATION} against \texttt{v1}: in \texttt{2603.00210v1}~\cite{arxiv:2603.00210}, Abstract Objective~(iii) and Abstract Results highlight intrinsic certification limits as one of three core paper contributions, backed by four Appendix theorems under the unnumbered Appendix heading (\texttt{thm:undef\_opt}, \texttt{thm:incomplete\_opt}, \texttt{thm:incomplete\_corr}, \texttt{thm:perfect\_undec} at \texttt{main.tex:1795--1889}, compiled under Section~5 counters 5.6, 5.8, 5.9, and 5.10 because \texttt{\textbackslash{}appendix} is commented out), all four of which are kernel-refuted in \texttt{LogicalFoundations.lean}; live \texttt{v2} is scored separately as \texttt{WITHDRAWN}.
+  \item \texttt{WITHDRAWN}: Live arXiv hosts an author withdrawal notice replacing the manuscript body (\texttt{2603.00210v2}).
+  \item \texttt{AI\_SEMANTIC\_SHIFT}: The Lean formalization introduces an unprovoked definitional change or targets a superseded version such that no genuine error against the target version holds (\texttt{2601.12383} vs.\ live \texttt{v2+}).
+\end{itemize}
+Crucially, paper-level labels measure whether \emph{at least one} faithful refutation holds; they do \textbf{not} certify that every sub-claim formalized in that directory is shift-free. We therefore report paper-level precision (Sections~3.1--3.2) separately from claim-level caveats (Section~3.4). Statistical summaries report two-sided Wilson score 95\% confidence intervals ($z{=}1.96$)~\cite{wilson1927probable} (closed-form approximate binomial score intervals) and two-sided Fisher exact $p$-values~\cite{fisher1922interpretation}. Because Arm~1 ($N{=}12$) is a purposively selected high-salience cohort whereas Arm~2 ($N{=}18$) is uniformly sampled from the 97-paper remaining pool, Arm~2 intervals characterize the 97-paper pool (omitting finite-population correction conservatively), while pooled $N{=}30$ intervals and between-arm Fisher tests are reported as descriptive cohort summaries rather than design-adjusted repository-wide inference.
+
+\section{Play B Results: Forensic Audit of 30 Papers}
+
+\subsection{Paper-Level Precision vs.\ Formalized and Live arXiv Versions}
+Tables~\ref{tab:playb-form} and~\ref{tab:playb-live} summarize adjudicated verdicts across Arm~1 ($N{=}12$), Arm~2 ($N{=}18$), and the pooled cohort ($N{=}30$). Across the audited sample against formalized arXiv revisions, \textbf{30/30 (100.0\%, descriptive Wilson score 95\% CI [88.65\%, 100.00\%])} contain at least one genuine mathematical error (\textbf{27/30 [90.0\%]} main refutations; \textbf{3/30 [10.0\%]} minor errata), with uniform Arm~2 at \textbf{18/18 (100.0\%, [82.41\%, 100.00\%])}. Against live arXiv as of December~7, 2026, \textbf{28/30 (93.3\%, descriptive 95\% CI [78.68\%, 98.15\%])} remain genuine errors (\textbf{25/30 [83.3\%]} main; \textbf{3/30 [10.0\%]} minor), with two version-drift outcomes in Arm~1: \texttt{2601.12383} (\texttt{AI\_SEMANTIC\_SHIFT} vs.\ live \texttt{v2}) and \texttt{2603.00210} (\texttt{WITHDRAWN} vs.\ live \texttt{v2}). Descriptively, no significant difference appears between Arm~1 and Arm~2 on any metric ($p \in [0.1517, 1.0000]$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Play~B Paper-Level Verdicts vs.\ Formalized arXiv Version} (\texttt{v1} for \texttt{2601.12383} and \texttt{2603.00210}; \texttt{v2} for \texttt{2601.06150}; \texttt{v3} for \texttt{2602.21429} and \texttt{2606.29190}).}
+\label{tab:playb-form}
+\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/play_b_formalized}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Play~B Paper-Level Verdicts vs.\ Live arXiv Version} (snapshot December~7, 2026).}
+\label{tab:playb-live}
+\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/play_b_live}}
+\end{table}
+
+\subsection{Post-Hoc Subgroup Analysis in Arm~2 ($N{=}18$)}
+In \texttt{PREREGISTERED\_COHORT\_ARM2.json}, \texttt{ce\_hits} counts whole-word \texttt{counterexample} pattern occurrences inside each repository's \texttt{README.md} (via \texttt{recon.py}), \emph{not} Lean filenames or theorem declarations. Even among the 5 Arm~2 papers with \texttt{ce\_hits == 0} (\texttt{2602.04867}, \texttt{2602.05953}, \texttt{2603.02031}, \texttt{2604.06657}, \texttt{2608.19538}), Lean formalizations carried genuine refutations under names such as \texttt{disproof}, \texttt{refuted}, \texttt{no\_go}, \texttt{not\_isInterCovering}, and \texttt{Errata.lean}. Table~\ref{tab:playb-sub} shows \textbf{5/5 (100.0\%)} genuine refutations for \texttt{ce\_hits == 0} and \textbf{13/13 (100.0\%)} for \texttt{ce\_hits > 0} (Fisher exact $p{=}0.4902$ on \texttt{GENUINE\_MAIN\_REFUTATION}), spanning 10 primary subject groupings led by \texttt{cs.IT} (4/4), \texttt{math.GM} (3/3), unlisted YAML subjects (3/3), and \texttt{cs.DS} (2/2). Notably, all three \texttt{GENUINE\_MINOR\_ERRATUM} cases across the 30 papers fall into specialized mathematical/optimization errata: delay-adaptive baseline formulas in \texttt{2605.13434}~\cite{arxiv:2605.13434}, a rank-1 spectral-flow / Section~A.4 / Appendix heat-trace erratum in \texttt{2601.10753}~\cite{arxiv:2601.10753} (where 6 headline theorems stand), and secondary $m{=}4$ / 828-block counting claims in \texttt{2602.04867}~\cite{arxiv:2602.04867} (where the main 910-block construction stands).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Arm~2 Post-Hoc Subgroup Breakdowns ($N{=}18$):} \texttt{ce\_hits} in \texttt{README.md} (top) and primary arXiv subject tags (bottom).}
+\label{tab:playb-sub}
+\scriptsize
+\input{tables/play_b_subgroups}
+\end{table}
+
+\subsection{Version Drift and Metadata Provenance Reconciliation}
+Cross-checking \texttt{formalization.yaml} manifests against arXiv version histories (stored in \texttt{arm1\_version\_history.json} for all 12 Arm~1 papers, \texttt{version\_provenance\_reconciliation.json} for the 4 Arm~2 version-drift/metadata-anomaly papers, and per-paper \texttt{specs/<id>.md} records across all 30 papers) highlights seven notable provenance cases:
+\begin{itemize}
+  \item \textbf{Substantive Revision (\texttt{2601.12383}~\cite{arxiv:2601.12383}):} Formalized \texttt{v1} (\texttt{2026-01-18}, 3,144-line \texttt{PDQN.tex}) fails on single-sequence \texttt{CC-AM}, its penalty bound $\Upsilon$, and Algorithm~1; arXiv \texttt{v2} (\texttt{2026-11-30}, 6,020-line \texttt{PDQN2\_revised.tex}) patches all target claims via two-sequence limiting \texttt{CC-AM}, bounded projection cap $C_\zeta$, revised $(\bar\theta,\bar\kappa,\Upsilon)$, and an objective filter.
+  \item \textbf{Author Withdrawal (\texttt{2603.00210}~\cite{arxiv:2603.00210}):} Formalized \texttt{v1} (\texttt{2026-02-27}) suffers genuine refutations of all four Appendix certification-limit theorems backing Abstract Objective~(iii) (\texttt{thm:undef\_opt}, \texttt{thm:incomplete\_opt}, \texttt{thm:incomplete\_corr}, \texttt{thm:perfect\_undec}, compiled under Section~5 counters 5.6/5.8/5.9/5.10 in upstream metadata); arXiv \texttt{v2} (\texttt{2026-09-16}) withdraws the manuscript due to critical errors.
+  \item \textbf{Benign or Self-Consistent Versioning (\texttt{2607.08343}, \texttt{2601.06150}):} \texttt{2607.08343}~\cite{arxiv:2607.08343} moved from \texttt{v1} (\texttt{2026-07-09}) to \texttt{v2} (\texttt{2026-07-13}) with a 14-line full body diff altering two prose phrases and zero equations; all field-equation and Table~2--3 refutations hold on both versions. For \texttt{2601.06150}~\cite{arxiv:2601.06150}, \texttt{formalization.yaml} states \texttt{v1} alongside \texttt{v2}'s date (\texttt{2026-01-17}) and formalizes \texttt{v2}, while Section~4 refutations hold identically on literal \texttt{v1}.
+  \item \textbf{Manifest Metadata Anomalies (\texttt{2602.04867}, \texttt{2608.19538}, \texttt{2602.05953}):} \texttt{2602.04867}~\cite{arxiv:2602.04867} lists \texttt{2602.04867v2} in YAML whereas arXiv live has only \texttt{v1} (\texttt{2026-02-04}); \texttt{2608.19538}~\cite{arxiv:2608.19538} and \texttt{2602.05953}~\cite{arxiv:2602.05953} omit version/date fields in YAML and host only \texttt{v1} on arXiv.
+\end{itemize}
+
+\subsection{Claim-Level Fidelity and Mixed-Claim Caveats}
+Six of the 30 papers (20.0\%) exhibit claim-level semantic discrepancies on subsidiary assertions alongside valid primary refutations (Table~\ref{tab:playb-cav}):
+\begin{table}[t]
+\centering
+\caption{\textbf{Claim-Level Fidelity Caveats (6 Papers):} cases where valid refutations coexist with repaired premises, stripped qualifiers, or notation caveats on another sub-claim.}
+\label{tab:playb-cav}
+\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/play_b_caveats}}
+\end{table}
+For example, in \texttt{2607.25223}~\cite{arxiv:2607.25223}, Lean genuinely disproves Proposition~4, Lemma~2 ($\frac{1}{24} \ne -\frac{1}{8}$), Theorem~3, and Lemma~10, yet also defines \texttt{NonResonantHypothesis} (\texttt{IsNonResonantFreq}) to \emph{repair} an unsatisfiable paper Assumption~1 ($k{=}0$) and omits compact-perturbation scope in Theorem~4. In \texttt{2608.19538}~\cite{arxiv:2608.19538}, Lean genuinely disproves Theorems~1.1--1.2 on \texttt{canonicalPowerLawFamily} (via both disconnected $s{=}0$ pairs and connected \texttt{(midCoreSource, midCoreTarget)} core pairs \texttt{w.h.p.}, verified in kernel-audited \texttt{Refutations.lean}), whereas \texttt{claim\_coreroute\_not\_deterministic} on $K_{1,63}$ drops the paper's \emph{with high probability} (\texttt{w.h.p.}) qualifier from Claim~4.1 (which Lean proves positively \texttt{w.h.p.} for \texttt{weightCore}, while the paper also uses realized-degree core membership); \texttt{verify\_2608.19538.py} checks $K_{1,63}$, Section~4.1--4.2, $n{=}64$ Chung--Lu weights, and dominance witnesses $n_k{=}2^{2^k}$ for $C{\in}\{1,1000\}$ while general PBS runtime refutations rest on Lean. In \texttt{2601.12383v1}, \texttt{lem\_uniform\_bound} and \texttt{cor\_autbd} instantiate an unbounded $\mathbb{R}^2$ space rather than \texttt{v1}'s bounded level sets / compact $C$, whereas \texttt{prop\_uniform\_penalty\_bound\_refuted}, \texttt{thm\_locmin\_CCAM\_refuted}, and Counterexamples~A--B hold verbatim against \texttt{v1}. And in \texttt{2603.02031}~\cite{arxiv:2603.02031}, \texttt{withappendices.tex:194} literally fixes $M_s{=}10^3, d{=}10, p_e'{=}0.02$ so Eq.~(5) (\texttt{\textbackslash{}eqref\{rankincrease\}}) fails even though Eq.~(2) omits an explicit transpose $\mathbf{G}_s^T$ (partial \texttt{AMBIGUOUS\_SPEC} caveat). Separately, \texttt{2601.10753}~\cite{arxiv:2601.10753} is excluded from this 6-paper caveat count because its \texttt{Main.tex:835} $2\vartheta_2$ theorem (\texttt{twistedHeatTrace\_eq\_jacobiTheta2}) is explicitly documented in \texttt{ZetaDeterminant.lean} as a positive Mathlib-vs-half-lattice convention translation rather than a refutation or semantic shift.
+
+\section{Play A Results: Honest Null Audit of 15 \texttt{PaperLib} Targets}
+
+Play~A audited all 7 flagged \texttt{PaperLib} files listed in \texttt{PREREGISTERED\_COHORT.json} without sanity checks (\texttt{A1-1}--\texttt{A1-7}) plus 8 formula/table/high-blast targets (\texttt{A2-1}--\texttt{A2-8}) across Combinatorics, Linear Algebra, Number Theory, Group Theory, and Computability (Table~\ref{tab:playa}). Across the checked-out \texttt{PaperLib} subtrees, \textbf{152/159} flagged files carry automated sanity checks and \textbf{7/159} do not (including \texttt{MomentCurve.lean}, which has zero \texttt{@[megatheorem]} declarations). All 15/15 targets pass \texttt{check\_source\_options.py}, \texttt{search\_paper\_lib.py --check-file} (0 FQN collisions), and \texttt{--check-l2} (one advisory \texttt{legacy\_l2\_redirect} on \texttt{A1-2}), with zero \texttt{sorry}, zero raw \texttt{axiom}, zero \texttt{ofReduceBool}, and zero \texttt{trustCompiler} (as recorded in \texttt{PLAY\_A\_MEGATHEOREM\_AUDIT.md}, while \texttt{repro\_check.json} programmatically logs the 159-file inventory, forbidden-token scan, and both Python suite exits). Differential Python suites verify exact small-$N$ identities and constants on 13 testable targets, while \texttt{A1-3} (\texttt{GeneralizedRiemannHypothesis.lean}) and \texttt{A1-1} (\texttt{MomentCurve.lean}) underwent structural audits. Our sole finding is a cohort metadata anomaly: \texttt{A1-1} (\texttt{MomentCurve.lean}) contains \textbf{0} \texttt{@[megatheorem]} declarations (line~14 ``pillar'' lies inside a docstring). Overall, Play~A yields \textbf{0} mathematical bugs across \textbf{15} selected targets (\textbf{14} containing megatheorem declarations)---an honest null result demonstrating high baseline formal hygiene among \texttt{PaperLib}'s unproved literature axioms.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Play~A Audit Matrix (15 \texttt{PaperLib} Targets):} 0 mathematical defects detected across 15 selected targets (14 megatheorem-bearing files + 1 cohort metadata anomaly, \texttt{A1-1}).}
+\label{tab:playa}
+\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/play_a_summary}}
+\end{table}
+
+\section{Reproducibility, Kernel Spot-Check, and Cross-Family Audit}
+
+\subsection{Offline Deterministic Pipeline (\texttt{reproduce\_all.py})}
+All statistical summaries, two-sided Wilson score 95\% CIs, two-sided Fisher exact $p$-values, preregistration checks, firewall lints, and 33 verifier executions (31 Play~B scripts + 2 Play~A differential test suites) are orchestrated offline by \texttt{reproduce\_all.py} into \texttt{repro\_check.json}. Following final remediation, \textbf{33/33} verifier scripts exit \texttt{0}, AST static auditing confirms \textbf{33/33} strictly zero-float compliance (\texttt{flagged=0}), and automated markdown diffing reports \textbf{0} discrepancies against \texttt{PLAY\_B\_FORENSIC\_AUDIT\_N30.md} and \texttt{PLAY\_A\_MEGATHEOREM\_AUDIT.md}.
+
+\subsection{Lean \texttt{v4.36.0} Kernel Spot-Check}
+Because several Play~B infinite-domain or asymptotic claims rely on Lean~4 beyond finite Python witness checks---most notably formal provability $T \vdash \mathrm{OPT}(i,p)$ in \texttt{2603.00210} (\texttt{LogicalFoundations.lean}) and connected-core PBS runtime bounds in \texttt{2608.19538} (\texttt{Refutations.lean}), as well as all-$N$ limits in \texttt{2604.06657} (\texttt{Lemma3Disproof.lean}) and $t \to 0^+$ heat-trace asymptotics in \texttt{2601.10753} (\texttt{ZetaDeterminant.lean})---we performed a live Lean~\texttt{v4.36.0} build and kernel axiom audit on \texttt{2603.00210}, \texttt{2608.19538}, and Arm~1 pilot \texttt{2601.18450} using prebuilt Mathlib4 \texttt{.olean} caches (Table~\ref{tab:kernel}). All three packages built and exited \texttt{0} (emitting only Lake's stderr warning \texttt{PaperLib: repository has local changes} for the cached dependency path, as logged verbatim in \texttt{lean\_kernel\_spotcheck.json}), passed \texttt{lake exe axioms --root Papers} across \textbf{2,204} audited declarations (\textbf{0} duplicate declarations, \textbf{0} megatheorem axioms), and returned solely \texttt{[propext, Classical.choice, Quot.sound]} via \texttt{\#print axioms} across all 15 checked headline refutation theorems.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Lean \texttt{v4.36.0} Kernel Spot-Check:} \texttt{lake build}, \texttt{lake exe axioms --root Papers}, and \texttt{\#print axioms} on 3 pivotal packages (recorded in \texttt{lean\_kernel\_spotcheck.json}).}
+\label{tab:kernel}
+\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/kernel_spotcheck}}
+\end{table}
+
+\subsection{Blind Cross-Family Integrity Audit (CoE I4)}
+Prior to drafting, we subjected 11 high-risk Play~B papers---100\% of pre-remediation \texttt{MINOR} cases (4/4), 100\% of \texttt{ce\_hits == 0} cases (5/5), version-drift/metadata-anomaly cases, and 2 overlap calibration anchors---to a blind cross-family audit by GPT-6.2~Astra (8 papers) and Claude~Fable~5.2 (5 papers) reading raw \texttt{.tex}, \texttt{.lean}, and \texttt{verify\_*.py} files directly. Across those 11 unique high-risk papers (including 2 dual-reviewed anchors), each model independently confirmed genuine mathematical errors in every paper it audited (8/8 and 5/5), while exposing concrete BLOCKER/MAJOR issues (\texttt{B1--B3}, \texttt{M1--M5}): conflating paper-level precision with zero claim-level shifts (\texttt{B1}); a broken 16-vertex BiBFS check and false $1{-}e^{-x} < x/(1{+}x)$ comment in \texttt{verify\_2608.19538.py} (\texttt{B2}); a hardcoded \texttt{sf = -1} stub in \texttt{verify\_2601.10753.py} (\texttt{B3}); over-stated docstrings in \texttt{verify\_2603.00210.py} and collinear witnesses in \texttt{verify\_2602.05953.py}; mischaracterizing Arm~2 as stratified and \texttt{ce\_hits} as Lean identifiers (\texttt{M1}); and inconsistent \texttt{MAIN}/\texttt{MINOR}/\texttt{WITHDRAWN} scoring, false quotes (\texttt{d=1} vs.\ raw \texttt{.tex} \texttt{d=10} in \texttt{2603.02031}; abstract vs.\ body \texttt{L289/481/672} in \texttt{2602.05953}), and YAML provenance mismatches (\texttt{M2--M5}). After remediating those items, a pre-submission sign-off audit by GPT-6.2~Astra verified all numerical computations while flagging residual scope overclaims (e.g., attaching $K_{1,63}$ to connected-core PBS bounds in \texttt{2608.19538}, ambiguity in \texttt{2603.00210}'s Appendix numbering, and descriptive vs.\ inferential Wilson score bounds), all of which were resolved prior to release.
+
+\section{Limitations and Reproducibility Statement}
+\textbf{Limitations.} (1) Play~B audits $N{=}30$ papers (12 purposively selected Arm~1 + 18 uniformly sampled Arm~2 out of 97 remaining); while Arm~2 Wilson score intervals characterize the 97-paper pool, pooled $N{=}30$ Wilson score intervals ([88.65\%, 100.00\%] vs.\ formalized; [78.68\%, 98.15\%] vs.\ live arXiv) and Arm~1 vs.\ Arm~2 Fisher tests are descriptive summaries of the audited cohort. (2) Independent Lean~\texttt{v4.36.0} kernel builds cover 3/30 Play~B packages (\texttt{2601.18450}, \texttt{2603.00210}, \texttt{2608.19538}); the remaining 27/30 Play~B packages and 15/15 Play~A targets rely on YAML manifests, static repo hygiene checks, and zero-float Python verification of the finite mathematical witnesses. (3) Paper-level refutation precision does not imply claim-by-claim perfection, as quantified in Section~3.4. (4) All live arXiv comparisons reflect the December~7, 2026 snapshot.
+
+\textbf{Artifacts.} All scripts, frozen cohorts, raw extractions, verifier code, \texttt{repro\_check.json}, \texttt{lean\_kernel\_spotcheck.json}, and table generators (\texttt{preprint/generate\_tables.py}) are archived in \texttt{formal-papers-audit/} at \url{https://github.com/coracle-us/conjectures}.
+
+\input{tables/bibliography}
+
+\clearpage
+\appendix
+\section{Complete 30-Paper Play~B Adjudication Ledger}
+Table~\ref{tab:ledger} lists every preregistered Arm~1 ($N{=}12$) and Arm~2 ($N{=}18$) paper alongside its version trajectory, primary arXiv subject, \texttt{ce\_hits} count in \texttt{README.md} for Arm~2 (\texttt{--} for Arm~1, where \texttt{ce\_hits} was not recorded in \texttt{PREREGISTERED\_COHORT.json}), adjudicated paper-level verdicts vs.\ formalized and live arXiv versions, and primary targets/caveats.
+
+\input{tables/play_b_ledger}
+
+\end{document}

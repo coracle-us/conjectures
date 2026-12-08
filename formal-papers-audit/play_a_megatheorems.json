@@ -1,0 +1,1770 @@
+{
+  "stats": {
+    "total_yaml_2025_2026": 9177,
+    "papers_with_extra_axioms": 83,
+    "distinct_extra_axioms": 72,
+    "local_megatheorems_scanned": 185,
+    "by_area": {
+      "Combinatorics": 47,
+      "LinearAlgebra": 1,
+      "NumberTheory": 76,
+      "GroupTheory": 52,
+      "Computability": 9
+    }
+  },
+  "top_40_blast_radius": [
+    {
+      "axiom": "PaperLib.NumberField.matveev_reducedDegree_linearForm_log",
+      "blast_count_2025_2026": 11,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/DiophantineApproximation/Matveev.lean",
+      "local_line": 819,
+      "signature": "megatheorem matveev_reducedDegree_linearForm_log\n    {L : Type*} [Field L] [_root_.NumberField L] (\u03c3 : L \u2192+* \u2102)\n    {n : \u2115} (hn : 1 \u2264 n) (\u03b1 : Fin n \u2192 L) (b : Fin n \u2192 \u2124) (B : \u211d) (A : Fin n \u2192 \u211d)\n    (h\u03b1 : \u2200 i : Fin n, \u03b1 i \u2260 0)\n    (h\u039b : (\u2211 i : Fin n, (b i : \u2102) * Complex.log (\u03c3 (\u03b1 i))) \u2260 0)\n    (hB : \u2200 i : Fin n, |(b i : \u211d)| \u2264 B)\n    (hA : \u2200 i : Fin n,\n      max ((Module.finrank \u211a L : \u211d) * _root_.NumberField.absLogHeight\u2081 (\u03b1 i))\n        (max \u2016Complex.log (\u03c3 (\u03b1 i))\u2016 0.16) \u2264 A i) :\n    -matveevReducedAdditiveLowerBoundRHS n (matveevRealityIndex \u03c3 \u03b1)\n        (matveevReducedDegree \u03c3) B A <\n      Real.log \u2016\u2211 i : Fin n, (b i : \u2102) * Complex.log (\u03c3 (\u03b1 i))\u2016",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2602.20387",
+          "arxiv": "2602.20387",
+          "title": "On Wagstaff primes in the $k$-Lucas number sequence",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2606.24908",
+          "arxiv": "2606.24908",
+          "title": "On common values of $F_n$ and Nathanson's totient function $\u03a6(m)$",
+          "subjects": [
+            "math.GM"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2607.20763",
+          "arxiv": "2607.20763",
+          "title": "On a Diophantine Equation with Jacobsthal and Fibonacci Numbers",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2610.15770",
+          "arxiv": "2610.15770",
+          "title": "Tribonacci numbers that are palindromic concatenations of two distinct repdigits",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2610.26737",
+          "arxiv": "2610.26737",
+          "title": "The sum-product conjecture holds for fixed-field lattice product constructions",
+          "subjects": [
+            "math.NT",
+            "math.CO"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2504.02514",
+          "arxiv": "2504.02514",
+          "title": "The Discriminant of the Characteristic Polynomial of the $k$th Fibonacci sequence is not a member of the $k$th Lucas sequence",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2504.19052",
+          "arxiv": "2504.19052",
+          "title": "On the Largest Prime factor of the $k$-generalized Pell numbers",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2507.12906",
+          "arxiv": "2507.12906",
+          "title": "Thabit and Williams Numbers Base $b$ as a Sum or Difference of Two $g$-Repdigits",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2509.05984",
+          "arxiv": "2509.05984",
+          "title": "Tribonacci-Lucas numbers that are palindromic concatenations of two distinct repdigits",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2511.15850",
+          "arxiv": "2511.15850",
+          "title": "Elementary Bounds on Digital Sums of Powers, Factorials, and LCMs",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2512.06056",
+          "arxiv": "2512.06056",
+          "title": "Diophantine Analysis of a Digital Anomaly",
+          "subjects": [
+            "math.HO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff",
+      "blast_count_2025_2026": 9,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/FiniteSimpleGroup/Classification/OrderClassification.lean",
+      "local_line": 62,
+      "signature": "megatheorem finite_isSimpleGroup_and_natCard_eq_iff (G : Type u) [Group G] (n : \u2115) :\n    (Finite G \u2227 IsSimpleGroup G \u2227 Nat.card G = n) \u2194\n      \u2203 i : TauCeti.CFSGIndex, Nonempty (G \u2243* i.Group) \u2227 i.expectedOrder = n",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2604.12553",
+          "arxiv": "2604.12553",
+          "title": "A note on the horizontal class transposition group",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2606.08591",
+          "arxiv": "2606.08591",
+          "title": "On the normal subgroups of a split extension",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2606.29295",
+          "arxiv": "2606.29295",
+          "title": "A Schur--Zassenhaus Theorem for Finite Skew Braces",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2607.15010",
+          "arxiv": "2607.15010",
+          "title": "Hall complement numbers",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2609.35542",
+          "arxiv": "2609.35542",
+          "title": "Classification of finite left-simple skew braces",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2610.12912",
+          "arxiv": "2610.12912",
+          "title": "Product and Quotient Set Dominance in Finite Groups",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2502.14480",
+          "arxiv": "2502.14480",
+          "title": "Groups with 5 nontrivial conjugacy classes of non self-normalizing subgroups are solvable",
+          "subjects": []
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2503.22966",
+          "arxiv": "2503.22966",
+          "title": "Finite groups with many normalizers",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2505.21222",
+          "arxiv": "2505.21222",
+          "title": "Sylow subgroups for distinct primes and intersection of nilpotent subgroups",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.RiemannZeta.re_eq_half_of_eq_zero",
+      "blast_count_2025_2026": 7,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/LSeries/RiemannHypothesis.lean",
+      "local_line": 183,
+      "signature": "megatheorem re_eq_half_of_eq_zero : _root_.RiemannHypothesis",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2603.21555",
+          "arxiv": "2603.21555",
+          "title": "On the series expansion of the secondary zeta function about $s=1$ and its coefficients",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2603.25076",
+          "arxiv": "2603.25076",
+          "title": "Analytical continuation of prime zeta function for $\\\\Re(s)>\\\\frac{1}{2}$ assuming (RH)",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2610.19175",
+          "arxiv": "2610.19175",
+          "title": "Even and Odd Integer Values of the Secondary Zeta Function",
+          "subjects": [
+            "math.GM"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2610.32672",
+          "arxiv": "2610.32672",
+          "title": "The Hardy-Littlewood asymptotic for prime pairs of fixed even difference from a uniform zeta-ratios conjecture",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2505.14228",
+          "arxiv": "2505.14228",
+          "title": "The Lindel\u00f6f Hypothesis for Zeta Zero Ordinates",
+          "subjects": []
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2506.18395",
+          "arxiv": "2506.18395",
+          "title": "The second moment of Ramanujan sums",
+          "subjects": [
+            "math.NT"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2509.12297",
+          "arxiv": "2509.12297",
+          "title": "The Fej\u00e9r-Dirichlet Lift: Entire Functions and $\u03b6$-Factorization Identities",
+          "subjects": [
+            "math.GM"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.MulAction.classification_doublyTransitive",
+      "blast_count_2025_2026": 3,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2604.12553",
+          "arxiv": "2604.12553",
+          "title": "A note on the horizontal class transposition group",
+          "subjects": [
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2608.12526",
+          "arxiv": "2608.12526",
+          "title": "Cyclic Shuffle Groups: Universal Two-Transitivity and Complete Classification",
+          "subjects": [
+            "math.CO",
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2609.35542",
+          "arxiv": "2609.35542",
+          "title": "Classification of finite left-simple skew braces",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Nat.mihailescu_catalan",
+      "blast_count_2025_2026": 2,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/ExponentialEquation/Catalan.lean",
+      "local_line": 65,
+      "signature": "megatheorem mihailescu_catalan {X Y m n : \u2115} (hX : 1 < X) (hY : 1 < Y) (hm : 1 < m) (hn : 1 < n)\n    (heq : X ^ m = Y ^ n + 1) : X = 3 \u2227 Y = 2 \u2227 m = 2 \u2227 n = 3",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2608.06810",
+          "arxiv": "2608.06810",
+          "title": "A Spectral Hilton--Milner--Frankl Theorem for $t$-Intersecting Families",
+          "subjects": [
+            "math.CO"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2609.09214",
+          "arxiv": "2609.09214",
+          "title": "The Diophantine equation $p^{x}+6^{y}=z^{2n}$: a complete solution for half of the primes",
+          "subjects": [
+            "math.GM"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Computability.dinurSteurer_threeSAT_to_setCover",
+      "blast_count_2025_2026": 2,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/Computability/Complexity/RazSafra.lean",
+      "local_line": 593,
+      "signature": "megatheorem dinurSteurer_threeSAT_to_setCover {\u03b5 : \u211d} (h\u03b5\u2080 : 0 < \u03b5) (h\u03b5\u2081 : \u03b5 < 1) :\n    \u2203 R : RazSafraGapReduction, R.c = 1 - \u03b5",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2606.14648",
+          "arxiv": "2606.14648",
+          "title": "Which Directions Matter? Sparse Design for Affine Robust Optimization",
+          "subjects": [
+            "cs.LG",
+            "math.OC"
+          ]
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2504.16744",
+          "arxiv": "2504.16744",
+          "title": "Traffic-Oblivious Multi-Commodity Flow Network Design",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero",
+      "blast_count_2025_2026": 2,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/LSeries/GeneralizedRiemannHypothesis.lean",
+      "local_line": 272,
+      "signature": "megatheorem re_eq_half_of_LFunction_eq_zero : _root_.GeneralizedRiemannHypothesis",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2609.03961",
+          "arxiv": "2609.03961",
+          "title": "On the exponential sum over squarefree integers",
+          "subjects": []
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2609.14471",
+          "arxiv": "2609.14471",
+          "title": "An explicit power-saving bound for S\u00e1rk\u00f6zy's Theorem on shifted primes, assuming GRH",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr",
+      "blast_count_2025_2026": 2,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/FiniteSimpleGroup/FixedPointRatio/BurnessGuralnick.lean",
+      "local_line": 175,
+      "signature": "megatheorem burnessGuralnick_primitive_primeOrder_fpr\n    {G : Type u} {\u03a9 : Type v} [Group G] [Finite G] [_root_.MulAction G \u03a9] [FaithfulSMul G \u03a9]\n    [Finite \u03a9] (hprim : _root_.MulAction.IsPreprimitive G \u03a9) {p : \u2115} (hp : p.Prime)\n    {x : G} (hx : orderOf x = p) :\n    PaperLib.MulAction.fixedPointRatio G \u03a9 x \u2264 1 / (p : \u211d) \u2228\n      _root_.MulAction.IsAltProductAction G \u03a9 \u2228\n      (p = 2 \u2227 PaperLib.MulAction.fixedPointRatio G \u03a9 x \u2264 4 / 7) \u2228\n      IsBGTableOneOddProductException G \u03a9 x p",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2608.12526",
+          "arxiv": "2608.12526",
+          "title": "Cyclic Shuffle Groups: Universal Two-Transitivity and Complete Classification",
+          "subjects": [
+            "math.CO",
+            "math.GR"
+          ]
+        },
+        {
+          "year": "2026",
+          "path": "arxiv/2609.35542",
+          "arxiv": "2609.35542",
+          "title": "Classification of finite left-simple skew braces",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Nat.baker_harman_pintz_short_interval_primes",
+      "blast_count_2025_2026": 2,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/Sieve/ShortIntervalPrimes.lean",
+      "local_line": 315,
+      "signature": "megatheorem baker_harman_pintz_short_interval_primes :\n    \u2203 c : \u211d, 0 < c \u2227 \u2203 X\u2080 : \u211d, 2 \u2264 X\u2080 \u2227 \u2200 x : \u211d, X\u2080 \u2264 x \u2192\n      c * x ^ ((21 : \u211d) / 40) / Real.log x \u2264\n        (Nat.primeCounting \u230ax\u230b\u208a : \u211d) -\n          (Nat.primeCounting \u230ax - x ^ ((21 : \u211d) / 40)\u230b\u208a : \u211d)",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2604.20588",
+          "arxiv": "2604.20588",
+          "title": "A resolution of Erd\u0151s Problem #190 via Erd\u0151s-Lov\u00e1sz, BCT, and Baker-Harman-Pintz",
+          "subjects": []
+        },
+        {
+          "year": "2025",
+          "path": "arxiv/2501.14938",
+          "arxiv": "2501.14938",
+          "title": "Nearly tight weighted 2-designs in complex projective spaces of every dimension",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "axiom": "Cardinal.shelah_cof_countableSubsetPoset_le_succ_of_ssh",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.25445",
+          "arxiv": "2605.25445",
+          "title": "Cofinal types of topological groups",
+          "subjects": [
+            "math.GN",
+            "math.GR",
+            "math.LO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Dynamics.DiscreteTime.exists_state_forwardFlatRepresentation_of_algorithmSequence",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2602.08385",
+          "arxiv": "2602.08385",
+          "title": "Testing Backward-Flatness of Nonlinear Discrete-Time Systems",
+          "subjects": []
+        }
+      ]
+    },
+    {
+      "axiom": "Group.cameronMannaMehatari_isCograph_powerGraph_iff",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/PowerGraph/CographSimple.lean",
+      "local_line": 1054,
+      "signature": "megatheorem cameronMannaMehatari_isCograph_powerGraph_iff {G : Type u} [Group G] [Finite G]\n    [IsNonabelianSimple G] :\n    (powerGraph G).IsCograph \u2194 IsCMMCographSimpleFamily G",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2509.03919",
+          "arxiv": "2509.03919",
+          "title": "On the difference of the intersection power graph and the power graph of a finite group",
+          "subjects": [
+            "math.CO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Group.exists_poor_rinot_shelah_group",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2506.11500",
+          "arxiv": "2506.11500",
+          "title": "A note on intrinsic topologies of groups",
+          "subjects": [
+            "math.GR",
+            "math.GN"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Group.guralnick_maroti_commutator_bound",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/BoundedConjugacy/GuralnickMaroti.lean",
+      "local_line": 51,
+      "signature": "megatheorem guralnick_maroti_commutator_bound (G : Type u) [Group G] {n : \u2115} (hn : 1 < n)\n    [Group.IsNBFC G n] :\n    Finite \u21a5(_root_.commutator G) \u2227\n      (Nat.card \u21a5(_root_.commutator G) : \u211d) <\n        (n : \u211d) ^ ((7 + Real.logb 2 (n : \u211d)) / 2)",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2609.31387",
+          "arxiv": "2609.31387",
+          "title": "On the order of a finite group with trivial centre and bounded conjugacy classes",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Group.satisfiesSubquadraticMinimalIndex_of_isNonabelianSimple",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/DifferenceBasis/KozmaLev.lean",
+      "local_line": 290,
+      "signature": "megatheorem satisfiesSubquadraticMinimalIndex_of_isNonabelianSimple\n    (G : Type u) [Group G] [Finite G] [Group.IsNonabelianSimple G] :\n    Group.SatisfiesSubquadraticMinimalIndex G",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2603.27479",
+          "arxiv": "2603.27479",
+          "title": "Thick Difference Sets of Haar Null Compact Sets in Locally Compact Groups",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "LaurentSeries.DiscAnalyticElement.mem_of_eulerDeriv_eq_mul_sub_mul",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.00768",
+          "arxiv": "2502.00768",
+          "title": "On the Algebraic Independence of $E$- and $G$-Functions, I: A $p$-adic Criterion",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "LehmerSequence.biluHanrotVoutier_ge_five",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/LehmerSequence/BiluHanrotVoutier.lean",
+      "local_line": 1155,
+      "signature": "megatheorem biluHanrotVoutier_ge_five {\u03b6 \u03b7 : \u2102} {c\u2081 c\u2082 : \u2124} [IsLehmerPair \u03b6 \u03b7 c\u2081 c\u2082]\n    {k : \u2115} (hk5 : 5 \u2264 k) (hk6 : k \u2260 6) :\n    IsBhvDefectiveLehmer k (if 0 < c\u2081 then c\u2081 else -c\u2081) (if 0 < c\u2081 then c\u2082 else -c\u2082) \u2228\n      \u2203 p : \u2115, IsLehmerPrimitiveDivisor c\u2081 c\u2082 k p",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2505.08160",
+          "arxiv": "2505.08160",
+          "title": "On near superperfect numbers, the Goormaghtigh conjecture, and Mertens' theorem",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Monoid.CoprodI.ivanovOlshanskii_centralizer_strictlyBurnsideProduct",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2610.15360",
+          "arxiv": "2610.15360",
+          "title": "Regular automorphisms of periodic $p'$-groups need not be splitting",
+          "subjects": [
+            "math.GR"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "Nat.exists_infinite_pair_e2Set_of_admissible_triple",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/AlmostPrime/LinearTuple.lean",
+      "local_line": 113,
+      "signature": "megatheorem exists_infinite_pair_e2Set_of_admissible_triple\n    (a b : Fin 3 \u2192 \u2115) (ha : \u2200 i, 0 < a i)\n    (hdisc : Int.linearFormDiscriminant 3 (fun i \u21a6 (a i : \u2124)) (fun i \u21a6 (b i : \u2124)) \u2260 0)\n    (hadm : Int.IsAdmissibleLinearFormTuple 3 (fun i \u21a6 (a i : \u2124)) (fun i \u21a6 (b i : \u2124)))\n    (C : \u2115) :\n    \u2203 i j : Fin 3, i < j \u2227\n      {n : \u2115 | 0 < n \u2227 a i * n + b i \u2208 Nat.e2Set C \u2227 a j * n + b j \u2208 Nat.e2Set C}.Infinite",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2505.00727",
+          "arxiv": "2505.00727",
+          "title": "Ratios of consecutive values of the divisor function",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "NumberField.partialDedekindZetaC_neg_one_eq_lang",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/PartialDedekindZeta/RealQuadraticZeta.lean",
+      "local_line": 826,
+      "signature": "megatheorem partialDedekindZetaC_neg_one_eq_lang\n    (K : Type*) [Field K] [NumberField K] [IsTotallyReal K]\n    (hK : Module.finrank \u211a K = 2)\n    (\u03b9 : K \u2192+* \u211d) (\u03b5 : (\ud835\udcde K)\u02e3)\n    (h\u03b5 : Subgroup.closure {\u03b5} \u2294 NumberField.Units.torsion K = \u22a4)\n    (h\u03b5_gt : 1 < |\u03b9 ((\u03b5 : \ud835\udcde K) : K)|)\n    (A : ClassGroup (\ud835\udcde K)) (\ud835\udd1e : (Ideal (\ud835\udcde K))\u2070)\n    (h\ud835\udd1e : ClassGroup.mk0 \ud835\udd1e = A\u207b\u00b9)\n    (b : Module.Basis (Fin 2) \u2124 (\ud835\udd1e : Ideal (\ud835\udcde K))) :\n    partialDedekindZetaC K A (-1) = (langPartialZetaFormula K \u03b9 \u03b5 \ud835\udd1e b : \u2102)",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2504.02319",
+          "arxiv": "2504.02319",
+          "title": "Fields with small class group in the family $\\\\mathbb{Q}(\\\\sqrt{9m^2+2m})$",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Algebra.KTheory.ara_brustenga_cortinas_exact_seq_k1_k2",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2607.10351",
+          "arxiv": "2607.10351",
+          "title": "Matrix generators for the unit groups of $L_K(1,d)$",
+          "subjects": [
+            "math.RA"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.AlgebraicGeometry.ResolutionOfSingularities.hironaka_strongLogResolution",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2505.11203",
+          "arxiv": "2505.11203",
+          "title": "Homotopy properties of regular mappings into real retract rational varieties",
+          "subjects": [
+            "math.AG",
+            "math.AT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.AlgebraicTopology.Sphere.euclideanHopfConstruction_homotopic_comp_degree_obstruction",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.30835",
+          "arxiv": "2605.30835",
+          "title": "The group of homotopy self-equivalences is a Lax functor",
+          "subjects": [
+            "math.AT",
+            "math.CT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.ArithmeticFunction.hurst_mertensQuotient_oscillation_bounds",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/ArithmeticFunction/Mertens/EffectiveDisproof.lean",
+      "local_line": 195,
+      "signature": "megatheorem hurst_mertensQuotient_oscillation_bounds :\n    (\u2200 X : \u211d, \u2203 x : \u211d, X \u2264 x \u2227 (1826054 / 10 ^ 6 : \u211d) \u2264 mertensQuotient x) \u2227\n    (\u2200 X : \u211d, \u2203 x : \u211d, X \u2264 x \u2227 mertensQuotient x \u2264 -(1837625 / 10 ^ 6 : \u211d))",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.21021",
+          "arxiv": "2502.21021",
+          "title": "On counterexamples to the Mertens conjecture",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.ArithmeticFunction.pintz_effective_mertens",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/ArithmeticFunction/Mertens/EffectiveDisproof.lean",
+      "local_line": 173,
+      "signature": "megatheorem pintz_effective_mertens :\n    \u2200 {y : \u211d}, y \u2208 Set.Icc (Real.exp 7) (Real.exp 50000) \u2192\n      1 + 1 / Real.exp 40 < |pintzSum y| \u2192\n      \u2203 x \u2208 Set.Ioo 1 (Real.exp (y + 2 * Real.sqrt ((3 / (2 * 10 ^ 6) : \u211d) * y))),\n        |pintzSum y| - 1 / Real.exp 40 < |mertensQuotient x|",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.21021",
+          "arxiv": "2502.21021",
+          "title": "On counterexamples to the Mertens conjecture",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.ArithmeticFunction.saouter_teRiele_effective_mertens",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/ArithmeticFunction/Mertens/EffectiveDisproof.lean",
+      "local_line": 184,
+      "signature": "megatheorem saouter_teRiele_effective_mertens :\n    \u2200 {y : \u211d}, y \u2208 Set.Icc (Real.exp 7) (Real.exp 100) \u2192\n      1 + (6 / 10 ^ 8 : \u211d) < |saouterTeRieleSum y| \u2192\n      |saouterTeRieleSum y| \u2264 (11 / 10 : \u211d) \u2192\n      \u2203 x \u2208 Set.Ioo 1 (Real.exp (y + 2 * Real.sqrt ((3 / 10 ^ 9 : \u211d) * y))),\n        |saouterTeRieleSum y| - (6 / 10 ^ 8 : \u211d) < |mertensQuotient x|",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.21021",
+          "arxiv": "2502.21021",
+          "title": "On counterexamples to the Mertens conjecture",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Chebyshev.cullyHugill_dudek_theta_lt_add_two_thirds",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/Prime/ShortIntervalGaps.lean",
+      "local_line": 317,
+      "signature": "megatheorem cullyHugill_dudek_theta_lt_add_two_thirds {x : \u211d}\n    (hx : Real.exp (3 * Real.exp (32892 / 1000)) \u2264 x) :\n    _root_.Chebyshev.theta x < _root_.Chebyshev.theta (x + 3 * x ^ ((2 : \u211d) / 3))",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2510.19727",
+          "arxiv": "2510.19727",
+          "title": "Resolution of two conjectures by Erd\u0151s and Hall concerning separable numbers",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Complex.matveev_three_logs",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/DiophantineApproximation/MatveevThreeLogs.lean",
+      "local_line": 242,
+      "signature": "megatheorem matveev_three_logs\n    (K : IntermediateField \u211a \u2102) [FiniteDimensional \u211a K]\n    (\u03b1 : Fin 3 \u2192 K) (\u2113 : Fin 3 \u2192 \u2102) (b : Fin 3 \u2192 \u2124) (A : Fin 3 \u2192 \u211d) (B : \u211d)\n    (h\u03b1\u2080 : \u2200 j : Fin 3, (\u03b1 j : \u2102) \u2260 0)\n    (h\u2113 : \u2200 j : Fin 3, Complex.exp (\u2113 j) = (\u03b1 j : \u2102))\n    (h\u2113_li : LinearIndependent \u211a \u2113)\n    (hb\u2080 : b 0 \u2260 0)\n    (hA : \u2200 j : Fin 3,\n      max ((Module.finrank \u211a K : \u211d) * NumberField.absLogHeight\u2081 (\u03b1 j : \u2102))\n        (max \u2016\u2113 j\u2016 0.16) \u2264 A j)\n    (hB : \u2200 j : Fin 3, |(b j : \u211d)| * A j / A 0 \u2264 B) :\n    -matveevThreeLowerBoundRHS (Module.finrank \u211a K) (matveevRealIndex K) A B <\n      Real.log \u2016\u2211 j : Fin 3, (b j : \u2102) * \u2113 j\u2016",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.23084",
+          "arxiv": "2605.23084",
+          "title": "Cullen and Woodall numbers in Padovan and Perrin sequences",
+          "subjects": [
+            "math.NT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Computability.babai_graphIso_quasiPolyTime",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/Computability/Complexity/GraphIsomorphismPillar.lean",
+      "local_line": 73,
+      "signature": "megatheorem babai_graphIso_quasiPolyTime :\n    \u2203 (c : \u2115) (C : \u211d) (_ : 1 \u2264 c) (_ : 0 < C)\n      (d : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u2192 Bool),\n      (\u2200 I : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)),\n        I \u2208 graphIsoLanguage \u2194 d I = true) \u2227\n      _root_.Computability.ComputableInTime encodeGraphPair _root_.Computability.encodeBool\n        (fun L \u21a6 Nat.ceil (Real.rpow 2 (C * (Real.logb 2 L) ^ c))) d",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.23120",
+          "arxiv": "2605.23120",
+          "title": "The Closure of LCD-to-GI Reductions via Generalized Inner Products",
+          "subjects": [
+            "cs.IT",
+            "math.CO",
+            "math.IT"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Computability.khotHuangKowz_clique_pow_isPromiseNPHard",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/Computability/Complexity/PromiseCSP/CliqueColoringHardness.lean",
+      "local_line": 130,
+      "signature": "megatheorem khotHuangKowz_clique_pow_isPromiseNPHard {k : \u2115} (hk : 1 \u2264 k) :\n    \u2203 N : \u2115, 3 \u2264 N \u2227 \u2200 n m : \u2115, N \u2264 n \u2192 n \u2264 m \u2192 m \u2264 n ^ k \u2192\n      IsPromiseNPHard (encodeFinRelInstance 2)\n        (pcspYes (completeGraphRelStruct n)) (pcspNo (completeGraphRelStruct m))",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2503.23206",
+          "arxiv": "2503.23206",
+          "title": "Classical Simulation of Quantum CSP Strategies",
+          "subjects": [
+            "quant-ph",
+            "cs.CC",
+            "cs.LO",
+            "math.CO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Computability.raghavendra_tan_minBisection",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/Computability/Complexity/RaghavendraTan.lean",
+      "local_line": 448,
+      "signature": "megatheorem raghavendra_tan_minBisection :\n    \u2203 C : \u211d, 0 < C \u2227 \u2200 \u2983\u03b4 : \u211d\u2984, 0 < \u03b4 \u2192\n      \u2203 (r : Polynomial \u2115) (alg : ZeroOneMat \u00d7 List Bool \u2192 List Bool),\n        ComputableInPolyTime\n          (encodeProdList encodeZeroOneMatrix (id : List Bool \u2192 List Bool))\n          (id : List Bool \u2192 List Bool) alg \u2227\n        \u2200 (n : \u2115) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] \u2983\u03b5 : \u211d\u2984,\n          0 \u2264 \u03b5 \u2192\n          (\u2203 A B : Finset (Fin n), SimpleGraph.IsBisection A B \u2227\n            ((G.interedges A B).card : \u211d) \u2264 \u03b5 * (G.edgeFinset.card : \u211d)) \u2192\n          let m",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2601.17145",
+          "arxiv": "2601.17145",
+          "title": "Optimal Design under Interference, Homophily, and Robustness Trade-offs",
+          "subjects": [
+            "stat.ME",
+            "math.ST",
+            "stat.TH"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.DiophantineApproximation.dfsu_dimH_singular_and_verySingular",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/DiophantineApproximation/Inhomogeneous/Pillars.lean",
+      "local_line": 69,
+      "signature": "megatheorem dfsu_dimH_singular_and_verySingular {m n : \u2115} (hmn : 1 < m * n) :\n    dimH (inhomSingularMat m n 0 1) =\n      ENNReal.ofReal ((m * n : \u211d) * (1 - 1 / ((m + n : \u2115) : \u211d))) \u2227\n    dimH (verySingularMat m n) =\n      ENNReal.ofReal ((m * n : \u211d) * (1 - 1 / ((m + n : \u2115) : \u211d)))",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2504.02583",
+          "arxiv": "2504.02583",
+          "title": "Ram\u00edrez's problems and fibers on well approximable set of systems of affine forms",
+          "subjects": [
+            "math.NT",
+            "math.CA"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.DiophantineApproximation.kim_liao_dimH_uniformInhomApproxSet",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/NumberTheory/DiophantineApproximation/Inhomogeneous/Pillars.lean",
+      "local_line": 112,
+      "signature": "megatheorem kim_liao_dimH_uniformInhomApproxSet {\u03b1 \u03c4 : \u211d}\n    (h\u03b1_mem : \u03b1 \u2208 Set.Ico (0 : \u211d) 1) (h\u03b1 : Irrational \u03b1)\n    (hw : 1 < TauCeti.simultaneousExponent ![\u03b1]) (h\u03c4 : 0 < \u03c4) :\n    (ENNReal.ofReal \u03c4 < (TauCeti.simultaneousExponent ![\u03b1])\u207b\u00b9 \u2192\n      dimH (uniformInhomApproxSet \u03b1 \u03c4) = 1) \u2227\n    ((TauCeti.simultaneousExponent ![\u03b1])\u207b\u00b9 < ENNReal.ofReal \u03c4 \u2192 \u03c4 < 1 \u2192\n      dimH (uniformInhomApproxSet \u03b1 \u03c4) =\n        Filter.liminf (fun k : \u2115 \u21a6 ENNReal.ofReal\n          (Real.log ((kimLiaoSubseqSub \u03b1 \u03c4 k : \u211d) ^ (1 + 1 / \u03c4) *\n              \u220f j \u2208 Finset.range k,\n                (kimLiaoSubseqSub \u03b1 \u03c4 j : \u211d) ^ (1 / \u03c4) *\n                  Real.distInt ((kimLiaoSubseqSub \u03b1 \u03c4 j : \u211d) * \u03b1)) /\n            Real.log ((kimLiaoSubseqSub \u03b1 \u03c4 k : \u211d) *\n              (Real.distInt ((kimLiaoSubseqSub \u03b1 \u03c4 k : \u211d) * \u03b1))\u207b\u00b9)))\n          Filter.atTop) \u2227\n    (1 < \u03c4 \u2192 ENNReal.ofReal \u03c4 < TauCeti.simultaneousExponent ![\u03b1] \u2192\n      dimH (uniformInhomApproxSet \u03b1 \u03c4) =\n        Filter.liminf (fun k : \u2115 \u21a6 ENNReal.ofReal\n          (-Real.log (\u220f j \u2208 Finset.range k,\n              (kimLiaoSubseqSup \u03b1 \u03c4 j : \u211d) *\n                Real.distInt ((kimLiaoSubseqSup \u03b1 \u03c4 j : \u211d) * \u03b1) ^ (1 / \u03c4)) /\n            Real.log ((kimLiaoSubseqSup \u03b1 \u03c4 k : \u211d) *\n              (Real.distInt ((kimLiaoSubseqSup \u03b1 \u03c4 k : \u211d) * \u03b1))\u207b\u00b9)))\n          Filter.atTop) \u2227\n    (TauCeti.simultaneousExponent ![\u03b1] < ENNReal.ofReal \u03c4 \u2192\n      dimH (uniformInhomApproxSet \u03b1 \u03c4) = 0)",
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2504.02583",
+          "arxiv": "2504.02583",
+          "title": "Ram\u00edrez's problems and fibers on well approximable set of systems of affine forms",
+          "subjects": [
+            "math.NT",
+            "math.CA"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Dynamics.fenichel_deng_fastSlow_twisted_loop_persistence",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.08349",
+          "arxiv": "2502.08349",
+          "title": "Stability of N-front and N-back solutions in the Barkley model",
+          "subjects": [
+            "math.DS",
+            "math-ph",
+            "math.AP",
+            "math.MP",
+            "nlin.CD"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.Dynamics.sandstede_nFront_spectral_asymptotics",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2502.08349",
+          "arxiv": "2502.08349",
+          "title": "Stability of N-front and N-back solutions in the Barkley model",
+          "subjects": [
+            "math.DS",
+            "math-ph",
+            "math.AP",
+            "math.MP",
+            "nlin.CD"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.FinslerGeometry.ohta_needle_decomposition",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2025",
+          "path": "arxiv/2512.00703",
+          "arxiv": "2512.00703",
+          "title": "Concentration and relevant properties of Finsler metric measure manifolds",
+          "subjects": [
+            "math.DG"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.FirstOrder.ValuedField.exists_valEmbedding_of_isTame_saturated",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.23466",
+          "arxiv": "2605.23466",
+          "title": "Definability via the tilting correspondence",
+          "subjects": [
+            "math.LO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.FirstOrder.ValuedField.realize_existential_of_henselian_equalChar",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2605.23466",
+          "arxiv": "2605.23466",
+          "title": "Definability via the tilting correspondence",
+          "subjects": [
+            "math.LO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.FourColor.IsWagnerPlanar.colorable_four",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": null,
+      "local_line": null,
+      "signature": null,
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2607.13025",
+          "arxiv": "2607.13025",
+          "title": "The Balanced Four-Color Theorem",
+          "subjects": [
+            "cs.DS",
+            "math.CO"
+          ]
+        }
+      ]
+    },
+    {
+      "axiom": "PaperLib.FreeGroup.hananyMeiriPuder_commutatorPow_wordProfinitelyRigid",
+      "blast_count_2025_2026": 1,
+      "claimed_by_open_pr": false,
+      "local_file": "PaperLib/GroupTheory/Profinite/FreeFactorPillar.lean",
+      "local_line": 1400,
+      "signature": "megatheorem hananyMeiriPuder_commutatorPow_wordProfinitelyRigid\n    (d : \u2124) (hd : d \u2260 0) :\n    IsWordProfinitelyRigid (commutatorWord ^ d)",
+      "papers": [
+        {
+          "year": "2026",
+          "path": "arxiv/2602.12815",
+          "arxiv": "2602.12815",
+          "title": "Subgroup measures and profinite rigidity in free groups",
+          "subjects": []
+        }
+      ]
+    }
+  ],
+  "top_40_red_team_targets": [
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/FiniteSimpleGroup/Classification/OrderClassification.lean",
+      "line": 62,
+      "short_name": "finite_isSimpleGroup_and_natCard_eq_iff",
+      "full_name": "PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff",
+      "docstring": "/-- **Order-Preserving Classification of Finite Simple Groups**: for every group $G$ and every\nnatural number $n$, $G$ is a finite simple group of cardinality $n$ if and only if $G$ is\nisomorphic to one of the explicit carriers `i.Group` indexed by `TauCeti.CFSGIndex` \u2014 a\nprime-order cyclic group $\\mathbb{Z}/p\\mathbb{Z}$, an alternating group $A_m$ ($m \\ge 5$), a\nfinite simple group of Lie type (untwisted Chevalley, twisted Steinberg, Suzuki, Ree, or the Tits\ngroup ${}^2 F_4(2)'$), or one of the $26$ sporadic simple groups \u2014 with `i.expectedOrder = n`.\n\nReferences:\n- D. Gorenstein, R. Lyons, and R. Solomon, *The Classification of the Finite Simple Groups*,\n  Mathematical Surveys and Monographs, Vol. 40, Number 1, American Mathematical Society (1994),\n  Main Theorem, p. 1, and \u00a72.2, pp. 42\u201349. DOI: `10.1090/surv/040.1`, ISBN: `978-0-8218-0334-9`.\n- R. A. Wilson, *The Finite Simple Groups*, Graduate Texts in Mathematics, Vol. 251, Springer\n  (2009), Theorem 1.1, p. 3. DOI: `10.1007/978-1-84800-988-2`, ISBN: `978-1-84800-987-5`.\n- J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker, and R. A. Wilson, *ATLAS of Finite\n  Groups*, Oxford University Press / Clarendon Press (1985), pp. vii\u2013xxiv.\n  ISBN: `978-0-19-853199-9`. -/",
+      "signature": "megatheorem finite_isSimpleGroup_and_natCard_eq_iff (G : Type u) [Group G] (n : \u2115) :\n    (Finite G \u2227 IsSimpleGroup G \u2227 Nat.card G = n) \u2194\n      \u2203 i : TauCeti.CFSGIndex, Nonempty (G \u2243* i.Group) \u2227 i.expectedOrder = n",
+      "blast_count_2025_2026": 9,
+      "red_team_score": 76,
+      "flags": [
+        "blast_radius=9",
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/SimpleGraph/BrooksStability/MolloyReed.lean",
+      "line": 47,
+      "short_name": "exists_colorable_iff_forall_induce_card_le_of_brooksThresholdK_fin",
+      "full_name": "PaperLib.SimpleGraph.exists_colorable_iff_forall_induce_card_le_of_brooksThresholdK_fin",
+      "docstring": "/-- **Molloy\u2013Reed Brooks Stability Theorem** (Molloy & Reed, *J. Combin. Theory Ser. B* 109\n(2014), 134\u2013195, Theorem 1): for all sufficiently large `\u0394`, a finite simple graph `G` of\nmaximum degree at most `\u0394` is `c`-colorable (for `c \u2265 \u0394 + 1 - k_\u0394`) if and only if every induced\nsubgraph of `G` on at most `\u0394 + 1` vertices is `c`-colorable. -/",
+      "signature": "megatheorem exists_colorable_iff_forall_induce_card_le_of_brooksThresholdK_fin :\n    \u2203 \u0394\u2080 : \u2115, \u2200 {\u0394 : \u2115}, \u0394\u2080 \u2264 \u0394 \u2192\n      \u2200 {n : \u2115} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] {c : \u2115},\n        G.maxDegree \u2264 \u0394 \u2192 (\u0394 : \u2124) + 1 - brooksThresholdK \u0394 \u2264 c \u2192\n        (G.Colorable c \u2194\n          \u2200 S : Finset (Fin n), #S \u2264 \u0394 + 1 \u2192 (G.induce (S : Set (Fin n))).Colorable c)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 73,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Nat_sub_truncation_risk",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "Finset_empty_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Computability",
+      "file": "PaperLib/Computability/Complexity/RaghavendraTan.lean",
+      "line": 448,
+      "short_name": "raghavendra_tan_minBisection",
+      "full_name": "PaperLib.Computability.raghavendra_tan_minBisection",
+      "docstring": "/-- **Raghavendra--Tan Randomized Polynomial-Time Minimum Bisection Approximation**\n(P. Raghavendra and N. Tan 2012, \"Approximating CSPs with Global Cardinality Constraints Using SDP\nHierarchies\", *Proc. 23rd Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2012)*,\npp. 373--387):\n\nThere exists an absolute constant `C > 0` such that for every additive slack `\u03b4 > 0`, there exist\na coin-length polynomial `r : Polynomial \u2115` and a deterministic polynomial-time algorithm\n`alg : ZeroOneMat \u00d7 List Bool \u2192 List Bool` (under\n`encodeProdList encodeZeroOneMatrix (id : List Bool \u2192 List Bool)`) with the property that for\nevery `n : \u2115`, every simple graph `G : SimpleGraph (Fin n)`, and every `\u03b5 \u2265 0`, if `G` admits a\nbalanced bisection `(A, B)` cutting at most `\u03b5 * G.edgeFinset.card` edges, then with uniform coin\nprobability at least `2 / 3` over `coins : Fin (r.eval (encodeSimpleGraphFin n G).length) \u2192 Bool`,\nthe decoded balanced bisection `(decodeBisectionLeft n out, decodeBisectionRight n out)` cuts at\nmost `(C * Real.sqrt \u03b5 + \u03b4) * G.edgeFinset.card` edges. -/",
+      "signature": "megatheorem raghavendra_tan_minBisection :\n    \u2203 C : \u211d, 0 < C \u2227 \u2200 \u2983\u03b4 : \u211d\u2984, 0 < \u03b4 \u2192\n      \u2203 (r : Polynomial \u2115) (alg : ZeroOneMat \u00d7 List Bool \u2192 List Bool),\n        ComputableInPolyTime\n          (encodeProdList encodeZeroOneMatrix (id : List Bool \u2192 List Bool))\n          (id : List Bool \u2192 List Bool) alg \u2227\n        \u2200 (n : \u2115) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] \u2983\u03b5 : \u211d\u2984,\n          0 \u2264 \u03b5 \u2192\n          (\u2203 A B : Finset (Fin n), SimpleGraph.IsBisection A B \u2227\n            ((G.interedges A B).card : \u211d) \u2264 \u03b5 * (G.edgeFinset.card : \u211d)) \u2192\n          let m",
+      "blast_count_2025_2026": 1,
+      "red_team_score": 70,
+      "flags": [
+        "blast_radius=1",
+        "weak_Nat_lower_bound(n=1_risk)",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "Finset_empty_risk",
+        "Matrix_testable(zero_or_1x1_risk)",
+        "complexity_encoding_fidelity_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/GraphMinor/SeymourPathwidth.lean",
+      "line": 192,
+      "short_name": "exists_pathwidth_bound_isBiconnected_fin",
+      "full_name": "PaperLib.SimpleGraph.exists_pathwidth_bound_isBiconnected_fin",
+      "docstring": "/-- **Huynh\u2013Joret\u2013Micek\u2013Wood Theorem (Seymour's Biconnected Pathwidth Conjecture)**:\nfor every finite apex forest `H\u2081` on `Fin m\u2081` and every finite outerplanar graph `H\u2082` on `Fin m\u2082`,\nthere exists a constant `c : \u2115` such that every finite biconnected simple graph `G` on `Fin n`\nexcluding both `H\u2081` and `H\u2082` as minors has pathwidth at most `c`.\n\nCitation: Tony Huynh, Gwena\u00ebl Joret, Piotr Micek, and David R. Wood, *Seymour's conjecture on\n$2$-connected graphs of large pathwidth*, *Combinatorica* **40** (2020), no. 6, 839\u2013868,\nTheorem 1.3. -/",
+      "signature": "megatheorem exists_pathwidth_bound_isBiconnected_fin {m\u2081 m\u2082 : \u2115}\n    {H\u2081 : SimpleGraph (Fin m\u2081)} {H\u2082 : SimpleGraph (Fin m\u2082)}\n    (hH\u2081 : H\u2081.IsApexForest) (hH\u2082 : H\u2082.IsOuterplanar) :\n    \u2203 c : \u2115, \u2200 (n : \u2115) (G : SimpleGraph (Fin n)),\n      G.IsBiconnected \u2192 \u00ac IsMinor H\u2081 G \u2192 \u00ac IsMinor H\u2082 G \u2192 G.pathwidth \u2264 c",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 61,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Geometric/GraphProduct/EquationsPillar.lean",
+      "line": 780,
+      "short_name": "diekertLohrey_computablePred_exists_solution_recognisable.",
+      "full_name": "PaperLib.SimpleGraph.GraphProduct.diekertLohrey_computablePred_exists_solution_recognisable.",
+      "docstring": "/-- **Diekert\u2013Lohrey Decidability Theorem for Equations over Graph Products of Finite Groups**\n(V. Diekert and M. Lohrey, *Word equations over graph products*, Internat. J. Algebra Comput. 18\n(2008), no. 3, 493\u2013533):\nFor any finite simple graph `\u0393` on `V`, any family `G : V \u2192 Type v` of finite vertex groups, any\nfinite `Primcodable` generating family `P : Group.Generators (\u0393.GraphProduct G) \u03b9`, and any finite\ncollection `L : Fin m \u2192 Set (\u0393.GraphProduct G)` of recognisable subsets\n(`\u2200 j, P.IsRecognisable (L j)`), the satisfiability problem for finite systems of equations with\nrecognisable variable constraints in `\u0393.GraphProduct G` is decidable (`ComputablePred`). -/",
+      "signature": "megatheorem diekertLohrey_computablePred_exists_solution_recognisable.{u, v, w}\n    {V : Type u} [Finite V] (\u0393 : SimpleGraph V)\n    {G : V \u2192 Type v} [\u2200 v, Group (G v)] [\u2200 v, Finite (G v)]\n    {\u03b9 : Type w} [Finite \u03b9] [Primcodable \u03b9]\n    (P : Group.Generators (\u0393.GraphProduct G) \u03b9)\n    {m : \u2115} (L : Fin m \u2192 Set (\u0393.GraphProduct G))\n    (hL : \u2200 j : Fin m, P.IsRecognisable (L j)) :\n    ComputablePred fun c : List (FreeGroup (\u03b9 \u2295 \u2115)) \u00d7 List (\u2115 \u00d7 Fin m) \u21a6\n      \u2203 \u03c3 : \u2115 \u2192 \u0393.GraphProduct G,\n        (\u2200 w \u2208 c.1, FreeGroup.lift (Sum.elim P.val \u03c3) w = 1) \u2227\n        (\u2200 p \u2208 c.2, \u03c3 p.1 \u2208 L p.2)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 61,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "Group_testable(trivial_or_small_group)"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/BoundedConjugacy/GuralnickMaroti.lean",
+      "line": 51,
+      "short_name": "guralnick_maroti_commutator_bound",
+      "full_name": "Group.guralnick_maroti_commutator_bound",
+      "docstring": "/-- **Guralnick\u2013Mar\u00f3ti Derived-Subgroup Bound** (R. M. Guralnick and A. Mar\u00f3ti,\n*Adv. Math.* 226 (2011), 298\u2013308, Theorem 1.8): for every group $G$ and every natural number\n$n > 1$ such that every conjugacy class of $G$ is finite of cardinality at most $n$, the derived\nsubgroup $[G, G]$ is finite and satisfies $|[G, G]| < n^{(7 + \\log_2 n) / 2}$. -/",
+      "signature": "megatheorem guralnick_maroti_commutator_bound (G : Type u) [Group G] {n : \u2115} (hn : 1 < n)\n    [Group.IsNBFC G n] :\n    Finite \u21a5(_root_.commutator G) \u2227\n      (Nat.card \u21a5(_root_.commutator G) : \u211d) <\n        (n : \u211d) ^ ((7 + Real.logb 2 (n : \u211d)) / 2)",
+      "blast_count_2025_2026": 1,
+      "red_team_score": 59,
+      "flags": [
+        "blast_radius=1",
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "division_by_zero_totalization_risk",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/SymmetricFunction/BoxPartition/SymmetricPlanePartition.lean",
+      "line": 353,
+      "short_name": "koutschanKauersZeilberger_qTSPP",
+      "full_name": "PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP",
+      "docstring": "/-- **Koutschan\u2013Kauers\u2013Zeilberger $q$-TSPP Theorem** (Andrews\u2013Robbins conjecture; Koutschan,\nKauers, and Zeilberger, *Proc. Natl. Acad. Sci. USA* **108** (2011), 2196\u20132199): for every $n \\in\n\\mathbb{N}$, the $S_3$-orbit generating polynomial of totally symmetric plane partitions inside the\n$n \\times n \\times n$ box satisfies the denominator-cleared $q$-integer product identity\n\\[\n  \\Biggl(\\sum_{D \\in \\mathcal{T}_3(n)} X^{\\mathrm{orb}(D)}\\Biggr)\n  \\prod_{(i, j, k) \\in \\Delta(n)} [i + j + k - 2]_X\n  = \\prod_{(i, j, k) \\in \\Delta(n)} [i + j + k - 1]_X\n\\]\nin $\\mathbb{Z}[X]$. -/",
+      "signature": "megatheorem koutschanKauersZeilberger_qTSPP (n : \u2115) :\n    (\u2211 D : {D : BoxMultidimDiagram 3 n // D.1.IsTotallySymmetric},\n        (Polynomial.X : Polynomial \u2124) ^ D.1.1.orbitCount) *\n      (\u220f t \u2208 tsppTriples n, QAnalogue.polyQInt \u2124 (t.1 + t.2.1 + t.2.2 - 2)) =\n    \u220f t \u2208 tsppTriples n, QAnalogue.polyQInt \u2124 (t.1 + t.2.1 + t.2.2 - 1)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 56,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Nat_sub_truncation_risk",
+        "division_by_zero_totalization_risk",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/HyperbolicProjectionHierarchy/StrongSubsurfaceHierarchy.lean",
+      "line": 927,
+      "short_name": "exists_strongBBFSubsurfaceBlowup_of_highComplexityOrBoundary.",
+      "full_name": "PaperLib.Group.exists_strongBBFSubsurfaceBlowup_of_highComplexityOrBoundary.",
+      "docstring": "/-- **Unified Bestvina\u2013Bromberg\u2013Fujiwara and Masur\u2013Minsky\u2013Bowditch Strong Subsurface Blowup\nTheorem** (Bestvina\u2013Bromberg\u2013Fujiwara, *Constructing group actions on quasi-trees and applications\nto mapping class groups*, *Publ. Math. Inst. Hautes \u00c9tudes Sci.* **122** (2015), 1\u201364, Theorem B,\nSection 4, Theorem H, doi:10.1007/s10240-014-0067-4; Masur\u2013Minsky, *Geometry of the complex of\ncurves. I. Hyperbolicity*, *Invent. Math.* **138**(1) (1999), 103\u2013149, Theorem 1.1,\ndoi:10.1007/s002220050343; Masur\u2013Minsky, *Geometry of the complex of curves. II. Hierarchical\nstructure*, *Geom. Funct. Anal.* **10**(4) (2000), 902\u2013974, Section 4 & Theorem 6.12,\ndoi:10.1007/PL00001643; Bowditch, *Tight geodesics in the curve complex*, *Invent. Math.*\n**171**(2) (2008), 281\u2013300, Theorem 1.2, doi:10.1007/s00222-007-0081-y; Farb\u2013Margalit, *A Primer\non Mapping Class Groups*, Princeton Math. Ser. 49, Princeton Univ. Press, 2012, Theorem 4.1,\ndoi:10.1515/9781400839049, ISBN 978-0-691-14794-9):\n\nFor every connected orientable surface `X : Type u` of finite topological type `(g, b, n)` with\neither complexity `2 \u2264 TopologicalSpace.surfaceComplexity g b n` or nonempty boundary `0 < b`,\nthere exist a finite generating set `S` of\n`Homeomorph.RelMappingClassGroup X (TopologicalSpace.manifoldBoundary2 X)` and a strong\nBestvina\u2013Bromberg\u2013Fujiwara subsurface blowup (`50 * \u03b8 \u2264 K \u2264 L` over `Metric.bbfModDist`) whose\nfinite model family `(\u0393 m)_{m : M}` of countable tight-geodesic subsurface curve graphs includes a\nmodel isomorphic to `PaperLib.TopologicalSpace.nonperipheralCurveGraph X` whenever\n`2 \u2264 TopologicalSpace.surfaceComplexity g b n`. -/",
+      "signature": "megatheorem exists_strongBBFSubsurfaceBlowup_of_highComplexityOrBoundary.{u}\n    {g b n : \u2115} (h : 2 \u2264 _root_.TopologicalSpace.surfaceComplexity g b n \u2228 0 < b)\n    {X : Type u} [TopologicalSpace X]\n    (hX : _root_.TopologicalSpace.IsOrientableSurfaceOfType g b n X) :\n    \u2203 (S : Set (Homeomorph.RelMappingClassGroup X (_root_.TopologicalSpace.manifoldBoundary2 X)))\n      (M : Type u) (V : M \u2192 Type u) (\u0393 : \u2200 m : M, SimpleGraph (V m)) (A : Type u)\n      (instFinA : Fintype A) (I : A \u2192 Type u) (Y : \u2200 a, I a \u2192 Type u)\n      (instY : \u2200 a i, MetricSpace (Y a i)) (\u03c0 : \u2200 a (i : I a), I a \u2192 Set (Y a i))\n      (\u03b8 K L : A \u2192 \u211d) (L\u2080 C\u2080 : \u211d) (\u03bc : \u2200 a, I a \u2192 M)\n      (pieceEmb : \u2200 a (i : I a), Y a i \u2192 V (\u03bc a i))\n      (\u03a6 : Homeomorph.RelMappingClassGroup X (_root_.TopologicalSpace.manifoldBoundary2 X) \u2192\n        \u2200 a : A, Metric.StrongQuasiTreeOfSpaces (Metric.bbfModDist (\u03b8 a) (\u03c0 a))\n          (\u03c0 a) (K a) (L a)),\n      @_root_.Group.IsStrongBBFSubsurfaceBlowup.{u} _ _ M V A instFinA I Y instY S \u0393 \u03c0 \u03b8 K L L\u2080 C\u2080 \u03bc\n        pieceEmb \u03a6 \u2227\n      (2 \u2264 _root_.TopologicalSpace.surfaceComplexity g b n \u2192\n        \u2203 m : M, Nonempty (PaperLib.TopologicalSpace.nonperipheralCurveGraph X \u2243g \u0393 m))",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 55,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "Group_testable(trivial_or_small_group)",
+        "complexity_encoding_fidelity_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/FiniteSimpleGroup/FixedPointRatio/BurnessGuralnick.lean",
+      "line": 175,
+      "short_name": "burnessGuralnick_primitive_primeOrder_fpr",
+      "full_name": "PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr",
+      "docstring": "/-- **Burness\u2013Guralnick primitive prime-order fixed-point-ratio bound**: for any finite faithful\npreprimitive permutation group $(G, \\Omega)$ and any element $x \\in G$ of prime order $p$, at\nleast one of the following holds:\n1. $\\mathrm{fpr}(x) \\le 1 / p$;\n2. $(G, \\Omega)$ is permutationally equivalent to an alternating product action\n   `MulAction.IsAltProductAction G \u03a9` ($e \\ge 1$, $1 \\le \\ell < M / 2$, $M \\ge 5$);\n3. $p = 2$ and $\\mathrm{fpr}(x) \\le 4 / 7$; or\n4. $(G, \\Omega, x, p)$ lies in the product-action odd-prime Table 1 exceptions\n   `PaperLib.MulAction.IsBGTableOneOddProductException G \u03a9 x p`.\n\nReferences:\n- T. C. Burness and R. M. Guralnick, *Fixed point ratios for finite primitive groups and\n  applications*, Advances in Mathematics **411** (2022), Part B, Paper No. 108778, Theorem 1,\n  Corollaries 1\u20133, Remark 2, and Table 1 (pp. 3\u20136), DOI `10.1016/j.aim.2022.108778`.\n- R. M. Guralnick and K. Magaard, *On the minimal degree of a primitive permutation group*,\n  Journal of Algebra **207** (1998), no. 1, 127\u2013145, Theorem 1, DOI `10.1006/jabr.1998.7451`.\n\nJustification:\nProving this unified bound from first principles requires the Classification of Finite Simple\nGroups (CFSG), the full O'Nan\u2013Scott reduction for finite primitive permutation groups,\nAschbacher's maximal-subgroup theorem for classical groups, and the case-by-case fixed-point-ratio\nestimates across all alternating, sporadic, classical, and exceptional simple groups of Lie type\nestablished in Burness\u2013Guralnick (Adv. Math. **411**, 2022, 108778), Guralnick\u2013Magaard\n(J. Algebra **207**, 1998), and Liebeck\u2013Saxl (Proc. LMS **63**, 1991), representing far more than\n5,000 lines of unavailable finite-simple-group classification and representation-theoretic\ninfrastructure. -/",
+      "signature": "megatheorem burnessGuralnick_primitive_primeOrder_fpr\n    {G : Type u} {\u03a9 : Type v} [Group G] [Finite G] [_root_.MulAction G \u03a9] [FaithfulSMul G \u03a9]\n    [Finite \u03a9] (hprim : _root_.MulAction.IsPreprimitive G \u03a9) {p : \u2115} (hp : p.Prime)\n    {x : G} (hx : orderOf x = p) :\n    PaperLib.MulAction.fixedPointRatio G \u03a9 x \u2264 1 / (p : \u211d) \u2228\n      _root_.MulAction.IsAltProductAction G \u03a9 \u2228\n      (p = 2 \u2227 PaperLib.MulAction.fixedPointRatio G \u03a9 x \u2264 4 / 7) \u2228\n      IsBGTableOneOddProductException G \u03a9 x p",
+      "blast_count_2025_2026": 2,
+      "red_team_score": 54,
+      "flags": [
+        "blast_radius=2",
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "division_by_zero_totalization_risk",
+        "Group_testable(trivial_or_small_group)"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/DiophantineApproximation/Inhomogeneous/Pillars.lean",
+      "line": 69,
+      "short_name": "dfsu_dimH_singular_and_verySingular",
+      "full_name": "PaperLib.DiophantineApproximation.dfsu_dimH_singular_and_verySingular",
+      "docstring": "/-- **Das\u2013Fishman\u2013Simmons\u2013Urba\u0144ski variational-principle dimension theorem**: for all positive\nintegers $m, n$ with $mn > 1$, the homogeneous $1$-singular matrix set\n$\\mathbf{Sing}_{m,n}^{\\bm{0}}(1)$ and the very singular matrix set $\\mathbf{VSing}_{m,n}^{\\bm{0}}$\nboth have Hausdorff dimension $mn\\bigl(1 - \\frac{1}{m + n}\\bigr)$.\n\nReference: T. Das, L. Fishman, D. Simmons, and M. Urba\u0144ski, *A variational principle in the\nparametric geometry of numbers*, Adv. Math. **437** (2024), Paper No. 109435, Theorems 3.1 and\n3.4. -/",
+      "signature": "megatheorem dfsu_dimH_singular_and_verySingular {m n : \u2115} (hmn : 1 < m * n) :\n    dimH (inhomSingularMat m n 0 1) =\n      ENNReal.ofReal ((m * n : \u211d) * (1 - 1 / ((m + n : \u2115) : \u211d))) \u2227\n    dimH (verySingularMat m n) =\n      ENNReal.ofReal ((m * n : \u211d) * (1 - 1 / ((m + n : \u2115) : \u211d)))",
+      "blast_count_2025_2026": 1,
+      "red_team_score": 53,
+      "flags": [
+        "blast_radius=1",
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Nat_sub_truncation_risk",
+        "division_by_zero_totalization_risk",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Computability",
+      "file": "PaperLib/Computability/Complexity/BipartiteMatchingSampling.lean",
+      "line": 811,
+      "short_name": "jerrumSinclairVigoda_almostUniform_bipartite_perfectMatching",
+      "full_name": "PaperLib.Computability.jerrumSinclairVigoda_almostUniform_bipartite_perfectMatching",
+      "docstring": "/-- **Jerrum\u2013Sinclair\u2013Vigoda Almost-Uniform Bipartite Perfect-Matching Sampler**\n(M. Jerrum, A. Sinclair, and E. Vigoda, *A polynomial-time approximation algorithm for the\npermanent of a matrix with nonnegative entries*, J. ACM **51** (2004), no. 4, 671\u2013697,\nDOI `10.1145/1008731.1008738`): there exist a polynomial coin bound `r` and a deterministic\npolynomial-time multi-stack Turing machine `S` (running in time `poly(|V|^2, log(k + 1))` under\nbinary accuracy parameter `k`) that, given any bipartite graph `I : FinGraph` possessing at least\none perfect matching and `k : \u2115`, outputs a random edge subset whose projection onto\n`Option (perfectMatchings I.2)` lies within statistical distance `1 / (2 * (k + 1))` (total\nvariation sum `\u2264 1 / (k + 1)`) of the uniform distribution on `perfectMatchings I.2`. -/",
+      "signature": "megatheorem jerrumSinclairVigoda_almostUniform_bipartite_perfectMatching :\n    \u2203 (r : Polynomial \u2115)\n      (S : (_root_.SimpleGraph.FinGraph \u00d7 \u2115) \u00d7 List Bool \u2192 PaperLib.SimpleGraph.FinEdgeSubset),\n      ComputableInPolyTime\n        (encodeProdList (encodeProdList _root_.SimpleGraph.encodeFinGraph encodeBinaryNat)\n          (id : List Bool \u2192 List Bool))\n        PaperLib.SimpleGraph.encodeFinEdgeBits S \u2227\n      \u2200 (I : _root_.SimpleGraph.FinGraph) (k : \u2115), I.2.IsBipartite \u2192\n        \u2200 (hpos : 0 < I.2.perfectMatchingCount),\n          statisticalDistance\n            (samplerOutputOptionPMF S\n              (r.eval (encodeProdList _root_.SimpleGraph.encodeFinGraph encodeBinaryNat\n                (I, k)).length)\n              I k)\n            (uniformPerfectMatchingOptionPMF I hpos) \u2264\n              1 / (2 * ((k : \u211d) + 1))",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 51,
+      "flags": [
+        "weak_Nat_lower_bound(n=1_risk)",
+        "division_by_zero_totalization_risk",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "complexity_encoding_fidelity_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/AsymptoticRigidity/LinearApproximate.lean",
+      "line": 75,
+      "short_name": "breuillard_green_tao_complex",
+      "full_name": "Matrix.GeneralLinearGroup.breuillard_green_tao_complex",
+      "docstring": "/-- **Breuillard\u2013Green\u2013Tao Linear Approximate Subgroup Theorem over `\u2102`** (Breuillard, Green,\nand Tao, *Geom. Funct. Anal.* 21(4), 2011, 774\u2013819): for every dimension `n \u2265 2`, there exist\nconstants `c > 0` and `\u03b5 \u2208 (0, 1)` such that every finite `k`-approximate subgroup\n`X \u2286 GL_n(\u2102)` meets some left coset `g \u2022 H` of a nilpotent subgroup `H \u2264 GL_n(\u2102)` of nilpotency\nstep at most `n - 1` in at least `\u03b5 * X.ncard / k ^ c` elements. -/",
+      "signature": "megatheorem breuillard_green_tao_complex {n : \u2115} (hn : 2 \u2264 n) :\n    \u2203 (c \u03b5 : \u211d), 0 < c \u2227 0 < \u03b5 \u2227 \u03b5 < 1 \u2227\n      \u2200 {k : \u211d} {X : Set (Matrix.GeneralLinearGroup (Fin n) \u2102)},\n        X.Finite \u2192 IsApproximateSubgroup k X \u2192\n        \u2203 (H : Subgroup (Matrix.GeneralLinearGroup (Fin n) \u2102))\n          (g : Matrix.GeneralLinearGroup (Fin n) \u2102),\n          Group.IsNilpotentOfStep H (n - 1) \u2227\n          \u03b5 * (X.ncard : \u211d) / k ^ c \u2264\n            ((X \u2229 g \u2022 (H : Set (Matrix.GeneralLinearGroup (Fin n) \u2102))).ncard : \u211d)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 50,
+      "flags": [
+        "Nat_sub_truncation_risk",
+        "division_by_zero_totalization_risk",
+        "Matrix_testable(zero_or_1x1_risk)",
+        "Group_testable(trivial_or_small_group)"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Braid/Cohomology.lean",
+      "line": 970,
+      "short_name": "salvetti_cohomology_equiv",
+      "full_name": "PaperLib.BraidGroup.salvetti_cohomology_equiv",
+      "docstring": "/-- **Salvetti / De Concini\u2013Salvetti Cohomology Theorem for Artin Braid Groups (1994/1996/2001)**:\nfor every commutative ring `R`, there exists a family of $R$-linear isomorphisms\n$H^k(C_{\\mathrm{Sal}}^\\bullet(n; R)) \\simeq_R H^k(\\mathrm{B}\\mathcal{B}_n; R)$ (for all\n$n, k \\in \\mathbb{N}$) intertwining the parabolic restriction map\n`salvettiRestrictCohomology R (n + 1) k` with the singular cohomology pullback induced by the\ncanonical strand inclusion\n`TauCeti.BraidGroup.strandIncl : TauCeti.BraidGroup (n + 1) \u2192* TauCeti.BraidGroup (n + 2)`.\n\nCitations:\n- M. Salvetti, \"The homotopy type of Artin groups\", *Math. Res. Lett.* **1** (1994), no. 5,\n  565\u2013577, Theorem 1 (DOI: `10.4310/MRL.1994.v1.n5.a5`).\n- C. De Concini and M. Salvetti, \"Cohomology of Artin groups\", *Math. Res. Lett.* **3** (1996),\n  no. 2, 293\u2013297, Theorem 1 (DOI: `10.4310/MRL.1996.v3.n2.a13`).\n- C. De Concini, C. Procesi, and M. Salvetti, \"Arithmetic properties of the cohomology of braid\n  groups\", *Topology* **40** (2001), no. 4, 739\u2013751, Section 1\n  (DOI: `10.1016/S0040-9383(99)00081-6`). -/",
+      "signature": "megatheorem salvetti_cohomology_equiv (R : Type u) [CommRing R] :\n    \u2203 e : \u2200 (n k : \u2115),\n      salvettiCohomology R n k \u2243\u2097[R] braidClassifyingCohomology R n k,\n      \u2200 (n k : \u2115) (x : salvettiCohomology R (n + 2) k),\n        (TopCat.singularCohomologyMap (R",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 50,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Ring_missing_Nontrivial_or_IsDomain",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/GraphMinor/GridForcing.lean",
+      "line": 320,
+      "short_name": "exists_chuzhoyTan_treewidth_bound_of_not_isMinor_rectGridGraph",
+      "full_name": "PaperLib.SimpleGraph.exists_chuzhoyTan_treewidth_bound_of_not_isMinor_rectGridGraph",
+      "docstring": "/-- **Chuzhoy\u2013Tan Sharp Polynomial Excluded Grid Theorem** (J. Chuzhoy and Z. Tan, *Towards\ntight(er) bounds for the excluded grid theorem*, *J. Combin. Theory Ser. B* **146** (2021),\n219\u2013265, Theorem 1.1, doi:10.1016/j.jctb.2020.09.010): there exist absolute constants `C \u2265 1` and\n`d \u2265 1` such that every finite simple graph `G` on `Fin n` whose treewidth satisfies\n`C * (r : \u211d) ^ (9 : \u2115) * (max 1 (Real.log (r : \u211d))) ^ d \u2264 (G.treewidth : \u211d)` (`1 \u2264 r`) contains\nthe `r \u00d7 r` rectangular grid graph `Combinatorics.Grid.rectGridGraph r r` as a minor. -/",
+      "signature": "megatheorem exists_chuzhoyTan_treewidth_bound_of_not_isMinor_rectGridGraph :\n    \u2203 (C : \u211d) (d : \u2115), 1 \u2264 C \u2227 1 \u2264 d \u2227\n      \u2200 {n : \u2115} {G : SimpleGraph (Fin n)} {r : \u2115},\n        1 \u2264 r \u2192\n        C * (r : \u211d) ^ (9 : \u2115) * (max 1 (Real.log (r : \u211d))) ^ d \u2264 (G.treewidth : \u211d) \u2192\n        IsMinor (Combinatorics.Grid.rectGridGraph r r) G",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 49,
+      "flags": [
+        "weak_Nat_lower_bound(n=1_risk)",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Computability",
+      "file": "PaperLib/Computability/Complexity/GraphIsomorphismPillar.lean",
+      "line": 73,
+      "short_name": "babai_graphIso_quasiPolyTime",
+      "full_name": "PaperLib.Computability.babai_graphIso_quasiPolyTime",
+      "docstring": "/-- **Babai's Quasipolynomial-Time Theorem for Graph Isomorphism**:\nthere exist constants `c \u2265 1` and `C > 0` and a decision function `d` deciding\n`PaperLib.Computability.graphIsoLanguage` in deterministic multi-stack Turing machine time\n`\u23082 ^ (C * (log\u2082 L)^c)\u2309` with respect to the injective encoding\n`PaperLib.Computability.encodeGraphPair`.\n\nReference: L. Babai, \"Graph Isomorphism in Quasipolynomial Time\", *Proceedings of the 48th\nAnnual ACM SIGACT Symposium on Theory of Computing (STOC 2016)*, ACM, 2016, pp. 684--697,\nMain Theorem (`doi:10.1145/2897518.2897542`). -/",
+      "signature": "megatheorem babai_graphIso_quasiPolyTime :\n    \u2203 (c : \u2115) (C : \u211d) (_ : 1 \u2264 c) (_ : 0 < C)\n      (d : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u2192 Bool),\n      (\u2200 I : (\u03a3 n : \u2115, SimpleGraph (Fin n)) \u00d7 (\u03a3 n : \u2115, SimpleGraph (Fin n)),\n        I \u2208 graphIsoLanguage \u2194 d I = true) \u2227\n      _root_.Computability.ComputableInTime encodeGraphPair _root_.Computability.encodeBool\n        (fun L \u21a6 Nat.ceil (Real.rpow 2 (C * (Real.logb 2 L) ^ c))) d",
+      "blast_count_2025_2026": 1,
+      "red_team_score": 48,
+      "flags": [
+        "blast_radius=1",
+        "weak_Nat_lower_bound(n=1_risk)",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "complexity_encoding_fidelity_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/Design/GroupDivisibleSpectrum.lean",
+      "line": 166,
+      "short_name": "exists_isUniformSetGDD_four_of_isAdmissibleFourGDDParam",
+      "full_name": "PaperLib.BlockDesign.exists_isUniformSetGDD_four_of_isAdmissibleFourGDDParam",
+      "docstring": "/-- **Ge\u2013Ling Existence Theorem for $4$-GDDs of Type $2^u m^1$**: for every admissible parameter\npair `(u, m)` satisfying `BlockDesign.IsAdmissibleFourGDDParam u m` and any finite type `X` of\ncardinality `2 * u + m`, there exists a uniform $4$-GDD `(groups, blocks)` on `X` whose group\npartition has exponential type $2^u m^1$.\n\n**References**: G. Ge and A. C. H. Ling, \"Group divisible designs with block size four and group\ntype $g^u m^1$ for small $g$,\" *Discrete Mathematics* **285** (2004), no. 1\u20133, 97\u2013120,\nDOI: `10.1016/j.disc.2004.04.003`; G. Ge, \"Group Divisible Designs,\" in *Handbook of Combinatorial\nDesigns*, 2nd ed., C. J. Colbourn and J. H. Dinitz (eds.), Chapman & Hall/CRC, Boca Raton, FL,\n2007, pp. 255\u2013260, DOI: `10.1201/9781420010541`. -/",
+      "signature": "megatheorem exists_isUniformSetGDD_four_of_isAdmissibleFourGDDParam\n    {X : Type*} [Fintype X] {u m : \u2115} (hcard : Fintype.card X = 2 * u + m)\n    (hadm : IsAdmissibleFourGDDParam u m) :\n    \u2203 groups blocks : Finset (Finset X),\n      IsUniformSetGDD 4 groups blocks \u2227 HasGroupTypeTwoPowOne u m groups",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 46,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Finset_empty_risk",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/Design/KeevashExistence.lean",
+      "line": 434,
+      "short_name": "exists_threshold_isTGDD_fin",
+      "full_name": "PaperLib.BlockDesign.exists_threshold_isTGDD_fin",
+      "docstring": "/-- **Uniform Asymptotic Existence of Simple Group Divisible `t`-Designs**: for any integers\n`1 \u2264 t < L` and `1 \u2264 lam`, there exists a uniform total-order threshold `N\u2080 : \u2115` such that for\nall group counts `m \u2265 L` and uniform group sizes `q \u2265 1` with `N\u2080 \u2264 m * q`, if the necessary\ndivisibility conditions `(L - i).choose (t - i) \u2223 lam * q ^ (t - i) * (m - i).choose (t - i)`\nhold for all `i < t`, then there exists a simple group divisible `t`-`(m, q, L, lam)`-design on\n`Fin m \u00d7 Fin q` relative to `Prod.fst`.\n\n**References**:\n- P. Keevash, \"Hypergraph matchings and designs,\" in *Proceedings of the International Congress of\n  Mathematicians \u2014 Rio de Janeiro 2018*, Vol. IV, World Scientific, Hackensack, NJ, 2019,\n  pp. 3113\u20133136, Theorem 1.1 and Section 3, DOI: `10.1142/9789813272880_0174`.\n- S. Glock, D. K\u00fchn, A. Lo, and D. Osthus, \"The Existence of Designs via Iterative Absorption:\n  Hypergraph $F$-designs for Arbitrary $F$,\" *Memoirs of the American Mathematical Society*\n  **284** (2023), no. 1406, Theorems 1.1 and 1.4, Corollary 1.6, DOI: `10.1090/memo/1406`.\n- H. Moh\u00e1csy, \"The asymptotic existence of group divisible designs of large order with index one,\"\n  *Journal of Combinatorial Theory, Series A* **118** (2011), no. 7, 1915\u20131924, Theorem 1.2,\n  DOI: `10.1016/j.jcta.2011.04.003`.\n- J. Liu, \"Asymptotic existence theorems for frames and group divisible designs,\" *Journal of\n  Combinatorial Theory, Series A* **114** (2007), no. 3, 410\u2013420, Theorem 1.2,\n  DOI: `10.1016/j.jcta.2006.06.006`.\n- R. M. Wilson, \"An existence theory for pairwise balanced designs, III: Proof of the existence\n  conjectures,\" *Journal of Combinatorial Theory, Series A* **18** (1975), no. 1, 71\u201379,\n  Theorem A, DOI: `10.1016/0097-3165(75)90067-9`. -/",
+      "signature": "megatheorem exists_threshold_isTGDD_fin {t L lam : \u2115} (ht : 1 \u2264 t) (htL : t < L)\n    (hlam : 1 \u2264 lam) :\n    \u2203 N\u2080 : \u2115, \u2200 \u2983m q : \u2115\u2984, L \u2264 m \u2192 1 \u2264 q \u2192 N\u2080 \u2264 m * q \u2192\n      (\u2200 i < t, (L - i).choose (t - i) \u2223 lam * q ^ (t - i) * (m - i).choose (t - i)) \u2192\n        \u2203 B : Finset (Finset (Fin m \u00d7 Fin q)), B.IsTGDD t m q L lam Prod.fst",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 46,
+      "flags": [
+        "weak_Nat_lower_bound(n=1_risk)",
+        "Nat_sub_truncation_risk",
+        "Finset_empty_risk",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Equations/HyperbolicPillar.lean",
+      "line": 678,
+      "short_name": "computablePred_eqConstraintSatisfiable_qiRational",
+      "full_name": "TauCeti.IsWordHyperbolicGroup.computablePred_eqConstraintSatisfiable_qiRational",
+      "docstring": "/-- **Dahmani\u2013Guirardel Theorem for Quasi-Isometrically Embeddable Rational Constraints**\n(Dahmani\u2013Guirardel 2010, *J. Topol.* 3(2), 343\u2013404, Theorem 4.2 & Corollary 4.3; Dahmani 2009,\n*Israel J. Math.* 173, 91\u2013124): in any word-hyperbolic group `G` equipped with a finite\n`Primcodable` generating family `P : Group.Generators G \u03b9` and a finite family `L : Fin m \u2192 Set G`\nof quasi-isometrically embeddable rational subsets, satisfiability of finite systems of group\nequations with constraints `x_k \u2208 L j` is decidable (`ComputablePred`). -/",
+      "signature": "megatheorem computablePred_eqConstraintSatisfiable_qiRational\n    {G : Type u} {\u03b9 : Type v} [Group G] (hG : IsWordHyperbolicGroup G)\n    [Finite \u03b9] [Primcodable \u03b9] (P : Group.Generators G \u03b9)\n    (m : \u2115) (L : Fin m \u2192 Set G) (hL : \u2200 j : Fin m, P.IsQIEmbeddableRational (L j)) :\n    ComputablePred (P.EqConstraintSatisfiable L)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 46,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Finite/Formation/CoreSolvability.lean",
+      "line": 218,
+      "short_name": "Group.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent",
+      "full_name": "PaperLib.Group.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent",
+      "docstring": "/-- **Bianchi\u2013Gillio Berta Mauri\u2013Hauck Nilpotent Sylow-Normalizer Theorem**: a finite group $G$\nwhose Sylow $p$-normalizers $N_G(P)$ are nilpotent for every prime divisor $p \\mid |G|$ and\nevery $P \\in \\mathrm{Syl}_p(G)$ is nilpotent.\n\nReference: M. Bianchi, A. Gillio Berta Mauri, and P. Hauck, *On finite groups with nilpotent\nSylow-normalizers*, Arch. Math. (Basel) **47** (1986), 193\u2013197, Theorem 2. -/",
+      "signature": "megatheorem Group.isNilpotent_of_forall_prime_dvd_sylow_normalizer_isNilpotent\n    {G : Type u} [Group G] [Finite G]\n    (h : \u2200 (p : \u2115) [Fact p.Prime], p \u2223 Nat.card G \u2192\n      \u2200 P : Sylow p G, Group.IsNilpotent \u21a5(Subgroup.normalizer ((P : Subgroup G) : Set G))) :\n    Group.IsNilpotent G",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 46,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Order/FrobeniusSubgroup.lean",
+      "line": 330,
+      "short_name": "Group.exists_subgroup_coe_eq_powSolSet",
+      "full_name": "Group.exists_subgroup_coe_eq_powSolSet",
+      "docstring": "/-- **Iiyori\u2013Yamaki Theorem (Frobenius's 1895 Conjecture)**: in any finite group $G$, if\n$n \\mid |G|$ and $|S_n(G)| = |\\{x \\in G \\mid x^n = 1\\}| = n$, then $S_n(G)$ is the underlying set\nof a subgroup of $G$.\n\nReferences: N. Iiyori and H. Yamaki, *On a conjecture of Frobenius*, Bull. Amer. Math. Soc.\n(N.S.) **25** (1991), 413\u2013416, Theorem; N. Iiyori and H. Yamaki, *Prime graph components of the\nsimple groups of Lie type over the field of even characteristic*, J. Algebra **155** (1993),\n335\u2013343. -/",
+      "signature": "megatheorem Group.exists_subgroup_coe_eq_powSolSet {G : Type u} [Group G] [Finite G] {n : \u2115}\n    (hdvd : n \u2223 Nat.card G) (hcard : Nat.card (Monoid.powSolSet n G) = n) :\n    \u2203 H : Subgroup G, (H : Set G) = Monoid.powSolSet n G",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 46,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/DiophantineApproximation/Matveev.lean",
+      "line": 819,
+      "short_name": "matveev_reducedDegree_linearForm_log",
+      "full_name": "PaperLib.NumberField.matveev_reducedDegree_linearForm_log",
+      "docstring": "/-- **Matveev's Reduced-Degree Theorem for Homogeneous Linear Forms in Principal Logarithms**\n(Matveev 2000, Corollary 2.3): for every number field `L`, every complex embedding\n$\\sigma : L \\hookrightarrow \\mathbb{C}$ with embedding reality index\n$\\varkappa(\\sigma) = \\dim_{\\mathbb{R}} \\mathbb{R}[\\sigma(L)] \\in \\{1, 2\\}$ and reduced degree\n$D_{\\mathrm{red}} = [L : \\mathbb{Q}] / \\varkappa(\\sigma) \\ge 1$, every $n \\ge 1$, nonzero\nalgebraic bases $\\alpha_1, \\dots, \\alpha_n \\in L^\\times$, and integers $b_1, \\dots, b_n \\in\n\\mathbb{Z}$ whose principal-logarithm linear form\n$\\Lambda = \\sum_{i=1}^n b_i \\log \\sigma(\\alpha_i)$ is nonzero, whenever $\\lvert b_i \\rvert \\le B$\nand $\\max\\{[L : \\mathbb{Q}]\\, h(\\alpha_i), \\lVert \\log \\sigma(\\alpha_i) \\rVert, 0.16\\} \\le A_i$\nfor all $i$,\n\\[\n  \\log \\lVert \\Lambda \\rVert >\n    -\\frac{1}{\\chi} \\Bigl(\\frac{e n}{2}\\Bigr)^\\chi 30^{n+3} n^{3.5}\n      D_{\\mathrm{red}}^2 \\log(e D_{\\mathrm{red}}) \\log(e B) \\prod_{i=1}^n A_i,\n\\]\nwhere $\\chi = \\dim_{\\mathbb{R}} \\mathbb{R}[\\log \\sigma(\\alpha_1), \\dots, \\log \\sigma(\\alpha_n)]\n\\in \\{1, 2\\}$.\n\nReferences:\n- E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms\n  of algebraic numbers. II*, Izvestiya: Mathematics **64** (2000), no. 6, 1217\u20131269, Corollary 2.3\n  (p. 1221). DOI: `10.1070/IM2000v064n06ABEH000314`, MR1817252, Zbl 1013.11043.\n- M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der\n  mathematischen Wissenschaften **326**, Springer, Berlin, 2000, Chapter 9 (p. 285).\n  ISBN `978-3-540-66785-8`, DOI: `10.1007/978-3-662-11569-5`, MR1756786. -/",
+      "signature": "megatheorem matveev_reducedDegree_linearForm_log\n    {L : Type*} [Field L] [_root_.NumberField L] (\u03c3 : L \u2192+* \u2102)\n    {n : \u2115} (hn : 1 \u2264 n) (\u03b1 : Fin n \u2192 L) (b : Fin n \u2192 \u2124) (B : \u211d) (A : Fin n \u2192 \u211d)\n    (h\u03b1 : \u2200 i : Fin n, \u03b1 i \u2260 0)\n    (h\u039b : (\u2211 i : Fin n, (b i : \u2102) * Complex.log (\u03c3 (\u03b1 i))) \u2260 0)\n    (hB : \u2200 i : Fin n, |(b i : \u211d)| \u2264 B)\n    (hA : \u2200 i : Fin n,\n      max ((Module.finrank \u211a L : \u211d) * _root_.NumberField.absLogHeight\u2081 (\u03b1 i))\n        (max \u2016Complex.log (\u03c3 (\u03b1 i))\u2016 0.16) \u2264 A i) :\n    -matveevReducedAdditiveLowerBoundRHS n (matveevRealityIndex \u03c3 \u03b1)\n        (matveevReducedDegree \u03c3) B A <\n      Real.log \u2016\u2211 i : Fin n, (b i : \u2102) * Complex.log (\u03c3 (\u03b1 i))\u2016",
+      "blast_count_2025_2026": 11,
+      "red_team_score": 44,
+      "flags": [
+        "blast_radius=11",
+        "weak_Nat_lower_bound(n=1_risk)",
+        "Field_char2_or_finite_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/InfiniteMatching/AharoniKonig.lean",
+      "line": 219,
+      "short_name": "IsBipartite.exists_isMatching_isVertexCover",
+      "full_name": "SimpleGraph.IsBipartite.exists_isMatching_isVertexCover",
+      "docstring": "/-- **Aharoni's infinite K\u00f6nig duality theorem (1984).** In every bipartite simple graph `G`\n(of arbitrary cardinality), there exist a matching `M` and a vertex cover `C` of `G` such that\n`C` consists of precisely one endpoint chosen from each edge of `M`. -/",
+      "signature": "megatheorem IsBipartite.exists_isMatching_isVertexCover {V : Type u} {G : SimpleGraph V}\n    (hbip : G.IsBipartite) :\n    \u2203 (M : G.Subgraph) (C : Set V),\n      M.IsMatching \u2227 G.IsVertexCover C \u2227 C \u2286 M.verts \u2227\n        \u2200 \u2983u v : V\u2984, M.Adj u v \u2192 (u \u2208 C \u2194 v \u2209 C)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/SimpleGraph/UnitDistance/AgostonPalvolgyi.lean",
+      "line": 680,
+      "short_name": "four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi",
+      "full_name": "PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi",
+      "docstring": "/-- **\u00c1goston\u2013P\u00e1lv\u00f6lgyi $v^{4/3}$ planar unit-distance theorem** (\u00c1goston and P\u00e1lv\u00f6lgyi, 2022,\n*Studia Sci. Math. Hungar.*, `doi:10.1556/012.2022.01517`, Theorem 1): every finite simple graph\n`G` unit-distance realizable in `EuclideanSpace \u211d (Fin 2)` satisfies\n`4 * |E(G)|^3 \u2264 29 * |V|^4`. -/",
+      "signature": "megatheorem four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi {V : Type*} [Finite V]\n    (G : SimpleGraph V) (hG : G.IsUnitDistRealizable (EuclideanSpace \u211d (Fin 2))) :\n    4 * G.edgeSet.ncard ^ 3 \u2264 29 * Nat.card V ^ 4",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/StructuralDecomposition/AckermanCrossing.lean",
+      "line": 182,
+      "short_name": "pach_radoicic_tardos_toth_linear_crossing_le",
+      "full_name": "PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le",
+      "docstring": "/-- **Pach\u2013Radoi\u010di\u0107\u2013Tardos\u2013T\u00f3th linear crossing bound** (J. Pach, R. Radoi\u010di\u0107, G. Tardos, and\nG. T\u00f3th, *Discrete Comput. Geom.* **36** (2006), no. 4, 527\u2013552, Corollary 1.2 / Lemma 2.5): every\nfinite simple graph `G` with `3 \u2264 Nat.card V` satisfies\n$\\mathrm{cr}(G) \\ge 4 |E(G)| - \\frac{103}{6}(|V| - 2)$, i.e.\n`24 * |E(G)| \u2264 6 * G.topologicalCrossingNumber + 103 * (|V| - 2)`. -/",
+      "signature": "megatheorem pach_radoicic_tardos_toth_linear_crossing_le\n    {V : Type u} [Finite V] (G : SimpleGraph V) (hV : 3 \u2264 Nat.card V) :\n    24 * G.edgeSet.ncard \u2264 6 * G.topologicalCrossingNumber + 103 * (Nat.card V - 2)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/StructuralDecomposition/AckermanCrossing.lean",
+      "line": 190,
+      "short_name": "IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le",
+      "full_name": "PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le",
+      "docstring": "/-- **Ackerman's $4$-planar topological graph edge bound** (E. Ackerman, *Comput. Geom.* **85**\n(2019), article 101574, Theorem 1): every finite topologically $4$-planar simple graph `G` with\n`4 \u2264 Nat.card V` has at most `6 * Nat.card V - 12` edges, i.e.\n`G.edgeSet.ncard + 12 \u2264 6 * Nat.card V`. -/",
+      "signature": "megatheorem IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le\n    {V : Type u} [Finite V] {G : SimpleGraph V} (h4 : G.IsKPlanar 4) (hV : 4 \u2264 Nat.card V) :\n    G.edgeSet.ncard + 12 \u2264 6 * Nat.card V",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/StructuralDecomposition/FourColor.lean",
+      "line": 311,
+      "short_name": "IsWagnerPlanar.colorable_four",
+      "full_name": "PaperLib.FourColor.IsWagnerPlanar.colorable_four",
+      "docstring": "/-- **The Four Color Theorem** (K. Appel and W. Haken, \"Every planar map is four colorable. Part I:\nDischarging\", *Illinois J. Math.* 21 (1977), no. 3, 429\u2013490, `doi:10.1215/ijm/1256049011`;\nK. Appel, W. Haken, and J. Koch, \"Part II: Reducibility\", *Illinois J. Math.* 21 (1977), 491\u2013567,\n`doi:10.1215/ijm/1256049012`; N. Robertson, D. P. Sanders, P. Seymour, and R. Thomas, \"The\nFour-Colour Theorem\", *J. Combin. Theory Ser. B* 70 (1997), no. 1, 2\u201344,\n`doi:10.1006/jctb.1997.1750`; combined with K. Wagner, \"\u00dcber eine Eigenschaft der ebenen Komplexe\",\n*Math. Ann.* 114 (1937), 570\u2013590, `doi:10.1007/bf01594196`; see also G. Gonthier, \"Formal\nProof\u2014The Four-Color Theorem\", *Notices Amer. Math. Soc.* 55 (2008), no. 11, 1382\u20131393): every\nfinite Wagner-planar simple graph (excluding $K_5$ and $K_{3,3}$ as connected branch-set minors) is\n`4`-colorable. -/",
+      "signature": "megatheorem IsWagnerPlanar.colorable_four {V : Type*} [Finite V] {G : SimpleGraph V}\n    (hG : G.IsWagnerPlanar) : G.Colorable 4",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/StructuralDecomposition/PerfectGraph.lean",
+      "line": 585,
+      "short_name": "IsBerge.isPerfect_of_finite",
+      "full_name": "PaperLib.SimpleGraph.IsBerge.isPerfect_of_finite",
+      "docstring": "/-- **Strong Perfect Graph Theorem** (Chudnovsky\u2013Robertson\u2013Seymour\u2013Thomas, 2006): every finite\nBerge simple graph (containing neither an odd hole nor an odd antihole) is Berge-perfect. -/",
+      "signature": "megatheorem IsBerge.isPerfect_of_finite {V : Type*} [Finite V] {G : SimpleGraph V}\n    (hG : IsBerge G) : G.IsPerfect",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/StructuralDecomposition/PlanarTriangleForest.lean",
+      "line": 391,
+      "short_name": "IsWagnerPlanar.exists_partition_isTriangleForest",
+      "full_name": "SimpleGraph.IsWagnerPlanar.exists_partition_isTriangleForest",
+      "docstring": "/-- **Planar triangle-forest vertex-partition theorem**: the vertex set of every finite\nWagner-planar simple graph (excluding $K_5$ and $K_{3,3}$ as connected branch-set minors)\npartitions into two disjoint subsets whose induced subgraphs are triangle-forests (every simple\ncycle has length `3`, equivalently every biconnected block has order at most `3`).\n\nFor finite maximal planar graphs (via Wagner 1937), this follows by separating-triangle\ndecomposition together with dominating cycles in cyclically $4$-edge-connected cubic planar duals\n(equivalently Hamiltonian cycles in their $4$-connected planar line graphs with prescribed facial\nboundary constraints via Tutte 1956, Harary\u2013Nash-Williams 1965, Thomassen 1983, and\nThomas\u2013Yu 1994). Note that Thomassen (1995, *J. Combin. Theory Ser. B* 65(2):305\u2013314) instead\nproves a vertex-partition into a $1$-degenerate forest and a $2$-degenerate induced subgraph. -/",
+      "signature": "megatheorem IsWagnerPlanar.exists_partition_isTriangleForest {V : Type*} [Finite V]\n    {G : SimpleGraph V} (hG : G.IsWagnerPlanar) :\n    \u2203 V\u2081 V\u2082 : Set V, Disjoint V\u2081 V\u2082 \u2227 V\u2081 \u222a V\u2082 = Set.univ \u2227\n      (G.induce V\u2081).IsTriangleForest \u2227 (G.induce V\u2082).IsTriangleForest",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Computability",
+      "file": "PaperLib/Computability/Complexity/AustrinKhotSafra.lean",
+      "line": 927,
+      "short_name": "austrin_khot_safra_independentSet_hardness",
+      "full_name": "PaperLib.Computability.austrin_khot_safra_independentSet_hardness",
+      "docstring": "/-- **Austrin--Khot--Safra Unique Games Hardness of Independent Set**:\nassuming Khot's Unique Games Conjecture (`Computability.UniqueGamesConjecture`), for every\nrational `q \u2208 (0, 1/2)` and every `\u03b5 > 0`, the promise problem `(aksYesSet q, aksNoSet q \u03b5)` on\n`SimpleGraph.FinGraph` is promise $\\mathrm{NP}$-hard with respect to the canonical row-major\nadjacency-matrix bit-string encoding `SimpleGraph.encodeFinGraph`.\n\nReference: P. Austrin, S. Khot, and M. Safra, \"Inapproximability of Vertex Cover and Independent\nSet in Bounded Degree Graphs\", *Theory of Computing* **7** (2011), Article 3, pp. 27--43\n(`doi:10.4086/toc.2011.v007a003`), Theorem 1.1. -/",
+      "signature": "megatheorem austrin_khot_safra_independentSet_hardness :\n    UniqueGamesConjecture \u2192\n      \u2200 {q : \u211a}, 0 < q \u2192 q < 1 / 2 \u2192\n      \u2200 {\u03b5 : \u211d}, 0 < \u03b5 \u2192\n        IsPromiseNPHard SimpleGraph.encodeFinGraph (aksYesSet q) (aksNoSet q \u03b5)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 43,
+      "flags": [
+        "division_by_zero_totalization_risk",
+        "SimpleGraph_empty_or_disconnected_risk",
+        "combinatorial_testable",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/ModularityLifting/HilbertEllipticModularity.lean",
+      "line": 323,
+      "short_name": "hasMatchingEllipticCurve_or_principalSeries_modP",
+      "full_name": "PaperLib.HilbertModular.hasMatchingEllipticCurve_or_principalSeries_modP",
+      "docstring": "/-- **Eichler\u2013Shimura dichotomy for rational weight-two Hilbert newforms**\n(H. Carayol, *Sur les repr\u00e9sentations $\\ell$-adiques associ\u00e9es aux formes modulaires de Hilbert*,\nAnn. Sci. \u00c9cole Norm. Sup. (4) 19 (1986), 409\u2013468, Theorem A, DOI `10.24033/asens.1512`;\nR. Taylor, *On Galois representations associated to Hilbert modular forms*, Invent. Math. 98\n(1989), 265\u2013280, Theorem 1, DOI `10.1007/bf01388853`; S.-W. Zhang, *Heights of Heegner points on\nShimura curves*, Ann. of Math. (2) 153 (2001), 27\u2013147, Theorem 1.2.1, DOI `10.2307/2661372`;\nH. Darmon, *Rational Points on Modular Elliptic Curves*, CBMS 101, AMS, 2004, Theorem 7.7,\nDOI `10.1090/cbms/101`; N. Freitas and S. Siksek, *The asymptotic Fermat's Last Theorem for\nfive-sixths of real quadratic fields*, Compos. Math. 151 (2015), 1395\u20131415, Theorem 2.1,\nDOI `10.1112/s0010437x14007957`):\nfor any weight-two Hilbert cuspidal newform `f` of nonzero level `n \u2286 \ud835\udcde K` over a totally real\nnumber field `K` with rational coefficient field (`f.coeffField = \u22a5`), either `f` admits a matching\nelliptic curve over `K`, or `[K : \u211a]` is even and every finite local component of `f` is a\ntrivial-central-character principal series \u2014 whence `n = a ^ 2` for some ideal `a` of `\ud835\udcde K` and,\nfor every rational prime `p`, `f` admits a mod-`p` Galois representation factoring through a finite\nGalois extension `L\u2080 / K` whose Frobenius traces away from `n p` equal `a_w(f) mod p` and whose\ninertia image at every `v \u2224 p` has cardinality dividing `(Nm(v) - 1) * Nm(v) ^ m` for some `m`. -/",
+      "signature": "megatheorem hasMatchingEllipticCurve_or_principalSeries_modP\n    {K : Type u} [Field K] [NumberField K] [NumberField.IsTotallyReal K]\n    {n : Ideal (\ud835\udcde K)} (f : _root_.HilbertModular.Newform K n) (hbot : f.coeffField = \u22a5) :\n    f.HasMatchingEllipticCurve \u2228\n      (Even (Module.finrank \u211a K) \u2227\n        (\u2203 a : Ideal (\ud835\udcde K), n = a ^ 2) \u2227\n        \u2200 (p : \u2115), p.Prime \u2192\n          \u2203 (\u03c1 : Field.absoluteGaloisGroup K \u2192* GL (Fin 2) (ZMod p))\n            (L\u2080 : IntermediateField K (AlgebraicClosure K))\n            (_ : Normal K L\u2080) (_ : FiniteDimensional K L\u2080),\n            (\u2200 \u03c3 : Field.absoluteGaloisGroup K,\n              AlgEquiv.restrictNormalHom L\u2080 \u03c3 = 1 \u2192 \u03c1 \u03c3 = 1) \u2227\n            (\u2200 (w : IsDedekindDomain.HeightOneSpectrum (\ud835\udcde K)),\n              \u00ac w.asIdeal \u2223 n \u2192 (p : \ud835\udcde K) \u2209 w.asIdeal \u2192\n              \u2200 (Q : Ideal (\ud835\udcde L\u2080)) [Q.IsPrime] [Q.LiesOver w.asIdeal]\n                (\u03c3 : Field.absoluteGaloisGroup K),\n                IsArithFrobAt (\ud835\udcde K) (AlgEquiv.restrictNormalHom L\u2080 \u03c3) Q \u2192\n                \u2200 a : \u2124, (f.heckeEigenvalue w : f.coeffField) = (a : f.coeffField) \u2192\n                  Matrix.trace (\u03c1 \u03c3 : Matrix (Fin 2) (Fin 2) (ZMod p)) = (a : ZMod p)) \u2227\n            (\u2200 (v : IsDedekindDomain.HeightOneSpectrum (\ud835\udcde K)),\n              (p : \ud835\udcde K) \u2209 v.asIdeal \u2192\n              \u2203 m : \u2115,\n                Nat.card ((\u03c1.comp (WeierstrassCurve.restrictInertiaHom K v)).range) \u2223\n                  (Ideal.absNorm v.asIdeal - 1) * Ideal.absNorm v.asIdeal ^ m))",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 42,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Nat_sub_truncation_risk",
+        "Matrix_testable(zero_or_1x1_risk)",
+        "Field_char2_or_finite_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/QuadraticForm/MeanSquare/MullerPillar.lean",
+      "line": 56,
+      "short_name": "muller_gramReprCount_sq_sum_higher",
+      "full_name": "ModularForm.muller_gramReprCount_sq_sum_higher",
+      "docstring": "/-- **W. M\u00fcller's mean-square theorem in dimension `m \u2265 3`** (*Monatsh. Math.* **113** (1992),\n121\u2013159, Theorem 6.1): for every primitive even positive-definite symmetric integer Gram matrix\n`Q : Matrix (Fin m) (Fin m) \u2124` in `m \u2265 3` variables, there exists `B > 0` such that\n`\u2211_{1 \u2264 n \u2264 \u230ax\u230b\u208a} r_Q(n)^2 = B x^(m - 1) + O(x^((m - 1)(4 m - 5) / (4 m - 3)))` as `x \u2192 \u221e`. -/",
+      "signature": "megatheorem muller_gramReprCount_sq_sum_higher {m : \u2115} (hm : 3 \u2264 m)\n    {Q : Matrix (Fin m) (Fin m) \u2124} (hQ : IsPrimitiveEvenPosDefGram Q) :\n    \u2203 B : \u211d, 0 < B \u2227\n      (fun x : \u211d \u21a6 (\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a, (gramReprCount Q n : \u211d) ^ 2) - B * x ^ (m - 1))\n        =O[Filter.atTop]\n          (fun x : \u211d \u21a6 x ^ (((m : \u211d) - 1) * (4 * (m : \u211d) - 5) / (4 * (m : \u211d) - 3)))",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 42,
+      "flags": [
+        "Nat_sub_truncation_risk",
+        "division_by_zero_totalization_risk",
+        "Finset_empty_risk",
+        "Matrix_testable(zero_or_1x1_risk)"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/Coxeter/TwoDimArtin.lean",
+      "line": 278,
+      "short_name": "vaskou_isAcylindricallyHyperbolic_twoDim_artinGroup",
+      "full_name": "CoxeterMatrix.vaskou_isAcylindricallyHyperbolic_twoDim_artinGroup",
+      "docstring": "/-- **Vaskou's Acylindrical Hyperbolicity Theorem for Two-Dimensional Artin\u2013Tits Groups**\n(Vaskou 2022, *Geom. Dedicata* 216, Paper No. 7, 28 pp., Thm. A): for every $n \\ge 3$ and every\ntwo-dimensional, Artin-irreducible Coxeter matrix `M : CoxeterMatrix (Fin n)`, the Artin\u2013Tits\ngroup `TauCeti.ArtinGroup M` is acylindrically hyperbolic. -/",
+      "signature": "megatheorem vaskou_isAcylindricallyHyperbolic_twoDim_artinGroup {n : \u2115} (hn : 3 \u2264 n)\n    (M : CoxeterMatrix (Fin n)) (h2d : M.IsTwoDimensional) (hirr : M.IsArtinIrreducible) :\n    Group.IsAcylindricallyHyperbolic (TauCeti.ArtinGroup M)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 40,
+      "flags": [
+        "Matrix_testable(zero_or_1x1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/PropertyTau/SLZ.lean",
+      "line": 237,
+      "short_name": "hasPropertyTauWRT_congruenceFamily_int",
+      "full_name": "Matrix.SpecialLinearGroup.hasPropertyTauWRT_congruenceFamily_int",
+      "docstring": "/-- **Selberg\u2013Kazhdan\u2013Lubotzky Congruence Property `(\u03c4)` for `SL(\u03b9, \u2124)`** (A. Selberg, *On the\nestimation of Fourier coefficients of modular forms*, Proc. Sympos. Pure Math. **VIII**, Amer.\nMath. Soc., Providence, RI, 1965, pp. 1\u201315, DOI: `10.1090/pspum/008/0182610`, for `|\u03b9| = 2`;\nD. A. Kazhdan, *Connection of the dual space of a group with the structure of its closed\nsubgroups*, *Funct. Anal. Appl.* **1** (1967), 63\u201365, DOI: `10.1007/BF01075866`, for `|\u03b9| \u2265 3`;\nA. Lubotzky, *Discrete Groups, Expanding Graphs and Invariant Measures*, Progress in Mathematics\n**125**, Birkh\u00e4user, Basel, 1994, Theorem 4.3.2, DOI: `10.1007/978-3-0346-0332-4`): for every\nfinite decidable index type `\u03b9` with `2 \u2264 Fintype.card \u03b9`, the arithmetic group `SL(\u03b9, \u2124)` has\nLubotzky's property `(\u03c4)` with respect to its principal congruence subgroup family\n`congruenceFamily \u03b9`. -/",
+      "signature": "megatheorem hasPropertyTauWRT_congruenceFamily_int\n    {\u03b9 : Type*} [Fintype \u03b9] [DecidableEq \u03b9] (h\u03b9 : 2 \u2264 Fintype.card \u03b9) :\n    Group.HasPropertyTauWRT (Matrix.SpecialLinearGroup \u03b9 \u2124)\n      (Matrix.SpecialLinearGroup.congruenceFamily \u03b9)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 40,
+      "flags": [
+        "Matrix_testable(zero_or_1x1_risk)",
+        "Group_testable(trivial_or_small_group)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/ExponentialEquation/Catalan.lean",
+      "line": 65,
+      "short_name": "mihailescu_catalan",
+      "full_name": "Nat.mihailescu_catalan",
+      "docstring": "/-- **Mih\u0103ilescu's theorem (2004)** (Catalan's conjecture): the unique solution to\n$X^m = Y^n + 1$ in natural numbers $X, Y, m, n > 1$ is $(X, Y, m, n) = (3, 2, 2, 3)$.\nReference: P. Mih\u0103ilescu, *J. Reine Angew. Math.* **572** (2004), 167\u2013195;\nR. Schoof, *Catalan's Conjecture*, Springer, 2008. -/",
+      "signature": "megatheorem mihailescu_catalan {X Y m n : \u2115} (hX : 1 < X) (hY : 1 < Y) (hm : 1 < m) (hn : 1 < n)\n    (heq : X ^ m = Y ^ n + 1) : X = 3 \u2227 Y = 2 \u2227 m = 2 \u2227 n = 3",
+      "blast_count_2025_2026": 2,
+      "red_team_score": 38,
+      "flags": [
+        "blast_radius=2",
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/SymmetricFunction/FlaggedWeyl/DemazureCharacter.lean",
+      "line": 746,
+      "short_name": "flaggedWeylDualChar_swapRows_eq_isobaricDemazure",
+      "full_name": "PaperLib.FlaggedWeyl.flaggedWeylDualChar_swapRows_eq_isobaricDemazure",
+      "docstring": "/-- **Demazure\u2013Magyar Row-Swap Character Formula for Percentage-Avoiding Flagged Weyl Modules**\n(M. Demazure, *Ann. Sci. \u00c9c. Norm. Sup\u00e9r.* (4) **7** (1974), 53\u201388; H. H. Andersen,\n*Invent. Math.* **79** (1985), 611\u2013618; V. B. Mehta and A. Ramanathan, *Ann. of Math.* (2) **122**\n(1985), 27\u201340; P. Magyar, *Adv. Math.* **134** (1998), 328\u2013366 and *Comment. Math. Helv.* **73**\n(1998), 603\u2013636; V. Reiner and M. Shimozono, *J. Combin. Theory Ser. A* **82** (1998), 1\u201373):\nover any field `K` of characteristic zero, if `D` is a percentage-avoiding $n \\times n$ grid\ndiagram (`D.IsPercentageAvoiding`) and every column of `D` containing row `strandSucc r` also\ncontains row `strand r`, then exchanging rows `strand r` and `strandSucc r` transforms the dual\ncharacter `flaggedWeylDualChar K D` by the isobaric Demazure operator\n`KeyPolynomial.isobaricDemazure \u2124 r`. -/",
+      "signature": "megatheorem flaggedWeylDualChar_swapRows_eq_isobaricDemazure\n    (K : Type*) [Field K] [CharZero K] {n : \u2115} (D : GridDiagram n) (r : Fin (n - 1))\n    (hPA : D.IsPercentageAvoiding)\n    (hD : \u2200 j : Fin n, strandSucc r \u2208 D j \u2192 strand r \u2208 D j) :\n    flaggedWeylDualChar K (swapRows r D) =\n      KeyPolynomial.isobaricDemazure \u2124 r (flaggedWeylDualChar K D)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 38,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "Nat_sub_truncation_risk"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/ExtremalGraphTheory/CycleDomination.lean",
+      "line": 714,
+      "short_name": "ExtCycle.IsLongest.mul_le_order_of_isVertexConnected",
+      "full_name": "PaperLib.SimpleGraph.ExtCycle.IsLongest.mul_le_order_of_isVertexConnected",
+      "docstring": "/-- **Nikoghosyan's 2009 reverse circumference theorem (Theorem 2)**: if $G$ is a finite\n`lam`-vertex-connected simple graph with $1 \\le \\lambda \\le \\delta(G)$ and a longest extended cycle\n$C$ satisfies $c_{\\mathrm{ext}}(G - C) \\ge \\lambda - 1$, then\n$|C| \\ge \\lambda(\\delta(G) - \\lambda + 2)$.\n\n*Citation*: Zh. G. Nikoghosyan, *Dirac-type generalizations concerning large cycles in graphs*,\nDiscrete Mathematics **309** (2009), 1925\u20131930, Theorem 2. -/",
+      "signature": "megatheorem ExtCycle.IsLongest.mul_le_order_of_isVertexConnected\n    {V : Type u} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]\n    {lam : \u2115} (hlam : 1 \u2264 lam) (hlam_le : lam \u2264 G.minDegree)\n    (hconn : G.IsVertexConnected lam)\n    {C : G.ExtCycle} (hC : C.IsLongest)\n    (hcbar : lam - 1 \u2264 (G.induce C.verts\u1d9c).extCircumference) :\n    lam * (G.minDegree - lam + 2) \u2264 C.order",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 36,
+      "flags": [
+        "weak_Nat_lower_bound(n=1_risk)",
+        "Nat_sub_truncation_risk",
+        "combinatorial_testable"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/PlanarDistance/IsoscelesEnergy.lean",
+      "line": 492,
+      "short_name": "murphy_isoscelesTriples_arbitrary_field",
+      "full_name": "PlanarDistance.murphy_isoscelesTriples_arbitrary_field",
+      "docstring": "/-- **Murphy\u2013Petridis\u2013Pham\u2013Rudnev\u2013Stevens arbitrary-field isosceles triple bound**\n(Murphy\u2013Petridis\u2013Pham\u2013Rudnev\u2013Stevens, *J. Lond. Math. Soc.* **105** (2022), 469\u2013499): there exists\nan absolute real constant `K \u2265 4` such that for every field `F` and every finite planar point set\n`E \u2286 F \u00d7 F` satisfying `|E| \u2264 (ringChar F) ^ (4 / 3)` whenever `ringChar F \u2260 0`, the number of\nordered non-isotropic isosceles triples in `E` satisfies\n`isoscelesTriples E E \u2264 K * |E| ^ (7 / 3)`. -/",
+      "signature": "megatheorem murphy_isoscelesTriples_arbitrary_field :\n    \u2203 K : \u211d, 4 \u2264 K \u2227\n      \u2200 (F : Type u) [Field F] [DecidableEq F] (E : Finset (F \u00d7 F)),\n        (ringChar F \u2260 0 \u2192 (E.card : \u211d) \u2264 (ringChar F : \u211d) ^ (4 / 3 : \u211d)) \u2192\n          (isoscelesTriples E E : \u211d) \u2264 K * (E.card : \u211d) ^ (7 / 3 : \u211d)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 36,
+      "flags": [
+        "division_by_zero_totalization_risk",
+        "Finset_empty_risk",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "Combinatorics",
+      "file": "PaperLib/Combinatorics/QtCatalan/GarsiaHaglundSymmetry.lean",
+      "line": 143,
+      "short_name": "garsiaHaglund_qtCatalanPoly_symm",
+      "full_name": "Combinatorics.garsiaHaglund_qtCatalanPoly_symm",
+      "docstring": "/-- **Garsia\u2013Haglund and Haiman $q,t$-Symmetry Theorem** (Haiman, 2001, *J. Amer. Math. Soc.* 14,\n941\u20131006; Garsia\u2013Haglund, 2002, *Discrete Math.* 256, 677\u2013717): for every `n : \u2115`, the\ncombinatorial $q,t$-Catalan polynomial `qtCatalanPoly n \u2208 MvPolynomial (Fin 2) \u2124` is invariant\nunder swapping the variables `X 0` (`area`) and `X 1` (`bounce`). -/",
+      "signature": "megatheorem garsiaHaglund_qtCatalanPoly_symm (n : \u2115) :\n    MvPolynomial.rename (Equiv.swap (0 : Fin 2) 1) (qtCatalanPoly n) = qtCatalanPoly n",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 36,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "GroupTheory",
+      "file": "PaperLib/GroupTheory/SemidirectProduct/Brinkmann.lean",
+      "line": 386,
+      "short_name": "brinkmann_isWordHyperbolicGroup",
+      "full_name": "FreeByCyclic.brinkmann_isWordHyperbolicGroup",
+      "docstring": "/-- **Brinkmann's Hyperbolicity Theorem** (Brinkmann 2000, *Hyperbolic automorphisms of free\ngroups*, *Geom. Funct. Anal.* 10, 1071\u20131089, Theorem 1.2): for every finite rank $d \\in \\mathbb{N}$\nand every atoroidal automorphism $\\Phi \\in \\mathrm{Aut}(F_d)$ of `FreeGroup (Fin d)`, the\nfree-by-cyclic group `FreeByCyclic (FreeGroup (Fin d)) \u03a6` is word-hyperbolic. -/",
+      "signature": "megatheorem brinkmann_isWordHyperbolicGroup {d : \u2115} (\u03a6 : MulAut (FreeGroup (Fin d)))\n    (h\u03a6 : PaperLib.MulAut.IsAtoroidal \u03a6) :\n    TauCeti.IsWordHyperbolicGroup (FreeByCyclic (FreeGroup (Fin d)) \u03a6)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 36,
+      "flags": [
+        "unconstrained_Nat_param(n=0,1_risk)",
+        "compact_signature"
+      ],
+      "claimed_by_open_pr": false
+    },
+    {
+      "area": "NumberTheory",
+      "file": "PaperLib/NumberTheory/ArithmeticFunction/ConsecutiveSignRuns.lean",
+      "line": 175,
+      "short_name": "eq_hudson_family_of_length_three",
+      "full_name": "PaperLib.ArithmeticFunction.eq_hudson_family_of_length_three",
+      "docstring": "/-- **Klurman\u2013Mangerel\u2013Ter\u00e4v\u00e4inen Classification of Length-$3$ Functions (Hudson's Conjecture)**\n(O. Klurman, A. P. Mangerel, and J. Ter\u00e4v\u00e4inen, *On Elliott's conjecture and applications*,\n*Proc. London Math. Soc.* **133** (2026), no. 3 (arXiv:2304.05344), Theorem 2.4; conjectured by\nR. H. Hudson, *J. Reine Angew. Math.* **271** (1974), 218\u2013220):\n\nOver any commutative ring `R` with `2 \u2260 0`, every completely multiplicative arithmetic function\n`f : ArithmeticFunction R` taking values in `{1, -1}` on positive integers that attains $+1$ on\nthree consecutive positive integers and omits $+1$ on four consecutive positive integers belongs to\none of thirteen prime-value families:\n1. For some odd prime `q \u2208 {5, 7, 11, 13, 53}` and `\u03b5 \u2208 {1, -1}`, `f p = \u03b5` at `p = q` and\n   `f p = (jacobiSym p q : R)` for all primes `p \u2260 q` ($10$ functions);\n2. For some `\u03b5 \u2208 {1, -1}`, `f 2 = \u03b5` and `f p = (ZMod.\u03c7\u2084 p : R)` for all odd primes `p` ($2$\n   functions);\n3. `f 2 = -1` and `f p = 1` for all odd primes `p` ($1$ function). -/",
+      "signature": "megatheorem eq_hudson_family_of_length_three {R : Type*} [CommRing R] [NeZero (2 : R)]\n    {f : ArithmeticFunction R} (hcm : f.IsCompletelyMultiplicative)\n    (hpm : \u2200 n : \u2115, 1 \u2264 n \u2192 f n = 1 \u2228 f n = -1)\n    (hrun3 : \u2203 n : \u2115, \u2200 j \u2208 Finset.Icc 1 3, f (n + j) = 1)\n    (hno4 : \u00ac \u2203 n : \u2115, \u2200 j \u2208 Finset.Icc 1 4, f (n + j) = 1) :\n    (\u2203 q \u2208 ({5, 7, 11, 13, 53} : Finset \u2115), \u2203 \u03b5 : R, (\u03b5 = 1 \u2228 \u03b5 = -1) \u2227\n      \u2200 p : \u2115, p.Prime \u2192 f p = if p = q then \u03b5 else (jacobiSym (p : \u2124) q : R)) \u2228\n    (\u2203 \u03b5 : R, (\u03b5 = 1 \u2228 \u03b5 = -1) \u2227\n      \u2200 p : \u2115, p.Prime \u2192 f p = if p = 2 then \u03b5 else (ZMod.\u03c7\u2084 (p : ZMod 4) : R)) \u2228\n    (\u2200 p : \u2115, p.Prime \u2192 f p = if p = 2 then -1 else 1)",
+      "blast_count_2025_2026": 0,
+      "red_team_score": 36,
+      "flags": [
+        "Nat_sub_truncation_risk",
+        "Finset_empty_risk",
+        "Ring_missing_Nontrivial_or_IsDomain"
+      ],
+      "claimed_by_open_pr": false
+    }
+  ]
+}

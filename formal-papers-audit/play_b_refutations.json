@@ -1,0 +1,5065 @@
+{
+  "stats": {
+    "total_2026_papers": 4913,
+    "with_formalization_notes": 3996,
+    "with_counterexample_mention": 2587,
+    "with_refuted_key_results_section": 109,
+    "with_erratum_mention": 41
+  },
+  "subject_breakdown": {
+    "unknown": {
+      "total": 929,
+      "notes": 791,
+      "counterexample": 519,
+      "refuted_section": 37,
+      "erratum": 22
+    },
+    "math.CO": {
+      "total": 731,
+      "notes": 552,
+      "counterexample": 324,
+      "refuted_section": 5,
+      "erratum": 0
+    },
+    "math.OC": {
+      "total": 649,
+      "notes": 550,
+      "counterexample": 410,
+      "refuted_section": 9,
+      "erratum": 1
+    },
+    "cs.LG": {
+      "total": 403,
+      "notes": 339,
+      "counterexample": 223,
+      "refuted_section": 8,
+      "erratum": 3
+    },
+    "cs.IT": {
+      "total": 362,
+      "notes": 287,
+      "counterexample": 179,
+      "refuted_section": 11,
+      "erratum": 4
+    },
+    "math.IT": {
+      "total": 362,
+      "notes": 287,
+      "counterexample": 179,
+      "refuted_section": 11,
+      "erratum": 4
+    },
+    "math.NA": {
+      "total": 334,
+      "notes": 285,
+      "counterexample": 204,
+      "refuted_section": 2,
+      "erratum": 3
+    },
+    "cs.NA": {
+      "total": 323,
+      "notes": 275,
+      "counterexample": 194,
+      "refuted_section": 2,
+      "erratum": 3
+    },
+    "math.NT": {
+      "total": 292,
+      "notes": 228,
+      "counterexample": 120,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.PR": {
+      "total": 268,
+      "notes": 215,
+      "counterexample": 125,
+      "refuted_section": 2,
+      "erratum": 2
+    },
+    "math-ph": {
+      "total": 266,
+      "notes": 224,
+      "counterexample": 164,
+      "refuted_section": 7,
+      "erratum": 9
+    },
+    "math.MP": {
+      "total": 266,
+      "notes": 224,
+      "counterexample": 164,
+      "refuted_section": 7,
+      "erratum": 9
+    },
+    "math.DS": {
+      "total": 228,
+      "notes": 202,
+      "counterexample": 147,
+      "refuted_section": 2,
+      "erratum": 1
+    },
+    "math.ST": {
+      "total": 181,
+      "notes": 156,
+      "counterexample": 108,
+      "refuted_section": 5,
+      "erratum": 0
+    },
+    "quant-ph": {
+      "total": 178,
+      "notes": 144,
+      "counterexample": 87,
+      "refuted_section": 5,
+      "erratum": 1
+    },
+    "stat.TH": {
+      "total": 177,
+      "notes": 152,
+      "counterexample": 104,
+      "refuted_section": 4,
+      "erratum": 0
+    },
+    "math.FA": {
+      "total": 160,
+      "notes": 125,
+      "counterexample": 85,
+      "refuted_section": 4,
+      "erratum": 0
+    },
+    "stat.ML": {
+      "total": 154,
+      "notes": 134,
+      "counterexample": 91,
+      "refuted_section": 3,
+      "erratum": 3
+    },
+    "cs.AI": {
+      "total": 143,
+      "notes": 121,
+      "counterexample": 69,
+      "refuted_section": 4,
+      "erratum": 0
+    },
+    "cs.LO": {
+      "total": 127,
+      "notes": 89,
+      "counterexample": 49,
+      "refuted_section": 1,
+      "erratum": 1
+    },
+    "cs.SY": {
+      "total": 124,
+      "notes": 105,
+      "counterexample": 86,
+      "refuted_section": 4,
+      "erratum": 0
+    },
+    "eess.SY": {
+      "total": 124,
+      "notes": 105,
+      "counterexample": 86,
+      "refuted_section": 4,
+      "erratum": 0
+    },
+    "math.AP": {
+      "total": 121,
+      "notes": 104,
+      "counterexample": 71,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "cs.DS": {
+      "total": 120,
+      "notes": 86,
+      "counterexample": 37,
+      "refuted_section": 7,
+      "erratum": 1
+    },
+    "math.CA": {
+      "total": 105,
+      "notes": 80,
+      "counterexample": 53,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.RA": {
+      "total": 98,
+      "notes": 70,
+      "counterexample": 50,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.LO": {
+      "total": 98,
+      "notes": 79,
+      "counterexample": 45,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "math.GM": {
+      "total": 92,
+      "notes": 73,
+      "counterexample": 46,
+      "refuted_section": 5,
+      "erratum": 0
+    },
+    "cs.DM": {
+      "total": 91,
+      "notes": 63,
+      "counterexample": 37,
+      "refuted_section": 2,
+      "erratum": 0
+    },
+    "cs.CC": {
+      "total": 85,
+      "notes": 59,
+      "counterexample": 31,
+      "refuted_section": 3,
+      "erratum": 0
+    },
+    "math.GR": {
+      "total": 80,
+      "notes": 63,
+      "counterexample": 37,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "stat.ME": {
+      "total": 76,
+      "notes": 64,
+      "counterexample": 45,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.MG": {
+      "total": 64,
+      "notes": 49,
+      "counterexample": 31,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "cs.CR": {
+      "total": 63,
+      "notes": 54,
+      "counterexample": 26,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.CV": {
+      "total": 62,
+      "notes": 57,
+      "counterexample": 38,
+      "refuted_section": 3,
+      "erratum": 0
+    },
+    "math.AC": {
+      "total": 54,
+      "notes": 44,
+      "counterexample": 28,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.GN": {
+      "total": 49,
+      "notes": 38,
+      "counterexample": 25,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "hep-th": {
+      "total": 48,
+      "notes": 45,
+      "counterexample": 34,
+      "refuted_section": 2,
+      "erratum": 2
+    },
+    "eess.SP": {
+      "total": 46,
+      "notes": 36,
+      "counterexample": 24,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.stat-mech": {
+      "total": 45,
+      "notes": 37,
+      "counterexample": 16,
+      "refuted_section": 1,
+      "erratum": 1
+    },
+    "math.DG": {
+      "total": 38,
+      "notes": 32,
+      "counterexample": 24,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.HO": {
+      "total": 34,
+      "notes": 27,
+      "counterexample": 19,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.GT": {
+      "total": 34,
+      "notes": 26,
+      "counterexample": 14,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.SP": {
+      "total": 30,
+      "notes": 25,
+      "counterexample": 15,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "math.AG": {
+      "total": 28,
+      "notes": 22,
+      "counterexample": 14,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.RO": {
+      "total": 26,
+      "notes": 18,
+      "counterexample": 16,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.OA": {
+      "total": 24,
+      "notes": 21,
+      "counterexample": 18,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.CT": {
+      "total": 23,
+      "notes": 19,
+      "counterexample": 14,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.flu-dyn": {
+      "total": 22,
+      "notes": 20,
+      "counterexample": 14,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.CG": {
+      "total": 21,
+      "notes": 15,
+      "counterexample": 8,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.RT": {
+      "total": 21,
+      "notes": 15,
+      "counterexample": 11,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.FL": {
+      "total": 21,
+      "notes": 13,
+      "counterexample": 10,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "physics.comp-ph": {
+      "total": 19,
+      "notes": 17,
+      "counterexample": 13,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "cs.CV": {
+      "total": 19,
+      "notes": 19,
+      "counterexample": 15,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "gr-qc": {
+      "total": 19,
+      "notes": 19,
+      "counterexample": 17,
+      "refuted_section": 2,
+      "erratum": 0
+    },
+    "q-bio.PE": {
+      "total": 18,
+      "notes": 16,
+      "counterexample": 9,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.CL": {
+      "total": 18,
+      "notes": 12,
+      "counterexample": 10,
+      "refuted_section": 2,
+      "erratum": 0
+    },
+    "stat.CO": {
+      "total": 18,
+      "notes": 14,
+      "counterexample": 7,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "cs.PL": {
+      "total": 17,
+      "notes": 12,
+      "counterexample": 8,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nlin.CD": {
+      "total": 16,
+      "notes": 12,
+      "counterexample": 10,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nlin.SI": {
+      "total": 16,
+      "notes": 15,
+      "counterexample": 15,
+      "refuted_section": 0,
+      "erratum": 2
+    },
+    "cs.DC": {
+      "total": 16,
+      "notes": 14,
+      "counterexample": 7,
+      "refuted_section": 2,
+      "erratum": 0
+    },
+    "math.AT": {
+      "total": 16,
+      "notes": 13,
+      "counterexample": 7,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.GT": {
+      "total": 14,
+      "notes": 10,
+      "counterexample": 5,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "stat.AP": {
+      "total": 14,
+      "notes": 12,
+      "counterexample": 8,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.SI": {
+      "total": 13,
+      "notes": 13,
+      "counterexample": 6,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "physics.soc-ph": {
+      "total": 12,
+      "notes": 9,
+      "counterexample": 7,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.CE": {
+      "total": 12,
+      "notes": 8,
+      "counterexample": 6,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nlin.AO": {
+      "total": 12,
+      "notes": 9,
+      "counterexample": 6,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nlin.PS": {
+      "total": 11,
+      "notes": 11,
+      "counterexample": 8,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "econ.TH": {
+      "total": 10,
+      "notes": 7,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "econ.EM": {
+      "total": 10,
+      "notes": 10,
+      "counterexample": 8,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.str-el": {
+      "total": 10,
+      "notes": 9,
+      "counterexample": 5,
+      "refuted_section": 0,
+      "erratum": 2
+    },
+    "cs.IR": {
+      "total": 10,
+      "notes": 8,
+      "counterexample": 6,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "cs.NI": {
+      "total": 10,
+      "notes": 7,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.class-ph": {
+      "total": 9,
+      "notes": 6,
+      "counterexample": 7,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.NE": {
+      "total": 9,
+      "notes": 5,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.MS": {
+      "total": 9,
+      "notes": 6,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-bio.NC": {
+      "total": 9,
+      "notes": 8,
+      "counterexample": 7,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.MF": {
+      "total": 8,
+      "notes": 6,
+      "counterexample": 5,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-bio.QM": {
+      "total": 8,
+      "notes": 7,
+      "counterexample": 3,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "cond-mat.dis-nn": {
+      "total": 8,
+      "notes": 6,
+      "counterexample": 5,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.QA": {
+      "total": 8,
+      "notes": 8,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.soft": {
+      "total": 7,
+      "notes": 7,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.MA": {
+      "total": 7,
+      "notes": 6,
+      "counterexample": 5,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.optics": {
+      "total": 6,
+      "notes": 5,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "eess.AS": {
+      "total": 6,
+      "notes": 5,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.SC": {
+      "total": 6,
+      "notes": 6,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-bio.MN": {
+      "total": 6,
+      "notes": 6,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.mtrl-sci": {
+      "total": 6,
+      "notes": 5,
+      "counterexample": 4,
+      "refuted_section": 1,
+      "erratum": 1
+    },
+    "cs.DB": {
+      "total": 5,
+      "notes": 3,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.RM": {
+      "total": 5,
+      "notes": 4,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "hep-ph": {
+      "total": 5,
+      "notes": 5,
+      "counterexample": 4,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.GR": {
+      "total": 5,
+      "notes": 5,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "hep-lat": {
+      "total": 5,
+      "notes": 4,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.SG": {
+      "total": 4,
+      "notes": 4,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.mes-hall": {
+      "total": 4,
+      "notes": 4,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.SD": {
+      "total": 4,
+      "notes": 4,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.TR": {
+      "total": 4,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.app-ph": {
+      "total": 4,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.PM": {
+      "total": 4,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.chem-ph": {
+      "total": 4,
+      "notes": 0,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.quant-gas": {
+      "total": 4,
+      "notes": 4,
+      "counterexample": 3,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.med-ph": {
+      "total": 3,
+      "notes": 3,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "econ.GN": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.EC": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.ET": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.plasm-ph": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "q-bio.CB": {
+      "total": 3,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "physics.bio-ph": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.geo-ph": {
+      "total": 3,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.EP": {
+      "total": 3,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.data-an": {
+      "total": 3,
+      "notes": 3,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.ao-ph": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nlin.CG": {
+      "total": 3,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-bio.TO": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.other": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "q-bio.GN": {
+      "total": 2,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.IM": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.CO": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.GA": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "eess.IV": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.HC": {
+      "total": 2,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cond-mat.supr-con": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.PF": {
+      "total": 2,
+      "notes": 2,
+      "counterexample": 2,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.hist-ph": {
+      "total": 2,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.CP": {
+      "total": 2,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.SE": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.atom-ph": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.SR": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "stat.OT": {
+      "total": 1,
+      "notes": 0,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "cs.CY": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.GN": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.space-ph": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 1,
+      "erratum": 0
+    },
+    "cs.AR": {
+      "total": 1,
+      "notes": 0,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "astro-ph.HE": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.ins-det": {
+      "total": 1,
+      "notes": 0,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "physics.ed-ph": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.PR": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "q-fin.ST": {
+      "total": 1,
+      "notes": 0,
+      "counterexample": 0,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "math.KT": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    },
+    "nucl-th": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 1
+    },
+    "hep-ex": {
+      "total": 1,
+      "notes": 1,
+      "counterexample": 1,
+      "refuted_section": 0,
+      "erratum": 0
+    }
+  },
+  "top_40_stronghold_candidates": [
+    {
+      "rel_dir": "arxiv/2607.25223",
+      "arxiv": "2607.25223",
+      "title": "Event-Triggered Discrete-Time Multivariable Extremum Seeking Systems",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 95,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 3,
+      "note_count": 7,
+      "note_headings": [
+        "Assumption 1 Non-Resonance Index Quantifiers (`assumption_w`, Eq. (7) `eq:omega_iNotIn`)",
+        "Sign in the Perturbation Vector $\\delta_i[k]$ (Eq. (14) `eq:Delta_i_20250222_1`)",
+        "Difference Equations and Frozen Field (Eqs. (24), (30), (38): `eq:hatG_20260313_4`, `eq:hatG_20260318_1`, `eq:f1_20260321_1`)",
+        "Discrete-Time Lyapunov Equations (Assumption 2 `assumption_lyapunovEq`, Eqs. (48)\u2013(49) `eq:LyapEq_1`\u2013`eq:LyapEq_2`, Eq. (57) `eq:lyapfunc_1`)",
+        "Non-Periodic $O(\\varepsilon)$ Averaging Claims in Appendix A (Theorem 2 `corpuschristi2`, Theorem 3 `corpuschristi3`)",
+        "Dither Phase Scaling, Failure of `(A2)` in Lemma 1 (`lem:A(ii)`), Matrix Non-Expansivity in Lemma 3 (`lem:C`), and First Trigger at $k_1 = 1$ in Theorem 1 (`thm:NETESC_2`)",
+        "Initial $O(1)$ Discrepancy in Lemma 3 (`lem:C`) and Theorem 4 (`thm:mainB`) (`eq:lemC_induction`, `eq:main_result`)"
+      ],
+      "ce_decls": [
+        "GradientSystem.lean",
+        "GradientSystem.lean",
+        "Errata.lean",
+        "Errata.lean"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe following statement discrepancies and refuted verbatim claims were identified in `TAC2026ROKA_v1.tex` (`arXiv:2607.25223v1`) while formalizing the paper in Lean 4. Every counterexample and disproof theorem below satisfies all standing and local assumptions of the paper on canonical `Matrix (Fin n) (Fin n) \u211d` / `EuclideanSpace \u211d (Fin n)` / `\u211d` carriers and is mechanically verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `Papers/arxiv_2607_25223/Errata.lean`, `RefutedLemmaA.lean`, `RefutedResults.lean`, `GradientSystem.lean`, `Stability.lean`, and `PeriodicAveraging.lean`.\n\n### 1. Assumption 1 Non-Resonance Index Quantifiers (`assumption_w`, Eq. (7) `eq:omega_iNotIn`)\n\n- **Source location**: `TAC2026ROKA_v1.tex:124\u2013130` (Assumption 1 (`assumption_w`), Eq. (7) (`eq:omega_iNotIn`)), citing Ghaffari\u2013Krsti\u0107\u2013Ne\u0161i\u0107 (2012).\n- **Discr"
+    },
+    {
+      "rel_dir": "arxiv/2609.14537",
+      "arxiv": "2609.14537",
+      "title": "Controlling quantum state transfer in rooted products",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 89,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 10,
+      "false_hits": 7,
+      "note_count": 2,
+      "note_headings": [
+        "Refuted Key Results (Section 5)",
+        "Repairable Discrepancies (Counterexample + Sharp Repair Proved)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2609_14537.counterexample_lemma2_zero_eigenvalue",
+        "Papers.arxiv_2609_14537.counterexample_lemma3_noncontrollable",
+        "Papers.arxiv_2609_14537.refutation_lemma_controllable_condition"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis document records mathematical discrepancies found during the formalization of Addison Ballif,\nChristino Tamon, and Gabriel Tucker, *Controlling quantum state transfer in rooted products*\n(`arXiv:2609.14537v1`), verified against the compiled LaTeX source\n`main.tex`. Every counterexample and disproof below is formally\nproved in Lean 4 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).\n\n---\n\n### 1. Refuted Key Results (Section 5)\n\n### 1.1 Claim 2 (, `main.tex:1097-1116`, `arXiv:2609.14537v1`)\n\n- **Compiled statement**: For a graph $X$ with nonsingular adjacency matrix $A(X)$ and two\n  strongly cospectral vertices $a, b$,\n  $$\\frac{1}{\\lambda_{\\max}(X)} \\le |e_b^T A(X)^{-1} e_a| \\le \\frac{1}{\\lambda_{\\min}(X)}.$$\n- **Discrepancy**: The upper bound $|e_b^T A(X)^{-1} e_a| \\le 1 / \\lambda_{\\min}(X)$ is valid\n  (proved for arbitrary vertices of"
+    },
+    {
+      "rel_dir": "arxiv/2604.01507",
+      "arxiv": "2604.01507",
+      "title": "The Quantum Walk Characteristic Polynomial Distinguishes All Strongly Regular Graphs of Prime Orde",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 80,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 13,
+      "false_hits": 3,
+      "note_count": 5,
+      "note_headings": [
+        "Refuted Key Result: Theorem 1.1 (`qwalkRoldan.tex:128\u2013134`) and Section 2.1 Circulant Claim (`qwalkRoldan.tex:172\u2013175`)",
+        "Proposition 4.1 (`qwalkRoldan.tex:291\u2013321`)",
+        "Invariant Subspace in the Proof of Lemma 4.4 (`qwalkRoldan.tex:385\u2013405`)",
+        "Section 5 Proof Steps 1\u20133 and Remark 5.1 (`qwalkRoldan.tex:480\u2013513`)",
+        "Table 1 Column Header Swap (`qwalkRoldan.tex:532\u2013558`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record the discrepancies observed between compiled claims in Diego Gerardo Rold\u00e1n, *\"The Quantum Walk Characteristic Polynomial Distinguishes All Strongly Regular Graphs of Prime Order\"* (`arXiv:2604.01507v1`, `qwalkRoldan.tex`) and the corresponding verified theorems in Lean 4 (all proved strictly under standard Lean axioms: `propext`, `Classical.choice`, `Quot.sound`).\n\n---\n\n### 1. Refuted Key Result: Theorem 1.1 (`qwalkRoldan.tex:128\u2013134`) and Section 2.1 Circulant Claim (`qwalkRoldan.tex:172\u2013175`)\n\n- **Compiled claims (`arXiv:2604.01507v1`)**:\n  - Section 2.1 (`qwalkRoldan.tex:172\u2013175`): *\"Every vertex-transitive graph of prime order is a circulant graph [Turner1967]. In particular, every $\\mathrm{srg}(p,k,\\lambda,\\mu)$ with $p$ prime is isomorphic to $\\mathrm{Cay}(\\mathbb{Z}_p,S)$ for some connection set $S$ with $|S|=k$.\"*\n  - Section 1, Theo"
+    },
+    {
+      "rel_dir": "arxiv/2601.12383",
+      "arxiv": "2601.12383",
+      "title": "An efficient penalty decomposition algorithm for minimization over sparse symmetric sets",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 80,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 4,
+      "note_count": 7,
+      "note_headings": [
+        "Normal cones of the cardinality set (`PDQN.tex:626-640`, `arXiv:2601.12383`)",
+        "Local minimizers need not be `CC-AM` stationary (`thm:locmin-CCAM`, `PDQN.tex:775-784`, `arXiv:2601.12383`)",
+        "Inner support-selection freeze and `thm:BCD_convergence`(ii) (`PDQN.tex:960-963, 990-991, 1676-1688`, `arXiv:2601.12383`)",
+        "Unbounded-domain statements (`C = \u211d^n`) (`PDQN.tex:1158-1170, 1282-1299, 1413-1422, 1544-1562, 1652-1658, 1748-1769`, `arXiv:2601.12383`)",
+        "Pre-entrance failure of Proposition `prop:uniform-penalty-bound` (`PDQN.tex:1473-1487`, `arXiv:2601.12383`)",
+        "Bounded-domain finite restarts, outer model-gradient limit, and outer stationarity (`PDQN.tex:1026-1036, 1765-1767, 1836-1842, 1918-1960, 2043-2060`, `arXiv:2601.12383`)",
+        "Remarks on `PDQN.tex:602` and Proof Steps in `thm:global-KL-bdd` (`PDQN.tex:2088-2207`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes`), we formalize the corresponding counterexamples alongside sharp bounded-domain versions where they hold."
+    },
+    {
+      "rel_dir": "arxiv/2606.16647",
+      "arxiv": "2606.16647",
+      "title": "Generalized Bell polynomial operators arising from generalized normal ordering",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.NT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 73,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 4,
+      "note_headings": [
+        "Theorem 3.1, Eq. (37), and Eq. (36)",
+        "Theorem 3.3 and Eq. (41)",
+        "Theorem 3.4, Eq. (43), and Eq. (44) Nonlinear RHS",
+        "Theorem 3.5 and Eq. (46)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below.\n\n---"
+    },
+    {
+      "rel_dir": "arxiv/2603.00210",
+      "arxiv": "2603.00210",
+      "title": "Universal NP-Hardness of Clustering under General Utilities",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CC",
+        "cs.AI"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 70,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\n*(Note on numbering: In `main.tex`, `\\appendix` is commented out, so the logical-foundations appendix referred to in prose as Appendix A compiles with Section 5 theorem counters: Lemmas 5.1\u20135.2 and Theorems 5.3\u20135.10.)*\n\n1. **Proposition 4.3 (`prop:gmm_ucp_final`, `main.tex:684`, `arXiv:2603.00210v1`) \u2014 Empty MAP cells under feasible spherical GMM parameters.**\n   Equation (7) (`main.tex:668`) assigns each data point `i \u2208 V` to a component `a \u2208 argmax_b \u03c0_b \ud835\udca9(x_i; \u03bc_b, \u03c3\u00b2 I_p)` with deterministic tie-breaking, and Proposition 4.3 states that maximizing the spherical GMM log-likelihood over `\u03b8` is equivalent to maximizing `U_gmm(\u03a0; d)` over `k`-partitions `\u03a0`. For general feasible parameters `\u03b8 = (\u03c0, \u03bc, \u03c3)` \u2014 even with strictly positive weights `\u03c0_a > 0` and distinct centers `\u03bc_0 \u2260 \u03bc_1` \u2014 one component can dominate all posterior values across the finite sample, leav"
+    },
+    {
+      "rel_dir": "arxiv/2605.19702",
+      "arxiv": "2605.19702",
+      "title": "A Hierarchy of Tinhofer Graphs: Separations and Membership Testing",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 70,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes)` |\n| Theorem 1.3 (`k-tinhofer.tex:172`) | `Papers.arxiv_2605_19702.introthmseparation`, `Papers.arxiv_2605_19702.isKTinhofer_and_not_succ_hierarchySeparator` | Source and Lean both quantify universally over every integer $k \\ge 0$ (`k : \u2115`) with zero extra hypotheses. | Source and Lean both establish existence of a finite vertex-colored graph that is $k$-Tinhofer and not $(k + 1)$-Tinhofer. | `VertexColoredGraph.IsKTinhofer`, `hierarchySeparator`, `nonRefinableTwelveGraph`, `symSec4Graph`. | Witnessed explicitly for every $k \\in \\mathbb{N}$ by `hierarchySeparator k` on $\\ge k + 1$ vertices (`12` vertices at $k = 0$; $4k + 4 + 2^{k+2}$ vertices for $k \\ge 1$). | `FAITHFUL` |\n| Theorem 1.4 (`k-tinhofer.tex:180`) | `(omitted downstream dependent)` | Depends directly on `Lemma 5.4`, which in turn depends strictly on refuted `Claim 5.2` and `Claim 5.3`. | Omitted as a"
+    },
+    {
+      "rel_dir": "arxiv/2604.25467",
+      "arxiv": "2604.25467",
+      "title": "Subspace Optimization for Efficient Federated Learning under Heterogeneous Data",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 69,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 2,
+      "note_headings": [
+        "Theorem 1 (`thm:convergence`, `theory.tex:1020`, `arXiv:2604.25467v1`) and Corollary 1 (`eq:corollary_harmonic_refined_main_bound`, `theory.tex:1306`, `arXiv:2604.25467v1`)",
+        "Mixed-Term Orthogonality Step in Lemma 3 (`theory.tex:529-542`, `arXiv:2604.25467v1`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis document records mathematical statement and proof discrepancies observed in *Subspace Optimization for Efficient Federated Learning under Heterogeneous Data* (`arXiv:2604.25467v1`) during Lean 4 formalization. All disproofs and non-vacuity witnesses are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in [`Refutation.lean`](Papers/arxiv_2604_25467/Refutation.lean), without introducing conditional workarounds for broken convergence bounds.\n\n### 1. Theorem 1 (`thm:convergence`, `theory.tex:1020`, `arXiv:2604.25467v1`) and Corollary 1 (`eq:corollary_harmonic_refined_main_bound`, `theory.tex:1306`, `arXiv:2604.25467v1`)\n\n- **Compiled claims**: Under Assumptions `ass:A1`\u2013`ass:A3` and stepsize constraints (1)\u2013(4) (`theory.tex:1023-1028`), Theorem 1 (`eq:thm_convergence_statement`, `theory.tex:1030-1036`) asserts\n  $$\\min_{0 \\le t"
+    },
+    {
+      "rel_dir": "arxiv/2605.13434",
+      "arxiv": "2605.13434",
+      "title": "Rescaled Asynchronous SGD: Optimal Distributed Optimization under Data and System Heterogeneity",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.DC",
+        "math.OC",
+        "stat.ML"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 67,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 1,
+      "note_headings": [
+        "Appendix D.2 (Eq. (21), `arxiv_asgd.tex:1643-1654`): Non-Constant Steady-State Delays and Exact $\\Gamma_i$ Formula"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes`)."
+    },
+    {
+      "rel_dir": "arxiv/2601.18450",
+      "arxiv": "2601.18450",
+      "title": "On the existence of heavy columns in binary matrices with distinct rows",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DM"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 65,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\n1. **Discrepancy in Theorem 2 (Section 6, `main.tex:330-332`, `arXiv:2601.18450v1`) and its proof (`main.tex:383-411`):**\n   - The base-case verifications in Section 6 (Base Case 1 for $n = 1$, Base Case 2 for $m = 1$ with no all-zero columns, Base Case 3 for $|M_k^0| = 1$ with $m \\ge 2$), the top-level bound $|M_k^0| \\ge 2$ when $M$ has no heavy column, and the sequential-reduction Claim (`main.tex:373-379`, showing that all entries of $S = M^{(n-1)}$ are $0$ and hence $A_2(S) = \\mathrm{False}$) are all valid and proved in `Defs.lean` and `Algorithm2.lean`.\n   - However, the propagation argument at `main.tex:383-411` does not account for Algorithm $A_2$'s early-return `True` branches firing inside recursive calls $A_2(M^{(i)})$ on intermediate submatrices $M^{(i)}$. Although the original matrix $M$ has no heavy column (so $|M_k^0| \\ge 2$ at the top level), an int"
+    },
+    {
+      "rel_dir": "arxiv/2602.18305",
+      "arxiv": "2602.18305",
+      "title": "On A. V. Anisimov's problem for finding a polynomial algorithm checking inclusion of context-free languages in group languages",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.FL",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 65,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below)."
+    },
+    {
+      "rel_dir": "arxiv/2609.06897",
+      "arxiv": "2609.06897",
+      "title": "Gramian-Informed Framework for Edge Flow Network Analysis Against Nodal Attacks",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 64,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 0,
+      "note_count": 2,
+      "note_headings": [
+        "Discrete-time impulse-train Gramian matrix $\\mathcal{Q}^k$",
+        "Outer-sum grouping in continuous-time directed line impulse-train formula"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2609_06897.thm_step_discrete_paper_formula_counterexample",
+        "Papers.arxiv_2609_06897.thm_line_impulse_train_continuous_paper_formula_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll references below refer to the compiled LaTeX source `main.tex`\nof Prasad Vilas Chanekar, Bala Kameshwar Poolla, and Jorge Cort\u00e9s, *Gramian-Informed Framework for\nEdge Flow Network Analysis Against Nodal Attacks* (`arXiv:2609.06897`).\n\n### 1. Discrete-time impulse-train Gramian matrix $\\mathcal{Q}^k$\n\n- **Location**: `main.tex`, Section III-B, Theorem 5 (`\\label{thm-first-order-effects-step-discrete}`,\n  lines 379\u2013392 and proof lines 408\u2013416).\n- **Note**: In the theorem statement, the printed expression for $\\mathcal{Q}^k$ reads\n  $$\n  \\mathcal{Q}^k = \\mathcal{P}_1^k + \\sum_{t=2}^{N}\\sum_{p=1}^{t-1}\n    \\bigl(\\mathcal{P}_t^k + A^{t-p}\\mathcal{P}_p^k + \\mathcal{P}_p^k (A^{t-p})^\\top\\bigr)\n    + \\Bigl(\\sum_{p=0}^{N} A^p\\Bigr)\\mathcal{P}_{T-N+1}^k\\Bigl(\\sum_{p=0}^{N} A^p\\Bigr)^\\top.\n  $$\n  Two typographical issues affect this formula relative to the exact sum\n  $\\"
+    },
+    {
+      "rel_dir": "arxiv/2609.26337",
+      "arxiv": "2609.26337",
+      "title": "An Infinitary and a Cyclic Sequent Calculus for Non-Monotone Inductive Definitions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LO",
+        "math.LO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 61,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 3,
+      "ce_hits": 7,
+      "false_hits": 3,
+      "note_count": 3,
+      "note_headings": [
+        "Unindexed Set-Sequent Derivations (`infinite-proofs.tex`, `app-generic-calculuc.tex`)",
+        "Literal Rule-Head Schedule in Completeness Search Trees (`app-completeness.tex`)",
+        "Omitted $\\mathrm{IH}_Q$-Freshness Guard in `(ind)` (`app-relation.tex`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis document records three mathematical subtleties identified while formalizing Robbe Van den Eede's preprint *An Infinitary and a Cyclic Sequent Calculus for Non-Monotone Inductive Definitions* (`arXiv:2609.26337v1`). In each case, the literal definition in `arXiv:2609.26337v1` admits a formalized counterexample under the paper's standing assumptions, and a minimal refinement restores all downstream theorems faithfully under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).\n\n---\n\n### 1. Unindexed Set-Sequent Derivations (`infinite-proofs.tex`, `app-generic-calculuc.tex`)\n\n### Source Location\n- `infinite-proofs.tex`: Definition of infinitary derivation (lines 187\u2013199) and Definition of trace (lines 207\u2013227).\n- `app-generic-calculuc.tex`: Proposition B.2 (lines 42\u2013283).\n\n### Issue\nIn `arXiv:2609.26337v1`, sequents $\\Phi, \\Gamma \\vdash \\Delta$ tre"
+    },
+    {
+      "rel_dir": "arxiv/2603.17601",
+      "arxiv": "2603.17601",
+      "title": "An optimal control approach to nonlinear wave speed selection in reaction-diffusion equations",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.AP",
+        "math.OC",
+        "q-bio.TO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 12,
+      "false_hits": 0,
+      "note_count": 11,
+      "note_headings": [
+        "Section 2: Omitted Square on $D(\\boldsymbol{u})$ in the Intermediate $\\partial \\mathcal{H}/\\partial v$ Display",
+        "Section 3: Back-Edge Integration Anchor $\\bar{u} = 1$ in $\\hat{\\varphi}$",
+        "Subsection 3.2: First Argument of the Second Beta Term in $F(\\beta)$",
+        "Subsection 3.2: Factor of $2$ in the $m = 2$ Porous\u2013Fisher Wave-Speed Bound",
+        "Subsection 3.2: Effective Exponent $m = p + q - 1$ for $D(u) = u^p$, $f(u) = u^q(1 - u)$",
+        "Subsection 3.4: Denominator Sign $2 - e^{-\\kappa}$ vs. $2 + e^{-\\kappa}$",
+        "Section 4: $\\varphi D v^2$ vs. $\\phi D v^2$ in the Integrated Adjoint Identity",
+        "Subsection 4.1: Denominator of the Colson ECM Numerator $M_C(\\beta)$",
+        "Subsection 4.1: Third Numerator Term of the Browning ECM Numerator $M_B(\\beta)$",
+        "Subsection 4.3: Swapped Far-Field Limits for Decreasing Taxis Wave Fronts",
+        "Appendix A: Upper Bound on $\\phi = -\\varphi'$ for $\\beta \\in (0, 1)$"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record mathematical statement and display discrepancies encountered while formalizing\nRebecca M. Crossley, Carles Falc\u00f3, and Ruth E. Baker, *\"An Optimal Control Approach to Nonlinear\nWave Speed Selection in Reaction\u2013Diffusion Equations\"*, `arXiv:2603.17601v1`\n(https://arxiv.org/abs/2603.17601; `main.tex`). Each item below\npertains to compiled LaTeX prior to `\\end{document}` and pairs a counterexample in\n`namespace Papers.arxiv_2603_17601` (under the paper's standing assumptions) with the repaired\nstatement proved under standard Lean axioms.\n\n---\n\n### 1. Section 2: Omitted Square on $D(\\boldsymbol{u})$ in the Intermediate $\\partial \\mathcal{H}/\\partial v$ Display\n\n- **Compiled location**: `main.tex`, line 348 (unnumbered display\n  immediately preceding `\\label{eq:v3}` on line 352) in `arXiv:2603.17601v1`.\n- **Printed statement**: Differentiating the"
+    },
+    {
+      "rel_dir": "arxiv/2602.02087",
+      "arxiv": "2602.02087",
+      "title": "Efficient Swap Regret Minimization in Combinatorial Bandits",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.OC",
+        "stat.ML"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 10,
+      "false_hits": 1,
+      "note_count": 5,
+      "note_headings": [
+        "Unrestricted $1 / (4 d^3)$ Minimum-Eigenvalue Bound for Barycentric Spanners",
+        "Unprojected Initialization $q_1 = [1/d, \\dots, 1/d] \\notin \\mathcal{P}$ in Algorithm 2",
+        "Mixing Penalty Power in Proposition 3.11",
+        "Intermediate Quadratic-Form Step in the Variance Analyses",
+        "Action-Set Cardinality Edge Case ($m = 1$) in `Lazy-ComBand` and `Swap-ComBand`"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll formalizations, counterexamples, and amended statements below are verified in Lean 4 under\n**standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). References target the\ncompiled LaTeX source of Kontogiannis, Pollatos, Mertikopoulos, and Panageas, *Efficient Swap\nRegret Minimization in Combinatorial Bandits* (`arXiv:2602.02087v1`).\n\n### 1. Unrestricted $1 / (4 d^3)$ Minimum-Eigenvalue Bound for Barycentric Spanners\n\n- **Compiled location**: `5-combcp.tex:61\u201365` (Lemma 3.5) and\n  `appendix.tex:311\u2013352` (Lemma F.3).\n- **Note**: The compiled lemma asserts unconditionally for any combinatorial\n  bandit action set $\\mathcal{A} \\subseteq \\{0, 1\\}^d$ (with $\\|M\\|_1 = m$) and the uniform\n  distribution $\\mu$ on a $2$-approximate (respectively $C$-approximate) barycentric spanner $S$\n  of $\\mathcal{A}$ that $\\lambda_{\\min}(\\Sigma(\\mu)) \\ge 1 / (4 d^3)$ ("
+    },
+    {
+      "rel_dir": "arxiv/2606.08009",
+      "arxiv": "2606.08009",
+      "title": "On the Regularity of Dominant and Almost Complete Intersection Monomial Ideals",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.AC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md (Formalization Notes)",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 2,
+      "note_count": 5,
+      "note_headings": [
+        "Eq. (1.4) \u2014 Summation Upper Limit (`Manuscript.tex`, line 145)",
+        "Theorem 1.6, Eq. (1.7) \u2014 Missing Disjointness for $j > h$ (`Manuscript.tex`, lines 180\u2013183)",
+        "Lemma 1.12 \u2014 Minimal-Generator Hypothesis Omitted in Statement (`Manuscript.tex`, lines 277\u2013279)",
+        "Theorem 1.15 & Proposition 1.18 \u2014 Missing Squarefreeness on $u_{q+1}$ (`Manuscript.tex`, lines 306\u2013334, 366\u2013376)",
+        "Example 1.16 \u2014 Degree and LCM-Divisibility Arithmetic (`Manuscript.tex`, line 342)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below."
+    },
+    {
+      "rel_dir": "arxiv/2602.21429",
+      "arxiv": "2602.21429",
+      "title": "Provably Safe Generative Sampling with Constricting Barrier Functions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.AI",
+        "cs.SY",
+        "eess.SY",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "Theorem 4.3 (thm:discrete-kl) refuted for noise-dependent controls (holds for state-only controls); see README.md (## Refuted Key Results and ## Formalization Notes)",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below, **Theorem 4.3 (`thm:discrete-kl`, `eqn:discrete-kl`, `main.tex:394\u2013410`, `arXiv:2602.21429v3`) does not hold as stated** under `eqn:guided-discrete` when the control `u_k(x_k, \\xi_k, t_k)` depends on the realized noise `\\xi_k`; we commit both explicit Case-2 refutations under all standing hypotheses and the sharp positive discrete-time KL bound under the stronger restriction to state-only controls `u_k(x_k, t_k)`."
+    },
+    {
+      "rel_dir": "arxiv/2610.00738",
+      "arxiv": "2610.00738",
+      "title": "Q-MINO: A Minimal-Norm Method for Quantization-Aware Training",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 4,
+      "note_count": 6,
+      "note_headings": [
+        "Surrogate Gradient Assumption Ambiguity (\u00a73.1 vs. Appendix A)",
+        "Lemma 2 (Subgradient Tracking & Quantized Drift Bound) \u2014 Refuted",
+        "Lemma 3 Proof Formula Typography (`ARXIVqmino.tex:413`)",
+        "Lemma 4 (Sufficient Decrease / Descent Lemma) \u2014 Refuted",
+        "Theorem 5 (Asymptotic Convergence and Neighborhood Attainment under KL Property) \u2014 Part 2 Refuted",
+        "Joint Non-Vacuity Witness"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below."
+    },
+    {
+      "rel_dir": "arxiv/2606.19707",
+      "arxiv": "2606.19707",
+      "title": "Axiomatic Justification in Constructive Morse Set Theory",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.LO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 56,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 0,
+      "note_count": 3,
+      "note_headings": [
+        "Item `4.4.33` \u2014 Second vs. Third Coordinate in Constant Existential Elimination",
+        "Item `4.4.35` \u2014 Missing Inner Application and Extra Coordinate Projection in Existential Monotonicity",
+        "Item `4.4.40` \u2014 Third vs. First Coordinate in Explicit Choice from Justification Sets"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record three coordinate-projection and function-application discrepancies in compiled theorem statements of Douglas S. Bridges, *Axiomatic Justification in Constructive Morse Set Theory* (`arXiv:2606.19707v1`, `arXiv_Axiomatic_justification_theory_180626.tex`). In each case, the intended expression is clear from the author's axioms or accompanying proof, while the literal printed formula can be refuted both universally (for every justification relation satisfying the paper's axioms) and concretely on the canonical ZFC realizability model `ZFClass.canonicalJst` (`ZFClass.instIsJustificationCanonicalJst`).\n\n---\n\n### 1. Item `4.4.33` \u2014 Second vs. Third Coordinate in Constant Existential Elimination\n\n* **Source location**: `arXiv:2606.19707v1`, `arXiv_Axiomatic_justification_theory_180626.tex`, \u00a74.4 item `33` (`lines 1378\u20131388`; proof at `lines 1394\u201314"
+    },
+    {
+      "rel_dir": "arxiv/2604.15416",
+      "arxiv": "2604.15416",
+      "title": "StoSignSGD: Unbiased Structural Stochasticity Fixes SignSGD for Training Large Language Models",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.AI",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 56,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 0,
+      "note_count": 3,
+      "note_headings": [
+        "Domain Inclusion Direction and Expectation in `thm:oco-lower-bound` (`arxiv.tex:1366-1371`)",
+        "Complexity Constant `39326` and Ceiling Conditions in `thm:nonconvex-bound` (`arxiv.tex:216-226, 1441-1447`)",
+        "Inner Block Size `81/4` vs. `441/4` and Unconditioned `1323` Bound in `thm:nonconvex-bound-unif` (`arxiv.tex:1507-1517, 1587-1589`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis section records three statement-level discrepancies identified in `arxiv.tex` (`arXiv:2604.15416v2`, *StoSignSGD: Unbiased Structural Stochasticity Fixes SignSGD for Training Large Language Models*), together with standard-Lean-axiom counterexamples in [`Counterexamples.lean`](Papers/arxiv_2604_15416/Counterexamples.lean) and their repaired theorem statements in [`ConvexLower.lean`](Papers/arxiv_2604_15416/ConvexLower.lean), [`NonconvexExp.lean`](Papers/arxiv_2604_15416/NonconvexExp.lean), and [`NonconvexUnif.lean`](Papers/arxiv_2604_15416/NonconvexUnif.lean).\n\n---\n\n### 1. Domain Inclusion Direction and Expectation in `thm:oco-lower-bound` (`arxiv.tex:1366-1371`)\n\n- **Compiled statement (`arxiv.tex:1366-1371`, `arXiv:2604.15416v2`)**:\n  Assumes that $\\mathcal{X} \\subseteq \\mathbb{R}^d$ is \"contained within a hypercube of side length $D_\\infty$, i.e., $\\sup_{\\"
+    },
+    {
+      "rel_dir": "arxiv/2608.10246",
+      "arxiv": "2608.10246",
+      "title": "Towards Co-Designed Event-Triggered Extremum Seeking",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC",
+        "cs.SY",
+        "eess.SY"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 56,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 3,
+      "note_headings": [
+        "Theorem 1 (`L_CSS2026.tex:522\u2013604`): Irreparable Refutation of Actual Closed-Loop Trajectory Existence and `O(1/\u03c9)` Gradient Averaging Proximity",
+        "Proposition 1 (`Eq. (56)`, `L_CSS2026.tex:606\u2013696`): Irreparable Refutation of Positive Actual Minimum Inter-Event Time and `|\u03c6(t) - \u03c6_av(t)| \u2264 O(1/\u03c9)`",
+        "Minor Notation and Index Notes in Section II (`L_CSS2026.tex`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nSource analyzed: Roberto Luo, Pedro Henrique Silva Coutinho, Victor Hugo Pereira Rodrigues, Tiago Roux Oliveira, and Miroslav Krstic, *\"Towards Co-Designed Event-Triggered Extremum Seeking\"* (`arXiv:2608.10246`, compiled LaTeX source `L_CSS2026.tex`, 894 lines).\n\nAll refutation and discrepancy theorems cited below are proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero megatheorems, and the joint standing hypotheses of the paper are constructively witnessed on the exact Section IV 2D benchmark by `Papers.arxiv_2608_10246.benchmark_standing_hypotheses_and_average_trajectory_nonvacuity`.\n\n---\n\n### 1. Theorem 1 (`L_CSS2026.tex:522\u2013604`): Irreparable Refutation of Actual Closed-Loop Trajectory Existence and `O(1/\u03c9)` Gradient Averaging Proximity\n\n- **Compiled source claims**:\n  - `L_CSS2026.tex:306\u2013312` (`Eqs. (23)\u2013"
+    },
+    {
+      "rel_dir": "arxiv/2604.06525",
+      "arxiv": "2604.06525",
+      "title": "Stochastic Auto-conditioned Fast Gradient Methods with Optimal Rates",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC",
+        "cs.LG"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 9,
+      "false_hits": 2,
+      "note_count": 8,
+      "note_headings": [
+        "One-step descent equality on `{\u0394G = 0}` (Lemma 2, `main.tex` L912\u2013924)",
+        "Omitted factor `1/2` in the one-step recursion (Lemma 4, `main.tex` L1082\u20131101)",
+        "Anytime stepsize lower bound and downstream rate factor (Lemma 6, `main.tex` L1353\u20131361; Theorems 3.2, 3.3, and 3.4)",
+        "Linear vs. squared `v_i` normalization in `a_k` and `v_k^{max}` (Lemma 7 and Corollary 1, `main.tex` L630, L847, L1383, L1426, L1806, L2003)",
+        "Relaxed `\u03b7_{k-1}^2` weighting in the gradient-noise sum lemmas (Lemmas 8, 10, and 11, `main.tex` L1437, L1697, L1875)",
+        "Missing `\u2119(A_N)^{-1}` factor in conditional expectations (Theorem 3.3, `main.tex` L744\u2013759)",
+        "Missing factor `\u03b2` in the high-probability martingale difference (Lemma 13, `main.tex` L1983, L1999\u20132013)",
+        "Dependence on initial stepsize `\u03b7\u2081` in the deterministic smoothness bound `\u2112` (Theorem 3.1, `main.tex` L496\u2013553)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2604_06525.counterexample_descent_one_step_equality",
+        "Papers.arxiv_2604_06525.counterexample_prop_main_recursion",
+        "Papers.arxiv_2604_06525.counterexample_stepsizeAnytime_lowerbound",
+        "Papers.arxiv_2604_06525.counterexample_squared_v_normalization",
+        "Papers.arxiv_2604_06525.counterexample_noise_sum_relaxed",
+        "Papers.arxiv_2604_06525.counterexample_conditional_expectation_AN",
+        "Papers.arxiv_2604_06525.counterexample_highProb_martingale_diff",
+        "Papers.arxiv_2604_06525.counterexample_fixedN_missing_eta1_in_L"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll entries below refer to the compiled LaTeX source `main.tex` of Yao Ji and Guanghui Lan, *Stochastic Auto-conditioned Fast Gradient Methods with Optimal Rates* (`arXiv:2604.06525`, submitted 2026-04-14). Each item is accompanied by a compiling counterexample on genuine canonical carriers in `Papers/arxiv-2604.06525/ErrataCounterexamples.lean` and a proved amended statement.\n\n### 1. One-step descent equality on `{\u0394G = 0}` (Lemma 2, `main.tex` L912\u2013924)\n\n- **Source statement**: Claims that\n  $$\\langle \\nabla f(x_{k-1}), z_{k-1}-z\\rangle - \\tau_{k-1}[f(x_{k-1})-f(x_{k-2})] - \\langle \\nabla f(x_{k-1}), x_{k-1}-z\\rangle = \\frac{\\tau_{k-1}}{2}\\|\\Delta G(x_{k-1}, \\bar{\\xi}_{k-1})\\|^2\\,\\mathbb{E}_{\\hat{\\xi}_{k-1}}[\\bar{L}_{k-1}^{-1}\\mid \\mathcal{F}_{k-4/3}]$$\n  holds almost surely everywhere.\n- **Note**: On the event $\\{\\Delta G(x_{k-1}, \\bar{\\xi}_{k-1}) = 0\\}$ when $f"
+    },
+    {
+      "rel_dir": "arxiv/2601.00529",
+      "arxiv": "2601.00529",
+      "title": "The Mattila-Sj\u00f6lin problem for the k-distance over a finite field",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO",
+        "math.NT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 0,
+      "note_count": 5,
+      "note_headings": [
+        "Typographical Slip in Quadratic Character Definition (Section 2.1)",
+        "Standard vs. General Gauss Sum in Lemma  and Proposition ",
+        "Missing $t \\neq 0$ Hypothesis in Proposition ",
+        "Missing $t \\neq 0$ Hypothesis in Lemma (i)",
+        "Unscaled Negative Term in Lemma (ii)"
+      ],
+      "ce_decls": [
+        "lem3_1_false_arbitrary_char_vs_stdChar",
+        "prop_FSF_false_at_zero",
+        "lemma_main_part_i_false_at_zero",
+        "lemma_main_part_ii_false_small_q"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record statement discrepancies observed while formalizing Daewoong Cheong, Hunseok Kang, and Jinbeom Kim, *\"The Mattila-Sj\u00f6lin problem for the $k$-distance over a finite field\"* (`arXiv:2601.00529v1`, source file `20260101_MS_k-distance_Arxiv.tex`). All referenced line numbers, equations, and `\\label` tags refer to `arXiv:2601.00529v1`.\n\n### 1. Typographical Slip in Quadratic Character Definition (Section 2.1)\n\n- **Source location**: Section 2.1 (`20260101_MS_k-distance_Arxiv.tex`, lines 194\u2013195).\n- **Note**: The text states *\"$\\eta(c) = 1$ if $c$ is a square and $1$ otherwise\"*, where the second `1` is a typographical slip for `-1`. If $\\eta$ took the value $1$ on non-squares, it would be the trivial character and Proposition , `\\eqref{GSQETA}`, and Lemma  would fail.\n- **Formalization repair**: Formalized directly using Mathlib's `quadraticChar F"
+    },
+    {
+      "rel_dir": "arxiv/2603.19669",
+      "arxiv": "2603.19669",
+      "title": "Structural and Spectral Properties of Prime Order Element Graph of Finite Abelian Groups",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO",
+        "math.GR",
+        "math.SP"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md (## Formalization Notes).",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 1,
+      "note_count": 6,
+      "note_headings": [
+        "Non-coprime element-order product lemma (`\\label{lcm_lemma}`, `POE_GROUP_WISE.tex:114-116`, `arXiv:2603.19669v1`)",
+        "Exponents in order-`2^t` element count (`\\label{First 2-group}`, `POE_GROUP_WISE.tex:1174-1176`, `arXiv:2603.19669v1`)",
+        "Exponents in order-`2^t` component count (`\\label{Forth 2-group}` and Section 6 Theorem item 3, `POE_GROUP_WISE.tex:1214-1228`, `arXiv:2603.19669v1`)",
+        "Section 7 `k = 2` and general-`k` structure theorems (`POE_GROUP_WISE.tex:1582-1592, 1697-1704`, `arXiv:2603.19669v1`)",
+        "Missing `- 1` in Section 8 general-`k` component count (`POE_GROUP_WISE.tex:101, 2222-2224`, `arXiv:2603.19669v1`)",
+        "Omitted `2 \u2264 n` hypothesis in Section 5 (`\\label{order 2^n}` and Theorem, `POE_GROUP_WISE.tex:1036-1061`, `arXiv:2603.19669v1`)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2603_19669.erratum_lcm_lemma_counterexample",
+        "Papers.arxiv_2603_19669.erratum_first_two_group_counterexample",
+        "Papers.arxiv_2603_19669.erratum_fourth_two_group_counterexample",
+        "Papers.arxiv_2603_19669.erratum_mixed_even_general_degree_counterexample",
+        "Papers.arxiv_2603_19669.erratum_odd_composite_general_count_counterexample",
+        "Papers.arxiv_2603_19669.erratum_cyclic_two_pow_n_eq_one_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied."
+    },
+    {
+      "rel_dir": "arxiv/2605.00518",
+      "arxiv": "2605.00518",
+      "title": "Quantum fractional revival on zero-divisor graphs over $\\\\mathbb{Z}_n$",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 2,
+      "note_count": 5,
+      "note_headings": [
+        "Parity requirement on $b_j$ in Case 2 of Theorem 5.8 (`proper-fr-symmetry`)",
+        "Missing imaginary factor $i$ in $\\beta$ in Corollary 5.9 (`proper-fr-time`) and Example 5.16 (`p-cubed`)",
+        "Existential vs. universal integrality on $\\Phi_{u,v}^+$ in Corollary 5.12",
+        "Standing odd-prime condition $q \\neq 2$ in Theorem 5.18 (`fr-bipartite`)",
+        "Projection matrix typo $S\\hat{S}^T$ vs. $\\hat{S}\\hat{S}^T$ in Lemma 2.1(d) (`equitable_char`)"
+      ],
+      "ce_decls": [
+        "exists_properFractionalRevival_odd_b_counterexample",
+        "not_exists_real_cos_sin_without_I_of_properFractionalRevival",
+        "exists_fr_int_in_support_not_periodic_counterexample",
+        "isPeriodicGraph_zeroDivisorGraph_of_isBipartite_iff",
+        "exists_partitionChar_mul_norm_transpose_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe following five statement discrepancies were identified in the compiled source `main.tex` (`arXiv:2605.00518v1`, Bui Phuoc Minh and Songpon Sriwongsa, *\"Quantum fractional revival on zero-divisor graphs over $\\mathbb{Z}_n$\"*). Each item is accompanied by a verified counterexample and a repaired formalization in Lean 4 under standard Lean axioms.\n\n### 1. Parity requirement on $b_j$ in Case 2 of Theorem 5.8 (`proper-fr-symmetry`)\n\n- **Source location**: `main.tex`, lines 947\u2013950 (`proper-fr-symmetry`, citing Monterde 2023, Theorem 6).\n- **Note**: In Case 2 ($a \\neq 2\\theta$ and $\\Delta > 1$ square-free), the theorem requires that every eigenvalue in $\\Phi_{uv}^+$ have the form $\\frac{1}{2}(a + b_j\\sqrt{\\Delta})$ with \"$b_j$ is even\". Because an algebraic integer $\\frac{1}{2}(a + b_j\\sqrt{\\Delta})$ satisfies $a \\equiv b_j \\pmod{2}$ when $\\Delta \\equiv 1 \\pmod{4}$"
+    },
+    {
+      "rel_dir": "arxiv/2603.27579",
+      "arxiv": "2603.27579",
+      "title": "A Robust Low-Rank Prior Model for Structured Cartoon-Texture Image Decomposition with Heavy-Tailed Noise",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CV",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 0,
+      "note_count": 5,
+      "note_headings": [
+        "Strict inequality and domain restriction in Eq. (5) (lines 175\u2013177)",
+        "Printed second block of Eq. (16) in Algorithm 1 (line 329)",
+        "Coordinatewise shrinkage/clipping vs. isotropic TV in Eq. (19) (lines 374\u2013376) and Eq. (27) (lines 531\u2013532)",
+        "Threshold and quadratic-branch typo in the Huber proximal display after Eq. (20) (lines 386\u2013389)",
+        "Missing initial extrapolation condition $\\bar{\\bm{x}}^0 = \\bm{x}^0$ in Algorithm 2 and Theorem 2 (lines 565, 578\u2013587)"
+      ],
+      "ce_decls": [
+        "openBall_prox_not_attained_witness",
+        "printed_prel_neq_ppsml_witness",
+        "printed_yUpdate_not_isotropic_minimizer_witness",
+        "printed_proxHuber_not_minimizer_witness",
+        "pdhg_bar_x0_ne_x0_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll notes below refer strictly to the compiled source `RLRP_0329.tex` (`arXiv:2603.27579v1`).\n\n### 1. Strict inequality and domain restriction in Eq. (5) (lines 175\u2013177)\n\n- **Source statement**: `RLRP_0329.tex` defines the infinity-norm ball with strict inequality\n  $$\\mathbb{B}^\\infty_\\tau = \\{x : \\max_i |x_i| < \\tau\\}$$\n  and writes $\\mathrm{Clip}_\\tau(\\bm{a}) := \\mathrm{sign}(\\bm{a}) \\cdot \\min(|\\bm{a}|, \\tau)$ for $\\bm{a} \\in \\mathbb{B}^\\infty_\\tau$.\n- **Note**: On the strict open set $\\mathbb{B}^\\infty_\\tau$, the proximal projection infimum $\\inf_{x \\in \\mathbb{B}^\\infty_\\tau} \\frac{1}{2}\\|x - \\bm{a}\\|^2$ is not attained whenever $\\max_i |a_i| \\ge \\tau$, and restricting Eq. (5) to $\\bm{a} \\in \\mathbb{B}^\\infty_\\tau$ makes the projection trivial ($\\mathrm{Clip}_\\tau(\\bm{a}) = \\bm{a}$) while leaving outside inputs undefined.\n- **Counterexample**: [`openBall_pro"
+    },
+    {
+      "rel_dir": "arxiv/2603.29128",
+      "arxiv": "2603.29128",
+      "title": "Adaptive Delayed-Update Cyclic Algorithm for Variational Inequalities",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC",
+        "cs.LG"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 2,
+      "note_count": 5,
+      "note_headings": [
+        "Initial boundary constants in Theorem 4.4 (`main.tex:1084-1091, 1098, 1117, 1122`)",
+        "Shifted GMVI iterate non-invariance under restricted strong monotonicity (`main.tex:1140-1145`)",
+        "Repeat-loop count in Algorithm 5.1 and Lemma 5.1 (`main.tex:1176, 1206-1211, 1240`)",
+        "Clerical proof typo in Claim 5.2 (`main.tex:1264, 1267`)",
+        "Initial $k = 2$ excursion anchor in Theorem 5.3 (`main.tex:1282-1283, 1331, 1344-1347`)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2603_29128.counterexample_theorem_bound_gap",
+        "Papers.arxiv_2603_29128.counterexample_shifted_gmvi_iterate_invariance",
+        "Papers.arxiv_2603_29128.counterexample_lemma_robust_init_repeat_count",
+        "Papers.arxiv_2603_29128.counterexample_global_convergence_initial_excursion"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll notes below compare the Lean 4 formalization directly against the compiled TeX source\n`main.tex` (`arXiv:2603.29128v1`). Every discrepancy identified\nis repairable while preserving the paper's core algorithmic results and asymptotic complexity\nrates. For each literal statement discrepancy, this formalization proves both a sharp repaired\ntheorem (together with all downstream consequences) and a standalone genuine-carrier\ncounterexample on canonical Euclidean carriers under standard Lean axioms (`propext`,\n`Classical.choice`, `Quot.sound`) in\n[`Papers/arxiv_2603_29128/Counterexamples.lean`](Papers/arxiv_2603_29128/Counterexamples.lean).\n\n---\n\n### 1. Initial boundary constants in Theorem 4.4 (`main.tex:1084-1091, 1098, 1117, 1122`)\n\n- **Compiled source statement**: Theorem 4.4 (`main.tex:1088-1090`) states that for $K \\ge 1$ and\n  $\\mathbf{u} \\in \\mathrm{dom}(g)$"
+    },
+    {
+      "rel_dir": "arxiv/2606.26582",
+      "arxiv": "2606.26582",
+      "title": "Time Structure in Infinite Extensive Games",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md (Formalization Notes)",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 5,
+      "note_count": 9,
+      "note_headings": [
+        "Section 3 (`\\label{sec:quotient}`, Proposition \"Well-definedness\", `newtreeinfinite.tex:151-164`): Antisymmetry on `SymQuot`",
+        "Section 4 (`\\label{sec:finite}`, Theorem \"Finite corrected characterization\", `newtreeinfinite.tex:173-201`) and Appendix (Theorem \"Finite uniqueness\", `newtreeinfinite.tex:744-751`): Strong vs. Weak Time Structures and Lifting Uniqueness",
+        "Section 5.1 (Lemma \"Maximal chains on the quotient\", `newtreeinfinite.tex:212-224`) and Appendix (Lemmas \"Existence of maximal walks\" & \"Unique transitive reduction\", `newtreeinfinite.tex:784-852`): Nonexistence of Maximal Chains, Walks, and Transitive Reductions",
+        "Section 6 Corollary (\"Equivalence for practical modeling\", `newtreeinfinite.tex:341-356`): Necessity of Interval-Finiteness",
+        "Section 7 Example 3 (\"Interior local minimum between two peaks\", `newtreeinfinite.tex:488-514`): Piecewise Formula Mismatch and Degree of Interior Dip",
+        "Section 9 (`\\label{thm:debure_continuum}`, `newtreeinfinite.tex:613-633`) and Appendix (`Debreu-style continuous representation`, `newtreeinfinite.tex:1347-1400`): Closed vs. Open Strict Order and Compactness Vacuity",
+        "Section 9 (`\\label{thm:polish}`, `newtreeinfinite.tex:637-650`) and Appendix (`Borel measurable labeling in Polish spaces`, `newtreeinfinite.tex:1403-1419`): Strong vs. SCC-Weak Monotonicity and Uncountable Polish Orders",
+        "Section 5.2 (Proposition \"Verifiability and termination under finiteness\", `newtreeinfinite.tex:247-252`) and Appendix Proposition (\"Algorithm correctness for recursively presented graphs\", `newtreeinfinite.tex:1451-1466`): Acyclicity Assumption in Finite Edge-Deletion Algorithm",
+        "Appendix (\"Measurable selection lemmas used\", Theorem \"Kuratowski\u2013Ryll-Nardzewski\", `newtreeinfinite.tex:1469-1473`): Borel Graph vs. Effros Measurability"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2606_26582.erratum1_sec3_cycleDigraph_three_not_antisymm",
+        "Papers.arxiv_2606_26582.erratum2a_sec4_strongTime_fails_on_twoCycle",
+        "Papers.arxiv_2606_26582.erratum3a_sec5_no_maximal_chain_rat",
+        "Papers.arxiv_2606_26582.HeightTwoDiamond",
+        "Papers.arxiv_2606_26582.literalTwoPeak_inconsistent",
+        "Papers.arxiv_2606_26582.empty_of_isClosed_strictOrder_orderDense_compact",
+        "Papers.arxiv_2606_26582.erratum7a_sec9_polish_twoCycle_no_strong",
+        "Papers.arxiv_2606_26582.erratum8_app_finiteCandidateReduction_cycleDigraph_three_eq_bot",
+        "Papers.arxiv_2606_26582.erratum9_app_krn_borelGraph_no_selector"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes` below.\n- **Canonical shared carriers**: Built directly over `Mathlib`, `TauCeti`, and `PaperLib` carriers (`Digraph`, `Digraph.IsAcyclic`, `Digraph.SCC`, `Digraph.condensation`, `TauCeti.ArrowWalk`, `CovBy`, `Quotient`, `PolishSpace`, `StandardBorelSpace`, `Metric.ContourTree`, `Metric.contourTreeMk`, `Metric.IsRealTree`, `Metric.StarTree`, `TauCeti.IsGeodesicSpace`, `OrderClosedTopology`, `Order.IsNormallyOrderedSpace`, `MeasureTheory.IsEffrosMeasurable`, `MeasureTheory.Filtration.natural`, `MeasureTheory.IsStoppingTime`, `Descriptive.universalProjectivePi`, `Descriptive.Tree.IsWellFounded`, `ContinuousMap`, and `intervalIntegral`), plus reusable paper-independent `PaperLib` leaves ([PaperLib.Combinatorics.Digraph.TransitiveReduction](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/Digraph/TransitiveReduction.lean) and [PaperLib."
+    },
+    {
+      "rel_dir": "arxiv/2603.11218",
+      "arxiv": "2603.11218",
+      "title": "Pre-Lie Structures for Semisimple Lie Algebras",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.RA",
+        "math-ph",
+        "math.DG",
+        "math.MP",
+        "math.RT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 0,
+      "note_count": 5,
+      "note_headings": [
+        "Sign in the Akivis\u2013Jacobi Identity (Section 2, Eq. (4), lines 126\u2013129)",
+        "Commutative and Anticommutative Algebras (Section 2, Proposition 2.3, lines 199\u2013212)",
+        "Omitted Pre-Algebraic Compatibility in Operator Equivalences (Section 2, Proposition 2.4, lines 218\u2013243)",
+        "Swapped Structure Constants in Example 3.1 (Section 3, Example 3.1, lines 599\u2013603)",
+        "Parameter Specialization in Example 3.3 (Section 3, Example 3.3, lines 650\u2013652)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2603_11218.errata1_eq4_sign_counterexample",
+        "Papers.arxiv_2603_11218.errata2a_commutative_assoc_algebra",
+        "Papers.arxiv_2603_11218.errata3_prop24_without_compatibility",
+        "Papers.arxiv_2603_11218.errata4_ex31_swapped_constants",
+        "Papers.arxiv_2603_11218.errata5_ex33_not_antiflexible"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe following discrepancies were identified in `csa1.tex` (`arXiv:2603.11218v1`) during formalization. Each entry includes a compiling Lean 4 counterexample on genuine carriers in [`ErrataWitnesses.lean`](Papers/arxiv_2603_11218/ErrataWitnesses.lean) and a sharp amended theorem.\n\n### 1. Sign in the Akivis\u2013Jacobi Identity (Section 2, Eq. (4), lines 126\u2013129)\n\n- **Source statement**: Eq. (4) states\n  $$[x_1, [x_2, x_3]] + [x_2, [x_3, x_1]] + [x_3, [x_1, x_2]] = \\sum_{\\sigma \\in S_3} \\operatorname{sgn}(\\sigma) (x_{\\sigma(1)}, x_{\\sigma(2)}, x_{\\sigma(3)}),$$\n  where $[x, y] := x \\cdot y - y \\cdot x$ and $(x, y, z) := (x \\cdot y) \\cdot z - x \\cdot (y \\cdot z)$.\n- **Note**: Expanding the right-hand side yields\n  $$(x_1, x_2, x_3) + (x_2, x_3, x_1) + (x_3, x_1, x_2) - (x_2, x_1, x_3) - (x_1, x_3, x_2) - (x_3, x_2, x_1) = [[x_1, x_2], x_3] + [[x_2, x_3], x_1] + [[x_3, x_1"
+    },
+    {
+      "rel_dir": "arxiv/2607.16890",
+      "arxiv": "2607.16890",
+      "title": "Decoding Desarguesian spread codes beyond half minimum distance",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "cs.DM",
+        "math.CO",
+        "math.IT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 2,
+      "note_count": 5,
+      "note_headings": [
+        "Boundary condition in Theorem 1 (`ProbabiltyAnalysis.tex`, lines 50\u201356)",
+        "Strict positivity range in Equation (19) (`ProbabiltyAnalysis.tex`, lines 327\u2013335)",
+        "Pure-insertion recovery criterion (`Decoding.tex`, line 289)",
+        "Combined ER insertion bound in Equation (11) and Table 1 (`Decoding.tex`, lines 388 and 755)",
+        "Cardinality and maximizer of $\\mathrm{Gr}_{\\mathbb{F}_{q^k}}(i, \\mathbb{F}_{q^n})$ (`Decoding.tex`, lines 571\u2013574)"
+      ],
+      "ce_decls": [
+        "exists_counterexample_theorem_one_eta_eq_k",
+        "evasiveLowerBound_two_eight_four_four_one",
+        "exists_galoisField_2_4_pure_insertion_core_counterexample",
+        "er_eq11_counterexample",
+        "subfieldGrassmannian_max_card_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis file records minor mathematical discrepancies observed in the compiled source of\nErmes Franch, Chunlei Li, and Angelica Piccirillo, *\"Decoding Desarguesian spread codes beyond half\nminimum distance\"* (`arXiv:2607.16890v1`), together with Lean counterexamples and sharp repaired\nstatements formalized in `Papers/arxiv_2607_16890/`.\n\n### 1. Boundary condition in Theorem 1 (`ProbabiltyAnalysis.tex`, lines 50\u201356)\n\n- **Source statement (`arXiv:2607.16890v1`)**: Theorem 1 states that for $n = k r$, the Desarguesian\n  spread $\\boldsymbol{\\mathcal{D}} = \\{ b \\mathbb{F}_{q^k} \\mid b \\in \\mathbb{F}_{q^n}^* \\}$, and\n  an integer $1 \\le \\eta \\le k$, every $(\\boldsymbol{\\mathcal{D}}, \\eta)$-evasive $\\mathbb{F}_q$-subspace\n  $\\mathcal{V} \\subseteq \\mathbb{F}_{q^n}$ satisfies $\\dim_q(\\mathcal{V}) \\le \\frac{\\eta k r}{\\eta + 1}$.\n- **Discrepancy**: The upper endpoint $\\eta = k$"
+    },
+    {
+      "rel_dir": "arxiv/2608.17830",
+      "arxiv": "2608.17830",
+      "title": "A single loop method for quadratic minmax optimization",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 2,
+      "note_count": 6,
+      "note_headings": [
+        "Missing Multiplier Sign Condition in `cor:ndcrit` (`MinMax.tex:899-901`)",
+        "Linear Index `LI` Sign Convention in Section 2.4 (`MinMax.tex:923, 954`)",
+        "Centering Upper Bound `\u03c3_k < \u03c3_max` and `\u03b5 < 1` in Algorithm 1 and Theorem 3.8 (`MinMax.tex:1512-1542, 1653-1666`)",
+        "Centering Upper Bound `\u03c3_k < \u03c3_max` in Theorems 3.11 and 3.13 (`MinMax.tex:1737-1747, 1855-1900`)",
+        "Min-Cost Flow Adversarial Attack Recast (`MinMax.tex:2058-2099, 2615-2647`)",
+        "Appendix A Typos and Redundant `(OLICQ)` in Theorem A.2 (`MinMax.tex:2173-2457`)"
+      ],
+      "ce_decls": [
+        "SaddleExamples.lean",
+        "SaddleExamples.lean",
+        "PolynomialConvergence.lean",
+        "LocalConvergence.lean"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record mathematical discrepancies encountered between the compiled LaTeX source (`MinMax.tex`, `arXiv:2608.17830v1`, submitted 2026-08-27) and the Lean 4 formalization in `Papers/arxiv_2608_17830/`. Every counterexample below satisfies all standing assumptions of the paper and is machine-checked without `sorry` under standard Lean axioms.\n\n### 1. Missing Multiplier Sign Condition in `cor:ndcrit` (`MinMax.tex:899-901`)\n\n- **Source statement**: Corollary `cor:ndcrit` (`MinMax.tex:899-901`) states that for `x\u0304 \u2208 X` and inner non-degenerate `y\u0304 \u2208 S(x\u0304)`, `z\u0304 = (x\u0304, y\u0304)` is a non-degenerate critical point of `f` on `\u03a9` if and only if `z\u0304` is a critical point and `x\u0304` is outer non-degenerate.\n- **Note**: Criticality (`def:criticalpoint`, `MinMax.tex:780-792`) imposes no sign constraint on `\u03c3 = (-s_O, s_I)`, whereas stationarity and outer non-degeneracy ("
+    },
+    {
+      "rel_dir": "arxiv/2601.06830",
+      "arxiv": "2601.06830",
+      "title": "Constrained Density Estimation via Optimal Transport",
+      "license": "Apache-2.0",
+      "subjects": [
+        "stat.ML",
+        "cs.LG",
+        "cs.NA",
+        "math.NA",
+        "math.OC",
+        "math.PR"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 1,
+      "note_count": 6,
+      "note_headings": [
+        "Marginal orientation and omitted infimum in Definition 2 (`Paper_Yinan.tex`, lines 179, 183, 194)",
+        "Omitted atomlessness and finite-cost assumptions in Lemma 1 (`Paper_Yinan.tex`, lines 209\u2013216)",
+        "KL divergence argument order (Eq. (6), line 222) and truncated exponent sum (Eq. (19), line 391)",
+        "Downward single-ReLU regime in Proposition 2 (lines 850\u2013883), Claim 3 (lines 923\u2013933), and discrete-prior remark (Remark 2, lines 1079\u20131088)",
+        "Multi-ReLU backward dynamic programming in Proposition 3 (lines 397\u2013451, 1092\u20131482)",
+        "Sign in the Armijo sufficient-decrease test (Eq. (32), `Paper_Yinan.tex`, line 562)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2601_06830.swapped_marginal_coupling_infeasible",
+        "Papers.arxiv_2601_06830.monge_minimizer_non_monotone_with_atoms",
+        "kl_reversed_order_indicator_top",
+        "singleRelu_downward_stepShift_counterexample",
+        "multiRelu_deltaF_tilde_formula_mismatch",
+        "Papers.arxiv_2601_06830.armijo_plus_sign_increases"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nAll items below refer to the compiled source `Paper_Yinan.tex` (`arXiv:2601.06830v1`, *Constrained Density Estimation via Optimal Transport* / compiled title *Constrained Density Estimation using Optimal Transport*, Yinan Hu and Esteban G. Tabak). Each discrepancy is witnessed by a compiling Lean 4 counterexample on canonical carriers in [Counterexamples.lean](Papers/arxiv_2601_06830/Counterexamples.lean) and paired with the corresponding sharp theorem in the formalization.\n\n### 1. Marginal orientation and omitted infimum in Definition 2 (`Paper_Yinan.tex`, lines 179, 183, 194)\n\n- **Compiled source**: Definition 2 (line 179) writes $I_c(\\rho, \\mu) = \\int_{X \\times Y} c(x, y)\\, d\\pi(x, y)$ without the infimum $\\inf_{\\pi \\in \\Pi(\\rho, \\mu)}$, and line 183 defines the coupling set as $\\Pi(\\rho, \\mu) = \\{\\pi \\in \\mathcal{P}(X \\times Y),\\; \\pi_x = \\mu,\\; \\pi_y = \\rho\\}"
+    },
+    {
+      "rel_dir": "arxiv/2601.06970",
+      "arxiv": "2601.06970",
+      "title": "Splitting Proximal Point Algorithms for the Sum of Prox-Convex Functions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 6,
+      "note_count": 5,
+      "note_headings": [
+        "Parameter Threshold in Example 2.1(i)",
+        "Common Parameter and Modulus in Lemma 2.1 (Separable Sum)",
+        "Initial Feasibility ($x_0 \\in K$) and Filtration Indexing in Methods 1 and 2",
+        "Parameter Bound for the Nonconvex Quadratic Component in Section 4",
+        "Domain Remark on Lemma 2.2"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2601_06970.erratum_exam22_part_i_alpha_one",
+        "Papers.arxiv_2601_06970.erratum_lem21_missing_common_alpha",
+        "Papers.arxiv_2601_06970.erratum_infeasible_x0",
+        "Papers.arxiv_2601_06970.erratum_section4_small_beta"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThis document records statement discrepancies identified in the compiled LaTeX source\n`BLT-2026.tex` (`arXiv:2601.06970v1`, submitted 2026-01-11, updated 2026-01-13; stopping at\n`\\end{document}` and excluding commented-out draft blocks). Each item is accompanied by a\nmachine-checked counterexample in `Papers/arxiv_2601_06970/ErrataWitnesses.lean` (under standard\nLean axioms) and an amended theorem in the formalization.\n\n### 1. Parameter Threshold in Example 2.1(i)\n\n- **Compiled source**: `BLT-2026.tex`, Example 2.1(i).\n- **Note**: The source states that $g(x) = -x^2 - x$ is prox-convex on $[0, r]$ with\n  modulus $\\alpha = 1$ for *all* $\\beta > 0$. In fact, for $r > 0$ and $\\beta < r / (r + 1)$,\n  $g$ fails Definition 2.1 (Eq. (2.13)) on $[0, r]$ with $\\alpha = 1$; moreover, at\n  $r = 1$ and $\\beta = 1 / 4$, $g$ fails prox-convexity on $[0, 1]$ for *every* $\\alpha"
+    },
+    {
+      "rel_dir": "arxiv/2605.10671",
+      "arxiv": "2605.10671",
+      "title": "Natural Policy Gradient as Doubly Smoothed Policy Iteration: A Bellman-Operator Framework",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.OC",
+        "stat.ML"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes`), while Theorem 3 (,\n`Paper.tex:292\u2013296`) is formally refuted as literally stated for unrestarted constant-$\\beta \\in\n(0, 1)$ Dual-Averaged Policy Iteration (see `## Refuted Key Results` and `## Formalization Notes`, together with\npositive companions for epoch-reset DPI, classical PI, and gap-dependent termination)."
+    },
+    {
+      "rel_dir": "arxiv/2607.07260",
+      "arxiv": "2607.07260",
+      "title": "Sparse Relaxed Broadcast Graphs",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DM"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\n1. **Lemma 2.1 (`lem:technical-asymp-1`, `main.tex:383-395`, `arXiv:2607.07260`) \u2014 asymptotic rate of `F(s)`:**\n   The first assertion of Lemma 2.1 states that `F(s) = max_{0 \u2264 m \u2264 s} \u2211_{i=0}^m C(s - m, i)` satisfies `F(s) = (1 \u00b1 o(1)) \u03c6^s` as `s \u2192 +\u221e`. However, every term satisfies `f(s, m) \u2264 \u2211_{i=0}^s C(s - i, i) = F_{s+1}` (`Papers.arxiv_2607_07260.truncBinomCount_le_fib`, `Papers.arxiv_2607_07260.maxTruncBinom_le_fib`), which already bounds `F(s) / \u03c6^s \u2264 \u03c6 / \u221a5 + o(1) \u2248 0.7236 < 1` (`Papers.arxiv_2607_07260.not_tendsto_maxTruncBinom_div_goldenRatio_pow_one`). More sharply, Stirling's formula around `m \u2248 \u03b2 s` gives `F(s) = \u0398(\u03c6^s / \u221as)` (`Papers.arxiv_2607_07260.maxTruncBinom_lower_bound`, `Papers.arxiv_2607_07260.maxTruncBinom_upper_bound`), so `F(s) / \u03c6^s \u2192 0` (`Papers.arxiv_2607_07260.tendsto_maxTruncBinom_div_goldenRatio_pow_zero`), while `F(s) \u2265 1` holds fo"
+    },
+    {
+      "rel_dir": "arxiv/2610.17602",
+      "arxiv": "2610.17602",
+      "title": "Clean handshake sequences",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\n1. **Theorem 5 (glove-optimal graphs, `revised.tex:275-281`, proof `revised.tex:514-523`, `arXiv:2610.17602v1`) (Case 2):**\n   The necessity (`\u2192`) directions of both (a) and (b) do not hold under the stated hypotheses\n   (no isolated vertices, $n$ even or $n$ odd):\n   - In Part (a) ($n = 4$ even), `Papers.arxiv_2610_17602.pawGraph` (triangle on $\\{0, 1, 2\\}$\n     plus pendant edge $\\{0, 3\\}$) has no isolated vertices and satisfies\n     $\\mathrm{gl}(\\mathrm{pawGraph}) = 2 = n/2$ via the 4-handshake clean sequence\n     `Papers.arxiv_2610_17602.pawWitness` using 2 gloves. Because vertex `0` has degree $3$, no\n     balanced bipartition $(X, Y)$ with $|X| = |Y| = 2$ yields a cross-matching plus isolated\n     vertices (`Papers.arxiv_2610_17602.not_hasBalancedMatchingBipartition_pawGraph`). At\n     `revised.tex:520`, the proof of Case 1 assumes that covering $\\{x, z\\}$ b"
+    },
+    {
+      "rel_dir": "arxiv/2609.06309",
+      "arxiv": "2609.06309",
+      "title": "Density one for lattice point visibility along polynomials with at least two distinct roots",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.NT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 54,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 3,
+      "note_count": 2,
+      "note_headings": [
+        "Euler product formula in Remark 2 (Sharpness) (`main_XIV.tex:114\u2013125`)",
+        "Minor formalization note"
+      ],
+      "ce_decls": [],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record source-statement discrepancies identified while formalizing Abraham Lobsenz, *Density one for lattice point visibility along polynomials with at least two distinct roots* (`arXiv:2609.06309`, compiled source `main_XIV.tex`), together with Lean 4 counterexamples and adjusted formulations proved under standard Lean axioms.\n\n### 1. Euler product formula in Remark 2 (Sharpness) (`main_XIV.tex:114\u2013125`)\n\n#### Source statement\n\nIn Section 1, Remark 2 (Sharpness) (`main_XIV.tex`, lines 118\u2013123) writes every nonconstant integer polynomial with a single complex root in the form $c(ux + v)^d$ with $c \\in \\mathbb{Z} \\setminus \\{0\\}$, $u, d \\in \\mathbb{Z}_{>0}$, $v \\in \\mathbb{Z}$, and $\\gcd(u, v) = 1$, and cites `[LP, \u00a71, equation (7)]` for the formula\n\n$$D\\bigl(c(ux+v)^d\\bigr) = \\prod_{\\substack{p\\text{ prime}\\\\ p \\nmid u}} \\left(1 - \\frac{1}{p^{d+1}}"
+    },
+    {
+      "rel_dir": "arxiv/2602.11984",
+      "arxiv": "2602.11984",
+      "title": "Radicals in primitive axial algebras",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.RA"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 54,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 0,
+      "note_count": 2,
+      "note_headings": [
+        "Zero Frobenius form in Section 7, Corollary 7.2 (`Radical.tex`, lines 610--613)",
+        "Standing non-zero algebra guards in Section 2 (`Radical.tex`, lines 306--313)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2602_11984.not_forall_isSimple_quotient_frobeniusRadical"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\n### Source Notes & Discrepancies (`arXiv:2602.11984v1`)\n\nAll formalizable definitions, lemmas, propositions, theorems, and corollaries in\n`Radical.tex` (`arXiv:2602.11984v1`) are formalized under standard\nLean axioms. Below we document the zero-form boundary discrepancy in Corollary 7.2 and the\nexplicit non-triviality guards making Section 2's standing non-zero algebra convention explicit.\n\n### 1. Zero Frobenius form in Section 7, Corollary 7.2 (`Radical.tex`, lines 610--613)\n\n- **Source statement**:\n  > *Suppose that either $0 \\notin \\mathcal{F}$ or $0 \\in \\mathcal{F}$ but $0 \\notin 0 \\ast 0$. If an\n  > axial algebra $A$ admits a Frobenius form then $A/A^\\perp$ is a simple algebra.*\n- **Note**: In Section 2 (`Radical.tex`, lines 107 and 236--239), the paper explicitly allows\n  the identically zero bilinear form $B = 0$ as a Frobenius form (so that every primitive"
+    },
+    {
+      "rel_dir": "arxiv/2601.03488",
+      "arxiv": "2601.03488",
+      "title": "Exact Dominion of the Prism Graph: Enumeration by Congruence Class via Cyclic Words",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO",
+        "cs.DM"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 53,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 10,
+      "false_hits": 6,
+      "note_count": 4,
+      "note_headings": [
+        "Lemma 3.4 (No D in minimum words)",
+        "Lemma 3.7 (Classification for odd $n$)",
+        "Section 3.4 Intermediate Lemmas (Lemmas 3.9\u20133.15)",
+        "Observation 4.2 (Prism trichotomy)"
+      ],
+      "ce_decls": [
+        "no_D_counterexample_mod2",
+        "class_odd_counterexample_mod3",
+        "mod2_two_gap_counterexample",
+        "mod2_gap_mono_counterexample",
+        "mod2_backbone_counterexample",
+        "trivial_stab_counterexample",
+        "orbit_anchor_counterexample",
+        "obs_trichotomy_mod0_counterexample",
+        "obs_trichotomy_odd_three_counterexample"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record localized statement discrepancies encountered when formalizing Julian Allagan, *\"Exact Dominion of the Prism Graph: Enumeration by Congruence Class via Cyclic Words\"* (`arXiv:2601.03488v1`). All headline enumeration theorems (Theorem 1.1, Theorem 3.1, Corollary 3.6, Corollary 3.8, Theorem 3.13, Proposition 3.16), explicit MDS lists, and Appendix Tables 1\u20133 (small prisms and $n = 5, 6$ robustness summaries) hold verbatim. Each item below has a formal counterexample and an adjusted formulation proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).\n\n---\n\n### 1. Lemma 3.4 (No D in minimum words)\n\n- **Compiled statement**: *\"If $n \\ge 4$ and $w$ is a minimum dominating word for $G_n$, then $w$ contains no $D$.\"*\n- **Note**: The lemma fails for every $n = 4t + 2 \\ge 6$ ($t \\ge 1$). In the proof of Lemma 3.4, when $w_i = D"
+    },
+    {
+      "rel_dir": "arxiv/2603.27635",
+      "arxiv": "2603.27635",
+      "title": "Sharp Hausdorff Dimension Bounds for Sets with Bounded and Growing Digits in $N$-expansions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.NT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 53,
+      "has_notes": true,
+      "has_refuted_section": false,
+      "has_refuted_word": false,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 1,
+      "note_count": 4,
+      "note_headings": [
+        "Section 1 (line 114): Inclusion Claim $F_{\\alpha,N} \\subseteq F_N$",
+        "Section 4.1 (lines 487\u2013491): Uniform Order Splitting in the Proof of Lemma 4.2",
+        "Section 4.1 (line 585): Decay Rate $|I_n| \\le N^{-n} \\to 0$ for $N = 1$ in the Proof of Lemma 4.3",
+        "Section 5 (lines 959 and 976\u2013979): Half-Tail Inequality in the Proof of Theorem 5.2"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2603_27635.not_uniformLargeDigitsSet_subset_growingDigitsSet",
+        "Papers.arxiv_2603_27635.not_exists_uniform_order_diam_split",
+        "Papers.arxiv_2603_27635.not_tendsto_inv_pow_one",
+        "Papers.arxiv_2603_27635.not_half_tail_ineq_one_1620"
+      ],
+      "trivial_only": false,
+      "snippet": "## Formalization Notes\n\nThe notes below record mathematical statement and proof discrepancies observed in the compiled LaTeX source `Chitu_Sebe_Lascu_2025_v2.tex` (`arXiv:2603.27635v1`), together with compiling Lean counterexamples and repaired arguments inside `Papers.arxiv_2603_27635`.\n\n### 1. Section 1 (line 114): Inclusion Claim $F_{\\alpha,N} \\subseteq F_N$\n\n- **Compiled claim (`arXiv:2603.27635v1`, Section 1, line 114)**: After defining $F_N$ (Eq. (1.2)) and $F_{\\alpha,N}$ (Eq. (1.3)), the source states: *\"Clearly, $F_{\\alpha,N} \\subseteq F_N$ for all $\\alpha \\geq N$.\"*\n- **Issue**: Numbers in $F_{\\alpha,N}$ are only required to satisfy $\\varepsilon_n(x) \\ge \\alpha$ for all $n \\ge 1$; their digits need not diverge to $\\infty$. In particular, for any integer $d \\ge \\max(N, \\lceil\\alpha\\rceil)$, the quadratic irrational fixed point $x_d = (\\sqrt{d^2 + 4N} - d)/2$ has constant $N$-expa"
+    }
+  ],
+  "all_refuted_section_papers": [
+    {
+      "rel_dir": "arxiv/2607.25223",
+      "arxiv": "2607.25223",
+      "title": "Event-Triggered Discrete-Time Multivariable Extremum Seeking Systems",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 95,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 3,
+      "note_count": 7,
+      "note_headings": [
+        "Assumption 1 Non-Resonance Index Quantifiers (`assumption_w`, Eq. (7) `eq:omega_iNotIn`)",
+        "Sign in the Perturbation Vector $\\delta_i[k]$ (Eq. (14) `eq:Delta_i_20250222_1`)",
+        "Difference Equations and Frozen Field (Eqs. (24), (30), (38): `eq:hatG_20260313_4`, `eq:hatG_20260318_1`, `eq:f1_20260321_1`)",
+        "Discrete-Time Lyapunov Equations (Assumption 2 `assumption_lyapunovEq`, Eqs. (48)\u2013(49) `eq:LyapEq_1`\u2013`eq:LyapEq_2`, Eq. (57) `eq:lyapfunc_1`)",
+        "Non-Periodic $O(\\varepsilon)$ Averaging Claims in Appendix A (Theorem 2 `corpuschristi2`, Theorem 3 `corpuschristi3`)",
+        "Dither Phase Scaling, Failure of `(A2)` in Lemma 1 (`lem:A(ii)`), Matrix Non-Expansivity in Lemma 3 (`lem:C`), and First Trigger at $k_1 = 1$ in Theorem 1 (`thm:NETESC_2`)",
+        "Initial $O(1)$ Discrepancy in Lemma 3 (`lem:C`) and Theorem 4 (`thm:mainB`) (`eq:lemC_induction`, `eq:main_result`)"
+      ],
+      "ce_decls": [
+        "GradientSystem.lean",
+        "GradientSystem.lean",
+        "Errata.lean",
+        "Errata.lean"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.14537",
+      "arxiv": "2609.14537",
+      "title": "Controlling quantum state transfer in rooted products",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 89,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 10,
+      "false_hits": 7,
+      "note_count": 2,
+      "note_headings": [
+        "Refuted Key Results (Section 5)",
+        "Repairable Discrepancies (Counterexample + Sharp Repair Proved)"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2609_14537.counterexample_lemma2_zero_eigenvalue",
+        "Papers.arxiv_2609_14537.counterexample_lemma3_noncontrollable",
+        "Papers.arxiv_2609_14537.refutation_lemma_controllable_condition"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.12383",
+      "arxiv": "2601.12383",
+      "title": "An efficient penalty decomposition algorithm for minimization over sparse symmetric sets",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 80,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 4,
+      "note_count": 7,
+      "note_headings": [
+        "Normal cones of the cardinality set (`PDQN.tex:626-640`, `arXiv:2601.12383`)",
+        "Local minimizers need not be `CC-AM` stationary (`thm:locmin-CCAM`, `PDQN.tex:775-784`, `arXiv:2601.12383`)",
+        "Inner support-selection freeze and `thm:BCD_convergence`(ii) (`PDQN.tex:960-963, 990-991, 1676-1688`, `arXiv:2601.12383`)",
+        "Unbounded-domain statements (`C = \u211d^n`) (`PDQN.tex:1158-1170, 1282-1299, 1413-1422, 1544-1562, 1652-1658, 1748-1769`, `arXiv:2601.12383`)",
+        "Pre-entrance failure of Proposition `prop:uniform-penalty-bound` (`PDQN.tex:1473-1487`, `arXiv:2601.12383`)",
+        "Bounded-domain finite restarts, outer model-gradient limit, and outer stationarity (`PDQN.tex:1026-1036, 1765-1767, 1836-1842, 1918-1960, 2043-2060`, `arXiv:2601.12383`)",
+        "Remarks on `PDQN.tex:602` and Proof Steps in `thm:global-KL-bdd` (`PDQN.tex:2088-2207`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.01507",
+      "arxiv": "2604.01507",
+      "title": "The Quantum Walk Characteristic Polynomial Distinguishes All Strongly Regular Graphs of Prime Orde",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 80,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 13,
+      "false_hits": 3,
+      "note_count": 5,
+      "note_headings": [
+        "Refuted Key Result: Theorem 1.1 (`qwalkRoldan.tex:128\u2013134`) and Section 2.1 Circulant Claim (`qwalkRoldan.tex:172\u2013175`)",
+        "Proposition 4.1 (`qwalkRoldan.tex:291\u2013321`)",
+        "Invariant Subspace in the Proof of Lemma 4.4 (`qwalkRoldan.tex:385\u2013405`)",
+        "Section 5 Proof Steps 1\u20133 and Remark 5.1 (`qwalkRoldan.tex:480\u2013513`)",
+        "Table 1 Column Header Swap (`qwalkRoldan.tex:532\u2013558`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.16647",
+      "arxiv": "2606.16647",
+      "title": "Generalized Bell polynomial operators arising from generalized normal ordering",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.NT"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 73,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 4,
+      "note_headings": [
+        "Theorem 3.1, Eq. (37), and Eq. (36)",
+        "Theorem 3.3 and Eq. (41)",
+        "Theorem 3.4, Eq. (43), and Eq. (44) Nonlinear RHS",
+        "Theorem 3.5 and Eq. (46)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.00210",
+      "arxiv": "2603.00210",
+      "title": "Universal NP-Hardness of Clustering under General Utilities",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CC",
+        "cs.AI"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 70,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.19702",
+      "arxiv": "2605.19702",
+      "title": "A Hierarchy of Tinhofer Graphs: Separations and Membership Testing",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 70,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.25467",
+      "arxiv": "2604.25467",
+      "title": "Subspace Optimization for Efficient Federated Learning under Heterogeneous Data",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 69,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 2,
+      "note_headings": [
+        "Theorem 1 (`thm:convergence`, `theory.tex:1020`, `arXiv:2604.25467v1`) and Corollary 1 (`eq:corollary_harmonic_refined_main_bound`, `theory.tex:1306`, `arXiv:2604.25467v1`)",
+        "Mixed-Term Orthogonality Step in Lemma 3 (`theory.tex:529-542`, `arXiv:2604.25467v1`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.13434",
+      "arxiv": "2605.13434",
+      "title": "Rescaled Asynchronous SGD: Optimal Distributed Optimization under Data and System Heterogeneity",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.DC",
+        "math.OC",
+        "stat.ML"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 67,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 1,
+      "note_headings": [
+        "Appendix D.2 (Eq. (21), `arxiv_asgd.tex:1643-1654`): Non-Constant Steady-State Delays and Exact $\\Gamma_i$ Formula"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.18450",
+      "arxiv": "2601.18450",
+      "title": "On the existence of heavy columns in binary matrices with distinct rows",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DM"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 65,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.18305",
+      "arxiv": "2602.18305",
+      "title": "On A. V. Anisimov's problem for finding a polynomial algorithm checking inclusion of context-free languages in group languages",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.FL",
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 65,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.16574",
+      "arxiv": "2602.16574",
+      "title": "Optimal bounds for numerical approximations of finite horizon problems based on dynamic programming approach",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 3,
+      "note_count": 5,
+      "note_headings": [
+        "Discrete Cost Terminal Discount Factor and Time-Step Positivity (Eq. (17), Theorem 1)",
+        "Literal Theorem 2 Characterization",
+        "`w_{h,k}^n \\in V^k`, `w_{h,k}^n = v_{h,k}^n`, and `O(h + k)` Convergence of `v_{h,k}^n`",
+        "Appendix Lemma 2, Eq. (49), and Theorem 3 Proof with Stationary Nodal Controls `u_n^j`",
+        "Tacit Convexity Assumptions on `U` and `closure \u03a9`"
+      ],
+      "ce_decls": [
+        "Papers.arxiv_2602_16574.erratum_discreteValueWPaper_violates_dpp",
+        "Papers.arxiv_2602_16574.erratum_appendix_stationary_u",
+        "Papers.arxiv_2602_16574.erratum_nonconvex_U"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.21429",
+      "arxiv": "2602.21429",
+      "title": "Provably Safe Generative Sampling with Constricting Barrier Functions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.AI",
+        "cs.SY",
+        "eess.SY",
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "Theorem 4.3 (thm:discrete-kl) refuted for noise-dependent controls (holds for state-only controls); see README.md (## Refuted Key Results and ## Formalization Notes)",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2610.00738",
+      "arxiv": "2610.00738",
+      "title": "Q-MINO: A Minimal-Norm Method for Quantization-Aware Training",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 60,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 4,
+      "note_count": 6,
+      "note_headings": [
+        "Surrogate Gradient Assumption Ambiguity (\u00a73.1 vs. Appendix A)",
+        "Lemma 2 (Subgradient Tracking & Quantized Drift Bound) \u2014 Refuted",
+        "Lemma 3 Proof Formula Typography (`ARXIVqmino.tex:413`)",
+        "Lemma 4 (Sufficient Decrease / Descent Lemma) \u2014 Refuted",
+        "Theorem 5 (Asymptotic Convergence and Neighborhood Attainment under KL Property) \u2014 Part 2 Refuted",
+        "Joint Non-Vacuity Witness"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.10246",
+      "arxiv": "2608.10246",
+      "title": "Towards Co-Designed Event-Triggered Extremum Seeking",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC",
+        "cs.SY",
+        "eess.SY"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 56,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 3,
+      "note_headings": [
+        "Theorem 1 (`L_CSS2026.tex:522\u2013604`): Irreparable Refutation of Actual Closed-Loop Trajectory Existence and `O(1/\u03c9)` Gradient Averaging Proximity",
+        "Proposition 1 (`Eq. (56)`, `L_CSS2026.tex:606\u2013696`): Irreparable Refutation of Positive Actual Minimum Inter-Event Time and `|\u03c6(t) - \u03c6_av(t)| \u2264 O(1/\u03c9)`",
+        "Minor Notation and Index Notes in Section II (`L_CSS2026.tex`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.10671",
+      "arxiv": "2605.10671",
+      "title": "Natural Policy Gradient as Doubly Smoothed Policy Iteration: A Bellman-Operator Framework",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.OC",
+        "stat.ML"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.07260",
+      "arxiv": "2607.07260",
+      "title": "Sparse Relaxed Broadcast Graphs",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DM"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.05463",
+      "arxiv": "2608.05463",
+      "title": "Structured Tensor Approximation from Lateral Slice Sampling via Basis and Manifold Priors",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.NA",
+        "cs.NA"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 9,
+      "false_hits": 5,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [
+        "Papers.arxiv_2608_05463.counterexample_gradX1_printed_sign",
+        "Papers.arxiv_2608_05463.counterexample_nonorthogonal_gl_equivariance",
+        "Papers.arxiv_2608_05463.counterexample_spec_bound_b3_without_sigmaMin_le_one",
+        "Papers.arxiv_2608_05463.counterexample_tentofac_constant_four_thirds",
+        "Papers.arxiv_2608_05463.counterexample_inf_without_dist_lt_one",
+        "Papers.arxiv_2608_05463.counterexample_basisCoeffEst_partial_sampling",
+        "Papers.arxiv_2608_05463.counterexample_lem_mat_approx_prob_delta"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2610.17602",
+      "arxiv": "2610.17602",
+      "title": "Clean handshake sequences",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 55,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.04867",
+      "arxiv": "2602.04867",
+      "title": "A 910-block explicit construction guaranteeing a triple intersection with every $6$-subset of $[60]$",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CO"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.16037",
+      "arxiv": "2603.16037",
+      "title": "On the cumulative residual interval entropy of doubly truncated random variables",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 10,
+      "false_hits": 4,
+      "note_count": 17,
+      "note_headings": [
+        "Global Endpoint Monotonicity to $\\tau_2$ and Global `IsICRIE`",
+        "Lemma 3(ii) Reversed Sign for Decreasing Transformations (`ArXiv.tex` eq (13))",
+        "Lemma 4 Missing `(decreasing)` Qualification (`ArXiv.tex:413`\u2013415)",
+        "Definition 4 (`ArXiv.tex` eq (24)) and Theorem 4 (`ArXiv.tex:659`) Typos",
+        "Remark 6(i) False Global Comparison $L_C \\ge (\\le) L_R$ (`ArXiv.tex:872`)",
+        "Remark 7(ii) Identity of Indiscernibles (`ArXiv.tex:964`)",
+        "Remark 8 Squared MRL Denominator (`ArXiv.tex:1002`)",
+        "Proposition 7 Reversed Derivative-Threshold Inequalities (`ArXiv.tex:1009`\u20131012)",
+        "Theorem 7 Unconditional vs Conditional Mean (`ArXiv.tex:1017`\u20131020)",
+        "Theorem 8(ii) Reverse Ordering Counterexample (`ArXiv.tex:1052`\u20131056)",
+        "Proposition 8 Equilibrium Comparisons (`ArXiv.tex:1078`\u20131091)",
+        "Proposition 9 & Theorem 8(i) Proportional-Odds Sensitivity (`ArXiv.tex:1047`\u20131050, L1100\u20131107)",
+        "Theorem 10 Concave vs Convex Transformations (`ArXiv.tex:1279`\u20131312)",
+        "Theorem 11 and Corollary 10 Right-Endpoint Limit and $1/h_{X,1}$ Bounds (`ArXiv.tex:1315`\u20131338)",
+        "Table 1 Lomax Parameterization Discrepancy (`ArXiv.tex:457` vs L476\u2013486)",
+        "Verified Equation and Citation Typos in `ArXiv.tex`",
+        "Regularity, Integrability, Support & Numerical Precision Notes"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.08871",
+      "arxiv": "2605.08871",
+      "title": "Rennala MVR: Improved Time Complexity for Parallel Stochastic Optimization via Momentum-Based Variance Reduction",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.OC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.13033",
+      "arxiv": "2605.13033",
+      "title": "Separable surfaces that are critical points of the Dirichlet energy",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.DG"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 7,
+      "false_hits": 1,
+      "note_count": 9,
+      "note_headings": [
+        "Omission of Oblique Parabolic Cylinders when $\\Lambda \\ne 0$ (Theorem 1.4, Corollary 1.5, Section 3)",
+        "Omission of Shifted Rotational Axes $(x_0, y_0)$ in Eq. (8) (Section 1, Section 3)",
+        "Omission of Vertically Shifted Homothetical Surfaces $z = z_0 + p(x) q(y)$ (Proposition 1.2, Section 3, Theorem 1.4)",
+        "Section 4.1 ($m = 0$): Coefficient $A_0$ and Opposite-Sign Quadratic Branch",
+        "Section 4.3 ($m = k^2 > 0$): Five Omitted Hyperbolic and Exponential Branches",
+        "Section 5.1 ($\\Sigma_1$): Quarter-Period Factor $x_0$ in $L_m, L^m$ and Pole Asymptotic Signs",
+        "Section 5.2 ($\\Sigma_2$): Sign Branch of $f, g$ vs. $L_1$\u2013$L_4$ and Multi-Valued Extension",
+        "Section 5.3 ($\\Sigma_3$): Domain of $L_1, L_2$, Non-Periodicity in $y$, and Monodromy Obstruction",
+        "Section 1 (Wulff Shape Paraboloid Normalization)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.23805",
+      "arxiv": "2605.23805",
+      "title": "Recursion and proof theoretical characterizations of small circuit classes with modulo counting via discrete differential equations (long version)",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CC"
+      ],
+      "in_stronghold": true,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.29865",
+      "arxiv": "2605.29865",
+      "title": "Descending Chain Conditions on Leibniz Algebras",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 8,
+      "false_hits": 3,
+      "note_count": 7,
+      "note_headings": [
+        "Proposition 5.5 (`Final_version_on_descending_chain_conditions.tex:947-956`, `arXiv:2605.29865`)",
+        "Remark 5.3(1) (`Final_version_on_descending_chain_conditions.tex:928-931`, `arXiv:2605.29865`)",
+        "Remark 3.2(3) (`Final_version_on_descending_chain_conditions.tex:362-363`, `arXiv:2605.29865`)",
+        "Proposition 3.4(2) Proof Argument (`Final_version_on_descending_chain_conditions.tex:443-446`, `arXiv:2605.29865`)",
+        "Remark 3.7 Construction (`Final_version_on_descending_chain_conditions.tex:557-565`, `arXiv:2605.29865`)",
+        "Example 3.11 (`Final_version_on_descending_chain_conditions.tex:682,687`, `arXiv:2605.29865`)",
+        "Example 3.12 (`Final_version_on_descending_chain_conditions.tex:697-698,702`, `arXiv:2605.29865`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.11222",
+      "arxiv": "2606.11222",
+      "title": "A Geometric Profile of Semantic Information in Text: Frame-Conditional Uniqueness and a Trade-Off Triangle for Scalar Summaries",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CL",
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 2,
+      "note_count": 6,
+      "note_headings": [
+        "Theorem 2: Trade-Off Triangle No-Go Theorem",
+        "Theorem 3(iv): Bare-Gram $|S|$-Monotonicity and Multiplicative $O(\\varepsilon)$ Error",
+        "Corollary 4: Parameter-Free Monotonic Recovery of Breadth",
+        "Section 3 / Appendix A: Raw-Cloud Continuity (Axiom 6) and Single-Segment Replication (Axiom 2)",
+        "Theorem 3(iii): Trailing $|S|^{-1}$ Factor in the Near-Isotropic Radial Spread $R(S)$",
+        "Appendix B.3\u2013B.4: Concatenation Lower Bound (Bridging) and $\\tau$-Sweep Monotonicity Direction"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.08343",
+      "arxiv": "2607.08343",
+      "title": "Chaplygin and Polytropic Kantowski--Sachs Solutions in Teleparallel $F(T)$ Gravity",
+      "license": "Apache-2.0",
+      "subjects": [
+        "gr-qc",
+        "hep-th",
+        "math-ph",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 0,
+      "note_count": 5,
+      "note_headings": [
+        "Sign of the Radial/Angular Pressure Field Equations and Reduced Reconstruction Relation (Section 2.3, Eqs. (16)\u2013(20))",
+        "Exponent Sign in the Integrated Polytropic Density Profile (Section 3.2, Eqs. (35)\u2013(36))",
+        "Power-Law Cauchy\u2013Euler Equation and Two-Mode Table 2 Solutions (Section 4, Eq. (49) & Table 2 \u2014 Case 2 Refutation)",
+        "Shifted Cauchy\u2013Euler Chain-Rule Sign, Equation `\\label{EulerX}`, and Finite Power-Sum Table 3 Solutions (Section 5, Eqs. (68)\u2013(77) & Table 3 \u2014 Case 2 Refutation)",
+        "Anisotropic de Sitter Obstruction and Sign of the Non-Vacuum de Sitter Condition (Section 6, Eqs. (79)\u2013(81))"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.30976",
+      "arxiv": "2609.30976",
+      "title": "Geometric Dissipation Structures and the Koszul Form",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 8,
+      "false_hits": 2,
+      "note_count": 6,
+      "note_headings": [
+        "Section 3, Theorem `tho1` (`Manuscript1.tex:760-797`): Open Cone Nappe & Partition Normalization",
+        "Section 3, Theorem `tho1` & Appendix A2 (`Manuscript1.tex:773-781, 1829-1833`): Inverse Legendre Map, Dual Relation & Gibbs Prefactor",
+        "Section 3 & Section 6 (`Manuscript1.tex:824-844, 1215-1217, 1259-1269`): Sign Definiteness of the Koszul Hessian",
+        "Section 4, Theorem `tho2` (`Manuscript1.tex:854, 905-927`): Entropy Formula & Metric Contraction",
+        "Section 5, Theorem `tho3` (`Manuscript1.tex:950-952, 1008, 1020-1037, 1075`): Signs, Level-Set Identification & Equilibrium Point",
+        "Section 6, Theorem `thm:berezin_koszul` (`Manuscript1.tex:1094-1117, 1287-1308`) \u2014 Refuted Key Result"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.33406",
+      "arxiv": "2609.33406",
+      "title": "Some new numerical schemes for delay sub-diffusion equations via the idea of symmetry",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 50,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [
+        "Papers.arxiv_2609_33406.not_l1CompKernelP_lt_self",
+        "Papers.arxiv_2609_33406.not_lem_B_with_gamma_factor",
+        "Papers.arxiv_2609_33406.not_case_four_with_V0",
+        "Papers.arxiv_2609_33406.not_gronwall_G_with_zero_base"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.21756",
+      "arxiv": "2604.21756",
+      "title": "Maximum principle and local stability for a class of coupled nonlinear thermo--reaction--phase systems",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.AP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 46,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 1,
+      "note_count": 3,
+      "note_headings": [
+        "Missing factor $\\frac{1}{2}$ in $F''(\\phi)$ in Remark 4.4 (`english_version_trp.tex`, lines 1044\u20131051)",
+        "Formal refutation of Theorem 4.3 (lines 293, 790\u2013807, 1028\u20131042): conservation of enthalpy rather than thermal mean",
+        "Reaction-sensitivity destabilization of the unweighted energy at $\\alpha = 0$ in Theorem 4.3 Steps 5\u20136 (lines 799, 1021\u20131034)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.23688",
+      "arxiv": "2607.23688",
+      "title": "Optimality of Bang-Bang Switching for Breaking the Chu Limit via Time-Modulated Matching",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 46,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 1,
+      "note_count": 3,
+      "note_headings": [
+        "Section III, Eq. (7) (`\\label{eq:condition2}`, `main_arxiv.tex` lines 81\u201393)",
+        "Section IV.A, Lemma 1 (`\\label{lemma:Q-bound}`, `main_arxiv.tex` lines 158\u2013167)",
+        "Section V, Lemma 2 (`main_arxiv.tex` lines 233\u2013238, `arXiv:2607.23688v1`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.13989",
+      "arxiv": "2609.13989",
+      "title": "Well-posedness for a class of $n\\\\times n$ hyperbolic systems and shock stability for the viscous approximation",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 46,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 1,
+      "note_count": 3,
+      "note_headings": [
+        "Proposition 3.2 (`lem:global_viscous`, `main.tex:1128-1170`)",
+        "Theorem 4.3 (`main_theorem_1`, `main.tex:2043-2059`)",
+        "Assumption 5.1 (`assumption2`, `main.tex:2156-2158`), Lemma 5.5 (`lem:forW`, `main.tex:2223-2498`), and Theorem 5.2 (`main_theorem_2`, `main.tex:2151, 2161-2174`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.13944",
+      "arxiv": "2601.13944",
+      "title": "Gallai-Ramsey Numbers for $\\\\ell$-Connected Graphs",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 45,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 8,
+      "note_count": 6,
+      "note_headings": [
+        "Section 1, `Gallai_Ramsey_Number_for_Connected_Graphs_5.tex:114\u2013115`: Comparison Between $\\mathrm{gr}_k(G : \\mathcal{H})$ and $\\mathrm{R}_k(\\mathcal{H})$",
+        "Section 1, Theorem 1.3 (`Gallai_Ramsey_Number_for_Connected_Graphs_5.tex:143\u2013150`): Exactness in the Rainbow-$K_{1,3}$-Free Classification",
+        "Section 2, Theorem 2.5 (`Gallai_Ramsey_Number_for_Connected_Graphs_5.tex:262\u2013289`): Non-Monotonicity Under Exact-Coloring Minimality for `k \\ge 6`",
+        "Section 2, Theorem 2.6 (`Gallai_Ramsey_Number_for_Connected_Graphs_5.tex:293\u2013302`): Fixed-Order Equality and Line-297 Coloring",
+        "Section 3, Theorem 3.1 (`Gallai_Ramsey_Number_for_Connected_Graphs_5.tex:313\u2013334`): Case 2 Lower Bound for Rainbow `K_{1,3}`",
+        "Minor Proof Typographical Notes (Statements Unaffected)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.11460",
+      "arxiv": "2607.11460",
+      "title": "First-Order Methods for Wasserstein Distributionally Robust Constrained Optimization",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 45,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 5,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [
+        "Papers.arxiv_2607_11460.mcMiniBatchGradLam_cc_bound_counterexample",
+        "Papers.arxiv_2607_11460.compact_assumptions_not_convex_not_differentiable_smoothedWDROObj"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.18297",
+      "arxiv": "2602.18297",
+      "title": "Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL",
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 44,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 3,
+      "note_count": 2,
+      "note_headings": [
+        "Refuted Key Claim: Corollary J.3 Part 2 (`\\label{cor:bias_variance}` Part 2)",
+        "Converse Equivalence in Appendix I.1 Remark I.3 (`content/appendix.tex:1934\u20131936`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.07972",
+      "arxiv": "2608.07972",
+      "title": "Analytic continuation of local zeta functions to a slit complex plane: the one-dimensional case",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 44,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 0,
+      "note_count": 2,
+      "note_headings": [
+        "Refuted Key Results (Section 2, Section 3, and Section 1)",
+        "Minor Statement Discrepancies Repaired Locally"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.10362",
+      "arxiv": "2601.10362",
+      "title": "Generalized Weight Structure of Polar Codes: Selected Template Polynomials",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (Refuted Key Results and Formalization Notes)",
+      "play_b_score": 41,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 0,
+      "note_count": 3,
+      "note_headings": [
+        "Missing Support Hypothesis $j \\in \\mathrm{ind}(f)$ in Lemma 4",
+        "Ordered-Tuple $k!$ Overcount and Interlaced-Support Collisions in Proposition 2",
+        "Global LTA Orbit Size and Seed Disjointness at $\\ell = 0$ in Proposition 3"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.13483",
+      "arxiv": "2604.13483",
+      "title": "Broximal Alignment for Global Non-Convex Optimization",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 41,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 3,
+      "note_count": 3,
+      "note_headings": [
+        "Theorem 4.1 part (ii) (`\\label{thm:nc_bpm}`, `example_paper.tex:260`, `arXiv:2604.13483`)",
+        "Proposition 1 (`\\label{prop:aiming_connected}`, `example_paper.tex:1189`) and Table 1 (`\\label{tab:summary}`, `example_paper.tex:348`, `arXiv:2604.13483`)",
+        "Lemma 5.1 (`\\label{lemma:transformation-11}` / `MONOTRANS`, `example_paper.tex:527`, `878`, `arXiv:2604.13483`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.06150",
+      "arxiv": "2601.06150",
+      "title": "Analysis of the Density of Words under Morphism $\\\\{a,b\\\\}$",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GM"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 3,
+      "note_count": 6,
+      "note_headings": [
+        "Definition 1 (`Main.tex:139-141`, `arXiv:2601.06150v1`) \u2014 Partition Words vs. Pointwise Index Bounds",
+        "Lemma 3.3 (`Main.tex:311-313`), Theorem 3.5(iii) (`Main.tex:372`), and Schematic Figure 1 (`Main.tex:460-498`, `arXiv:2601.06150v1`) \u2014 Length-$3$ Factor Weights and Staircase Illustration",
+        "Illustrative Display (`Main.tex:602`) and Table 1 (`Main.tex:677-696`, `arXiv:2601.06150v1`) \u2014 Framed Word $q_2$ and Empirical Densities for $7 \\le m \\le 13$",
+        "Theorem 4.2 (`Main.tex:710-720`, `arXiv:2601.06150v1`) \u2014 Dyadic Fibonacci\u2013Lucas Telescoping Series (Refuted Key Result)",
+        "Theorem 4.3 (`Main.tex:773-779`) and Proposition 4.5 (`Main.tex:803-808`, `arXiv:2601.06150v1`) \u2014 Noncommutative Word Polynomial $\\mathrm{Pow}(F_k)$ in $\\mathbb{Z}\\langle a, b \\rangle$ (Refuted Key Results)",
+        "Lemma 4.4 (`Main.tex:845-867`) and Theorem 4.5 (`Main.tex:875-882`, `arXiv:2601.06150v1`) \u2014 Index Shift in Closed Forms for $|F_k|_a$, $|F_k|_b$, and $|F_k|$"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.06447",
+      "arxiv": "2601.06447",
+      "title": "Error correction methods based on two-faced processes",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 4,
+      "note_count": 7,
+      "note_headings": [
+        "Section I-B, Equation (6): Third-Bit Posterior Error Probability in `00*0110*10`",
+        "Section II-A, Line 203: Missing Minus Sign in Entropy Rate and Subword Index Typo",
+        "Section II-B, Lines 206, 233, 239: Notation and Subscript Typos",
+        "Section III-A, Lines 270, 289, 309: Erasure Window Indices and Example 1 Received Word",
+        "Section III-A, Lines 368\u2013373: Reversed Inequality and Refutation of $BER(Code_{EC}) = \\pi \\, o(1)$ for $\\gamma \\in [1/2, 1)$",
+        "Section III-B, Theorem 3 & Equation (14): Trailing Index, Upper Summation Limit $l$ vs. $l + 1$, and Neighbor-Flip Contributions",
+        "Section III-B, Lines 412\u2013414: Refutation of $BER(Code_{BSC}) = \\pi \\, o(\\pi)$"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.20921",
+      "arxiv": "2601.20921",
+      "title": "Stochastic Indexing Primitives for Non-Deterministic Molecular Archives",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 6,
+      "false_hits": 8,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.10065",
+      "arxiv": "2603.10065",
+      "title": "The Epistemic Support-Point Filter: Jaynesian Maximum Entropy Meets Popperian Falsification",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "cs.AI",
+        "cs.SY",
+        "eess.SY",
+        "math.IT",
+        "stat.ME"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (Refuted Key Results and Formalization Notes)",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 7,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.25055",
+      "arxiv": "2603.25055",
+      "title": "Kendall Correlation Coefficient for non-Identically Distributed Variables",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.ST"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.13113",
+      "arxiv": "2604.13113",
+      "title": "Degree Variance and the Fuzzy Sigma Index in Fuzzy Graphs",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GM"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.27029",
+      "arxiv": "2605.27029",
+      "title": "Generalization of Newton's minimal resistance problem to Riemannian surfaces",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 7,
+      "note_count": 9,
+      "note_headings": [
+        "Theorem 3.6 (`newton-Riemannian-surfaces.tex:293-314`): Sign of the loxodrome slope constant $k$",
+        "Corollary 3.7 (`newton-Riemannian-surfaces.tex:320-327`): Parameter range for space-form loxodromes",
+        "Proposition 3.9 (`newton-Riemannian-surfaces.tex:361-371`): Non-strict vs. strict Legendre condition in the proof",
+        "Proposition 3.10 (Eq. (14), `newton-Riemannian-surfaces.tex:382-398`): Acute-sector restriction $0 < v_0 < \\pi / 2$",
+        "Section 4 (`newton-Riemannian-surfaces.tex:470-475`): Latitude shift in the spherical conformal potential $\\Phi(u)$",
+        "Theorem 5.1 (Eq. (20), `newton-Riemannian-surfaces.tex:554-571`) [Refuted]: Spurious corner equation $p \\cdot q = \\frac{1}{3} f(u(v_0))^2$",
+        "Theorem 5.3 (`newton-Riemannian-surfaces.tex:588-605`): Positive-slope / strict endpoint monotonicity requirement",
+        "Corollary 5.6 (`newton-Riemannian-surfaces.tex:649-655`) [Refuted]: Strong local minimality for loxodromes with $k \\ge 1$",
+        "Section 6 (`newton-Riemannian-surfaces.tex:682`, proof of Theorem 6.1): Inflection point of $g(p) = (1 + p^2)^{-1}$"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.12786",
+      "arxiv": "2606.12786",
+      "title": "Well-posedness and Stability of Thermoelastic Suspension Bridges with Cattaneo Heat Conduction: The Role of Viscoelastic Memory",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.19754",
+      "arxiv": "2607.19754",
+      "title": "Robust Bichromatic Classification in 3D Using Planes and Slices",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 5,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.01151",
+      "arxiv": "2608.01151",
+      "title": "Learning-Based Stochastic Optimal Control with Infinite-Horizon Probabilistic Constraints",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.08981",
+      "arxiv": "2608.08981",
+      "title": "Universal Rendezvous of Anonymous Agents with Footprints",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DC"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 4,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.17197",
+      "arxiv": "2608.17197",
+      "title": "Sufficient Conditions for Strong Natural Boundaries involving Lacunary Sequences",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CA"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 40,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 9,
+      "false_hits": 5,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.28841",
+      "arxiv": "2605.28841",
+      "title": "On Ramanujan's $q$-Continued Fractions of Order Thirty-Four and Sixty-Eight",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 38,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 4,
+      "note_count": 4,
+      "note_headings": [
+        "Theorem 2.3 (`main.Dipika.tex:763-781`, proof `783-820`) \u2014 Irreparably False Product Identity (0 Downstream Dependents)",
+        "Theorem 2.4 (`main.Dipika.tex:825-835`) \u2014 Missing Sign Factor for Even $i$",
+        "Theorem 3.2 (`main.Dipika.tex:1164-1175`) and Remarks 3.1--3.2 (`main.Dipika.tex:1117-1157, 1275-1362`) \u2014 Uninverted Reciprocal Displays",
+        "Theorems 4.1 and 4.2 (`main.Dipika.tex:1415-1421, 1475-1489`) \u2014 Color Multiplicity on Residue $34 \\equiv -34 \\pmod{68}$"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.15323",
+      "arxiv": "2601.15323",
+      "title": "A new iterative three-point method for solving systems of nonlinear equations",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GM"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 36,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 3,
+      "note_headings": [
+        "Multivariate Convergence Order in Section 3, Theorem 1 (`ARTICULO_YORMAN__CARLOSARXIV.tex:166-171, 345-350`)",
+        "Leading 6th-Order Error-Equation Coefficient in Section 3, Theorem 1 (`ARTICULO_YORMAN__CARLOSARXIV.tex:169, 350`)",
+        "Additional Source Notes (Sections 4 and 5)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.19504",
+      "arxiv": "2605.19504",
+      "title": "A regularity result for $BV^{\\\\mathcal{A}}(\u03a9)$",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 36,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 2,
+      "note_count": 3,
+      "note_headings": [
+        "Lemma 3.4 (`lem:polarization`, `name_clean_180526_v1.tex:415-421`)",
+        "Lemma 3.5 (`lem:directional_spectrum_surjectivity_projections`, `name_clean_180526_v1.tex:447-449`)",
+        "Downstream Impact"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.15709",
+      "arxiv": "2609.15709",
+      "title": "The Capacity of the Relay Channel",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 36,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 4,
+      "note_count": 3,
+      "note_headings": [
+        "Main Refuted Result: Theorem 4 (Section 4, `mainresult.tex:133-136`, `arXiv:2609.15709v1`)",
+        "Supporting Section 5 Step Discrepancies (`arXiv:2609.15709v1`)",
+        "Section 2\u20134 Local Discrepancies and Repairs (`arXiv:2609.15709v1`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.08807",
+      "arxiv": "2603.08807",
+      "title": "Time warping with Hellinger elasticity",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IR",
+        "cs.DS",
+        "math.MG"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (## Formalization Notes)",
+      "play_b_score": 35,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.13525",
+      "arxiv": "2603.13525",
+      "title": "Correlation Bounds and Markov Analysis for Ring-Oscillator TRNGs: A Joint Validation Framework",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 35,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.14157",
+      "arxiv": "2604.14157",
+      "title": "Derivative Type Mapping Theorem for the Interpolative Berinde Weak Contraction in Metric Spaces with Application",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GM"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 35,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 9,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.08259",
+      "arxiv": "2605.08259",
+      "title": "Multiplayer parallel repetition without dependency-breaking and anchoring variables: monotonic, concave amplification",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math.PR"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 35,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 3,
+      "false_hits": 17,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.13235",
+      "arxiv": "2606.13235",
+      "title": "Analysis of a nonisothermal Maxwell--Stefan system with degenerate thermal conductivity",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 34,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 0,
+      "note_count": 2,
+      "note_headings": [
+        "Collapse of the Maxwell--Stefan Linear System and Refutation of Theorems 2 and 3",
+        "Dual Space Pairing for Homogeneous Neumann Conditions (`main.tex:198`, `main.tex:204--210`, `main.tex:282`)"
+      ],
+      "ce_decls": [
+        "counterexampleAssumptions"
+      ],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.13374",
+      "arxiv": "2608.13374",
+      "title": "Nearly sharp comparison results for sliced and max-sliced Wasserstein distances",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.PR",
+        "math.FA",
+        "math.ST",
+        "stat.TH"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 32,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 1,
+      "note_headings": [
+        "Unshifted Subcube-Center Grid Discrepancy in Dimensions `d \u2265 3` \u2014 Equation (4.2) (`main_ams.tex:698\u2013700`) and Lemma 4.1(iv) (`main_ams.tex:706\u2013714`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.06950",
+      "arxiv": "2602.06950",
+      "title": "Metric Dimensions of March Madness Brackets",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 31,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 2,
+      "note_count": 3,
+      "note_headings": [
+        "Refuted Upper Bound `res(S, \u03c3) \u2264 (1 - q_max) * N` (Theorem 4 and Theorem 9)",
+        "Reversed Inequalities Remark (`Brackets.tex:921`)",
+        "Minor Internal Reference and Notation Notes"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.04014",
+      "arxiv": "2603.04014",
+      "title": "Non-Derivability Results in Polymorphic Dependent Type Theory",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 31,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 0,
+      "note_count": 3,
+      "note_headings": [
+        "Typographical Slip in Printed `(var)` and `(weak)` Rules (`SBpaper.tex:500\u2013510`)",
+        "Typographical Period in the Domain of $\\mathsf{Ind}^{\\mathsf{Quot}}$ (`SBpaper.tex:852`)",
+        "Unrestricted Soundness of $\\lambda P2^\\Sigma$ in `genIdRefl` (Lemma 5.4, `SBpaper.tex:1380\u20131383`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.17741",
+      "arxiv": "2605.17741",
+      "title": "From Optimization to Satisficing: Robust Screening under Distributional Ambiguity",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 31,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 12,
+      "note_count": 3,
+      "note_headings": [
+        "First-Branch Closed Form in Example 2 (`exap-empirical-RS-opt`, line 619)",
+        "Boundary Target $\\tau = \\Pi_0$, Non-Concavity, and Non-Uniqueness in Deterministic Posted Pricing (Propositions 3\u20136, lines 686, 698, 703, 737, 751, 778, 784, 791)",
+        "Appendix Lemma A-2 (`lem-ifr-sensitivity`, `robust-mechanism.tex:1738`) and Theorem 5 (`thm_universal-dominance-rs-ro`, `robust-mechanism.tex:1109`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.10405",
+      "arxiv": "2601.10405",
+      "title": "A Predictive Model for Synergistic Oncolytic Virotherapy: Unveiling the Ping-Pong Mechanism and Optimal Timing of Combined Vesicular Stomatitis and Vaccinia Viruses",
+      "license": "Apache-2.0",
+      "subjects": [
+        "q-bio.QM",
+        "math.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 5,
+      "note_headings": [
+        "Local Stability of Positive Monotherapy Coexistence Equilibria $X^1_c$ and $X^2_c$",
+        "5D Stability and Transverse Invasion of Embedded Single-Virus Equilibria $X^1_c$ and $X^2_c$",
+        "Existence of Full 5D Coexistence Equilibria $X^3_c$ and Calibrated Steady States (Table 3)",
+        "Tabulated Elasticities, Reproduction Numbers, Critical Burst Sizes, and Calibration Figures",
+        "Non-Dimensionalization Scaling Constraints and Formula Notation (Section 2.2 & Appendix C.1\u2013C.2)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.10753",
+      "arxiv": "2601.10753",
+      "title": "Fredholm Theory on Twisted Hilbert Scales: A Frame-Theoretic Approach to Half-Integer Fourier Modes",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.FA",
+        "math-ph",
+        "math.MP",
+        "math.SP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.20603",
+      "arxiv": "2601.20603",
+      "title": "A Canonical Characterization of Normal Functions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CV"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (Formalization Notes)",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.21801",
+      "arxiv": "2601.21801",
+      "title": "A geometric criterion for optimal measurements in multiparameter quantum metrology",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.06818",
+      "arxiv": "2604.06818",
+      "title": "Bounds for (strong) Roman k-dominations",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.28246",
+      "arxiv": "2605.28246",
+      "title": "Conformal Symmetry and Non-Singular Scalar field Collapse",
+      "license": "Apache-2.0",
+      "subjects": [
+        "gr-qc",
+        "math-ph",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.31109",
+      "arxiv": "2605.31109",
+      "title": "An extended scattering kernel formalism for multi-scale gas-surface dynamics",
+      "license": "Apache-2.0",
+      "subjects": [
+        "physics.space-ph",
+        "math-ph",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 7,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.11515",
+      "arxiv": "2606.11515",
+      "title": "Exponential Adaptive Smoothing and Importance Sampling for Optimization of the Conditional Value-at-Risk",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 2,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.17796",
+      "arxiv": "2606.17796",
+      "title": "Cross-connections of the normed algebra of finite rank bounded operators on a Hilbert space",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 30,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 6,
+      "note_headings": [
+        "Non-surjective injective operators induce no normal cone in $\\mathscr{P}(H)$ (`sn-article.tex:352`, `arXiv:2606.17796v1`)",
+        "Spectrum of a compact operator via `T P(H)` (`sn-article.tex:367\u2013369`, `arXiv:2606.17796v1`)",
+        "Spectral theorem indexing for self-adjoint compact operators (`sn-article.tex:371\u2013373`, Part 2, `arXiv:2606.17796v1`)",
+        "Closure $\\overline{F\\mathscr{P}(H)}$ in $B\\mathscr{P}(H)$ vs. the Banach algebra $\\mathcal{K}$ (`sn-article.tex:385\u2013387`, `arXiv:2606.17796v1`)",
+        "Scalar multiplication for dual bounded cones (`sn-article.tex:249` vs `253`, `arXiv:2606.17796v1`)",
+        "Convention note: composition order (`sn-article.tex:123`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.06657",
+      "arxiv": "2604.06657",
+      "title": "Network-Wide PAoI Guarantee in CF-mMIMO Networks with S&C Coexistence: A Unified Framework for Spatial Partitioning Toward xURLLC",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "cs.SY",
+        "eess.SY",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 26,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 4,
+      "note_count": 3,
+      "note_headings": [
+        "Lemma 3 (`bare_jrnl.tex:971`, `Eq. (15)`; Appendix C, `bare_jrnl.tex:1511`, `arXiv:2604.06657v1`)",
+        "Theorem 2 (`bare_jrnl.tex:1006`, `Eqs. (16)\u2013(17)`; Appendix D, `bare_jrnl.tex:1561`, `arXiv:2604.06657v1`)",
+        "Omitted Strictly Dependent Downstream Expressions"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.03330",
+      "arxiv": "2601.03330",
+      "title": "Chronology as a Consistency Invariant in Composable Information Systems",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LO"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.06130",
+      "arxiv": "2601.06130",
+      "title": "Derivative for Functions $f : G \\\\to H$, Where $G$ Is a Metric Divisible Group",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GM"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.18248",
+      "arxiv": "2602.18248",
+      "title": "Neural-HSS: Hierarchical Semi-Separable Neural PDE Solver",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "cs.NA",
+        "math.NA"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.06055",
+      "arxiv": "2604.06055",
+      "title": "Singular Relative Entropy Coding with Bits-Back Rejection Sampling",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (Formalization Notes and Refuted Key Results)",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.02926",
+      "arxiv": "2606.02926",
+      "title": "Diamonds Are Forever: Stabilization Semantics for Unrestricted Aggregation and Recursion in Logica",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.29190",
+      "arxiv": "2606.29190",
+      "title": "Geometry of BPS Attractor, Hessian, and Spectral Flows",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math-ph",
+        "hep-th",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 4,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2609.19829",
+      "arxiv": "2609.19829",
+      "title": "On \u03c6-Normality of Harmonic Mappings and Their Families",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CV"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "Unlike meromorphic functions, 1/f is not harmonic for a complex harmonic mapping f. Consequently, the converse of Lemma 2.1 (zalharfun) and Lemma 2.2 (zalcmann) for beta in (-1, 0] (in particular at beta = 0), as well as all normality criteria in Results 1.1-1.4 and Theorems 1.1-1.7, are false under all standing hypotheses. All 13 false compiled statements are formally refuted in DisproofsSingle.lean and DisproofsFamily.lean using explicit sense-preserving harmonic counterexamples (phiEx, fEx) and (phiEx, famEx), and the broken Section 3 proofs and intermediate claims that invoke Lemma 2.1 (<=) or Lemma 2.2 (beta = 0) are omitted rather than wrapped conditionally.",
+      "play_b_score": 25,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.17627",
+      "arxiv": "2602.17627",
+      "title": "Towards direct $L^2$-bounds for maximal partial sums of Walsh--Fourier series: The case of dyadic partial sums",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 22,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 1,
+      "note_headings": [
+        "Single-Block Node-Reduction Proof Step in Proposition 7 (`jdl_gabardo_plain.tex:410-418`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.25829",
+      "arxiv": "2604.25829",
+      "title": "Induced planar Tur\u00e1n numbers",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 22,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 3,
+      "note_count": 1,
+      "note_headings": [
+        "Small-Order Boundary in Proposition 1.2(i) (`main.tex:247-255`)"
+      ],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.00418",
+      "arxiv": "2601.00418",
+      "title": "Secure, Verifiable, and Scalable Multi-Client Data Sharing via Consensus-Based Privacy-Preserving Data Distribution",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.CR"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.06542",
+      "arxiv": "2601.06542",
+      "title": "Resource-constrained Project Scheduling with Time-of-Use Energy Tariffs and Machine States: A Logic-based Benders Decomposition Approach",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.08949",
+      "arxiv": "2601.08949",
+      "title": "Corrigendum for Han's Corrigendum",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.GT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 6,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.09659",
+      "arxiv": "2601.09659",
+      "title": "On the Kolmogorov Superposition Theorem and Regular Means",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.ST",
+        "stat.TH"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (\u00a7 Refuted Key Results and \u00a7 Formalization Notes)",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.11804",
+      "arxiv": "2601.11804",
+      "title": "Classification of dynamics for a two person model of planned behavior",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2601.19715",
+      "arxiv": "2601.19715",
+      "title": "Normalized Fractional Order Entropy-Based Decision-Making Models under Risk",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.ST",
+        "stat.TH"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 5,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.05953",
+      "arxiv": "2602.05953",
+      "title": "Competitive Analysis of Online Facility Assignment Algorithms on Discrete Grid Graphs: Performance Bounds and Remediation Strategies",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.06514",
+      "arxiv": "2602.06514",
+      "title": "Fast Makespan Minimization via Short ILPs",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.07437",
+      "arxiv": "2602.07437",
+      "title": "Convergence of a Low-Rank Strang Splitting for Stiff Matrix Differential Equations",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.13734",
+      "arxiv": "2602.13734",
+      "title": "The $L^2$-Norm of the Cauchy transform on circular annuli",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.CV"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "All sound definitions, lemmas, remarks, and theorems of Sections 1\u20132 are formalized under standard Lean axioms. In Section 3, Theorem thm:KalajNorm (eq:KalajNorm, main.tex:582\u2013587) under literal -\u0394u = g and C_A[g] = \u2202_z u is refuted (norm_dirichletCauchyOp_annulus_ne_two_div) and repaired to the exact sharp norm 1/(2 k_1) (norm_dirichletCauchyOp_annulus), while the 2/k_1 norm is proved for the rescaled operator -4 C_A (norm_normalizedDirichletCauchyOp_annulus). A sign typo in the proof of Theorem thm:norm-annulus (main.tex:449, -2F rather than +2F) is also documented in README.md and proved in annulusCauchyOp_extremizer_eq.",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.02031",
+      "arxiv": "2603.02031",
+      "title": "Characterization of Blind Code Rate Recovery in Linear Block Codes",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.06157",
+      "arxiv": "2603.06157",
+      "title": "Design of Hierarchical Excitable Networks",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2603.18903",
+      "arxiv": "2603.18903",
+      "title": "Optimal strategies for controlled growth in metastable Kawasaki dynamics",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.09957",
+      "arxiv": "2604.09957",
+      "title": "Mitigating Barren Plateaus in Variational Quantum Circuits through PDE-Constrained Loss Functions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2604.26349",
+      "arxiv": "2604.26349",
+      "title": "Asymptotically Robust Learning-Augmented Algorithms for Preemptive FIFO Buffer Management",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 5,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.04344",
+      "arxiv": "2605.04344",
+      "title": "Perturbation is All You Need for Extrapolating Language Models",
+      "license": "Apache-2.0",
+      "subjects": [
+        "stat.ML",
+        "cs.LG",
+        "math.ST",
+        "stat.TH"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.08170",
+      "arxiv": "2605.08170",
+      "title": "Quantitative Sobolev Approximation Bounds for Neural Operators with Empirical Validation on Burgers Equation",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.LG",
+        "math.FA"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.15506",
+      "arxiv": "2605.15506",
+      "title": "Understanding CDCL Solvers via Scalability Studies and Proofdoors",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.15653",
+      "arxiv": "2605.15653",
+      "title": "Thermodynamic Invariants of Coupled Channels: A Many-Channel Tolman-Ehrenfest Effect",
+      "license": "Apache-2.0",
+      "subjects": [
+        "math-ph",
+        "cond-mat.mtrl-sci",
+        "cond-mat.stat-mech",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2605.16518",
+      "arxiv": "2605.16518",
+      "title": "Exact classical emergence from high-energy quantum superpositions",
+      "license": "Apache-2.0",
+      "subjects": [
+        "quant-ph",
+        "math-ph",
+        "math.MP"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.05245",
+      "arxiv": "2606.05245",
+      "title": "The Extremum Stack as Optimal Memory for Rate-Independent Sequence Models: Information-Theoretic Foundations and Online Complexity",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS",
+        "math.FA"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md (## Formalization Notes)",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 2,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.13034",
+      "arxiv": "2606.13034",
+      "title": "A Quantum Algorithm for Random Number Generation",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 0,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.23162",
+      "arxiv": "2606.23162",
+      "title": "Sublinear Time Algorithms for Abelian Group Property Testing",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2606.23750",
+      "arxiv": "2606.23750",
+      "title": "Power series for roots of a trinomial and Kummer-like identities for higher order hypergeometric series",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2607.09327",
+      "arxiv": "2607.09327",
+      "title": "Subexponential Algorithm for High Multiplicity Fair Division of Mixed Instances via Stereometry",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2608.19538",
+      "arxiv": "2608.19538",
+      "title": "A simple and practical $o(\\\\sqrt{n})$-time algorithm for shortest paths in power law graphs",
+      "license": "Apache-2.0",
+      "subjects": [
+        "cs.DS"
+      ],
+      "in_stronghold": false,
+      "extra_axioms": [],
+      "divergences": "",
+      "play_b_score": 20,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 0,
+      "false_hits": 3,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    },
+    {
+      "rel_dir": "arxiv/2602.08385",
+      "arxiv": "2602.08385",
+      "title": "Testing Backward-Flatness of Nonlinear Discrete-Time Systems",
+      "license": "Apache-2.0",
+      "subjects": [],
+      "in_stronghold": false,
+      "extra_axioms": [
+        "Dynamics.DiscreteTime.exists_state_forwardFlatRepresentation_of_algorithmSequence"
+      ],
+      "divergences": "See README.md#formalization-notes",
+      "play_b_score": 5,
+      "has_notes": true,
+      "has_refuted_section": true,
+      "has_refuted_word": true,
+      "erratum_hits": 0,
+      "ce_hits": 1,
+      "false_hits": 1,
+      "note_count": 0,
+      "note_headings": [],
+      "ce_decls": [],
+      "trivial_only": false
+    }
+  ]
+}

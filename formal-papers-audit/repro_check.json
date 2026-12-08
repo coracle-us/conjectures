@@ -1,0 +1,2129 @@
+{
+  "generated_at": "2026-12-07",
+  "i1_execution": {
+    "total_scripts": 33,
+    "play_b_count": 31,
+    "play_a_count": 2,
+    "passed_count": 33,
+    "failed_count": 0,
+    "results": [
+      {
+        "script": "play_b/verdicts/verify_2601.03330.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_03330",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.06150.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_06150",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.10753.py",
+        "returncode": 0,
+        "elapsed_sec": 0.02,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_10753",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.12383.py",
+        "returncode": 0,
+        "elapsed_sec": 0.018,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_12383",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.12383v1.py",
+        "returncode": 0,
+        "elapsed_sec": 0.365,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_12383V1",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.15323.py",
+        "returncode": 0,
+        "elapsed_sec": 0.022,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_15323",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.18450.py",
+        "returncode": 0,
+        "elapsed_sec": 0.022,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2601_18450",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.04867.py",
+        "returncode": 0,
+        "elapsed_sec": 0.032,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2602_04867",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.05953.py",
+        "returncode": 0,
+        "elapsed_sec": 0.021,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2602_05953",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.18305.py",
+        "returncode": 0,
+        "elapsed_sec": 0.017,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2602_18305",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.21429.py",
+        "returncode": 0,
+        "elapsed_sec": 0.018,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2602_21429",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2603.00210.py",
+        "returncode": 0,
+        "elapsed_sec": 0.017,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2603_00210",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2603.02031.py",
+        "returncode": 0,
+        "elapsed_sec": 0.032,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2603_02031",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.01507.py",
+        "returncode": 0,
+        "elapsed_sec": 2.917,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_01507 (CRT primes used for p=29: 52)",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06055.py",
+        "returncode": 0,
+        "elapsed_sec": 0.114,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_06055",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06657.py",
+        "returncode": 0,
+        "elapsed_sec": 0.02,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_06657",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06818.py",
+        "returncode": 0,
+        "elapsed_sec": 0.062,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_06818",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.13113.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_13113",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.25467.py",
+        "returncode": 0,
+        "elapsed_sec": 8.043,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2604_25467 (min E[||grad F||^2] >= 1)",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2605.13434.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2605_13434",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2605.19702.py",
+        "returncode": 0,
+        "elapsed_sec": 0.018,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2605_19702",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.11515.py",
+        "returncode": 0,
+        "elapsed_sec": 0.02,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2606_11515",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.16647.py",
+        "returncode": 0,
+        "elapsed_sec": 0.02,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2606_16647",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.29190.py",
+        "returncode": 0,
+        "elapsed_sec": 0.02,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2606_29190",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.08343.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2607_08343",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.23688.py",
+        "returncode": 0,
+        "elapsed_sec": 0.019,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2607_23688",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.25223.py",
+        "returncode": 0,
+        "elapsed_sec": 0.025,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2607_25223",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.01151.py",
+        "returncode": 0,
+        "elapsed_sec": 0.021,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2608_01151",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.08981.py",
+        "returncode": 0,
+        "elapsed_sec": 3.88,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2608_08981",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.19538.py",
+        "returncode": 0,
+        "elapsed_sec": 1.343,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2608_19538",
+        "stderr": ""
+      },
+      {
+        "script": "play_b/verdicts/verify_2609.14537.py",
+        "returncode": 0,
+        "elapsed_sec": 0.022,
+        "last_stdout_line": "ALL_CHECKS_PASSED_2609_14537",
+        "stderr": ""
+      },
+      {
+        "script": "play_a/oracle/test_fast_batch.py",
+        "returncode": 0,
+        "elapsed_sec": 2.843,
+        "last_stdout_line": "[A2-5] q-TSPP exact Z[X] identity verified for n=4 (deg=110, T_3(4)=66).",
+        "stderr": ""
+      },
+      {
+        "script": "play_a/oracle/test_remaining_batch.py",
+        "returncode": 0,
+        "elapsed_sec": 0.147,
+        "last_stdout_line": "ALL REMAINING EXACT DIFFERENTIAL TESTS PASSED (0 FAILURES).",
+        "stderr": ""
+      }
+    ]
+  },
+  "i1_ast_zero_float_audit": {
+    "total_scripts": 33,
+    "strictly_zero_float_count": 33,
+    "flagged_scripts": [],
+    "all_scripts": [
+      {
+        "script": "play_b/verdicts/verify_2601.03330.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.06150.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 34,
+            "name": "math.isqrt"
+          },
+          {
+            "line": 36,
+            "name": "math.isqrt"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 5,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.10753.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.12383.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.12383v1.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.15323.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2601.18450.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.04867.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 60,
+            "name": "math.comb"
+          },
+          {
+            "line": 128,
+            "name": "math.comb"
+          },
+          {
+            "line": 33,
+            "name": "math.comb"
+          },
+          {
+            "line": 34,
+            "name": "math.comb"
+          },
+          {
+            "line": 87,
+            "name": "math.comb"
+          },
+          {
+            "line": 97,
+            "name": "math.comb"
+          },
+          {
+            "line": 126,
+            "name": "math.comb"
+          },
+          {
+            "line": 81,
+            "name": "math.comb"
+          },
+          {
+            "line": 119,
+            "name": "math.comb"
+          },
+          {
+            "line": 126,
+            "name": "math.comb"
+          },
+          {
+            "line": 126,
+            "name": "math.comb"
+          },
+          {
+            "line": 179,
+            "name": "math.comb"
+          },
+          {
+            "line": 181,
+            "name": "math.comb"
+          },
+          {
+            "line": 183,
+            "name": "math.comb"
+          },
+          {
+            "line": 58,
+            "name": "math.comb"
+          },
+          {
+            "line": 58,
+            "name": "math.comb"
+          },
+          {
+            "line": 119,
+            "name": "math.comb"
+          },
+          {
+            "line": 119,
+            "name": "math.comb"
+          },
+          {
+            "line": 161,
+            "name": "math.comb"
+          },
+          {
+            "line": 180,
+            "name": "math.comb"
+          },
+          {
+            "line": 182,
+            "name": "math.comb"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 8,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.05953.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.18305.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2602.21429.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2603.00210.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2603.02031.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 175,
+            "name": "math.comb"
+          },
+          {
+            "line": 168,
+            "name": "math.comb"
+          },
+          {
+            "line": 172,
+            "name": "math.comb"
+          },
+          {
+            "line": 164,
+            "name": "math.comb"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 7,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.01507.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": [
+          {
+            "line": 5,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06055.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 92,
+            "name": "math.comb"
+          },
+          {
+            "line": 99,
+            "name": "math.comb"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 7,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06657.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.06818.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.13113.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2604.25467.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 20,
+            "name": "math.isqrt"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 5,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2605.13434.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2605.19702.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.11515.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.16647.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2606.29190.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.08343.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.23688.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2607.25223.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 27,
+            "name": "math.isqrt"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 5,
+            "module": "math"
+          }
+        ]
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.01151.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.08981.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2608.19538.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_b/verdicts/verify_2609.14537.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [],
+        "suspect_imports": []
+      },
+      {
+        "script": "play_a/oracle/test_fast_batch.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 6,
+            "name": "math.gcd"
+          },
+          {
+            "line": 6,
+            "name": "math.isqrt"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 6,
+            "module": "math",
+            "names": [
+              "gcd",
+              "isqrt"
+            ]
+          }
+        ]
+      },
+      {
+        "script": "play_a/oracle/test_remaining_batch.py",
+        "strictly_zero_float": true,
+        "float_literals": [],
+        "float_calls": [],
+        "float_math_calls": [],
+        "exact_math_calls": [
+          {
+            "line": 96,
+            "name": "math.isqrt"
+          },
+          {
+            "line": 706,
+            "name": "math.lcm"
+          },
+          {
+            "line": 167,
+            "name": "math.lcm"
+          },
+          {
+            "line": 174,
+            "name": "math.isqrt"
+          },
+          {
+            "line": 693,
+            "name": "math.gcd"
+          },
+          {
+            "line": 696,
+            "name": "math.prod"
+          },
+          {
+            "line": 676,
+            "name": "math.gcd"
+          },
+          {
+            "line": 605,
+            "name": "math.gcd"
+          },
+          {
+            "line": 605,
+            "name": "math.gcd"
+          },
+          {
+            "line": 605,
+            "name": "math.gcd"
+          },
+          {
+            "line": 610,
+            "name": "math.gcd"
+          },
+          {
+            "line": 663,
+            "name": "math.gcd"
+          },
+          {
+            "line": 564,
+            "name": "math.comb"
+          },
+          {
+            "line": 564,
+            "name": "math.comb"
+          },
+          {
+            "line": 571,
+            "name": "math.comb"
+          },
+          {
+            "line": 571,
+            "name": "math.comb"
+          },
+          {
+            "line": 614,
+            "name": "math.gcd"
+          }
+        ],
+        "suspect_imports": [
+          {
+            "line": 12,
+            "module": "math"
+          }
+        ]
+      }
+    ]
+  },
+  "i1_stats_and_markdown_diff": {
+    "play_b": {
+      "vs_formalized_version": {
+        "arm1": {
+          "n": 12,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 12,
+              "n": 12,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                75.75,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 11,
+              "n": 12,
+              "pct": 91.7,
+              "wilson_95_ci": [
+                64.61,
+                98.51
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 1,
+              "n": 12,
+              "pct": 8.3,
+              "wilson_95_ci": [
+                1.49,
+                35.39
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            }
+          }
+        },
+        "arm2": {
+          "n": 18,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 18,
+              "n": 18,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                82.41,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 16,
+              "n": 18,
+              "pct": 88.9,
+              "wilson_95_ci": [
+                67.2,
+                96.9
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 2,
+              "n": 18,
+              "pct": 11.1,
+              "wilson_95_ci": [
+                3.1,
+                32.8
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            }
+          }
+        },
+        "pooled": {
+          "n": 30,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 30,
+              "n": 30,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                88.65,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 27,
+              "n": 30,
+              "pct": 90.0,
+              "wilson_95_ci": [
+                74.38,
+                96.54
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 3,
+              "n": 30,
+              "pct": 10.0,
+              "wilson_95_ci": [
+                3.46,
+                25.62
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            }
+          }
+        },
+        "fisher_exact_p": {
+          "ANY_GENUINE": 1.0,
+          "GENUINE_MAIN_REFUTATION": 1.0,
+          "GENUINE_MINOR_ERRATUM": 1.0,
+          "AI_SEMANTIC_SHIFT": 1.0,
+          "AMBIGUOUS_SPEC": 1.0,
+          "PDF_ONLY": 1.0,
+          "WITHDRAWN": 1.0
+        }
+      },
+      "vs_live_arxiv": {
+        "arm1": {
+          "n": 12,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 10,
+              "n": 12,
+              "pct": 83.3,
+              "wilson_95_ci": [
+                55.2,
+                95.3
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 9,
+              "n": 12,
+              "pct": 75.0,
+              "wilson_95_ci": [
+                46.77,
+                91.11
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 1,
+              "n": 12,
+              "pct": 8.3,
+              "wilson_95_ci": [
+                1.49,
+                35.39
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 1,
+              "n": 12,
+              "pct": 8.3,
+              "wilson_95_ci": [
+                1.49,
+                35.39
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 12,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                24.25
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 1,
+              "n": 12,
+              "pct": 8.3,
+              "wilson_95_ci": [
+                1.49,
+                35.39
+              ]
+            }
+          }
+        },
+        "arm2": {
+          "n": 18,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 18,
+              "n": 18,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                82.41,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 16,
+              "n": 18,
+              "pct": 88.9,
+              "wilson_95_ci": [
+                67.2,
+                96.9
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 2,
+              "n": 18,
+              "pct": 11.1,
+              "wilson_95_ci": [
+                3.1,
+                32.8
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 18,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                17.59
+              ]
+            }
+          }
+        },
+        "pooled": {
+          "n": 30,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 28,
+              "n": 30,
+              "pct": 93.3,
+              "wilson_95_ci": [
+                78.68,
+                98.15
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 25,
+              "n": 30,
+              "pct": 83.3,
+              "wilson_95_ci": [
+                66.44,
+                92.66
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 3,
+              "n": 30,
+              "pct": 10.0,
+              "wilson_95_ci": [
+                3.46,
+                25.62
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 1,
+              "n": 30,
+              "pct": 3.3,
+              "wilson_95_ci": [
+                0.59,
+                16.67
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 30,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                11.35
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 1,
+              "n": 30,
+              "pct": 3.3,
+              "wilson_95_ci": [
+                0.59,
+                16.67
+              ]
+            }
+          }
+        },
+        "fisher_exact_p": {
+          "ANY_GENUINE": 0.1517,
+          "GENUINE_MAIN_REFUTATION": 0.3644,
+          "GENUINE_MINOR_ERRATUM": 1.0,
+          "AI_SEMANTIC_SHIFT": 0.4,
+          "AMBIGUOUS_SPEC": 1.0,
+          "PDF_ONLY": 1.0,
+          "WITHDRAWN": 0.4
+        }
+      },
+      "arm2_ce_breakdown": {
+        "ce_hits_0": {
+          "n": 5,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 5,
+              "n": 5,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                56.55,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 4,
+              "n": 5,
+              "pct": 80.0,
+              "wilson_95_ci": [
+                37.55,
+                96.38
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 1,
+              "n": 5,
+              "pct": 20.0,
+              "wilson_95_ci": [
+                3.62,
+                62.45
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 5,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                43.45
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 5,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                43.45
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 5,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                43.45
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 5,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                43.45
+              ]
+            }
+          }
+        },
+        "ce_hits_gt_0": {
+          "n": 13,
+          "metrics": {
+            "ANY_GENUINE": {
+              "count": 13,
+              "n": 13,
+              "pct": 100.0,
+              "wilson_95_ci": [
+                77.19,
+                100.0
+              ]
+            },
+            "GENUINE_MAIN_REFUTATION": {
+              "count": 12,
+              "n": 13,
+              "pct": 92.3,
+              "wilson_95_ci": [
+                66.69,
+                98.63
+              ]
+            },
+            "GENUINE_MINOR_ERRATUM": {
+              "count": 1,
+              "n": 13,
+              "pct": 7.7,
+              "wilson_95_ci": [
+                1.37,
+                33.31
+              ]
+            },
+            "AI_SEMANTIC_SHIFT": {
+              "count": 0,
+              "n": 13,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                22.81
+              ]
+            },
+            "AMBIGUOUS_SPEC": {
+              "count": 0,
+              "n": 13,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                22.81
+              ]
+            },
+            "PDF_ONLY": {
+              "count": 0,
+              "n": 13,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                22.81
+              ]
+            },
+            "WITHDRAWN": {
+              "count": 0,
+              "n": 13,
+              "pct": 0.0,
+              "wilson_95_ci": [
+                0.0,
+                22.81
+              ]
+            }
+          }
+        },
+        "fisher_main_p": 0.4902
+      },
+      "arm2_primary_subject_breakdown": {
+        "cs.LO": {
+          "n": 1,
+          "main": 1,
+          "minor": 0
+        },
+        "math.GM": {
+          "n": 3,
+          "main": 3,
+          "minor": 0
+        },
+        "math.FA": {
+          "n": 1,
+          "main": 0,
+          "minor": 1
+        },
+        "math.CO": {
+          "n": 1,
+          "main": 0,
+          "minor": 1
+        },
+        "cs.DS": {
+          "n": 2,
+          "main": 2,
+          "minor": 0
+        },
+        "cs.IT": {
+          "n": 4,
+          "main": 4,
+          "minor": 0
+        },
+        "_unlisted": {
+          "n": 3,
+          "main": 3,
+          "minor": 0
+        },
+        "math-ph": {
+          "n": 1,
+          "main": 1,
+          "minor": 0
+        },
+        "gr-qc": {
+          "n": 1,
+          "main": 1,
+          "minor": 0
+        },
+        "cs.DC": {
+          "n": 1,
+          "main": 1,
+          "minor": 0
+        }
+      },
+      "per_paper_arm1": {
+        "2607.25223": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2609.14537": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.01507": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2601.12383": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "AI_SEMANTIC_SHIFT"
+        },
+        "2606.16647": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2603.00210": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "WITHDRAWN"
+        },
+        "2605.19702": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.25467": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2605.13434": {
+          "vs_formalized_version": "GENUINE_MINOR_ERRATUM",
+          "vs_live_arxiv": "GENUINE_MINOR_ERRATUM"
+        },
+        "2601.18450": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2602.18305": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2602.21429": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        }
+      },
+      "per_paper_arm2": {
+        "2601.03330": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2601.06150": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2601.10753": {
+          "vs_formalized_version": "GENUINE_MINOR_ERRATUM",
+          "vs_live_arxiv": "GENUINE_MINOR_ERRATUM"
+        },
+        "2601.15323": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2602.04867": {
+          "vs_formalized_version": "GENUINE_MINOR_ERRATUM",
+          "vs_live_arxiv": "GENUINE_MINOR_ERRATUM"
+        },
+        "2602.05953": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2603.02031": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.06055": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.06657": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.06818": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2604.13113": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2606.11515": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2606.29190": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2607.08343": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2607.23688": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2608.01151": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2608.08981": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        },
+        "2608.19538": {
+          "vs_formalized_version": "GENUINE_MAIN_REFUTATION",
+          "vs_live_arxiv": "GENUINE_MAIN_REFUTATION"
+        }
+      },
+      "markdown_diffs": []
+    },
+    "play_a": {
+      "paperlib_checked_out_areas": [
+        "Combinatorics",
+        "LinearAlgebra",
+        "NumberTheory",
+        "GroupTheory",
+        "Computability"
+      ],
+      "files_with_megatheorem": 159,
+      "files_with_sanity_checks": 152,
+      "files_without_sanity_checks": 7,
+      "unchecked_files_list": [
+        "Combinatorics/Polytope/ContainersGTheoremCore/MomentCurve.lean",
+        "NumberTheory/CarmichaelNumber/ExceptionalModuliPillar.lean",
+        "NumberTheory/LSeries/GeneralizedRiemannHypothesis.lean",
+        "NumberTheory/QuadraticForm/MeanSquare/MullerPillar.lean",
+        "NumberTheory/RiemannZeta/ZetaDerivativeMoments/MilinovichNgPillar.lean",
+        "NumberTheory/SteinhausMultiplicative/AsymptoticPillars.lean",
+        "Computability/Complexity/GraphIsomorphismPillar.lean"
+      ],
+      "target_count": 15,
+      "markdown_row_ids_match": true,
+      "forbidden_token_hits_in_15_files": [
+        {
+          "file": "PaperLib/NumberTheory/LSeries/GeneralizedRiemannHypothesis.lean",
+          "line": 42,
+          "text": "classical `RH` axiom."
+        }
+      ],
+      "markdown_diffs": []
+    },
+    "arm1_version_parity_summary": {
+      "total": 12,
+      "drift_count": 2,
+      "drift_ids": [
+        "2601.12383",
+        "2603.00210"
+      ]
+    }
+  },
+  "i2_preregistration_check": {
+    "arm1_count": 12,
+    "arm1_matches_stronghold_top12": true,
+    "arm2_pool_size": 97,
+    "arm2_count": 18,
+    "arm2_seed_20261207_exact_match": true,
+    "zero_arm_overlap": true,
+    "missing_play_b_artifacts": [],
+    "play_a_count": 15,
+    "missing_play_a_files": []
+  },
+  "i2_blind_firewall_lint": {
+    "specs_scanned": 31,
+    "specs_hits_count": 0,
+    "specs_hits": [],
+    "lean_scanned": 30,
+    "lean_hits_count": 8,
+    "lean_hits": [
+      {
+        "file": "play_b/lean/2603.00210.md",
+        "line": 38,
+        "token": ".tex",
+        "snippet": "All four refutations appear in `LogicalFoundations.lean:673-787`, targeting over-claimed Appendix A theorems (`main.tex:1795-1888`):"
+      },
+      {
+        "file": "play_b/lean/2604.06657.md",
+        "line": 180,
+        "token": ".tex",
+        "snippet": "4. **Refutation of Theorem 2 (`bare_jrnl.tex:1006`, Eq. (16)) \u2014 numeric witness & general probability space violation** (`Theorem2Disproof.lean:99-100, 126-128`):"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 67,
+        "token": ".tex",
+        "snippet": "1. **Disproof of `\\label{theoremfuzzzy001}` (`\\eqref{eqq1theoremfuzzzy001}`, `Abdullah.tex:434-439`)** (`Bounds.lean:346-355, 368-377`):"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 92,
+        "token": ".tex",
+        "snippet": "2. **Disproof of intermediate `\\eqref{eqq2theoremfuzzzy001}` (`Abdullah.tex:443`)** (`Bounds.lean:440-447`):"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 103,
+        "token": ".tex",
+        "snippet": "3. **Strict inequality refuting equality claim in `\\eqref{eqq1conjecturefuzzy}` for fuzzy stars (`Abdullah.tex:374, 393`)** (`Bounds.lean:227-230`):"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 110,
+        "token": ".tex",
+        "snippet": "4. **Refutation of `\\label{fuzzycorollary01}` (`\\eqref{eqq1fuzzycorollary01}`, `Abdullah.tex:514-520`) \u2014 without `\u03bd \u2261 1` (inequality false) and with all standing hypotheses (equali"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 147,
+        "token": ".tex",
+        "snippet": "- `fuzzySigmaIndex_disjointUnion_regular_discrepancy` (`Operations.lean:195-202`): refutes `Abdullah.tex:219` (`fuzzySigmaIndex (\u0393\u2081.disjointUnion \u0393\u2082) = 1 / 16 > 0` for two fuzzy-re"
+      },
+      {
+        "file": "play_b/lean/2604.13113.md",
+        "line": 149,
+        "token": ".tex",
+        "snippet": "- `tensorProduct_factor_discrepancy` (`Operations.lean:586-591`): refutes unqualified tensor-product degree factorization at `Abdullah.tex:240`."
+      }
+    ]
+  },
+  "task3_arm1_version_history": {
+    "checked_at": "2026-12-07",
+    "total_arm1": 12,
+    "drift_count": 2,
+    "papers": [
+      {
+        "arxiv_id": "2601.12383",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-01-18",
+        "yaml_updated_date": null,
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Sun, 18 Jan 2026 12:40:18 UTC (95 KB)"
+          },
+          {
+            "version": "v2",
+            "info": "Mon, 30 Nov 2026 16:55:41 UTC (118 KB)"
+          }
+        ],
+        "live_latest_version": "v2",
+        "withdrawn_on_live": false,
+        "version_drift_detected": true
+      },
+      {
+        "arxiv_id": "2601.18450",
+        "formalized_version": "v1",
+        "yaml_submitted_date": null,
+        "yaml_updated_date": null,
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Mon, 26 Jan 2026 12:57:13 UTC (11 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2602.18305",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-02-20",
+        "yaml_updated_date": "2026-02-23",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Fri, 20 Feb 2026 16:01:19 UTC (1,379 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2602.21429",
+        "formalized_version": "v3",
+        "yaml_submitted_date": "2026-07-31",
+        "yaml_updated_date": "2026-11-17",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Tue, 24 Feb 2026 23:06:58 UTC (6,648 KB)"
+          },
+          {
+            "version": "v2",
+            "info": "Fri, 27 Feb 2026 02:38:04 UTC (6,662 KB)"
+          },
+          {
+            "version": "v3",
+            "info": "Fri, 31 Jul 2026 20:00:39 UTC (11,359 KB)"
+          }
+        ],
+        "live_latest_version": "v3",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2603.00210",
+        "formalized_version": "v1",
+        "yaml_submitted_date": null,
+        "yaml_updated_date": null,
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Fri, 27 Feb 2026 13:08:15 UTC (37 KB)"
+          },
+          {
+            "version": "v2",
+            "info": "Wed, 16 Sep 2026 08:21:28 UTC (1 KB)"
+          }
+        ],
+        "live_latest_version": "v2",
+        "withdrawn_on_live": true,
+        "version_drift_detected": true
+      },
+      {
+        "arxiv_id": "2604.01507",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-04-02",
+        "yaml_updated_date": "2026-04-03",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Thu, 2 Apr 2026 00:40:31 UTC (10 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2604.25467",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-04-28",
+        "yaml_updated_date": "2026-04-29",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Tue, 28 Apr 2026 10:12:57 UTC (1,040 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2605.13434",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-05-13",
+        "yaml_updated_date": "2026-05-14",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Wed, 13 May 2026 12:27:22 UTC (1,045 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2605.19702",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-05-19",
+        "yaml_updated_date": "2026-05-20",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Tue, 19 May 2026 11:38:21 UTC (20 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2606.16647",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-06-15",
+        "yaml_updated_date": null,
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Mon, 15 Jun 2026 12:37:06 UTC (7 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2607.25223",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-07-28",
+        "yaml_updated_date": null,
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Tue, 28 Jul 2026 02:55:48 UTC (1,115 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      },
+      {
+        "arxiv_id": "2609.14537",
+        "formalized_version": "v1",
+        "yaml_submitted_date": "2026-09-13",
+        "yaml_updated_date": "2026-09-15",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Sun, 13 Sep 2026 14:21:02 UTC (17 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "withdrawn_on_live": false,
+        "version_drift_detected": false
+      }
+    ]
+  },
+  "task4_lean_v4_36_0_feasibility": {
+    "checked_at": "2026-12-07",
+    "required_toolchain": "leanprover/lean4:v4.36.0",
+    "local_elan_toolchains": [
+      "leanprover/lean4:v4.15.0",
+      "leanprover/lean4:v4.27.0",
+      "leanprover/lean4:v4.33.1"
+    ],
+    "v4_36_0_installed_locally": false,
+    "local_disk_avail": "2.6Ti",
+    "sample_2026_packages_checked": [
+      "arxiv/2601.18450",
+      "arxiv/2604.01507",
+      "arxiv/2606.16647"
+    ],
+    "package_dependency_shape": {
+      "requires": "PaperLib (git = https://github.com/google-deepmind/formal-papers.git, rev = v4.36.0)",
+      "transitive_layers": [
+        "mathlib4 (v4.36.0)",
+        "TauCeti (v4.36.0)",
+        "cslib (v4.36.0)",
+        "cslib-frontier (release-v4.36.0)",
+        "PaperLib (84,018 source paths in HEAD tree)"
+      ],
+      "enableArtifactCache": true,
+      "restoreAllArtifacts": true,
+      "warningAsError": true,
+      "warn_sorry": true
+    },
+    "formal_papers_v4_36_0_tag_sha": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
+    "formal_papers_head_sha": "d081ab71d92aad862e8210b75907fd7dde874dd7",
+    "http_head_probes": {
+      "gcs_v4_36_0_revisions_jsonl": {
+        "url": "https://storage.googleapis.com/formal-papers-cache/revisions/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/73c76b4ba5589d4214cc55baeacc7d3984d29c86.jsonl",
+        "http_status": 200,
+        "content_type": "application/vnd.reservoir.outputs+json-lines"
+      },
+      "gcs_v4_36_0_modules_jsonl_gz": {
+        "url": "https://storage.googleapis.com/formal-papers-cache/modules/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/73c76b4ba5589d4214cc55baeacc7d3984d29c86.jsonl.gz",
+        "http_status": 200,
+        "content_type": "application/gzip",
+        "last_modified": "Sat, 05 Dec 2026 13:29:25 GMT"
+      },
+      "gcs_head_revisions_jsonl": {
+        "url": "https://storage.googleapis.com/formal-papers-cache/revisions/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/d081ab71d92aad862e8210b75907fd7dde874dd7.jsonl",
+        "http_status": 403
+      }
+    },
+    "requires_compiling_mathlib_from_scratch": false,
+    "recommendation": "FEASIBLE_SPOT_CHECK: Prebuilt GCS caches for PaperLib@v4.36.0 (73c76b4ba5589d4214cc55baeacc7d3984d29c86) are publicly live (HTTP 200), alongside Mathlib and TauCeti caches via `lake exe cache get`. A 2-3 paper kernel spot-check (e.g., 2601.18450, 2604.01507, 2606.16647 via sparse-checkout + `lake exe cache get` + `lake build` + `lake exe axioms --root Papers`) does NOT require building Mathlib/PaperLib from scratch, though it requires installing the `leanprover/lean4:v4.36.0` toolchain and downloading multi-GB prebuilt `.olean` caches. Recommend either (A) running a 2-3 paper kernel spot-check outside the sandbox in an isolated temp clone, or (B) keeping zero-download static-hygiene scoping if you want zero external toolchain/cache mutation."
+  },
+  "task5_m4_version_provenance_reconciliation": {
+    "checked_at": "2026-12-07",
+    "papers": [
+      {
+        "arxiv_id": "2602.04867",
+        "yaml_arxiv_field": "2602.04867v2",
+        "yaml_arxiv_version": null,
+        "yaml_submitted_date": "2026-02-04",
+        "yaml_updated_date": "2026-02-05",
+        "yaml_url": "https://arxiv.org/abs/2602.04867v2",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Wed, 4 Feb 2026 18:53:09 UTC (9 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "reconciled_formalized_version": "v1",
+        "reconciled_live_version": "v1",
+        "note": "YAML lists id/url/arxiv=2602.04867v2 and submitted=2026-02-04, updated=2026-02-05, whereas arXiv live only has [v1] (Wed, 4 Feb 2026); the unpacked live v1 main.tex matches the Lean formalization."
+      },
+      {
+        "arxiv_id": "2607.08343",
+        "yaml_arxiv_field": "2607.08343",
+        "yaml_arxiv_version": "v1",
+        "yaml_submitted_date": "2026-07-13",
+        "yaml_updated_date": "2026-07-14",
+        "yaml_url": "https://arxiv.org/abs/2607.08343",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Thu, 9 Jul 2026 10:36:40 UTC (19 KB)"
+          },
+          {
+            "version": "v2",
+            "info": "Mon, 13 Jul 2026 11:02:21 UTC (19 KB)"
+          }
+        ],
+        "live_latest_version": "v2",
+        "reconciled_formalized_version": "v1",
+        "reconciled_live_version": "v2",
+        "note": "YAML lists arxiv_version=v1 (submitted 2026-07-13, updated 2026-07-14); arXiv live has v1 (Thu, 9 Jul 2026) and v2 (Mon, 13 Jul 2026). Full v1-vs-v2 TeX diff has 14 lines (only 2 prose Coley-Landry -> teleparallel invariant tweaks, 0 equation changes)."
+      },
+      {
+        "arxiv_id": "2608.19538",
+        "yaml_arxiv_field": "2608.19538",
+        "yaml_arxiv_version": null,
+        "yaml_submitted_date": null,
+        "yaml_updated_date": null,
+        "yaml_url": "https://arxiv.org/abs/2608.19538",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Thu, 20 Aug 2026 01:18:46 UTC (92 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "reconciled_formalized_version": "v1",
+        "reconciled_live_version": "v1",
+        "note": "YAML omits arxiv_version/submitted_date/updated_date; arXiv live only has [v1]."
+      },
+      {
+        "arxiv_id": "2602.05953",
+        "yaml_arxiv_field": "2602.05953",
+        "yaml_arxiv_version": null,
+        "yaml_submitted_date": null,
+        "yaml_updated_date": null,
+        "yaml_url": "https://arxiv.org/abs/2602.05953",
+        "live_versions": [
+          {
+            "version": "v1",
+            "info": "Thu, 5 Feb 2026 18:09:02 UTC (238 KB)"
+          }
+        ],
+        "live_latest_version": "v1",
+        "reconciled_formalized_version": "v1",
+        "reconciled_live_version": "v1",
+        "note": "YAML omits arxiv_version/submitted_date/updated_date; arXiv live only has [v1]."
+      }
+    ]
+  },
+  "task6_lean_v4_36_0_kernel_spotcheck": {
+    "checked_at": "2026-12-07",
+    "formal_papers_2026_sha": "8cd73ceae7ea5b64c09aafdc37ce69971b5175cc",
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "allowed_standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "papers": {
+      "2601.18450": {
+        "build_exit_code": 0,
+        "build_wall_seconds": 13.8,
+        "build_jobs": "3024",
+        "lake_exe_axioms_rc": 0,
+        "lake_exe_axioms_wall_seconds": 11.01,
+        "lake_exe_axioms_stdout": "duplicate-declarations: checked 3 local modules and 3158 dependency modules; no duplicate declarations.\naxioms: audited 254 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+        "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2601.18450/.lake/packages/PaperLib",
+        "print_axioms_rc": 0,
+        "print_axioms_stdout": "'Papers.arxiv_2601_18450.counterexample_theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_18450.counterexample_theorem_2_all_col_perms' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_18450.theorem_2_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_18450.counterexample_theorem_2_no_zero_row' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_18450.theorem_2_no_line0_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2601.18450/.lake/packages/PaperLib",
+        "theorem_axioms": {
+          "Papers.arxiv_2601_18450.counterexample_theorem_2": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2601_18450.counterexample_theorem_2_all_col_perms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2601_18450.theorem_2_false": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2601_18450.counterexample_theorem_2_no_zero_row": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2601_18450.theorem_2_no_line0_false": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "all_checked_theorems_standard_only": true
+      },
+      "2603.00210": {
+        "build_exit_code": 0,
+        "build_wall_seconds": 145.08,
+        "build_jobs": "7397",
+        "lake_exe_axioms_rc": 0,
+        "lake_exe_axioms_wall_seconds": 17.18,
+        "lake_exe_axioms_stdout": "duplicate-declarations: checked 8 local modules and 5952 dependency modules; no duplicate declarations.\naxioms: audited 1146 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+        "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2603.00210/.lake/packages/PaperLib",
+        "print_axioms_rc": 0,
+        "print_axioms_stdout": "'Papers.arxiv_2603_00210.refuted_thm_undef_opt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2603_00210.refuted_thm_incomplete_opt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2603_00210.refuted_thm_incomplete_corr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2603_00210.refuted_thm_perfect_undec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2603.00210/.lake/packages/PaperLib",
+        "theorem_axioms": {
+          "Papers.arxiv_2603_00210.refuted_thm_undef_opt": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2603_00210.refuted_thm_incomplete_opt": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2603_00210.refuted_thm_incomplete_corr": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2603_00210.refuted_thm_perfect_undec": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "all_checked_theorems_standard_only": true
+      },
+      "2608.19538": {
+        "build_exit_code": 0,
+        "build_wall_seconds": 37.02,
+        "build_jobs": "6286",
+        "lake_exe_axioms_rc": 0,
+        "lake_exe_axioms_wall_seconds": 15.3,
+        "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 4849 dependency modules; no duplicate declarations.\naxioms: audited 804 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+        "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2608.19538/.lake/packages/PaperLib",
+        "print_axioms_rc": 0,
+        "print_axioms_stdout": "'Papers.arxiv_2608_19538.theo_preproc_disproof_disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_19538.theo_main_disproof_disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_19538.theo_main_disproof_runtime_connected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2608_19538.theo_main_disproof_expected_runtime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_19538.theo_main_disproof_core_oracle_runtime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2608_19538.theo_preproc_disproof_pruning_runtime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-kernel-spotcheck/arxiv/2608.19538/.lake/packages/PaperLib",
+        "theorem_axioms": {
+          "Papers.arxiv_2608_19538.theo_preproc_disproof_disconnected": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2608_19538.theo_main_disproof_disconnected": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2608_19538.theo_main_disproof_runtime_connected": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2608_19538.theo_main_disproof_expected_runtime": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2608_19538.theo_main_disproof_core_oracle_runtime": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Papers.arxiv_2608_19538.theo_preproc_disproof_pruning_runtime": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "all_checked_theorems_standard_only": true
+      }
+    },
+    "all_3_passed": true
+  }
+}

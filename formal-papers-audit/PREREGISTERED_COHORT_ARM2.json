@@ -1,0 +1,236 @@
+{
+  "preregistered_at": "2026-12-07T10:58:00-05:00",
+  "seed": 20261207,
+  "pool_size": 97,
+  "version_drift_check": "2601.12383v1",
+  "shard_a": [
+    "2601.03330",
+    "2601.06150",
+    "2601.10753",
+    "2601.15323",
+    "2602.04867",
+    "2602.05953",
+    "2603.02031",
+    "2604.06055",
+    "2604.06657"
+  ],
+  "shard_b": [
+    "2604.06818",
+    "2604.13113",
+    "2606.11515",
+    "2606.29190",
+    "2607.08343",
+    "2607.23688",
+    "2608.01151",
+    "2608.08981",
+    "2608.19538"
+  ],
+  "papers": [
+    {
+      "arxiv_id": "2601.03330",
+      "title": "Chronology as a Consistency Invariant in Composable Information Systems",
+      "subjects": [
+        "cs.LO"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2601.03330",
+      "ce_hits": 1,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2601.06150",
+      "title": "Analysis of the Density of Words under Morphism $\\\\{a,b\\\\}$",
+      "subjects": [
+        "math.GM"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2601.06150",
+      "ce_hits": 2,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2601.10753",
+      "title": "Fredholm Theory on Twisted Hilbert Scales: A Frame-Theoretic Approach to Half-Integer Fourier Modes",
+      "subjects": [
+        "math.FA",
+        "math-ph",
+        "math.MP",
+        "math.SP"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2601.10753",
+      "ce_hits": 2,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2601.15323",
+      "title": "A new iterative three-point method for solving systems of nonlinear equations",
+      "subjects": [
+        "math.GM"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2601.15323",
+      "ce_hits": 2,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2602.04867",
+      "title": "A 910-block explicit construction guaranteeing a triple intersection with every $6$-subset of $[60]$",
+      "subjects": [
+        "math.CO"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2602.04867",
+      "ce_hits": 0,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2602.05953",
+      "title": "Competitive Analysis of Online Facility Assignment Algorithms on Discrete Grid Graphs: Performance Bounds and Remediation Strategies",
+      "subjects": [
+        "cs.DS"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2602.05953",
+      "ce_hits": 0,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2603.02031",
+      "title": "Characterization of Blind Code Rate Recovery in Linear Block Codes",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2603.02031",
+      "ce_hits": 0,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2604.06055",
+      "title": "Singular Relative Entropy Coding with Bits-Back Rejection Sampling",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2604.06055",
+      "ce_hits": 1,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2604.06657",
+      "title": "Network-Wide PAoI Guarantee in CF-mMIMO Networks with S&C Coexistence: A Unified Framework for Spatial Partitioning Toward xURLLC",
+      "subjects": [
+        "cs.IT",
+        "cs.SY",
+        "eess.SY",
+        "math.IT"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2604.06657",
+      "ce_hits": 0,
+      "shard": "A"
+    },
+    {
+      "arxiv_id": "2604.06818",
+      "title": "Bounds for (strong) Roman k-dominations",
+      "subjects": [],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2604.06818",
+      "ce_hits": 2,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2604.13113",
+      "title": "Degree Variance and the Fuzzy Sigma Index in Fuzzy Graphs",
+      "subjects": [
+        "math.GM"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2604.13113",
+      "ce_hits": 4,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2606.11515",
+      "title": "Exponential Adaptive Smoothing and Importance Sampling for Optimization of the Conditional Value-at-Risk",
+      "subjects": [],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2606.11515",
+      "ce_hits": 2,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2606.29190",
+      "title": "Geometry of BPS Attractor, Hessian, and Spectral Flows",
+      "subjects": [
+        "math-ph",
+        "hep-th",
+        "math.MP"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2606.29190",
+      "ce_hits": 1,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2607.08343",
+      "title": "Chaplygin and Polytropic Kantowski--Sachs Solutions in Teleparallel $F(T)$ Gravity",
+      "subjects": [
+        "gr-qc",
+        "hep-th",
+        "math-ph",
+        "math.MP"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2607.08343",
+      "ce_hits": 4,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2607.23688",
+      "title": "Optimality of Bang-Bang Switching for Breaking the Chu Limit via Time-Modulated Matching",
+      "subjects": [
+        "cs.IT",
+        "math.IT"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2607.23688",
+      "ce_hits": 4,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2608.01151",
+      "title": "Learning-Based Stochastic Optimal Control with Infinite-Horizon Probabilistic Constraints",
+      "subjects": [],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2608.01151",
+      "ce_hits": 4,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2608.08981",
+      "title": "Universal Rendezvous of Anonymous Agents with Footprints",
+      "subjects": [
+        "cs.DC"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2608.08981",
+      "ce_hits": 4,
+      "shard": "B"
+    },
+    {
+      "arxiv_id": "2608.19538",
+      "title": "A simple and practical $o(\\\\sqrt{n})$-time algorithm for shortest paths in power law graphs",
+      "subjects": [
+        "cs.DS"
+      ],
+      "license": "Apache-2.0",
+      "rel_dir": "arxiv/2608.19538",
+      "ce_hits": 0,
+      "shard": "B"
+    }
+  ]
+}

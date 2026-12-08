@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-07",
+  "papers": [
+    {
+      "arxiv_id": "2602.04867",
+      "yaml_arxiv_field": "2602.04867v2",
+      "yaml_arxiv_version": null,
+      "yaml_submitted_date": "2026-02-04",
+      "yaml_updated_date": "2026-02-05",
+      "yaml_url": "https://arxiv.org/abs/2602.04867v2",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Wed, 4 Feb 2026 18:53:09 UTC (9 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "reconciled_formalized_version": "v1",
+      "reconciled_live_version": "v1",
+      "note": "YAML lists id/url/arxiv=2602.04867v2 and submitted=2026-02-04, updated=2026-02-05, whereas arXiv live only has [v1] (Wed, 4 Feb 2026); the unpacked live v1 main.tex matches the Lean formalization."
+    },
+    {
+      "arxiv_id": "2607.08343",
+      "yaml_arxiv_field": "2607.08343",
+      "yaml_arxiv_version": "v1",
+      "yaml_submitted_date": "2026-07-13",
+      "yaml_updated_date": "2026-07-14",
+      "yaml_url": "https://arxiv.org/abs/2607.08343",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Thu, 9 Jul 2026 10:36:40 UTC (19 KB)"
+        },
+        {
+          "version": "v2",
+          "info": "Mon, 13 Jul 2026 11:02:21 UTC (19 KB)"
+        }
+      ],
+      "live_latest_version": "v2",
+      "reconciled_formalized_version": "v1",
+      "reconciled_live_version": "v2",
+      "note": "YAML lists arxiv_version=v1 (submitted 2026-07-13, updated 2026-07-14); arXiv live has v1 (Thu, 9 Jul 2026) and v2 (Mon, 13 Jul 2026). Full v1-vs-v2 TeX diff has 14 lines (only 2 prose Coley-Landry -> teleparallel invariant tweaks, 0 equation changes)."
+    },
+    {
+      "arxiv_id": "2608.19538",
+      "yaml_arxiv_field": "2608.19538",
+      "yaml_arxiv_version": null,
+      "yaml_submitted_date": null,
+      "yaml_updated_date": null,
+      "yaml_url": "https://arxiv.org/abs/2608.19538",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Thu, 20 Aug 2026 01:18:46 UTC (92 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "reconciled_formalized_version": "v1",
+      "reconciled_live_version": "v1",
+      "note": "YAML omits arxiv_version/submitted_date/updated_date; arXiv live only has [v1]."
+    },
+    {
+      "arxiv_id": "2602.05953",
+      "yaml_arxiv_field": "2602.05953",
+      "yaml_arxiv_version": null,
+      "yaml_submitted_date": null,
+      "yaml_updated_date": null,
+      "yaml_url": "https://arxiv.org/abs/2602.05953",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Thu, 5 Feb 2026 18:09:02 UTC (238 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "reconciled_formalized_version": "v1",
+      "reconciled_live_version": "v1",
+      "note": "YAML omits arxiv_version/submitted_date/updated_date; arXiv live only has [v1]."
+    }
+  ]
+}

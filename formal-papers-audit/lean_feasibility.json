@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-07",
+  "required_toolchain": "leanprover/lean4:v4.36.0",
+  "local_elan_toolchains": [
+    "leanprover/lean4:v4.15.0",
+    "leanprover/lean4:v4.27.0",
+    "leanprover/lean4:v4.33.1"
+  ],
+  "v4_36_0_installed_locally": false,
+  "local_disk_avail": "2.6Ti",
+  "sample_2026_packages_checked": [
+    "arxiv/2601.18450",
+    "arxiv/2604.01507",
+    "arxiv/2606.16647"
+  ],
+  "package_dependency_shape": {
+    "requires": "PaperLib (git = https://github.com/google-deepmind/formal-papers.git, rev = v4.36.0)",
+    "transitive_layers": [
+      "mathlib4 (v4.36.0)",
+      "TauCeti (v4.36.0)",
+      "cslib (v4.36.0)",
+      "cslib-frontier (release-v4.36.0)",
+      "PaperLib (84,018 source paths in HEAD tree)"
+    ],
+    "enableArtifactCache": true,
+    "restoreAllArtifacts": true,
+    "warningAsError": true,
+    "warn_sorry": true
+  },
+  "formal_papers_v4_36_0_tag_sha": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
+  "formal_papers_head_sha": "d081ab71d92aad862e8210b75907fd7dde874dd7",
+  "http_head_probes": {
+    "gcs_v4_36_0_revisions_jsonl": {
+      "url": "https://storage.googleapis.com/formal-papers-cache/revisions/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/73c76b4ba5589d4214cc55baeacc7d3984d29c86.jsonl",
+      "http_status": 200,
+      "content_type": "application/vnd.reservoir.outputs+json-lines"
+    },
+    "gcs_v4_36_0_modules_jsonl_gz": {
+      "url": "https://storage.googleapis.com/formal-papers-cache/modules/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/73c76b4ba5589d4214cc55baeacc7d3984d29c86.jsonl.gz",
+      "http_status": 200,
+      "content_type": "application/gzip",
+      "last_modified": "Sat, 05 Dec 2026 13:29:25 GMT"
+    },
+    "gcs_head_revisions_jsonl": {
+      "url": "https://storage.googleapis.com/formal-papers-cache/revisions/google-deepmind/formal-papers/tc/leanprover--lean4---v4.36.0/d081ab71d92aad862e8210b75907fd7dde874dd7.jsonl",
+      "http_status": 403
+    }
+  },
+  "requires_compiling_mathlib_from_scratch": false,
+  "recommendation": "FEASIBLE_SPOT_CHECK: Prebuilt GCS caches for PaperLib@v4.36.0 (73c76b4ba5589d4214cc55baeacc7d3984d29c86) are publicly live (HTTP 200), alongside Mathlib and TauCeti caches via `lake exe cache get`. A 2-3 paper kernel spot-check (e.g., 2601.18450, 2604.01507, 2606.16647 via sparse-checkout + `lake exe cache get` + `lake build` + `lake exe axioms --root Papers`) does NOT require building Mathlib/PaperLib from scratch, though it requires installing the `leanprover/lean4:v4.36.0` toolchain and downloading multi-GB prebuilt `.olean` caches. Recommend either (A) running a 2-3 paper kernel spot-check outside the sandbox in an isolated temp clone, or (B) keeping zero-download static-hygiene scoping if you want zero external toolchain/cache mutation."
+}

@@ -1,0 +1,203 @@
+{
+  "checked_at": "2026-12-07",
+  "total_arm1": 12,
+  "drift_count": 2,
+  "papers": [
+    {
+      "arxiv_id": "2601.12383",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-01-18",
+      "yaml_updated_date": null,
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Sun, 18 Jan 2026 12:40:18 UTC (95 KB)"
+        },
+        {
+          "version": "v2",
+          "info": "Mon, 30 Nov 2026 16:55:41 UTC (118 KB)"
+        }
+      ],
+      "live_latest_version": "v2",
+      "withdrawn_on_live": false,
+      "version_drift_detected": true
+    },
+    {
+      "arxiv_id": "2601.18450",
+      "formalized_version": "v1",
+      "yaml_submitted_date": null,
+      "yaml_updated_date": null,
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Mon, 26 Jan 2026 12:57:13 UTC (11 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2602.18305",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-02-20",
+      "yaml_updated_date": "2026-02-23",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Fri, 20 Feb 2026 16:01:19 UTC (1,379 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2602.21429",
+      "formalized_version": "v3",
+      "yaml_submitted_date": "2026-07-31",
+      "yaml_updated_date": "2026-11-17",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Tue, 24 Feb 2026 23:06:58 UTC (6,648 KB)"
+        },
+        {
+          "version": "v2",
+          "info": "Fri, 27 Feb 2026 02:38:04 UTC (6,662 KB)"
+        },
+        {
+          "version": "v3",
+          "info": "Fri, 31 Jul 2026 20:00:39 UTC (11,359 KB)"
+        }
+      ],
+      "live_latest_version": "v3",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2603.00210",
+      "formalized_version": "v1",
+      "yaml_submitted_date": null,
+      "yaml_updated_date": null,
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Fri, 27 Feb 2026 13:08:15 UTC (37 KB)"
+        },
+        {
+          "version": "v2",
+          "info": "Wed, 16 Sep 2026 08:21:28 UTC (1 KB)"
+        }
+      ],
+      "live_latest_version": "v2",
+      "withdrawn_on_live": true,
+      "version_drift_detected": true
+    },
+    {
+      "arxiv_id": "2604.01507",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-04-02",
+      "yaml_updated_date": "2026-04-03",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Thu, 2 Apr 2026 00:40:31 UTC (10 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2604.25467",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-04-28",
+      "yaml_updated_date": "2026-04-29",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Tue, 28 Apr 2026 10:12:57 UTC (1,040 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2605.13434",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-05-13",
+      "yaml_updated_date": "2026-05-14",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Wed, 13 May 2026 12:27:22 UTC (1,045 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2605.19702",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-05-19",
+      "yaml_updated_date": "2026-05-20",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Tue, 19 May 2026 11:38:21 UTC (20 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2606.16647",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-06-15",
+      "yaml_updated_date": null,
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Mon, 15 Jun 2026 12:37:06 UTC (7 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2607.25223",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-07-28",
+      "yaml_updated_date": null,
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Tue, 28 Jul 2026 02:55:48 UTC (1,115 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    },
+    {
+      "arxiv_id": "2609.14537",
+      "formalized_version": "v1",
+      "yaml_submitted_date": "2026-09-13",
+      "yaml_updated_date": "2026-09-15",
+      "live_versions": [
+        {
+          "version": "v1",
+          "info": "Sun, 13 Sep 2026 14:21:02 UTC (17 KB)"
+        }
+      ],
+      "live_latest_version": "v1",
+      "withdrawn_on_live": false,
+      "version_drift_detected": false
+    }
+  ]
+}

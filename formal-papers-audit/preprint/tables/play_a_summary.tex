@@ -1,0 +1,21 @@
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.0cm} l@{}}
+\toprule
+ID & Target \texttt{PaperLib} File & Line(s) & Exact Differential / Static Audit & Verdict \\
+\midrule
+\texttt{A1-1} & \texttt{MomentCurve.lean} & \emph{None} (0 decls) & Docstring only; metadata anomaly & No decl \\
+\texttt{A1-2} & \texttt{ExceptionalModuliPillar.lean} & L759 & \texttt{gluedQuadraticResidues}; \texttt{legacy\_l2\_redirect} & Clean \\
+\texttt{A1-3} & \texttt{GeneralizedRiemannHypothesis.lean} & L272 & Dirichlet $L$-functions; $\sigma_0=\frac{1}{2}$ \& $s=0$ & Clean \\
+\texttt{A1-4} & \texttt{MullerPillar.lean} & L56 & $Q=2I_3$: $r_3[1..5]=[6,12,8,6,24]$; ratio $17489/600$ & Clean \\
+\texttt{A1-5} & \texttt{MilinovichNgPillar.lean} & L1236 & Coprime bijection, $L{=}2..15$, Gonek $P_2$ & Clean \\
+\texttt{A1-6} & \texttt{AsymptoticPillars.lean} & L154 & Rational $e^e < 16$ ($\log\log 16 > 1$); $J=\{1,2\}$ & Clean \\
+\texttt{A1-7} & \texttt{GraphIsomorphismPillar.lean} & L73 & \texttt{encodeFinSimpleGraph} injective ($n{=}0..3$) & Clean \\
+\texttt{A2-1} & \texttt{OrderClassification.lean} & L62 & 26 ATLAS sporadic + Lie-type spot checks (blast 9) & Clean \\
+\texttt{A2-2} & \texttt{Matveev.lean} & L819 & $e/2 < 1.4$, $D_{\mathrm{red}}=3/2$, $B=0$ sharpness (blast 11) & Clean \\
+\texttt{A2-3} & \texttt{BurnessGuralnick.lean} & L175 & $M_{11}$, $\mathrm{AGL}$, $\mathrm{PSL}_2(8/16)$, $\mathrm{Sp}_6(2)$ (blast 2) & Clean \\
+\texttt{A2-4} & \texttt{BiluHanrotVoutier.lean} & L1155 & $1{\le}a{<}160, -50{\le}b{<}400, 5{\le}k{\le}30, k{\ne}6$ (blast 1) & Clean \\
+\texttt{A2-5} & \texttt{SymmetricPlanePartition.lean} & L353 & Exact $\mathbb{Z}[X]$ q-TSPP for $n{=}0..4$ ($T_3=1,2,5,16,66$) & Clean \\
+\texttt{A2-6} & \texttt{GuralnickMaroti.lean} & L51 & $D_{2m}$, Heisenberg mod $p$, 2-groups, $A_4,S_4,A_5,S_5$ (blast 1) & Clean \\
+\texttt{A2-7} & \texttt{AckermanCrossing.lean} & L182--190 & $1/29 < 2000/57963$, $K_n$, $K_{m,n}$, Lean arith. & Clean \\
+\texttt{A2-8} & \texttt{AgostonPalvolgyi.lean} & L680 & Planar $u(1..14)$, Moser $(7,11)$, $Q_d$, $K_{30,30}$ & Clean \\
+\bottomrule
+\end{tabular}

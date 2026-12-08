@@ -1,0 +1,12 @@
+\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+arXiv ID & Arm & Genuine Refutation Anchors Standing & Claim-Level Caveat / Discrepancy \\
+\midrule
+\texttt{2607.25223} & Arm 1 & Prop.\ 4, Lem.\ 2 ($\frac{1}{24} \ne -\frac{1}{8}$), Thm.\ 3, Lem.\ 10 ($N{=}2$) & \texttt{IsNonResonantFreq} repairs unsatisfiable paper Assumption~1 ($k{=}0$); Thm.\ 4 omits compact-perturbation setting. \\
+\texttt{2608.19538} & Arm 2 & Thm.\ 1.1 (\texttt{theo:main}) \& Thm.\ 1.2 on \texttt{canonicalPowerLawFamily} (Lean); Sec.\ 4.1--4.2 & \texttt{Claim 4.1} ($K_{1,63}$) strips \texttt{w.h.p.} in Lean (proved positively w.h.p.\ for \texttt{weightCore}); Python checks sample $C{\in}\{1,1000\}$ witnesses while general PBS runtime bounds rest on Lean. \\
+\texttt{2601.12383v1} & Arm 1 & \texttt{thm\_locmin\_CCAM}, $\Upsilon$ bound ($29403/2 > 484 + 1/24$), Counterexamples A--B & \texttt{lem\_uniform\_bound} / \texttt{cor\_autbd} instantiate unbounded $\mathbb{R}^2$ vs.\ v1's bounded level sets / compact $C$. \\
+\texttt{2603.02031} & Arm 2 & Eq.\ (5) rank-increase falsification at $M_s{=}10^3, d{=}10, p_e'{=}0.02$; App.\ A $[3,1,3]$ rank-1 & Partial \texttt{AMBIGUOUS\_SPEC} caveat: Eq.\ (2) omits $\mathbf{G}_s^T$; App.\ A $\tilde{\mathbf{h}}$ notation slightly loose. \\
+\texttt{2604.06657} & Arm 2 & Lem.\ 3 fails as $N{\to}\infty$ across all 3 regimes ($\frac{1}{64}\ne\frac{8}{1105}$; $\Theta(N)$ vs.\ ${\le}1$); Thm.\ 2 $>1$ & $\asymp$ asymptotic notation in Eq.\ (15): Lean (\texttt{Lemma3Disproof.lean}) proves large-$N$ divergence across pilot contamination, single-user, and orthogonal-pilot regimes; Python checks finite exact ranges and limit gap $\frac{1}{64}\ne\frac{8}{1105}$. \\
+\texttt{2601.06150} & Arm 2 & Thm.\ 4.2, Thm.\ 4.3, Prop.\ 3.1 ($\mathrm{Pow}(F_k)$), \texttt{lem:local}, Table~1 (v1 \& v2) & \texttt{Lemma 4.4} shifts Fibonacci start indexing relative to paper text; core Section~4 falsifications unaffected. \\
+\bottomrule
+\end{tabular}

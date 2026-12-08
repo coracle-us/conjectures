@@ -1,0 +1,17 @@
+# Heavy upstream checkouts (~1.5 GB) and raw arXiv source tarballs (~50 MB)
+repos/
+sources/
+
+# Local build / release archives (kept locally for arXiv/Zenodo upload)
+release/
+
+# Python / OS / LaTeX scratch artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+preprint/*.aux
+preprint/*.log
+preprint/*.out
+preprint/*.toc
+preprint/*.bbl
+preprint/*.blg

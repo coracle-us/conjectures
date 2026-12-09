@@ -1,12 +1,12 @@
 # Forensic Audit of Autonomous Lean 4 Formalizations (`formal-papers-2026` & `PaperLib`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988499.svg)](https://doi.org/10.5281/zenodo.24988499) [![Release](https://img.shields.io/badge/GitHub%20Release-formal--papers--audit--v1.0-blue)](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988499.svg)](https://doi.org/10.5281/zenodo.24988499) [![Release](https://img.shields.io/badge/GitHub%20Release-formal--papers--audit--v1.1-blue)](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Repository:** `https://github.com/coracle-us/conjectures` (`formal-papers-audit/`)  
 **Preprint:** [`preprint/main.pdf`](preprint/main.pdf) ([`preprint/main.tex`](preprint/main.tex))  
 **Zenodo Preprint DOI:** [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499) ([Zenodo Record](https://zenodo.org/records/24988499))  
-**GitHub Release:** [`formal-papers-audit-v1.0`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.0)  
+**GitHub Release:** [`formal-papers-audit-v1.1`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)  
 **Audit Snapshot Date:** December 7, 2026  
 **Pinned Upstream Commits Audited:**
 - `google-deepmind/formal-papers-2026`: `8cd73ceae7ea5b64c09aafdc37ce69971b5175cc`
@@ -24,8 +24,9 @@
 - **Play A — `PaperLib` Megatheorem Integrity ($N = 15$ selected targets):**
   - **0** mathematical bugs detected across **15** selected targets (**14** megatheorem-bearing files + **1** cohort metadata anomaly `MomentCurve.lean` with 0 `@[megatheorem]` declarations; **152 / 159** flagged `PaperLib` files carry automated sanity checks).
 
-- **Lean `v4.36.0` Kernel Spot-Check & Blind Cross-Family Integrity Audit (CoE I1–I4):**
-  - **5 / 5** pivotal packages (`2601.10753`, `2601.18450`, `2603.00210`, `2604.06657`, `2608.19538`) built (`exit 0`, **3,446** audited declarations, 0 duplicates, 0 megatheorems, **26 / 26** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`).
+- **Exhaustive Lean `v4.36.0` Kernel Audit & Blind Cross-Family Integrity Audit (CoE I1–I4):**
+  - **30 / 30** Play B packages built (`exit 0`, **22,729** audited declarations, 0 duplicates, 0 megatheorems, **176 / 176** `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, [`lean_kernel_spotcheck.json`](lean_kernel_spotcheck.json)).
+  - **15 / 15** Play A `PaperLib` modules built (`exit 0`, **1,051** audited declarations, 0 duplicates, **15 / 15** expected megatheorems verified cleanly via `lake exe axioms --module` and `#print axioms`, [`play_a_kernel_check.json`](play_a_kernel_check.json)).
   - **33 / 33** exact zero-float Python verifier/differential test scripts exit `0` with `0` AST float flags and `0` markdown table diffs.
 
 ---
@@ -62,6 +63,7 @@ cd formal-papers-audit/preprint && tectonic main.tex
 | [`PLAY_A_MEGATHEOREM_AUDIT.md`](PLAY_A_MEGATHEOREM_AUDIT.md) | Complete $N=15$ Play A megatheorem audit report |
 | [`play_b/`](play_b/) | Firewall-separated `specs/`, `lean/`, and `verdicts/` (adjudication memos + 31 zero-float `verify_*.py` scripts) |
 | [`play_a/`](play_a/) | Structural extractions and both zero-float differential Python suites (`oracle/test_*.py`) |
-| [`lean_kernel_spotcheck.json`](lean_kernel_spotcheck.json) | Lean `v4.36.0` `lake build`, `lake exe axioms --root Papers`, and `#print axioms` logs |
+| [`lean_kernel_spotcheck.json`](lean_kernel_spotcheck.json) | Complete 30/30 Play B Lean `v4.36.0` `lake build`, `lake exe axioms --root Papers`, and `#print axioms` logs |
+| [`play_a_kernel_check.json`](play_a_kernel_check.json) | Complete 15/15 Play A `PaperLib` Lean `v4.36.0` `lake build`, `lake exe axioms --module`, and `#print axioms` logs |
 | [`arm1_version_history.json`](arm1_version_history.json), [`version_provenance_reconciliation.json`](version_provenance_reconciliation.json) | arXiv version histories and YAML provenance reconciliations |
 | [`ASTRA_FINAL_SIGNOFF.md`](ASTRA_FINAL_SIGNOFF.md) | Multi-pass read-only GPT-6.2 Astra pre-submission audit record |

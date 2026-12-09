@@ -1,0 +1,444 @@
+{
+  "checked_at": "2026-12-08",
+  "formal_papers_sha": "d081ab71d92aad862e8210b75907fd7dde874dd7",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "targets_total": 15,
+  "targets_passed": 15,
+  "all_passed": true,
+  "targets": {
+    "A1-1": {
+      "id": "A1-1",
+      "module": "PaperLib.Combinatorics.Polytope.ContainersGTheoremCore.MomentCurve",
+      "expected_decls": [],
+      "build_exit_code": 0,
+      "build_wall_seconds": 7.0,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 16.17,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 6194 dependency modules; no duplicate declarations.\naxioms: audited 232 declaration(s) in [PaperLib.Combinatorics.Polytope.ContainersGTheoremCore.MomentCurve]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "\u2714 [2/5] Built Axioms (3.2s)\n\u2714 [4/5] Built Axioms:c.o (584ms)\n\u2714 [5/5] Built axioms:exe (844ms)",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "(no PaperLib megatheorem axioms)",
+      "print_axioms_stderr": "",
+      "decl_axioms": {},
+      "passed": true,
+      "audited_declarations": 232,
+      "megatheorem_fqns": []
+    },
+    "A1-2": {
+      "id": "A1-2",
+      "module": "PaperLib.NumberTheory.CarmichaelNumber.ExceptionalModuliPillar",
+      "expected_decls": [
+        "alfordGranvillePomerance_primesMod"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 2.23,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 7.75,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 6477 dependency modules; no duplicate declarations.\naxioms: audited 95 declaration(s) in [PaperLib.NumberTheory.CarmichaelNumber.ExceptionalModuliPillar]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"Nat.alfordGranvillePomerance_primesMod\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Nat.alfordGranvillePomerance_primesMod' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Nat.alfordGranvillePomerance_primesMod.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "Nat.alfordGranvillePomerance_primesMod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "Nat.alfordGranvillePomerance_primesMod.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 95,
+      "megatheorem_fqns": [
+        "Nat.alfordGranvillePomerance_primesMod"
+      ]
+    },
+    "A1-3": {
+      "id": "A1-3",
+      "module": "PaperLib.NumberTheory.LSeries.GeneralizedRiemannHypothesis",
+      "expected_decls": [
+        "re_eq_half_of_LFunction_eq_zero"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 3.29,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 5.52,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7010 dependency modules; no duplicate declarations.\naxioms: audited 38 declaration(s) in [PaperLib.NumberTheory.LSeries.GeneralizedRiemannHypothesis]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 38,
+      "megatheorem_fqns": [
+        "PaperLib.DirichletCharacter.re_eq_half_of_LFunction_eq_zero"
+      ]
+    },
+    "A1-4": {
+      "id": "A1-4",
+      "module": "PaperLib.NumberTheory.QuadraticForm.MeanSquare.MullerPillar",
+      "expected_decls": [
+        "muller_gramReprCount_sq_sum_higher"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 3.46,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 5.85,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7160 dependency modules; no duplicate declarations.\naxioms: audited 37 declaration(s) in [PaperLib.NumberTheory.QuadraticForm.MeanSquare.MullerPillar]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"ModularForm.muller_gramReprCount_sq_sum_higher\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'ModularForm.muller_gramReprCount_sq_sum_higher' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n ModularForm.muller_gramReprCount_sq_sum_higher.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "ModularForm.muller_gramReprCount_sq_sum_higher": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "ModularForm.muller_gramReprCount_sq_sum_higher.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 37,
+      "megatheorem_fqns": [
+        "ModularForm.muller_gramReprCount_sq_sum_higher"
+      ]
+    },
+    "A1-5": {
+      "id": "A1-5",
+      "module": "PaperLib.NumberTheory.RiemannZeta.ZetaDerivativeMoments.MilinovichNgPillar",
+      "expected_decls": [
+        "milinovich_ng_off_diagonal_zero_moment"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.97,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 5.37,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 6901 dependency modules; no duplicate declarations.\naxioms: audited 70 declaration(s) in [PaperLib.NumberTheory.RiemannZeta.ZetaDerivativeMoments.MilinovichNgPillar]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 70,
+      "megatheorem_fqns": [
+        "PaperLib.RiemannZeta.DerivativeMoments.milinovich_ng_off_diagonal_zero_moment"
+      ]
+    },
+    "A1-6": {
+      "id": "A1-6",
+      "module": "PaperLib.NumberTheory.SteinhausMultiplicative.AsymptoticPillars",
+      "expected_decls": [
+        "harper_steinhaus_first_moment_bounds"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 4.48,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 6.29,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7883 dependency modules; no duplicate declarations.\naxioms: audited 27 declaration(s) in [PaperLib.NumberTheory.SteinhausMultiplicative.AsymptoticPillars]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"SteinhausMultiplicative.harper_steinhaus_first_moment_bounds\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'SteinhausMultiplicative.harper_steinhaus_first_moment_bounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n SteinhausMultiplicative.harper_steinhaus_first_moment_bounds.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "SteinhausMultiplicative.harper_steinhaus_first_moment_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "SteinhausMultiplicative.harper_steinhaus_first_moment_bounds.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 27,
+      "megatheorem_fqns": [
+        "SteinhausMultiplicative.harper_steinhaus_first_moment_bounds"
+      ]
+    },
+    "A1-7": {
+      "id": "A1-7",
+      "module": "PaperLib.Computability.Complexity.GraphIsomorphismPillar",
+      "expected_decls": [
+        "babai_graphIso_quasiPolyTime"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.58,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 2.67,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 4520 dependency modules; no duplicate declarations.\naxioms: audited 8 declaration(s) in [PaperLib.Computability.Complexity.GraphIsomorphismPillar]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.Computability.babai_graphIso_quasiPolyTime\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.Computability.babai_graphIso_quasiPolyTime' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.Computability.babai_graphIso_quasiPolyTime.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.Computability.babai_graphIso_quasiPolyTime": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.Computability.babai_graphIso_quasiPolyTime.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 8,
+      "megatheorem_fqns": [
+        "PaperLib.Computability.babai_graphIso_quasiPolyTime"
+      ]
+    },
+    "A2-1": {
+      "id": "A2-1",
+      "module": "PaperLib.GroupTheory.FiniteSimpleGroup.Classification.OrderClassification",
+      "expected_decls": [
+        "finite_isSimpleGroup_and_natCard_eq_iff"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 7.88,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 8.42,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7676 dependency modules; no duplicate declarations.\naxioms: audited 22 declaration(s) in [PaperLib.GroupTheory.FiniteSimpleGroup.Classification.OrderClassification]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 22,
+      "megatheorem_fqns": [
+        "PaperLib.GroupTheory.FiniteSimpleGroup.finite_isSimpleGroup_and_natCard_eq_iff"
+      ]
+    },
+    "A2-2": {
+      "id": "A2-2",
+      "module": "PaperLib.NumberTheory.DiophantineApproximation.Matveev",
+      "expected_decls": [
+        "matveev_reducedDegree_linearForm_log"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.79,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 5.46,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 6075 dependency modules; no duplicate declarations.\naxioms: audited 66 declaration(s) in [PaperLib.NumberTheory.DiophantineApproximation.Matveev]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.NumberField.matveev_reducedDegree_linearForm_log\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.NumberField.matveev_reducedDegree_linearForm_log' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.NumberField.matveev_reducedDegree_linearForm_log.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.NumberField.matveev_reducedDegree_linearForm_log": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.NumberField.matveev_reducedDegree_linearForm_log.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 66,
+      "megatheorem_fqns": [
+        "PaperLib.NumberField.matveev_reducedDegree_linearForm_log"
+      ]
+    },
+    "A2-3": {
+      "id": "A2-3",
+      "module": "PaperLib.GroupTheory.FiniteSimpleGroup.FixedPointRatio.BurnessGuralnick",
+      "expected_decls": [
+        "burnessGuralnick_primitive_primeOrder_fpr"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 2.13,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 3.5,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7627 dependency modules; no duplicate declarations.\naxioms: audited 92 declaration(s) in [PaperLib.GroupTheory.FiniteSimpleGroup.FixedPointRatio.BurnessGuralnick]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 92,
+      "megatheorem_fqns": [
+        "PaperLib.MulAction.burnessGuralnick_primitive_primeOrder_fpr"
+      ]
+    },
+    "A2-4": {
+      "id": "A2-4",
+      "module": "PaperLib.NumberTheory.LehmerSequence.BiluHanrotVoutier",
+      "expected_decls": [
+        "biluHanrotVoutier_ge_five"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.81,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 3.29,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 5892 dependency modules; no duplicate declarations.\naxioms: audited 138 declaration(s) in [PaperLib.NumberTheory.LehmerSequence.BiluHanrotVoutier]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"LehmerSequence.biluHanrotVoutier_ge_five\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'LehmerSequence.biluHanrotVoutier_ge_five' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LehmerSequence.biluHanrotVoutier_ge_five.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "LehmerSequence.biluHanrotVoutier_ge_five": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "LehmerSequence.biluHanrotVoutier_ge_five.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 138,
+      "megatheorem_fqns": [
+        "LehmerSequence.biluHanrotVoutier_ge_five"
+      ]
+    },
+    "A2-5": {
+      "id": "A2-5",
+      "module": "PaperLib.Combinatorics.SymmetricFunction.BoxPartition.SymmetricPlanePartition",
+      "expected_decls": [
+        "koutschanKauersZeilberger_qTSPP"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.77,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 2.83,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 5307 dependency modules; no duplicate declarations.\naxioms: audited 71 declaration(s) in [PaperLib.Combinatorics.SymmetricFunction.BoxPartition.SymmetricPlanePartition]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 71,
+      "megatheorem_fqns": [
+        "PaperLib.MultidimYoungDiagram.koutschanKauersZeilberger_qTSPP"
+      ]
+    },
+    "A2-6": {
+      "id": "A2-6",
+      "module": "PaperLib.GroupTheory.BoundedConjugacy.GuralnickMaroti",
+      "expected_decls": [
+        "guralnick_maroti_commutator_bound"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 1.59,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 2.72,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 4582 dependency modules; no duplicate declarations.\naxioms: audited 14 declaration(s) in [PaperLib.GroupTheory.BoundedConjugacy.GuralnickMaroti]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"Group.guralnick_maroti_commutator_bound\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Group.guralnick_maroti_commutator_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Group.guralnick_maroti_commutator_bound.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "Group.guralnick_maroti_commutator_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "Group.guralnick_maroti_commutator_bound.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 14,
+      "megatheorem_fqns": [
+        "Group.guralnick_maroti_commutator_bound"
+      ]
+    },
+    "A2-7": {
+      "id": "A2-7",
+      "module": "PaperLib.Combinatorics.StructuralDecomposition.AckermanCrossing",
+      "expected_decls": [
+        "pach_radoicic_tardos_toth_linear_crossing_le",
+        "ackerman_fourPlanar_ncard_edgeSet_le"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 3.02,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 4.93,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7371 dependency modules; no duplicate declarations.\naxioms: audited 50 declaration(s) in [PaperLib.Combinatorics.StructuralDecomposition.AckermanCrossing]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 2 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le\",\"PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le.megatheoremAx\u271d]\n'PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le.megatheoremAx\u271d"
+        ],
+        "PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 50,
+      "megatheorem_fqns": [
+        "PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le",
+        "PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le"
+      ]
+    },
+    "A2-8": {
+      "id": "A2-8",
+      "module": "PaperLib.Combinatorics.SimpleGraph.UnitDistance.AgostonPalvolgyi",
+      "expected_decls": [
+        "four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi"
+      ],
+      "build_exit_code": 0,
+      "build_wall_seconds": 2.01,
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 4.78,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 1 local modules and 7200 dependency modules; no duplicate declarations.\naxioms: audited 91 declaration(s) in [PaperLib.Combinatorics.SimpleGraph.UnitDistance.AgostonPalvolgyi]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\",\"PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi\"]",
+      "lake_exe_axioms_stderr": "",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi.megatheoremAx\u271d]",
+      "print_axioms_stderr": "",
+      "decl_axioms": {
+        "PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi.megatheoremAx\u271d"
+        ]
+      },
+      "passed": true,
+      "audited_declarations": 91,
+      "megatheorem_fqns": [
+        "PaperLib.SimpleGraph.four_mul_ncard_edgeSet_pow_three_le_agostonPalvolgyi"
+      ]
+    }
+  },
+  "total_audited_declarations": 1051,
+  "total_megatheorems_checked": 15
+}

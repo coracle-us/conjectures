@@ -212,10 +212,1122 @@
         ]
       },
       "all_checked_theorems_standard_only": true
+    },
+    "2607.25223": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 78.58,
+      "build_jobs": "6632",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 18.39,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 5021 dependency modules; no duplicate declarations.\naxioms: audited 617 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.25223/.lake/packages/PaperLib\n\u2714 [2/5] Built Axioms (3.2s)\n\u2714 [4/5] Built Axioms:c.o (575ms)\n\u2714 [5/5] Built axioms:exe (820ms)",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2607_25223.erratum1_assumption1_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2607_25223.erratum1_source_full_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2607_25223.erratum1_repaired_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2607_25223.erratum2_perturbation_sign_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_25223.erratum3_difference_equation_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_25223.erratum4_both_schurStable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.25223/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2607_25223.erratum1_assumption1_unsatisfiable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_25223.erratum1_source_full_unsatisfiable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_25223.erratum1_repaired_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_25223.erratum2_perturbation_sign_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_25223.erratum3_difference_equation_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_25223.erratum4_both_schurStable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2609.14537": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 18.7,
+      "build_jobs": "6464",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 13.64,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 4937 dependency modules; no duplicate declarations.\naxioms: audited 529 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2609.14537/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2609_14537.counterexample_lemma2_zero_eigenvalue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2609_14537.counterexample_lemma3_noncontrollable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2609_14537.counterexampleGraphY_adj' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2609_14537.shiftedPathTwoMatrix_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2609_14537.counterexampleGraphY_connected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2609_14537.counterexampleGraphY_inv_root' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2609.14537/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2609_14537.counterexample_lemma2_zero_eigenvalue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2609_14537.counterexample_lemma3_noncontrollable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2609_14537.counterexampleGraphY_adj": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2609_14537.shiftedPathTwoMatrix_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2609_14537.counterexampleGraphY_connected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2609_14537.counterexampleGraphY_inv_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2604.01507": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 22.42,
+      "build_jobs": "8212",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 16.94,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 8 local modules and 5810 dependency modules; no duplicate declarations.\naxioms: audited 632 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.01507/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2604_01507.counterexample_proof_lem_formula_subspace_paley13' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2604_01507.counterexample_prop_key_paley17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_01507.paley29Mask_def' does not depend on any axioms\n'Papers.arxiv_2604_01507.paley29Graph_def' depends on axioms: [propext]\n'Papers.arxiv_2604_01507.paley29Graph_adj' depends on axioms: [propext]\n'Papers.arxiv_2604_01507.nonVT29Mask_def' does not depend on any axioms",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.01507/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2604_01507.counterexample_proof_lem_formula_subspace_paley13": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_01507.counterexample_prop_key_paley17": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_01507.paley29Graph_def": [
+          "propext"
+        ],
+        "Papers.arxiv_2604_01507.paley29Graph_adj": [
+          "propext"
+        ],
+        "Papers.arxiv_2604_01507.paley29Mask_def": [],
+        "Papers.arxiv_2604_01507.nonVT29Mask_def": []
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2601.12383": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 18.24,
+      "build_jobs": "8324",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 15.57,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 5868 dependency modules; no duplicate declarations.\naxioms: audited 739 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.12383/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2601_12383.oneVec3_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_12383.oneVec3_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_12383.locminSet_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_12383.locminObj_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_12383.locminGrad_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_12383.thm_locmin_CCAM_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.12383/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2601_12383.oneVec3_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_12383.oneVec3_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_12383.locminSet_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_12383.locminObj_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_12383.locminGrad_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_12383.thm_locmin_CCAM_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2606.16647": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 16.01,
+      "build_jobs": "6726",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 13.53,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 4 local modules and 5071 dependency modules; no duplicate declarations.\naxioms: audited 657 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.16647/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2606_16647.isCoherentEigenstate_eq_zero_of_not_summable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2606_16647.not_exists_normalizedCoherentState_qHalfCharPerm_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2606_16647.theorem_3_1_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_16647.eq_36_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_16647.theorem_3_3_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_16647.theorem_3_4_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.16647/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2606_16647.isCoherentEigenstate_eq_zero_of_not_summable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_16647.not_exists_normalizedCoherentState_qHalfCharPerm_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_16647.theorem_3_1_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_16647.eq_36_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_16647.theorem_3_3_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_16647.theorem_3_4_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2605.19702": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 122.72,
+      "build_jobs": "7251",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.37,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 5880 dependency modules; no duplicate declarations.\naxioms: audited 1187 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2605.19702/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2605_19702.not_lemma_quot_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2605_19702.nonvacuity_not_lemma_quot_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2605_19702.not_isKTinhofer_one_nonRefinableTwelveGraph' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_19702.not_introthmcharacterizationirtree_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_19702.quotientGraph_edgeCount_of_not_exists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_19702.detTinhoferStep_false' depends on axioms: [propext]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2605.19702/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2605_19702.not_lemma_quot_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_19702.nonvacuity_not_lemma_quot_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_19702.not_isKTinhofer_one_nonRefinableTwelveGraph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_19702.not_introthmcharacterizationirtree_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_19702.quotientGraph_edgeCount_of_not_exists": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_19702.detTinhoferStep_false": [
+          "propext"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2604.25467": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 33.52,
+      "build_jobs": "6974",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.15,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 12 local modules and 5187 dependency modules; no duplicate declarations.\naxioms: audited 760 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.25467/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2604_25467.localProjIterates_succ_of_not_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_25467.indepFun_of_blockSigma_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_25467.standing_assumptions_inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_25467.refute_cor_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_25467.refute_thm_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_25467.refute_lemma3_mixed_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.25467/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2604_25467.localProjIterates_succ_of_not_lt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_25467.indepFun_of_blockSigma_not_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_25467.standing_assumptions_inhabited": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_25467.refute_cor_harmonic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_25467.refute_thm_convergence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_25467.refute_lemma3_mixed_term_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2605.13434": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 25.28,
+      "build_jobs": "6866",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 13.82,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 5138 dependency modules; no duplicate declarations.\naxioms: audited 728 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2605.13434/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2605_13434.heterogeneity_necessity_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_13434.integral_norm_stochGrad_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2605_13434.asgdState_memLp_two_of_boundedHeterogeneity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_13434.asgdState_memLp_two_of_hasLipschitzGrad' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_13434.stochGrad_memLp_two_of_linear_grad_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2605_13434.gradient_asgdWorkerModel_memLp_two_of_linear_grad_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2605.13434/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2605_13434.heterogeneity_necessity_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_13434.integral_norm_stochGrad_sq_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_13434.asgdState_memLp_two_of_boundedHeterogeneity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_13434.asgdState_memLp_two_of_hasLipschitzGrad": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_13434.stochGrad_memLp_two_of_linear_grad_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2605_13434.gradient_asgdWorkerModel_memLp_two_of_linear_grad_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2602.18305": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 14.91,
+      "build_jobs": "2542",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 7.89,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 5 local modules and 2914 dependency modules; no duplicate declarations.\naxioms: audited 541 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.18305/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2602_18305.rev_eq_of_mul_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_18305.languageAt_subset_groupLanguage_iff_algorithm44Accepts_of_dyck_trivial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_18305.walkSetLabels_walksToSink_eq_one_iff_languageAt_subset_groupLanguage_of_dyck_trivial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_18305.theorem43_repaired_tfae_of_dyck_trivial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_18305.no_binary_rule_of_algorithm44Accepts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_18305.counterexampleVal_isSymmVal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.18305/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2602_18305.rev_eq_of_mul_eq_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_18305.languageAt_subset_groupLanguage_iff_algorithm44Accepts_of_dyck_trivial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_18305.walkSetLabels_walksToSink_eq_one_iff_languageAt_subset_groupLanguage_of_dyck_trivial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_18305.theorem43_repaired_tfae_of_dyck_trivial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_18305.no_binary_rule_of_algorithm44Accepts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_18305.counterexampleVal_isSymmVal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2602.21429": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 13.86,
+      "build_jobs": "6936",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.91,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 4 local modules and 5176 dependency modules; no duplicate declarations.\naxioms: audited 451 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.21429/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2602_21429.initialViolation_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_21429.initialViolation_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_21429.not_thm_discrete_kl_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_21429.not_thm_discrete_kl_guided_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_21429.not_thm_discrete_kl_algorithm1_qp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_21429.affineGuidedSampling_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.21429/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2602_21429.initialViolation_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_21429.initialViolation_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_21429.not_thm_discrete_kl_smooth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_21429.not_thm_discrete_kl_guided_sampling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_21429.not_thm_discrete_kl_algorithm1_qp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_21429.affineGuidedSampling_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2601.03330": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 13.33,
+      "build_jobs": "4266",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 10.14,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 4 local modules and 3786 dependency modules; no duplicate declarations.\naxioms: audited 599 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.03330/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2601_03330.InformationSystem.writeEffect_of_not_mem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_03330.example2_not_monotoneTightening' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_03330.example2_not_strongInfluence_ab' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_03330.example2_not_strongInfluence_on_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_03330.example2_not_globalConsistency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_03330.refute_binary_witness_weakInfluence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.03330/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2601_03330.InformationSystem.writeEffect_of_not_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_03330.example2_not_monotoneTightening": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_03330.example2_not_strongInfluence_ab": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_03330.example2_not_strongInfluence_on_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_03330.example2_not_globalConsistency": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_03330.refute_binary_witness_weakInfluence": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2601.06150": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 12.48,
+      "build_jobs": "7722",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.2,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 5 local modules and 5568 dependency modules; no duplicate declarations.\naxioms: audited 814 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.06150/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2601_06150.twoLetterEquivBool_symm_false' depends on axioms: [Quot.sound]\n'Papers.arxiv_2601_06150.not_summable_paperFibLucasTerm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_06150.not_hasSum_paperFibLucasTerm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_06150.exists_pos_nat_not_hasSum_paperFibLucasTerm' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_06150.mechanicalFibonacciWord_eq_false_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_06150.fibonacciWord_eq_false_iff_mem_beattyPhiSet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.06150/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2601_06150.twoLetterEquivBool_symm_false": [
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_06150.not_summable_paperFibLucasTerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_06150.not_hasSum_paperFibLucasTerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_06150.exists_pos_nat_not_hasSum_paperFibLucasTerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_06150.mechanicalFibonacciWord_eq_false_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_06150.fibonacciWord_eq_false_iff_mem_beattyPhiSet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2601.15323": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 49.57,
+      "build_jobs": "7197",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.95,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 14 local modules and 5300 dependency modules; no duplicate declarations.\naxioms: audited 815 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.15323/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2601_15323.not_convergesOfOrder_succ_geomDoubleExpSeq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2601_15323.not_convergesOfOrder_six_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_15323.coord2_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_15323.mat2CLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_15323.mat2CLM_id' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2601_15323.mat2CLM_add' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2601.15323/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2601_15323.not_convergesOfOrder_succ_geomDoubleExpSeq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_15323.not_convergesOfOrder_six_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_15323.coord2_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_15323.mat2CLM_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_15323.mat2CLM_id": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2601_15323.mat2CLM_add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2602.04867": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 15.22,
+      "build_jobs": "7180",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 13.4,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 5299 dependency modules; no duplicate declarations.\naxioms: audited 572 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.04867/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2602_04867.not_isInterCovering_generalBlockFamily_four' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_04867.prop_general_counterexample_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_04867.not_isInterCovering_of_card_lt_ninety_seven' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_04867.not_isDistDominatingSet_two_blockFamily' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_04867.proof_union_two_pairs_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_04867.not_isInterCovering_blockFamily388' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.04867/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2602_04867.not_isInterCovering_generalBlockFamily_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_04867.prop_general_counterexample_four": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_04867.not_isInterCovering_of_card_lt_ninety_seven": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_04867.not_isDistDominatingSet_two_blockFamily": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_04867.proof_union_two_pairs_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_04867.not_isInterCovering_blockFamily388": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2602.05953": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 19.05,
+      "build_jobs": "6218",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 12.59,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 4815 dependency modules; no duplicate declarations.\naxioms: audited 774 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.05953/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2602_05953.lem_bmcf_lb_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_05953.lem_bmcf_lb_literal_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_05953.lem_bmcf_lb_not_omega_delta' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2602_05953.lem_bmcf_lb_prelude_sequence_opt_eq_bmcf' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_05953.lem_bmcf_lb_standing_hypotheses_nonvacuous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2602_05953.OFAInstance.oscillationTrap_nonvacuity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2602.05953/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2602_05953.lem_bmcf_lb_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_05953.lem_bmcf_lb_literal_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_05953.lem_bmcf_lb_not_omega_delta": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_05953.lem_bmcf_lb_prelude_sequence_opt_eq_bmcf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_05953.lem_bmcf_lb_standing_hypotheses_nonvacuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2602_05953.OFAInstance.oscillationTrap_nonvacuity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2603.02031": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 13.94,
+      "build_jobs": "6868",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.53,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 5140 dependency modules; no duplicate declarations.\naxioms: audited 485 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2603.02031/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2603_02031.exists_counterexample_appendixA_mindist' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2603_02031.exists_counterexample_rank_cancellation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2603_02031.exists_counterexample_theorem1_large_block' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2603_02031.exists_counterexample_suitability_strict_vs_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2603_02031.exists_counterexample_appendixA_mindist_code' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2603_02031.exists_counterexample_appendixB_remainder_exponent_zpow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2603.02031/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2603_02031.exists_counterexample_appendixA_mindist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2603_02031.exists_counterexample_rank_cancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2603_02031.exists_counterexample_theorem1_large_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2603_02031.exists_counterexample_suitability_strict_vs_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2603_02031.exists_counterexample_appendixA_mindist_code": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2603_02031.exists_counterexample_appendixB_remainder_exponent_zpow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2604.06055": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 16.67,
+      "build_jobs": "7918",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 15.87,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 8 local modules and 5663 dependency modules; no duplicate declarations.\naxioms: audited 1136 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.06055/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2604_06055.becProductInputPMF_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06055.becProductChannelPMF_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06055.becProductKernel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06055.becUnerasedCount_val' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06055.becBinomialGammaPMF_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06055.becProductChannelPMF_map_becUnerasedCount_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.06055/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2604_06055.becProductInputPMF_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06055.becProductChannelPMF_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06055.becProductKernel_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06055.becUnerasedCount_val": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06055.becBinomialGammaPMF_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06055.becProductChannelPMF_map_becUnerasedCount_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2604.06818": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 21.9,
+      "build_jobs": "6352",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 12.64,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 9 local modules and 4879 dependency modules; no duplicate declarations.\naxioms: audited 1160 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.06818/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2604_06818.strongRomanNumer_not_two_four_six' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_06818.sum_p45_false_fiber_ge_of_isRomanDomFunc' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2604_06818.p45EightBranchFun_false' depends on axioms: [propext]\n'Papers.arxiv_2604_06818.romanDominationNumber_cycleGraph_four_corona_bot_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2604_06818.not_romanDominationNumber_eq_iff_isP4BranchGraph' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2604_06818.not_bound_four_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.06818/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2604_06818.strongRomanNumer_not_two_four_six": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06818.sum_p45_false_fiber_ge_of_isRomanDomFunc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06818.p45EightBranchFun_false": [
+          "propext"
+        ],
+        "Papers.arxiv_2604_06818.romanDominationNumber_cycleGraph_four_corona_bot_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06818.not_romanDominationNumber_eq_iff_isP4BranchGraph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_06818.not_bound_four_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2604.13113": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 19.69,
+      "build_jobs": "10388",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 18.04,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 6 local modules and 7603 dependency modules; no duplicate declarations.\naxioms: audited 510 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.13113/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2604_13113.theoremfuzzzy001_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_13113.theoremfuzzzy001_not_forall' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_13113.eqq2theoremfuzzzy001_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_13113.fuzzyCorollary01_ineq_disproof_without_unit_vertexMem' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2604_13113.fuzzyCorollary01_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2604_13113.fuzzyCorollary01_not_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2604.13113/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2604_13113.theoremfuzzzy001_disproof": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_13113.theoremfuzzzy001_not_forall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_13113.eqq2theoremfuzzzy001_disproof": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_13113.fuzzyCorollary01_ineq_disproof_without_unit_vertexMem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_13113.fuzzyCorollary01_disproof": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2604_13113.fuzzyCorollary01_not_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2606.11515": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 17.72,
+      "build_jobs": "8528",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 16.57,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 8 local modules and 5968 dependency modules; no duplicate declarations.\naxioms: audited 730 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.11515/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2606_11515.bregman_div_strict_decrease_of_not_isMinOn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2606_11515.convergesWithOrderRate_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_11515.adjustedFermiDiracEntropy_plus_sign_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2606_11515.refutedProbVec_def' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_11515.refutedProbVec_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_11515.refutedAlpha_def' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.11515/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2606_11515.bregman_div_strict_decrease_of_not_isMinOn": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_11515.convergesWithOrderRate_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_11515.adjustedFermiDiracEntropy_plus_sign_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_11515.refutedProbVec_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_11515.refutedProbVec_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_11515.refutedAlpha_def": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2606.29190": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 19.11,
+      "build_jobs": "7362",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.52,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 5386 dependency modules; no duplicate declarations.\naxioms: audited 987 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.29190/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2606_29190.prop_1_1_hfVectorField_not_tangent_to_wall' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2606_29190.dilogPartialCoeffSigned_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_29190.tendsto_dilogPartialCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_29190.dilogPartialCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_29190.rayDilogLimitCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2606_29190.dilogPartialCoeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2606.29190/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2606_29190.prop_1_1_hfVectorField_not_tangent_to_wall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_29190.dilogPartialCoeffSigned_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_29190.tendsto_dilogPartialCoeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_29190.dilogPartialCoeff_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_29190.rayDilogLimitCoeff_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2606_29190.dilogPartialCoeff_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2607.08343": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 28.07,
+      "build_jobs": "4732",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 11.5,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 11 local modules and 4068 dependency modules; no duplicate declarations.\naxioms: audited 1149 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.08343/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2607_08343.erratum_exp_euler_eq_no_go' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2607_08343.erratum_exp_table3_no_go' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2607_08343.erratum_exp_anisotropic_deSitter_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_08343.erratum_tdScondition_sign_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_08343.erratum_preq_reduced_sign_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_08343.erratum_preq_pteq_conservation_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.08343/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2607_08343.erratum_exp_euler_eq_no_go": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_08343.erratum_exp_table3_no_go": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_08343.erratum_exp_anisotropic_deSitter_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_08343.erratum_tdScondition_sign_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_08343.erratum_preq_reduced_sign_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_08343.erratum_preq_pteq_conservation_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2607.23688": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 12.89,
+      "build_jobs": "7220",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.82,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 4 local modules and 5318 dependency modules; no duplicate declarations.\naxioms: audited 327 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.23688/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2607_23688.not_piecewiseConstant_maximizes_excessFunctional' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_23688.not_exists_piecewiseConstant_maximizer_on_admissible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_23688.not_satisfiesChuExcessCondition_sinusoidal_of_pos' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_23688.lemma1_printed_bounds_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_23688.not_inductiveModulationCondition_static' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2607_23688.excessFunctional_eq_mul_averageQFactor_sub' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2607.23688/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2607_23688.not_piecewiseConstant_maximizes_excessFunctional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_23688.not_exists_piecewiseConstant_maximizer_on_admissible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_23688.not_satisfiesChuExcessCondition_sinusoidal_of_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_23688.lemma1_printed_bounds_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_23688.not_inductiveModulationCondition_static": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2607_23688.excessFunctional_eq_mul_averageQFactor_sub": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2608.01151": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 29.25,
+      "build_jobs": "6690",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 14.31,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 11 local modules and 5046 dependency modules; no duplicate declarations.\naxioms: audited 1084 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2608.01151/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2608_01151.augRiskENN_le_one_of_not_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_01151.augRisk_le_one_of_not_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_01151.augRisk_eq_one_of_psi_of_not_xi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_01151.augRisk_eq_zero_of_not_xi_of_not_psi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Papers.arxiv_2608_01151.dpIter_of_xi_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_01151.continuous_dpIter_xi_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2608.01151/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2608_01151.augRiskENN_le_one_of_not_both": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_01151.augRisk_le_one_of_not_both": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_01151.augRisk_eq_one_of_psi_of_not_xi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_01151.augRisk_eq_zero_of_not_xi_of_not_psi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_01151.dpIter_of_xi_false": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_01151.continuous_dpIter_xi_false": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
+    },
+    "2608.08981": {
+      "build_exit_code": 0,
+      "build_wall_seconds": 15.91,
+      "build_jobs": "2084",
+      "lake_exe_axioms_rc": 0,
+      "lake_exe_axioms_wall_seconds": 7.5,
+      "lake_exe_axioms_stdout": "duplicate-declarations: checked 7 local modules and 2684 dependency modules; no duplicate declarations.\naxioms: audited 1300 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 0 valid PaperLib megatheorem(s).\naxioms-used: [\"propext\",\"Classical.choice\",\"Quot.sound\"]",
+      "lake_exe_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2608.08981/.lake/packages/PaperLib",
+      "print_axioms_rc": 0,
+      "print_axioms_stdout": "'Papers.arxiv_2608_08981.path3_not_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_08981.lemma_nonsym_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_08981.lemma_sym_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_08981.theorem_univ_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_08981.corollary_no_universal_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Papers.arxiv_2608_08981.nonvacuity_feasible_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "print_axioms_stderr": "warning: PaperLib: repository has local changes:\n  /private/tmp/fp2026-v11-kernel/fp2026/arxiv/2608.08981/.lake/packages/PaperLib",
+      "theorem_axioms": {
+        "Papers.arxiv_2608_08981.path3_not_symmetric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_08981.lemma_nonsym_counterexample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_08981.lemma_sym_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_08981.theorem_univ_refuted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_08981.corollary_no_universal_algorithm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Papers.arxiv_2608_08981.nonvacuity_feasible_symmetric": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "all_checked_theorems_standard_only": true
     }
   },
   "all_3_passed": true,
   "expanded_at": "2026-12-08",
   "all_5_passed": true,
-  "all_passed": true
+  "all_passed": true,
+  "expanded_v11_at": "2026-12-08",
+  "total_papers_checked": 30,
+  "total_audited_declarations": 22729,
+  "total_checked_theorems": 176,
+  "all_30_passed": true
 }

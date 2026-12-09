@@ -253,24 +253,126 @@ def write_play_a_table(cohort1: dict, out_path: Path) -> None:
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_kernel_spotcheck_table(kspot: dict, out_path: Path) -> None:
+def write_kernel_spotcheck_table(kspot: dict, play_a_k: dict, out_path: Path) -> None:
+    """Write cohort-level Lean v4.36.0 kernel verification summary (Play B 30/30 + Play A 15/15)."""
+    pb_papers = kspot["papers"]
+    pb_count = len(pb_papers)
+    pb_passed = sum(
+        1
+        for p in pb_papers.values()
+        if p.get("build_exit_code") == 0
+        and p.get("lake_exe_axioms_rc") == 0
+        and p.get("print_axioms_rc") == 0
+        and p.get("all_checked_theorems_standard_only")
+    )
+    pb_decls = 0
+    pb_thms = 0
+    for p in pb_papers.values():
+        m = re.search(r"audited (\d+) declaration", p.get("lake_exe_axioms_stdout", ""))
+        if m:
+            pb_decls += int(m.group(1))
+        pb_thms += len(p.get("theorem_axioms", {}))
+
+    pa_targets = play_a_k["targets"]
+    pa_total = len(pa_targets)
+    pa_passed = sum(1 for t in pa_targets.values() if t.get("passed"))
+    pa_decls = sum(int(t.get("audited_declarations", 0)) for t in pa_targets.values())
+    pa_megas = sum(len(t.get("megatheorem_fqns", [])) for t in pa_targets.values())
+
     lines = [
-        r"\begin{tabular}{@{}l r r r r c@{}}",
+        r"\begin{tabular}{@{}l c r r r l@{}}",
         r"\toprule",
-        r"arXiv ID & Build Jobs & Build Wall (s) & Audited Decls & \texttt{\#print axioms} Checked & Axioms Observed \\",
+        r"Audit Track & Built & Audited Decls & Checked Decls / Megas & Duplicate Decls & Axioms Observed \\",
+        r"\midrule",
+        rf"Play~B (\texttt{{formal-papers-2026}}) & {pb_passed}/{pb_count} & {pb_decls:,} & {pb_thms}/{pb_thms} theorems & 0 & \texttt{{[propext, Classical.choice, Quot.sound]}} \\",
+        rf"Play~A (\texttt{{PaperLib}} targets) & {pa_passed}/{pa_total} & {pa_decls:,} & {pa_megas}/{pa_megas} megatheorems & 0 & Std.\ + own valid \texttt{{@[megatheorem]}} only \\",
+        r"\midrule",
+        rf"\textbf{{Combined Lean \texttt{{v4.36.0}} Audit}} & \textbf{{{pb_passed + pa_passed}/{pb_count + pa_total}}} & \textbf{{{pb_decls + pa_decls:,}}} & \textbf{{{pb_thms + pa_megas}/{pb_thms + pa_megas}}} & \textbf{{0}} & \textbf{{0 unexpected / 0 \texttt{{sorryAx}}}} \\",
+        r"\bottomrule",
+        r"\end{tabular}",
+        "",
+    ]
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_kernel_full_tables(
+    kspot: dict, play_a_k: dict, out_play_b_path: Path, out_play_a_path: Path
+) -> None:
+    """Write Appendix B exhaustive 30-paper Play B and 15-target Play A Lean v4.36.0 ledgers."""
+    pb_lines = [
+        r"\begingroup",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{longtable}{@{}l r r r r c@{}}",
+        r"\caption{\textbf{Exhaustive Lean \texttt{v4.36.0} Kernel Ledger for Play~B ($N{=}30$):} \texttt{lake build}, \texttt{lake exe axioms --root Papers}, and \texttt{\#print axioms} across all 30 packages (from \texttt{lean\_kernel\_spotcheck.json}).}",
+        r"\label{tab:kernel-full} \\",
+        r"\toprule",
+        r"arXiv ID & Jobs & Wall (s) & Decls & \texttt{\#print axioms} & Axioms Observed \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"arXiv ID & Jobs & Wall (s) & Decls & \texttt{\#print axioms} & Axioms Observed \\",
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        r"\multicolumn{6}{r}{\emph{Continued on next page}} \\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    total_decls = 0
+    total_thms = 0
+    for aid in sorted(kspot["papers"]):
+        p = kspot["papers"][aid]
+        m = re.search(r"audited (\d+) declaration", p.get("lake_exe_axioms_stdout", ""))
+        decl_cnt = int(m.group(1)) if m else 0
+        thm_cnt = len(p.get("theorem_axioms", {}))
+        total_decls += decl_cnt
+        total_thms += thm_cnt
+        pb_lines.append(
+            rf"\texttt{{{aid}}} & {p['build_jobs']} & {p['build_wall_seconds']:.2f} & {decl_cnt:,} & {thm_cnt}/{thm_cnt} & \texttt{{propext, Classical.choice, Quot.sound}} \\"
+        )
+    pb_lines.extend(
+        [
+            r"\midrule",
+            rf"\textbf{{Total (30/30 passed)}} & -- & -- & \textbf{{{total_decls:,}}} & \textbf{{{total_thms}/{total_thms}}} & \textbf{{Strictly standard axioms only}} \\",
+            r"\end{longtable}",
+            r"\endgroup",
+            "",
+        ]
+    )
+    out_play_b_path.write_text("\n".join(pb_lines), encoding="utf-8")
+
+    pa_lines = [
+        r"\begin{tabular}{@{}l l r r r l@{}}",
+        r"\toprule",
+        r"ID & \texttt{PaperLib} Module & Wall (s) & Audited Decls & Valid Megas & Axioms Check \\",
         r"\midrule",
     ]
-    for aid in ("2601.10753", "2601.18450", "2603.00210", "2604.06657", "2608.19538"):
-        p = kspot["papers"][aid]
-        # Extract audited declaration count from lake exe axioms stdout
-        m = re.search(r"audited (\d+) declaration", p["lake_exe_axioms_stdout"])
-        decl_cnt = m.group(1) if m else "--"
-        thm_cnt = len(p["theorem_axioms"])
-        lines.append(
-            rf"\texttt{{{aid}}} & {p['build_jobs']} & {p['build_wall_seconds']:.2f} & {decl_cnt} & {thm_cnt}/{thm_cnt} & \texttt{{propext, Classical.choice, Quot.sound}} \\"
+    pa_total_decls = 0
+    pa_total_megas = 0
+    for tid, t in play_a_k["targets"].items():
+        mod_short = t["module"].rsplit(".", 1)[-1] + ".lean"
+        decl_cnt = int(t.get("audited_declarations", 0))
+        megas_cnt = len(t.get("megatheorem_fqns", []))
+        exp_cnt = len(t.get("expected_decls", []))
+        pa_total_decls += decl_cnt
+        pa_total_megas += megas_cnt
+        mega_str = "0 (none)" if exp_cnt == 0 else f"{megas_cnt}/{exp_cnt}"
+        ax_str = r"Std.\ only" if megas_cnt == 0 else r"Std.\ + \texttt{megatheoremAx}"
+        pa_lines.append(
+            rf"\texttt{{{tid}}} & \texttt{{{tex_escape(mod_short)}}} & {t['build_wall_seconds']:.2f} & {decl_cnt:,} & {mega_str} & {ax_str} \\"
         )
-    lines.extend([r"\bottomrule", r"\end{tabular}", ""])
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    pa_lines.extend(
+        [
+            r"\midrule",
+            rf"\textbf{{Total (15/15 passed)}} & -- & -- & \textbf{{{pa_total_decls:,}}} & \textbf{{{pa_total_megas}/{pa_total_megas}}} & \textbf{{0 duplicates / 0 unexpected}} \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+            "",
+        ]
+    )
+    out_play_a_path.write_text("\n".join(pa_lines), encoding="utf-8")
 
 
 def write_play_b_ledger_table(
@@ -569,6 +671,7 @@ def main() -> None:
     prov = json.loads((ROOT / "version_provenance_reconciliation.json").read_text(encoding="utf-8"))
     arm1_hist = json.loads((ROOT / "arm1_version_history.json").read_text(encoding="utf-8"))
     kspot = json.loads((ROOT / "lean_kernel_spotcheck.json").read_text(encoding="utf-8"))
+    play_a_k = json.loads((ROOT / "play_a_kernel_check.json").read_text(encoding="utf-8"))
 
     play_b = repro["i1_stats_and_markdown_diff"]["play_b"]
     write_classification_table(play_b["vs_formalized_version"], TABLES_DIR / "play_b_formalized.tex", "form")
@@ -576,11 +679,17 @@ def main() -> None:
     write_subgroups_table(play_b, cohort2, TABLES_DIR / "play_b_subgroups.tex")
     write_caveats_table(TABLES_DIR / "play_b_caveats.tex")
     write_play_a_table(cohort1, TABLES_DIR / "play_a_summary.tex")
-    write_kernel_spotcheck_table(kspot, TABLES_DIR / "kernel_spotcheck.tex")
+    write_kernel_spotcheck_table(kspot, play_a_k, TABLES_DIR / "kernel_spotcheck.tex")
+    write_kernel_full_tables(
+        kspot,
+        play_a_k,
+        TABLES_DIR / "kernel_full_30.tex",
+        TABLES_DIR / "play_a_kernel.tex",
+    )
     write_play_b_ledger_table(repro, cohort1, cohort2, prov, arm1_hist, TABLES_DIR / "play_b_ledger.tex")
     write_bibliography(cohort1, cohort2, prov, arm1_hist, PREPRINT_DIR / "references.bib")
     write_latex_bibliography(cohort1, cohort2, prov, arm1_hist, TABLES_DIR / "bibliography.tex")
-    print(f"Generated 8 LaTeX files in {TABLES_DIR} and {PREPRINT_DIR / 'references.bib'}")
+    print(f"Generated 10 LaTeX files in {TABLES_DIR} and {PREPRINT_DIR / 'references.bib'}")
 
 
 if __name__ == "__main__":

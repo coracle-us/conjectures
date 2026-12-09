@@ -2,6 +2,9 @@
 repos/
 sources/
 
+# Extracted raw arXiv .tex diff dossiers from Stage 3 adjudication
+corpus_sweep/stage3_dossiers/
+
 # Local build / release archives (kept locally for arXiv/Zenodo upload)
 release/
 

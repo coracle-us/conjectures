@@ -12,6 +12,7 @@
 - `google-deepmind/formal-papers-2026`: `8cd73ceae7ea5b64c09aafdc37ce69971b5175cc`
 - `google-deepmind/formal-papers` (`PaperLib`): `d081ab71d92aad862e8210b75907fd7dde874dd7`
 - **Upstream Response ([`google-deepmind/formal-papers-2026#26`](https://github.com/google-deepmind/formal-papers-2026/issues/26#issuecomment-7535122364)):** Maintainers confirmed `5/5` `formalization.yaml` metadata fixes on `main` (`74af66e` / `41c3a8d`), removed withdrawn `2603.00210` from public `main` ([`0104612`](https://github.com/google-deepmind/formal-papers-2026/commit/0104612f471dc9a87823e55ffc273517d65d56a7)), added a `v1` scope notice for `2601.12383`, and logged the 6 subsidiary claim-level caveats (`2608.19538`, `2601.12383`, etc.) for internal cleanup.
+- **Post-`v1.1` Corpus Sweep & Upstream Response ([`google-deepmind/formal-papers-2026#30`](https://github.com/google-deepmind/formal-papers-2026/issues/30)):** Full 9,150-entry sweep across `formal-papers-2026` + `formal-papers-2025` ([`corpus_sweep/`](corpus_sweep/)) identified 3 remaining withdrawn `2026` entries (`2602.14772`, `2606.07153`, `2606.23727`) and 1 missing-version metadata regression (`2604.18533`); maintainers verified and fixed all 4 items on public `main`. Adjudication of the top-10 drifted refutations found `8/10` fully patched in live arXiv revisions (`1/10` partially patched, `1/10` unpatched).
 
 ---
 
@@ -67,4 +68,5 @@ cd formal-papers-audit/preprint && tectonic main.tex
 | [`lean_kernel_spotcheck.json`](lean_kernel_spotcheck.json) | Complete 30/30 Play B Lean `v4.36.0` `lake build`, `lake exe axioms --root Papers`, and `#print axioms` logs |
 | [`play_a_kernel_check.json`](play_a_kernel_check.json) | Complete 15/15 Play A `PaperLib` Lean `v4.36.0` `lake build`, `lake exe axioms --module`, and `#print axioms` logs |
 | [`arm1_version_history.json`](arm1_version_history.json), [`version_provenance_reconciliation.json`](version_provenance_reconciliation.json) | arXiv version histories and YAML provenance reconciliations |
+| [`corpus_sweep/`](corpus_sweep/) | Post-`v1.1` 9,150-entry corpus sweep reports (`STAGE1`–`STAGE3`) and JSON datasets (`sweep_2025_2026.json`, `stage2_verified.json`, `stage3_top10_verdicts.json`) |
 | [`ASTRA_FINAL_SIGNOFF.md`](ASTRA_FINAL_SIGNOFF.md) | Multi-pass read-only GPT-6.2 Astra pre-submission audit record |

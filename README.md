@@ -33,7 +33,7 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 | # | Study | Exact Scope | Verification | Primary Artifacts & Reproducer |
 |---:|:---|:---|:---:|:---|
-| **Audit** | [**When AI Formalizes Research Mathematics: Independent Forensic Audit of `formal-papers-2026` & `PaperLib`**](formal-papers-audit/) | **Forensic Audit (2026-12-07 Snapshot)** *(Play B N=30: 30/30 formalized `[27 MAIN, 3 MINOR]`, 28/30 live `[25 MAIN, 3 MINOR, 1 SHIFT, 1 WITHDRAWN]`, 6/30 claim caveats; Play A N=15: 0 bugs, 152/159 flagged files checked; 30/30 Play B + 15/15 Play A exhaustive Lean `v4.36.0` kernel audit: 22,729 Play B + 1,051 Play A decls, 176/176 + 15/15 verified)* | ✅ | [Zenodo DOI](https://doi.org/10.5281/zenodo.24988499) · [GitHub Release](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1) · [Preprint PDF](formal-papers-audit/preprint/main.pdf) · [`formal-papers-audit/README.md`](formal-papers-audit/README.md) · `python3 formal-papers-audit/reproduce_all.py` |
+| **Audit** | [**When AI Formalizes Research Mathematics: Independent Forensic Audit of `formal-papers-2026` & `PaperLib`**](formal-papers-audit/) | **Forensic Audit (2026-12-07 Snapshot)** *(Play B N=30: 30/30 formalized `[27 MAIN, 3 MINOR]`, 28/30 live `[25 MAIN, 3 MINOR, 1 SHIFT, 1 WITHDRAWN]`, 6/30 claim caveats; Play A N=15: 0 bugs, 152/159 flagged files checked; 30/30 Play B + 15/15 Play A exhaustive Lean `v4.36.0` kernel audit: 22,729 Play B + 1,051 Play A decls, 176/176 + 15/15 verified)* | ✅ | [Zenodo DOI](https://doi.org/10.5281/zenodo.24988498) · [GitHub Release](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1) · [Preprint PDF](formal-papers-audit/preprint/main.pdf) · [`formal-papers-audit/README.md`](formal-papers-audit/README.md) · `python3 formal-papers-audit/reproduce_all.py` |
 
 ### Verification Status Legend
 
@@ -151,7 +151,7 @@ Unsolved exploratory probes and superseded drafts are deliberately excluded from
 │   ├── 07-boulanger-heptagon-conjecture-3-6/
 │   ├── 08-billey-pawlowski-conjecture-3/
 │   └── 09-barker-oeis-a206198/
-├── formal-papers-audit/      # Independent forensic audit of formal-papers-2026 & PaperLib (DOI 10.5281/zenodo.24988499)
+├── formal-papers-audit/      # Independent forensic audit of formal-papers-2026 & PaperLib (DOI 10.5281/zenodo.24988498)
 ├── sources/
 │   └── PROVENANCE.md         # Verbatim arXiv / Hexagon Math / priority screening manifest
 ├── ooooooob-version-c/       # Computational counterexample search (arXiv:2605.23213)
@@ -187,6 +187,6 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 - **Preprint 7 (Boulanger Conjecture 3.6 / `arXiv:2501.14657`):** DOI [`10.5281/zenodo.24937938`](https://doi.org/10.5281/zenodo.24937938) · Hexagon [`2612.00696v1`](https://hexagonmath.org/abs/2612.00696) *(reserved)*
 - **Preprint 8 (Billey–Pawlowski Conjecture 3 / OEIS A224287):** DOI [`10.5281/zenodo.24938156`](https://doi.org/10.5281/zenodo.24938156) · Hexagon [`2612.00697v1`](https://hexagonmath.org/abs/2612.00697) *(reserved)*
 - **Preprint 9 (Barker Conjecture / OEIS A206198):** DOI [`10.5281/zenodo.24938332`](https://doi.org/10.5281/zenodo.24938332) · Hexagon [`2612.00699v1`](https://hexagonmath.org/abs/2612.00699) *(reserved)*
-- **Independent Forensic Audit (`formal-papers-2026` & `PaperLib`):** DOI [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499) · GitHub Release [`formal-papers-audit-v1.1`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)
+- **Independent Forensic Audit (`formal-papers-2026` & `PaperLib`):** DOI [`10.5281/zenodo.24990455`](https://doi.org/10.5281/zenodo.24990455) (`v1.1`) · Concept DOI [`10.5281/zenodo.24988498`](https://doi.org/10.5281/zenodo.24988498) *(supersedes `v1.0` [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499))* · GitHub Release [`formal-papers-audit-v1.1`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)
 
 When citing an individual theorem or counterexample, please cite both the corresponding preprint DOI / software archive and the primary publications of the original conjectures and prior-priority work listed in [`CONTENTS.md`](CONTENTS.md#primary-sources).

@@ -1,16 +1,17 @@
 # Forensic Audit of Autonomous Lean 4 Formalizations (`formal-papers-2026` & `PaperLib`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988499.svg)](https://doi.org/10.5281/zenodo.24988499) [![Release](https://img.shields.io/badge/GitHub%20Release-formal--papers--audit--v1.1-blue)](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988498.svg)](https://doi.org/10.5281/zenodo.24988498) [![Release](https://img.shields.io/badge/GitHub%20Release-formal--papers--audit--v1.1-blue)](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Repository:** `https://github.com/coracle-us/conjectures` (`formal-papers-audit/`)  
 **Preprint:** [`preprint/main.pdf`](preprint/main.pdf) ([`preprint/main.tex`](preprint/main.tex))  
-**Zenodo Preprint DOI:** [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499) ([Zenodo Record](https://zenodo.org/records/24988499))  
+**Zenodo Preprint DOI (`v1.1`):** [`10.5281/zenodo.24990455`](https://doi.org/10.5281/zenodo.24990455) ([Zenodo Record](https://zenodo.org/records/24990455)) · **Concept DOI:** [`10.5281/zenodo.24988498`](https://doi.org/10.5281/zenodo.24988498) *(supersedes `v1.0` [`10.5281/zenodo.24988499`](https://doi.org/10.5281/zenodo.24988499))*  
 **GitHub Release:** [`formal-papers-audit-v1.1`](https://github.com/coracle-us/conjectures/releases/tag/formal-papers-audit-v1.1)  
 **Audit Snapshot Date:** December 7, 2026  
 **Pinned Upstream Commits Audited:**
 - `google-deepmind/formal-papers-2026`: `8cd73ceae7ea5b64c09aafdc37ce69971b5175cc`
 - `google-deepmind/formal-papers` (`PaperLib`): `d081ab71d92aad862e8210b75907fd7dde874dd7`
+- **Upstream Response ([`google-deepmind/formal-papers-2026#26`](https://github.com/google-deepmind/formal-papers-2026/issues/26#issuecomment-7535122364)):** Maintainers confirmed `5/5` `formalization.yaml` metadata fixes on `main` (`74af66e` / `41c3a8d`), removed withdrawn `2603.00210` from public `main` ([`0104612`](https://github.com/google-deepmind/formal-papers-2026/commit/0104612f471dc9a87823e55ffc273517d65d56a7)), added a `v1` scope notice for `2601.12383`, and logged the 6 subsidiary claim-level caveats (`2608.19538`, `2601.12383`, etc.) for internal cleanup.
 
 ---
 

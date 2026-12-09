@@ -1,0 +1,220 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Disproof of Danai-Ellis-Thanatipanonda Conjecture 3.1 on Multi-Pile OOOOOOB (Version C) and Failure of Threshold Amendments},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\NNpos}{\mathcal{N}}
+\newcommand{\OO}{\textsc{oooooob}}
+
+\begin{document}
+
+\title[Disproof of Danai--Ellis--Thanatipanonda Conjecture~3.1]%
+  {Disproof of Conjecture~3.1 on Multi-Pile OOOOOOB (Version~C) and Failure of Threshold Amendments}
+
+\author{Jon McBee}
+\address{Independent Researcher (Coracle)}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{91A46, 05-08, 68V20}
+\keywords{Combinatorial games, impartial games, OOOOOOB, subtraction games, Lean~4, kernel-verified disproof}
+
+\begin{abstract}
+In \emph{Generalizing \textup{\textsc{oooooob}}} (\emph{Discrete Math.\ Lett.} \textbf{18}, 2026, pp.\ 129--136), Danai, Ellis, and Thanatipanonda introduce Version~C of multi-pile \textsc{oooooob}, in which a player may remove one token from a single pile or one token each from two distinct piles. Extending their complete characterization for piles of size at most~$3$, they formulate Conjecture~3.1: any position with $a_i \ge 2$ piles of each size $i \in \{1,\dots,n\}$, except $(1,1,2,2,3,3,3)$, is a $\PP$-position if and only if the total number of tokens is divisible by~$3$.
+
+We disprove Conjecture~3.1 in both directions at $n = 7$ and certify the disproof completely in zero-Mathlib Lean~4.33.1 via a shared $11{,}680$-node winning-strategy certificate (\texttt{zero sorry}, \texttt{zero native\_decide}, standard axioms only). Explicitly, $(2^6,3) = (2,2,2,2,2,2,3)$ ($63 \equiv 0 \pmod 3$ tokens) is an $\NNpos$-position moving in one step to the $\PP$-position $(0,2,2,2,2,2,3)$ ($61 \equiv 1 \pmod 3$ tokens), while $(2,2,2,2,2,2,4)$ ($70 \equiv 1 \pmod 3$ tokens) is a $\PP$-position. Along $(2^6,b)$, mismatches form the finite nine-point phase-shift island $b \in \{3,4,6,7,\allowbreak 9,10,12,13,15\}$ before returning to modulo-$3$ behavior through $b \le 28$. Furthermore, using two independent exact C solvers (combinadic memoization and $64$-bit packed open-addressed hashing), we show that the symmetric all-twos position fails at $n = 8$ ($72$ tokens) and $n = 9$ ($90$ tokens), and that even the strengthened threshold $a_i \ge 3$ fails in both directions at $n = 9$: all-threes $(3^9)$ ($135 \equiv 0 \pmod 3$ tokens) is an $\NNpos$-position (moving to $(1,3^8)$, $133$ tokens), and $(4,3^7,4)$ ($145 \equiv 1 \pmod 3$ tokens) is a $\PP$-position.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The two-pile combinatorial game \textsc{one-or-one-or-one-of-both} (\OO) is played under normal-play convention: a player removes either one token from a single pile or one token from each pile, so $(x,y)$ is a $\PP$-position if and only if $x$ and $y$ are both even. Danai, Ellis, and Thanatipanonda~\cite{danai2026oooooob} investigate three multi-pile generalizations of \OO. In \emph{Version~C}, a position is a finite multiset of positive pile sizes, and on each turn a player may either:
+\begin{enumerate}
+  \item remove $1$ token from one pile, or
+  \item choose two distinct piles and remove $1$ token from each.
+\end{enumerate}
+Let $(a_1,\dots,a_n) \in \NN^n$ denote the position containing $a_i$ piles of size~$i$ for each $1 \le i \le n$ (dropping empty piles), with total token count $T(a) = \sum_{i=1}^n i\,a_i$. After proving that all-even positions are always $\PP$-positions (Lemma~1.1) and classifying all positions with maximum pile size at most~$3$ (Lemma~3.3), Danai, Ellis, and Thanatipanonda propose the following conjecture on the basis of computer checks for $a_i \le 5$ and $n \le 5$.
+
+\begin{conjecture}[Danai--Ellis--Thanatipanonda~\cite{danai2026oooooob}, Conjecture~3.1]\label{conj:3.1}
+Suppose a Version~C position has $a_1, a_2, \dots, a_n$ piles of sizes $1, 2, \dots, n$ respectively, with $a_i \ge 2$ for all $1 \le i \le n$, and suppose the position is not $1,1,2,2,3,3,3$ (i.e., $(2,2,3)$). Then it is a $\PP$-position if and only if the total number of tokens is a multiple of~$3$.
+\end{conjecture}
+
+\begin{remark}[Boundary cases at $n=2$]\label{rem:n2}
+Taken literally for $n=2$, Conjecture~\ref{conj:3.1} already fails at $(2,2)$ ($1,1,2,2$, $T=6$, $\NNpos$-position since removing both $1$-piles yields all-even $2,2$) and $(2,5)$ ($1,1,2,2,2,2,2$, $T=12$, $\NNpos$-position moving to $2,2,2,2,2$). Since these appear explicitly in the authors' own Lemma~3.3, $n \ge 3$ was clearly intended in Conjecture~\ref{conj:3.1}. Both $(2,2)$ and $(2,5)$ are verified in Lean~4.33.1 (\texttt{win\_G0a}, \texttt{win\_G0b}).
+\end{remark}
+
+Our main theorems show that Conjecture~\ref{conj:3.1} fails genuinely for $n \ge 7$ in both logical directions, and that raising the minimum multiplicity threshold from $a_i \ge 2$ to $a_i \ge 3$ fails at $n = 9$.
+
+\begin{theorem}[Lean~4.33.1 kernel-verified disproof at $n=7$]\label{thm:lean-n7}
+Conjecture~\ref{conj:3.1} is false for $n \ge 3$ in both directions:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Forward direction fails:} The position $G_1 = (2,2,2,2,2,2,3)$ (i.e., $1^2,2^2,3^2,4^2,5^2,6^2,7^3$) has $T(G_1) = 63 \equiv 0 \pmod 3$, yet is an $\NNpos$-position. Taking one token from each $1$-pile moves to $H_1 = (0,2,2,2,2,2,3)$ ($T(H_1) = 61 \equiv 1 \pmod 3$), which is a $\PP$-position.
+  \item[\textup{(b)}] \emph{Reverse direction fails:} The position $G_2 = (2,2,2,2,2,2,4)$ (i.e., $1^2,2^2,3^2,4^2,5^2,6^2,7^4$) has $T(G_2) = 70 \equiv 1 \pmod 3$, yet is a $\PP$-position.
+\end{enumerate}
+Both statements are formalized from the list-based rules of Version~C and proved in zero-Mathlib Lean~4.33.1 via the theorems \texttt{disproof\_\allowbreak conjecture\_\allowbreak 3\_1\_\allowbreak forward} and \texttt{disproof\_\allowbreak conjecture\_\allowbreak 3\_1\_\allowbreak reverse} in namespace \texttt{OOOOOOB}, with standard axioms only and zero escape axioms.
+\end{theorem}
+
+\begin{theorem}[Exact failure landscape for $n \le 9$]\label{thm:landscape}
+Exact dynamic programming (independently cross-checked across combinadic memoization, $64$-bit packed open-addressed hashing, and exact Python sorted-tuple verification for $n \le 7$) establishes:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{No small-$n$ failures in ranges tested:} Exhaustive search confirms $0$ non-excluded mismatches for $(n,A) \in \{(3,12), (4,10), (5,8), (6,12)\}$ ($2 \le a_i \le A$).
+  \item[\textup{(b)}] \emph{Minimal $n=7$ witnesses and finite island:} At $n=7$ with $2 \le a_i \le 9$ ($2{,}097{,}152$ positions), $224$ positions disagree with $T \equiv 0 \pmod 3$; $G_1$ ($63$ tokens) is the unique smallest forward counterexample and $G_2$ ($70$ tokens) is the smallest reverse counterexample. Along $(2,2,2,2,2,2,b)$ for $2 \le b \le 28$, mismatches occur precisely at the nine values $b \in \{3,4,6,7,9,10,12,13,15\}$, after which parity-mod-$3$ agreement holds for all $16 \le b \le 28$.
+  \item[\textup{(c)}] \emph{Symmetric all-twos disproofs:} $(2^8)$ at $n=8$ ($T=72 \equiv 0 \pmod 3$) is an $\NNpos$-position with $27$ $\PP$-options (all of $70$ tokens), and $(2^7,4)$ ($T=88 \equiv 1 \pmod 3$) is a $\PP$-position. At $n=9$, $(2^9)$ ($T=90$), $(2^8,3)$ ($T=99$), and $(2^8,4)$ ($T=108$) are all $\NNpos$-positions.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Refutation of the amended threshold $a_i \ge 3$ at $n = 9$]\label{thm:n9-three}
+Every $n = 7$ position with $a_i \ge 3$ and $\sum_{i=1}^7 a_i \le 32$, as well as $n = 8$ $(3^8)$ ($T = 108$), obeys the modulo-$3$ rule. At $n = 9$, however, the natural threshold amendment $a_i \ge 3$ fails in both directions:
+\begin{enumerate}
+  \item[\textup{(a)}] The all-threes position $(3^9)$ has $T = 135 \equiv 0 \pmod 3$, yet is an $\NNpos$-position admitting $15$ $\PP$-options of $133$ tokens, beginning with $(1,3,3,3,3,3,3,3,3)$ (moving both $1$-piles to size $0$).
+  \item[\textup{(b)}] The position $(4,3,3,3,3,3,3,3,4)$ has $T = 145 \equiv 1 \pmod 3$, yet is a $\PP$-position.
+\end{enumerate}
+Across all $220$ positions at $n = 9$ satisfying $a_i \ge 3$ and $\sum_{i=1}^9 a_i \le 30$, $25$ disagree with $T \equiv 0 \pmod 3$; both $(3^9)$ and $(4,3^7,4)$ were verified independently by combinadic dynamic programming and $64$-bit packed open-addressed hashing.
+\end{theorem}
+
+\section{Formal Model and Lean~4.33.1 Certification}\label{sec:lean}
+
+To make Theorem~\ref{thm:lean-n7} completely self-contained and immune to floating-point or subtle indexing bugs, we formalize Version~C from first principles in core Lean~4.33.1 without Mathlib or any external dependency.
+
+\subsection{Rules, Determinacy, and Lemma~1.1 (\texttt{OOOOOOB/Game.lean})}
+
+A game state is represented directly as a list of pile sizes $p : \texttt{List Nat}$, where $0$ entries correspond to empty piles (unavailable to pick) and $T(p) = \texttt{totalTokens}\ p$ sums all entries. The transition relation \texttt{Step} $p$ $q$ has two constructors:
+\begin{itemize}
+  \item \texttt{Step.one} decrements one entry $p[i] > 0$ at index $i < p.\texttt{length}$;
+  \item \texttt{Step.two} decrements two entries $p[i] > 0$ and $p[j] > 0$ at distinct indices $i \neq j$.
+\end{itemize}
+Because every transition strictly decreases \texttt{totalTokens} (\texttt{Step.totalTokens\_lt}), normal-play outcome classes \texttt{Win} ($\NNpos$) and \texttt{Lose} ($\PP$) are defined cleanly by mutual induction: \texttt{Win p} holds if some \texttt{Step p q} reaches \texttt{Lose q}, and \texttt{Lose p} holds if every \texttt{Step p q} reaches \texttt{Win q}. Strong induction on \texttt{totalTokens} establishes determinacy (\texttt{not\_win\_and\_lose}, \texttt{win\_or\_lose}) and Lemma~1.1 (\texttt{allEven\_lose}: if every $x \in p$ is even, then \texttt{Lose p}).
+
+Conjecture~\ref{conj:3.1} is stated verbatim on \texttt{List Nat} via \texttt{IsConjecture3\_1Pos n p} (requiring $n \ge 3$, $\forall x \in p,\ x \le n$, $\forall k \in [1,n],\ p.\texttt{count}\ k \ge 2$, and exclusion of $(2,2,3)$), together with \texttt{Conjecture3\_1\_literal} without $n \ge 3$.
+
+\subsection{35-Bit Count-Vector Soundness Bridge (\texttt{OOOOOOB/Bridge7.lean})}
+
+For $7$-pile-size positions with $p.\texttt{length} \le 31$ and $\forall x \in p,\ x \le 7$, each multiplicity $c_k = p.\texttt{count}\ k$ satisfies $c_k \le 31 < 32$. We pack $(c_1,\dots,c_7)$ injectionally into a $35$-bit natural number at radix~$32$:
+\[
+  \texttt{pack7}(c_1,\dots,c_7) = \sum_{k=1}^7 c_k \cdot 32^{k-1}.
+\]
+Both $H_1$ ($13$ non-empty piles, $T=61$) and $G_2$ ($16$ non-empty piles, $T=70$) stay well inside length $31$ throughout any play sequence, and \texttt{Bridge7.lean} proves exact forward and backward simulations (\texttt{step\_to\_applyM} and \texttt{applyM\_to\_step}) between \texttt{Step} on \texttt{List Nat} and the $35$-index binary-dispatched move evaluator \texttt{applyM} on $35$-bit codes.
+
+Winning-strategy certificates are stored in a balanced binary search tree \texttt{KT} whose nodes carry pairs $(k, \texttt{reps})$, where $k$ is the $35$-bit packed non-even $\PP$-state and \texttt{reps} packs a $6$-bit winning reply index $r \in \{0,\dots,34\}$ for each legal opponent move from $k$. For each checked node, \texttt{checkNode} verifies that every legal opponent move $k \to o$ has a valid packed reply $o \to q$ landing either in \texttt{allEvenP} (discharged directly by \texttt{allEven\_lose}) or inside the tree \texttt{KT.mem}. The master reflection theorem \texttt{cert\_lose} proves that whenever \texttt{kt.all (checkNode kt) = true}, every bounded position $p$ satisfying \texttt{allEvenP} or \texttt{kt.mem} satisfies \texttt{Lose p}.
+
+\subsection{Shared 32-Way Parallel Certificate (\texttt{CertTree}, \texttt{CertCheck}, \texttt{CertH1}, \texttt{CertG2})}
+
+A layer-by-layer greedy hitting-set compressor (\texttt{verify/\allowbreak generate\_\allowbreak lean\_\allowbreak certs.py}) constructs a single shared winning-strategy DAG covering both $H_1$ and $G_2$ with $11{,}680$ non-even $\PP$-nodes (compared with $4{,}822$ for $H_1$ alone and $11{,}590$ for $G_2$ alone). Splitting the balanced tree at depth~$5$ partitions the nodes into $32$ subtrees \texttt{sub00}--\texttt{sub31} (in \texttt{CertTree.lean}) checked independently in parallel modules \texttt{Cert/\allowbreak Chunk00.lean}--\texttt{Chunk31.lean} via kernel reduction, and reassembled over the $31$ top-level spine nodes in \texttt{CertCheck.lean}. Running \texttt{lake env lean audit\_\allowbreak axioms.lean} confirms that all $14$ exported theorems in \texttt{OOOOOOB/\allowbreak Main.lean} use only standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}), with \texttt{G1\_mod3} and \texttt{G2\_mod3} axiom-free.
+
+\section{The Phase-Shift Mechanism and Empirical Landscape}\label{sec:landscape}
+
+Inspection of the counterexamples reveals a clear structural explanation for why Conjecture~\ref{conj:3.1} breaks at $n = 7$ despite holding through $n \le 6$ (except $(2,2,3)$) and why $a_i \ge 3$ still breaks at $n = 9$.
+
+\subsection{The \texorpdfstring{$(2,2,2,2,2,2,b)$}{(2,2,2,2,2,2,b)} Phase-Shift Island at \texorpdfstring{$n=7$}{n=7}}
+
+Because $(0,2,2,2,2,2,3) = H_1$ has $61 \equiv 1 \pmod 3$ tokens and turns out to be a $\PP$-position, its parent $G_1 = (2,2,2,2,2,2,3)$ ($63 \equiv 0 \pmod 3$) acquires a winning move to $H_1$ by removing both $1$-piles. Once one $\PP$-position exists at residue $1 \pmod 3$ instead of $0 \pmod 3$, local $1$- and $2$-token transitions shift the $\PP$-lattice by $+1 \pmod 3$ over a bounded neighborhood, producing the alternating pattern summarized in Table~\ref{tab:island}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact outcome classes along $(2,2,2,2,2,2,b)$ for $b \in \{2,\dots,16\}$ at $n=7$. After $b = 15$, all $16 \le b \le 28$ conform to $T \equiv 0 \pmod 3$.}\label{tab:island}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$b$ & $T(2^6,b)$ & $T \bmod 3$ & Outcome & $b$ & $T(2^6,b)$ & $T \bmod 3$ & Outcome \\
+\midrule
+$2$  & $56$  & $2$ & $\NNpos$ & $10$ & $112$ & $1$ & $\PP^\dagger$ \\
+$3$  & $63$  & $0$ & $\NNpos^\dagger$ & $11$ & $119$ & $2$ & $\NNpos$ \\
+$4$  & $70$  & $1$ & $\PP^\dagger$ & $12$ & $126$ & $0$ & $\NNpos^\dagger$ \\
+$5$  & $77$  & $2$ & $\NNpos$ & $13$ & $133$ & $1$ & $\PP^\dagger$ \\
+$6$  & $84$  & $0$ & $\NNpos^\dagger$ & $14$ & $140$ & $2$ & $\NNpos$ \\
+$7$  & $91$  & $1$ & $\PP^\dagger$ & $15$ & $147$ & $0$ & $\NNpos^\dagger$ \\
+$8$  & $98$  & $2$ & $\NNpos$ & $16$ & $154$ & $1$ & $\NNpos$ \\
+$9$  & $105$ & $0$ & $\NNpos^\dagger$ & $17$ & $161$ & $2$ & $\NNpos$ \\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize $^\dagger$Mismatches relative to the $T \equiv 0 \pmod 3$ prediction ($16 \le b \le 28$ all give $\NNpos$ or $\PP$ as predicted).}
+\end{tabular}
+\end{table}
+
+\subsection{Why \texorpdfstring{$a_i \ge 3$}{ai >= 3} Still Fails at \texorpdfstring{$n = 9$}{n = 9}}
+
+Why is the critical dimension $n = 7$ for $a_i \ge 2$ and $n = 9$ for $a_i \ge 3$? Recall Lemma~1.1: removing all odd-sized piles via a single move leaves an all-even position, which is automatically $\PP$. For $(2,\dots,2)$ ($n$ pile sizes, $2$ piles each), removing both $1$-piles leaves $(0,2,2,\dots,2)$ ($T = n(n+1) - 2$). To land in residue $1 \pmod 3$ when all $a_i = 2$, or near an odd-sum perturbation $(0,2,\dots,2,3)$ with total $\sum_{i=1}^n 2i - 2 + n \equiv 1 \pmod 3$, requires $n(n+2) - 2 \equiv 1 \pmod 3$, i.e., $n(n+2) \equiv 0 \pmod 3$, first occurring above $n=3$ at $n=6, 7$ and giving the minimal $n=7$ drop from $63$ to $61$. More symmetrically, the all-twos position $(2^n)$ has $T = n(n+1) \equiv 0 \pmod 3$ whenever $n \equiv 0, 2 \pmod 3$ ($n = 2, 3, 5, 6, 8, 9, \dots$), and indeed $(2^8)$ ($T=72$) and $(2^9)$ ($T=90$) both fail.
+
+Under the stricter hypothesis $a_i \ge 3$, $(3^n)$ has total token count $T = \frac{3}{2}n(n+1) \equiv 0 \pmod 3$ for every~$n$, while dropping two $1$-piles reaches $(1,3,\dots,3)$ ($T \equiv 1 \pmod 3$). Table~\ref{tab:summary} collects all verified witness families through $n = 9$.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of verified Version~C witness families for $2 \le n \le 9$.}\label{tab:summary}
+\small
+\begin{tabular}{@{}clrrcl@{}}
+\toprule
+$n$ & Position $(a_1,\dots,a_n)$ & Tokens & $\bmod 3$ & Outcome & Verification \\
+\midrule
+$2$ & $(2,2)$ & $6$ & $0$ & $\NNpos$ & Lean~4, C, Python \\
+$2$ & $(2,5)$ & $12$ & $0$ & $\NNpos$ & Lean~4, C, Python \\
+$7$ & $(2,2,2,2,2,2,3) = G_1$ & $63$ & $0$ & $\NNpos$ & Lean~4, C, Python \\
+$7$ & $(0,2,2,2,2,2,3) = H_1$ & $61$ & $1$ & $\PP$ & Lean~4, C, Python \\
+$7$ & $(2,2,2,2,2,2,4) = G_2$ & $70$ & $1$ & $\PP$ & Lean~4, C, Python \\
+$8$ & $(2,2,2,2,2,2,2,2)$ & $72$ & $0$ & $\NNpos$ & C ($2\times$) \\
+$8$ & $(2,2,2,2,2,2,2,4)$ & $88$ & $1$ & $\PP$ & C ($2\times$) \\
+$8$ & $(3,3,3,3,3,3,3,3)$ & $108$ & $0$ & $\PP$ & C \\
+$9$ & $(2,2,2,2,2,2,2,2,2)$ & $90$ & $0$ & $\NNpos$ & C \\
+$9$ & $(3,3,3,3,3,3,3,3,3)$ & $135$ & $0$ & $\NNpos$ & C ($2\times$) \\
+$9$ & $(1,3,3,3,3,3,3,3,3)$ & $133$ & $1$ & $\PP$ & C ($2\times$) \\
+$9$ & $(4,3,3,3,3,3,3,3,4)$ & $145$ & $1$ & $\PP$ & C ($2\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Open question]
+Every counterexample observed for $n \le 8$ with $a_i \ge 2$ fails at $a_1 \ge 2$, and every $n = 9$ mismatch found among $a_i \ge 3$ ($\sum a_i \le 30$) produces anomalous $\PP$-positions exclusively at $T \equiv 1 \pmod 3$. It remains open whether there exists a growing threshold function $f(n)$ (e.g., linear in~$n$) such that $a_i \ge f(n)$ for all $1 \le i \le n$ forces $(a_1,\dots,a_n)$ to be a $\PP$-position if and only if $3 \mid T(a)$.
+\end{remark}
+
+\section{Reproducibility}\label{sec:repro}
+
+All code and certificates live in \texttt{preprints/10-danai-ellis-thanatipanonda-oooooob/}:
+\begin{itemize}
+  \item \textbf{Lean~4.33.1 verification (zero Mathlib):}
+  \begin{verbatim}
+  cd lean && lake build && lake env lean audit_axioms.lean
+  \end{verbatim}
+  \item \textbf{Independent exact C and zero-float Python verifiers:}
+  \begin{verbatim}
+  cc -O3 verify/verify_oooooob.c -o /tmp/verify_oooooob
+  /tmp/verify_oooooob
+  cc -O3 verify/verify_n9_cross.c -o /tmp/verify_n9_cross
+  /tmp/verify_n9_cross
+  python3 verify/verify_oooooob.py
+  \end{verbatim}
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{danai2026oooooob}
+A.~Danai, P.~Ellis, and T.~A.~Thanatipanonda,
+\emph{Generalizing \textup{\textsc{oooooob}}},
+Discrete Mathematics Letters \textbf{18} (2026), 129--136;
+\href{https://arxiv.org/abs/2605.23213}{\texttt{arXiv:2605.23213v1}}.
+
+\end{thebibliography}
+
+\end{document}

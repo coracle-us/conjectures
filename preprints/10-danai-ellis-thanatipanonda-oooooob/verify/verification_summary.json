@@ -1,0 +1,226 @@
+{
+  "paper": "arXiv:2605.23213v1 / Discrete Math. Lett. 18 (2026), 129-136",
+  "ast_zero_float_violations": 0,
+  "n2_literal_omissions": [
+    {
+      "counts": [
+        2,
+        2
+      ],
+      "tokens": 6,
+      "mod3": 0,
+      "actual": "N"
+    },
+    {
+      "counts": [
+        2,
+        5
+      ],
+      "tokens": 12,
+      "mod3": 0,
+      "actual": "N"
+    }
+  ],
+  "n7_witnesses": {
+    "G1": {
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "tokens": 63,
+      "mod3": 0,
+      "actual": "N",
+      "num_p_options": 10,
+      "H1_counts": [
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "H1_tokens": 61
+    },
+    "G2": {
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "tokens": 70,
+      "mod3": 1,
+      "actual": "P"
+    },
+    "line_222222b_mismatches_b2_to_7_python": [
+      {
+        "b": 3,
+        "tokens": 63,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 4,
+        "tokens": 70,
+        "mod3": 1,
+        "actual": "P"
+      },
+      {
+        "b": 6,
+        "tokens": 84,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 7,
+        "tokens": 91,
+        "mod3": 1,
+        "actual": "P"
+      }
+    ],
+    "line_222222b_mismatches_b2_to_28_cross_c": [
+      {
+        "b": 3,
+        "tokens": 63,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 4,
+        "tokens": 70,
+        "mod3": 1,
+        "actual": "P"
+      },
+      {
+        "b": 6,
+        "tokens": 84,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 7,
+        "tokens": 91,
+        "mod3": 1,
+        "actual": "P"
+      },
+      {
+        "b": 9,
+        "tokens": 105,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 10,
+        "tokens": 112,
+        "mod3": 1,
+        "actual": "P"
+      },
+      {
+        "b": 12,
+        "tokens": 126,
+        "mod3": 0,
+        "actual": "N"
+      },
+      {
+        "b": 13,
+        "tokens": 133,
+        "mod3": 1,
+        "actual": "P"
+      },
+      {
+        "b": 15,
+        "tokens": 147,
+        "mod3": 0,
+        "actual": "N"
+      }
+    ]
+  },
+  "n8_witnesses_cross_checked_in_c": {
+    "all_twos": {
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "tokens": 72,
+      "mod3": 0,
+      "actual": "N",
+      "num_p_options": 27
+    },
+    "twos_plus_4": {
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "tokens": 88,
+      "mod3": 1,
+      "actual": "P"
+    }
+  },
+  "n9_ai_ge_3_witnesses_cross_checked_in_c": {
+    "all_threes": {
+      "counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "tokens": 135,
+      "mod3": 0,
+      "actual": "N",
+      "first_p_option": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "num_p_options": 15
+    },
+    "threes_4_last_4": {
+      "counts": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "tokens": 145,
+      "mod3": 1,
+      "actual": "P"
+    }
+  }
+}

@@ -40,3 +40,9 @@ the 61-token P-position after the winning move, with checkable winning-strategy 
 that the rule fails along the whole line of two piles of each size 1..6 plus a7 sevens for a7 = 3, 4, 6, 7, 9, 10, 12,
 and that 3,2,2,2,2,2,5 (counts; 78 tokens) is an N-position, matching our search. No person has reviewed this yet.
 The 'at least 3 piles of each size' observation is a finite-range observation only (n <= 8), not a theorem.
+
+---
+
+## Lean 4.33.1 Formalization & Preprint (`preprints/10-danai-ellis-thanatipanonda-oooooob/`)
+
+A complete, zero-Mathlib Lean 4.33.1 kernel-verified disproof of both directions at $n = 7$ (`G1` 63 tokens $\mathcal{N}$, `G2` 70 tokens $\mathcal{P}$), together with two independent exact C verifiers refuting the amended $a_i \ge 3$ threshold at $n = 9$ (both `(3,...,3)` 135 tokens $\mathcal{N}$ and `(4,3,...,3,4)` 145 tokens $\mathcal{P}$) and standalone `amsart` preprint, has been added in [`preprints/10-danai-ellis-thanatipanonda-oooooob/`](../preprints/10-danai-ellis-thanatipanonda-oooooob/).

@@ -24,3 +24,8 @@ tau = 12 and tau = 21). Sanity check in the same script: descents reproduce the 
 | The other four Class 69 patterns are not | Computer-checked (Python). Not in Lean. Not reviewed. |
 
 No counterexample found for the four survivors. This is evidence, not a proof.
+
+## Prior-priority note (December 2026)
+- On unrestricted permutations $\mathfrak{S}_n$, Class 69 equidistribution was proved by Philip B. Zhang and Xiangqian Zhao (*"Equidistribution of mesh patterns of length 2"*, [arXiv:2607.04111](https://arxiv.org/abs/2607.04111), July 2026).
+- On involutions $\mathcal{I}_n$, the equidistribution of the four surviving patterns $A, B, C, D$ (Conjecture 1 of Fang–Fu–Kitaev–Li–Su–Sun, [arXiv:2606.14367v2](https://arxiv.org/abs/2606.14367); designated `INV-099`) was proved by Xinyu Su and Philip B. Zhang (*"Equidistribution of mesh patterns of length 2 on involutions"*, [arXiv:2610.33028](https://arxiv.org/abs/2610.33028), October 2026, Theorem `thm:099`).
+- What remains open from `arXiv:2610.33028` is an explicit distribution or enumeration formula for `INV-099` (the sole unenumerated class among the 25 nontrivial involution classes).

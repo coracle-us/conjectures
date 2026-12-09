@@ -1,0 +1,614 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Universal Nimber Structure, the Winning Ways Formula, and Proof of the Additive Sink-Wall Duality Conjecture},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\mex}{mex}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\vW}{v_{\mathrm{wall}}}
+\newcommand{\vS}{v_{\mathrm{sink}}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+
+\begin{document}
+
+\title[Additive Sink--Wall Duality and the Winning Ways Formula]%
+  {Universal Nimber Structure, the Winning Ways Formula, and Proof of the Additive Sink--Wall Duality Conjecture}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{91A46, 05A17, 11B83, 68V20}
+\keywords{additive subtraction games, sink subtraction, wall subtraction, nim-values, Winning Ways, Flammenkamp conjecture, Lean 4}
+
+\begin{abstract}
+Let $S(m, \delta) = \{m, m + \delta, 2m + \delta\}$ ($m, \delta \ge 1$) be a three-move additive subtraction set, let $\vW : \NN_0 \to \{0,1,2,3\}$ denote the standard normal-play (wall) Sprague--Grundy nimber sequence, and let $\vS : \NN_0 \to \{0,1,2,3\}$ denote the corresponding sink nimber sequence with $\vS(0) = 0$. Write $d := \delta \bmod 2m \in [0, 2m-1]$, $q := \lfloor \delta/(2m)\rfloor$,
+\[
+  p(m,\delta) \;:=\; \begin{cases}
+    3m + 2\delta - d, & \text{if } d \le m,\\[3pt]
+    \dfrac{m}{\gcd(m, d)}\,(m + 2\delta + d), & \text{if } m < d < 2m,
+  \end{cases}
+\]
+and let $w_n := n + m\lfloor n/m \rfloor + (m+\delta)\lfloor n/D(m,\delta) \rfloor$ ($n \ge 0$) be the classical \emph{Winning Ways} / Flammenkamp sequence, where $D(m,\delta) := (q+1)m$ if $d \le m$ and $D(m,\delta) := qm + d$ otherwise.
+
+We give a completely self-contained, unconditional resolution of the additive sink--wall duality conjecture of Bhagat, Larsson, Manabe, and Yamashita (\texttt{arXiv:2601.18715v3}), valid across both the linear regime ($d \le m$) and the full quadratic regime ($m < d < 2m$) without primitivity or periodicity hypotheses. First, we prove universal nimber characterizations for every additive ruleset $S = \{s_1, s_2, s_1+s_2\}$ ($0 < s_1 < s_2$): $\vW(x)$ and $\vS(y)$ ($y \ge 1$) are completely determined by $\vW^{-1}(0)$ alone, without invoking periodicity. Second, via anti-collision and a unified parity-switched constructive reachability witness, we prove unconditionally for all $m, \delta \ge 1$ that $\vW^{-1}(0) = \{w_n : n \ge 0\}$, that $w_{n+N} = w_n + p(m,\delta)$ for an explicit index period $N(m,\delta)$, and that $w_n + w_{N-1-n} = p(m,\delta) - (2m+\delta) - 1$ for $0 \le n < N$. Third, we deduce pure periodicity of $\vW$ from $x = 0$ and of $\vS$ from $y = 1$ with period $p(m,\delta)$, and prove the conjectured duality
+\[
+  \vW(x) \;=\; \sigma\!\Bigl(\vS\bigl(p(m,\delta) - ((x + m + \delta) \bmod p(m,\delta))\bigr)\Bigr)
+  \qquad \text{for all } x \ge 0,
+\]
+where $\sigma = (0\; 2)(1)(3)$. As a corollary, we correct two typographical slips in Section~3 of \texttt{arXiv:2601.18715v3}, establishing $\mathcal{W}_2 = \{w_n - s_2 : w_n \ge s_2\}$ and refuting the printed $\mathcal{W}_2$ formula on $S=\{2,5,7\}$ at position $20$. The entire theorem chain is kernel-verified in zero-Mathlib Lean~4.33.1 and cross-checked across $7{,}200$ rulesets in exact C and zero-float Python.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Consider an impartial subtraction game with finite move set $S \subset \NN = \{1, 2, 3, \dots\}$ played on a single heap of size $x \in \NN_0 = \NN \cup \{0\}$. Under the classical normal-play \emph{wall convention}, moves leading below $0$ are illegal: the options of $x$ are $\{x - s : s \in S,\, s \le x\}$. Under the \emph{sink convention} introduced by Alth\"ofer and B\"ultermann~\cite{althofer1995superlinear} and systematically investigated by Bhagat, Larsson, Manabe, and Yamashita~\cite{bhagat2026sink}, all positions $y \le 0$ belong to a terminal sink of nim-value $0$: for $y \ge 1$, the options of $y$ are $\{\max(0, y - s) : s \in S\}$, while $0$ is terminal.
+
+Let $\mex(A) := \min(\NN_0 \setminus A)$. For the three-move \emph{additive subtraction set}
+\[
+  S \;=\; \{s_1, s_2, s_3\}, \qquad 0 < s_1 < s_2, \qquad s_3 = s_1 + s_2,
+\]
+the wall and sink nimber sequences $\vW, \vS : \NN_0 \to \{0,1,2,3\}$ satisfy
+\begin{align}
+  \vW(x) &= \mex\{\vW(x - s) : s \in S,\; s \le x\} && (x \ge 0), \label{eq:vw-def}\\
+  \vS(0) &= 0, \qquad
+  \vS(y) = \mex\{\vS(\max(0, y - s)) : s \in S\} && (y \ge 1). \label{eq:vs-def}
+\end{align}
+Setting $m := s_1 \ge 1$ and $\delta := s_2 - s_1 \ge 1$ yields the parametrization $S(m,\delta) = \{m, m+\delta, 2m+\delta\}$. Let $\sigma : \{0,1,2,3\} \to \{0,1,2,3\}$ be the involution $\sigma = (0\; 2)(1)(3)$:
+\[
+  \sigma(0) = 2, \qquad \sigma(1) = 1, \qquad \sigma(2) = 0, \qquad \sigma(3) = 3.
+\]
+Bhagat, Larsson, Manabe, and Yamashita~\cite[Eq.~(2)]{bhagat2026sink} proved that $\vS$ is purely periodic (from $y = 1$) with period length $p(m,\delta)$ given below, and conjectured an exact modular duality between wall and sink nimbers~\cite[Eq.~(3), \texttt{eq:conj}]{bhagat2026sink}:
+\begin{equation}\label{eq:conj}
+  \vW([x]_p) \;=\; \sigma\!\bigl(\vS([-s_2 - x]_p)\bigr),
+\end{equation}
+where $[z]_p$ denotes a modular representative modulo $p = p(m,\delta)$. In parallel, Larsson and Manabe~\cite{larsson2026additive} analyzed the wall nimbers in the \emph{primitive quadratic} subcase ($m < \delta < 2m$, $\gcd(m,\delta)=1$). Note that in \eqref{eq:conj}, the Sink periodic domain starts at $y = 1$ (since $\vS(0) = 0$ is the sink whereas $\vS(p)$ is periodic), so the modular representative of $-s_2 - x$ in the Sink domain is naturally taken in $\{1, \dots, p\}$, namely $p - ((x + s_2) \bmod p)$.
+
+To state all results uniformly across every pair $(m, \delta) \in \NN^2$, set
+\begin{equation}\label{eq:params}
+  d \;:=\; \delta \bmod 2m \in \{0, 1, \dots, 2m - 1\}, \qquad
+  q \;:=\; \left\lfloor \frac{\delta}{2m} \right\rfloor,
+\end{equation}
+so $\delta = 2mq + d$, and define the jump threshold $D(m,\delta)$, index period $N(m,\delta)$, and nimber period $p(m,\delta)$ by
+\begin{align}
+  D(m,\delta) &\;:=\; \begin{cases}
+    (q+1)m, & \text{if } d \le m,\\
+    qm + d, & \text{if } m < d < 2m,
+  \end{cases} \label{eq:D-def}\\[4pt]
+  N(m,\delta) &\;:=\; \begin{cases}
+    (q+1)m, & \text{if } d \le m,\\
+    \dfrac{m}{\gcd(m, d)}\,(qm + d), & \text{if } m < d < 2m,
+  \end{cases} \label{eq:N-def}\\[4pt]
+  p(m,\delta) &\;:=\; \begin{cases}
+    3m + 2\delta - d, & \text{if } d \le m,\\
+    \dfrac{m}{\gcd(m, d)}\,(m + 2\delta + d), & \text{if } m < d < 2m,
+  \end{cases} \label{eq:p-def}
+\end{align}
+and define the \emph{Winning Ways} / Flammenkamp sequence~\cite{berlekamp2004winning,Flammenkamp_1997} by
+\begin{equation}\label{eq:w-def}
+  w_n \;:=\; n + m\left\lfloor \frac{n}{m} \right\rfloor + (m+\delta)\left\lfloor \frac{n}{D(m,\delta)} \right\rfloor \qquad (n \ge 0).
+\end{equation}
+Since $2m+\delta-d = 2m(q+1) = 2D$ for $d \le m$ and $\delta + d = 2(qm+d) = 2D$ for $m < d < 2m$, $\lfloor n/D \rfloor$ agrees verbatim with $\lfloor 2n/(2m+\delta-d)\rfloor$ and $\lfloor 2n/(\delta+d)\rfloor$ in~\cite{berlekamp2004winning,Flammenkamp_1997,bhagat2026sink}.
+
+Our resolution proceeds through five theorems, culminating in the full proof of~\eqref{eq:conj} for all $m, \delta \ge 1$.
+
+\begin{theorem}[Universal Additive Wall Nimbers]\label{thm:wall-univ}
+For any integers $0 < s_1 < s_2$ and $S = \{s_1, s_2, s_1 + s_2\}$, and for every $x \in \NN_0$:
+\begin{enumerate}
+  \item $\vW(x) = 0$ if and only if $\vW(x - s_i) \ne 0$ for every $i \in \{1,2,3\}$ with $s_i \le x$.
+  \item $\vW(x) = 1$ if and only if $x \ge s_1$ and $\vW(x - s_1) = 0$.
+  \item $\vW(x) = 2$ if and only if $\vW(x + s_2) = 0$.
+  \item $\vW(x) = 3$ in all remaining cases, i.e., $\vW(x) \ne 0$, $\neg(x \ge s_1 \wedge \vW(x - s_1) = 0)$, and $\vW(x + s_2) \ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Additive Sink Nimbers]\label{thm:sink-univ}
+Under the same hypotheses, let $s_3 = s_1 + s_2$. For every $y \ge 1$:
+\begin{enumerate}
+  \item $\vS(y) = 0$ if and only if $y \ge s_3 + 1$ and $\vW(y - s_3 - 1) = 0$.
+  \item $\vS(y) = 1$ if and only if $\vW(y - 1) = 0$.
+  \item $\vS(y) = 2$ if and only if $y \ge s_1 + 1$ and $\vW(y - s_1 - 1) = 0$.
+  \item $\vS(y) = 3$ in all remaining cases.
+\end{enumerate}
+\end{theorem}
+
+Note that Theorem~\ref{thm:wall-univ}(2) is Ferguson's general pairing principle~\cite{ferguson1974misere} and Theorem~\ref{thm:sink-univ}(1) is the Alth\"ofer--B\"ultermann outcome translation~\cite{althofer1995superlinear}; the remaining characterizations (especially Theorem~\ref{thm:wall-univ}(3) and Theorem~\ref{thm:sink-univ}(2)--(3)) require no periodicity assumptions and decouple nimbers of both games directly into $\vW^{-1}(0)$.
+
+\begin{theorem}[Quasi-Periodicity and Palindromicity of $(w_n)$]\label{thm:w-struct}
+For all $m, \delta \ge 1$, write $N = N(m,\delta)$ and $p = p(m,\delta)$. Then $m \mid N$, $D(m,\delta) \mid N$, $w_N = p$,
+\begin{align}
+  w_{n+N} &= w_n + p && \text{for all } n \ge 0,\label{eq:w-quasi}\\
+  w_n + w_{N-1-n} &= p - (2m+\delta) - 1 && \text{for all } 0 \le n < N.\label{eq:w-pal}
+\end{align}
+\end{theorem}
+
+\begin{theorem}[Unconditional Winning Ways / Flammenkamp Formula]\label{thm:winning-ways}
+For all $m, \delta \ge 1$ and every $x \in \NN_0$,
+\[
+  \vW(x) = 0 \quad \Longleftrightarrow \quad \exists\, n \in \NN_0 \text{ such that } w_n = x.
+\]
+\end{theorem}
+
+\begin{theorem}[Pure Periodicity and Additive Sink--Wall Duality]\label{thm:duality}
+For all $m, \delta \ge 1$, write $p = p(m,\delta)$ and $s_2 = m + \delta$.
+\begin{enumerate}
+  \item \emph{(Pure periodicity)} $\vW(x + p) = \vW(x)$ for all $x \ge 0$, and $\vS(y + p) = \vS(y)$ for all $y \ge 1$.
+  \item \emph{(Congruence duality)} If $x \ge 0$ and $y \ge 1$ satisfy $x + y + s_2 \equiv 0 \pmod p$, then $\vW(x) = \sigma(\vS(y))$.
+  \item \emph{(Exact resolution of \eqref{eq:conj})} For every $x \ge 0$,
+  \[
+    \vW(x) \;=\; \sigma\!\Bigl(\vS\bigl(p - ((x + s_2) \bmod p)\bigr)\Bigr),
+  \]
+  and for every $y \ge 1$,
+  \[
+    \vS(y) \;=\; \sigma\!\Bigl(\vW\bigl((p - ((y + s_2) \bmod p)) \bmod p\bigr)\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Corrected Nimber-2 Class and Section~3 Typos in \cite{bhagat2026sink}]\label{cor:sec3-fixes}
+For all $m, \delta \ge 1$, writing $\mathcal{W}_k := \{x \in \NN_0 : \vW(x) = k\}$,
+\[
+  \mathcal{W}_2 \;=\; \{w_n - s_2 : n \ge 0,\; w_n \ge s_2\}
+  \;=\; \bigl\{ [-w_n - s_2 - s_3 - 1]_p + kp : n \ge 0,\; k \ge 0 \bigr\}.
+\]
+In particular, the expression $\mathcal{W}_2 = \{[-w_n - s_1]_p + kp\}$ printed in Section~3 of~\cite{bhagat2026sink} fails for $S = \{2,5,7\}$ ($p = 22$, $s_1 = 2$, $w_0 = 0$) because $[-w_0 - s_1]_{22} = 20$ satisfies $\vW(20) = 3 \ne 2$. Likewise, item~4 of the Section~3 summary in~\cite{bhagat2026sink} ($\sigma(\vS(x)) = \vW(s_2 - x)$ and $14 + 3 - x$ for $S=\{2,3,5\}$) carries a sign error on $x$: at $y = 7$ in $S=\{2,3,5\}$, $\vS(7) = 0$ and $\sigma(\vS(7)) = 2$, whereas $\vW(14 + 3 - 7) = \vW(10) = 1 \ne 2$, and the true dual is $\vW(14 - 3 - 7) = \vW(4) = 2$.
+\end{corollary}
+
+The proof reveals why~\eqref{eq:conj} holds: \emph{combining} the palindromic symmetry $w_n + w_{N-1-n} = p - s_3 - 1$ inside $[0, p - s_3 - 1]$ with the tail exclusion $\mathcal{W}_0 \cap [p - s_3, p - 1] = \emptyset$ turns modular reflection $a + b \equiv p - s_3 - 1 \pmod p$ into an exact preservation law for $\mathcal{W}_0$, and Theorems~\ref{thm:wall-univ}--\ref{thm:sink-univ} immediately translate that mirror law into $\vW(x) = \sigma(\vS(y))$ for every nimber value $\{0,1,2,3\}$.
+
+\section{Universal Additive Wall and Sink Nimbers (Theorems~\ref{thm:wall-univ}--\ref{thm:sink-univ})}
+
+Throughout this section, let $0 < s_1 < s_2$ be arbitrary integers and $s_3 = s_1 + s_2$. Write $\mathrm{Opts}_W(x) := \{\vW(x - s) : s \in \{s_1, s_2, s_3\},\; s \le x\}$ and $\mathrm{Opts}_S(y) := \{\vS(\max(0, y - s)) : s \in \{s_1, s_2, s_3\}\}$ ($y \ge 1$). Since $|\mathrm{Opts}_W(x)| \le 3$ and $|\mathrm{Opts}_S(y)| \le 3$, both $\vW(x)$ and $\vS(y)$ lie strictly in $\{0,1,2,3\}$, and value~$3$ occurs if and only if $\{0,1,2\}$ all appear as option values.
+
+\begin{proof}[Proof of Theorem~\ref{thm:wall-univ}]
+Part~(1) is immediate from $\vW(x) = \mex(\mathrm{Opts}_W(x)) = 0 \iff 0 \notin \mathrm{Opts}_W(x)$. Notice that once (1), (2), and (3) are proved, (4) follows automatically because $\vW(x) \in \{0,1,2,3\}$.
+
+\smallskip
+\noindent\emph{Proof of~(2).} We proceed by strong induction on $x$.
+\begin{itemize}
+  \item[$(\Rightarrow)$] Suppose $\vW(x) = 1$, so $0 \in \mathrm{Opts}_W(x)$ and $1 \notin \mathrm{Opts}_W(x)$. If $x < s_1$, then $\mathrm{Opts}_W(x) = \emptyset$ and $\vW(x) = 0$, impossible; thus $x \ge s_1$. Suppose for contradiction that $\vW(x - s_1) \ne 0$. Since $1 \notin \mathrm{Opts}_W(x)$, we have $\vW(x - s_1) \ne 1$, so $0 \in \mathrm{Opts}_W(x - s_1)$: some $t \in \{s_1, s_2, s_3\}$ satisfies $t \le x - s_1$ and $\vW(x - s_1 - t) = 0$. Setting $u = x - t < x$, we have $u \ge s_1$ and $\vW(u - s_1) = \vW(x - s_1 - t) = 0$. By the induction hypothesis at $u < x$, $\vW(u) = 1$, contradicting $1 \notin \mathrm{Opts}_W(x)$ because $t \le x$ and $u = x - t$. Hence $\vW(x - s_1) = 0$.
+  \item[$(\Leftarrow)$] Suppose $x \ge s_1$ and $\vW(x - s_1) = 0$. Then $0 \in \mathrm{Opts}_W(x)$. To show $1 \notin \mathrm{Opts}_W(x)$, suppose $\vW(x - t) = 1$ for some $t \in \{s_1, s_2, s_3\}$ with $t \le x$. Since $\vW(x - s_1) = 0$, $t \ne s_1$, so $t \in \{s_2, s_3\}$. By the induction hypothesis at $x - t < x$, we have $x - t \ge s_1$ and $\vW(x - t - s_1) = 0$. Yet $x - t - s_1 = (x - s_1) - t$ is an option of $x - s_1$, contradicting $\vW(x - s_1) = 0$ by~(1). Thus $1 \notin \mathrm{Opts}_W(x)$ and $\vW(x) = 1$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Proof of~(3).} We prove the equivalent statement: for all $y \ge s_2$, $\vW(y) = 0 \iff \vW(y - s_2) = 2$ (setting $y = x + s_2$ yields~(3)), by strong induction on $y \ge s_2$.
+\begin{itemize}
+  \item[$(\Rightarrow)$] Suppose $\vW(y) = 0$ with $y \ge s_2$, and set $x := y - s_2$. By~(1), $\vW(x) = \vW(y - s_2) \ne 0$. Also $\vW(x) \ne 1$: otherwise by~(2), $x \ge s_1$ and $\vW(x - s_1) = 0$, i.e., $y \ge s_1 + s_2 = s_3$ and $\vW(y - s_3) = 0$, contradicting $\vW(y) = 0$. Since $\vW(x) \notin \{0,1\}$, both $0 \in \mathrm{Opts}_W(x)$ and $1 \in \mathrm{Opts}_W(x)$. It remains to show $2 \notin \mathrm{Opts}_W(x)$. Suppose $\vW(x - t) = 2$ for some $t \in \{s_1, s_2, s_3\}$ with $t \le x$. Then $y - t \ge s_2$ and $(y - t) - s_2 = x - t$, with $y - t < y$. By the induction hypothesis at $y - t$, $\vW(y - t) = 0$, contradicting $\vW(y) = 0$ by~(1). Thus $\vW(x) = 2$.
+  \item[$(\Leftarrow)$] Suppose $\vW(y - s_2) = 2$ and set $x := y - s_2$. Then $0, 1 \in \mathrm{Opts}_W(x)$ and $2 \notin \mathrm{Opts}_W(x)$. From $0 \in \mathrm{Opts}_W(x)$ we certainly have $x \ge s_1$, so $y \ge s_3$. We check the three conditions of~(1) at $y$:
+  \begin{enumerate}
+    \item[(a)] If $\vW(y - s_1) = 0$, then since $y - s_1 = x + s_2 - s_1 \ge s_2$ and $y - s_1 < y$, the induction hypothesis gives $\vW((y - s_1) - s_2) = \vW(x - s_1) = 2$, contradicting $2 \notin \mathrm{Opts}_W(x)$ (as $x \ge s_1$).
+    \item[(b)] $\vW(y - s_2) = \vW(x) = 2 \ne 0$.
+    \item[(c)] If $y \ge s_3$ and $\vW(y - s_3) = 0$, then $x - s_1 = y - s_3$ satisfies $\vW(x - s_1) = 0$ with $x \ge s_1$, so $\vW(x) = 1$ by~(2), contradicting $\vW(x) = 2$.
+  \end{enumerate}
+  Hence $\vW(y) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sink-univ}]
+Since $\vS(y) \in \{0,1,2,3\}$ for all $y \ge 1$, (4) again follows from (1)--(3).
+
+\smallskip
+\noindent\emph{Proof of~(1) (Alth\"ofer--B\"ultermann).} By strong induction on $y \ge 1$. If $y \le s_3$, then $\max(0, y - s_3) = 0$ is an option of $y$ with $\vS(0) = 0$, so $\vS(y) \ne 0$, matching $y < s_3 + 1$. For $y \ge s_3 + 1$, all three options $y - s_1, y - s_2, y - s_3$ are $\ge 1$ and $< y$. By the induction hypothesis,
+\[
+  \vS(y - s_i) = 0 \iff \bigl(y - s_i \ge s_3 + 1 \text{ and } \vW((y - s_3 - 1) - s_i) = 0\bigr)
+\]
+for each $i \in \{1,2,3\}$. Therefore $0 \notin \mathrm{Opts}_S(y)$ holds if and only if Theorem~\ref{thm:wall-univ}(1) holds at $x = y - s_3 - 1$.
+
+\smallskip
+\noindent\emph{Proof of~(2).} We first show by strong induction on $z \ge s_3 + 1$ that $\vS(z) = 0 \iff \vS(z - s_3) = 1$; substituting $z = y + s_3$ and applying~(1) yields $\vS(y) = 1 \iff \vS(y + s_3) = 0 \iff \vW(y - 1) = 0$. Let $z \ge s_3 + 1$ and $y := z - s_3 \ge 1$.
+\begin{itemize}
+  \item[$(\Rightarrow)$] Suppose $\vS(z) = 0$, so $0 \notin \mathrm{Opts}_S(z)$, whence $\vS(y) = \vS(z - s_3) \ne 0$. Moreover $\vS(y) \notin \{2, 3\}$: otherwise $1 \in \mathrm{Opts}_S(y)$, so for some $t \in \{s_1, s_2, s_3\}$ we have $\vS(\max(0, y - t)) = 1$; since $\vS(0) = 0 \ne 1$, we must have $y > t$ and $\vS(y - t) = 1$. Then $z - t = (y - t) + s_3 \ge s_3 + 1$ and $z - t < z$, so the induction hypothesis gives $\vS(z - t) = 0$, contradicting $\vS(z) = 0$. Thus $\vS(y) = 1$.
+  \item[$(\Leftarrow)$] Suppose $\vS(y) = 1$, so $0 \in \mathrm{Opts}_S(y)$ and $1 \notin \mathrm{Opts}_S(y)$. We check $\vS(z - t) \ne 0$ for each $t \in \{s_1, s_2, s_3\}$:
+  \begin{itemize}
+    \item For $t \in \{s_1, s_2\}$, if $\vS(z - t) = 0$, then by~(1), $z - t \ge s_3 + 1$, so $y > t$ and $z - t < z$; the induction hypothesis gives $\vS(y - t) = \vS(z - t - s_3) = 1$, contradicting $1 \notin \mathrm{Opts}_S(y)$.
+    \item For $t = s_3$, $\vS(z - s_3) = \vS(y) = 1 \ne 0$.
+  \end{itemize}
+  Hence $0 \notin \mathrm{Opts}_S(z)$ and $\vS(z) = 0$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Proof of~(3).} By strong induction on $y \ge 1$. If $y \le s_1$, then all three options of $y$ in $\vS$ are $0$, so $\mathrm{Opts}_S(y) = \{0\}$ and $\vS(y) = 1 \ne 2$. Now suppose $y \ge s_1 + 1$, and set $x := y - s_1 - 1 \ge 0$.
+\begin{itemize}
+  \item[$(\Rightarrow)$] Assume $\vS(y) = 2$, so $0, 1 \in \mathrm{Opts}_S(y)$ and $2 \notin \mathrm{Opts}_S(y)$. If $\vW(x) \ne 0$, then by Theorem~\ref{thm:wall-univ}(1), $0 \in \mathrm{Opts}_W(x)$, so there is $t \in \{s_1, s_2, s_3\}$ with $t \le x$ and $\vW(x - t) = 0$. Since $y - t \ge s_1 + 1$ and $y - t < y$, the induction hypothesis at $y - t$ applies to $(y - t) - s_1 - 1 = x - t$, giving $\vS(y - t) = 2$ and contradicting $2 \notin \mathrm{Opts}_S(y)$. Hence $\vW(x) = 0$.
+  \item[$(\Leftarrow)$] Assume $\vW(x) = 0$. We verify $0 \in \mathrm{Opts}_S(y)$, $1 \in \mathrm{Opts}_S(y)$, and $2 \notin \mathrm{Opts}_S(y)$.
+  \begin{itemize}
+    \item First, $1 \in \mathrm{Opts}_S(y)$ immediately because $y - s_1 \ge 1$ and $(y - s_1) - 1 = x$, so $\vS(y - s_1) = 1$ by~(2).
+    \item Next, to check $0 \in \mathrm{Opts}_S(y)$: if $y \le s_3$, then $\max(0, y - s_3) = 0$ yields $\vS(0) = 0 \in \mathrm{Opts}_S(y)$. If $y > s_3$, then $x = y - s_1 - 1 \ge s_2$, so Theorem~\ref{thm:wall-univ}(3) (equivalently the proof of $\vW(x) = 0 \implies \vW(x - s_2) = 2$) gives $\vW(x - s_2) = 2$, which implies $0 \in \mathrm{Opts}_W(x - s_2)$. Thus there exists $u \in \{s_1, s_2, s_3\}$ with $u \le x - s_2$ and $\vW(x - s_2 - u) = 0$. Since $\vW(x) = 0$, Theorem~\ref{thm:wall-univ}(1) rules out $u = s_1$ (as $x - s_2 - s_1 = x - s_3$). For $u = s_2$ or $u = s_3$, we have $(y - u) - s_3 - 1 = x - s_2 - u$ and $y - u \ge s_3 + 1$, so by~(1), $\vS(y - u) = 0 \in \mathrm{Opts}_S(y)$.
+    \item Finally, if $2 \in \mathrm{Opts}_S(y)$, then $\vS(y - t) = 2$ for some $t \in \{s_1, s_2, s_3\}$ with $y - t \ge 1$ (since $\vS(0) = 0$). By the induction hypothesis at $y - t < y$, $y - t \ge s_1 + 1$ and $\vW(x - t) = \vW((y - t) - s_1 - 1) = 0$, contradicting $\vW(x) = 0$ by Theorem~\ref{thm:wall-univ}(1).
+  \end{itemize}
+  Thus $\vS(y) = 2$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Unconditional Proof of the Winning Ways Formula (Theorems~\ref{thm:w-struct}--\ref{thm:winning-ways})}
+
+Throughout this section fix $m, \delta \ge 1$, and write $d = \delta \bmod 2m$, $q = \lfloor \delta/(2m)\rfloor$, $D = D(m,\delta)$, $N = N(m,\delta)$, $p = p(m,\delta)$, and $w_n$ as in \eqref{eq:params}--\eqref{eq:w-def}. Note that $D \ge m$ in both regimes: $(q+1)m \ge m$ when $d \le m$, and $qm + d \ge d > m$ when $m < d < 2m$.
+
+\subsection{Algebraic Structure of $(w_n)$ (Theorem~\ref{thm:w-struct})}
+
+\begin{lemma}\label{lem:div-complement}
+If $b \ge 1$, $K \ge 1$, and $0 \le n < Kb$, then
+\[
+  \left\lfloor \frac{Kb - 1 - n}{b} \right\rfloor \;=\; K - 1 - \left\lfloor \frac{n}{b} \right\rfloor.
+\]
+\end{lemma}
+\begin{proof}
+Write $n = ab + r$ with $0 \le r < b$ and $a = \lfloor n/b \rfloor \le K - 1$. Then $Kb - 1 - n = (K - 1 - a)b + (b - 1 - r)$ with $0 \le b - 1 - r < b$, yielding quotient $K - 1 - a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w-struct}]
+In the linear regime ($d \le m$), $N = D = (q+1)m$, so $m \mid N$ and $D \mid N$ trivially. Moreover,
+\[
+  w_N \;=\; (q+1)m + m(q+1) + (m+\delta) \cdot 1 \;=\; 3m + 2qm + \delta \;=\; 3m + (\delta - d) + \delta \;=\; p.
+\]
+In the quadratic regime ($m < d < 2m$), let $g = \gcd(m, d)$ and $M = m / g \ge 1$. Since $g \mid m$ and $g \mid d$, $g$ divides $D = qm + d$, say $D = gK$, whence $N = MD = MgK = mK$ is divisible by both $m$ and $D$. Using $N/D = M$, $N/m = D/g$, and $2(qm + d) + (m + \delta) = m + (2qm + d) + \delta + d = m + 2\delta + d$, we obtain
+\[
+  w_N \;=\; MD + m\cdot \frac{D}{g} + (m+\delta)M \;=\; M\bigl(2D + m + \delta\bigr) \;=\; \frac{m}{g}(m + 2\delta + d) \;=\; p.
+\]
+
+Now set $K_m := N/m$ and $K_D := N/D$. Because $m \mid N$ and $D \mid N$, for every $n \ge 0$ we have $\lfloor (n+N)/m \rfloor = \lfloor n/m \rfloor + K_m$ and $\lfloor (n+N)/D \rfloor = \lfloor n/D \rfloor + K_D$, so
+\[
+  w_{n+N} - w_n \;=\; N + m K_m + (m+\delta) K_D \;=\; w_N \;=\; p,
+\]
+proving~\eqref{eq:w-quasi}. Finally, for $0 \le n < N = K_m m = K_D D$, Lemma~\ref{lem:div-complement} gives
+\[
+  \left\lfloor \frac{N - 1 - n}{m} \right\rfloor = K_m - 1 - \left\lfloor \frac{n}{m} \right\rfloor,
+  \qquad
+  \left\lfloor \frac{N - 1 - n}{D} \right\rfloor = K_D - 1 - \left\lfloor \frac{n}{D} \right\rfloor.
+\]
+Summing $w_n$ and $w_{N-1-n}$ yields
+\begin{align*}
+  w_n + w_{N-1-n}
+  &= (N - 1) + m(K_m - 1) + (m+\delta)(K_D - 1) \\
+  &= w_N - m - (m+\delta) - 1 \;=\; p - (2m+\delta) - 1,
+\end{align*}
+which is~\eqref{eq:w-pal}.
+\end{proof}
+
+\subsection{Anti-Collision and Constructive Reachability}
+
+Clearly $w_n$ is strictly increasing in $n$, since each term of~\eqref{eq:w-def} is nondecreasing and $n$ increases strictly. Define the notation
+\[
+  \Delta_m(a,b) := \lfloor b/m \rfloor - \lfloor a/m \rfloor, \qquad
+  \Delta_D(a,b) := \lfloor b/D \rfloor - \lfloor a/D \rfloor,
+\]
+so $w_b - w_a = (b - a) + m\,\Delta_m(a,b) + (m+\delta)\,\Delta_D(a,b)$. Notice one recurring helper: if $a < b$, then
+\begin{equation}\label{eq:step-plus-m}
+  (b - a) + m\,\Delta_m(a,b) \;\ne\; m,
+\end{equation}
+because if $\Delta_m(a,b) = 0$ then $1 \le b - a \le m - 1 < m$, whereas if $\Delta_m(a,b) \ge 1$ then $(b - a) + m\,\Delta_m(a,b) \ge 1 + m > m$.
+
+\begin{lemma}[Anti-Collision]\label{lem:anticollision}
+For all $0 \le a < b$, we have $w_b - w_a \notin \{m, m + \delta, 2m + \delta\}$.
+\end{lemma}
+\begin{proof}
+Suppose $0 \le a < b$. First, $w_b - w_a = m$ is impossible because $(b-a) + m\,\Delta_m(a,b) \ne m$ by~\eqref{eq:step-plus-m}, while adding $(m+\delta)\Delta_D(a,b) \ge 0$ leaves the sum strictly different from $m$.
+
+Next suppose $w_b - w_a = m + \delta$. If $\Delta_D(a,b) \ge 1$, then $(m+\delta)\Delta_D(a,b) \ge m + \delta$ while $b - a \ge 1$, impossible. Thus $\Delta_D(a,b) = 0$, so $b - a \le D - 1$ and $(b-a) + m\,\Delta_m(a,b) = m + \delta$.
+\begin{itemize}
+  \item If $d \le m$, then $D = (q+1)m$ and $\lfloor a/D \rfloor = \lfloor \lfloor a/m \rfloor / (q+1) \rfloor$, so $\Delta_m(a,b) \le q$. Since $\delta = 2mq + d \ge 2mq$, we get $(b-a) + m\,\Delta_m(a,b) \le ((q+1)m - 1) + mq = 2mq + m - 1 < m + \delta$, contradiction.
+  \item If $m < d < 2m$, then $D = qm + d$ and $m + \delta = (q+1)m + D$. Notice $\Delta_m(a,b) \le q + 1$: indeed, if $\Delta_m(a,b) \ge q + 2$, then $b \ge (\lfloor a/m \rfloor + q + 2)m = m\lfloor a/m \rfloor + (q+1)m + m > a + (q+1)m$, giving $b - a \ge (q+1)m + 1$ and hence $(b-a) + m\,\Delta_m(a,b) \ge (q+1)m + 1 + (q+2)m = m + \delta + (qm + m + 1 - d) > m + \delta$ (as $d < 2m$ and $D = qm + d$), contradiction. Therefore $\Delta_m(a,b) \le q + 1$, so $(b-a) + m\,\Delta_m(a,b) \le (D - 1) + (q+1)m = m + \delta - 1 < m + \delta$, contradiction.
+\end{itemize}
+
+Finally suppose $w_b - w_a = 2m + \delta$. If $\Delta_D(a,b) \ge 2$, the $(m+\delta)\Delta_D$ term alone exceeds $2m + \delta$. If $\Delta_D(a,b) = 1$, then $(b-a) + m\,\Delta_m(a,b) = m$, contradicting~\eqref{eq:step-plus-m}. Hence $\Delta_D(a,b) = 0$, so $b - a \le D - 1$ and $(b-a) + m\,\Delta_m(a,b) = 2m + \delta$.
+\begin{itemize}
+  \item If $d \le m$, then as above $\Delta_m(a,b) \le q$ gives $(b-a) + m\,\Delta_m(a,b) < m + \delta < 2m + \delta$.
+  \item If $m < d < 2m$, suppose $\Delta_m(a,b) \ge q + 3$. Then $b - a \ge (q+2)m + 1$, so $(b-a) + m\,\Delta_m(a,b) \ge (q+2)m + 1 + (q+3)m = 2qm + 5m + 1 > 2m + 2qm + d = 2m + \delta$ (using $d < 2m$), impossible. Thus $\Delta_m(a,b) \le q + 2$, giving $(b-a) + m\,\Delta_m(a,b) \le (D - 1) + (q+2)m = 2m + \delta - 1 < 2m + \delta$, contradiction. \qedhere
+\end{itemize}
+\end{proof}
+
+Before proving reachability, observe two exact subtraction identities for $w_n$ when shifting an index down by $u \ge 0$ (putting $a := n \bmod m$):
+\begin{enumerate}
+  \item \emph{Within a $D$-block ($u \le n \bmod D$):} Both $n$ and $n - u$ lie in the same $D$-block, so $\lfloor (n-u)/D \rfloor = \lfloor n/D \rfloor$. For the $m$-quotient, decomposing $n = m\lfloor n/m \rfloor + a$ gives $n - u = m\lfloor n/m \rfloor - (u - a)$, so $\lfloor n/m \rfloor - \lfloor (n-u)/m \rfloor = \lfloor (u + m - 1 - a)/m \rfloor$. Hence
+  \begin{equation}\label{eq:sub-within-D}
+    w_n - w_{n-u} \;=\; u + m\left\lfloor \frac{u + m - 1 - a}{m} \right\rfloor
+    \qquad (u \le n \bmod D).
+  \end{equation}
+  \item \emph{Parity-switched witness:} For $F \ge 0$ and $0 \le a < m$, define
+  \[
+    f(F) \;:=\; \left\lfloor \frac{\lfloor F/m \rfloor}{2} \right\rfloor m + (F \bmod m).
+  \]
+  Evaluating the right-hand side of~\eqref{eq:sub-within-D} at $u = f(F)$ under the parity-alignment condition
+  \begin{equation}\label{eq:parity-cond}
+    \left(\left\lfloor \frac{F}{m} \right\rfloor \bmod 2 = 0\right) \quad \Longleftrightarrow \quad (F \bmod m) \le a
+  \end{equation}
+  yields exact equality $f(F) + m\lfloor (f(F) + m - 1 - a)/m \rfloor = F$:
+  \begin{itemize}
+    \item If $\lfloor F/m \rfloor = 2t$ is even, then $F \bmod m \le a$ gives $0 \le (F \bmod m) + m - 1 - a < m$, so $\lfloor (f(F) + m - 1 - a)/m \rfloor = t$, and $f(F) + mt = 2mt + (F \bmod m) = F$.
+    \item If $\lfloor F/m \rfloor = 2t + 1$ is odd, then $a < F \bmod m < m$ gives $m \le (F \bmod m) + m - 1 - a < 2m$, so $\lfloor (f(F) + m - 1 - a)/m \rfloor = t + 1$, and $f(F) + m(t+1) = (2t+1)m + (F \bmod m) = F$.
+  \end{itemize}
+  \item \emph{Crossing one $D$-boundary ($a = m - 1$ and $n \bmod D < m - r$):} Note that $n \bmod D < m - r \le D$ forces $n \ge D$ whenever $m - r \le n \bmod m + 1$, because $n < D$ would imply $n = n \bmod D < m - 1 \le m\lfloor n/m \rfloor + (m - 1) = n$. For $n \ge D$ with $a = m - 1$ and $1 \le m - r \le m - 1$ satisfying $n \bmod D < m - r$, setting $k = n - (m - r)$ preserves the $m$-block ($\lfloor k/m \rfloor = \lfloor n/m \rfloor$) while crossing exactly one $D$-boundary ($\lfloor k/D \rfloor + 1 = \lfloor n/D \rfloor$), giving
+  \begin{equation}\label{eq:sub-cross-D}
+    w_n \;=\; w_{n-(m-r)} + (m - r) + (m + \delta).
+  \end{equation}
+\end{enumerate}
+
+\begin{lemma}[Unified Constructive Reachability]\label{lem:reach}
+Let $m, \delta \ge 1$ and $x \in \NN_0$ satisfy $x \notin \{w_n : n \ge 0\}$. Then there exists $k \ge 0$ such that $x - w_k \in \{m, m + \delta, 2m + \delta\}$.
+\end{lemma}
+\begin{proof}
+Since $w_0 = 0$, $w_n \ge n$, and $x \notin \{w_n\}$, there is a unique index $n \ge 0$ with $w_n < x < w_{n+1}$. Write $r := x - w_n \ge 1$ and $a := n \bmod m \in [0, m-1]$. By~\eqref{eq:w-def}, the gap satisfies
+\[
+  w_{n+1} - w_n \;=\; 1 + m\cdot [a = m - 1] + (m + \delta)\cdot [n \bmod D = D - 1].
+\]
+
+\medskip\noindent
+\textbf{Case A:} $n \bmod D < D - 1$. Then $1 \le r \le m\cdot[a = m-1]$, which forces $a = m - 1$ and $1 \le r \le m$.
+\begin{itemize}
+  \item If $m - r \le n \bmod D$, then setting $u = m - r \le n \bmod D$ in~\eqref{eq:sub-within-D} gives $\lfloor (m - r + m - 1 - a)/m \rfloor = \lfloor (m - r)/m \rfloor = 0$ (as $r \ge 1$), so $w_n - w_{n-(m-r)} = m - r$. Thus $x - w_{n-(m-r)} = r + (m - r) = m$.
+  \item If $n \bmod D < m - r$, then since $a = m - 1$ and $r \ge 1$, equation~\eqref{eq:sub-cross-D} applies and gives $x - w_{n-(m-r)} = r + (m - r) + (m + \delta) = 2m + \delta$.
+\end{itemize}
+
+\medskip\noindent
+\textbf{Case B:} $n \bmod D = D - 1$. Notice $n \ge D - 1$, and $r \le (m+\delta) + m\cdot[a = m-1]$.
+\begin{itemize}
+  \item \emph{Subcase B1:} $m - a \le r \le m$. Then $u := m - r \le a \le n$ and $m - r < m \le D$, so $u \le D - 1 = n \bmod D$. Because $u + m - 1 - a = 2m - 1 - (r + a) \le m - 1 < m$, equation~\eqref{eq:sub-within-D} yields $w_n - w_{n-(m-r)} = m - r$, hence $x - w_{n-(m-r)} = m$.
+  \item \emph{Subcase B2:} $r > m + \delta$. Here the upper bound on $r$ forces $a = m - 1$ and $m + \delta < r \le 2m + \delta$. Set $F_2 := (2m + \delta) - r \in [0, m - 1]$. Then $\lfloor F_2/m \rfloor = 0$ (even) and $F_2 \bmod m = F_2 \le m - 1 = a$, so the parity condition~\eqref{eq:parity-cond} holds and $u := f(F_2) = F_2 \le m - 1 \le D - 1 = n \bmod D$. Hence $w_n - w_{n-F_2} = F_2$, giving $x - w_{n-F_2} = r + F_2 = 2m + \delta$.
+  \item \emph{Subcase B3:} $r < m - a$ or $m < r \le m + \delta$. In either branch $r \le m + \delta$, so we may define
+  \[
+    F_1 \;:=\; (m + \delta) - r \ge 0, \qquad F_2 \;:=\; (2m + \delta) - r \;=\; F_1 + m.
+  \]
+  Because $F_2 = F_1 + m$, $\lfloor F_2/m \rfloor \bmod 2$ has opposite parity to $\lfloor F_1/m \rfloor \bmod 2$, while $F_2 \bmod m = F_1 \bmod m$. Therefore \emph{at least one} (in fact, exactly one) of $F_1$ and $F_2$ satisfies~\eqref{eq:parity-cond}.
+  \begin{itemize}
+    \item If $F_1$ satisfies~\eqref{eq:parity-cond}, we verify $f(F_1) \le D - 1$:
+    \begin{itemize}
+      \item If $d \le m$, then $n + 1 = (\lfloor n/D \rfloor + 1)(q+1)m$ is divisible by $m$, forcing $a = m - 1$; hence $r < m - a = 1$ is impossible (as $r \ge 1$), so $m < r$, giving $F_1 < \delta = 2mq + d \le (2q+1)m < (2q+2)m$. Thus $\lfloor \lfloor F_1/m \rfloor / 2 \rfloor \le q$, so $f(F_1) \le qm + (m-1) = (q+1)m - 1 = D - 1$.
+      \item If $m < d < 2m$, then $F_1 < m + \delta = (2q+1)m + d$. If $\lfloor F_1/m \rfloor \le 2q + 1$, then $f(F_1) \le qm + (m-1) \le qm + d - 1 = D - 1$. Otherwise $\lfloor F_1/m \rfloor = 2q + 2$ and $F_1 \bmod m < d - m$, so $f(F_1) = (q+1)m + (F_1 \bmod m) < (q+1)m + (d - m) = qm + d = D$.
+    \end{itemize}
+    By~\eqref{eq:sub-within-D} and the witness identity, $w_n - w_{n-f(F_1)} = F_1$, so $x - w_{n-f(F_1)} = r + F_1 = m + \delta$.
+    \item If $F_2$ satisfies~\eqref{eq:parity-cond}, we verify $f(F_2) \le D - 1$:
+    \begin{itemize}
+      \item If $d \le m$, then again $a = m - 1$ and $m < r$, so $F_1 < (2q+1)m$ and $F_2 = F_1 + m < (2q+2)m$. Thus $\lfloor F_2/m \rfloor \le 2q + 1$, giving $f(F_2) \le qm + (m-1) = D - 1$.
+      \item If $m < d < 2m$, then $F_2 = (2q+2)m + d - r$. Since $r \ge 1$ and $d < 2m$, we have $F_2 < (2q+4)m$, so $\lfloor F_2/m \rfloor \le 2q + 3$. If $\lfloor F_2/m \rfloor = 2q + 3$, then $F_2 \bmod m = d - m - r < d - m$, giving $f(F_2) = (q+1)m + (F_2 \bmod m) < qm + d = D$. If $\lfloor F_2/m \rfloor = 2q + 2$ (even), then the case $r < m - a$ is ruled out because $a + r < m < d$ would force $F_2 \bmod m = d - r > a$, violating~\eqref{eq:parity-cond}; hence $r > m$, so $F_2 < (2q+1)m + d$, whence $F_2 \bmod m < d - m$ and $f(F_2) < D$. Finally, if $\lfloor F_2/m \rfloor \le 2q + 1$, then $f(F_2) \le qm + (m-1) < D$.
+    \end{itemize}
+    In every case $f(F_2) \le D - 1 = n \bmod D$, so $w_n - w_{n-f(F_2)} = F_2$ and $x - w_{n-f(F_2)} = 2m + \delta$. \qedhere
+  \end{itemize}
+\end{itemize}
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:winning-ways}]
+By strong induction on $x \in \NN_0$:
+\begin{itemize}
+  \item[$(\Rightarrow)$] Assume $\vW(x) = 0$. If $x \notin \{w_n : n \ge 0\}$, Lemma~\ref{lem:reach} supplies $k \ge 0$ and $s \in S$ with $x \ge s$ and $w_k = x - s < x$. By the induction hypothesis at $x - s < x$, $\vW(x - s) = 0$, contradicting $\vW(x) = 0$ by Theorem~\ref{thm:wall-univ}(1). Hence $x \in \{w_n : n \ge 0\}$.
+  \item[$(\Leftarrow)$] Assume $x = w_n$. For any $s \in S$ with $s \le w_n$, if $\vW(w_n - s) = 0$, then the induction hypothesis at $w_n - s < w_n$ gives $w_k = w_n - s$ for some $k < n$ (by strict monotonicity of $w$), so $w_n - w_k = s \in S$, contradicting Lemma~\ref{lem:anticollision}. By Theorem~\ref{thm:wall-univ}(1), $\vW(w_n) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Pure Periodicity, Full Duality, and Section~3 Corrections (Theorem~\ref{thm:duality})}
+
+Throughout this section fix $m, \delta \ge 1$ and write $s_1 = m$, $s_2 = m+\delta$, $s_3 = 2m+\delta$, $p = p(m,\delta)$, $N = N(m,\delta)$, and $B := p - s_3 - 1$.
+
+\begin{lemma}[Period Bounds and Tail Exclusion]\label{lem:tail}
+We have $p \ge s_3 + 1$ (so $B \ge 0$ and $p > 0$), and for every $z \in [p - s_3, p - 1]$,
+\[
+  \vW(z) \;\ne\; 0.
+\]
+\end{lemma}
+\begin{proof}
+If $d \le m$, then $p = 3m + 2\delta - d \ge 2m + 2\delta \ge 2m + \delta + 1 = s_3 + 1$. If $m < d < 2m$, then $m/\gcd(m,d) \ge 1$ gives $p \ge m + 2\delta + d \ge 2m + 2\delta + 1 \ge s_3 + 1$.
+
+By Theorem~\ref{thm:winning-ways}, it suffices to check $w_n \ne z$ for all $n \ge 0$ and $z \in [p - s_3, p - 1]$:
+\begin{itemize}
+  \item If $n < N$, then $n \le N - 1$, so by monotonicity of $w$ and Theorem~\ref{thm:w-struct} at $n = 0$ ($w_0 = 0$),
+  \[
+    w_n \;\le\; w_{N-1} \;=\; p - s_3 - 1 \;<\; z.
+  \]
+  \item If $n \ge N$, then $w_n \ge w_N = p > z$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Pure Periodicity of $\vW$ and $\vS$]\label{thm:pure-per}
+For all $x \ge 0$, $\vW(x + p) = \vW(x)$; and for all $y \ge 1$, $\vS(y + p) = \vS(y)$.
+\end{theorem}
+\begin{proof}
+First we check $\vW(x + p) = 0 \iff \vW(x) = 0$ for all $x \ge 0$. By Theorem~\ref{thm:winning-ways}: if $x = w_n$, then $x + p = w_n + p = w_{n+N}$ by~\eqref{eq:w-quasi}; conversely, if $x + p = w_k$, then $w_k \ge p = w_N$ forces $k \ge N$ (strict monotonicity), so $w_{k-N} = w_k - p = x$.
+
+Next, for all $x \ge 0$:
+\begin{itemize}
+  \item $\vW(x + p) = 1 \iff \vW(x) = 1$: By Theorem~\ref{thm:wall-univ}(2) (since $x + p \ge p \ge s_1$), $\vW(x + p) = 1 \iff \vW(x + p - s_1) = 0$. If $x < s_1$, then $z := x + p - s_1 \in [p - s_1, p - 1] \subseteq [p - s_3, p - 1]$, so $\vW(z) \ne 0$ by Lemma~\ref{lem:tail}; hence $\vW(x + p) = 1$ forces $x \ge s_1$, and for $x \ge s_1$, $\vW((x - s_1) + p) = 0 \iff \vW(x - s_1) = 0 \iff \vW(x) = 1$.
+  \item $\vW(x + p) = 2 \iff \vW(x) = 2$: By Theorem~\ref{thm:wall-univ}(3), $\vW(x + p) = 2 \iff \vW((x + s_2) + p) = 0 \iff \vW(x + s_2) = 0 \iff \vW(x) = 2$.
+\end{itemize}
+Since $\vW \in \{0,1,2,3\}$, $\vW(x + p) = \vW(x)$ follows for all $x \ge 0$ (and hence $\vW(x) = \vW(x \bmod p)$).
+
+Now let $y \ge 1$. Using Theorem~\ref{thm:sink-univ} and $y + p \ge s_3 + 1$:
+\begin{itemize}
+  \item $\vS(y + p) = 0 \iff \vW(y + p - s_3 - 1) = 0$. If $1 \le y < s_3 + 1$, then $z := y + p - s_3 - 1 \in [p - s_3, p - 1]$, impossible by Lemma~\ref{lem:tail}; thus $y \ge s_3 + 1$, giving $\vS(y + p) = 0 \iff \vW(y - s_3 - 1) = 0 \iff \vS(y) = 0$.
+  \item $\vS(y + p) = 1 \iff \vW((y - 1) + p) = 0 \iff \vW(y - 1) = 0 \iff \vS(y) = 1$.
+  \item $\vS(y + p) = 2 \iff \vW(y + p - s_1 - 1) = 0$. If $1 \le y < s_1 + 1$, then $z := y + p - s_1 - 1 \in [p - s_1, p - 1] \subseteq [p - s_3, p - 1]$, impossible by Lemma~\ref{lem:tail}; thus $y \ge s_1 + 1$, giving $\vS(y + p) = 2 \iff \vS(y) = 2$.
+\end{itemize}
+Since $\vS \in \{0,1,2,3\}$, $\vS(y + p) = \vS(y)$ for all $y \ge 1$.
+\end{proof}
+
+\begin{lemma}[Modular Mirror Lemma for $\mathcal{W}_0$]\label{lem:mirror}
+If $a, b \in \NN_0$ satisfy $a + b \equiv B \pmod p$ (where $B = p - s_3 - 1$), then
+\[
+  \vW(a) = 0 \quad \Longleftrightarrow \quad \vW(b) = 0.
+\]
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:pure-per}, replace $a, b$ by $a' = a \bmod p \in [0, p-1]$ and $b' = b \bmod p \in [0, p-1]$, still satisfying $(a' + b') \bmod p = B < p$.
+\begin{itemize}
+  \item If $a' + b' < p$, then $a' + b' = B$. If $\vW(a') = 0$, then $w_n = a' \le B < p = w_N$ for some $n < N$ by Theorem~\ref{thm:winning-ways}, and~\eqref{eq:w-pal} gives $w_{N-1-n} = B - a' = b'$, whence $\vW(b') = 0$. Symmetry in $a', b'$ gives the converse.
+  \item If $a' + b' \ge p$, then since $a' + b' < 2p$, we have $a' + b' = p + B$. Because $a', b' \le p - 1$, both satisfy $a', b' \ge B + 1 = p - s_3$, so $a', b' \in [p - s_3, p - 1]$. By Lemma~\ref{lem:tail}, $\vW(a') \ne 0$ and $\vW(b') \ne 0$, so the equivalence holds vacuously. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+Part~(1) is Theorem~\ref{thm:pure-per}. For~(2), suppose $x \ge 0$, $y \ge 1$, and $x + y + s_2 \equiv 0 \pmod p$. Write $B = p - s_3 - 1$. Observe that in all three nimber classes $\{0,1,2\}$ below, the sum of the two corresponding $\mathcal{W}_0$-arguments equals $(x + y + s_2) + B \equiv B \pmod p$:
+\begin{enumerate}
+  \item $\vW(x) = 0 \iff \vS(y) = 2$: By Theorem~\ref{thm:pure-per} and Theorem~\ref{thm:sink-univ}(3) (since $y + p \ge s_1 + 1$), $\vS(y) = \vS(y + p) = 2 \iff \vW(y + p - s_1 - 1) = 0$. Since $p - s_1 - 1 = B + s_2$, we have
+  \[
+    x + (y + p - s_1 - 1) \;=\; x + y + s_2 + B \;\equiv\; B \pmod p,
+  \]
+  so Lemma~\ref{lem:mirror} gives $\vW(x) = 0 \iff \vW(y + p - s_1 - 1) = 0$.
+  \item $\vW(x) = 1 \iff \vS(y) = 1$: By Theorem~\ref{thm:pure-per}, Theorem~\ref{thm:wall-univ}(2) (since $x + p \ge s_1$), and Theorem~\ref{thm:sink-univ}(2) (since $y \ge 1$), $\vW(x) = \vW(x + p) = 1 \iff \vW(x + p - s_1) = 0$ and $\vS(y) = 1 \iff \vW(y - 1) = 0$. Again,
+  \[
+    (x + p - s_1) + (y - 1) \;=\; x + y + s_2 + B \;\equiv\; B \pmod p,
+  \]
+  so Lemma~\ref{lem:mirror} gives $\vW(x) = 1 \iff \vS(y) = 1$.
+  \item $\vW(x) = 2 \iff \vS(y) = 0$: By Theorem~\ref{thm:wall-univ}(3), Theorem~\ref{thm:pure-per}, and Theorem~\ref{thm:sink-univ}(1) (since $y + p \ge s_3 + 1$), $\vW(x) = 2 \iff \vW(x + s_2) = 0$ and $\vS(y) = \vS(y + p) = 0 \iff \vW(y + p - s_3 - 1) = 0$. Since $p - s_3 - 1 = B$,
+  \[
+    (x + s_2) + (y + p - s_3 - 1) \;=\; x + y + s_2 + B \;\equiv\; B \pmod p,
+  \]
+  so Lemma~\ref{lem:mirror} gives $\vW(x) = 2 \iff \vS(y) = 0$.
+\end{enumerate}
+Since $\vW(x), \vS(y) \in \{0,1,2,3\}$, these three equivalences imply $\vW(x) = 3 \iff \vS(y) = 3$ as well, proving $\vW(x) = \sigma(\vS(y))$.
+
+Finally, for~(3): given $x \ge 0$, set $y := p - ((x + s_2) \bmod p) \in \{1, \dots, p\}$. Then $y \ge 1$ and $x + y + s_2 = (\lfloor (x+s_2)/p \rfloor + 1)p \equiv 0 \pmod p$, so~(2) gives $\vW(x) = \sigma(\vS(y))$. Given $y \ge 1$, set $x := (p - ((y + s_2) \bmod p)) \bmod p \ge 0$; again $x + y + s_2 \equiv 0 \pmod p$, so~(2) and $\sigma^2 = \mathrm{id}$ give $\vS(y) = \sigma(\vW(x))$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sec3-fixes}]
+By Theorem~\ref{thm:wall-univ}(3) and Theorem~\ref{thm:winning-ways}, $\vW(x) = 2 \iff \vW(x + s_2) = 0 \iff \exists\, n \ge 0,\, w_n = x + s_2$. Reducing modulo $p$ and applying the period-$p$ reflection $w_{N-1-n} \equiv B - w_n \equiv -s_3 - 1 - w_n \pmod p$ from~\eqref{eq:w-pal} and~\eqref{eq:w-quasi} yields
+\[
+  w_{N-1-n} - s_2 \;\equiv\; -w_n - s_2 - s_3 - 1 \pmod p,
+\]
+and since $n \mapsto N - 1 - n \pmod N$ permutes $\{w_n \bmod p : n \ge 0\}$, we obtain $\mathcal{W}_2 = \{w_n - s_2 : w_n \ge s_2\} = \{[-w_n - s_2 - s_3 - 1]_p + kp : n, k \ge 0\}$ (note $s_2 + s_3 + 1 \not\equiv s_1 \pmod p$ in general, e.g., at $S = \{2,5,7\}$, $p = 22$, where $s_1 = 2$ while $s_2 + s_3 + 1 = 13$). Evaluating at $S = \{2,5,7\}$ ($m = 2$, $\delta = 3$, $p = 22$) gives $w_0 = 0$, $w_5 = 14$, $w_6 = 22$, $w_7 = 23$, $w_8 = 26$; since $18, 20 \in (14, 22)$ and $25 \in (23, 26)$, none of $18, 20, 25$ lies in $\{w_n\}$, so Theorem~\ref{thm:winning-ways} gives $\vW(18) \ne 0$, $\vW(20) \ne 0$, $\vW(25) \ne 0$, and hence Theorem~\ref{thm:wall-univ}(4) gives $\vW(20) = 3 \ne 2$ even though $[-w_0 - s_1]_{22} = 20$. For $S = \{2,3,5\}$ ($m = 2, \delta = 1, p = 7$), $w_1 = 1$ gives $\vS(7) = 0$ via Theorem~\ref{thm:sink-univ}(1) and $w_3 = 8$ gives $\vW(10) = 1$ via Theorem~\ref{thm:wall-univ}(2), refuting $\sigma(\vS(7)) = \vW(14 + 3 - 7)$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Full period comparison for $S = \{2,3,5\}$ ($m=2, \delta=1, d=1 \le m, p=7, N=2$, $w_n = 0,1,7,8,\dots$) and Example~\cite[\texttt{ex:257}]{bhagat2026sink} $S = \{2,5,7\}$ ($m=2, \delta=3, d=3 > m, p=22, N=6$, $w_n = 0,1,4,10,13,14,22,\dots$), with $y_{\mathrm{dual}}(x) = p - ((x+s_2)\bmod p)$.}
+\label{tab:examples}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}c|ccccccc@{}}
+\toprule
+\multicolumn{8}{@{}c@{}}{$S = \{2,3,5\}$ ($p=7$, $s_2=3$)} \\
+\midrule
+$x \bmod 7$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+$\vW(x)$ & 0 & 0 & 1 & 1 & 2 & 2 & 3 \\
+$y_{\mathrm{dual}}(x)$ & 4 & 3 & 2 & 1 & 7 & 6 & 5 \\
+$\vS(y_{\mathrm{dual}})$ & 2 & 2 & 1 & 1 & 0 & 0 & 3 \\
+$\sigma(\vS(y_{\mathrm{dual}}))$ & 0 & 0 & 1 & 1 & 2 & 2 & 3 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\setlength{\tabcolsep}{2.6pt}
+\footnotesize
+\begin{tabular}{@{}l|*{22}{c}@{}}
+\toprule
+\multicolumn{23}{@{}c@{}}{$S = \{2,5,7\}$ ($p=22$, $s_2=5$)} \\
+\midrule
+$x$ & 0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21 \\
+$\vW(x)$ & 0&0&1&1&0&2&1&3&2&2&0&3&1&0&0&1&1&2&2&3&3&2 \\
+$y_{\mathrm{dual}}$ & 17&16&15&14&13&12&11&10&9&8&7&6&5&4&3&2&1&22&21&20&19&18 \\
+$\vS(y_{\mathrm{dual}})$ & 2&2&1&1&2&0&1&3&0&0&2&3&1&2&2&1&1&0&0&3&3&0 \\
+$\sigma(\vS)$ & 0&0&1&1&0&2&1&3&2&2&0&3&1&0&0&1&1&2&2&3&3&2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Machine-Checked Verification in Lean~4 and Computational Audit}
+
+All theorems in this paper have been formalized from scratch in \textbf{zero-Mathlib Lean~4.33.1} under package \texttt{AdditiveSub} ($2{,}274$ lines across five modules, compiled via \texttt{lake build} with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms). Table~\ref{tab:lean-audit} lists the formal theorem names and their audited axiom footprints from \texttt{audit\_axioms.lean} (\texttt{lake env lean audit\_axioms.lean}), every one of which is a subset of the three standard Lean constructive/classical axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Traceability from paper statements to kernel-verified Lean~4.33.1 theorems and audited axioms (strictly standard axioms only).}
+\label{tab:lean-audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Result & Lean 4 Symbol (\texttt{AdditiveSub.*}) & Audited Axioms$^\ast$ \\
+\midrule
+Theorem~\ref{thm:wall-univ} & \texttt{vWall\_eq\_zero\_iff}, \texttt{\_one\_iff}, & \texttt{propext, choice, Quot.sound}$^\dagger$ \\
+ & \texttt{vWall\_eq\_two\_iff}, \texttt{\_three\_iff} & \\
+Theorem~\ref{thm:sink-univ} & \texttt{vSink\_eq\_zero\_iff}, \texttt{\_one\_iff}, & \texttt{propext, choice, Quot.sound} \\
+ & \texttt{vSink\_eq\_two\_iff}, \texttt{\_three\_iff} & \\
+Theorem~\ref{thm:w-struct} & \texttt{wSeq\_at\_nPeriod}, \texttt{wSeq\_add\_nPeriod}, & \texttt{propext, Quot.sound} \\
+ & \texttt{wSeq\_palindromic} & \\
+Theorem~\ref{thm:winning-ways} & \texttt{vWall\_eq\_zero\_iff\_mem\_wSeq} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:duality}(1) & \texttt{vWall\_periodic}, \texttt{vSink\_periodic} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:duality}(2)--(3) & \texttt{duality\_rel}, \texttt{duality\_eq\_conj}, & \texttt{propext, choice, Quot.sound} \\
+ & \texttt{duality\_eq\_conj\_inv} & \\
+Corollary~\ref{cor:sec3-fixes} & \texttt{vWall\_eq\_two\_iff\_mem\_wSeq}, & \texttt{propext, choice, Quot.sound} \\
+ & \texttt{sec3\_W2\_typo\_counterexample}, & \\
+ & \texttt{sec3\_item4\_sign\_typo\_counterexample} & \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\scriptsize $^\ast$ \texttt{choice} denotes \texttt{Classical.choice}. $^\dagger$ \texttt{vWall\_eq\_zero\_iff} depends only on \texttt{[propext, Quot.sound]}.}
+\end{tabular}
+\end{table}
+
+In addition, two independent exact-integer verifiers corroborate all results experimentally:
+\begin{itemize}
+  \item \texttt{verify/verify\_duality.c} (compiled with \texttt{gcc -O3 -Wall -Wextra -Werror}): verified all $7{,}200$ games ($1 \le m \le 60$, $1 \le \delta \le 120$) on $[0, 3p + s_3 + 5]$, recording $0$ errors across Theorem~\ref{thm:wall-univ}, Theorem~\ref{thm:sink-univ}, $\mathcal{W}_0 = \{w_n\}$, $\mathcal{W}_2 = \{w_n - s_2\}$, palindromicity~\eqref{eq:w-pal}, pure periodicity of $\vW$ and $\vS$, minimality of the least period $p(m,\delta)$, and both~\eqref{eq:conj} and its inverse.
+  \item \texttt{verify/verify\_duality.py} (AST-enforced zero-float Python~3): verified all $800$ games ($1 \le m \le 20$, $1 \le \delta \le 40$) together with Table~\ref{tab:examples} and both Section~3 counterexamples.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{althofer1995superlinear}
+I.~Alth\"ofer and J.~B\"ultermann,
+\emph{Superlinear period lengths in some subtraction games},
+Theoret.\ Comput.\ Sci.\ \textbf{148} (1995), 111--119.
+
+\bibitem{berlekamp2004winning}
+E.~R.~Berlekamp, J.~H.~Conway, and R.~K.~Guy,
+\emph{Winning Ways for Your Mathematical Plays}, Vol.~3, 2nd ed.,
+A~K~Peters, Natick, MA, 2004 (1st ed.\ Academic Press, 1982).
+
+\bibitem{bhagat2026sink}
+A.~Bhagat, U.~Larsson, H.~Manabe, and T.~Yamashita,
+\emph{Additive Sink Subtraction},
+\texttt{arXiv:2601.18715v3} (2026).
+
+\bibitem{ferguson1974misere}
+T.~S.~Ferguson,
+\emph{On sums of graph games with last player losing},
+Internat.\ J.\ Game Theory \textbf{3} (1974), 159--167.
+
+\bibitem{Flammenkamp_1997}
+A.~Flammenkamp,
+\emph{Lange Perioden in Subtraktions-Spielen},
+Ph.D.\ thesis, Universit\"at Bielefeld, 1997.
+
+\bibitem{golomb1966mathematical}
+S.~W.~Golomb,
+\emph{A mathematical investigation of games of ``take-away''},
+J.\ Combin.\ Theory \textbf{1} (1966), 443--458.
+
+\bibitem{guy1995unsolved}
+R.~K.~Guy,
+\emph{Unsolved problems in combinatorial games},
+in \emph{Combinatorial Games} (R.~K.~Guy, ed.), Proc.\ Sympos.\ Appl.\ Math.\ \textbf{43}, Amer.\ Math.\ Soc., 1991, pp.~183--189.
+
+\bibitem{larsson2026additive}
+U.~Larsson and H.~Manabe,
+\emph{Additive subtraction games},
+\texttt{arXiv:2603.10414v2} (2026).
+
+\bibitem{ward2016conjecture}
+A.~Ward,
+\emph{Periodicity in 3-element subtraction games},
+research note / conjecture, 2016 (cited in~\cite{bhagat2026sink}).
+
+\end{thebibliography}
+
+\end{document}

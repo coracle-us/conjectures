@@ -1,0 +1,6 @@
+name = "minimal_mf"
+version = "0.1.0"
+defaultTargets = ["MinimalMF"]
+
+[[lean_lib]]
+name = "MinimalMF"

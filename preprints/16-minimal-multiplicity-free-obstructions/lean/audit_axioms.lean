@@ -1,0 +1,37 @@
+import MinimalMF
+
+#print axioms MinimalMF.rothe_of_pattern
+#print axioms MinimalMF.IsVexillary.rowsNested
+#print axioms MinimalMF.Is321Avoiding.no_row_col_overlap
+#print axioms MinimalMF.directSum_contains_214365_right
+#print axioms MinimalMF.inRothe_A_perm
+#print axioms MinimalMF.inRothe_B_perm
+#print axioms MinimalMF.A_perm_isDominant
+#print axioms MinimalMF.B_perm_isDominant
+#print axioms MinimalMF.calibration_contains_w12
+#print axioms MinimalMF.lemma41_nonrect
+#print axioms MinimalMF.lemma41_nonfathook
+#print axioms MinimalMF.lemma41_non_nearrect
+#print axioms MinimalMF.deleteInteriorConnected
+#print axioms MinimalMF.g3a_row_bound
+#print axioms MinimalMF.g2a_row_bound
+#print axioms MinimalMF.g1_interleaving_classification
+#print axioms MinimalMF.Certificates.checkEGWitness_sound
+#print axioms MinimalMF.Certificates.cert_eg_w9_shape_only
+#print axioms MinimalMF.Certificates.cert_eg_w12_orbit1_321av
+#print axioms MinimalMF.Certificates.cert_eg_w12_orbit2_skew21
+#print axioms MinimalMF.Certificates.cert_eg_w12_orbit3_decomp
+#print axioms MinimalMF.Certificates.cert_eg_w12_orbit4_skew23
+#print axioms MinimalMF.Certificates.cert_eg_w13_decomp
+#print axioms MinimalMF.Certificates.cert_eg_w13_indecomp_321av
+#print axioms MinimalMF.Certificates.cert_eg_w14_decomp
+#print axioms MinimalMF.Certificates.cert_eg_w14_indecomp_321av
+#print axioms MinimalMF.Certificates.cert_M_nonrect
+#print axioms MinimalMF.Certificates.cert_M_nonfh
+#print axioms MinimalMF.Certificates.cert_M_nonnr_fh
+#print axioms MinimalMF.Certificates.cert_shape_only_blocks
+#print axioms MinimalMF.Certificates.cert_min_w9_shape_only
+#print axioms MinimalMF.Certificates.cert_min_w12_orbit1_321av
+#print axioms MinimalMF.Certificates.cert_min_w12_orbit2_skew21
+#print axioms MinimalMF.Certificates.cert_min_w12_orbit3_decomp
+#print axioms MinimalMF.Certificates.cert_min_w12_orbit4_skew23

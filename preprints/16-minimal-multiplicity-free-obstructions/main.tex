@@ -1,0 +1,650 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Complete Classifications of Decomposable and 321-Avoiding Minimal Non-Multiplicity-Free Permutations},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\code}{code}
+\DeclareMathOperator{\shape}{shape}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\fl}{fl}
+\DeclareMathOperator{\Av}{Av}
+
+\newcommand{\EG}{\mathcal{EG}}
+\newcommand{\Mnr}{\mathcal{M}_{\mathrm{non\text{-}rect}}}
+\newcommand{\Mnfh}{\mathcal{M}_{\mathrm{non\text{-}fh}}}
+\newcommand{\Mnnr}{\mathcal{M}_{\mathrm{non\text{-}nr}}^{\mathrm{fh}}}
+
+\begin{document}
+
+\title[Decomposable and $321$-Avoiding Minimal Non-Multiplicity-Free Permutations]%
+  {From Schur-Product Obstructions to Minimal Permutation Patterns: Complete Classifications in the Decomposable and $321$-Avoiding Classes}
+
+\author{Jon McBee}
+\address{Independent Researcher (Coracle)}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{05E05, 05A05, 05E10}
+\keywords{Stanley symmetric function, multiplicity-free permutation, permutation patterns, vexillary permutations, $321$-avoiding permutations, skew Schur functions, Littlewood--Richardson coefficients}
+
+\begin{abstract}
+A permutation $w \in S_n$ is \emph{multiplicity-free} if every Schur coefficient in its Stanley symmetric function $F_w = \sum_\lambda a_{w\lambda} s_\lambda$ lies in $\{0,1\}$. Billey and Pawlowski (2014) proved that multiplicity-freeness is hereditary under pattern containment, conjectured that all minimal non-multiplicity-free permutations lie in $S_{\le 11}$ (a list of $189$ patterns), and more generally conjectured that $k$-multiplicity-bounded permutations are characterized by finitely many forbidden patterns (Conjecture~4). The size-$11$ conjecture was recently refuted by the $S_{12}$ involution $456123 \oplus 563412$, leaving open what governs pattern-minimality when Schur-product or skew-Schur obstructions are lifted to permutations, and how far past $S_{11}$ the minimal obstructions extend.
+
+We prove two complete finite-basis classification theorems, both with maximum obstruction size exactly~$14$:
+\begin{enumerate}
+  \item \textbf{All $\oplus$-decomposable permutations (Theorem~\ref{thm:decomp}):} A $\oplus$-decomposable permutation is pattern-minimal non-multiplicity-free if and only if it is one of \textbf{46} explicit permutations across $S_6 \cup \dots \cup S_{14}$ ($45$ direct sums of two vexillary permutations plus $214365 \in S_6$). Restricting to dominant ($132$-avoiding) summands leaves exactly \textbf{5} ordered ($3$ unordered) obstructions, matching Stembridge's three basic Schur-product pairs bijectively.
+  \item \textbf{All $321$-avoiding permutations (Theorem~\ref{thm:321}):} A $321$-avoiding permutation (whose Stanley symmetric function is a skew Schur function) is pattern-minimal non-multiplicity-free if and only if it is one of \textbf{30} explicit permutations across $S_6 \cup \dots \cup S_{14}$ ($17$ connected, $13$ disconnected).
+\end{enumerate}
+Together these classifications yield $18$ pattern-minimal non-multiplicity-free permutations in $S_{12} \cup S_{13} \cup S_{14}$ ($10$ decomposable and $8$ indecomposable $321$-avoiding, including an indecomposable $S_{12}$ counterexample of length $\ell=15$). We also exhibit a shape-identical pair in $S_9$ ($53142 \oplus 3412$ minimal vs.\ $53214 \oplus 3412$ non-minimal, both realizing $s_{(4,2,1)}s_{(2,2)}$) showing that minimality depends on row--column dot pairing in the Rothe diagram rather than Schur shape alone. Finally, an exhaustive multithreaded search over all $254{,}946{,}810$ permutations in $S_{12}$ avoiding Billey and Pawlowski's $189$ patterns determines the \emph{complete} $S_{12}$ minimal basis: there are \textbf{exactly $12$} pattern-minimal non-multiplicity-free permutations in $S_{12}$ (forming $4$ Klein-$4$ orbits, every one diagram-skew in the sense that its Rothe diagram is equivalent to a skew diagram), yielding the exact value $\mathrm{A224287}(12) = 254{,}946{,}798$ and bringing the verified inventory past $S_{11}$ to $26$ minimal obstructions ($12$ in $S_{12}$, $8$ in $S_{13}$, $6$ in $S_{14}$). Core structural lemmas, vexillary incidence-extraction bounds, and pure-kernel (\texttt{decide}) Edelman--Greene and $S_9/S_{12}$ deletion certificates are formally verified in pure Lean~4.33.1 with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a permutation $w \in S_n$, Stanley~\cite{stanley1984} introduced the symmetric function $F_w$, whose expansion $F_w = \sum_\lambda a_{w\lambda} s_\lambda$ in the Schur basis has nonnegative integer coefficients counted by Edelman--Greene tableaux~\cite{edelmangreene1987}. We say that $w$ is \emph{multiplicity-free} if $a_{w\lambda} \in \{0,1\}$ for all partitions~$\lambda$. Billey and Pawlowski~\cite[Corollary~4.4]{billeypawlowski2014} proved that multiplicity-freeness (and more generally $k$-multiplicity-boundedness, $\max_\lambda a_{w\lambda} \le k$) is closed under classical permutation pattern containment. Consequently, multiplicity-free permutations are characterized by avoiding the antichain of \emph{pattern-minimal} non-multiplicity-free permutations, and checking minimality of a non-multiplicity-free $w \in S_n$ reduces to checking its $n$ single-entry deletions.
+
+Based on computations through $S_{12}$, Billey and Pawlowski~\cite[Conjecture~3]{billeypawlowski2014} (restated in~\cite[Conjecture~4.152]{billeygaopawlowski2025}, OEIS~\texttt{A224287}) conjectured that the minimal forbidden basis consists of $189$ patterns in $S_6 \cup \dots \cup S_{11}$ (with size distribution $2,10,23,40,66,48$), and further conjectured~\cite[Conjecture~4]{billeypawlowski2014} that for every $k \ge 1$ the $k$-multiplicity-bounded permutations have a finite forbidden-pattern basis. In~\cite{mcbee2026}, the author refuted the size-$11$ bound with the $S_{12}$ involution
+\[
+  w_{12} = 456123 \oplus 563412 \in S_{12}, \qquad F_{w_{12}} = s_{(3,3,3)} s_{(4,4,2,2)}, \qquad [s_{(6,5,4,3,2,1)}]F_{w_{12}} = 2,
+\]
+certifying minimality via a Lean~4 kernel enumeration of all proper patterns of $w_{12}$.
+
+That counterexample raises two natural structural questions:
+\begin{enumerate}
+  \item What lifts a Schur-product or skew-Schur obstruction (classified by Stembridge~\cite{stembridge2001}, Gutschwager~\cite{gutschwager2010}, and Thomas--Yong~\cite{thomasyong2010}) to a \emph{pattern-minimal} permutation, and what does the Schur shape pair alone miss?
+  \item Within natural classes where $F_w$ is governed by Stembridge's or Gutschwager's classification---namely $\oplus$-decomposable permutations and $321$-avoiding permutations---is the minimal non-multiplicity-free basis finite, and what is its exact size and maximum length?
+\end{enumerate}
+
+This paper answers both questions completely. Our main results are:
+
+\begin{itemize}
+  \item \textbf{Calibration of the $S_{12}$ witness (Proposition~\ref{prop:calibration}):} For the five-parameter dominant direct-sum family $A(a,b) \oplus B(r,s,t)$, non-multiplicity-freeness holds iff $a,b \ge 3$ and $r,s,t \ge 2$, and pattern-minimality holds iff $(a,b;r,s,t)=(3,3;2,2,2)$, replacing the $119$-case computational certificate of~\cite{mcbee2026} by a conceptual proof.
+  \item \textbf{Complete classification of $\oplus$-decomposable obstructions (Theorem~\ref{thm:decomp}):} Every $\oplus$-decomposable minimal non-multiplicity-free permutation in $S_\infty$ is either $214365 \in S_6$ or one of $45$ direct sums of two vexillary permutations across $S_6 \cup \dots \cup S_{14}$ ($46$ total; maximum size~$14$). In particular, we obtain \textbf{8 new} decomposable minimal obstructions in $S_{13} \cup S_{14}$ ($4$ in $S_{13}$, $4$ in $S_{14}$), while restricting to dominant summands collapses the list to \textbf{5} ordered ($3$ unordered) pairs matching Stembridge's three basic pairs bijectively (Corollary~\ref{cor:dominant}).
+  \item \textbf{Failure of shape-only minimality (Section~\ref{sec:shape-break}):} The $S_5$ vexillary permutations $u_1 = 53142$ (non-dominant) and $u_2 = 53214$ (dominant) have identical Schur shape $(4,2,1)$, yet $u_1 \oplus 3412 \in S_9$ is pattern-minimal whereas $u_2 \oplus 3412 \in S_9$ strictly contains $4321 \oplus 3412 \in S_8$. We trace this precisely to row--column dot pairing in the Rothe diagram.
+  \item \textbf{Complete classification of $321$-avoiding obstructions (Theorem~\ref{thm:321}):} Every $321$-avoiding minimal non-multiplicity-free permutation in $S_\infty$ is one of \textbf{30} permutations across $S_6 \cup \dots \cup S_{14}$ ($17$ connected, $13$ disconnected; maximum size~$14$). The $8$ connected obstructions of sizes $12\text{--}14$ are all new $\oplus$-indecomposable counterexamples to Billey--Pawlowski Conjecture~3, including a pair in $S_{12}$ with only $\ell(w)=15$ inversions and $31$ distinct Schur terms (versus $\ell=21$ and $75$ terms for $w_{12}$).
+  \item \textbf{Complete $S_{12}$ minimal basis and diagram-skew realizations (Section~\ref{sec:probe3}):} Introducing $321$-overlaps pulls $6\times 6$ skew obstructions down into $S_{10}$ and $S_{11}$ (accounting structurally for the $S_{11}$ obstructions absent from both Theorem~\ref{thm:decomp} and Theorem~\ref{thm:321}), and pulls $7\times 6$ and $7\times 7$ skew diagrams down into $S_{12}$. An exhaustive search of all $254{,}946{,}810$ permutations in $S_{12}$ avoiding Billey and Pawlowski's $189$ patterns (Proposition~\ref{comp:s12}) proves that there are \textbf{exactly $12$} pattern-minimal non-multiplicity-free permutations in $S_{12}$---forming $4$ Klein-$4$ orbits, \emph{every single one diagram-skew} ($D(w) \simeq \lambda/\alpha$)---establishing the exact enumeration $\mathrm{A224287}(12) = 254{,}946{,}798$ and bringing the verified inventory beyond $S_{11}$ to $26$ minimal obstructions ($12$ in $S_{12}$, $8$ in $S_{13}$, $6$ in $S_{14}$).
+  \item \textbf{Pure Lean~4.33.1 formalization (Section~\ref{sec:lean}):} We formally verify the Rothe deletion and vexillary nestedness lemmas, the Phase~1 calibration diagram formulas and monotonicity, the incidence-extraction bounds ($k \le 4, 6, 8$) of Lemma~\ref{lem:vex-extract}, connected interior skew deletion and the arithmetic/interleaving cores of Lemmas~\ref{lem:skew-del}--\ref{lem:skew-bounds}, properties of the listed basis elements of Theorem~\ref{thm:decomp} and the $S_9$ shape-only split, pure-kernel (\texttt{decide}) two-tableau Edelman--Greene witnesses for $S_9$, all four $S_{12}$ orbits, and flagship $S_{13}, S_{14}$ obstructions, and pure-kernel Lascoux--Sch\"utzenberger single-deletion minimality for $S_9$ and all four $S_{12}$ orbits (with exhaustive finite searches and all $S_{13}, S_{14}$ deletions verified by \nolinkurl{verify/verify_all.py}), with zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard axioms.
+\end{itemize}
+
+All finite enumerations and all $26$ obstructions past $S_{11}$ are independently verified from scratch (without invoking Stembridge's or Gutschwager's classifications) in \nolinkurl{verify/verify_all.py}, the exhaustive $S_{12}$ search is reproducible in $\approx 2$ minutes via \nolinkurl{verify/s12_exhaustive.cpp}, and the Lean~4.33.1 formalization resides in \nolinkurl{lean/MinimalMF/}.
+
+\section{Preliminaries and Prior Art}\label{sec:prelim}
+
+We write $w = (w_1, \dots, w_n) \in S_n$ in one-based one-line notation, with inversion count $\ell(w) = |\{(i,j) : 1 \le i < j \le n,\; w_i > w_j\}|$. The \emph{Rothe diagram} of $w$ is
+\[
+  D(w) := \{(i, w_j) : 1 \le i < j \le n,\; w_i > w_j\} \subseteq [n]\times [n],
+\]
+and the \emph{Lehmer code} $\code(w) = (c_1, \dots, c_n)$ records the row lengths $c_i = |\{c : (i,c) \in D(w)\}|$. We augment $D(w)$ by placing dots at $(i, w_i)$; then $(i,c) \in D(w)$ iff the dot in row~$i$ lies strictly right of~$c$ and the dot in column~$c$ lies strictly below~$i$. Two diagrams $D, D' \subseteq \mathbb{N}^2$ are \emph{equivalent} ($D \simeq D'$) if one is obtained from the other by permuting rows and columns (including inserting or deleting empty rows and columns).
+
+Given $u \in S_m$ and $v \in S_k$, their \emph{direct sum} is $u \oplus v := (u_1,\dots,u_m, v_1+m, \dots, v_k+m) \in S_{m+k}$. A permutation is \emph{$\oplus$-decomposable} if it equals $u \oplus v$ for nonempty $u, v$, and \emph{$\oplus$-indecomposable} otherwise. For a sequence $x$ of distinct integers, $\fl(x)$ denotes its standardization to $\{1,\dots,|x|\}$. We write $v \le w$ if $w$ contains $v$ as a pattern, and $w^{(k)} := \fl(w_1,\dots,\widehat{w_k},\dots,w_n)$ for the single-entry deletion at index~$k$. Note the symmetries $w^{-1}$ (inverse) and $w_0 w w_0$ (reverse-complement, where $(w_0 w w_0)_i = n+1-w_{n+1-i}$), which preserve multiplicity-freeness and pattern containment.
+
+A partition $\lambda = (\lambda_1 \ge \dots \ge \lambda_k > 0)$ is identified with its English Ferrers diagram $\{(i,j) : 1 \le i \le k,\; 1 \le j \le \lambda_i\}$ (with $\dist(\emptyset) = 0$ for the empty partition). We write $\lambda'$ for the conjugate partition, $\dist(\lambda)$ for the number of distinct nonzero part sizes of~$\lambda$, and $\delta_m := (m, m-1, \dots, 1)$ for the $m$-staircase. A partition $\lambda$ is:
+\begin{itemize}
+  \item a \emph{rectangle} if $\dist(\lambda) \le 1$ (either $\emptyset$ or $(b^a)$ with $a,b \ge 1$), and a \emph{$t$-line rectangle} if it is empty or $(b^a)$ with $\min(a,b) \le t$;
+  \item a \emph{fat hook} if $\dist(\lambda) \le 2$; if $\dist(\lambda) = 2$, we write $\lambda = ((q+d)^r, q^s)$ with $r,s,q,d \ge 1$;
+  \item a \emph{near-rectangle} if it is a rectangle or a fat hook $((q+d)^r, q^s)$ with $\min(r,s,q,d) = 1$ (equivalently, deleting one row or one column leaves a rectangle).
+\end{itemize}
+
+We collect the established results used throughout our proofs.
+
+\begin{theorem}[Lascoux--Sch\"utzenberger~\cite{lascouxschutzenberger1985}, Macdonald~\cite{macdonald1991}, Billey--Pawlowski~\cite{billeypawlowski2014}]\label{thm:bg-stanley}
+Let $w \in S_n$.
+\begin{enumerate}
+  \item \textup{(\cite[Theorem~2.9]{billeypawlowski2014})} $F_w = s_{D(w)}$ (the Frobenius characteristic of the generalized Specht module $S^{D(w)}$). In particular, $D(w) \simeq D(w') \implies F_w = F_{w'}$, and $F_{u \oplus v} = F_u F_v$.
+  \item \textup{(\cite[Corollary~4.4]{billeypawlowski2014})} If $v \le w$ and $F_w$ is multiplicity-free, then $F_v$ is multiplicity-free.
+  \item $w$ is \emph{vexillary} ($w \in \Av(2143)$) iff $D(w) \simeq \lambda(w)$, where $\lambda(w)$ is the partition obtained by sorting the nonzero entries of $\code(w)$ in weakly decreasing order, iff $F_w = s_{\lambda(w)}$ is a single Schur function.
+  \item $w$ is \emph{dominant} ($w \in \Av(132)$) iff $D(w) = \lambda(w)$ is already a Ferrers diagram, iff $\code(w)$ is weakly decreasing.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Stembridge~\cite{stembridge2001}]\label{thm:stembridge}
+Let $\mu, \nu$ be nonempty partitions. The Schur product $s_\mu s_\nu$ is multiplicity-free if and only if, up to exchanging $\mu$ and $\nu$, one of the following holds:
+\begin{enumerate}
+  \item $\mu$ is a $1$-line rectangle;
+  \item $\mu$ is a $2$-line rectangle and $\nu$ is a fat hook;
+  \item $\mu$ is a rectangle and $\nu$ is a near-rectangle.
+\end{enumerate}
+Equivalently, $s_\mu s_\nu$ is \emph{not} multiplicity-free if and only if, up to exchanging $\mu$ and $\nu$, one of three mutually exclusive cases holds:
+\begin{enumerate}
+  \item[\textup{(S1)}] neither $\mu$ nor $\nu$ is a rectangle ($\dist(\mu) \ge 2$ and $\dist(\nu) \ge 2$);
+  \item[\textup{(S2)}] $\mu = (b^a)$ is a rectangle with $\min(a,b) \ge 2$ and $\nu$ is not a fat hook ($\dist(\nu) \ge 3$);
+  \item[\textup{(S3)}] $\mu = (b^a)$ is a rectangle with $\min(a,b) \ge 3$ and $\nu = ((q+d)^r, q^s)$ is a fat hook that is not a near-rectangle ($r,s,q,d \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Gutschwager~\cite{gutschwager2010}, Thomas--Yong~\cite{thomasyong2010}]\label{thm:gutschwager}
+Let $\lambda/\alpha$ be a basic skew diagram (no empty rows or columns) inside its minimal bounding box $k \times \lambda_1$. \textup{(Theorem numbers below refer to \texttt{arXiv:math/0608145v2}.)}
+\begin{enumerate}
+  \item \textup{(\cite[Propositions~3.6--3.7 \& Theorem~3.9]{gutschwager2010})} If $\lambda/\alpha$ has $\ge 3$ disconnected components, $s_{\lambda/\alpha}$ is not multiplicity-free. If $\lambda/\alpha$ has $2$ disconnected components $C_1, C_2$, then $s_{\lambda/\alpha}$ is multiplicity-free iff neither $C_1$ nor $C_2$ is a proper skew diagram and (up to $180^\circ$ rotation) their underlying partition pair satisfies Theorem~\ref{thm:stembridge}.
+  \item \textup{(\cite[Theorem~3.5 \& Lemmas~3.15--3.19]{gutschwager2010})} Suppose $\lambda/\alpha$ is connected and proper (neither a straight partition nor a $180^\circ$-rotated straight partition; in the basic box $k\times\lambda_1$, equivalently $\alpha \neq \emptyset$, $\alpha_1 < \lambda_1$, $\ell(\alpha) < k$, and $\dist(\lambda) \ge 2$). Write $\lambda = (L_1^{k_1}, \dots, L_i^{k_i})$ ($L_1 > \dots > L_i > 0$, $k = \sum k_t$) and $\alpha = (A_1^{l_1}, \dots, A_j^{l_j})$ ($A_1 > \dots > A_j > 0$, $l = \sum l_t < k$). Then $s_{\lambda/\alpha}$ is \emph{not} multiplicity-free iff $\lambda/\alpha$ falls into one of five cases (three up to $180^\circ$ rotation, which sends $(i,j) \mapsto (j+1, i-1)$):
+  \begin{enumerate}
+    \item[\textup{(G1)}] $i \ge 3$ and $j \ge 2$;
+    \item[\textup{(G2a)}] $j = 1$ and $i \ge 4$, with $A_1 \ge 2$, $l \ge 2$, $L_1 - A_1 \ge 2$, $k - l \ge 2$;
+    \item[\textup{(G2b)}] $180^\circ$ rotation of \textup{(G2a)}: $i = 2$ and $j \ge 3$, with $L_1 - L_2 \ge 2$, $k_2 \ge 2$, $L_2 \ge 2$, $k_1 \ge 2$;
+    \item[\textup{(G3a)}] $j = 1$ and $i = 3$, with $A_1 \ge 3$, $l \ge 3$, $L_1 - A_1 \ge 3$, $k - l \ge 3$, and $k_1, k_2, k_3 \ge 2$, $L_3 \ge 2$, $L_2 - L_3 \ge 2$, $L_1 - L_2 \ge 2$;
+    \item[\textup{(G3b)}] $180^\circ$ rotation of \textup{(G3a)}: $i = 2$ and $j = 2$, with the rotated ten inequalities.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\section{Rothe Deletion and Phase~1 Calibration}\label{sec:calibration}
+
+The link between permutation pattern deletion and diagram combinatorics is completely elementary.
+
+\begin{lemma}[Rothe Diagram Deletion and Vexillary Monotonicity]\label{lem:rothe-del}
+Let $w \in S_n$ and $k \in [n]$.
+\begin{enumerate}
+  \item $D(w^{(k)})$ is obtained from $D(w)$ by deleting row~$k$ and column~$w_k$ (and re-indexing remaining rows and columns in order). More generally, for any $I \subseteq [n]$, $D(\fl(w|_I)) \simeq D(w) \cap (I \times w(I))$.
+  \item If $w$ is vexillary, let $R_i := \{c : (i,c) \in D(w)\}$. Then the nonempty row sets $\{R_i\}$ are totally ordered by inclusion; in particular $|R_i| = |R_{i'}| \implies R_i = R_{i'}$.
+  \item Consequently, for any pattern $v \le w$ of a vexillary permutation~$w$, $\dist(\lambda(v)) \le \dist(\lambda(w))$. In particular, rectangles ($\dist \le 1$) and fat hooks ($\dist \le 2$) are hereditary under pattern containment among vexillary permutations.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A pair $(i, w_j)$ lies in $D(w)$ iff $i < j$ and $w_i > w_j$. Removing index~$k$ deletes precisely the inversions with $i=k$ (row~$k$) and those with $j=k$ (column~$w_k$) while preserving relative order on $[n]\setminus\{k\}$ and $[n]\setminus\{w_k\}$. Iterating over $[n]\setminus I$ yields $D(\fl(w|_I)) \simeq D(w) \cap (I \times w(I))$ (since $w$ is a bijection, every cell $(i,c) \in D(w) \cap (I \times w(I))$ has $c = w(j)$ for a unique $j \in I$).
+
+(2) Since $w$ is vexillary, $D(w) \simeq \lambda(w)$ via row and column bijections $\pi, \sigma$. In $\lambda(w)$, row~$r$'s column set is $\{1,\dots,\lambda_r\}$, which depends only on $\lambda_r$ and is totally ordered by inclusion; pulling back by $\sigma^{-1}$ gives the same property for $\{R_i\}$.
+
+(3) It suffices to treat $v = w^{(k)}$, which remains vexillary. Deleting row~$k$ removes one row, and deleting column~$w_k$ maps $R_i \mapsto R'_i := R_i \setminus \{w_k\}$ for $i \neq k$. By~(2), $|R_i| = |R_{i'}| \implies R_i = R_{i'} \implies R'_i = R'_{i'}$, so equal-length rows remain equal-length (or become empty), giving $\dist(\lambda(w^{(k)})) \le \dist(\lambda(w))$.
+\end{proof}
+
+As a calibration test on the $S_{12}$ counterexample of~\cite{mcbee2026}, for integers $a,b,r,s,t \ge 1$ define the two-run and three-run dominant permutations
+\begin{align*}
+  A(a,b) &:= (b+1,\dots,b+a,\; 1,\dots,b) \in S_{a+b},\\
+  B(r,s,t) &:= (s+t+1,\dots,r+s+t,\; t+1,\dots,s+t,\; 1,\dots,t) \in S_{r+s+t}.
+\end{align*}
+
+\begin{proposition}[Calibration Lemma]\label{prop:calibration}
+For all integers $a,b,r,s,t \ge 1$:
+\begin{enumerate}
+  \item $A(a,b)$ and $B(r,s,t)$ are dominant with Ferrers Rothe diagrams $(b^a)$ and $((s+t)^r, t^s)$, and $F_{A(a,b)\oplus B(r,s,t)} = s_{(b^a)} s_{((s+t)^r, t^s)}$.
+  \item Deleting an entry from any run of $A(a,b)$ or $B(r,s,t)$ decrements that run length by~$1$ (reducing to $\mathrm{id}$ or $A(\cdot,\cdot)$ if a run reaches~$0$).
+  \item $A(a,b) \oplus B(r,s,t)$ is non-multiplicity-free if and only if $a,b \ge 3$ and $r,s,t \ge 2$.
+  \item $A(a,b) \oplus B(r,s,t)$ is pattern-minimal non-multiplicity-free if and only if $(a,b;r,s,t) = (3,3;2,2,2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Directly from the definitions, $\code(A(a,b)) = (b^a, 0^b)$ and $\code(B(r,s,t)) = ((s+t)^r, t^s, 0^t)$ are weakly decreasing, so both are dominant with Ferrers diagrams $(b^a)$ and $((s+t)^r, t^s)$; Theorem~\ref{thm:bg-stanley}(1,3) gives $F_{A(a,b)\oplus B(r,s,t)} = s_{(b^a)} s_{((s+t)^r, t^s)}$.
+
+(2) Each block is a concatenation of increasing runs whose value sets are contiguous intervals ordered strictly decreasingly left to right. Deleting any entry removes one value from its interval while preserving intra-run increase and inter-run ordering, so standardization restores the same construction with that run length decremented by~$1$.
+
+(3) Here $\mu = (b^a)$ is a rectangle and $\nu = ((s+t)^r, t^s)$ is a fat hook with $\dist(\nu) = 2$ (hence never a rectangle) and four boundary lengths $(r, s, t, (s+t)-t) = (r,s,t,s)$. In Theorem~\ref{thm:stembridge}, cases~(S1) and~(S2) cannot apply (nor can the swapped branch of~(S3), since $\nu$ is not a rectangle), so $s_\mu s_\nu$ is non-multiplicity-free iff~(S3) holds, i.e., $\min(a,b) \ge 3$ and $\min(r,s,t,s) \ge 2$.
+
+(4) At $(3,3;2,2,2)$, the five single-entry deletion types yield rectangle shapes $(3,3),(2,2,2)$ (both $2$-line rectangles) or fat-hook shapes $(4,2,2),(3,3,2),(3,3,1,1)$ (all near-rectangles), each multiplicity-free by Theorem~\ref{thm:stembridge}; hence $A(3,3)\oplus B(2,2,2)$ is pattern-minimal by Theorem~\ref{thm:bg-stanley}(2). Conversely, if any parameter strictly exceeds $(3,3;2,2,2)$ (for instance, the control $(4,3;2,2,2)$), deleting an entry from that enlarged run stays within $a,b\ge 3$ and $r,s,t\ge 2$, producing a non-multiplicity-free proper pattern.
+\end{proof}
+
+\section{Complete Classification of $\oplus$-Decomposable Obstructions}\label{sec:decomp}
+
+We now move from the five-parameter calibration family to \emph{all} $\oplus$-decomposable permutations in $S_\infty$. Define three sets of pattern-minimal vexillary permutations:
+\begin{align*}
+  \Mnr &:= \{\text{pattern-minimal vexillary } w \text{ with } \dist(\lambda(w)) \ge 2\},\\
+  \Mnfh &:= \{\text{pattern-minimal vexillary } w \text{ with } \dist(\lambda(w)) \ge 3\},\\
+  \Mnnr &:= \{\text{pattern-minimal vexillary } w \text{ with } \lambda(w) \text{ a non-near-rectangle fat hook}\}.
+\end{align*}
+
+\begin{lemma}[Vexillary Pattern Extraction Bounds]\label{lem:vex-extract}
+Let $w \in S_n$ be vexillary with shape $\lambda = \lambda(w)$.
+\begin{enumerate}
+  \item If $\lambda = (b^a)$ ($a,b \ge 1$), then $A(a,b) \le w$.
+  \item If $\dist(\lambda) \ge m$ for $m \in \{2,3\}$, then $w$ contains a vexillary pattern $v$ of size $|v| \le 2m$ with $\dist(\lambda(v)) \ge m$. Hence $\Mnr \subseteq S_{\le 4}$ and $\Mnfh \subseteq S_{\le 6}$.
+  \item If $\lambda = ((q+d)^r, q^s)$ is a fat hook with $r,s,q,d \ge 2$, then $w$ contains a vexillary fat-hook pattern $v$ of size $|v| \le 8$ that is not a near-rectangle. Hence $\Mnnr \subseteq S_{\le 8}$, and every $v \in \Mnnr$ has $\lambda(v) = (4,4,2,2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $i_1 < \dots < i_a$ be the $a$ nonempty rows of $D(w)$. By Lemma~\ref{lem:rothe-del}(2), they share a single column set $C = \{j_1 < \dots < j_b\}$. Set $r_t := w^{-1}(j_t)$ ($1 \le t \le b$). Since $(i_s, j_t) \in D(w)$ for all $s, t$, we have $i_s < r_t$ and $w_{i_s} > j_t = w_{r_t}$. In particular $\{i_1,\dots,i_a\}$ and $\{r_1,\dots,r_b\}$ are disjoint with $i_a < r_t$. If $w_{i_s} > w_{i_{s'}}$ for $s < s'$, then $(i_s, w_{i_{s'}}) \in D(w)$, forcing $w_{i_{s'}} \in C$, contradicting $w_{i_{s'}} > j_t$; hence $w_{i_1} < \dots < w_{i_a}$. If $r_t > r_{t'}$ for $t < t'$ (so $j_t < j_{t'}$), then $(r_{t'}, j_t) \in D(w)$, so row~$r_{t'}$ is nonempty, contradicting $r_{t'} > i_a$; hence $r_1 < \dots < r_b$. Thus $\fl(w|_{\{i_1,\dots,i_a,r_1,\dots,r_b\}}) = A(a,b)$.
+
+(2) By Lemma~\ref{lem:rothe-del}(2), pick $m$ rows $i_1,\dots,i_m$ with $R_{i_1} \supsetneq R_{i_2} \supsetneq \dots \supsetneq R_{i_m} \neq \emptyset$. Choose $j_t \in R_{i_t} \setminus R_{i_{t+1}}$ ($1 \le t < m$), $j_m \in R_{i_m}$, set $r_t := w^{-1}(j_t)$, and put $I := \{i_1,\dots,i_m, r_1,\dots,r_m\}$ ($|I| \le 2m$). By Lemma~\ref{lem:rothe-del}(1), $v := \fl(w|_I)$ is vexillary with diagram equivalent to $D' = D(w) \cap (I \times w(I))$ and row sets $R'_i = R_i \cap w(I)$. Since $R'_{i_1} \supseteq \dots \supseteq R'_{i_m}$ and $j_t \in R'_{i_t} \setminus R'_{i_{t+1}}$, $j_m \in R'_{i_m}$, all inclusions are strict and $R'_{i_m} \neq \emptyset$, so $\dist(\lambda(v)) \ge m$.
+
+(3) Let $R_{\mathrm{long}} \supsetneq R_{\mathrm{short}} \neq \emptyset$ be the two nonempty row sets of $D(w)$, let $L$ (resp.\ $S$) be the set of long (resp.\ short) rows ($|L|=r \ge 2$, $|S|=s \ge 2$), and let $O := w^{-1}(R_{\mathrm{long}} \setminus R_{\mathrm{short}})$ ($|O|=d \ge 2$) and $Q := w^{-1}(R_{\mathrm{short}})$ ($|Q|=q \ge 2$). Note that no row contains its own dot column ($w_i \notin R_i$), so $L \cap (O \cup Q) = \emptyset$ and $S \cap Q = \emptyset$, while $S \cap O$ may be nonempty. Choose $2$-element subsets $\{i_1,i_2\} \subseteq L$, $\{r_3,r_4\} \subseteq Q$, and $2$-element subsets $\{i_3,i_4\} \subseteq S$, $\{r_1,r_2\} \subseteq O$ so as to \emph{maximize} the overlap $|\{i_3,i_4\} \cap \{r_1,r_2\}|$ (which equals $\min(2, |S \cap O|)$). Set $j_t := w_{r_t}$ ($1 \le t \le 4$) and $I := \{i_1,i_2,i_3,i_4,r_1,r_2,r_3,r_4\}$; then $|I| = 8 - \min(2,|S \cap O|) \le 8$.
+
+By Lemma~\ref{lem:rothe-del}(1,3), $v := \fl(w|_I)$ is a vexillary fat hook with diagram equivalent to $D' = D(w) \cap (I \times w(I))$. Because $R_{i_1}=R_{i_2}=R_{\mathrm{long}}$ and $R_{i_3}=R_{i_4}=R_{\mathrm{short}}$, we have $R'_{i_1}=R'_{i_2}$ and $R'_{i_3}=R'_{i_4}$, with $\{j_1,j_2\} \subseteq R'_{i_1} \setminus R'_{i_3}$ and $\{j_3,j_4\} \subseteq R'_{i_3}$. Since $D'$ has at most two nonempty row sets, $R'_{i_1}$ and $R'_{i_3}$ are its exact two nonempty row sets, with boundary parameters $r',s',q',d' \ge 2$. Hence $\lambda(v)$ is a non-near-rectangle fat hook of size $|v| \le 8$.
+
+Finally, if $w \in \Mnnr$, minimality forces $I = [n]$, so $L = \{i_1,i_2\}$ ($r=2$) and $Q = \{r_3,r_4\}$ ($q=2$). Since $Q$ is disjoint from $L \cup S$, rows $r_3, r_4$ are empty. Moreover, $w_{i_1}, w_{i_2} \notin R_{\mathrm{long}} = \bigcup_i R_i$, so columns $w_{i_1}, w_{i_2}$ are empty. Let $k := |S \cap O|$. By maximality of overlap:
+\begin{itemize}
+  \item if $k \ge 2$, then $\{i_3,i_4\} = \{r_1,r_2\} \subseteq S \cap O$, so $S = \{i_3,i_4\}$ and $O = \{r_1,r_2\}$;
+  \item if $k = 1$, then $S \cap O = \{x\}$ with $x = i_3 = r_1$, while $i_4 \in S \setminus O$ (so column $w_{i_4} \notin R_{\mathrm{long}}$ is empty) and $r_2 \in O \setminus S$ (so row $r_2 \notin L \cup S$ is empty);
+  \item if $k = 0$, then $S \cap O = \emptyset$, so columns $w_{i_3}, w_{i_4}$ are empty and rows $r_1, r_2$ are empty.
+\end{itemize}
+In all three cases the only nonempty rows of $D(w)$ are $i_1,i_2,i_3,i_4$ and the only nonempty columns are $j_1,j_2,j_3,j_4$, giving $\lambda(w) = (4,4,2,2)$.
+\end{proof}
+
+Exhaustive enumeration of vexillary permutations through $S_4, S_6, S_8$ (verified in \nolinkurl{verify/verify_all.py}; note $\Av(2143) \cap \Av(\Mnr) = \Av(2143,321,2413,3142)$ recovers the classical characterization of bigrassmannian permutations~\cite{lascouxschutzenberger1996,reading2002}) determines all three sets exactly:
+\begin{itemize}
+  \item $\Mnr$ ($3$ elements, all of shape $(2,1)$): $321 \in S_3$ (dominant), and $2413, 3142 \in S_4$.
+  \item $\Mnfh$ ($13$ elements): $4321 \in S_4$ (dominant, shape $(3,2,1)$); ten in $S_5$---six of shape $(3,2,1)$ ($25413, 35142, 35214, 41532, 42513, 43152$), two of shape $(4,2,1)$ ($52413, 53142$), and two of shape $(3,2,1,1)$ ($35241, 42531$); and two in $S_6$ of shape $(3,2,1)$ ($246135, 415263$).
+  \item $\Mnnr$ ($5$ elements, all of shape $(4,4,2,2)$): $563412 \in S_6$ (dominant, $2$-inflated $321$); $5614723$ and $3674125 \in S_7$ (mutually inverse, overlap $k=1$); and $56127834, 34781256 \in S_8$ (mutually inverse, $2$-inflated $3142$ and $2413$, overlap $k=0$).
+\end{itemize}
+
+\begin{theorem}[Complete Classification of $\oplus$-Decomposable Obstructions]\label{thm:decomp}
+A $\oplus$-decomposable permutation $w \in S_n$ is pattern-minimal non-multiplicity-free if and only if $w$ is one of the following \textbf{46} distinct permutations across $S_6 \cup \dots \cup S_{14}$:
+\begin{enumerate}
+  \item[\textup{(F0)}] $214365 = 21 \oplus 21 \oplus 21 \in S_6$ \textup{($1$ permutation)};
+  \item[\textup{(F1)}] $u \oplus v$ with $u, v \in \Mnr$ \textup{($9$ permutations: $1$ in $S_6$, $4$ in $S_7$, $4$ in $S_8$)};
+  \item[\textup{(F2)}] $3412 \oplus v$ or $v \oplus 3412$ with $v \in \Mnfh$ \textup{($26$ permutations: $2$ in $S_8$, $20$ in $S_9$, $4$ in $S_{10}$)};
+  \item[\textup{(F3)}] $456123 \oplus v$ or $v \oplus 456123$ with $v \in \Mnnr$ \textup{($10$ permutations: $2$ in $S_{12}$, $4$ in $S_{13}$, $4$ in $S_{14}$)}.
+\end{enumerate}
+In particular, every non-multiplicity-free direct sum $u \oplus v$ of two non-identity permutations ($\ell(u), \ell(v) \ge 1$) contains one of these $46$ patterns, and the maximum size of a globally pattern-minimal $\oplus$-decomposable non-multiplicity-free permutation is~$14$.
+\end{theorem}
+
+\begin{remark}
+The hypothesis $\ell(u), \ell(v) \ge 1$ in the containment consequence is necessary because $\oplus$-decomposability is not hereditary and identity summands do not change $F_w$: for example, if $p = 3152746 \in S_7$ is the first connected $321$-avoiding minimal obstruction in Table~\ref{tab:conn321}, then $1 \oplus p = 14263857 \in S_8$ is $\oplus$-decomposable and non-multiplicity-free ($[s_{(3,2,1)}]F_{1\oplus p} = 2$), yet avoids all $46$ patterns in Theorem~\ref{thm:decomp}.
+\end{remark}
+
+\begin{proof}
+\emph{Necessity.} Let $w = u \oplus v$ ($u, v \neq \emptyset$) be pattern-minimal non-multiplicity-free. Neither $u$ nor $v$ can be an identity permutation $\mathrm{id}_m$ (deleting any entry of $\mathrm{id}_m$ preserves $D(w)$ up to equivalence and hence preserves $F_w$, contradicting minimality). Thus both $u$ and $v$ have at least one inversion, so $21 \le u$ and $21 \le v$. If either $u$ or $v$ fails to be vexillary, then it contains $2143$, so $w$ contains $21 \oplus 2143 = 2143 \oplus 21 = 214365$. Since $F_{214365} = s_{(1)}^3 = s_{(3)} + 2s_{(2,1)} + s_{(1,1,1)}$ is non-multiplicity-free, minimality forces $w = 214365$, giving~(F0).
+
+Assume now that both $u$ and $v$ are vexillary, so $F_w = s_{\lambda(u)} s_{\lambda(v)}$ is non-multiplicity-free. By Theorem~\ref{thm:stembridge}, up to swapping $u$ and $v$, one of~(S1)--(S3) holds:
+\begin{itemize}
+  \item In~(S1), Lemma~\ref{lem:vex-extract}(2) yields $u_0, v_0 \in \Mnr$ with $u_0 \le u$, $v_0 \le v$. Then $u_0 \oplus v_0 \le u \oplus v$ is non-multiplicity-free by~(S1), so minimality forces $u_0 \oplus v_0 = u \oplus v$, hence $u = u_0$ and $v = v_0$, giving~(F1).
+  \item In~(S2), Lemma~\ref{lem:vex-extract}(1) and Proposition~\ref{prop:calibration}(2) give $3412 = A(2,2) \le A(a,b) \le u$, while Lemma~\ref{lem:vex-extract}(2) gives $v_0 \in \Mnfh$ with $v_0 \le v$. Then $3412 \oplus v_0 \le u \oplus v$ is non-multiplicity-free by~(S2), forcing $u = 3412$ and $v = v_0$, giving~(F2).
+  \item In~(S3), Lemma~\ref{lem:vex-extract}(1) gives $456123 = A(3,3) \le A(a,b) \le u$, while Lemma~\ref{lem:vex-extract}(3) gives $v_0 \in \Mnnr$ with $v_0 \le v$. Then $456123 \oplus v_0 \le u \oplus v$ is non-multiplicity-free by~(S3), forcing $u = 456123$ and $v = v_0$, giving~(F3).
+\end{itemize}
+
+\emph{Distinctness.} Every permutation in $\{3412, 456123\} \cup \Mnr \cup \Mnfh \cup \Mnnr$ is $\oplus$-indecomposable: any direct sum of two non-identity permutations contains $21 \oplus 21 = 2143$ (violating vexillarity), and any fixed-point direct summand preserves $\lambda(\cdot)$ (violating minimality). Thus the two summands of $u \oplus v$ are uniquely recovered from $u \oplus v$, while $214365$ has three summands; since the unordered shape pairs are disjoint across~(F1)--(F3) and asymmetric in~(F2) and~(F3), all $1 + 9 + 26 + 10 = 46$ permutations are distinct.
+
+\emph{Sufficiency.} For~(F0), every single-entry deletion of $214365$ is $1 \oplus 21 \oplus 21 \simeq 2143$, which has $F_{2143} = s_{(2)} + s_{(1,1)}$ (multiplicity-free). For~(F1)--(F3), every single-entry deletion of $u \oplus v$ has the form $u^{(k)} \oplus v$ or $u \oplus v^{(k)}$ with both summands vexillary, and by Theorem~\ref{thm:bg-stanley}(2) it suffices to check multiplicity-freeness of these deletions via Theorem~\ref{thm:stembridge}:
+\begin{itemize}
+  \item In~(F1), every deletion of $u \in \Mnr$ has shape in $\{(1),(2),(1,1)\}$ ($1$-line rectangles, multiplicity-free with $(2,1)$).
+  \item In~(F2), every deletion of $3412$ has shape $(2)$ or $(1,1)$ ($1$-line rectangles, multiplicity-free with $\lambda(v)$), and every deletion of $v \in \Mnfh$ is a fat hook (multiplicity-free with $(2,2)$).
+  \item In~(F3), every deletion of $456123$ has shape $(3,3)$ or $(2,2,2)$ ($2$-line rectangles, multiplicity-free with the fat hook $(4,4,2,2)$). By Lemma~\ref{lem:rothe-del}(3), every deletion of $v \in \Mnnr$ remains a fat hook, and by minimality of $v \in \Mnnr$ must therefore be a near-rectangle (multiplicity-free with $(3,3,3)$). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Dominant Direct-Sum Classification]\label{cor:dominant}
+Let $u, v$ be dominant ($132$-avoiding) permutations. Then $u \oplus v$ is pattern-minimal non-multiplicity-free if and only if $(u,v)$ is one of the \textbf{5} ordered ($3$ unordered) pairs:
+\[
+  (321, 321) \in S_6, \qquad (3412, 4321)\ \text{and swap} \in S_8, \qquad (456123, 563412)\ \text{and swap} \in S_{12},
+\]
+corresponding bijectively to Stembridge's three basic shape pairs $((2,1),(2,1))$, $((2,2),(3,2,1))$, and $((3,3,3),(4,4,2,2))$.
+\end{corollary}
+
+\begin{proof}
+Since $132$-avoidance is hereditary and every dominant permutation is vexillary, any direct sum $u \oplus v$ with both summands dominant that is pattern-minimal non-multiplicity-free must appear in~(F1)--(F3) of Theorem~\ref{thm:decomp} with both summands dominant. Both $3412$ and $456123$ are dominant, while the unique dominant elements of $\Mnr$, $\Mnfh$, and $\Mnnr$ are $321$, $4321$, and $563412$ respectively.
+\end{proof}
+
+\begin{remark}[The Eight New Decomposable Obstructions in $S_{13} \cup S_{14}$]
+The $36$ permutations in~(F0)--(F2) all have size $\le 10$ (counts $S_6$: $2$, $S_7$: $4$, $S_8$: $6$, $S_9$: $20$, $S_{10}$: $4$, $S_{11}$: $0$) and therefore belong to Billey and Pawlowski's list of $189$ patterns. Family~(F3) contributes the $S_{12}$ orbit $\{456123 \oplus 563412,\; 563412 \oplus 456123\}$ from~\cite{mcbee2026} together with two new $D_4$-orbits of size~$4$:
+\begin{itemize}
+  \item in $S_{13}$: $456123 \oplus 5614723$, $456123 \oplus 3674125$, and their summand-swaps;
+  \item in $S_{14}$: $456123 \oplus 56127834$, $456123 \oplus 34781256$, and their summand-swaps.
+\end{itemize}
+All ten permutations in~(F3) share the identical Stanley symmetric function $F_w = s_{(3,3,3)} s_{(4,4,2,2)}$ ($75$ distinct Schur terms, total coefficient sum~$76$, unique multiplicity-$2$ term $2s_{\delta_6}$).
+\end{remark}
+
+\section{Breaking the Shape-Only Explanation}\label{sec:shape-break}
+
+While every element of $\Mnr$ has shape $(2,1)$ and every element of $\Mnnr$ has shape $(4,4,2,2)$, the basis $\Mnfh$ contains four permutations of non-minimal shapes $(4,2,1)$ and $(3,2,1,1)$. This produces a sharp, hand-verifiable refutation of any purely shape-based minimality criterion.
+
+\begin{example}[Same Shape Pair, Opposite Minimality in $S_9$]\label{ex:shape-break}
+Fix $v = 3412 \in S_4$ ($\lambda(v) = (2,2)$) and compare the two $S_5$ vexillary permutations
+\begin{align*}
+  u_1 &= 53142 \qquad (\code = (4,2,0,1,0),\ \text{non-dominant}),\\
+  u_2 &= 53214 \qquad (\code = (4,2,1,0,0),\ \text{dominant}).
+\end{align*}
+Both realize the exact same Schur shape $(4,2,1)$, so $u_1 \oplus v$ and $u_2 \oplus v$ share the exact same Stanley symmetric function $F = s_{(4,2,1)} s_{(2,2)}$ ($17$ distinct Schur terms, total coefficient sum~$18$, unique repeated term $2s_{(5,3,2,1)}$). Yet:
+\begin{itemize}
+  \item $u_2 \oplus 3412 \in S_9$ is \textbf{not minimal}: deleting entry~$4$ (position~$5$) from $u_2 = 53214$ yields $u_2^{(5)} = 4321$ of shape $(3,2,1)$, so $u_2 \oplus 3412$ strictly contains $4321 \oplus 3412 \in S_8$ ($[s_{\delta_4}]F = 2$).
+  \item $u_1 \oplus 3412 \in S_9$ \textbf{is pattern-minimal}: the five single-entry deletions of $u_1 = 53142$ standardize to $3142$, $4132$, $4231$, $4312$, and $4213$, with shapes $(2,1)$, $(3,1)$, $(3,1,1)$, $(3,2)$, and $(3,1)$---every one a fat hook, hence multiplicity-free when multiplied by $s_{(2,2)}$ (while deletions of $3412$ give $1$-line rectangles $(2),(1,1)$).
+\end{itemize}
+\end{example}
+
+\noindent\textbf{Mechanism (Row--Column Dot Pairing).}
+In $D(u_2) = (4,2,1)$, column~$4$ (which contains only the single cell $(1,4)$) is paired with the empty row~$5$ at the dot $(5,4)$; deleting $(5,4)$ shaves off the single box $(1,4)$ without collapsing any distinct part sizes, leaving $(3,2,1)$. In $D(u_1)$, column~$4$ is paired instead with the length-$1$ row~$4$ at the dot $(4,4)$; deleting $(4,4)$ deletes \emph{both} row~$4$ and column~$4$ simultaneously, collapsing $(4,2,1)$ directly to the fat hook $(3,2)$. Structurally, Lemma~\ref{lem:vex-extract}(2) explains why shapes beyond $(3,2,1)$ can occur in $\Mnfh$ (for $m=3$, both $w_{i_2}$ and $w_{i_3}$ can land inside $R_{i_1} \setminus R_{i_2}$, inflating the longest row from $3$ to~$4$), whereas in Lemma~\ref{lem:vex-extract}(3) only two short rows exist, forcing $\lambda(w) = (4,4,2,2)$ for every $w \in \Mnnr$.
+
+\section{Complete Classification of $321$-Avoiding Obstructions}\label{sec:321}
+
+We now turn to the $\oplus$-indecomposable regime via $321$-avoiding permutations, whose Stanley symmetric functions are skew Schur functions~\cite{billeyjockuschstanley1993}.
+
+\subsection{Bijection with Basic Skew Diagrams and Dihedral Symmetries}
+Let $w \in S_n$ be $321$-avoiding. No dot $(i, w_i)$ can lie in both a nonempty row and a nonempty column of $D(w)$: if $(i, w_k) \in D(w)$ and $(r, w_i) \in D(w)$, then $r < i < k$ and $w_r > w_i > w_k$ forms a $321$ pattern. Moreover, $w_i = i$ holds iff both row~$i$ and column~$w_i$ are empty in $D(w)$: if $w_i = i$ and some $k > i$ had $w_k < i$, then by pigeonhole some $r < i$ would satisfy $w_r > i$, creating a $321$ pattern $(w_r, w_i, w_k)$. Thus, for fixed-point-free $321$-avoiding $w \in S_n$, $[n]$ partitions into the $k$ nonempty rows $R$ and the $b = n-k$ nonempty column-dot positions $Q$ ($R \sqcup Q = [n]$), with strictly increasing values on $R$ and on $Q$. Reversing the row order of $D(w)|_{R \times w(Q)}$ yields a canonical bijection $w \leftrightarrow \lambda/\alpha$ between fixed-point-free $321$-avoiding permutations and \emph{basic skew diagrams} (no empty rows or columns) inside minimal bounding box $k \times \lambda_1$ ($\lambda_1 = b$), satisfying:
+\begin{enumerate}
+  \item $|w| = k + \lambda_1$ and $F_w = s_{\lambda/\alpha}$;
+  \item $w$ is $\oplus$-indecomposable iff $\lambda/\alpha$ is connected;
+  \item single-entry deletion in $w$ corresponds bijectively to deleting a single row of $\lambda/\alpha$ (for $i \in R$) or a single column of $\lambda/\alpha$ (for $i \in Q$), followed by dropping any newly empty columns or rows (which correspond to fixed points created in $w^{(i)}$, leaving $F_{w^{(i)}}$ unchanged);
+  \item \emph{explicit inverse and dihedral symmetries:} indexing the column dots $Q = \{q_1 < \dots < q_b\}$ and row dots $R = \{r_1 < \dots < r_k\}$ in increasing order (with $w(q_1) < \dots < w(q_b)$ and $w(r_1) < \dots < w(r_k)$), row $r_s$ occupies columns $(\alpha_{k+1-s}, \lambda_{k+1-s}]$ iff precisely $\alpha_{k+1-s}$ column dots precede $r_s$ in position ($q_t < r_s$) and precisely $\lambda_{k+1-s}$ column dots have smaller value ($w(q_t) < w(r_s)$). Because $R \sqcup Q = [n]$ and both subsequences are strictly increasing, these two weakly increasing counts $(\alpha_{k+1-s})_{s=1}^k$ and $(\lambda_{k+1-s})_{s=1}^k$ uniquely determine the interleaving of $R$ and $Q$ in both positions and values, giving the explicit inverse map $\lambda/\alpha \mapsto w$ (implemented in \nolinkurl{verify/verify_all.py}). Reading the same dot-grid under the dihedral symmetries of the $n \times n$ matrix reverses/transposes the $R/Q$ roles and yields
+  \begin{align*}
+    w_0 w w_0 &\longleftrightarrow \lambda'/\alpha' \quad (\text{conjugation}),\\
+    w_0 w^{-1} w_0 &\longleftrightarrow (\lambda/\alpha)^\circ \quad (180^\circ\text{ rotation}),\qquad
+    w^{-1} \longleftrightarrow (\lambda'/\alpha')^\circ.
+  \end{align*}
+\end{enumerate}
+Observe that pure conjugation $\lambda/\alpha \mapsto \lambda'/\alpha'$ (realized by $w \mapsto w_0 w w_0$) preserves connectedness, basicness ($\alpha'_1 = l < k = \lambda'_1$ and $l' = \alpha_1 < \lambda_1 = k'$), multiplicity-freeness, pattern-minimality, and each of Gutschwager's five cases~(G1)--(G3b) individually, while swapping $k \leftrightarrow \lambda_1$.
+
+\subsection{Single-Row Deletion Analysis}
+For a connected basic skew diagram $\lambda/\alpha$ in $k \times \lambda_1$, we distinguish row entries $\lambda_1 \ge \dots \ge \lambda_k > 0$ and $\alpha_1 \ge \dots \ge \alpha_k = 0$ from distinct nonzero part sizes $L_1 > \dots > L_i > 0$ (multiplicities $k_1,\dots,k_i$) and $A_1 > \dots > A_j > 0$ (multiplicities $l_1,\dots,l_j$, $l = \sum l_t < k$). Connectedness says $\lambda_{r+1} > \alpha_r$ for all $1 \le r \le k-1$. Let $D^{(r)}$ denote the basic skew diagram obtained by deleting row~$r$ and dropping any columns that become empty.
+
+\begin{lemma}[Single-Row Deletion of Connected Basic Skew Diagrams]\label{lem:skew-del}
+Let $\lambda/\alpha$ be a connected basic skew diagram with $k \ge 2$ rows, and let $r \in \{1,\dots,k\}$.
+\begin{enumerate}
+  \item \emph{Interior row ($2 \le r \le k-1$):} The set of columns becoming empty is $E_r = \{c : \lambda_{r+1} < c \le \alpha_{r-1}\}$.
+  \begin{enumerate}
+    \item[\textup{(a)}] If $\lambda_{r+1} > \alpha_{r-1}$ (which holds in particular whenever $\alpha_r = \alpha_{r-1}$ or $\lambda_r = \lambda_{r+1}$), then $E_r = \emptyset$ and $D^{(r)}$ is \emph{connected}, with column width $\lambda_1$ and row~$r$ simply removed from $\lambda$ and $\alpha$.
+    \item[\textup{(b)}] If $\lambda_{r+1} \le \alpha_{r-1}$, then $D^{(r)}$ is \emph{disconnected} into a nonempty top component $T$ (rows $1,\dots,r-1$, columns $(\alpha_{r-1},\lambda_1]$) and a nonempty bottom component $B$ (rows $r+1,\dots,k$, columns $[1,\lambda_{r+1}]$).
+  \end{enumerate}
+  \item \emph{Top row ($r = 1$):} $E_1 = (\lambda_2, \lambda_1]$, and $D^{(1)} = (\lambda_2,\dots,\lambda_k)/(\alpha_2,\dots,\alpha_k)$ is connected in $(k-1) \times \lambda_2$, with distinct-part counts $i' \in \{i-1, i\}$ ($i'=i$ if $\lambda_1 = \lambda_2$) and $j' \in \{j-1, j\}$ ($j'=j$ if $\alpha_1 = \alpha_2$).
+  \item \emph{Bottom row ($r = k$):} $E_k = [1, \alpha_{k-1}]$, and $D^{(k)}$ is connected, obtained by deleting row~$k$ and subtracting $\alpha_{k-1}$ from every remaining $\lambda_s, \alpha_s$. Thus $i' \in \{i-1,i\}$ ($i'=i$ if $\lambda_{k-1}=\lambda_k$), while $j'=j$ if $\alpha_{k-1}=0$ and $j'=j-1$ if $\alpha_{k-1}>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A column $c \in (\alpha_r, \lambda_r]$ lies in row~$r-1$ iff $c > \alpha_{r-1}$ and in row~$r+1$ iff $c \le \lambda_{r+1}$; since row intervals move monotonically southwest, $c$ lies in some row $\neq r$ iff it lies in row~$r-1$ or row~$r+1$. Thus $E_r = (\lambda_{r+1}, \alpha_{r-1}]$. If $\alpha_r = \alpha_{r-1}$ then $\lambda_{r+1} > \alpha_r = \alpha_{r-1}$ by connectedness; if $\lambda_r = \lambda_{r+1}$ then $\lambda_{r+1} = \lambda_r > \alpha_{r-1}$ by connectedness. When $\lambda_{r+1} > \alpha_{r-1}$, $E_r = \emptyset$ and rows $r-1, r+1$ overlap, so $D^{(r)}$ stays connected. When $\lambda_{r+1} \le \alpha_{r-1}$, rows $1,\dots,r-1$ lie strictly right of $\alpha_{r-1}$ and rows $r+1,\dots,k$ lie weakly left of $\lambda_{r+1}$, disconnecting $D^{(r)}$ into $T$ and $B$ (with $E_r = \emptyset$ when $\lambda_{r+1} = \alpha_{r-1}$).
+
+(2) Since $\alpha_2 \le \alpha_1 < \lambda_2$, every column in $(\alpha_1, \lambda_2]$ is covered by row~$2$, leaving $E_1 = (\lambda_2, \lambda_1]$. Dropping $E_1$ leaves $\alpha_2,\dots,\alpha_k$ intact and connected. (3) follows from~(2) by $180^\circ$ rotation.
+\end{proof}
+
+\begin{lemma}[Row-Count Bounds for Minimal Connected Basic Skew Diagrams]\label{lem:skew-bounds}
+Let $\lambda/\alpha$ be a connected basic skew diagram such that $s_{\lambda/\alpha}$ is non-multiplicity-free and every single-row deletion $D^{(r)}$ is multiplicity-free. Then:
+\begin{enumerate}
+  \item in Case~\textup{(G1)}, $k \le 4$;
+  \item in Cases~\textup{(G2a)} and~\textup{(G2b)}, $k \le 5$;
+  \item in Cases~\textup{(G3a)} and~\textup{(G3b)}, $k \le 7$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Observe first the \emph{identical-row rule}: if consecutive rows $r, r+1$ satisfy $\lambda_r = \lambda_{r+1}$ and $\alpha_r = \alpha_{r+1}$, then deleting row~$r$ yields a connected basic diagram $D^{(r)}$ with $E_r = \emptyset$ (for $r \ge 2$, connectedness at row~$r-1$ gives $\lambda_{r+1} = \lambda_r > \alpha_{r-1}$ and Lemma~\ref{lem:skew-del}(1a) applies; for $r=1$, Lemma~\ref{lem:skew-del}(2) applies), leaving all distinct part sizes and horizontal differences unchanged while decrementing the shared row-block multiplicity by~$1$.
+
+\medskip
+\noindent\emph{Proof of~(3): Cases~\textup{(G3a)} and~\textup{(G3b)}.}
+By $180^\circ$ rotation (which preserves $k$ and row-deletion minimality), it suffices to treat~(G3a). Let $B_1, B_2, B_3$ be the three $\lambda$-blocks ($k_1, k_2, k_3 \ge 2$) and $A = [1,l]$ ($l \ge 3$), $A^c = [l+1,k]$ ($k-l \ge 3$). All horizontal thresholds ($A_1, L_1-A_1 \ge 3$; $L_3, L_2-L_3, L_1-L_2 \ge 2$) hold. By the identical-row rule, any nonempty block $C = B_s \cap A$ (resp.\ $B_s \cap A^c$) of size $\ge 2$ must satisfy $|B_s|=2$ or $|A|=3$ (resp.\ $|A^c|=3$), otherwise deleting a row from $C$ preserves~(G3a). Split on the position of~$l$:
+\begin{itemize}
+  \item \emph{$l$ falls between $B_s$ and $B_{s+1}$:} If $A = B_1$ and $A^c = B_2 \cup B_3$, then $|A|=k_1 \ge 3 > 2$ forces $k_1=3$, and $|A^c|=k_2+k_3 \ge 4 > 3$ forces $k_2=k_3=2$, so $k=7$. Symmetrically, $A = B_1 \cup B_2$ forces $k_1=k_2=2, k_3=3$, so $k=7$.
+  \item \emph{$l$ strictly splits $B_1$ into $C_1 \subseteq A$ and $C_2 \subseteq A^c$:} Then $|C_1| = l \ge 3$ and $|B_1| \ge 4 > 2$ force $l=3$; also $|A^c| = |C_2| + k_2 + k_3 \ge 5 > 3$ forces $|C_2|=1$ and $k_2=k_3=2$. Delete the unique row $r = 4 \in C_2$ ($\alpha_4 = 0, \lambda_4 = L_1$). If $L_2 > A_1$, Lemma~\ref{lem:skew-del}(1a) gives connected $D^{(4)}$ in~(G3a) ($k'_1=3, k_2=k_3=2, l=3, k'-l=4$), a contradiction. If $L_2 \le A_1$, Lemma~\ref{lem:skew-del}(1b) disconnects $D^{(4)}$ into the rectangle $T = ((L_1-A_1)^3)$ (both sides $\ge 3$) and the fat hook $B = (L_2^2, L_3^2)$ ($k_2=k_3=2$, $L_3 \ge 2$, $L_2-L_3 \ge 2$, hence not a near-rectangle), which is non-multiplicity-free by Theorem~\ref{thm:gutschwager}(1), a contradiction.
+  \item \emph{$l$ strictly splits $B_2$ into $C_2 \subseteq A$ and $C_3 \subseteq A^c$:} If $|C_2| \ge 2$, then $|B_2| \ge 3$ and $|A| = k_1 + |C_2| \ge 4$, so deleting from $C_2$ preserves~(G3a), contradiction; thus $|C_2|=1$. Symmetrically $|C_3|=1$, so $k_2=2$. Then $k_1 \ge 3$ would give $|A| \ge 4$ and $|B_1| \ge 3$, contradiction; hence $k_1=2$, and symmetrically $k_3=2$, giving $k = 6 \le 7$.
+  \item \emph{$l$ strictly splits $B_3$ into $C_3 \subseteq A$ and $C_4 \subseteq A^c$:} Here $|C_4| = k-l \ge 3$, $|B_3| \ge 4$, and $|A| = k_1+k_2+|C_3| \ge 5$, forcing $|C_4|=3$, $|C_3|=1$, $k_1=k_2=2$. Deleting the unique row $r = l = 5 \in C_3$ has $\lambda_5 = \lambda_6 = L_3$, so Lemma~\ref{lem:skew-del}(1a) gives connected $D^{(5)}$ in~(G3a) ($k_1=k_2=2, |B'_3|=3, l'=4, k'-l'=3$), a contradiction.
+\end{itemize}
+
+\medskip
+\noindent\emph{Proof of~(2): Cases~\textup{(G2a)} and~\textup{(G2b)}.}
+By $180^\circ$ rotation, assume~(G2a), with $\lambda$-blocks $B_1,\dots,B_i$ ($i \ge 4$), $A=[1,l]$ ($l \ge 2$), $A^c=[l+1,k]$ ($k-l \ge 2$), and $A_1, L_1-A_1 \ge 2$. By the identical-row rule, any block $C = B_s \cap A$ (resp.\ $B_s \cap A^c$) with $|C| \ge 2$ forces $|A|=2$ (resp.\ $|A^c|=2$).
+
+We first prove $i = 4$. Suppose $i \ge 5$. If $|A| \ge 3$ and some $B_s \subseteq A$ ($2 \le s \le i-1$) has $|B_s|=1$, its row~$r$ satisfies $\alpha_{r-1} = \alpha_r = A_1$, so Lemma~\ref{lem:skew-del}(1a) yields connected $D^{(r)}$ with $i'=i-1 \ge 4$, $l'=l-1 \ge 2$, $k'-l'=k-l \ge 2$, staying in~(G2a); if $|B_s| \ge 2$, the identical-row rule applies. Similarly, if $|A^c| \ge 3$ and some $B_s \subseteq A^c$ ($s \le i-1$) lies strictly after row~$l+1$, its rows satisfy $\alpha_{r-1} = \alpha_r = 0$, again contradicting minimality whether $|B_s|=1$ or $|B_s| \ge 2$. Now: if $B_1 \cup B_2 \subseteq A$ and $|A| \ge 3$, $B_2$ gives a contradiction; if $A = B_1 \cup B_2$ ($|A|=2$), then $B_3,B_4,B_5 \subseteq A^c$ ($|A^c| \ge 3$) and $B_4$ lies strictly after $l+1$, contradiction; if $B_1 \cup B_2 \not\subseteq A$, then again $B_3,B_4,B_5 \subseteq A^c$ ($|A^c| \ge 3$) and $B_4$ lies strictly after $l+1$, contradiction. Hence $i = 4$.
+
+Now with $i = 4$: if $l$ does not split any $B_s$, then $A = B_1 \cup \dots \cup B_m$ ($m \in \{1,2,3\}$). For $m=1$, $|B_1|=2$ and $|B_2|=|B_3|=|B_4|=1$ give $k=5$; for $m=2$, $|A|=|A^c|=2$ gives $k=4$; for $m=3$, symmetrically $k=5$. If $l$ strictly splits $B_s$ into $C_s \subseteq A$ and $C'_s \subseteq A^c$:
+\begin{itemize}
+  \item $s=1$: $|C_1|=2$ and $|C'_1|=|B_2|=|B_3|=|B_4|=1$. Deleting $r=3 \in C'_1$ gives either connected~(G2a) (if $L_2 > A_1$) or disconnected $T = ((L_1-A_1)^2)$ and $B = (L_2, L_3, L_4)$ ($\dist(B)=3$, non-MF by Theorem~\ref{thm:gutschwager}(1), if $L_2 \le A_1$), contradiction.
+  \item $s=2$: $|A| = |B_1|+|C_2| = 2$ (else identical-row forces $|B_1|=|C_2|=1$, impossible) and $|A^c| \ge 3$ forces $|C'_2|=|B_3|=|B_4|=1$, giving $k=5$.
+  \item $s=3$: symmetrically $k=5$.
+  \item $s=4$: $|C'_4|=2$ and $|B_1|=|B_2|=|B_3|=|C_4|=1$; deleting $r=l \in C_4$ has $\lambda_r = \lambda_{r+1} = L_4$, giving connected~(G2a), contradiction.
+\end{itemize}
+Thus $k \le 5$.
+
+\medskip
+\noindent\emph{Proof of~(1): Case~\textup{(G1)}.}
+Assume $i \ge 3, j \ge 2$ and suppose for contradiction $k \ge 5$. By the identical-row rule, all $k$ rows are pairwise distinct, so at every step $r \to r+1$ ($1 \le r \le k-1$) either $\lambda_r > \lambda_{r+1}$ (an \texttt{L}-cut) or $\alpha_r > \alpha_{r+1}$ (an \texttt{A}-cut) or both; thus $(i-1)+j \ge k-1 \ge 4$. If $i \ge 4$ and $j \ge 3$, Lemma~\ref{lem:skew-del}(2) gives connected $D^{(1)}$ with $i' \ge 3, j' \ge 2$, contradiction. By $180^\circ$ rotation $(i,j) \mapsto (j+1, i-1)$, we may assume $j = 2$ and $i \ge 3$.
+\begin{itemize}
+  \item \emph{Subcase $j=2, i \ge 4$:} Write the three $\alpha$-blocks as $\mathcal{A}_1, \mathcal{A}_2, \mathcal{A}_3$ ($\alpha_r = A_1, A_2, 0$). Deleting row~$1$ (Lemma~\ref{lem:skew-del}(2)) preserves $i' \ge 3$, so minimality forces $j'=1$, i.e., $|\mathcal{A}_1|=1$. Deleting row~$k$ (Lemma~\ref{lem:skew-del}(3)) preserves $i' \ge 3$, so minimality forces $\alpha_{k-1} > 0$, i.e., $|\mathcal{A}_3|=1$. Thus $|\mathcal{A}_2| = k-2 \ge 3$, so row $r=3 \in \mathcal{A}_2$ satisfies $\alpha_2 = \alpha_3 = A_2$; Lemma~\ref{lem:skew-del}(1a) yields connected $D^{(3)}$ with $i' \ge 3$ and $j'=2$, contradiction.
+  \item \emph{Subcase $j=2, i=3$:} Then $(i-1)+j = 4 \le k-1$ forces $k=5$ and the two \texttt{L}-cuts and two \texttt{A}-cuts are pairwise disjoint among $\{1,2,3,4\}$. Of the $\binom{4}{2}=6$ interleavings of $(\texttt{L},\texttt{L},\texttt{A},\texttt{A})$, five admit an interior row~$r$ satisfying $\alpha_{r-1} = \alpha_r$ and $\lambda_r = \lambda_{r+1}$---namely $r=3$ for \texttt{LLAA} and \texttt{ALAL}, $r=2$ for \texttt{LALA} and \texttt{LAAL}, and $r=4$ for \texttt{ALLA}---for which Lemma~\ref{lem:skew-del}(1a) yields connected $D^{(r)}$ with $i'=3, j'=2$, contradiction. In the remaining word \texttt{AALL}, we have $\lambda_1=\lambda_2=\lambda_3 > \lambda_4 > \lambda_5 > 0$ and $\alpha_1 > \alpha_2 > \alpha_3=\alpha_4=\alpha_5=0$. Deleting $r=3$ yields connected~(G1) if $\lambda_4 > \alpha_2$ (Lemma~\ref{lem:skew-del}(1a)), and if $\lambda_4 \le \alpha_2$ disconnects $D^{(3)}$ into $T^\circ = (\lambda_1-\alpha_2, \lambda_1-\alpha_1)$ and $B = (\lambda_4, \lambda_5)$ (both non-rectangles, hence non-multiplicity-free by Theorem~\ref{thm:gutschwager}(1)), contradiction.
+\end{itemize}
+Hence $k \le 4$ in Case~(G1).
+\end{proof}
+
+\begin{theorem}[Complete Classification of $321$-Avoiding Obstructions]\label{thm:321}
+A $321$-avoiding permutation $w \in S_n$ is pattern-minimal non-multiplicity-free if and only if $w$ is one of \textbf{30} distinct permutations across $S_6 \cup \dots \cup S_{14}$ (with size distribution $S_6$: $1$, $S_7$: $2$, $S_8$: $5$, $S_9$: $4$, $S_{10}$: $6$, $S_{11}$: $0$, $S_{12}$: $2$, $S_{13}$: $4$, $S_{14}$: $6$; maximum size~$14$):
+\begin{enumerate}
+  \item \textbf{Disconnected ($\oplus$-decomposable, 13 permutations):} the $321$-avoiding members of Theorem~\ref{thm:decomp}, namely $214365 \in S_6$, $\{2413,3142\}\oplus\{2413,3142\} \subset S_8$, $3412\oplus\{246135,415263\}$ and swaps in $S_{10}$, and $456123\oplus\{34781256,56127834\}$ and swaps in $S_{14}$.
+  \item \textbf{Connected ($\oplus$-indecomposable, 17 permutations):} the $17$ basic skew diagrams listed in Table~\ref{tab:conn321}, comprising $3$ in Case~\textup{(G1)} ($S_7, S_8$), $6$ in Cases~\textup{(G2a)--(G2b)} ($S_9, S_{10}$), and $8$ new obstructions in Cases~\textup{(G3a)--(G3b)} ($S_{12}, S_{13}, S_{14}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A minimal non-multiplicity-free $321$-avoiding permutation $w$ has no fixed points. If $w$ is $\oplus$-decomposable, Theorem~\ref{thm:decomp} restricts $w$ to the $13$ permutations in~(1). If $w$ is $\oplus$-indecomposable, it corresponds to a minimal non-multiplicity-free connected basic skew diagram $\lambda/\alpha$ of size $|w| = k + \lambda_1$. Applying Lemma~\ref{lem:skew-bounds} both to $\lambda/\alpha$ and to its conjugate $\lambda'/\alpha'$ (which corresponds to $w_0 w w_0$, preserves each of~(G1)--(G3b), and swaps $k \leftrightarrow \lambda_1$) yields:
+\[
+  \text{(G1):}\ k,\lambda_1 \le 4\ (|w|\le 8); \qquad
+  \text{(G2a/b):}\ k,\lambda_1 \le 5\ (|w|\le 10); \qquad
+  \text{(G3a/b):}\ k,\lambda_1 \le 7\ (|w|\le 14).
+\]
+Exhaustive check of all connected basic skew diagrams within those exact finite boxes yields precisely the $17$ obstructions in Table~\ref{tab:conn321}, and direct evaluation of $F_w$ and all $316$ single-entry deletions across all $30$ permutations (\nolinkurl{verify/verify_all.py}) confirms non-multiplicity-freeness and minimality independently of Theorem~\ref{thm:gutschwager}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{All $17$ connected ($\oplus$-indecomposable) pattern-minimal non-multiplicity-free $321$-avoiding permutations (Theorem~\ref{thm:321}). Every one has triangular length $\ell(w)=\binom{m+1}{2}$ and unique repeated Schur term $2s_{\delta_m}$.}
+\label{tab:conn321}
+\scriptsize
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+Size & Basic Skew $\lambda/\alpha$ & Case & $\ell(w)$ & Shapes / Rep. & Permutation $w$ \\
+\midrule
+$S_7$ & $(4,3,2)/(2,1)$ & G1 & $6$ & $5 \;/\; 2s_{\delta_3}$ & $(3,1,5,2,7,4,6)$ \\
+$S_7$ & $(3,3,2,1)/(2,1)$ & G1 & $6$ & $5 \;/\; 2s_{\delta_3}$ & $(2,4,1,6,3,7,5)$ \\
+$S_8$ & $(4,4,3,2)/(2,1)$ & G1 & $10$ & $7 \;/\; 2s_{\delta_4}$ & $(3,5,1,7,2,8,4,6)$ \\
+\midrule
+$S_9$ & $(5,4,3,2)/(2,2)$ & G2a & $10$ & $11 \;/\; 2s_{\delta_4}$ & $(3,5,1,2,7,9,4,6,8)$ \\
+$S_9$ & $(4,4,3,2,1)/(2,2)$ & G2a & $10$ & $11 \;/\; 2s_{\delta_4}$ & $(2,4,6,1,3,8,9,5,7)$ \\
+$S_9$ & $(5,5,3,3)/(3,2,1)$ & G2b & $10$ & $11 \;/\; 2s_{\delta_4}$ & $(4,1,5,2,8,3,9,6,7)$ \\
+$S_9$ & $(4,4,4,2,2)/(3,2,1)$ & G2b & $10$ & $11 \;/\; 2s_{\delta_4}$ & $(3,4,1,7,2,8,5,9,6)$ \\
+$S_{10}$ & $(5,5,4,3,2)/(2,2)$ & G2a & $15$ & $15 \;/\; 2s_{\delta_5}$ & $(3,5,7,1,2,9,10,4,6,8)$ \\
+$S_{10}$ & $(5,5,5,3,3)/(3,2,1)$ & G2b & $15$ & $15 \;/\; 2s_{\delta_5}$ & $(4,5,1,8,2,9,3,10,6,7)$ \\
+\midrule
+$S_{12}$ & $(6,6,4,4,2,2)/(3,3,3)$ & G3a & $15$ & $31 \;/\; 2s_{\delta_5}$ & $(3,4,7,1,2,5,8,11,12,6,9,10)$ \\
+$S_{12}$ & $(6,6,6,3,3,3)/(4,4,2,2)$ & G3b & $15$ & $31 \;/\; 2s_{\delta_5}$ & $(4,5,1,2,6,10,3,7,11,12,8,9)$ \\
+$S_{13}$ & $(6,6,6,4,4,2,2)/(3,3,3)$ & G3a & $21$ & $53 \;/\; 2s_{\delta_6}$ & $(3,4,7,8,1,2,5,11,12,13,6,9,10)$ \\
+$S_{13}$ & $(6,6,6,6,3,3,3)/(4,4,2,2)$ & G3b & $21$ & $53 \;/\; 2s_{\delta_6}$ & $(4,5,6,1,2,10,11,3,7,12,13,8,9)$ \\
+$S_{13}$ & $(7,7,5,5,3,3)/(3,3,3)$ & G3a & $21$ & $53 \;/\; 2s_{\delta_6}$ & $(4,5,8,1,2,3,9,12,13,6,7,10,11)$ \\
+$S_{13}$ & $(7,7,7,4,4,4)/(4,4,2,2)$ & G3b & $21$ & $53 \;/\; 2s_{\delta_6}$ & $(5,6,1,2,7,11,3,4,12,13,8,9,10)$ \\
+$S_{14}$ & $(7,7,7,5,5,3,3)/(3,3,3)$ & G3a & $28$ & $75 \;/\; 2s_{\delta_7}$ & $(4,5,8,9,1,2,3,12,13,14,6,7,10,11)$ \\
+$S_{14}$ & $(7,7,7,7,4,4,4)/(4,4,2,2)$ & G3b & $28$ & $75 \;/\; 2s_{\delta_7}$ & $(5,6,7,1,2,11,12,3,4,13,14,8,9,10)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why Gutschwager's Order Splits into Sizes $12, 13, 14$]
+In Gutschwager's partial order on skew diagrams~\cite[Theorem~3.1]{gutschwager2010}, every Case~(G3a) diagram is built from the $6\times 6$ seed $(6^2,4^2,2^2)/(3^3)$ by sequences of skew-row insertions $(a)/(b)$ and skew-column insertions $(1^a)/(1^b)$---including \emph{empty} skew rows $(a)/(a)$ and empty skew columns $(1^a)/(1^a)$, which preserve the number of boxes while expanding the bounding box from $6\times 6$ ($S_{12}$) to $7\times 6$ and $6\times 7$ ($S_{13}$), and via separate insertion sequences to the $28$-box $7\times 7$ connected diagram in $S_{14}$ and to the $21$-box $7\times 7$ disconnected diagram $456123 \oplus 56127834 \in S_{14}$. Under permutation pattern containment, empty row/column shifts are \emph{not} containment moves, so the single $6\times 6$ skew obstruction splits into $12$ pairwise-incomparable pattern-minimal $321$-avoiding obstructions across $S_{12}, S_{13}, S_{14}$ (note the exact size symmetry across the three Gutschwager families: $1,2,3$ in $S_6,S_7,S_8$; $2,4,6$ in $S_8,S_9,S_{10}$; and $2,4,6$ in $S_{12},S_{13},S_{14}$).
+\end{remark}
+
+\section{Complete $S_{12}$ Basis, Diagram-Skew Realizations, and Open Frontier}\label{sec:probe3}
+
+A striking feature of Theorems~\ref{thm:decomp} and~\ref{thm:321} is that \emph{zero} $\oplus$-decomposable or $321$-avoiding minimal obstructions occur in $S_{11}$, whereas Billey and Pawlowski's original list of $189$ patterns contains $48$ obstructions in $S_{11}$. Our dot-pairing mechanism explains this gap directly.
+
+Call a permutation $w \in S_n$ \emph{diagram-skew} if its Rothe diagram $D(w)$ is equivalent (via row and column permutations, dropping empty rows and columns) to a skew diagram $\lambda/\alpha$, so that $F_w = s_{\lambda/\alpha}$ by Theorem~\ref{thm:bg-stanley}(1) (this is the diagram convention used e.g.\ in Hopkins~\cite{hopkins2019}, as opposed to the complement-of-skew convention of Klein--Lewis--Morales discussed in~\cite{billeypawlowski2014}, under which Orbit~2 below contains $24153$). Let $d$ denote the number of \emph{doubly occupied} dots $(i, w_i)$ lying in both a nonempty row and a nonempty column of $D(w)$, and let $e$ denote the number of \emph{doubly empty} dots lying in neither. Counting $[n]$ by row/column occupancy gives the exact identity
+\[
+  n = k + \lambda_1 - d + e,
+\]
+where $e = 0$ for every pattern-minimal non-multiplicity-free permutation (deleting a doubly empty dot leaves $D(w)$ unchanged up to equivalence and hence preserves $F_w$), and $d = 0$ iff $w \in \Av(321)$. Note that outside $\Av(321)$, an ordinary fixed point $w_i = i$ need not be doubly empty (for instance, position~$4$ of $(3,6,7,4,1,2,10,11,12,5,8,9)$ in Orbit~2 below has $w_4 = 4$ while participating in inversions). Allowing $321$ patterns introduces doubly occupied dots ($d > 0$), \emph{pulling the permutation size $n = k + \lambda_1 - d$ strictly below $k + \lambda_1$}. Searching non-$321$-avoiding diagram-skew realizations of Case~(G3a) skew diagrams reveals:
+\begin{itemize}
+  \item $(6,6,4,4,2,2)/(3,3,3)$ ($6\times 6$, $321$-avoiding size~$12$) admits $2$ minimal realizations in $S_{10}$ and $6$ minimal realizations in $S_{11}$ (plus $4$ non-minimal ones in $S_{11}$, another shape-only split). These account structurally for minimal $S_{11}$ obstructions arising from the $6\times 6$ skew shape.
+  \item $(6,6,6,4,4,2,2)/(3,3,3)$ and $(7,7,5,5,3,3)/(3,3,3)$ ($7\times 6$ and $6\times 7$, $321$-avoiding size~$13$) pull down by a single $321$-overlap to yield a Klein-$4$ orbit of $4$ minimal indecomposable obstructions in $S_{12}$ of length $\ell = 21$ (Orbit~2 in Table~\ref{tab:s12complete}).
+  \item The \emph{non-minimal} $7\times 7$ skew shape $(7^3,5^2,2^2)/(4^3)$ (and its conjugate $(7^2,5^3,3^2)/(3^4)$) pulls down by two $321$-overlaps to yield a second Klein-$4$ orbit of $4$ minimal indecomposable obstructions in $S_{12}$ of length $\ell = 23$ (Orbit~4 in Table~\ref{tab:s12complete}), with $66$ distinct Schur terms and unique repeated term $2s_{(7,6,4,3,2,1)}$ (or its conjugate $2s_{(6,5,4,3,2,2,1)}$ under $w \mapsto w^{-1}$). This is a direct skew-vexillary analogue of Example~\ref{ex:shape-break}: the underlying skew diagram strictly contains a smaller non-multiplicity-free skew diagram, yet row--column dot pairing forces every single-entry deletion to cross a multiplicity-free threshold.
+\end{itemize}
+
+To test whether any \emph{non-diagram-skew} minimal obstructions exist in $S_{12}$, we performed a complete exhaustive search over all of $S_{12}$.
+
+\begin{proposition}[Complete $S_{12}$ Minimal Basis and Exact $\mathrm{A224287}(12)$]\label{comp:s12}
+Let $\mathcal{B}_{189}$ denote Billey and Pawlowski's $189$ minimal non-multiplicity-free patterns of sizes $6\text{--}11$. Exhaustive enumeration of $\Av_{12}(\mathcal{B}_{189})$ (\nolinkurl{verify/s12_exhaustive.cpp}) establishes:
+\begin{enumerate}
+  \item $|\Av_{12}(\mathcal{B}_{189})| = 254{,}946{,}810$ (of which $230{,}154{,}105$ are non-vexillary).
+  \item There are \textbf{exactly $12$} pattern-minimal non-multiplicity-free permutations in $S_{12}$, partitioning into the $4$ Klein-$4$ orbits listed in Table~\ref{tab:s12complete}. Every one of the $12$ is diagram-skew ($D(w) \simeq \lambda/\alpha$, constructively verified in \nolinkurl{verify/verify_all.py}).
+  \item Consequently, the exact number of multiplicity-free permutations in $S_{12}$ is
+  \[
+    \mathrm{A224287}(12) = 254{,}946{,}810 - 12 = 254{,}946{,}798.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\noindent\emph{Computational verification and soundness audit.}
+The multithreaded C++20 program \nolinkurl{verify/s12_exhaustive.cpp} builds permutations prefix-by-prefix with exact bitmask-bucketed pattern avoidance against all $189$ patterns in \nolinkurl{verify/bp189.json}, checks every non-vexillary survivor via the exact Lascoux--Sch\"utzenberger transition tree, tracks runtime watermarks with zero unproved pruning, and aborts with nonzero exit status on any input, output, or capacity violation. On $S_6\dots S_{11}$ it reproduces the exact known values of OEIS~\texttt{A224287} ($718$, $4{,}956$, $38{,}180$, $319{,}280$, $2{,}837{,}959$, $26{,}418{,}225$) with $0$ additional minimal obstructions; on $S_{12}$ it completes in $\approx 2\text{ min}$ across $18$ threads with watermarks $\max n_{\mathrm{LS}} = 20 < 32$, $\max \ell(\lambda) = 11 < 16$, $\max \lambda_1 = 11 < 16$, $\max |\mathrm{shapes}| = 219 < 4096$, and $0$ overflows. All $12$ discovered $S_{12}$ permutations are independently re-verified (including explicit row/column bijections to skew diagrams) in \nolinkurl{verify/verify_all.py}, and one representative of each of the $4$ orbits is certified directly inside the Lean~4 kernel (\nolinkurl{MinimalMF/Certificates.lean}).
+
+\begin{table}[t]
+\centering
+\caption{Complete classification of all $12$ pattern-minimal non-multiplicity-free permutations in $S_{12}$ (Proposition~\ref{comp:s12}), grouped into their $4$ Klein-$4$ orbits under $\{w, w^{-1}, w_0 w w_0, w_0 w^{-1} w_0\}$. Every one is diagram-skew ($D(w) \simeq \lambda/\alpha$).}
+\label{tab:s12complete}
+\scriptsize
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+Orbit (size) & Class & $\ell(w)$ & Shapes & Repeated term(s) & Permutations in $S_{12}$ \\
+\midrule
+1 (2) & $321$-av.\ conn.\ skew (Thm.~\ref{thm:321}) & $15$ & $31$ & $2s_{\delta_5}$ & $(3,4,7,1,2,5,8,11,12,6,9,10)$ \\
+      & $(6^2,4^2,2^2)/(3^3)$ \& rot. & & & & $(4,5,1,2,6,10,3,7,11,12,8,9)$ \\
+\midrule
+2 (4) & non-$321$-av.\ conn.\ skew & $21$ & $53$ & $2s_{\delta_6}$ & $(3,6,7,4,1,2,10,11,12,5,8,9)$ \\
+      & $(6^3,4^2,2^2)/(3^3)$ \& sym. & & & & $(4,5,6,1,2,10,11,3,9,12,7,8)$ \\
+      & & & & & $(4,5,8,1,2,3,11,12,9,6,7,10)$ \\
+      & & & & & $(5,6,1,4,10,2,3,11,12,7,8,9)$ \\
+\midrule
+3 (2) & $\oplus$-decomp.\ dom.\ (Thm.~\ref{thm:decomp}, \cite{mcbee2026}) & $21$ & $75$ & $2s_{\delta_6}$ & $(4,5,6,1,2,3,11,12,9,10,7,8)$ \\
+      & $(3^3) \oplus (4^2,2^2)$ & & & & $(5,6,3,4,1,2,10,11,12,7,8,9)$ \\
+\midrule
+4 (4) & non-$321$-av.\ perturbed skew & $23$ & $66$ & $2s_{(7,6,4,3,2,1)}$ & $(4,5,6,1,2,11,12,3,9,10,7,8)$ \\
+      & $(7^3,5^2,2^2)/(4^3)$ \& conj. & & & $2s_{(6,5,4,3,2,2,1)}$ & $(4,5,8,1,2,3,11,12,9,10,6,7)$ \\
+      & & & & & $(5,6,3,4,10,1,2,11,12,7,8,9)$ \\
+      & & & & & $(6,7,3,4,1,2,10,11,12,5,8,9)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combining Proposition~\ref{comp:s12} ($12$ obstructions in $S_{12}$, complete), Theorem~\ref{thm:decomp} ($8$ obstructions in $S_{13}\cup S_{14}$), and Theorem~\ref{thm:321} ($6$ new connected obstructions in $S_{13}\cup S_{14}$) yields \textbf{26} verified pairwise-incomparable minimal non-multiplicity-free permutations beyond $S_{11}$ (Table~\ref{tab:beyond11}), $24$ of which are new beyond the $S_{12}$ orbit of~\cite{mcbee2026}.
+
+\begin{table}[h]
+\centering
+\caption{Summary of the $26$ verified minimal non-multiplicity-free permutations of sizes $12\text{--}14$. The $S_{12}$ column is provably complete (Proposition~\ref{comp:s12}).}
+\label{tab:beyond11}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & $S_{12}$ (complete) & $S_{13}$ & $S_{14}$ & Total \\
+\midrule
+$\oplus$-decomposable (Theorem~\ref{thm:decomp}, Family~F3) & $2$ & $4$ & $4$ & $10$ \\
+$\oplus$-indecomposable, $321$-avoiding (Theorem~\ref{thm:321}, Case~G3) & $2$ & $4$ & $2$ & $8$ \\
+$\oplus$-indecomposable, non-$321$-avoiding skew (Proposition~\ref{comp:s12}) & $8$ & $0$ & $0$ & $8$ \\
+\midrule
+\textbf{Total verified beyond $S_{11}$} & $\mathbf{12}$ & $\mathbf{8}$ & $\mathbf{6}$ & $\mathbf{26}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Open Frontier.}
+Theorem~\ref{thm:321} establishes Billey--Pawlowski Conjecture~4 ($k=1$) with sharp size bound~$14$ inside $\Av(321)$, Theorem~\ref{thm:decomp} rules out any globally pattern-minimal $\oplus$-decomposable obstruction of size $\ge 15$, and Proposition~\ref{comp:s12} shows that every minimal obstruction in $S_{12}$ is diagram-skew. Any globally minimal non-multiplicity-free permutation of size $\ge 15$---and any counterexample to the finiteness conjecture for $k=1$---must therefore be both $\oplus$-indecomposable and contain~$321$. Determining whether all diagram-skew permutations also have a finite minimal basis bounded by~$14$, and whether any indecomposable non-diagram-skew obstruction exists in $S_{\ge 13}$, remain natural next questions.
+
+\section{Lean~4.33.1 Formalization and Reproducibility}\label{sec:lean}
+
+To separate conceptual structure from computation and eliminate manual transcription errors, we provide a standalone pure Lean~4.33.1 library (\nolinkurl{lean/MinimalMF/}, zero Mathlib dependency, zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_decide}) alongside the Python and C++ verifiers. Table~\ref{tab:lean} records the exact scope of each Lean module (distinguishing what the Lean kernel proves from the finite box/vexillary exhaustions verified in \nolinkurl{verify/verify_all.py} and the $S_{12}$ search in \nolinkurl{verify/s12_exhaustive.cpp}). Running \texttt{lake build} and \texttt{lake env lean audit\_axioms.lean} confirms all $35$ audited declarations depend strictly on a subset of \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[h]
+\centering
+\caption{Exact scope of the pure Lean~4.33.1 formalization (\nolinkurl{lean/MinimalMF/}). All certificates use kernel reduction (\texttt{by decide}) with zero \texttt{native\_decide} and zero custom axioms.}
+\label{tab:lean}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Module & Key Declarations & Verified Content \\
+\midrule
+\texttt{Basic.lean} & \texttt{rothe\_of\_pattern}, \texttt{IsVexillary.rowsNested}, \texttt{Is321Avoiding.no\_row\_col\_overlap}, \texttt{directSum\_contains\_214365\_right}, \texttt{inRothe\_A\_perm}, \texttt{inRothe\_B\_perm} & Lemma~\ref{lem:rothe-del}(1--2); $321$-avoiding disjointness; Theorem~\ref{thm:decomp} non-vexillary right-summand reduction; Proposition~\ref{prop:calibration} diagram formulas, dominance, and monotonicity. \\
+\addlinespace[3pt]
+\texttt{Extraction.lean} & \texttt{restrictPerm}, \texttt{lemma41\_nonrect}, \texttt{lemma41\_nonfathook}, \texttt{lemma41\_non\_nearrect}, \texttt{calibration\_contains\_w12} & Standardized subpattern extraction; incidence-witness extraction bounds $k \le 4, 6, 8$ of Lemma~\ref{lem:vex-extract}(2--3) for arbitrary $n \in \mathbb{N}$ (rectangular extraction $A(a,b)\le w$ and exact $(4,4,2,2)$ shape tightening are proved in the text). \\
+\addlinespace[3pt]
+\texttt{Skew321.lean} & \texttt{deleteInteriorConnected}, \texttt{g3a\_row\_bound}, \texttt{g2a\_row\_bound}, \texttt{g1\_interleaving\_classification} & Lemma~\ref{lem:skew-del}(1a) connected interior row deletion; symbolic arithmetic and cut-interleaving cores of Lemma~\ref{lem:skew-bounds} ($k \le 7, 5, 4$). \\
+\addlinespace[3pt]
+\texttt{Certificates.lean} & \texttt{checkEGWitness\_sound}, \texttt{cert\_eg\_*}, \texttt{cert\_M\_*}, \texttt{cert\_shape\_only\_blocks}, \texttt{cert\_min\_w9\_*}, \texttt{cert\_min\_w12\_orbit\{1..4\}} & Kernel (\texttt{decide}) two-tableau EG witnesses for $S_9$, all $4$ $S_{12}$ orbits, and flagship $S_{13}, S_{14}$ obstructions; vexillary and single-deletion checks on the listed members of $\Mnr,\Mnfh,\Mnnr$ (completeness verified in \texttt{verify\_all.py}); $S_9$ shape-only split; kernel Lascoux--Sch\"utzenberger single-deletion minimality of $S_9$ and all $4$ $S_{12}$ orbits (all $S_{13}, S_{14}$ deletions verified in \texttt{verify\_all.py}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Reproducibility commands.}
+From the preprint directory:
+\begin{enumerate}
+  \item \texttt{python3 verify/verify\_all.py} exhaustively generates all vexillary bases through $S_8$ and all connected basic skew diagrams in Lemma~\ref{lem:skew-bounds}'s boxes, and verifies all $46$ decomposable, all $30$ $321$-avoiding, the $S_9$ split, diagram-skew bijections for all $12$ $S_{12}$ orbits, and all $26$ obstructions past $S_{11}$ ($\approx 3\text{ s}$).
+  \item \texttt{cd lean \&\& lake build \&\& lake env lean audit\_axioms.lean} compiles and axiom-audits the entire Lean~4.33.1 library ($\approx 25\text{ s}$).
+  \item From \texttt{verify/}, compile with \texttt{clang++ -O3 -std=c++20 -pthread s12\_exhaustive.cpp -o s12\_exhaustive} and run \texttt{./s12\_exhaustive 12 1 0 bp189.json} to reproduce the complete exhaustive $S_{12}$ search and $\mathrm{A224287}(12) = 254{,}946{,}798$ ($\approx 2\text{ min}$ on $18$ threads).
+\end{enumerate}
+
+\begin{thebibliography}{10}
+
+\bibitem{billeygaopawlowski2025}
+S.~C. Billey, Y.~Gao, and B.~Pawlowski,
+\emph{Introduction to the cohomology of the flag variety},
+\texttt{arXiv:2506.21064} [math.CO], 2025.
+
+\bibitem{billeyjockuschstanley1993}
+S.~C. Billey, W.~Jockusch, and R.~P. Stanley,
+\emph{Some combinatorial properties of Schubert polynomials},
+J.\ Algebraic Combin.\ \textbf{2} (1993), 345--374.
+
+\bibitem{billeypawlowski2014}
+S.~C. Billey and B.~Pawlowski,
+\emph{Permutation patterns, Stanley symmetric functions, and generalized Specht modules},
+J.\ Combin.\ Theory Ser.\ A \textbf{127} (2014), 85--120, \texttt{arXiv:1304.7870}.
+
+\bibitem{edelmangreene1987}
+P.~Edelman and C.~Greene,
+\emph{Balanced tableaux},
+Adv.\ Math.\ \textbf{63} (1987), 42--99.
+
+\bibitem{gutschwager2010}
+C.~Gutschwager,
+\emph{On multiplicity-free skew characters and the Schubert calculus},
+Ann.\ Combin.\ \textbf{14} (2010), 339--353, \texttt{arXiv:math/0608145v2}.
+
+\bibitem{hopkins2019}
+S.~Hopkins,
+\emph{The CDE property for skew vexillary permutations},
+J.\ Combin.\ Theory Ser.\ A \textbf{168} (2019), 164--218, \texttt{arXiv:1811.02404}.
+
+\bibitem{lascouxschutzenberger1985}
+A.~Lascoux and M.-P. Sch\"utzenberger,
+\emph{Schubert polynomials and the Littlewood--Richardson rule},
+Lett.\ Math.\ Phys.\ \textbf{10} (1985), 111--124.
+
+\bibitem{lascouxschutzenberger1996}
+A.~Lascoux and M.-P. Sch\"utzenberger,
+\emph{Treillis et bases des groupes de Coxeter},
+Electron.\ J.\ Combin.\ \textbf{3} (1996), no.~2, R27.
+
+\bibitem{macdonald1991}
+I.~G. Macdonald,
+\emph{Notes on Schubert Polynomials},
+Publications du LACIM, vol.~6, Universit\'e du Qu\'ebec \`a Montr\'eal, 1991.
+
+\bibitem{mcbee2026}
+J.~McBee,
+\emph{Disproof of the Billey--Pawlowski conjecture on multiplicity-free Stanley symmetric functions (Conjecture~3 / OEIS~A224287)},
+Preprint (2026), \texttt{doi:10.5281/zenodo.24938156}.
+
+\bibitem{reading2002}
+N.~Reading,
+\emph{Order dimension, strong Bruhat order and lattice properties for posets},
+Order \textbf{19} (2002), 73--100.
+
+\bibitem{stanley1984}
+R.~P. Stanley,
+\emph{On the number of reduced decompositions of elements of Coxeter groups},
+European J.\ Combin.\ \textbf{5} (1984), 359--372.
+
+\bibitem{stembridge2001}
+J.~R. Stembridge,
+\emph{Multiplicity-free products of Schur functions},
+Ann.\ Combin.\ \textbf{5} (2001), no.~2, 113--121.
+
+\bibitem{thomasyong2010}
+H.~Thomas and A.~Yong,
+\emph{Multiplicity-free Schubert calculus},
+Canad.\ Math.\ Bull.\ \textbf{53} (2010), 171--186, \texttt{arXiv:math/0511537}.
+
+\end{thebibliography}
+
+\end{document}

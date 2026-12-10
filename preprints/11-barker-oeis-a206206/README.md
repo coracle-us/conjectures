@@ -1,7 +1,8 @@
 # Preprint 11: Exact Enumeration, Sharp Recurrence Threshold, and Complete Two-Variable Closed Form for OEIS A206206
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
-**License:** CC BY 4.0
+**License:** CC BY 4.0  
+**Zenodo DOI:** [`10.5281/zenodo.25052431`](https://doi.org/10.5281/zenodo.25052431) (Concept DOI: [`10.5281/zenodo.25052430`](https://doi.org/10.5281/zenodo.25052430)) · **Hexagon Math:** [`2612.01070`](https://hexagonmath.org/abs/2612.01070) *(submitted)*
 
 Complete resolution, independent exact Python verification suite, OEIS drafts, and Lean 4.33.1 + Mathlib formalization for [OEIS A206206](https://oeis.org/A206206) and its fixed-width column sequences `A206202`–`A206205` (building on Preprint 09 for the main diagonal [OEIS A206198](https://oeis.org/A206198), DOI [`10.5281/zenodo.24938332`](https://doi.org/10.5281/zenodo.24938332)).
 

@@ -1,0 +1,389 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,url}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S7},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[Lieb's Permanental Dominance Conjecture in Order \texorpdfstring{$7$}{7}]{Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of \texorpdfstring{$S_7$}{S7}}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).}
+
+\date{December 10, 2026}
+
+\subjclass[2020]{15A15, 15A45, 20C30, 05E10}
+\keywords{Generalized matrix function, permanent, immanant, Lieb's permanental dominance conjecture, symmetric group $S_7$, Walled-Brauer algebra, positive semidefinite matrices}
+
+\begin{document}
+
+\begin{abstract}
+We prove Lieb's general subgroup permanental dominance conjecture in order $n=7$: for every $7\times 7$ complex Hermitian positive semidefinite matrix $A \succeq 0$, every subgroup $H \le S_7$, and every irreducible complex character $\chi \in \Irr(H)$,
+\[
+  d_\chi^H(A) \;:=\; \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma) \prod_{i=0}^{6} A_{i,\sigma(i)} \;\le\; \per(A).
+\]
+Exhaustive enumeration partitions $S_7$ into $11{,}300$ subgroups in $96$ conjugacy classes carrying $679$ irreducible characters: $89$ intransitive classes ($10{,}788$ subgroups, $625$ characters) and $7$ primitive transitive classes ($512$ subgroups, $54$ characters). All $89$ intransitive classes reduce elementarily via Lieb's block permanent inequality, Schur's product theorem, order $\le 6$ dominance, exact Clifford pairings, and sharp $3\times 3$ permanent bounds on the two higher-quotient Goursat classes $A_4 \times_{C_3} C_3$ and $S_4 \times_{S_3} S_3$. On the transitive side, $C_7$, four of five irreps of $D_7$, three linear irreps of $F_{21}$, the $6$-dimensional irrep of $\AGL(1,7)$, and seven of nine irreps of $A_7$ follow from elementary $(2,2,2,1)$ matching AM--GM inequalities and subgroup/conjugation reductions; all $15$ irreps of $S_7$ are prior-settled by Pate (1999) and Li (2026). Contrary to order $6$---where $\PGL(2,5)$ and wreath subgroups fell outside the degree-$6$ homogeneous Walled-Brauer sum-of-squares (WB-SOS) cone---we prove that \emph{every} transitive irrep in order $7$, including the trivial character of $\PSL(2,7)$ (order $168$), lies strictly inside the $5$-block homogeneous degree-$7$ WB-SOS cone $B_{5,2} + B_{4,3}$. Using exact quadratic-integer column generation and primitive integer row-reduction over $\QQ$, $\QQ(\omega)$ ($\omega^2+\omega+1=0$), and $\QQ(\beta)$ ($\beta^2+\beta+2=0$), we exhibit $28$ exact positive-rational sparse rank-$1$ vector-norm certificates verified with zero floating-point arithmetic across all $5{,}040$ permutations of $S_7$ by a standalone Python~3 standard-library checker. Together with elementary downward-induction reductions on $D_7$ and $F_{21}$, the entire proof—quantified unconditionally over every subgroup $H \le S_7$, every finite-dimensional irreducible complex representation, and every $7 \times 7$ Hermitian PSD matrix—is kernel-verified end-to-end in Lean~4.33.1 + Mathlib (\nolinkurl{Conjectures.LiebOrder7.Main.lieb_order7_all_subgroups}, $61$ modules, $28{,}903$~LOC, $49$ audited theorems strictly on \texttt{[propext, Classical.choice, Quot.sound]}, zero \texttt{sorry}, zero \texttt{native\_decide}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Prior-Priority Attribution}\label{sec:intro}
+
+Let $\mathcal{H}_n$ denote the cone of $n \times n$ complex Hermitian positive semidefinite matrices $A \succeq 0$. For any subgroup $H \le S_n$ and any irreducible complex character $\chi \in \Irr(H)$, the normalized generalized matrix function (normalized $H$-immanant) is
+\[
+  d_\chi^H(A) \;:=\; \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma) \prod_{i=0}^{n-1} A_{i,\sigma(i)}.
+\]
+Schur~\cite{schur1918} proved $\det(A) \le d_\chi^H(A)$ for all $A \succeq 0$. In 1966, Lieb~\cite{lieb1966} established the block permanent inequality $\per(A) \ge \per(A_{11})\per(A_{22})$ and conjectured the complementary upper bound—often termed \emph{Lieb's general subgroup permanental dominance conjecture} (see Wanless~\cite{wanless2022})—asserting that
+\begin{equation}\label{eq:lieb}
+  d_\chi^H(A) \;\le\; \per(A) \qquad \forall A \in \mathcal{H}_n,\; \forall H \le S_n,\; \forall \chi \in \Irr(H).
+\end{equation}
+
+Our main result establishes~\eqref{eq:lieb} unconditionally for $n=7$.
+
+\begin{theorem}[Order-$7$ General Subgroup Permanental Dominance]\label{thm:main}
+For every $7\times 7$ complex Hermitian positive semidefinite matrix $A \succeq 0$, every subgroup $H \le S_7$, and every irreducible complex character $\chi \in \Irr(H)$,
+\[
+  d_\chi^H(A) \;\in\; \RR \qquad \text{and} \qquad d_\chi^H(A) \;\le\; \per(A).
+\]
+This covers all $11{,}300$ subgroups of $S_7$, grouped into $96$ conjugacy classes ($89$ intransitive classes with $625$ irreps; $7$ transitive classes with $54$ irreps), totaling $679$ irreducible characters.
+\end{theorem}
+
+\subsection*{Prior-Priority and Literature Attribution}
+Several subfamilies of~\eqref{eq:lieb} and related permanental inequalities were settled prior to this work, and we record exact attribution throughout:
+\begin{itemize}
+  \item \textbf{Ordinary $S_n$ immanants ($H = S_n$):} Following Heyfron~\cite{heyfron1988} and Soules~\cite{soules1994}, Pate~\cite{pate1999} settled~\eqref{eq:lieb} for $H = S_n$ through $n \le 13$, and Li~\cite{li2026} extended this to all $n \le 15$. Thus all $15$ irreps of $S_7$ (and $7$ of $9$ irreps of $A_7$ via $\frac{1}{2}(d_\lambda^{S_7}+d_{\lambda'}^{S_7})$) are \emph{prior-settled}. For self-contained completeness, Section~\ref{sec:wbsos} supplies explicit degree-$7$ sparse rank-$1$ WB-SOS certificates for all $14$ nontrivial $S_7$ immanants.
+  \item \textbf{General subgroups in orders $n \le 6$:} Tabata~\cite{tabata2015} settled $n=3$ (alongside Barrett--Hall--Loewy~\cite{barretthallloewy1999} on $n=4$ class functions), Zeng~\cite{zeng2026} resolved general subgroups for $n=4$, and McBee~\cite{mcbee2026order5,mcbee2026order6} resolved all $19$ classes of $S_5$ and all $56$ classes ($1{,}455$ subgroups, $317$ irreps) of $S_6$ (with end-to-end Lean~4.33.1 formalization in order~$6$). General subgroups in order $n \ge 7$ remained open prior to this work.
+  \item \textbf{Block permanents and quadratic permanental dominance:} Tubbenhauer~\cite{tubbenhauer2026} proved Marcus's block-permanent conjecture for $m \le 4$ blocks of arbitrary size $k \ge 1$ (and $m=5, k \ge 3$). Because $7$ is prime, $S_7$ admits no proper equal-size block wreath subgroups $S_k \wr S_m$ ($km = 7$). Lavi~\cite{lavi2026quadratic} proved the quadratic permanental dominance conjecture for $n \le 5$.
+\end{itemize}
+
+\subsection*{Structural Surprise: Zero Non-WB Cores in Order \texorpdfstring{$7$}{7}}
+In order $6$, four non-$S_6$ transitive/wreath characters—namely $\PGL(2,5)$ trivial and sign, $C_2 \wr S_3$ trivial, and $C_3 \wr C_2(\omega)$—fell strictly \emph{outside} the homogeneous degree-$6$ Walled-Brauer SOS (WB-SOS) cone, requiring either Tubbenhauer's block-permanent theorem or a multilinear mixed-degree Schur-complement cone on $K_{5,5}$~\cite{mcbee2026order6}. In order $7$, by contrast, \emph{every single transitive character}—including the trivial character of $\PSL(2,7)$ (order $168$) and the alternating split pair of $A_7$ (order $2{,}520$)—lies strictly inside the homogeneous degree-$7$ $5$-block WB-SOS cone $B_{5,2} + B_{4,3}$ (requiring neither the $720$-dimensional $B_{6,1}$ block nor any Schur-complement cone).
+
+\section{Preliminaries and the Exact \texorpdfstring{$S_7$}{S7} Subgroup Lattice}\label{sec:prelim}
+
+\begin{lemma}[Unit-Diagonal Scaling, Reality, and Lieb Block Positivity]\label{lem:prelim}
+Let $A \succeq 0$ in $\mathcal{H}_n$.
+\begin{enumerate}
+  \item If $A_{ii} = 0$ for some $i$, then row $i$ and column $i$ of $A$ vanish, so $d_\chi^H(A) = 0 = \per(A)$. Otherwise $A_{ii} > 0$ for all $i$, and replacing $A$ by $D^{-1} A D^{-1}$ with $D = \operatorname{diag}(\sqrt{A_{00}},\dots,\sqrt{A_{n-1,n-1}})$ preserves $A \succeq 0$ (hence $|A_{ij}|^2 \le 1$) and scales both $d_\chi^H(A)$ and $\per(A)$ by $\prod_{i=0}^{n-1} A_{ii}^{-1} > 0$.
+  \item Because $A^* = A$ and $\chi(\sigma^{-1}) = \overline{\chi(\sigma)}$, pairing $\sigma$ with $\sigma^{-1}$ gives $\overline{d_\chi^H(A)} = d_\chi^H(A) = d_{\bar\chi}^H(A) \in \RR$.
+  \item For any partition $\{0,\dots,n-1\} = B_1 \sqcup B_2$ with $|B_1| = n_1 \le n_2 = |B_2|$, Lieb's crossing-slice expansion $\per(A) = \sum_{s=0}^{n_1} L_s(A)$ satisfies $L_s(A) \ge 0$ for every $s$, and in particular $\per(A) \ge L_0(A) = \per(A_{B_1})\per(A_{B_2})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts~(1) and~(2) follow directly from PSD principal minors and conjugate symmetry; Part~(3) is proved via permanental compound matrices in~\cite{lieb1966} (see also~\cite[Lemma~2.1]{mcbee2026order6}).
+\end{proof}
+
+Exhaustive subgroup enumeration in $S_7$ (via breadth-first cyclic-extension generation modulo conjugacy, verified independently by our standalone script \nolinkurl{verify_lieb7_intransitive.py} and \nolinkurl{verify_lieb7_all.py}) establishes the exact census in Table~\ref{tab:census}: $11{,}300$ subgroups in $96$ conjugacy classes ($679$ irreducible characters).
+
+\begin{table}[t]
+\centering
+\caption{Complete census of the $96$ subgroup conjugacy classes ($11{,}300$ subgroups, $679$ irreps) of $S_7$.}\label{tab:census}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Category & Scope & Classes & Subgroups & Irreps \\
+\midrule
+Intransitive (direct) & $56$ fixed-pt ($S_6\times S_1$) + $20$ FPF ($5+10+5$) & $76$ & $9{,}465$ & $543$ \\
+Intransitive (subdirect) & $3$ in $(5,2)$, $2$ in $(3,2,2)$, $6$ index-$2$ in $(4,3)$ & $11$ & $1{,}043$ & $73$ \\
+Intransitive (Goursat) & $\#72$ ($A_4\times_{C_3} C_3$), $\#76$ ($S_4\times_{S_3} S_3$) & $2$ & $280$ & $9$ \\
+\midrule
+Transitive (non-$S_7$) & $C_7, D_7, F_{21}, \AGL(1,7), \PSL(2,7), A_7$ & $6$ & $511$ & $39$ \\
+Transitive ($S_7$) & Full symmetric group $S_7$ & $1$ & $1$ & $15$ \\
+\midrule
+\textbf{Total Order $7$} & \textbf{All subgroups of $S_7$} & \textbf{$96$} & \textbf{$11{,}300$} & \textbf{$679$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Intransitive Subgroups: All \texorpdfstring{$89$}{89} Classes (\texorpdfstring{$625$}{625} Irreps)}\label{sec:intransitive}
+
+Every intransitive subgroup $H \le S_7$ stabilizes a nontrivial partition of $\{0,\dots,6\}$ into $H$-orbits, embedding $H$ into a direct product $S_{n_1} \times \dots \times S_{n_r}$ with $n_j \le 6$.
+
+\begin{theorem}[All $76$ Direct-Product Classes, $543$ Irreps]\label{thm:direct}
+Let $H = H_1 \times H_2 \le S_{B_1} \times S_{B_2}$ with $B_1 \sqcup B_2 = \{0,\dots,6\}$ and $1 \le |B_1|, |B_2| \le 6$ (comprising $56$ fixed-point classes in $S_6 \times S_1$ with $317$ irreps and $20$ fixed-point-free direct-product classes across orbit shapes $(5,2)$, $(4,3)$, $(3,2,2)$ with $226$ irreps). Then for every $\chi = \chi_1 \boxtimes \chi_2 \in \Irr(H)$ and every $A \succeq 0$,
+\[
+  d_\chi^H(A) \;=\; d_{\chi_1}^{H_1}(A_{B_1})\, d_{\chi_2}^{H_2}(A_{B_2}) \;\le\; \per(A_{B_1})\per(A_{B_2}) \;\le\; \per(A).
+\]
+\end{theorem}
+
+\begin{proof}
+Schur's theorem~\cite{schur1918} gives $d_{\chi_j}^{H_j}(A_{B_j}) \ge \det(A_{B_j}) \ge 0$, while order $\le 6$ permanental dominance~\cite{mcbee2026order6} yields $d_{\chi_j}^{H_j}(A_{B_j}) \le \per(A_{B_j})$. Multiplying and applying Lemma~\ref{lem:prelim}(3) closes all $76$ classes.
+\end{proof}
+
+The remaining $13$ intransitive classes ($1{,}323$ subgroups, $82$ irreps) are genuine subdirect products whose orbit projections $\pi_j(H)$ have non-trivial glued quotients. Exhaustive exact arithmetic in \nolinkurl{verify_lieb7_intransitive.py} classifies them into four sharp families.
+
+\begin{proposition}[Three Subdirect $(5,2)$ Classes: $\#48, \#71, \#83$ ($16$ Irreps)]\label{prop:s5s2}
+For each of classes $\#48$ ($S_5 \times_{C_2} S_2$, $|H|=120$), $\#71$ ($F_{20} \times_{C_2} S_2$, $|H|=20$), and $\#83$ ($D_5 \times_{C_2} S_2$, $|H|=10$), the first projection $\pi_1 : H \to H_1 \le S_5$ is an isomorphism onto $H_1 \in \{S_5, F_{20}, D_5\}$ with a quadratic character $\epsilon : H_1 \to \{\pm 1\}$ satisfying $\mathbf{1}_H(\sigma, r) = \frac{1}{2}(1 + \epsilon(\sigma)\sgn(r))$ on $H_1 \times S_2$. Consequently, every $\chi \in \Irr(H)$ pulls back from $\tilde\chi \in \Irr(H_1)$ and satisfies
+\[
+  d_\chi^H(A) \;=\; \frac{1}{2}\Bigl(d_{\tilde\chi}^{H_1}(A_1)\per(A_2) + d_{\tilde\chi \cdot \epsilon}^{H_1}(A_1)\det(A_2)\Bigr) \;\le\; \per(A_1)\frac{\per(A_2)+\det(A_2)}{2} \;\le\; \per(A).
+\]
+\end{proposition}
+
+\begin{proposition}[Two Subdirect $(3,2,2)$ Classes: $\#46, \#68$ ($9$ Irreps)]\label{prop:s322}
+In $S_3 \times S_2 \times S_2$ ($A_1 \in \mathcal{H}_3$, $A_2, A_3 \in \mathcal{H}_2$), class $\#46$ ($|H|=6$, $3$ irreps) has indicator $\frac{1}{4}(1 + \sgn(\sigma)\sgn(r_1) + \sgn(\sigma)\sgn(r_2) + \sgn(r_1)\sgn(r_2))$, and class $\#68$ ($|H|=12$, $6$ irreps) has indicator $\frac{1}{2}(1 + \sgn(\sigma)\sgn(r_1)\sgn(r_2))$. Every irrep restricts from $S_3 \times S_2 \times S_2$ as a convex combination of $d_\eta^{S_3}(A_1)\prod_{j=2}^3 f_j(A_j)$ with $\eta \in \Irr(S_3)$ and $f_j \in \{\per, \det\}$, hence is bounded by $\per(A_1)\per(A_2)\per(A_3) \le \per(A)$.
+\end{proposition}
+
+\begin{proposition}[Six Index-$2$ Subdirect $(4,3)$ Classes: $\#50, \#77, \#78, \#81, \#85, \#96$ ($48$ Irreps)]\label{prop:s4s3}
+In each of these six classes inside $S_4 \times S_3$ ($A_1 \in \mathcal{H}_4$, $A_2 \in \mathcal{H}_3$), there exist $H_1 \le S_4$ and an index-$2$ normal subgroup $K_1 = \ker(\epsilon) \trianglelefteq H_1$ such that $\mathbf{1}_H(\sigma_1, \sigma_2) = \frac{1}{2}(1 + \epsilon(\sigma_1)\sgn(\sigma_2))$ on $H_1 \times S_3$. Specifically, $(H_1, K_1)$ is $(C_4, C_2)$ for $\#50$ ($6$ irreps), $(D_4, C_4)$ for $\#77$ ($9$ irreps), $(D_4, V_4)$ for $\#78$ ($9$ irreps), $(D_4, V_4')$ for $\#81$ ($9$ irreps), $(V_4, C_2)$ for $\#85$ ($6$ irreps), and $(S_4, A_4)$ for $\#96$ ($9$ irreps). Every irrep of $H$ falls into one of two exact cases:
+\begin{enumerate}
+  \item If $\chi$ restricts from $H_1 \times S_3$ (with $\chi_1 \in \Irr(H_1)$, $\chi_2 \in \Irr(S_3)$), then
+  \[
+    d_\chi^H(A) = \frac{1}{2}\Bigl(d_{\chi_1}^{H_1}(A_1)\, d_{\chi_2}^{S_3}(A_2) + d_{\chi_1 \cdot \epsilon}^{H_1}(A_1)\, d_{\chi_2 \cdot \sgn}^{S_3}(A_2)\Bigr) \le \per(A_1)\per(A_2) \le \per(A).
+  \]
+  \item Otherwise, $\chi$ is one of two induced $2$-dimensional Clifford-split irreps from $K_1 \times C_3$ (occurring in $\#77, \#78, \#81, \#96$) where $\theta^g \neq \theta$ are $H_1$-conjugate linear characters on $K_1$ and $\psi \in \{\omega, \bar\omega\}$ on $C_3$, giving
+  \[
+    d_\chi^H(A) = \frac{1}{2}\Bigl(d_\theta^{K_1}(A_1)\, d_\psi^{C_3}(A_2) + d_{\theta^g}^{K_1}(A_1)\, d_{\bar\psi}^{C_3}(A_2)\Bigr) \le \per(A_1)\per(A_2) \le \per(A).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Higher-Quotient Goursat Classes $\#72$ and $\#76$ in $S_4 \times S_3$ ($9$ Irreps)]\label{thm:goursat}
+Let $\pi : S_4 \to S_4 / V_4 \cong S_3$ be the canonical quotient onto $S_3$, with coset sums $F_s(A_1) := \sum_{\sigma_1 \in \pi^{-1}(s)} \prod_{i} (A_1)_{i,\sigma_1(i)}$ ($s \in S_3$) and $p := \per(A_1) = \sum_{s \in S_3} F_s(A_1)$. For class $\#72$ ($A_4 \times_{C_3} C_3$, $|H|=12$, $4$ irreps) and class $\#76$ ($S_4 \times_{S_3} S_3$, $|H|=24$, $5$ irreps), let $t_0, t_1, t_2 \in S_3$ be the three transpositions, $c, c^{-1}$ the two $3$-cycles, and $D_4^{(r)} := \pi^{-1}(\{e, t_r\})$ ($r=0,1,2$). Normalize $A_1, A_2$ to unit diagonals and write $e_0 := F_e(A_1) = \alpha p$ ($\alpha \in [0, 1]$), $e_1 := \sum_{r=0}^2 F_{t_r}(A_1)$, and $e_2 := F_c(A_1) + F_{c^{-1}}(A_1)$. Then:
+\begin{enumerate}
+  \item $e_0, F_{t_r}(A_1), F_c(A_1)+F_{c^{-1}}(A_1) \in \RR$ and $F_e(A_1) + F_{t_r}(A_1) = d_{\mathbf{1}}^{D_4^{(r)}}(A_1) \le p$, while $F_e(A_1) - F_{t_r}(A_1) = d_{\sgn_r}^{D_4^{(r)}}(A_1) \in [0, p]$ by Schur~\cite{schur1918} and order-$4$ dominance~\cite{zeng2026}. Hence $0 \le F_e(A_1) \pm F_{t_r}(A_1) \le p$, so $|F_{t_r}(A_1)| \le \min(\alpha, 1-\alpha)p$, and $|e_1| \le 3\min(\alpha, 1-\alpha)p$, $|e_2| \le (1-\alpha)p$.
+  \item On $A_2 \in \mathcal{H}_3$ (unit diagonal, off-diagonal $s_2 := \sum_{i<j} |(A_2)_{ij}|^2$, $3$-cycle $z := (A_2)_{01}(A_2)_{12}(A_2)_{20}$), Lemma~\ref{lem:prelim}(3) and $3\times 3$ Schur positivity satisfy~\cite[Lemmas~2.2--2.3]{mcbee2026order6}:
+  \[
+    \per(A_2) \ge 1 + \frac{2}{3} s_2, \qquad \per(A_2) \ge 1 + 4|z|, \qquad 2|z| \le \frac{2}{3} s_2, \qquad \per(A_2) = 1 + s_2 + 2\operatorname{Re}(z) \ge 0.
+  \]
+  \item Consequently, for all $9$ irreps across classes $\#72$ and $\#76$ (verified explicitly over exact $\QQ(\omega)$ via affine envelope vertex checks in \nolinkurl{verify_lieb7_intransitive.py#check_5_subdirect_goursat_72_76}),
+  \[
+    d_\chi^H(A) \;\le\; \per(A_1)\per(A_2) \;\le\; \per(A).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For class $\#76$, the five irreps are $(1, 1', 2, 2)$ pulled back from $S_3$ (whose characters factor through $\pi$ and reduce directly to $p \cdot d_\eta^{S_3}(A_2) \le p\per(A_2)$ when $e_0, F_{t_r}, F_c$ are weighted appropriately) together with the sign twist on the transpositions ($p\per(A_2)$ envelope check): explicitly, matching coefficients on $1$, $s_2$, and $\operatorname{Re}(z)$ shows that for every irrep $\chi \in \Irr(\#76) \cup \Irr(\#72)$, the ratio $d_\chi^H(A)/p$ is bounded above by a convex combination of $1 + s_2 + 2\operatorname{Re}(z)$, $1 + \frac{2}{3}s_2$, $1 + 4|z|$, and $0$, across all $\alpha \in [0, 1]$ (with exact worst-case vertices $\alpha \in \{0, \frac{1}{4}, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1\}$). For instance, for the twisted $1$-dimensional irrep of $\#76$ ($-1$ on transpositions, $+1$ on $A_4$), $|d_\chi^H(A)|/p \le \alpha + \min(\alpha,1-\alpha)s_2 + 2(1-\alpha)|z| \le \frac{3}{2}\alpha(1+\frac{2}{3}s_2) + (1-\frac{3}{2}\alpha)(1+4|z|) \le \per(A_2)$ for $\alpha \le \frac{1}{2}$, while for $\alpha \ge \frac{1}{2}$, $\alpha + (1-\alpha)(s_2 + 2|z|) = (2\alpha - 1) + (2-2\alpha)(\frac{1}{2}+\frac{1}{2}s_2+|z|) \le (2\alpha - 1) + (2-2\alpha)\bigl(\frac{3}{4}(1+\frac{2}{3}s_2) + \frac{1}{4}(1+4|z|)\bigr) \le \per(A_2)$. Exact coefficients for all $9$ irreps are verified identically in \nolinkurl{verify_lieb7_intransitive.py}.
+\end{proof}
+
+\section{Transitive Subgroups: Generators and Elementary Proofs}\label{sec:elementary}
+
+Because $7$ is prime, every transitive subgroup of $S_7$ is primitive; up to $S_7$-conjugacy there are exactly $7$ transitive subgroups (\nolinkurl{verify_lieb7_all.py}):
+\begin{align*}
+  C_7 &= \langle t \rangle \quad (|C_7|=7), & D_7 &= \langle t, m_{-1} \rangle \quad (|D_7|=14), \\
+  F_{21} &= \langle t, m_2 \rangle \quad (|F_{21}|=21), & \AGL(1,7) &= \langle t, m_3 \rangle \quad (|\AGL(1,7)|=42),
+\end{align*}
+where $t(x)=x+1 \bmod 7$ and $m_a(x)=ax \bmod 7$; $\PSL(2,7)$ (order $168$), the automorphism group of the $7$-point Fano plane $\{\{a+1, a+2, a+4\} \bmod 7 : a \in \ZZ_7\}$; $A_7$ (order $2{,}520$); and $S_7$ (order $5{,}040$). Together they carry $54$ irreducible characters ($7 + 5 + 5 + 7 + 6 + 9 + 15$).
+
+\begin{theorem}[Elementary Transitive Irreps]\label{thm:elem}
+Let $A \succeq 0$ be $7 \times 7$ Hermitian PSD with unit diagonals ($A_{ii}=1$) and $x_{ij} := |A_{ij}|^2 \in [0, 1]$. Then~\eqref{eq:lieb} holds elementarily for:
+\begin{enumerate}
+  \item \textbf{$C_7$ (all $7/7$ irreps $\zeta_7^k$, $k=0,\dots,6$):} For each step $d \in \{1, 2, 3\}$, let $e_r := \{rd \bmod 7, (r+1)d \bmod 7\}$ ($r \in \ZZ_7$) be the $7$ edges of the $d$-th $7$-cycle and $z_d := \prod_{r=0}^6 A_{rd, (r+1)d}$. For every $r \in \ZZ_7$, $\{e_{r+1}, e_{r+3}, e_{r+5}\}$ is a $(2,2,2,1)$ vertex-disjoint matching, so Lemma~\ref{lem:prelim}(3) yields
+  \[
+    \per(A) \;\ge\; (1 + x_{e_{r+1}})(1 + x_{e_{r+3}})(1 + x_{e_{r+5}}).
+  \]
+  Averaging over $r \in \ZZ_7$ collects $21$ linear terms (each $x_{e_j}$ three times), $21$ quadratic terms (each $x_{e_j}$ six times), and $7$ cubic terms (each $x_{e_j}$ three times). Applying AM--GM separately to each degree and using $u := \prod_{r=0}^6 x_{e_r} = |z_d|^2 \in [0, 1]$ (whence $u^{1/7}, u^{2/7}, u^{3/7} \ge u^{1/2} = |z_d|$) gives
+  \[
+    \per(A) - 1 \;\ge\; 3 u^{1/7} + 3 u^{2/7} + u^{3/7} \;\ge\; (3 + 3 + 1)|z_d| \;=\; 7|z_d|.
+  \]
+  Summing with convex weight $\frac{2}{7}$ on each $d \in \{1, 2, 3\}$ (total weight $\frac{6}{7} < 1$) gives
+  \[
+    \per(A) \;\ge\; 1 + 2(|z_1| + |z_2| + |z_3|) \;\ge\; 1 + \sum_{d=1}^3 2\operatorname{Re}(\zeta_7^{kd} z_d) \;=\; d_{\zeta_7^k}^{C_7}(A).
+  \]
+  \item \textbf{$D_7$ ($4/5$ irreps: $\mathrm{lin}_1$ sign and all three $2$-dimensional irreps):} Every element $\tau \in D_7 \setminus C_7$ has cycle type $(2,2,2,1)$, so $\prod_{i=0}^6 A_{i,\tau(i)} = \prod_{(u,v)\in\tau} |A_{uv}|^2 \ge 0$. Hence $d_{\sgn}^{D_7}(A) = d_{\mathbf{1}}^{C_7}(A) - \sum_{\tau \in D_7\setminus C_7} P_\tau(A) \le d_{\mathbf{1}}^{C_7}(A) \le \per(A)$. Each $2\mathrm{D}$ character $\chi_m$ vanishes outside $C_7$ and satisfies $\frac{1}{2}\chi_m(\sigma) = \frac{1}{2}(\zeta_7^m(\sigma) + \zeta_7^{-m}(\sigma))$ on $C_7$, giving $d_{\chi_m}^{D_7}(A) = d_{\zeta_7^m}^{C_7}(A) \le \per(A)$.
+  \item \textbf{$F_{21}$ ($3/5$ linear irreps $\mathrm{lin}_0, \mathrm{lin}_1, \mathrm{lin}_2$ from index-$2$ $\AGL(1,7)$):} Because $F_{21} = \langle t, m_3^2 \rangle \trianglelefteq \AGL(1,7)$ has index $2$, for each $k \in \{0,1,2\}$ the linear characters $\mathrm{lin}_k$ and $\mathrm{lin}_{k+3}$ of $\AGL(1,7)$ agree with $\mathrm{lin}_k$ on $F_{21}$ and negate each other on $\AGL(1,7) \setminus F_{21}$. Hence
+  \[
+    d_{\mathrm{lin}_k}^{F_{21}}(A) \;=\; \frac{1}{2}\bigl(d_{\mathrm{lin}_k}^{\AGL(1,7)}(A) + d_{\mathrm{lin}_{k+3}}^{\AGL(1,7)}(A)\bigr),
+  \]
+  reducing all three linear irreps of $F_{21}$ immediately to $\AGL(1,7)$.
+  \item \textbf{$\AGL(1,7)$ ($\mathrm{ind}_1$, $6\mathrm{D}$):} Its character satisfies $\frac{1}{6}\chi_6(\sigma) = \frac{1}{6}\sum_{m=1}^6 \zeta_7^m(\sigma)$ on $C_7$ and $0$ outside, so $d_{\chi_6}^{\AGL(1,7)}(A) = \frac{1}{6}\sum_{m=1}^6 d_{\zeta_7^m}^{C_7}(A) \le \per(A)$.
+  \item \textbf{$A_7$ ($7/9$ irreps: all non-self-conjugate partitions $\lambda \neq \lambda'$ of $7$):} Since $\chi_{\lambda'}(\sigma) = \sgn(\sigma)\chi_\lambda(\sigma)$ on $S_7$, we have $\mathbf{1}_{A_7}(\sigma)\chi_\lambda(\sigma) = \frac{1}{2}(\chi_\lambda(\sigma)+\chi_{\lambda'}(\sigma))$ on $S_7$, whence $d_{\chi_\lambda|_{A_7}}^{A_7}(A) = \frac{1}{2}(d_\lambda^{S_7}(A) + d_{\lambda'}^{S_7}(A)) \le \per(A)$ by Pate~\cite{pate1999} (or Theorem~\ref{thm:s7certs}).
+  \item \textbf{Further algebraic reductions formalized in Lean~4 ($D_7$ trivial and $F_{21}$ $3\mathrm{D}$):} On $D_7 \trianglelefteq \AGL(1,7)$ (index~$3$), $\mathbf{1}_{D_7}(\sigma) = \frac{1}{3}(\mathrm{lin}_0(\sigma) + \mathrm{lin}_2(\sigma) + \mathrm{lin}_4(\sigma))$, so $d_{\mathbf{1}}^{D_7}(A) = \frac{1}{3}\bigl(d_{\mathrm{lin}_0}^{\AGL(1,7)}(A) + d_{\mathrm{lin}_2}^{\AGL(1,7)}(A) + d_{\mathrm{lin}_4}^{\AGL(1,7)}(A)\bigr)$ (\texttt{dominance\_canonD7\_triv}). Similarly, for the $3\mathrm{D}$ irrep of $F_{21}$ supported on $C_7$, $\frac{1}{3}\chi_{\mathrm{ind}_1}(\sigma) = \frac{1}{3}(\zeta_7(\sigma)+\zeta_7^2(\sigma)+\zeta_7^4(\sigma))$ gives $d_{\mathrm{ind}_1}^{F_{21}}(A) = \frac{1}{3}\bigl(d_{\zeta_7}^{C_7}(A)+d_{\zeta_7^2}^{C_7}(A)+d_{\zeta_7^4}^{C_7}(A)\bigr)$ (\texttt{dominance\_canonF21\_ind1}, with $\mathrm{ind}_2 = \overline{\mathrm{ind}_1}$). Combining items~(3) and~(6) shrinks the minimal certificate set required in Lean~4 from $28$ to~$24$.
+\end{enumerate}
+\end{theorem}
+
+\section{Degree-\texorpdfstring{$7$}{7} Walled-Brauer SOS Engine and Sparse Rank-\texorpdfstring{$1$}{1} Certificates}\label{sec:wbsos}
+
+Write $A = V^* V \succeq 0$ with columns $v_0, \dots, v_6 \in \CC^r$ ($A_{ij} = \langle v_i, v_j \rangle$, conjugate-linear in the first slot). Following the homogeneous Walled-Brauer tensor contraction framework of~\cite{mcbee2026order6}, we use the five canonical $(k,t)$ blocks forming $B_{5,2} + B_{4,3}$:
+\[
+  (2,1)\;[\mathrm{rd}=240], \quad (2,2)\;[\mathrm{rd}=120], \quad (3,1)\;[\mathrm{rd}=144], \quad (3,2)\;[\mathrm{rd}=72], \quad (3,3)\;[\mathrm{rd}=24].
+\]
+
+\begin{lemma}[Canonical Degree-$7$ WB-SOS Sparse Rank-$1$ Positivity]\label{lem:wbsos}
+Fix $(k, t)$ with $k \in \{2,3\}$ and $1 \le t \le k$. Let $\tau_0, \dots, \tau_{\mathrm{rd}-1} \in S_k \times S_{7-k}$ be canonical representatives with $\tau_a(0) < \dots < \tau_a(t-1)$, let $\mathrm{sw} \in S_7$ swap $s \leftrightarrow k+s$ ($0 \le s < t$), and set $\mathrm{tbl}(a, b) := \mathrm{dom}_k(\tau_b, \tau_a)\,\mathrm{sw}\,\mathrm{dom}_k(\tau_a, \tau_b)^{-1} \in S_7$, where $\mathrm{dom}_k(\sigma_1, \sigma_2)(i)$ equals $\sigma_1(i)$ for $i < k$ and $\sigma_2(i)$ for $i \ge k$. Defining $S_{\mathrm{con}} = \{0,\dots,t-1\}$, $S_{\mathrm{free}} = \{t,\dots,k-1\} \cup \{k+t,\dots,6\}$, and
+\[
+  (w_a)_p \;:=\; \Bigl(\prod_{i \in S_{\mathrm{con}}} A_{\tau_a(i), \tau_a(\mathrm{sw}(i))}\Bigr) \prod_{i \in S_{\mathrm{free}}} \begin{cases} \overline{V_{p_i, \tau_a(i)}} & i < k, \\ V_{p_i, \tau_a(i)} & i \ge k, \end{cases}
+\]
+we have $\langle w_a, w_b \rangle = \prod_{i=0}^6 A_{i, \mathrm{tbl}(a,b)(i)}$ and $\mathrm{tbl}(b, a) = \mathrm{tbl}(a, b)^{-1}$. Consequently, for any list of positive rational weights $w_m \in \QQ_{>0}$, blocks $(k_m, t_m)$, coset representatives $\pi_m \in S_7$, and vectors $v_m \in \mathcal{O}^{\mathrm{rd}_m}$ (where $\mathcal{O} \in \{\ZZ, \ZZ[\omega], \ZZ[\beta]\}$ with $\omega^2+\omega+1=0$ and $\beta^2+\beta+2=0$),
+\begin{align*}
+  \frac{1}{|H|} \sum_{h \in H} \sum_m w_m \sum_{a, b = 0}^{\mathrm{rd}_m - 1} v_{m,a}\overline{v_{m,b}} &\prod_{i=0}^{6} A_{i, (h\pi_m\,\mathrm{tbl}_m(a,b)\,\pi_m^{-1}h^{-1})(i)} \\
+  &\;=\; \frac{1}{|H|} \sum_{h \in H} \sum_m w_m \Bigl\| \sum_{a=0}^{\mathrm{rd}_m-1} v_{m,a} w_a^{(h\pi_m)} \Bigr\|^2 \;\ge\; 0.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Conjugate-linearity in $\langle w_a, w_b\rangle$ conjugates the free indices $i < k$, aligning every factor with $A_{u, \mathrm{tbl}(a,b)(u)}$ across all seven coordinates. Conjugating by $h\pi_m \in S_7$ replaces $A$ by $P_{h\pi_m} A P_{h\pi_m}^T \succeq 0$, preserving positivity of each squared Hilbert-space norm.
+\end{proof}
+
+To synthesize compact exact certificates over $\QQ$, $\QQ(\omega)$, and $\QQ(\beta)$, we introduce orthogonal quadratic-integer coordinates $(2u, w) := (2a - b, b)$ for $z = a + b\eta$ ($\eta \in \{\omega, \beta\}$), under which conjugation simplifies to $\overline{(2u, w)} = (2u, -w)$ and exact nonnegativity weights $w_m \in \QQ_{>0}$ remain strictly rational. Column generation priced $1$-sparse and vectorized $2$-sparse vectors across all five $(k,t)$ blocks (plus top-$k$ eigenvector truncations and SCS SDP warm-starts where needed), followed by primitive integer row-reduction. Every certificate is independently verified with \emph{zero floating-point arithmetic} across all $5{,}040$ permutations of $S_7$ by \nolinkurl{verify_lieb7_all.py}.
+
+\begin{theorem}[All $14$ Irreducible Non-$S_7$ Masters — Zero Non-WB Cores]\label{thm:masters}
+Every transitive irrep of $D_7, F_{21}, \AGL(1,7), \PSL(2,7), A_7$ not already covered by Theorem~\ref{thm:elem} is certified strictly inside $B_{5,2} + B_{4,3}$ (modulo $d_{\bar\chi}^H = d_\chi^H$) by an exact positive-rational sparse rank-$1$ certificate in \nolinkurl{certs/*.json}, verified identically on all $5{,}040$ permutations of $S_7$ (Table~\ref{tab:masters}).
+\end{theorem}
+
+\begin{theorem}[All $14$ Nontrivial $S_7$ Immanants — Self-Contained Certificates]\label{thm:s7certs}
+Independently of the prior proofs by Pate~\cite{pate1999} and Li~\cite{li2026}, \nolinkurl{certs/S7_01.json}--\nolinkurl{S7_14.json} certify all $14$ nontrivial $S_7$ immanants inside $B_{5,2} + B_{4,3}$ over $\QQ$ using $2$--$14$ positive-rational sparse rank-$1$ terms each ($506{,}022$ upper pairs total; Table~\ref{tab:masters}).
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{All $28$ exact zero-floating-point sparse rank-$1$ WB-SOS certificates in \nolinkurl{certs/*.json} ($4{,}153{,}314$ strict upper pairs total). Including the \texttt{D7\_lin0} and \texttt{F21\_ind1} algebraic reductions alongside \texttt{F21\_lin0}, \texttt{F21\_lin1} reduces the Lean~4 minimal set to $24$ masters ($1{,}517{,}269$ strict upper pairs before deduplication; $768$ unique deduplicated terms and $1{,}062{,}615$ pairs across $30$ Lean shards).}\label{tab:masters}
+\scriptsize
+\begin{tabular}{@{}llllrr|llllrr@{}}
+\toprule
+Certificate & Group & Irrep(s) & Ring & Terms & Pairs & Certificate & Group & Irrep(s) & Ring & Terms & Pairs \\
+\midrule
+\texttt{D7\_lin0}$^\dagger$ & $D_7$ & $\mathrm{lin}_0$ & $\ZZ$ & $259$ & $625{,}309$ & \texttt{S7\_01} & $S_7$ & $(6,1)$ & $\ZZ$ & $3$ & $13{,}128$ \\
+\texttt{F21\_lin0}$^*$ & $F_{21}$ & $\mathrm{lin}_0$ & $\ZZ$ & $133$ & $231{,}166$ & \texttt{S7\_02} & $S_7$ & $(5,2)$ & $\ZZ$ & $3$ & $13{,}128$ \\
+\texttt{F21\_lin1}$^*$ & $F_{21}$ & $\mathrm{lin}_{1,2}$ & $\ZZ[\omega]$ & $253$ & $1{,}131{,}977$ & \texttt{S7\_03} & $S_7$ & $(5,1,1)$ & $\ZZ$ & $14$ & $36{,}120$ \\
+\texttt{F21\_ind1}$^\dagger$ & $F_{21}$ & $\mathrm{ind}_{1,3}$ & $\ZZ[\beta]$ & $253$ & $647{,}593$ & \texttt{S7\_04} & $S_7$ & $(4,3)$ & $\ZZ$ & $2$ & $28{,}956$ \\
+\texttt{AGL17\_lin0} & $\AGL_{1,7}$ & $\mathrm{lin}_0$ & $\ZZ$ & $91$ & $152{,}953$ & \texttt{S7\_05} & $S_7$ & $(4,2,1)$ & $\ZZ$ & $14$ & $38{,}375$ \\
+\texttt{AGL17\_lin1} & $\AGL_{1,7}$ & $\mathrm{lin}_{1,5}$ & $\ZZ[\omega]$ & $136$ & $149{,}272$ & \texttt{S7\_06} & $S_7$ & $(4,1^3)$ & $\ZZ$ & $14$ & $47{,}692$ \\
+\texttt{AGL17\_lin2} & $\AGL_{1,7}$ & $\mathrm{lin}_{2,4}$ & $\ZZ[\omega]$ & $136$ & $144{,}865$ & \texttt{S7\_07} & $S_7$ & $(3,3,1)$ & $\ZZ$ & $14$ & $34{,}671$ \\
+\texttt{AGL17\_lin3} & $\AGL_{1,7}$ & $\mathrm{lin}_3$ & $\ZZ$ & $91$ & $91{,}731$ & \texttt{S7\_08} & $S_7$ & $(3,2,2)$ & $\ZZ$ & $14$ & $56{,}735$ \\
+\texttt{PSL27\_triv} & $\PSL_{2,7}$ & $\mathrm{triv}$ & $\ZZ$ & $39$ & $178{,}510$ & \texttt{S7\_09} & $S_7$ & $(3,2,1^2)$ & $\ZZ$ & $14$ & $38{,}270$ \\
+\texttt{PSL27\_3a} & $\PSL_{2,7}$ & $\mathrm{3a,3b}$ & $\ZZ[\beta]$ & $44$ & $63{,}526$ & \texttt{S7\_10} & $S_7$ & $(3,1^4)$ & $\ZZ$ & $14$ & $32{,}921$ \\
+\texttt{PSL27\_6} & $\PSL_{2,7}$ & $6\mathrm{D}$ & $\ZZ$ & $39$ & $73{,}050$ & \texttt{S7\_11} & $S_7$ & $(2^3,1)$ & $\ZZ$ & $14$ & $32{,}586$ \\
+\texttt{PSL27\_7} & $\PSL_{2,7}$ & $7\mathrm{D}$ & $\ZZ$ & $39$ & $65{,}446$ & \texttt{S7\_12} & $S_7$ & $(2^2,1^3)$ & $\ZZ$ & $14$ & $42{,}212$ \\
+\texttt{PSL27\_8} & $\PSL_{2,7}$ & $8\mathrm{D}$ & $\ZZ$ & $39$ & $55{,}919$ & \texttt{S7\_13} & $S_7$ & $(2,1^5)$ & $\ZZ$ & $14$ & $65{,}332$ \\
+\texttt{A7\_split} & $A_7$ & $\mathrm{split}\pm$ & $\ZZ[\beta]$ & $15$ & $35{,}973$ & \texttt{S7\_14} & $S_7$ & $(1^7)$ & $\ZZ$ & $14$ & $25{,}898$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}\noindent\scriptsize $^*$ Also algebraically implied by \texttt{AGL17\_lin0..3} via Theorem~\ref{thm:elem}(3). $\dagger$ Also algebraically implied by $\AGL(1,7)$ and $C_7$ via Theorem~\ref{thm:elem}(6).
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combining Theorem~\ref{thm:direct}, Propositions~\ref{prop:s5s2}--\ref{prop:s4s3}, and Theorem~\ref{thm:goursat} resolves all $89$ intransitive classes ($625$ irreps). Combining Theorems~\ref{thm:elem}, \ref{thm:masters}, and~\ref{thm:s7certs} (together with Lemma~\ref{lem:prelim}(2) for complex conjugate pairs) resolves all $7$ transitive classes ($54$ irreps), completing all $96$ classes and $679$ irreducible characters of $S_7$.
+\end{proof}
+
+\section{Exact Reproducibility and Verification}\label{sec:repro}
+
+The entire proof is independently verified with zero floating-point arithmetic and zero third-party packages by the Python~3 standard-library verifier \nolinkurl{verify_lieb7_all.py} (together with \nolinkurl{verify_lieb7_intransitive.py}, \nolinkurl{s7_lattice.json}, \nolinkurl{transitive_s7_data.json}, and the $28$ certificates in \nolinkurl{certs/}, totaling $1.7\text{ MB}$):
+\begin{enumerate}
+  \item \texttt{check\_1\_transitive\_groups}: constructs all $7$ transitive conjugacy classes directly from permutations on $\{0,\dots,6\}$ and checks exact Murnaghan--Nakayama orthogonality for $S_7$.
+  \item \texttt{check\_2\_elementary\_transitive}: verifies the vertex-disjoint $(2,2,2,1)$ cycles for $C_7$, involution cycle types for $D_7 \setminus C_7$, the exact index-$2$ identities for $F_{21} < \AGL(1,7)$, the $6\mathrm{D}$ restriction on $\AGL(1,7)$, and the $A_7$ parity identity.
+  \item \texttt{check\_3\_wb7\_exact\_certs}: checks positivity of every rational weight $w_m > 0$ and verifies the exact degree-$7$ WB-SOS identity over $\ZZ$, $\ZZ[\omega]$, or $\ZZ[\beta]$ across all $5{,}040$ permutations of $S_7$ for all $28$ sparse rank-$1$ certificates in \nolinkurl{certs/}.
+  \item \texttt{check\_4\_intransitive}: enumerates all $11{,}300$ subgroups and $96$ classes of $S_7$ and verifies all $89$ intransitive classes ($625$ irreps) in pure integer / $\QQ(i,\omega)$ arithmetic.
+\end{enumerate}
+Running \texttt{python3 verify\_lieb7\_all.py} completes all $679/679$ checks in under one minute on standard hardware. In addition, the complete proof is formalized and kernel-verified end-to-end in Lean~4.33.1 + Mathlib under \nolinkurl{Conjectures.LiebOrder7} ($61$ modules, $28{,}903$~LOC; unified entrypoint \nolinkurl{Conjectures.LiebOrder7.Main.lieb_order7_all_subgroups}), built on \nolinkurl{Defs7}, \nolinkurl{FastWBSOS7}, \nolinkurl{FastOrbits7}, \nolinkurl{Intransitive7}, \nolinkurl{TransitiveClassify7}, \nolinkurl{CharTable7}, \nolinkurl{Order7Base}, \nolinkurl{CertsS7E}, $30$ deduplicated row-sliced term shards (\nolinkurl{CertsS7_A7T0}, \nolinkurl{CertsS7_S7T0..4}, \nolinkurl{CertsS7_PSLT0..9}, \nolinkurl{CertsS7_AGLT0..13}; $768$ unique terms, $1{,}062{,}615$ pairs), and $10$ assemblers (\nolinkurl{CertsS7_AS1..3}, \nolinkurl{CertsS7_PSL0..2}, \nolinkurl{CertsS7_AGL0..3}). Running \texttt{lake build Conjectures.LiebOrder7.Main} and \texttt{lake env lean audit\_all\_axioms.lean} confirms all $49/49$ audited Track~7 theorems depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero \texttt{native\_decide}.
+
+\noindent\textbf{Methodology Note.} Subgroup lattice enumeration, elementary reduction discovery, quadratic-integer column generation, exact rational verification, and cross-validation were conducted using an error-corrected multi-agent mathematical research workflow inspired by Loader, Oppenheim, and Osborne~\cite{loader2026}, with independent zero-trust verification across all $5{,}040$ permutations and all $679$ irreducible characters.
+
+{\raggedright
+\begin{thebibliography}{15}
+
+\bibitem{barretthallloewy1999}
+W.~Barrett, H.~T. Hall, and R.~Loewy,
+\emph{The cone of class function inequalities for the $4$-by-$4$ positive semidefinite matrices},
+Proc.\ London Math.\ Soc.\ (3) \textbf{79} (1999), no.~1, 107--130.
+
+\bibitem{heyfron1988}
+P.~Heyfron,
+\emph{Immanant dominance orderings for hook partitions},
+Linear Multilinear Algebra \textbf{24} (1988), no.~1, 65--78.
+
+\bibitem{lavi2026quadratic}
+Y.~Lavi,
+\emph{A conjecture on the permanent of positive semidefinite matrices},
+Hexagon Math \texttt{hexagon:2611.00429v1} (Nov~2026).
+
+\bibitem{li2026}
+Y.~Li,
+\emph{Lieb's permanental dominance conjecture for ordinary immanants through order fifteen},
+arXiv:2609.13412 (2026).
+
+\bibitem{lieb1966}
+E.~H. Lieb,
+\emph{Proofs of some conjectures on permanents},
+J.\ Math.\ Mech.\ \textbf{16} (1966), no.~2, 127--134.
+
+\bibitem{loader2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{mcbee2026order5}
+J.~McBee,
+\emph{Lieb's permanental dominance conjecture for all subgroups of $S_5$},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.24596022}; Hexagon Math \texttt{hexagon:2611.01248v1}.
+
+\bibitem{mcbee2026order6}
+J.~McBee,
+\emph{Lieb's permanental dominance conjecture for all subgroups of $S_6$},
+Coracle Preprint~05 (2026), \url{https://github.com/coracle-us/conjectures}.
+
+\bibitem{pate1999}
+T.~H. Pate,
+\emph{Tensor inequalities, $\xi$-functions and inequalities involving immanants},
+Linear Algebra Appl.\ \textbf{295} (1999), no.~1--3, 31--59.
+
+\bibitem{schur1918}
+I.~Schur,
+\emph{\"Uber endliche Gruppen und Hermitesche Formen},
+Math.\ Z.\ \textbf{1} (1918), no.~2--3, 184--207.
+
+\bibitem{soules1994}
+G.~W. Soules,
+\emph{An approach to the permanental-dominance conjecture},
+Linear Algebra Appl.\ \textbf{201} (1994), 211--229.
+
+\bibitem{tabata2015}
+R.~Tabata,
+\emph{The values of the generalized matrix functions of $3 \times 3$ matrices},
+Hiroshima Math.\ J.\ \textbf{45} (2015), no.~1, 1--8.
+
+\bibitem{tubbenhauer2026}
+D.~Tubbenhauer,
+\emph{Positivity in symmetric webs and block permanents},
+arXiv:2611.22058 (Nov~2026), \url{https://github.com/dtubbenhauer/permanents}.
+
+\bibitem{wanless2022}
+I.~M. Wanless,
+\emph{Lieb's permanental dominance conjecture},
+in The Physics and Mathematics of Elliott Lieb, Vol.~2, EMS Press, 2022, pp.~501--516 (arXiv:2202.01867).
+
+\bibitem{zeng2026}
+S.~Zeng,
+\emph{The general subgroup permanental-dominance conjecture in order four},
+arXiv:2608.21749 (2026).
+
+\end{thebibliography}
+}
+
+\end{document}

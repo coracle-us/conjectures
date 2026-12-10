@@ -4,12 +4,13 @@ import Conjectures.VWC.Main
 import Conjectures.GeometricLatticeHPoly.Main
 import Conjectures.LiebOrder6.Main
 import Conjectures.GyiresConjecture20.Main
+import Conjectures.LiebOrder7.Main
 
 /-!
-# Unified Lean 4 + Mathlib Entrypoint — All Six Conjecture Papers
+# Unified Lean 4 + Mathlib Entrypoint — All Seven Conjecture Papers
 
 Imports the complete, zero-`sorry`, zero-`native_decide`, adversarially audited Lean 4.33.1 +
-Mathlib formalizations of all six papers in `coracle-us/conjectures`:
+Mathlib formalizations of all seven papers in `coracle-us/conjectures`:
 
 1. `Conjectures.LiebOrder5.Main` — Lieb's General Subgroup Permanental Dominance Conjecture
    for all 156 subgroups (19 conjugacy classes, 78 irreducible characters) of `S_5`.
@@ -28,4 +29,6 @@ Mathlib formalizations of all six papers in `coracle-us/conjectures`:
    and stronger single-term inequality for `n ≤ 4` (complete on `Ω_4` with equality iff `A = J_4`),
    all-`n` explicit Frobenius / Schatten-1 / low-rank neighborhoods, uniform-plus-identity family,
    and truncated Gaussian mother inequality.
+7. `Conjectures.LiebOrder7.Main` — Lieb's General Subgroup Permanental Dominance Conjecture
+   for all 11,300 subgroups (96 conjugacy classes, 679 irreducible characters) of `S_7`.
 -/

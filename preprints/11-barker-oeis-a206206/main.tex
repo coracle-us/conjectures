@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Exact Enumeration and Sharp Recurrence Threshold for OEIS A206206},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\ups}{ups}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\AD}{AD}
+\DeclareMathOperator{\MD}{MD}
+\DeclareMathOperator{\Good}{Good}
+\DeclareMathOperator{\Belt}{Belt}
+\DeclareMathOperator{\TR}{TR}
+\DeclareMathOperator{\BL}{BL}
+\DeclareMathOperator{\TL}{TL}
+\DeclareMathOperator{\BR}{BR}
+\DeclareMathOperator{\diff}{diff}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Fin}{\mathrm{Fin}}
+
+\begin{document}
+
+\title[Exact Enumeration and Sharp Threshold for OEIS A206206]%
+  {Exact Enumeration, Sharp Recurrence Threshold, and Complete Two-Variable Closed Form for OEIS A206206}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{05A15, 05B15, 05A05, 68V20}
+\keywords{OEIS A206206, A206202, A206203, A206204, A206205, bounded-increase arrays, rational generating function, interior rigidity, Lean 4}
+
+\begin{abstract}
+Let $T(R,C)$ ($R,C \ge 1$) be the number of $R \times C$ arrays over $\{0,1,2,3\}$ in which every contiguous $2\times 3$ and $3\times 2$ subblock has exactly one strictly increasing edge along its clockwise boundary $6$-cycle. In OEIS~\texttt{A206206}, column $k = R-1$ and row $n = C-1$ record $T(k+1, n+1)$, with fixed-width columns \texttt{A206199}--\texttt{A206205} ($R=2,\dots,8$) and main diagonal \texttt{A206198}. We resolve the full two-variable array $T(R,C)$ completely. First, for every $R, C \ge 7$ and for $R=6, C \ge 7$ (and symmetrically $C=6, R \ge 7$), valid grids split disjointly into two mirror-symmetric diagonal regimes, $|\Good_{R,C}| = 2\,|\Good^{\AD}_{R,C}|$, governed by a strict period-$3$ anti-diagonal backbone. Boundary belt decoupling yields the exact two-variable closed form for all $R \ge 6$ and $C \ge R + 8$:
+\[
+  T(R, C) \;=\; 10^{\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7}\, K_2[R \bmod 3,\, C \bmod 3],
+\]
+where $K_2$ is an explicit symmetric $3 \times 3$ integer matrix, together with an explicit closed form $T(R, R+s) = 2\bigl(A(s)\alpha(R,s) + B(s)\beta(R,s)\bigr)$ for $0 \le s \le 7$ ($R \ge 7$, and $R=6$). Consequently, $T(R,C) = 10\,T(R,C-3)$ holds unconditionally for all $R \ge 6$ and $C \ge R + 11$ ($n > k + 10$ in \texttt{A206206}), establishing the empirical recurrence $a(n) = 10\,a(n-3)$ ($n > 16$) for \texttt{A206204} ($R=7$) as well as exact rational generating functions for \texttt{A206203}--\texttt{A206205}. At the same time, we refute the empirical \texttt{A206206} note $n > k + 5$ across the entire strip $n \in [k+6, k+10]$ ($C \in [R+6, R+10]$), proving the sharp final transient formula $T(R, R+10) - 10\,T(R, R+7) = 32\,w'(R-5)^2 > 0$ for all $R \ge 6$ (giving $32, 288, 3200, 3200$ for $R=6,7,8,9$). Finally, we prove that $T(R,C) = 10\,T(R,C-3)$ fails past every threshold for all $R \le 5$, exhibiting explicit $\AD \leftrightarrow \MD$ bridges and $3\times 3$ transfer-matrix lower bounds showing $T(R,C)/10^{C/3} \to \infty$, alongside the exact $R=5$ (\texttt{A206202}) recurrence $T(5,C) = 10\,T(5,C-3) + T(5,C-9)$ ($20 \le C \le 35$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Introduced by R.~H.~Hardin in February 2012 as sequence \texttt{A206206} in the On-Line Encyclopedia of Integer Sequences (OEIS)~\cite{oeisA206206}, the two-dimensional array $T(R, C)$ ($R, C \ge 1$) counts $R \times C$ grids $v : \Fin(R) \times \Fin(C) \to \{0,1,2,3\}$ satisfying a local cyclic ascent constraint on every contiguous $2 \times 3$ and $3 \times 2$ subblock. Specifically, for a $6$-tuple $c = (c_0, c_1, c_2, c_3, c_4, c_5) \in \{0,1,2,3\}^6$, define
+\begin{equation}\label{eq:ups}
+  \ups(c) \;:=\; \sum_{t=0}^{5} [c_t < c_{(t+1) \bmod 6}],
+\end{equation}
+where $[P] \in \{0,1\}$ denotes the indicator of $P$. For $v : \Fin(R) \times \Fin(C) \to \Fin(4)$, write
+\begin{align*}
+  \cyc_{2\times 3}(v; i, j) &\;:=\; \bigl(v(i,j),\, v(i,j+1),\, v(i,j+2),\, v(i+1,j+2),\, v(i+1,j+1),\, v(i+1,j)\bigr),\\
+  \cyc_{3\times 2}(v; i, j) &\;:=\; \bigl(v(i,j),\, v(i,j+1),\, v(i+1,j+1),\, v(i+2,j+1),\, v(i+2,j),\, v(i+1,j)\bigr),
+\end{align*}
+and call $v$ \emph{good}, written $\Good_{R,C}(v)$, if $\ups(\cyc_{2\times 3}(v; i, j)) = 1$ for all $0 \le i \le R-2$, $0 \le j \le C-3$ and $\ups(\cyc_{3\times 2}(v; i, j)) = 1$ for all $0 \le i \le R-3$, $0 \le j \le C-2$. Set
+\begin{align*}
+  T(R, C) &\;:=\; \bigl|\{ v : \Fin(R) \times \Fin(C) \to \Fin(4) \;\mid\; \Good_{R,C}(v) \}\bigr|,\\
+  \diff(R, C) &\;:=\; T(R, C) - 10\, T(R, C - 3) \qquad (C \ge 4).
+\end{align*}
+
+\subsection*{OEIS Indexing Conventions}
+In Hardin's \texttt{A206206} indexing, column $k = R - 1 \ge 0$ and row $n = C - 1 \ge 0$ record the count of $(n+1) \times (k+1)$ arrays, which equals $T(R, C)$ by transpose symmetry ($T(R,C) = T(C,R)$ via Lemma~\ref{lem:symmetries}). Under this translation:
+\begin{itemize}
+  \item The main diagonal $R = C = n+1$ ($n \ge 1$) is \texttt{A206198}, whose Colin Barker (2018) recurrence $a(n) = 100\,a(n-3)$ ($n > 7$) and rational generating function were recently proved and formalized in Lean~4.33.1~\cite{mcbee2026a206198}.
+  \item Fixed-width columns $k = 1, \dots, 7$ ($R = 2, \dots, 8$, indexed by $n = C-1 \ge 1$) correspond to \texttt{A206199} ($R=2$), \texttt{A206200} ($R=3$), \texttt{A206201} ($R=4$), \texttt{A206202} ($R=5$, empirical $a(n) = 10\,a(n-3) + a(n-9)$ for $n > 18$), \texttt{A206203} ($R=6$), \texttt{A206204} ($R=7$, empirical $a(n) = 10\,a(n-3)$ for $n > 16$), and \texttt{A206205} ($R=8$).
+  \item The inequalities $C \ge R + 11$ and $C \in [R+6, R+10]$ translate verbatim to $n > k + 10$ and $n \in [k+6, k+10]$.
+\end{itemize}
+
+\subsection*{Corner-Triangle Sequence}
+To avoid negative-index truncation in $\NN$, define the shifted corner sequence $w' : \NN \to \NN$ by
+\begin{equation}\label{eq:wprime-def}
+  w'(0) = 1, \qquad w'(1) = 1, \qquad w'(2) = 3, \qquad w'(d) = 10\,w'(d-3) \quad (d \ge 3),
+\end{equation}
+so $(w'(0), w'(1), w'(2), w'(3), w'(4), w'(5), \dots) = (1, 1, 3, 10, 10, 30, \dots)$. Comparing with the corner-triangle function $w(d)$ of~\cite{mcbee2026a206198} ($w(0)=1, w(1)=3, w(2)=w(3)=10$), we have $w'(d+1) = w(d)$ for all $d \ge 0$, while $w'(0) = 1$ naturally encodes the $d = -1$ boundary offset arising at $R = 6$.
+
+\begin{theorem}[Complete Two-Variable Closed Form for $R, C \ge 7$ and $R = 6, C \ge 7$]\label{thm:closed-form}
+For every $R \ge 6$ and $C \ge R + 8$ (and symmetrically $C \ge 6, R \ge C + 8$),
+\begin{equation}\label{eq:K2-form}
+  T(R, C) \;=\; 10^{\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7}\, K_2[R \bmod 3,\, C \bmod 3],
+\end{equation}
+where $K_2$ is the symmetric $3 \times 3$ matrix
+\begin{equation}\label{eq:K2-matrix}
+  K_2 \;=\; \begin{pmatrix}
+    124{,}641{,}664 & 249{,}152{,}672 & 729{,}156{,}800 \\
+    249{,}152{,}672 & 519{,}714{,}752 & 1{,}132{,}733{,}728 \\
+    729{,}156{,}800 & 1{,}132{,}733{,}728 & 3{,}399{,}739{,}520
+  \end{pmatrix},
+\end{equation}
+with $\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7 = -1$ only at $(R,C) = (6,14)$ (where $10 \mid K_2[0,2]$, giving $T(6,14) = 72{,}915{,}680$). Equivalently, writing $s := C - R = 3q + r$ ($r \in \{0,1,2\}$), $T(R,C) = 2\,F_{\AD}(R,C)$ where
+{\small
+\begin{equation}\label{eq:FAD}
+  F_{\AD}(R, C) \;=\; \begin{cases}
+    316^2\!\cdot\! 10^{q-2} w'(R{-}4)^2 + 2\!\cdot\! 5164^2\!\cdot\! 10^{q-3} w'(R{-}5)w'(R{-}6), & s = 3q \ge 9,\\
+    5164^2\!\cdot\! 10^{q-3} w'(R{-}5)^2 + 2\!\cdot\! 316\!\cdot\! 5164\!\cdot\! 10^{q-2} w'(R{-}4)w'(R{-}6), & s = 3q{+}1 \ge 10,\\
+    5164^2\!\cdot\! 10^{q-2} w'(R{-}6)^2 + 2\!\cdot\! 316\!\cdot\! 5164\!\cdot\! 10^{q-2} w'(R{-}4)w'(R{-}5), & s = 3q{+}2 \ge 8.
+  \end{cases}
+\end{equation}
+}
+Moreover, for all $R \ge 7$ and $0 \le s = C - R \le 7$ (and also for $R = 6, 0 \le s \le 7$),
+\begin{equation}\label{eq:small-s}
+  T(R, R + s) \;=\; 2\bigl(A(s)\,\alpha(R, s) + B(s)\,\beta(R, s)\bigr),
+\end{equation}
+where $(\alpha(R,s), \beta(R,s))$ depends on $s \bmod 3$ via
+\[
+  (\alpha(R,s), \beta(R,s)) \;=\; \begin{cases}
+    \bigl(w'(R-4)^2,\, w'(R-5)w'(R-6)\bigr), & s \equiv 0 \pmod 3,\\
+    \bigl(w'(R-5)^2,\, w'(R-4)w'(R-6)\bigr), & s \equiv 1 \pmod 3,\\
+    \bigl(w'(R-6)^2,\, w'(R-4)w'(R-5)\bigr), & s \equiv 2 \pmod 3,
+  \end{cases}
+\]
+and the exact integer constants $A(s), B(s)$ are given in Table~\ref{tab:small-s}.
+\end{theorem}
+
+\begin{corollary}[Cross-Row Symmetry and Periodicity]\label{cor:cross-row}
+Because $K_2[r_R, r_C] = K_2[r_C, r_R]$, for all $R, R' \ge 6$ and $C \ge R+8$, $C' \ge R'+8$ satisfying $R' \equiv C \pmod 3$ and $C' \equiv R \pmod 3$,
+\[
+  T(R', C') \;=\; 10^{(\lfloor R'/3 \rfloor + \lfloor C'/3 \rfloor) - (\lfloor R/3 \rfloor + \lfloor C/3 \rfloor)}\, T(R, C).
+\]
+In particular, $T(6,19) = T(7,18) = 2{,}491{,}526{,}720$, $T(7,20) = T(8,19) = 11{,}327{,}337{,}280$, $T(6,20) = T(8,18) = 7{,}291{,}568{,}000$, and $T(8,21) = 100\,T(6,17) = 72{,}915{,}680{,}000$. Furthermore, $T(R+3, C) = 10\,T(R,C)$ for $C \ge R+11$, and $T(R+3, C+3) = 100\,T(R,C)$ for $C \ge R+8$.
+\end{corollary}
+
+\begin{theorem}[Sharp Recurrence Threshold $C \ge R + 11$ and Exact Transients]\label{thm:threshold}
+For every $R \ge 6$:
+\begin{enumerate}
+  \item \textbf{(Asymptotic recurrence)} $T(R, C) = 10\,T(R, C - 3)$ holds for all $C \ge R + 11$ (equivalently $n > k + 10$ in \texttt{A206206}). In particular, \texttt{A206204} ($R=7$) satisfies $a(n) = 10\,a(n-3)$ for all $n > 16$, and \texttt{A206203}, \texttt{A206204}, \texttt{A206205} admit explicit rational generating functions with denominator $1 - 10x^3$ (Corollary~\ref{cor:gfs}).
+  \item \textbf{(Sharpness and refutation of $n > k+5$)} For every $s \in \{6, 7, 8, 9, 10\}$, $\diff(R, R+s) > 0$. Specifically, the final transient at $C = R + 10$ satisfies
+  \begin{equation}\label{eq:diff10}
+    \diff(R, R+10) \;=\; T(R, R+10) - 10\,T(R, R+7) \;=\; 32\, w'(R-5)^2 \;>\; 0,
+  \end{equation}
+  taking the values $32, 288, 3200, 3200, 28800, \dots$ for $R = 6, 7, 8, 9, 10, \dots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Obstructions for $R \le 5$]\label{thm:small-R}
+For every $R \in \{1, 2, 3, 4, 5\}$, there exists no threshold $C_0$ such that $T(R, C) = 10\,T(R, C-3)$ for all $C > C_0$; indeed, $\liminf_{C \to \infty} T(R,C) / 10^{C/3} = \infty$. Specifically:
+\begin{enumerate}
+  \item $T(1, C) = 4^C$ ($\diff(1, C) = 54 \cdot 4^{C-3} > 0$ for all $C \ge 3$).
+  \item $T(2, 3k+2) \ge 4 \cdot 25^k$ for all $k \ge 0$, and $T(3, 12k+2) \ge 4 \cdot 16{,}902^k$ for all $k \ge 0$ ($16{,}902 > 10^4$).
+  \item For $R=4$ and $R=5$, $6\times 6$ rigidity fails vertically, allowing explicit $\AD \leftrightarrow \MD$ bridges (including a $5 \times 7$ gadget) whose surplus self-returns yield $T(4, 24N+2) \ge 4(10^8 + 24{,}000)^N$ and $T(5, 36N+2) \ge 4(10^{12} + 300{,}000)^N$ for all $N \ge 0$. Moreover, exact dynamic programming for $R=5$ (\texttt{A206202}) matches $T(5, C) = 10\,T(5, C-3) + T(5, C-9)$ identically on $20 \le C \le 35$.
+\end{enumerate}
+\end{theorem}
+
+\section{Rectangular Symmetries and Interior Rigidity}\label{sec:rigidity}
+
+For a $2 \times 2$ cell $(i,j)$ ($0 \le i \le R-2, 0 \le j \le C-2$), define
+\[
+  \AD_v(i,j) \;:\Longleftrightarrow\; v(i+1, j) = v(i, j+1),
+  \qquad
+  \MD_v(i,j) \;:\Longleftrightarrow\; v(i+1, j+1) = v(i, j).
+\]
+
+\begin{lemma}[Rectangular Symmetries $S_1$--$S_4$]\label{lem:symmetries}
+For all $R, C \ge 1$, the maps
+\begin{align*}
+  (S_1\, v)(i,j) &\;:=\; (v(i,j) + 1) \bmod 4 && \text{\emph{(cyclic value shift)}},\\
+  (S_2\, v)(i,j) &\;:=\; 3 - v(i,\, C - 1 - j) && \text{\emph{(negated horizontal mirror)}},\\
+  (S_3\, v)(i,j) &\;:=\; v(R - 1 - i,\, C - 1 - j) && \text{\emph{($180^\circ$ rotation)}},\\
+  (S_4\, v)(i,j) &\;:=\; 3 - v(j,\, i) && \text{\emph{(negated transpose, $G_{R,C} \xrightarrow{\sim} G_{C,R}$)}}
+\end{align*}
+preserve $\Good$. In particular, $T(R, C) = T(C, R)$ for all $R, C \ge 1$. Moreover, $S_1, S_3, S_4$ preserve $\AD$ and $\MD$ (at rotated/transposed coordinates), while $S_2$ exchanges $\AD_v(i, j) \iff \MD_{S_2 v}(i, C - 2 - j)$.
+\end{lemma}
+
+\begin{proof}
+This is identical to the square case~\cite[Lemma~2.1]{mcbee2026a206198}, tracking rectangular dimensions $R, C$ directly: $S_1$ shifts each $6$-cycle edge by the telescoping difference $[c_t=3] - [c_{(t+1)\bmod 6}=3]$; $S_2$ reverses $6$-cycle orientation and negates order; $S_3$ rotates each $6$-cycle by $3$; and $S_4$ exchanges $2\times 3$ and $3\times 2$ blocks while reversing orientation and negating order.
+\end{proof}
+
+Define the interior cell box and interior diagonal domain for $R, C \ge 6$:
+\begin{align*}
+  C_{R, C} &\;:=\; \{ (r, c) \in \NN^2 \mid 2 \le r \le R - 4,\; 2 \le c \le C - 4 \},\\
+  D_{R, C} &\;:=\; \{ (i, j) \in \NN^2 \mid 1 \le i \le R - 2,\; 1 \le j \le C - 2,\; i - j \le R - 5,\; j - i \le C - 5 \}.
+\end{align*}
+Let $\Good^{\AD}_{R,C} := \{v \in \Good_{R,C} \mid \forall (r,c) \in C_{R,C},\; \AD_v(r,c)\}$ and symmetrically $\Good^{\MD}_{R,C}$.
+
+\begin{remark}[Necessity of Two-Cell Interior Definition at $R = 6$]
+When $R = 6$, $C_{6, C} = \{2\} \times [2..C-4]$ has height $1$ and width $C - 5$. Defining $\AD$-membership via the single cell $(2,2)$ fails disjointness because a period-$3$ block of length $3$ covering $(2,2)$ satisfies $\AD(2,2) \wedge \MD(2,2)$ simultaneously (e.g., $97{,}909{,}440$ grids at $R=6, C=16$). Using the full row $C_{6,C}$ restores $100\%$ disjointness for all $C \ge 7$ because $(2,2)$ and $(2,3)$ cannot both satisfy $\AD \wedge \MD$~\cite[Lemma~3.2]{mcbee2026a206198}.
+\end{remark}
+
+\begin{theorem}[Global Dichotomy and Period-$3$ Diamond Propagation]\label{thm:dichotomy}
+Let $R \ge 6$, $C \ge R$, with either $R \ge 7$ or ($R = 6$ and $C \ge 7$).
+\begin{enumerate}
+  \item $\Good_{R,C} = \Good^{\AD}_{R,C} \sqcup \Good^{\MD}_{R,C}$ is a disjoint union, and $S_2$ restricts to a bijection $\Good^{\MD}_{R,C} \xrightarrow{\sim} \Good^{\AD}_{R,C}$, so $T(R,C) = 2\,|\Good^{\AD}_{R,C}|$.
+  \item Whenever $R \ge 7, C \ge R$ or $R = 6, C \ge 8$, every $v \in \Good^{\AD}_{R,C}$ satisfies $v(i, j) = f(i+j)$ for all $(i, j) \in D_{R,C}$ for a function $f : \{2, \dots, R+C-4\} \to \Fin(4)$ satisfying
+  \begin{equation}\label{eq:period3}
+    d_k + d_{k+1} + d_{k+2} \;=\; 1 \qquad (2 \le k \le R+C-7),
+  \end{equation}
+  where $d_k := [f(k) \neq f(k+1)]$. Consequently, there is a unique phase $p \in \{0,1,2\}$ such that $d_k = 1 \iff k \equiv p - 1 \pmod 3$ on $[2..R+C-6]$, partitioning $D_{R,C}$ into constant anti-diagonal blocks of length $3$ with distinct adjacent values.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), since $C \ge 7$, $C_{R,C}$ contains the horizontally adjacent cells $(2,2)$ and $(2,3)$, which cannot both satisfy $\AD \wedge \MD$ by~\cite[Lemma~3.2]{mcbee2026a206198}, yielding disjointness. For $R = 6, C \ge 7$, $C_{6,C} = \{2\} \times [2..C-4]$, and applying the $6\times 6$, $6\times 7$, and $6\times 8$ rigidity patches ($L_1, L_2, L_2'$ of~\cite[Lemma~3.1]{mcbee2026a206198}) along row $2$ shows no strict $\AD \wedge \neg\MD$ cell can transition to $\MD \wedge \neg\AD$. For $R \ge 7, C \ge R$, $C_{R,C}$ is a connected grid of size $(R-5) \times (C-5)$ ($\ge 2 \times 2$), and every $6\times 6$, $6\times 7$, $6\times 8$, and $7\times 7$ window centered on $C_{R,C}$ lies in $[0..R-1]\times[0..C-1]$, so the exact argument of~\cite[Theorem~3.3]{mcbee2026a206198} applies.
+
+For (2), when $R \ge 7$, applying $L_5$ ($5\times 7$ outward propagation) along $[0..4]\times[c-2..c+4]$ for $2 \le c \le C-5$ together with $S_3, S_4$ establishes $\AD$ on the entire border of $D_{R,C}$, hence $v(i,j) = f(i+j)$ throughout $D_{R,C}$. Every $k \in [2..R+C-7]$ is the minimum anti-diagonal of a $2\times 3$ or $3\times 2$ subblock inside $D_{R,C}$: $[2..2R-7]$ is covered by $D_{R,R} \subseteq D_{R,C}$, $[4..C-3]$ by $[2..3]\times[k-2..k] \subseteq D_{R,C}$, and $[C-R+2..R+C-7]$ by $D_{R,R} + (0, C-R) \subseteq D_{R,C}$ (overlapping since $2R-7 \ge 7 \ge 4$ and $C-3 \ge C-R+2$). By the $256$-tuple identity $\ups(a,b,c,d,c,b) = [a \neq b] + [b \neq c] + [c \neq d]$, \eqref{eq:period3} holds for $2 \le k \le R+C-7$.
+
+When $R = 6, C \ge 8$, exhaustive finite searches establish two height-$6$ outward patches (normalized via $S_1$):
+\begin{itemize}
+  \item $L_{6\times 8}$ on $[0..5]\times[0..7]$: $\AD(2,2) \wedge{}$ $\AD(2,3) \wedge{}$ $\AD(2,4)$ ($89{,}176$ solutions) forces $\AD(1,1)$, $\AD(1,3)$, $\AD(3,3)$, $\AD(3,5)$ with $0$ failures.
+  \item $L_{6\times 7}$ on $[0..5]\times[0..6]$: $\AD(2,1) \wedge{}$ $\AD(2,2) \wedge{}$ $\AD(2,3)$ ($29{,}375$ solutions) forces $\AD(1,2)$ and $\AD(3,3)$, with $0$ failures.
+\end{itemize}
+Applying $S_3(L_{6\times 7})$ on $[0..5]\times[0..6]$ (which requires only $\AD(2,2)\wedge\AD(2,3)\wedge\AD(2,4)$, all in $C_{6,C}$ for $C \ge 8$), $L_{6\times 7}$ on $[0..5]\times[C-7..C-1]$ (requiring $\AD(2,C-6)\wedge\AD(2,C-5)\wedge\AD(2,C-4) \in C_{6,C}$), and $L_{6\times 8}$ on $[0..5]\times[c-3..c+4]$ ($3 \le c \le C-5$) forces $\AD$ on $(1,1..C-5)$, $(2,2..C-4)$, and $(3,3..C-3)$, covering every anti-diagonal adjacency in $D_{6,C}$. Finally, for $2 \le k \le C-1 = R+C-7$, the $2\times 3$ and $3\times 2$ blocks $[1..2]\times[1..3]$ ($k=2$), $[2..3]\times[1..2]$ ($k=3$), $[2..3]\times[k-2..k]$ ($4 \le k \le C-3$), $[1..3]\times[C-4..C-3]$ ($k=C-3$), $[2..3]\times[C-4..C-2]$ ($k=C-2$), and the $2\times 3$ block $[3..4]\times[C-4..C-2]$ ($k=C-1$, inside $D_{6,C}$ since $i-j \le 4 - (C-4) = 8-C \le 0 \le 1$ and $j-i \le C-5$) lie entirely in $D_{6,C}$, establishing~\eqref{eq:period3} for $R=6, C \ge 8$.
+\end{proof}
+
+\section{Strip Decoupling, Closed Forms, and the Sharp Threshold}\label{sec:decoupling}
+
+\begin{lemma}[Middle-Strip $3\times 6$ Forcing]\label{lem:strip3x6}
+On $[0..2]\times[0..5]$ with rows $1,2$ fixed to $f(i+j)$, where $f([0..1]) = b_0$, $f([2..4]) = b_1$, $f([5..7]) = b_2$ ($b_0 \neq b_1 \neq b_2$), exhaustive enumeration (normalized to $b_0 = 0$) yields $160$ good completions, and every completion satisfies $g(0,2) = g(0,3) = b_1$ and $g(0,4) \in (b_2, b_1]$ (the cyclic half-open arc in $\ZZ/4\ZZ$). Conversely, if $(0,1) \in (b_1, b_0]$ and $(0,5)=(0,6)=b_2$, then setting $(0,2)=(0,3)=b_1$ and $(0,4) \in (b_2, b_1]$ satisfies every $2\times 3$ and $3\times 2$ subblock touching $(0,2..4)$.
+\end{lemma}
+
+Relative to left height $R \ge 7$ (and $C \ge R$), the three period-$3$ phases partition $\Good^{\AD}_{R,C}$ according to the left and right corner-triangle depths $(d_L, d_R) \in \{R-5, R-6, R-7\}^2$, where the corner triangle $\Delta_d := \{(i,j) \in \NN^2 : i+j < d\}$ has exact cardinality $|T(d, b)| = w'(d+1)$ by~\cite[Theorem~4.3]{mcbee2026a206198}. Specifically, writing $s = C - R = 3q + r$ ($r \in \{0,1,2\}$):
+\begin{itemize}
+  \item $r = 0$: $(d_L, d_R) \in \{(R-5, R-5),\, (R-6, R-7),\, (R-7, R-6)\}$;
+  \item $r = 1$: $(d_L, d_R) \in \{(R-6, R-6),\, (R-5, R-7),\, (R-7, R-5)\}$;
+  \item $r = 2$: $(d_L, d_R) \in \{(R-7, R-7),\, (R-5, R-6),\, (R-6, R-5)\}$.
+\end{itemize}
+
+\begin{lemma}[Geometric Disjointness and Transfer Matrix $M$]\label{lem:belt-decouple}
+Let $R \ge 7$ and $C = R + s$ ($s \ge 0$), or $R = 6$ and $C \ge 14$ ($s \ge 8$).
+\begin{enumerate}
+  \item Every $2\times 3$ or $3\times 2$ subblock satisfies $|i-i'| + |j-j'| \le 3$. For all $(i,j) \in \TR$ and $(i',j') \in \BL$, we have $(j-i) - (j'-i') \ge 2R - 10 + s \ge 4 > 3$ (for $R \ge 7, s \ge 0$; and $\ge 2 + s \ge 10 > 3$ for $R = 6, s \ge 8$). Hence $\BL$ and $\TR$ never interact, and $\TL$, $\BR$ decouple into independent corner triangles $T(d_L, b_{\mathrm{first}}) \times T(d_R, b_{\mathrm{last}})$.
+  \item Between $\BL$ and $\TR$, Lemma~\ref{lem:strip3x6} and $S_3$ force every non-kink cell on rows $0$ and $R-1$ to its anti-diagonal band value, while each transition $b_{\mathrm{cur}} \to b_{\mathrm{next}}$ contributes $(b_{\mathrm{cur}} - b_{\mathrm{next}}) \bmod 4$ choices on row $0$ and $(b_{\mathrm{next}} - b_{\mathrm{cur}}) \bmod 4$ choices on row $R-1$, governed by the $4\times 4$ matrix
+  \[
+    M_{u,v} \;:=\; [u \neq v] \cdot ((u - v) \bmod 4) \cdot ((v - u) \bmod 4),
+    \qquad
+    M \;=\; \begin{pmatrix}
+      0 & 3 & 4 & 3 \\ 3 & 0 & 3 & 4 \\ 4 & 3 & 0 & 3 \\ 3 & 4 & 3 & 0
+    \end{pmatrix},
+    \qquad
+    M\mathbf{1} = 10\,\mathbf{1}.
+  \]
+  \item For $R \ge 7$, the left-end belt+kink weights entering the outgoing block $b_{\mathrm{out}}$ equal $E_B = 158$ (Type~B, $3$-block span) and $E_A = 2582$ (Type~A, $4$-block span), independent of $b_{\mathrm{out}}$ by $S_1$, and symmetrically on the right by $S_3, S_4$. For $R = 6$, direct finite-strip enumeration over $[0..5]\times[0..7+p]$ confirms the exact left-end weights entering $b_{\mathrm{out}}$ are $474 = 3 \cdot 158 = w'(2)E_B$ ($p=0$, raw sum $4740$ over $b_{\mathrm{out}} \in \{1,2,3\}$ with outgoing kink $4-b_{\mathrm{out}}$), $2582 = w'(1)E_A$ ($p=1$, raw sum $25820$), and $2582 = w'(0)E_A$ ($p=2$, raw sum $25820$).
+  \item When $s = C - R \ge 8$, the left-end and right-end block tuples share at most one block in every phase, separating via $M^t$ ($t \ge 0$) and multiplying to $10^t (2E_1)(2E_2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closed-form} and Corollary~\ref{cor:cross-row}]
+For $R \ge 6$ and $C \ge R+8$, Theorem~\ref{thm:dichotomy}(1) and Lemma~\ref{lem:belt-decouple} give $T(R,C) = 2\,F_{\AD}(R,C)$ directly: substituting $2E_B = 316$, $2E_A = 5164$, and counting intermediate $M$-steps in each of the three phases yields~\eqref{eq:FAD}. Writing $R = 3q_R + r_R$ and $C = 3q_C + r_C$ and using $w'(3k) = w'(3k+1) = 10^k$, $w'(3k+2) = 3\cdot 10^k$ extracts $10^{q_R + q_C - 7}$ times a function of $(r_R, r_C)$ alone, giving~\eqref{eq:K2-form}--\eqref{eq:K2-matrix}, whose symmetry $K_2^T = K_2$ implies Corollary~\ref{cor:cross-row}.
+
+For $R \ge 7$ and $0 \le s \le 7$, Lemma~\ref{lem:belt-decouple}(1) shows $\BL, \TR, \TL, \BR$ are still pairwise non-interacting, so each phase factors out its corner-triangle product $w'(d_L+1)\,w'(d_R+1)$ times an $R$-independent central belt contraction $A(s)$ (for the symmetric phase $d_L = d_R$) or $B(s)$ (for the two $S_3$-conjugate asymmetric phases). Since the vectors $(\alpha(R,s), \beta(R,s))$ at $R=7$ and $R=8$ are linearly independent (e.g., $(100, 30)$ and $(900, 100)$ for $s \equiv 0 \pmod 3$, determinant $-17{,}000 \neq 0$), exact DP counts at $R=7, 8$ uniquely determine $A(s), B(s)$ in Table~\ref{tab:small-s} for all $R \ge 7$; independent DP at $R=6$ and $R=9$ matches identically.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact central contraction constants $A(s), B(s)$ for $T(R, R+s) = 2\bigl(A(s)\alpha(R,s) + B(s)\beta(R,s)\bigr)$ ($R \ge 7$, and $R=6$), together with the transient $\diff(R, R+s)$ for $s \in \{6,7,8,9,10\}$.}\label{tab:small-s}
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$s$ & $A(s)$ & $B(s)$ & $\diff(R, R+s) = T(R, R+s) - 10\,T(R, R+s-3)$ ($s \ge 6$) \\
+\midrule
+$0$ & $876$ & $51{,}584$ & — \\
+$1$ & $25{,}796$ & $30{,}816$ & — \\
+$2$ & $263{,}920$ & $30{,}928$ & — \\
+$3$ & $9{,}208$ & $530{,}320$ & — \\
+$4$ & $266{,}576$ & $323{,}696$ & — \\
+$5$ & $2{,}664{,}400$ & $326{,}288$ & — \\
+$6$ & $99{,}856$ & $5{,}333{,}248$ & $15{,}552\, w'(R-4)^2 + 60{,}096\, w'(R-5)w'(R-6) > 0$ \\
+$7$ & $2{,}666{,}688$ & $3{,}263{,}648$ & $1{,}856\, w'(R-5)^2 + 53{,}376\, w'(R-4)w'(R-6) > 0$ \\
+$8$ & $(5164^2)$ & $(2\cdot 316\cdot 5164)$ & $45{,}792\, w'(R-6)^2 + 1{,}536\, w'(R-4)w'(R-5) > 0$ \\
+$9$ & $(316^2 \cdot 10)$ & $(2\cdot 5164^2)$ & $2{,}624\, w'(R-5)w'(R-6) > 0$ \\
+$10$ & $(5164^2)$ & $(20\cdot 316\cdot 5164)$ & $32\, w'(R-5)^2 > 0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+For $C \ge R + 11$, $C - 3 \ge R + 8$, so~\eqref{eq:K2-form} immediately gives $T(R,C) = 10\,T(R,C-3)$. For $s \in \{6,7,8,9,10\}$, subtracting $10\,T(R, R+s-3)$ from $T(R, R+s)$ via~\eqref{eq:FAD} and~\eqref{eq:small-s} yields the five positive polynomials in Table~\ref{tab:small-s}. In particular, at $s = 10$, the $(R-6, R-6)$ phase at $C - 3 = R + 7$ couples $\BL_A$ ($[R-6..R+5]$) and $S_3(\BL_A)$ ($[R..R+11]$) across the two shared blocks $[R..R+2], [R+3..R+5]$. Letting $v_A(b_2, b_3)$ be the $2$-block left-end weight entering $(b_2, b_3)$, direct summation gives
+\[
+  v_A(0,1) = 258 =: c, \qquad v_A(0,2) = 516 = 2c, \qquad v_A(0,3) = 776 = 3c + 2.
+\]
+Hence the decoupled $1$-block term is $2E_A = 2\bigl(3v_A(0,1) + 2v_A(0,2) + v_A(0,3)\bigr) = 2(10c + 2) = 5164$, whereas the $2$-block overlap gives $A(7) = 4\bigl(2\,v_A(0,1)v_A(0,3) + v_A(0,2)^2\bigr) = 4(10c^2 + 4c) = 2{,}666{,}688$. Therefore
+\[
+  5164^2 - 10\,A(7) \;=\; 4(10c + 2)^2 - 40(10c^2 + 4c) \;=\; 16,
+\]
+while the $B$-terms cancel ($20\cdot 316\cdot 5164 - 10 \cdot 3{,}263{,}648 = 0$), leaving $\diff(R, R+10) = 2 \cdot 16\, w'(R-5)^2 = 32\, w'(R-5)^2 > 0$.
+\end{proof}
+
+\begin{corollary}[Exact Rational Generating Functions for \texttt{A206203}--\texttt{A206205}]\label{cor:gfs}
+For $R \in \{6, 7, 8\}$ and $n = C - 1 \ge 1$, let $G_R(x) := \sum_{n=1}^{\infty} T(R, n+1)\,x^n \in \QQ[[x]]$. Then $(1 - 10x^3)\,G_R(x) = 4 P_R(x)$ where:
+\begin{align*}
+  P_6(x) &= 7431x + 5644x^2 + 6850x^3 - 56768x^4 - 26706x^5 - 9378x^6 + 2932x^7 \\
+         &\quad + 9256x^8 + 27612x^9 + 38112x^{10} + 50016x^{11} + 40496x^{12} + 12600x^{13} + 656x^{14} + 8x^{15},\\
+  P_7(x) &= 29271x + 16992x^2 + 15200x^3 - 265280x^4 - 110798x^5 - 30824x^6 - 4138x^7 \\
+         &\quad + 4660x^8 + 44120x^9 + 116452x^{10} + 267720x^{11} + 433872x^{12} + 137616x^{13} \\
+         &\quad + 22968x^{14} + 1968x^{15} + 72x^{16},\\
+  P_8(x) &= 117242x + 48202x^2 + 36302x^3 - 1087946x^4 - 303668x^5 - 92858x^6 - 27180x^7 \\
+         &\quad - 31480x^8 + 32420x^9 + 239600x^{10} + 663840x^{11} + 963800x^{12} + 839520x^{13} \\
+         &\quad + 446720x^{14} + 141432x^{15} + 19680x^{16} + 800x^{17}.
+\end{align*}
+Notice that the leading coefficients $4\cdot 8 = 32$, $4\cdot 72 = 288$, and $4\cdot 800 = 3200$ are precisely $\diff(R, R+10)$ for $R = 6, 7, 8$.
+\end{corollary}
+
+\section{Obstructions for \texorpdfstring{$R \le 5$}{R <= 5}}\label{sec:smallR}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small-R}]
+For $R = 1$, there are no $2\times 3$ or $3\times 2$ subblocks, so $T(1,C) = 4^C$.
+
+For $R = 2$, starting from the constant $2\times 2$ strip $(00, 00)$, exhaustive enumeration modulo $S_1$ yields $25$ valid $3$-column extensions returning to a cyclic shift of $(00, 00)$. Iterating $k$ times yields $T(2, 3k+2) \ge 4 \cdot 25^k$.
+
+For $R = 3$, starting from the $\AD(0 \to 1)$ strip $(000, 001)$, exhaustive DP modulo $S_1$ yields $16{,}902 > 10^4$ self-returns in $12$ columns, giving $T(3, 12k+2) \ge 4 \cdot 16{,}902^k$.
+
+For $R = 4$ and $R = 5$, no $6 \times 6$ subblock fits vertically inside $[0..R-1]\times[0..C-1]$, so $L_1$ rigidity fails and $\AD \leftrightarrow \MD$ transitions occur. In particular, at $R = 5$, the $5 \times 7$ array
+\[
+  \begin{pmatrix}
+    0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 1 & 1 & 3 & 3 & 0 \\
+    0 & 1 & 1 & 1 & 3 & 3 & 3 \\
+    1 & 1 & 1 & 2 & 2 & 3 & 3 \\
+    1 & 1 & 2 & 2 & 2 & 2 & 3
+  \end{pmatrix}
+\]
+is valid ($\Good_{5,7}$) and transitions from $\AD(0 \to 1)$ in columns $0..1$ to $\MD$ in columns $5..6$. Modulo $S_1$, restricting the column-pair transfer automaton to the three $\AD$-states $\{d=1,2,3\}$ (corresponding to $\AD(0 \to d)$) gives the $3$-step pure-$\AD$ transition matrix $A_3 = \bigl(\begin{smallmatrix} 3 & 4 & 3 \\ 3 & 4 & 3 \\ 3 & 4 & 3 \end{smallmatrix}\bigr)$ with row sums $10$, so $A_{12} = (A_3)^4$ has rows $(3000, 4000, 3000)$ and $A_{18} = (A_3)^6$ has rows $(300{,}000, 400{,}000, 300{,}000)$. Exhaustive DP from $\AD(0\to 1)$ finds $3{,}008$ self-returns in $12$ steps for $R=4$ (a surplus of $+8$ from non-$\AD$ loops) and $300{,}001$ self-returns in $18$ steps for $R=5$ (a surplus of $+1$). Hence the full $12$-step (resp.\ $18$-step) transition matrix on $\{1,2,3\}$ dominates
+\[
+  B_4 \;:=\; A_{12} + 8 E_{1,1}, \qquad B_5 \;:=\; A_{18} + E_{1,1},
+\]
+whose squares satisfy $B_4^2 \mathbf{1} = (100{,}104{,}064,\; 100{,}024{,}000,\; 100{,}024{,}000)^T \ge (10^8 + 24{,}000)\mathbf{1}$ and $B_5^2 \mathbf{1} = (10^{12} + 1{,}300{,}001,\; 10^{12} + 300{,}000,\; 10^{12} + 300{,}000)^T \ge (10^{12} + 300{,}000)\mathbf{1}$. Multiplying $N$ copies of $B_4^2$ (resp.\ $B_5^2$) yields $T(4, 24N+2) \ge 4(10^8 + 24{,}000)^N$ and $T(5, 36N+2) \ge 4(10^{12} + 300{,}000)^N$.
+
+Finally, exact column-transfer DP for $R = 5$ up to $C = 35$ yields $T(5, C) = 10\,T(5, C-3) + T(5, C-9)$ identically for $20 \le C \le 35$ (with $T(5, 19) - 10\,T(5, 16) - T(5, 10) = -72$), matching the empirical \texttt{A206202} recurrence $a(n) = 10\,a(n-3) + a(n-9)$ ($n > 18$).
+\end{proof}
+
+\section{Exact Numerical Table and Reproducibility}\label{sec:repro}
+
+Table~\ref{tab:values} records exact values of $T(R, C)$ for $R \in \{2,\dots,8\}$ and $C \in \{2,\dots,19\}$, illustrating the cross-row equalities of Corollary~\ref{cor:cross-row} and the sharp transition from $\diff > 0$ at $C = R+10$ to $\diff = 0$ at $C = R+11$. All proofs, closed forms, generating functions, transients, matrix-squaring bounds, and $R \le 5$ checks are independently verified by the standalone script \nolinkurl{verify_all_checks.py}. The complete proof is formalized in Lean~4.33.1 + Mathlib in \nolinkurl{oeis-a206206.lean} ($17{,}915$ lines, $995{,}225$ bytes, namespace \texttt{OMA.S\_oeis\_a206206}; Table~\ref{tab:lean-map}), compiled cleanly with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{bv\_decide}, relying strictly on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Selected mathematical results and corresponding verified Lean~4.33.1 declarations in \nolinkurl{oeis-a206206.lean} (namespace \texttt{OMA.S\_oeis\_a206206}).}\label{tab:lean-map}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Mathematical result & Lean declaration(s) \\
+\midrule
+Array predicate $\Good$ and count $T(R,C) = T(C,R)$ & \texttt{Good}, \texttt{T}, \texttt{T\_symm} \\
+Interior diamond rigidity \& period-$3$ block sizes & \texttt{diamond\_diag}, \texttt{fDiag\_step3}, \texttt{TSet\_card} \\
+Belt/triangle decomposition ($R \ge 7$) & \texttt{T\_eq\_two\_F\_AD}, \texttt{T\_ge7\_ge\_R8}, \texttt{T\_ge7\_le7} \\
+Exact width-$6$ bridge & \texttt{T\_R6\_C6}--\texttt{T\_R6\_C14}, \texttt{T\_R6\_ge14\_mul10} \\
+Theorem~\ref{thm:closed-form}: $R \ge 6, C \ge R+8$ closed form & \texttt{closed\_form\_ge6\_mul10}, \texttt{closed\_form\_ge6} \\
+Theorem~\ref{thm:threshold}(1) \& Cor.~\ref{cor:cross-row}: $C \ge R+11$ & \texttt{recurrence\_ge6}, \texttt{cross\_row\_equalities} \\
+Theorem~\ref{thm:threshold}(2): $32\,w'(R-5)^2$ \& $s \in [6..10]$ & \texttt{sharpness\_diff10\_ge6}, \texttt{diff\_pos\_6\_to\_10\_ge6} \\
+Symmetric column corollaries ($C < R$) & \texttt{closed\_form\_col\_ge6\_mul10}, \texttt{recurrence\_col\_ge6} \\
+Theorem~\ref{thm:small-R}: $1 \le R \le 5$ obstructions & \texttt{ObstructionLe5.chk2}--\texttt{chk5}, \texttt{recurrence\_fails\_le5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Selected exact values $T(R, C)$ for $R = 2..8$, $C = 2..19$ (with $T(R, C) = T(C, R)$). For $R \ge 6$, bold entries mark the final transient $C = R+10$ ($\diff = 32, 288, 3200$), after which $T(R, C) = 10\,T(R, C-3)$ holds unconditionally.}\label{tab:values}
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+$C \setminus R$ & \shortstack{$2$\\\texttt{A206199}} & \shortstack{$3$\\\texttt{A206200}} & \shortstack{$4$\\\texttt{A206201}} & \shortstack{$5$\\\texttt{A206202}} & \shortstack{$6$\\\texttt{A206203}} & \shortstack{$7$\\\texttt{A206204}} & \shortstack{$8$\\\texttt{A206205}} \\
+\midrule
+$2$  & $256$ & $480$ & $1{,}768$ & $7{,}388$ & $29{,}724$ & $117{,}084$ & $468{,}968$ \\
+$3$  & $480$ & $1{,}060$ & $3{,}008$ & $9{,}464$ & $22{,}576$ & $67{,}968$ & $192{,}808$ \\
+$4$  & $1{,}768$ & $3{,}008$ & $5{,}136$ & $11{,}832$ & $27{,}400$ & $60{,}800$ & $145{,}208$ \\
+$5$  & $7{,}388$ & $9{,}464$ & $11{,}832$ & $32{,}920$ & $70{,}168$ & $109{,}720$ & $337{,}896$ \\
+$6$  & $29{,}724$ & $22{,}576$ & $27{,}400$ & $70{,}168$ & $118{,}936$ & $236{,}488$ & $713{,}408$ \\
+$7$  & $117{,}084$ & $67{,}968$ & $60{,}800$ & $109{,}720$ & $236{,}488$ & $484{,}704$ & $1{,}080{,}648$ \\
+$8$  & $468{,}968$ & $192{,}808$ & $145{,}208$ & $337{,}896$ & $713{,}408$ & $1{,}080{,}648$ & $3{,}270{,}240$ \\
+$14$ & $1{,}908{,}251{,}600$ & $85{,}274{,}000$ & $22{,}287{,}416$ & $34{,}215{,}016$ & $72{,}915{,}680$ & $113{,}273{,}344$ & $339{,}966{,}080$ \\
+$15$ & $7{,}623{,}408{,}272$ & $237{,}162{,}184$ & $52{,}569{,}856$ & $73{,}207{,}664$ & $124{,}641{,}664$ & $249{,}152{,}672$ & $729{,}156{,}480$ \\
+$16$ & $30{,}453{,}658{,}424$ & $670{,}298{,}216$ & $120{,}132{,}224$ & $114{,}003{,}240$ & $\mathbf{249{,}152{,}672}$ & $519{,}714{,}752$ & $1{,}132{,}733{,}728$ \\
+$17$ & $121{,}651{,}754{,}668$ & $1{,}827{,}175{,}160$ & $276{,}283{,}624$ & $342{,}487{,}240$ & $729{,}156{,}800$ & $\mathbf{1{,}132{,}733{,}728}$ & $3{,}399{,}739{,}520$ \\
+$18$ & $485{,}967{,}430{,}220$ & $5{,}121{,}768{,}064$ & $648{,}644{,}008$ & $732{,}805{,}056$ & $1{,}246{,}416{,}640$ & $2{,}491{,}526{,}720$ & $\mathbf{7{,}291{,}568{,}000}$ \\
+$19$ & — & — & — & $1{,}141{,}169{,}536$ & $2{,}491{,}526{,}720$ & $5{,}197{,}147{,}520$ & $11{,}327{,}337{,}280$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{loader2026}
+D.~Loader, J.~Oppenheim, and T.~J. Osborne,
+\emph{How to train your slop cannon: A short guide to using large language models for research in the natural sciences},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.22670687}.
+
+\bibitem{mcbee2026a206198}
+J.~McBee,
+\emph{Proof of Colin Barker's Conjecture for OEIS A206198},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.24938332};
+Lean~4.33.1 receipt~\texttt{\#55739}, \url{https://lefttosolve.com/r/55739}.
+
+\bibitem{oeisA206206}
+OEIS Foundation Inc.,
+\emph{Sequences A206198--A206206 (originally contributed by R.~H.~Hardin, Feb 2012)},
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A206206}.
+
+\end{thebibliography}
+}
+
+\end{document}

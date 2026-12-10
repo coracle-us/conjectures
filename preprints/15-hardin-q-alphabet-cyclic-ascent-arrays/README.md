@@ -2,6 +2,7 @@
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **License:** CC BY 4.0  
+**Zenodo DOI:** [`10.5281/zenodo.25064438`](https://doi.org/10.5281/zenodo.25064438) (Concept DOI: [`10.5281/zenodo.25064437`](https://doi.org/10.5281/zenodo.25064437)) · **Hexagon Math:** [`2612.01105`](https://hexagonmath.org/abs/2612.01105) *(submitted)*
 
 Complete universal-$q$ boundary theory, exact polynomial-in-$q$ belt enumerations, phase diagram of $q$-dependent interior rigidity ($q \in \{2, 3, 4, 5, 6, 10\}$), complete resolution of [OEIS A207050](https://oeis.org/A207050) (`A207042`–`A207050`, $q=3$), standalone Python verification suite, OEIS drafts, and Lean 4.33.1 + Mathlib formalization (extending Preprint 11 for $q = 4$, [OEIS A206206](https://oeis.org/A206206)).
 

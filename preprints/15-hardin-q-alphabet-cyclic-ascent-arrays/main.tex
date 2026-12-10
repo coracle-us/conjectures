@@ -1,0 +1,423 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Universal q-Alphabet Generalization of Hardin's Cyclic-Ascent Arrays and Resolution of OEIS A207042--A207050},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\ups}{ups}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\AD}{AD}
+\DeclareMathOperator{\MD}{MD}
+\DeclareMathOperator{\Good}{Good}
+\DeclareMathOperator{\Belt}{Belt}
+\DeclareMathOperator{\TR}{TR}
+\DeclareMathOperator{\BL}{BL}
+\DeclareMathOperator{\TL}{TL}
+\DeclareMathOperator{\BR}{BR}
+\DeclareMathOperator{\diff}{diff}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\Fin}{\mathrm{Fin}}
+
+\begin{document}
+
+\title[Universal $q$-Alphabet Hardin Arrays and OEIS A207050]%
+  {Universal $q$-Alphabet Generalization of Hardin's $2\times 3 / 3\times 2$ Cyclic-Ascent Arrays and Complete Resolution of OEIS A207042--A207050}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{05A15, 05B15, 05A05, 68V20}
+\keywords{OEIS A207050, A207046, A207049, A206206, bounded-increase arrays, polynomial enumeration, interior rigidity, Lean 4}
+
+\begin{abstract}
+For an alphabet size $q \ge 2$ and dimensions $R, C \ge 1$, let $T_q(R, C)$ count $R \times C$ arrays over $\{0, 1, \dots, q-1\}$ in which every contiguous $2\times 3$ and $3\times 2$ subblock has exactly one strictly increasing edge along its clockwise boundary $6$-cycle. Extending our complete resolution of the $q = 4$ family (\texttt{A206198}--\texttt{A206206}), we establish the universal-$q$ boundary theory and uncover a genuinely $q$-dependent phase diagram for interior rigidity. First, via finite order-type ($q_{\max}$) reduction, the cyclic-shift and mirror symmetries $S_1$--$S_4$, middle-strip $3\times 6$ forcing, row-$0$ forcing patches, and the $6\times 6$ $T$-band corner recurrence all hold unconditionally for \emph{every} $q \ge 2$, proving the universal corner-triangle count $|T_q(d, b)| = w_q'(d+1)$ with growth factor $\Lambda(q) = \binom{q+1}{3} = q(q^2-1)/6$ ($1, 4, 10, 20, 35$ for $q = 2..6$), and yielding exact polynomials in $q$ for the pure-$\AD$ belt weights $E_B(q)$ (degree~$9$), $\Belt_B(q)$ (degree~$10$), $E_A(q)$ (degree~$13$), $\Belt_A(q)$ (degree~$15$), and $C_{\mathrm{diff10}}^{\mathrm{pure}}(q)$ (degree~$27$, vanishing at $q=2,3$).
+
+Second, we refute universal $6\times 6$ interior rigidity, universal critical width $R_{\min}(q) = 6$, and universal threshold $C_{\min}(R, q) = R + 11$: local $6\times 6$, $7\times 7$, $5\times 7$, and $6\times 8$ outward patches fail at $q = 5$; $6\times 8$ center rigidity fails at $q = 6$; $7\times 8$ fails at $q = 7$; $8\times 8$ fails at $q = 8$; $R = 6$ admits a $6\times 6$ $\AD \to \MD$ bridge at $q = 6$; and $R = 7$ admits a $7\times 10$ $\AD \to \MD$ bridge at $q = 10$. Resolving $q \in \{2, 3, 5, 6\}$ completely, we show $R_{\min}(2) = 4$ ($T_2 = 48$ for $R, C \ge 4$ except $T_2(4,4) = 46$), prove the entire $q = 3$ OEIS family \texttt{A207042}--\texttt{A207050} ($R_{\min}(3) = 5$, sharp threshold $C \ge R + 9$ [$n > k + 8$], symmetric $3\times 3$ $K_2(3)$, exact final transient $6\,w_3'(R-3)^2$, and rational generating functions for \texttt{A207046}--\texttt{A207049}), determine the widened-overhang constants $E_{B,1}(5) = 12{,}884$ and $E_A^{\mathrm{eff}}(5) = 22{,}748$ ($R = 7, 8$, $C \ge R + 13$) for $q = 5$, and prove stabilization of $T_6(7, C) = 35\,T_6(7, C-3)$ for $C \ge 22$ with $\diff_6(7, 21) = 12$ alongside super-$35^{C/3}$ growth at $q = 6, R = 6$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For integers $q \ge 2$ and $R, C \ge 1$, let $G_{q; R, C} := (\Fin(R) \to \Fin(C) \to \Fin(q))$ be the set of $R \times C$ grids with entries in $\{0, 1, \dots, q-1\}$. For a $6$-tuple $c = (c_0, c_1, c_2, c_3, c_4, c_5) \in \Fin(q)^6$, define the cyclic ascent count
+\begin{equation}\label{eq:ups}
+  \ups(c) \;:=\; \sum_{t=0}^{5} [c_t < c_{(t+1) \bmod 6}],
+\end{equation}
+where $[P] \in \{0, 1\}$ is the Iverson indicator. Writing
+\begin{align*}
+  \cyc_{2\times 3}(v; i, j) &\;:=\; \bigl(v(i,j),\, v(i,j+1),\, v(i,j+2),\, v(i+1,j+2),\, v(i+1,j+1),\, v(i+1,j)\bigr),\\
+  \cyc_{3\times 2}(v; i, j) &\;:=\; \bigl(v(i,j),\, v(i,j+1),\, v(i+1,j+1),\, v(i+2,j+1),\, v(i+2,j),\, v(i+1,j)\bigr),
+\end{align*}
+call $v \in G_{q; R, C}$ \emph{good}, denoted $\Good_{q; R, C}(v)$, if $\ups(\cyc_{2\times 3}(v; i, j)) = 1$ for all $0 \le i \le R-2, 0 \le j \le C-3$ and $\ups(\cyc_{3\times 2}(v; i, j)) = 1$ for all $0 \le i \le R-3, 0 \le j \le C-2$. Set
+\begin{align}\label{eq:T-def}
+  T_q(R, C) &\;:=\; \bigl|\{ v \in G_{q; R, C} \mid \Good_{q; R, C}(v) \}\bigr|,\\
+  \Lambda(q) &\;:=\; \sum_{d=1}^{q-1} d(q - d) \;=\; \frac{q(q^2 - 1)}{6} \;=\; \binom{q+1}{3},\notag
+\end{align}
+and $\diff_q(R, C) := T_q(R, C) - \Lambda(q)\, T_q(R, C - 3)$ for $C \ge 4$. Define the universal shifted corner-triangle sequence $w_q' : \NN \to \NN$ by
+\begin{equation}\label{eq:wq-def}
+  w_q'(0) = 1, \qquad w_q'(1) = 1, \qquad w_q'(2) = q - 1, \qquad w_q'(d) = \Lambda(q)\, w_q'(d - 3) \quad (d \ge 3).
+\end{equation}
+
+In R.~H.~Hardin's OEIS arrays~\cite{oeisA206206, oeisA207050} (with column $k = R - 1$ and row $n = C - 1$, symmetric via $T_q(R, C) = T_q(C, R)$), the case $q = 4$ corresponds to \texttt{A206198}--\texttt{A206206} (resolved completely in~\cite{mcbee2026a206206}), while $q = 3$ corresponds to \texttt{A207042}--\texttt{A207050} (including fixed-width columns \texttt{A207046} for $R = 5$, \texttt{A207047} for $R = 6$, \texttt{A207048} for $R = 7$, and \texttt{A207049} for $R = 8$). A natural question raised by the $q = 4$ proof is whether $6\times 6$ interior diagonal rigidity, critical width $R_{\min}(q) = 6$, and stabilization offset $C_{\min}(R, q) = R + 11$ hold uniformly for all $q \ge 3$, yielding pure-$\AD$ polynomial-in-$q$ closed forms across all $q$.
+
+We show that the boundary theory is indeed universal in $q$, while interior rigidity is genuinely $q$-dependent, governed by the phase diagram in Table~\ref{tab:summary}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Critical width $R_{\min}(q)$, sharp threshold $C_{\min}(R, q)$, final transient, and rigidity status across $q \in \{2, 3, 4, 5, 6, 10\}$.}\label{tab:summary}
+\begin{tabular}{@{}c c c l l l l@{}}
+\toprule
+$q$ & $\Lambda(q)$ & $R_{\min}(q)$ & Sharp $C_{\min}(R, q)$ & Final transient & Interior rigidity & OEIS \\
+\midrule
+$2$ & $1$ & $4$ & $C \ge 5$ ($R=4$); $\ge 4$ ($R \ge 5$) & $\diff_2(4, 7) = 2$ & Full $6\times 6$ $L_1$--$L_5$ & — \\
+$3$ & $4$ & $5$ & $C \ge R + 9$ ($R \ge 5$) & $6\, w_3'(R-3)^2$ & Full $6\times 6$ $L_1$--$L_5$ & \texttt{A207042}--\texttt{A207050} \\
+$4$ & $10$ & $6$ & $C \ge R + 11$ ($R \ge 6$) & $32\, w_4'(R-5)^2$ & Full $6\times 6$ $L_1$--$L_5$ & \texttt{A206198}--\texttt{A206206} \\
+$5$ & $20$ & $6$ & $C \ge R + 13$ ($R = 6..8$) & $40\, w_5'(R-4)^2$ & Shifted $6\times 8$ $[2..R-4]\times[3..C-5]$ & — \\
+$6$ & $35$ & $\ge 7$ & $C \ge 22$ ($R = 7$) & $\diff_6(7, 21) = 12$ & $R=6$ fails; shifted $7\times 8$ ($R \ge 7$) & — \\
+$10$ & $165$ & $\ge 8$ & — & — & $R=7$ fails ($7\times 10$ bridge) & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Universal-in-$q$ Boundary Theory]\label{thm:universal-q}
+For every $q \ge 2$:
+\begin{enumerate}
+  \item The symmetries $S_1$--$S_4$ preserve $\Good_{q; R, C}$; in particular $T_q(R, C) = T_q(C, R)$.
+  \item The $3\times 6$ middle-strip forcing lemma (\texttt{R2}), the $4\times 6$ row-$0$ forcing patches (\texttt{B\_row0}, \texttt{A\_row0}), and the $6\times 6$ $T$-band corner-forcing lemma hold unconditionally for all $q \ge 2$. Consequently, the corner-triangle count satisfies $|T_q(d, b)| = w_q'(d+1)$ for all $d \ge 0$ and $b \in \Fin(q)$, and the pure-$\AD$ middle-strip transfer matrix $M_q$ satisfies $M_q \mathbf{1} = \Lambda(q)\,\mathbf{1}$.
+  \item On the $q = 4$ belt masks $\TR_B$ ($5\times 5$, $8$ free cells) and $\TR_A$ ($7\times 6$, $10$ free cells), the pure-$\AD$ belt weights $E_B(q)$, $\Belt_B(q)$, $E_A(q)$, $\Belt_A(q)$, $A_q^{\mathrm{pure}}(3)$, $B_q^{\mathrm{pure}}(6)$, $A_q^{\mathrm{pure}}(7)$, and $C_{\mathrm{diff10}}^{\mathrm{pure}}(q) = 2\bigl(q\, E_A(q)^2 - \Lambda(q)\, A_q^{\mathrm{pure}}(7)\bigr)$ are exact polynomials in $q$ of degrees $9, 10, 13, 15, 16, 24, 24, 27$, respectively, with $C_{\mathrm{diff10}}^{\mathrm{pure}}(2) = C_{\mathrm{diff10}}^{\mathrm{pure}}(3) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Breakdown of Universal Rigidity]\label{thm:breakdown}
+Local patch rigidity and critical width depend strictly on $q$:
+\begin{enumerate}
+  \item The $6\times 6$ $L_1$ center patch, $7\times 7$ center, $5\times 7$ $L_5$ outward patch, $6\times 7$ $L_{6\times 7}$, and $6\times 8$ $L_{6\times 8}$ outward patch all hold for $q \le 4$ and \textbf{fail} at $q = 5$. Moreover, $6\times 8$ center rigidity holds for $q \le 5$ and fails at $q = 6$; $7\times 8$ center rigidity holds for $q \le 6$ and fails at $q = 7$; $8\times 8$ center rigidity holds for $q \le 7$ and fails at $q = 8$.
+  \item On strips, explicit $\AD \to \MD$ bridges exist at $(q, R) = (2, 3)$, $(3, 4)$, $(4, 5)$, $(5, 5)$, $(6, 6)$ ($6\times 6$ bridge), and $(10, 7)$ ($7\times 10$ bridge using all $10$ alphabet symbols). Consequently $R_{\min}(6) \ge 7$ and $R_{\min}(10) \ge 8$.
+\end{enumerate}
+Conversely, the adjacent-transition impossibility patches \texttt{L2\_with\_MD23} ($6\times 7$), $L_2'$ ($6\times 8$), and $L_{2b}$ ($7\times 7$) hold unconditionally for \textbf{all} $q \ge 2$ via finite order-type reduction.
+\end{theorem}
+
+\begin{theorem}[Complete Resolution of $q = 3$: OEIS \texttt{A207042}--\texttt{A207050}]\label{thm:q3}
+For $q = 3$ ($\Lambda(3) = 4$):
+\begin{enumerate}
+  \item $R_{\min}(3) = 5$, and for every $R \ge 6, C \ge R + 6$ (as well as $R = 5, C \ge 14$),
+  \begin{equation}\label{eq:K2-3}
+    T_3(R, C) \;=\; 4^{\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7}\, K_2(3)[R \bmod 3,\, C \bmod 3],
+  \end{equation}
+  where
+  \[
+    K_2(3) \;=\; \begin{pmatrix}
+      327{,}744 & 500{,}832 & 895{,}104 \\
+      500{,}832 & 785{,}280 & 1{,}264{,}512 \\
+      895{,}104 & 1{,}264{,}512 & 2{,}362{,}368
+    \end{pmatrix}.
+  \]
+  For $R \ge 6$ and $0 \le s = C - R \le 7$, $T_3(R, R+s) = 2\bigl(A_3(s)\alpha_3(R,s) + B_3(s)\beta_3(R,s)\bigr)$.
+  \item $T_3(R, C) = 4\, T_3(R, C - 3)$ holds unconditionally for all $R \ge 5$ and $C \ge R + 9$ ($n > k + 8$ in \texttt{A207050}), proving Hardin's empirical recurrences for \texttt{A207046} ($R=5, n > 12$) and \texttt{A207049} ($R=8, n > 15$) as well as explicit rational generating functions for $R \in \{5, 6, 7, 8\}$. The threshold is sharp: $\diff_3(R, R+8) = 6\, w_3'(R-3)^2 > 0$ for all $R \ge 5$ ($24, 96, 96, 384$ for $R = 5..8$).
+  \item For $R \in \{1, 2, 3, 4\}$, $\liminf_{C \to \infty} T_3(R, C)/4^{C/3} = \infty$, with exact recurrences for $R = 2, 3$ and $T_3(4, C) = 4\,T_3(4, C-3) + T_3(4, C-4)$ for all $C \ge 13$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Results for $q = 2, 5, 6$]\label{thm:q256}
+\begin{enumerate}
+  \item \textbf{($q = 2$, $\Lambda = 1$):} $R_{\min}(2) = 4$, with $T_2(R, C) = 48$ identically for all $R, C \ge 4$ except $T_2(4, 4) = 46$, while $R = 1, 2, 3$ obey exact super-unit recurrences.
+  \item \textbf{($q = 5$, $\Lambda = 20$):} Shifted $6\times 8$ interior rigidity holds on $[2..R-4]\times[3..C-5]$ ($R \ge 6, C \ge 9$). For $R \in \{6, 7, 8\}$, $T_5(R, C) = 20\,T_5(R, C-3)$ holds for all $C \ge R + 13$ with $\diff_5(R, R+12) = 40\, w_5'(R-4)^2$ ($640, 16{,}000, 16{,}000$). At $R = 7, 8$, $K_2(5)$ symmetry holds using the widened-overhang constants $E_{B,1}(5) = 20\cdot 644 + 4 = 12{,}884$ and $E_A^{\mathrm{eff}}(5) = 22{,}747 + 1 = 22{,}748$, while $R = 6$ carries an additional persistent non-$(\AD \vee \MD)$ boundary surplus ($T_5(6, 19) - T_5(7, 18) = 655{,}142{,}400$).
+  \item \textbf{($q = 6$, $\Lambda = 35$):} $R = 6$ fails rigidity via a $6\times 6$ $\AD \to \MD$ bridge and clean self-return surpluses ($+4$ at $k=24$, $+446$ at $k=27$), yielding $T_6(6, C)/35^{C/3} \to \infty$. Shifted $7\times 8$ rigidity holds on $[3..R-4]\times[3..C-5]$ ($R \ge 7, C \ge 9$), and at $R = 7$, $T_6(7, C) = 35\,T_6(7, C-3)$ holds for all $C \ge 22 = R + 15$ with $\diff_6(7, 21) = 12$.
+\end{enumerate}
+\end{theorem}
+
+\section{Universal-in-\texorpdfstring{$q$}{q} Symmetries, Order-Type Reduction, and Boundary Theory}\label{sec:universal}
+
+For a $2\times 2$ cell $(i, j)$ ($0 \le i \le R-2, 0 \le j \le C-2$), define $\AD_v(i, j) :\iff v(i+1, j) = v(i, j+1)$ and $\MD_v(i, j) :\iff v(i+1, j+1) = v(i, j)$.
+
+\begin{lemma}[Universal Symmetries $S_1$--$S_4$]\label{lem:symmetries}
+For every $q \ge 2$ and $R, C \ge 1$, the maps $(S_1 v)(i, j) := (v(i,j)+1) \bmod q$, $(S_2 v)(i,j) := q - 1 - v(i, C-1-j)$, $(S_3 v)(i,j) := v(R-1-i, C-1-j)$, and $(S_4 v)(i,j) := q - 1 - v(j, i)$ preserve $\Good_{q; R, C}$. In particular, $T_q(R, C) = T_q(C, R)$.
+\end{lemma}
+
+\begin{proof}
+For $S_1$, let $x' := (x+1)\bmod q$ and $y' := (y+1)\bmod q$ on $\Fin(q)$. A direct check on $\{x = q-1\}$ and $\{x < q-1\}$ gives the $\ZZ$-identity
+\[
+  [x' < y'] - [x < y] \;=\; [x = q - 1] - [y = q - 1],
+\]
+which telescopes to $0$ around every $6$-cycle $(c_0, \dots, c_5)$. For $S_2$ and $S_4$, spatial reflection or transposition reverses $6$-cycle orientation, and $x \mapsto q - 1 - x$ reverses $<$, so every clockwise up-step maps to a clockwise up-step; $S_3$ rotates each $6$-cycle by $3$.
+\end{proof}
+
+\begin{proposition}[Finite Order-Type / $q_{\max}$ Reduction]\label{prop:ordertype}
+Let $\mathcal{P}$ be a finite $R \times C$ patch condition expressed solely in terms of $\Good_{q; R, C}$, cell equalities/inequalities, and cyclic-arc membership $x \in (a, b] \bmod q$. Every valid witness over any alphabet $q \ge 2$ uses at most $m \le RC$ distinct values; compressing those distinct values by their unique order-preserving bijection onto $\{0, \dots, m-1\}$ preserves $\ups(c) = 1$, $\AD$, $\MD$, and cyclic arcs $(a, b]$. Consequently:
+\begin{enumerate}
+  \item Exhaustive checks up to $q_{\max} = RC$ (or total-preorder backtracking across all canonical ordered partitions of the patch cells) decide $\mathcal{P}$ unconditionally for \textbf{all} $q \ge 2$.
+  \item Combining $S_1$ with order-type compression: on the $3\times 6$ middle strip (\texttt{R2}) with rows $1$--$2$ fixed to $(b_0, b_1, b_2)$ ($b_0 \ne b_1 \ne b_2$), shifting $b_0 \mapsto 0$ via $S_1$ leaves at most $3 + 6 = 9$ distinct values, so verifying $q = 2..9$ covers all $q \ge 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal-q}]
+Part~(1) is Lemma~\ref{lem:symmetries}. For Part~(2), exhaustive evaluation on $3\times 6$ for $q = 2..9$ yields $(2, 28, 160, 600, 1750, 4312, 9408, 18720)$ valid completions with $b_0 = 0$, every single one satisfying $g(0, 2) = g(0, 3) = b_1$, $g(0, 4) \in (b_2, b_1]$, and $g(0, 1) \in (b_1, b_0]$ (\texttt{bad\_force = 0}, \texttt{bad\_arc = 0}). Total-preorder search over all $8$ order types of $(b_0, b_1, b_2)$ finds $1{,}624$ preorder solutions with $0$ failures; similarly \texttt{B\_row0} ($19{,}876$ preorder solutions) and \texttt{A\_row0} ($15{,}574$ preorder solutions) force row $0$ identically to the $q = 4$ case for all $q \ge 2$.
+
+For the corner triangle $T_q(d, b)$ ($\Delta_d = \{(i,j) \in \NN^2 : i+j < d\}$ bordered by $b$ on $d \le i+j \le d+2$ and $(b+1)\bmod q$ on $i+j \ge d+3$), $S_1$ gives $|T_q(d, b)| = |T_q(d, 0)|$. Base cases are $|T_q(0, 0)| = 1 = w_q'(1)$ and $|T_q(1, 0)| = q - 1 = w_q'(2)$. Total-preorder search on the $6\times 6$ $T$-band patch ($i+j \in \{5..7\}$ fixed to $b$, $i+j \ge 8$ fixed to $b_{\mathrm{next}} \ne b$) across both orientations ($b < b_{\mathrm{next}}$ and $b > b_{\mathrm{next}}$) finishes with $0$ violations ($1{,}600{,}331$ order-type nodes each), forcing every cell in $d-3 \le i+j \le d-1$ except $(0, d-1)$ and $(d-1, 0)$ to a single $c \ne b$ for all $d \ge 3$. The corner constraints reduce to $(0, d-1) \in (b, c]$ and $(d-1, 0) \in [c, b)$, decoupling $\Delta_{d-3}$ bijectively onto $\bigsqcup_{(c, x, y)} T_q(d-3, c)$. Summing over $d' = (c - b)\bmod q \in \{1..q-1\}$ gives $\sum_{d'=1}^{q-1} d'(q - d') = \Lambda(q)$, proving $|T_q(d, b)| = w_q'(d+1)$ for all $d \ge 0, q \ge 2$. Finally, along any middle strip governed by \texttt{R2}, a transition $u \to v$ ($u \ne v$) contributes $(u-v)\bmod q$ top-kink choices and $(v-u)\bmod q$ bottom-kink choices, so $(M_q)_{u,v} := [u \ne v]((u-v)\bmod q)((v-u)\bmod q)$ satisfies $\sum_v (M_q)_{u,v} = \Lambda(q)$.
+
+For Part~(3), normalizing the outgoing block $b_3 = 0$ via $S_1$ and representing each canonical total preorder on $m$ distinct ranks by positive cyclic gaps $g_0 + \dots + g_{m-1} = q$ ($g_i \ge 1$) expresses every kink product $(a, b] \bmod q$ as a sum of gap lengths, hence every leaf contributes a fixed linear combination of binomials $\binom{q + a}{m + b}$. Summing over all valid total preorders on $\TR_B$ ($5\times 5$, $8$ cells) and $\TR_A$ ($7\times 6$, $10$ cells) yields the exact polynomials in Section~\ref{sec:polys}.
+\end{proof}
+
+\section{Exact Pure-\texorpdfstring{$\AD$}{AD} Polynomials in \texorpdfstring{$q$}{q}}\label{sec:polys}
+
+For $q = 2..7$, direct enumeration of the $q = 4$ masks $\TR_B$ and $\TR_A$ yields
+\begin{align*}
+  E_B(2..7) &= (2,\; 26,\; 158,\; 644,\; 2045,\; 5474), \\
+  \Belt_B(2..7) &= (8,\; 114,\; 876,\; 4460,\; 17220,\; 54726), \\
+  E_A(2..7) &= (2,\; 148,\; 2582,\; 22747,\; 133021,\; 590247), \\
+  \Belt_A(2..7) &= (8,\; 1008,\; 25792,\; 308760,\; 2337102,\; 12971490), \\
+  A_q^{\mathrm{pure}}(3)_{q=2..7} &= (8,\; 480,\; 9208,\; 93360,\; 629736,\; 3203424), \\
+  A_q^{\mathrm{pure}}(7)_{q=2..7} &= (8,\; 16428,\; 2666688,\; 129356320,\; 3033351114,\; 43548811992), \\
+  B_q^{\mathrm{pure}}(6)_{q=2..7} &= (16,\; 32856,\; 5333248,\; 258703320,\; 6066434688,\; 87093188700).
+\end{align*}
+Total-preorder gap-binomial decomposition (verified symbolically across $q = 2..16$) yields the exact closed-form polynomials:
+\begin{align}
+  E_B(q) &= \frac{1}{9!}\bigl(q^9 + 27 q^8 + 294 q^7 + 14742 q^6 - 13335 q^5 + 16443 q^4 - 64 q^3 - 31212 q^2 + 13104 q\bigr), \label{eq:EB-poly}\\
+  \Belt_B(q) &= \frac{1}{181440}\bigl(q^{10} + 27 q^9 + 294 q^8 + 9702 q^7 - 13335 q^6 + 26523 q^5 - 64 q^4 \notag\\
+  &\qquad\qquad\qquad - 36252 q^3 + 194544 q^2 - 181440 q\bigr), \label{eq:BeltB-poly}\\
+  E_A(q) &= \frac{1}{13!}\bigl(q^{13} + 52 q^{12} + 1001 q^{11} + 7422272 q^{10} + 44721963 q^9 - 20384364 q^8 \notag\\
+  &\qquad\qquad - 138901477 q^7 + 7206056 q^6 + 143118976 q^5 + 20589712 q^4 \notag\\
+  &\qquad\qquad - 43618224 q^3 - 14833728 q^2 - 5322240 q\bigr). \label{eq:EA-poly}
+\end{align}
+Similarly $\Belt_A(q)$ has degree $15$ (denominator $7 \cdot 13!$), $A_q^{\mathrm{pure}}(3)$ has degree $16$ (denominator $15!$), $B_q^{\mathrm{pure}}(6)$ and $A_q^{\mathrm{pure}}(7)$ have degree $24$, and the pure-$\AD$ final transient coefficient at $s = 10$ is the degree-$27$ polynomial
+\[
+  C_{\mathrm{diff10}}^{\mathrm{pure}}(q) \;=\; 2\bigl(q\, E_A(q)^2 - \Lambda(q)\, A_q^{\mathrm{pure}}(7)\bigr),
+\]
+taking values $(0, 0, 32, 7290, 459312, 14351022, 280754880)$ for $q = 2..8$. Writing $v_A(0, d) = d\, c_q + \delta_d$, we observe $\delta_1 = \delta_2 = 0$ for all $q \ge 3$ (e.g., $v_A(0, 1..2) = (37, 74)$ at $q = 3$), whereas $\delta_3 = 2, \delta_4 = 23, \delta_5 = 144, \delta_6 = 650$. Because $\sum_{d=1}^{q-1} d(q-d) = \Lambda(q)$, the vanishing $\delta_1 = \delta_2 = 0$ forces $q\,E_A(q)^2 = \Lambda(q)\,A_q^{\mathrm{pure}}(7)$ identically at $q = 2$ and $q = 3$, explaining why $C_{\mathrm{diff10}}^{\mathrm{pure}}(2) = C_{\mathrm{diff10}}^{\mathrm{pure}}(3) = 0$.
+
+\section{Refutation of Universal Interior Rigidity and \texorpdfstring{$\AD \to \MD$}{AD to MD} Bridges}\label{sec:refutation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:breakdown}]
+Because $\{0,1\} \subset \{0,1,2\} \subset \{0,1,2,3\}$, all $q = 4$ rigidity patches ($L_1$, $L_2$, $L_2'$, $L_{2b}$, $L_5$, $L_{6\times 7}$, $L_{6\times 8}$) hold automatically for $q \in \{2, 3, 4\}$. Center-outward spiral search and hash-table BFS on $S_1$-normalized $2$-column strips establish the exact breakdown thresholds:
+\begin{itemize}
+  \item At $q = 5$, $L_1$ ($6\times 6$), \texttt{L2\_no\_MD23} ($6\times 7$ without $L_1$), $L_{6\times 7}$, $L_{6\times 8}$ (row $3$ breaks $\AD(3,3)$), $7\times 7$ center, and $L_5$ ($5\times 7$) all admit counterexamples:
+  \[
+    g_{6\times 6}^{(5)} = \begin{pmatrix}
+      0 & 0 & 0 & 4 & 4 & 4 \\
+      1 & 0 & 0 & 0 & 4 & 4 \\
+      1 & 1 & 0 & 0 & 3 & 3 \\
+      1 & 1 & 1 & 3 & 3 & 3 \\
+      2 & 1 & 1 & 3 & 3 & 2 \\
+      2 & 2 & 2 & 2 & 2 & 2
+    \end{pmatrix},
+    \qquad
+    g_{5\times 7}^{(5)} = \begin{pmatrix}
+      4 & 4 & 4 & 4 & 4 & 4 & 3 \\
+      4 & 0 & 0 & 4 & 4 & 3 & 3 \\
+      0 & 0 & 0 & 1 & 1 & 3 & 3 \\
+      0 & 0 & 1 & 1 & 1 & 2 & 2 \\
+      0 & 1 & 1 & 1 & 2 & 2 & 2
+    \end{pmatrix}.
+  \]
+  In $g_{6\times 6}^{(5)}$, cell $(2,2)$ satisfies neither $\AD$ nor $\MD$; in $g_{5\times 7}^{(5)}$, the $[2..4]\times[2..4]$ core is $\AD$ yet $(1,3) = 4 \neq 1 = (2,2)$.
+  \item Center rigidity $\AD(r,c) \vee \MD(r,c)$ on $6\times 8$ at $(2,3)$ holds for $q \le 5$ and fails at $q = 6$; on $7\times 8$ at $(3,3)$ it holds for $q \le 6$ and fails at $q = 7$; on $8\times 8$ at $(3,3)$ it holds for $q \le 7$ and fails at $q = 8$ (via a vertical seam between opposite-phase diagonal bands).
+  \item Hash-table BFS from all pure-$\AD$ $2$-column pairs to pure-$\MD$ $2$-column pairs finds \emph{no} bridges at $(q=3, R=5)$, $(q=4, R=6)$, $(q=5, R=6,7)$, $(q=6..9, R=7,8)$, and exhibits explicit bridges at $(q=6, R=6)$ ($6\times 6$) and $(q=10, R=7)$ ($7\times 10$):
+  \[
+    B_{6\times 6}^{(6)} = \begin{pmatrix}
+      5 & 5 & 4 & 4 & 3 & 3 \\
+      5 & 5 & 4 & 4 & 3 & 3 \\
+      5 & 0 & 0 & 2 & 2 & 3 \\
+      0 & 0 & 0 & 2 & 2 & 2 \\
+      0 & 0 & 1 & 1 & 2 & 2 \\
+      0 & 1 & 1 & 1 & 1 & 2
+    \end{pmatrix},
+    \quad
+    B_{7\times 10}^{(10)} = \begin{pmatrix}
+      0 & 0 & 9 & 9 & 8 & 8 & 7 & 7 & 6 & 6 \\
+      0 & 0 & 9 & 9 & 9 & 7 & 7 & 7 & 6 & 6 \\
+      0 & 1 & 1 & 9 & 9 & 7 & 7 & 5 & 5 & 6 \\
+      1 & 1 & 1 & 2 & 2 & 4 & 4 & 5 & 5 & 5 \\
+      1 & 1 & 2 & 2 & 2 & 4 & 4 & 4 & 5 & 5 \\
+      1 & 2 & 2 & 2 & 3 & 3 & 4 & 4 & 4 & 5 \\
+      2 & 2 & 2 & 3 & 3 & 3 & 3 & 4 & 4 & 4
+    \end{pmatrix}.
+  \]
+\end{itemize}
+Conversely, universal order-type DFS proves \texttt{L2\_with\_MD23} ($6\times 7$, $578$ nodes), $L_2'$ ($6\times 8$, $192{,}268$ nodes), and $L_{2b}$ ($7\times 7$, $268$ nodes) are UNSAT for \textbf{all} $q \ge 2$: direct $\AD \to \MD$ switches remain universally forbidden once non-$(\AD \vee \MD)$ defects are excluded.
+\end{proof}
+
+\section{Complete Resolution of \texorpdfstring{$q = 2$ and $q = 3$ (OEIS A207042--A207050)}{q = 2 and q = 3 (OEIS A207042-A207050)}}\label{sec:q2q3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q256}(1) ($q = 2$)]
+At $q = 2$, $\Lambda(2) = 1$ and $w_2'(d) \equiv 1$. Because all $q = 4$ rigidity patches hold for $q = 2$ and $E_B(2) = E_A(2) = 2$, the pure-$\AD$ closed form gives $T_2(R, C) = 48$ for all $R \ge 6, C \ge R + 8$, and Table~\ref{tab:q3-small-s} analogously gives $T_2(R, C) = 48$ for $R, C \ge 5$ (and exact DP confirms $R=5, C=5..10$ equals $48$ via fixed point $\mathbf{v}_5 = \mathbf{v}_4$). At $R = 4$, the $31$-state $S_1$-quotient DP satisfies $\mathbf{v}_6 = \mathbf{v}_5$, proving $T_2(4, C) = 48$ for all $C \ge 5$ (with $T_2(4, 4) = 46$, hence $\diff_2(4, 7) = 48 - 46 = 2$). For $R \le 3$: $T_2(1, C) = 2^C$; at $R = 2$ ($8$ quotient states), $\mathbf{v}_6$ locks the exact recurrence $T_2(2, C) = T_2(2, C-1) + T_2(2, C-2) + 3\,T_2(2, C-3)$ ($C \ge 6$, root $\approx 2.130 > 1$); at $R = 3$ ($15$ quotient states), $\mathbf{v}_7$ locks $T_2(3, C) = T_2(3, C-2) + T_2(3, C-3)$ ($C \ge 7$, plastic constant $\rho \approx 1.3247 > 1$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q3} ($q = 3$, \texttt{A207042}--\texttt{A207050})]
+For $R \ge 6$ and $C \ge R$, inherited $q = 4$ rigidity ($L_1$--$L_5$, $L_{6\times 7}$, $L_{6\times 8}$) and Theorem~\ref{thm:universal-q}(2) give $T_3(R, C) = 2\,F_{\AD, 3}(R, C)$ with $E_B(3) = 26$, $E_A(3) = 148$, and $\Lambda(3) = 4$:
+\[
+  T_3(R, C) \;=\; 4^{\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7}\, K_2(3)[R \bmod 3,\, C \bmod 3] \qquad (R \ge 6,\, C \ge R+8),
+\]
+matching~\eqref{eq:K2-3}. For $0 \le s = C - R \le 7$ ($R \ge 6$), belt decoupling yields $T_3(R, R+s) = 2\bigl(A_3(s)\alpha_3(R,s) + B_3(s)\beta_3(R,s)\bigr)$ with constants in Table~\ref{tab:q3-small-s}. Remarkably, because $C_{\mathrm{diff10}}^{\mathrm{pure}}(3) = 0$ and additionally $A_3(6) = 3 \cdot 26^2 = 2028$, $B_3(6) = 32{,}856 = B_3(9)/4$, $A_3(7) = 16{,}428 = A_3(10)/4$, and $B_3(7) = 23{,}088 = B_3(10)/4$, the closed form~\eqref{eq:K2-3} already holds at $s = 6$ and $s = 7$ ($C \ge R + 6$), so $\diff_3(R, R+9) = \diff_3(R, R+10) = 0$ and $T_3(R, C) = 4\,T_3(R, C-3)$ holds for all $R \ge 6, C \ge R + 9$. At $s = 8$, $A_3(8) - 4\,A_3(5) = 65{,}712 - 4\cdot 16{,}416 = 48$ while $B_3(8) = 4\,B_3(5) = 23{,}088$, giving $\diff_3(R, R+8) = 96\,w_3'(R-6)^2 = 6\,w_3'(R-3)^2 > 0$ for all $R \ge 6$.
+
+At $R = 5$ (\texttt{A207046}), the $472$-state $S_1$-quotient DP satisfies $\mathbf{v}_C = 4\,\mathbf{v}_{C-3}$ identically for $C = 14, 15, 16$, proving $T_3(5, C) = 4\,T_3(5, C-3)$ for all $C \ge 14$ (matching~\eqref{eq:K2-3} for $C \ge 14$) with $\diff_3(5, 13) = 24 = 6\,w_3'(2)^2$. Multiplying by $(1 - 4x^3)$ yields the exact rational generating functions $(1 - 4x^3)\sum_{n \ge 1} T_3(R, n+1)\,x^n$ in Corollary~\ref{cor:q3-gfs}.
+
+Finally, for $R \le 4$: $T_3(1, C) = 3^C$; at $R = 2$ ($27$ quotient states) and $R = 3$ ($50$ quotient states), exact vector fixed points prove
+\begin{align*}
+  T_3(2, C) &= 2\,T_3(2, C-1) + T_3(2, C-2) + 8\,T_3(2, C-3) - 2\,T_3(2, C-4) && (C \ge 7,\, \lambda \approx 3.091),\\
+  T_3(3, C) &= 2\,T_3(3, C-2) + 5\,T_3(3, C-3) - T_3(3, C-4) - T_3(3, C-5) && (C \ge 9,\, \lambda \approx 2.025);
+\end{align*}
+and at $R = 4$ ($147$ quotient states), $\mathbf{v}_C = 4\,\mathbf{v}_{C-3} + \mathbf{v}_{C-4}$ holds for $C = 13..16$, proving $T_3(4, C) = 4\,T_3(4, C-3) + T_3(4, C-4)$ for all $C \ge 13$ (exceeding $4^{C/3}$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact $q = 3$ small-$s$ constants $A_3(s), B_3(s)$ ($R \ge 6$, $0 \le s \le 7$) and transients $\diff_3(R, R+s)$.}\label{tab:q3-small-s}
+\begin{tabular}{@{}r r r l@{}}
+\toprule
+$s$ & $A_3(s)$ & $B_3(s)$ & $\diff_3(R, R+s)$ ($s \ge 6$) \\
+\midrule
+$0$ & $114$ & $2{,}016$ & — \\
+$1$ & $1{,}008$ & $1{,}392$ & — \\
+$2$ & $4{,}080$ & $1{,}398$ & — \\
+$3$ & $480$ & $8{,}184$ & — \\
+$4$ & $4{,}107$ & $5{,}736$ & — \\
+$5$ & $16{,}416$ & $5{,}772$ & — \\
+$6$ & $2{,}028$ & $32{,}856$ & $0$ ($C \ge R+6$ already matches $K_2(3)$) \\
+$7$ & $16{,}428$ & $23{,}088$ & $0$ \\
+$8$ & $(65{,}712)$ & $(23{,}088)$ & $6\, w_3'(R-3)^2 > 0$ ($24, 96, 96, 384$ for $R=5..8$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Rational Generating Functions for \texttt{A207046}--\texttt{A207049}]\label{cor:q3-gfs}
+For $R \in \{5, 6, 7, 8\}$, let $G_{3, R}(x) := \sum_{n=1}^{\infty} T_3(R, n+1)\, x^n$. Then:
+{\scriptsize
+\begin{align*}
+  (1 - 4x^3)\,G_{3, 5}(x) &= 6x\bigl(236 + 197x + 212x^2 - 570x^3 - 220x^4 - 42x^5 + 28x^6 + 53x^7 + 68x^8 + 56x^9 + 24x^{10} + 4x^{11}\bigr),\\
+  (1 - 4x^3)\,G_{3, 6}(x) &= 3x\bigl(1457 + 748x + 698x^2 - 4692x^3 - 1344x^4 - 264x^5 + 40x^6 + 144x^7 + 274x^8 + 304x^9 \\
+  &\qquad\quad + 368x^{10} + 192x^{11} + 32x^{12}\bigr),\\
+  (1 - 4x^3)\,G_{3, 7}(x) &= 6x\bigl(2231 + 787x + 568x^2 - 8118x^3 - 1884x^4 - 320x^5 - 24x^6 + 32x^7 + 208x^8 + 324x^9 \\
+  &\qquad\quad + 512x^{10} + 656x^{11} + 192x^{12} + 16x^{13}\bigr),\\
+  (1 - 4x^3)\,G_{3, 8}(x) &= 3x\bigl(13863 + 3194x + 1950x^2 - 52404x^3 - 8192x^4 - 1400x^5 - 224x^6 - 160x^7 + 192x^8 \\
+  &\qquad\quad + 896x^9 + 1696x^{10} + 2176x^{11} + 1792x^{12} + 768x^{13} + 128x^{14}\bigr).
+\end{align*}
+}
+\end{corollary}
+
+\section{Shifted Rigidity, Widened Belts, and Obstructions for \texorpdfstring{$q = 5$ and $q = 6$}{q = 5 and q = 6}}\label{sec:q5q6}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q256}(2) ($q = 5$)]
+Even though $L_1$ ($6\times 6$), $L_5$ ($5\times 7$), and $L_{6\times 8}$ fail at $q = 5$, exhaustive search confirms that $6\times 8$ center rigidity at $(2,3)$, $6\times 9$ $L_2$, $6\times 10$ $L_2'$, and $7\times 8$ $L_{2b}$ all hold at $q = 5$ ($\mathrm{sat} = 0$). Hence every good grid with $R \ge 6, C \ge 9$ obeys the global $\AD \sqcup \MD$ dichotomy on the shifted interior box $C^{(5)}_{R, C} := [2..R-4] \times [3..C-5]$. Exact $S_1$-quotient DP verifies $\mathbf{v}_C = 20\,\mathbf{v}_{C-3}$ for $3$ consecutive columns starting at $C = R + 13$ for $R = 6, 7, 8$, proving $T_5(R, C) = 20\,T_5(R, C-3)$ for all $C \ge R + 13$ with sharp final transients $\diff_5(6, 18) = 640$, $\diff_5(7, 19) = 16{,}000$, and $\diff_5(8, 20) = 16{,}000$ ($= 40\,w_5'(R-4)^2$).
+
+Because $L_5$ ($5\times 7$) fails at $q = 5$, $T_5(7, 20) = 4{,}000{,}590{,}668{,}800$ exceeds the pure-$q=4$-mask prediction ($3{,}999{,}614{,}108{,}800$) by $+976{,}560{,}000$. Using the widened $4$-block Type-$0$ end weight $E_{B,1}(5) = 20 \cdot 644 + 4 = 12{,}884$ (multiplying $w_5'(R-7)$ for $R \ge 7$) and $E_A^{\mathrm{eff}}(5) = 22{,}747 + 1 = 22{,}748$, all stabilized entries at $R = 7, 8$ ($C \ge R + 10$) match $T_5(R, C) = 20^{\lfloor R/3 \rfloor + \lfloor C/3 \rfloor - 7} K_2(5)[R\bmod 3, C\bmod 3]$ with zero discrepancy, where
+\[
+  K_2(5) \;=\; \begin{pmatrix}
+    11{,}677{,}409{,}728 & 28{,}621{,}533{,}600 & 126{,}941{,}119{,}360 \\
+    28{,}621{,}533{,}600 & 74{,}597{,}211{,}520 & 200{,}029{,}533{,}440 \\
+    126{,}941{,}119{,}360 & 200{,}029{,}533{,}440 & 861{,}153{,}897{,}600
+  \end{pmatrix}.
+\]
+In particular, $T_5(7, 20) = T_5(8, 19) = 4{,}000{,}590{,}668{,}800$. At $R = 6$, persistent non-$(\AD \vee \MD)$ defects on row~$3$ (from the failure of $L_{6\times 8}$) add a boundary surplus, e.g., $T_5(6, 19) - T_5(7, 18) = 655{,}142{,}400$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q256}(3) ($q = 6$)]
+At $q = 6$, $6\times 8$ center rigidity fails and $B_{6\times 6}^{(6)}$ provides an explicit $\AD \to \MD$ bridge; full vs.\ $\AD$-restricted self-return counts to $(0, 1, 2)$ yield strict surpluses ($+4$ at $k = 24$, $+446$ at $k = 27$), proving $T_6(6, C)/35^{C/3} \to \infty$ (with $\diff_6(6, 18) = 2{,}223{,}546{,}276$ and $\diff_6(6, 24) = 2{,}760{,}505{,}202{,}604$). Conversely, $7\times 8$ at $(3,3)$, $7\times 9$ $L_2$, $7\times 10$ $L_2'$, and $8\times 8$ $L_{2b}$ all hold at $q = 6$ ($\mathrm{sat} = 0$), establishing shifted $\AD \sqcup \MD$ rigidity on $[3..R-4]\times[3..C-5]$ for $R \ge 7, C \ge 9$, and exact $S_1$-quotient DP at $R = 7$ establishes $\mathbf{v}_C = 35\,\mathbf{v}_{C-3}$ for $C = 22, 23, 24$, proving $T_6(7, C) = 35\,T_6(7, C-3)$ for all $C \ge 22$ with $\diff_6(7, 21) = 12$.
+\end{proof}
+
+\section{Exact Numerical Tables, Verification, and Lean 4 Formalization}\label{sec:repro}
+
+Table~\ref{tab:q3-values} lists exact $q = 3$ values $T_3(R, C)$ for $R = 2..8, C = 2..18$, matching \texttt{A207046} ($R=5$) and \texttt{A207049} ($R=8$) to every digit. All symmetries, order-type checks, polynomials~\eqref{eq:EB-poly}--\eqref{eq:EA-poly}, bridge/counterexample witnesses, exact DPs, closed forms, generating functions, and $q = 5$ widened-belt formulas are independently verified by \texttt{verify\_all\_checks.py}.
+
+The universal-$q$ theorems, complete $q = 2$ and $q = 3$ classifications, and kernel-verified refutations at $q = 5, 6, 10$ are formalized in Lean~4.33.1 + Mathlib in \texttt{hardin-q-arrays.lean} ($21{,}476$ lines, $1{,}195{,}096$ bytes, namespace \texttt{HardinQArrays}; Table~\ref{tab:lean-map}), compiled cleanly via \texttt{lake env lean} with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{bv\_decide}, relying strictly on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Selected mathematical results and verified Lean~4.33.1 declarations in \nolinkurl{hardin-q-arrays.lean} (namespace \texttt{HardinQArrays}).}\label{tab:lean-map}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Mathematical result & Lean declaration(s) \\
+\midrule
+Array predicate $\Good$, count $T_q(R,C)$, and $T_q(R,C)=T_q(C,R)$ & \texttt{Good}, \texttt{T}, \texttt{T\_symm} \\
+Universal growth sum $\Lambda(q) = \binom{q+1}{3}$ & \texttt{LambdaSum\_eq\_choose}, \texttt{six\_mul\_LambdaSum} \\
+Universal $3\times 6$ forcing \& corner count $|T_q(d,b)| = w_q'(d+1)$ & \texttt{universal\_3x6\_forcing}, \texttt{TSet\_card\_q} \\
+Complete $q = 2$ resolution ($R, C \ge 4$ and $R \le 3$) & \texttt{T\_2\_stabilizes}, \texttt{T\_2\_small\_obstruction} \\
+$q = 3$ closed form $K_2(3)$ for $R \ge 5, C \ge R+6$ & \texttt{T\_3\_K2\_ge6}, \texttt{T\_3\_K2\_mul64} \\
+$q = 3$ threshold $C \ge R+9$ and transient $6\,w_3'(R-3)^2$ & \texttt{T\_3\_stabilizes}, \texttt{T\_3\_diff8}, \texttt{T\_3\_diff\_6\_7\_8\_pos} \\
+$q = 3$ obstructions for $1 \le R \le 4$ & \texttt{T\_3\_2\_gt\_4x}--\texttt{T\_3\_4\_gt\_4x}, \texttt{T\_3\_small\_obstruction} \\
+$q = 5$ local patch failures ($6\times 6$ $L_1$ and $5\times 7$ $L_5$) & \texttt{q5\_L1\_counterexample}, \texttt{q5\_L5\_counterexample} \\
+$q = 6$ ($6\times 6$) and $q = 10$ ($7\times 10$) $\AD \to \MD$ bridges & \texttt{q6\_AD\_to\_MD\_bridge}, \texttt{q10\_AD\_to\_MD\_bridge} \\
+$q = 6, R = 6$ non-$\AD(2)$ surplus on $6\times 26$ & \texttt{q6\_R6\_AD2\_surplus} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Selected exact values $T_3(R, C)$ for $q = 3$ ($R = 2..8$, $C = 2..18$, matching OEIS \texttt{A207050}). Bold entries mark the final transient $C = R + 8$ ($\diff_3 = 24, 96, 96, 384$), after which $T_3(R, C) = 4\,T_3(R, C-3)$ holds unconditionally.}\label{tab:q3-values}
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+$C \setminus R$ & $2$ & $3$ & $4$ & \shortstack{$5$\\\texttt{A207046}} & \shortstack{$6$\\\texttt{A207047}} & \shortstack{$7$\\\texttt{A207048}} & \shortstack{$8$\\\texttt{A207049}} \\
+\midrule
+$2$  & $81$ & $150$ & $441$ & $1{,}416$ & $4{,}371$ & $13{,}386$ & $41{,}589$ \\
+$3$  & $150$ & $270$ & $552$ & $1{,}182$ & $2{,}244$ & $4{,}722$ & $9{,}582$ \\
+$4$  & $441$ & $552$ & $750$ & $1{,}272$ & $2{,}094$ & $3{,}408$ & $5{,}850$ \\
+$5$  & $1{,}416$ & $1{,}182$ & $1{,}272$ & $2{,}244$ & $3{,}408$ & $4{,}836$ & $9{,}144$ \\
+$6$  & $4{,}371$ & $2{,}244$ & $2{,}094$ & $3{,}408$ & $4{,}944$ & $7{,}584$ & $13{,}752$ \\
+$7$  & $13{,}386$ & $4{,}722$ & $3{,}408$ & $4{,}836$ & $7{,}584$ & $11{,}712$ & $19{,}200$ \\
+$8$  & $41{,}589$ & $9{,}582$ & $5{,}850$ & $9{,}144$ & $13{,}752$ & $19{,}200$ & $35{,}904$ \\
+$12$ & $3{,}802{,}377$ & $159{,}042$ & $45{,}024$ & $55{,}944$ & $81{,}936$ & $125{,}184$ & $223{,}200$ \\
+$13$ & $11{,}755{,}344$ & $325{,}836$ & $73{,}656$ & $\mathbf{79{,}032}$ & $125{,}208$ & $196{,}320$ & $316{,}032$ \\
+$14$ & $36{,}352{,}875$ & $653{,}826$ & $123{,}486$ & $147{,}648$ & $\mathbf{223{,}776}$ & $316{,}128$ & $590{,}592$ \\
+$15$ & $112{,}421{,}490$ & $1{,}328{,}730$ & $206{,}976$ & $223{,}776$ & $327{,}744$ & $\mathbf{500{,}832}$ & $895{,}104$ \\
+$16$ & $347{,}633{,}853$ & $2{,}698{,}986$ & $339{,}648$ & $316{,}128$ & $500{,}832$ & $785{,}280$ & $\mathbf{1{,}264{,}512}$ \\
+$17$ & $1{,}075{,}001{,}508$ & $5{,}441{,}712$ & $567{,}600$ & $590{,}592$ & $895{,}104$ & $1{,}264{,}512$ & $2{,}362{,}368$ \\
+$18$ & $3{,}324{,}303{,}039$ & $11{,}061{,}960$ & $951{,}390$ & $895{,}104$ & $1{,}264{,}512$ & $2{,}003{,}328$ & $3{,}580{,}416$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright
+\begin{thebibliography}{9}
+
+\bibitem{mcbee2026a206206}
+J.~McBee,
+\emph{Exact Enumeration, Sharp Recurrence Threshold, and Complete Two-Variable Closed Form for OEIS A206206},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.25052431}.
+
+\bibitem{oeisA206206}
+OEIS Foundation Inc.,
+\emph{Sequences A206198--A206206 (originally contributed by R.~H.~Hardin, Feb 2012)},
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A206206}.
+
+\bibitem{oeisA207050}
+OEIS Foundation Inc.,
+\emph{Sequences A207042--A207050 (originally contributed by R.~H.~Hardin, Feb 2012)},
+The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A207050}.
+
+\end{thebibliography}
+}
+
+\end{document}

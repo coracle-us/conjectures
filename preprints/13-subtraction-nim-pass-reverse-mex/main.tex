@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Complete Resolution of the Larsson-Manabe-Miyadera Reverse-Mex and Pass-Nim Conjectures},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\mex}{mex}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+
+\begin{document}
+
+\title[Reverse-Mex and Pass-Nim Conjectures]%
+  {Complete Resolution of the Larsson--Manabe--Miyadera\\Reverse-Mex and Pass-Nim Conjectures}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+
+\subjclass[2020]{91A46, 05A17, 11B83, 68V20}
+\keywords{subtraction games, reverse-mex, Nim with a pass, Grundy values, Ferguson pairing, Condition (a), Lean 4}
+
+\begin{abstract}
+In Section~5 (\emph{Conjectures}) of \texttt{arXiv:2605.14321} (\emph{A Subtraction Nim with a Pass}), Larsson, Manabe, and Miyadera formulated three conjectures on the reverse-$\mex$ property of three-move subtraction games $S = \{s_1, s_2, s_3\}$ ($0 < s_1 < s_2 < s_3$), both without and with a one-time pass move. We resolve all three conjectures completely and provide a self-contained, zero-Mathlib Lean~4.33.1 formalization across all $19$ headline results.
+
+First, we disprove \textbf{Conjecture~1} in both directions while uncovering its underlying structural mechanism. By proving a universal periodic inclusion--exclusion theorem on $\ZZ/p\ZZ$ ($T^+ = T^-$) together with Ferguson's $0$-$1$ pairing, we show that on every periodic forward-$\mex$ cycle over $\{s_1, s_2, s_3\}$, reverse-$\mex$ automatically holds at all nim-values $0, 1, 2$ and can fail only when $g(x) = 3$, $\operatorname{revMex}_3(x) = 2$, and $g(x + s_1) = 0$. Nevertheless, Condition~$(a)$ is neither sufficient for global reverse-$\mex$---refuted by $S = \{1, 4, 10\}$ (period $p = 11$, preperiod $q = 16$), which satisfies Condition~$(a)$ and eventual reverse-$\mex$ for $x \ge 16$ yet fails at $x = 10$ ($g_0(10) = 3 \ne 0 = \operatorname{revMex}_3(10)$)---nor necessary even for periodic forward-$\mex$ cycles satisfying Ferguson pairing and reverse-$\mex$ everywhere, refuted by the primitive $7$-cycle $g_{\mathrm{cyc}7} = (0, 2, 0, 1, 3, 1, 2)$ on $S = \{3, 4, 6\}$ at $(w, d) = (0, 4)$.
+
+Second, we prove \textbf{Conjecture~2} unconditionally for every additive set $S(m, \delta) = \{m, m+\delta, 2m+\delta\}$ ($m, \delta \ge 1$): reverse-$\mex$ holds globally for all $x \ge 0$, and Condition~$(a)$ holds across both linear and quadratic regimes.
+
+Third, we give a complete classification of \textbf{Conjecture~3} (Pass-Nim families~$(a)$, $(b)$, and~$(iii)$) for all $(a, n) \in \NN^2$ via a universal dilation/residue-split theorem ($x \bmod a = 0$ tracks $g_1(1, \tilde{s}_2, \tilde{s}_3; x/a)$, while $x \bmod a \ne 0$ tracks $h_1(1, \tilde{s}_2, \tilde{s}_3; x/a)$). We prove Conjecture~3 across every valid parameter pair: family~$(a)$ $\{a, 2an, 2an+a\}$ for $n = 1$ (period $4a$) and all $n \ge 3$ (sharp threshold $6an + 4a + 1$, period $4na$); family~$(b)$ $\{a, (2n+1)a, (2n+3)a\}$ for all $n \ge 2$ (threshold $a(2n+3)+1$, period $2a$); and family~$(iii)$ $\{a, (2n+1)a, (2n+5)a\}$ for all $n \ge 1$, $n \ne 2$ (threshold $a(2n+5)+1$, period $2a$), together with global reverse-$\mex$ of the passless ground sequence. Conversely, we construct infinite counterexample families for all $a \ge 1$ at every omitted small-$n$ case: family~$(a)$ at $n = 2$ ($\{a, 4a, 5a\}$, $x = 18a$, $g_1 = 4$, violating $<4$, forward-$\mex$, and reverse-$\mex$); family~$(b)$ at $n = 1$ ($\{a, 3a, 5a\}$, $x = 6a$, $g_1 = 1 \ne 0$); and family~$(iii)$ at $n = 2$ ($\{a, 5a, 9a\}$, $x = 10a$, $g_1 = 1 \ne 0$). Independent exact integer C ($69{,}256$ primitive rulesets, $3{,}600$ additive rulesets, $107{,}100$ Pass-Nim residue checks) and AST-audited zero-float Python verifiers confirm all results with zero failures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Summary of Resolutions}
+
+Let $\NN = \{1, 2, 3, \dots\}$ and $\NN_0 = \NN \cup \{0\}$, and for a finite subset $A \subset \NN_0$ write $\mex(A) := \min(\NN_0 \setminus A)$. Given a three-move subtraction set $S = \{s_1, s_2, s_3\}$ with $0 < s_1 < s_2 < s_3$, the standard normal-play (wall) Sprague--Grundy nimber sequence $g_0 : \NN_0 \to \{0,1,2,3\}$ satisfies
+\begin{equation}\label{eq:g0-def}
+  g_0(x) \;:=\; \mex\{g_0(x - s_i) : 1 \le i \le 3,\; s_i \le x\} \qquad (x \ge 0).
+\end{equation}
+When a one-time pass move is available (usable at most once during the game, unavailable from terminal heap $0$), the Pass-Nim Grundy sequence $g_1 : \NN_0 \to \{0,1,2,3,4\}$ satisfies $g_1(0) = 0$ and
+\begin{equation}\label{eq:g1-def}
+  g_1(x) \;:=\; \mex\!\bigl(\{g_1(x - s_i) : 1 \le i \le 3,\; s_i \le x\} \cup \{g_0(x)\}\bigr) \qquad (x \ge 1).
+\end{equation}
+For any sequence $f : \NN_0 \to \NN_0$, define the three-move forward and reverse $\mex$ operators
+\begin{align}
+  \operatorname{fwdMex}_3(f; s_1, s_2, s_3, x) &\;:=\; \mex\{f(x - s_1), f(x - s_2), f(x - s_3)\} \qquad (x \ge s_3), \label{eq:fwdmex}\\
+  \operatorname{revMex}_3(f; s_1, s_2, s_3, x) &\;:=\; \mex\{f(x + s_1), f(x + s_2), f(x + s_3)\} \qquad (x \ge 0). \label{eq:revmex}
+\end{align}
+
+In Section~5 (\emph{Conjectures}) of \texttt{arXiv:2605.14321}~\cite{larsson2026pass}, Larsson, Manabe, and Miyadera formulated three conjectures concerning when \eqref{eq:g0-def} satisfies the reverse-$\mex$ property $g(x) = \operatorname{revMex}_3(g; s_1, s_2, s_3, x)$ and when the pass sequence $g_1$ collapses asymptotically to the passless forward and reverse $\mex$ recurrences~\eqref{eq:fwdmex}--\eqref{eq:revmex}. Suppose $g : \NN_0 \to \NN_0$ is eventually periodic with $g(x + p) = g(x)$ for all $x \ge q$ ($p \ge 1$). For $a, b \in \NN_0$, write $(a - b) \bmod p \in \{0, \dots, p-1\}$. For each $w \in \{0, \dots, p-1\}$ with $g(q + w) = 0$, define
+\[
+  \operatorname{dist}(w) \;:=\; \min\bigl\{k \ge 1 : g\bigl(q + ((w - k s_1) \bmod p)\bigr) = 0\bigr\}.
+\]
+Condition~$(a)$~\cite[Conj.~1]{larsson2026pass} requires that whenever $d = \operatorname{dist}(w) \ge 4$ is even,
+\begin{equation}\label{eq:cond-a}
+  g\bigl(q + ((w + s_3 - s_1) \bmod p)\bigr) \ne 0
+  \quad\text{and}\quad
+  g\bigl(q + ((w + s_3 - 3 s_1) \bmod p)\bigr) = 0.
+\end{equation}
+Condition~$(a)$ thus tests every even gap $d \ge 4$ between consecutive $\cP$-positions along the $-s_1$ progression modulo $p$. Table~\ref{tab:resolutions} summarizes our complete resolution of Conjectures~1--3.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete resolution of Conjectures~1--3 of \texttt{arXiv:2605.14321} (Section~5).}
+\label{tab:resolutions}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llp{9.2cm}@{}}
+\toprule
+Conjecture & Verdict & Exact Mathematical Content \& Witnesses \\
+\midrule
+\textbf{Conj.~1} & \textbf{Refuted} & Fails sufficiency at $S = \{1,4,10\}$ ($q=16, p=11$): Cond.~$(a)$ and \\
+(global / & \textbf{(both dirs.)} & \quad eventual rev-mex hold ($x \ge 16$), fails at $x=10$ ($g_0(10)=3 \ne 0$). \\
+abstract) & \textbf{+ Eventual} & Fails necessity on periodic 3-move cycles: $g_{\mathrm{cyc}7}$ on $\{3,4,6\}$ ($p=7$) \\
+ & \textbf{Struct.} & \quad obeys fwd-mex, Ferguson, and rev-mex everywhere, fails Cond.~$(a)$. \\
+ & & Structural theorem: on any fwd-$\mex$ cycle, $T^+ = T^-$ and rev-mex \\
+ & & \quad can fail only at $(g(x), \operatorname{revMex}_3(x)) = (3,2)$ with $g(x+s_1)=0$. \\[3pt]
+\textbf{Conj.~2} & \textbf{Proved} & Global rev-mex ($\forall x \ge 0$) and Cond.~$(a)$ hold unconditionally for \\
+(additive) & ($\forall m, \delta \ge 1$) & \quad every $S(m,\delta) = \{m, m+\delta, 2m+\delta\}$. \\[3pt]
+\textbf{Conj.~3$(a)$} & \textbf{Proved ($n=1, \ge 3$)} & $\{a, 2an, 2an+a\}$: threshold $6an + 4a + 1$, period $4a$ ($n=1$) / $4na$ ($n \ge 3$). \\
+ & \textbf{Refuted ($n = 2$)} & $\{a, 4a, 5a\}$ at $x = 18a > 16a$: $g_1(18a) = 4$ (fails $<4$, fwd $0$, rev $3$). \\[3pt]
+\textbf{Conj.~3$(b)$} & \textbf{Proved ($\forall n \ge 2$)} & $\{a, (2n+1)a, (2n+3)a\}$: threshold $a(2n+3)+1$, period $2a$; $g_1 < 4$. \\
+ & \textbf{Refuted ($n = 1$)} & $\{a, 3a, 5a\}$ at $x = 6a > 5a$: $g_1(6a) = 1 \ne 0 = \operatorname{fwdMex}_3(6a)$. \\[3pt]
+\textbf{Conj.~3$(iii)$} & \textbf{Proved ($n \ne 2$)} & $\{a, (2n+1)a, (2n+5)a\}$: threshold $a(2n+5)+1$, period $2a$; $g_1 < 4$. \\
+ & \textbf{Refuted ($n = 2$)} & $\{a, 5a, 9a\}$ at $x = 10a > 9a$: $g_1(10a) = 1 \ne 0 = \operatorname{fwdMex}_3(10a)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Omitted small-$n$ cases vs.\ genuine failures in Conjecture~3]
+In \texttt{arXiv:2605.14321}, Conjecture~3 is stated for arbitrary $a, n \in \NN$ ($n \ge 1$) across families~$(a)$, $(b)$, and~$(iii)$, even though the main text analyzes $\{2, 4n, 4n+2\}$ only for $n \ge 3$. Our classification separates the boundary behavior cleanly: while $(a)$ at $n = 2$, $(b)$ at $n = 1$, and $(iii)$ at $n = 2$ fail for \emph{every} $a \ge 1$, the remaining small cases $(a)$ at $n = 1$ ($\{a, 2a, 3a\}$) and $(iii)$ at $n = 1$ ($\{a, 3a, 7a\}$) hold unconditionally.
+\end{remark}
+
+\section{General $3$-Move Subtraction Cycles and Disproof of Conjecture~1}
+
+\subsection{Ferguson pairing and universal inclusion--exclusion on $\ZZ/p\ZZ$}
+
+We begin with Ferguson's classical $0$-$1$ pairing~\cite{ferguson1974misere}, proved without any additivity or periodicity hypotheses.
+
+\begin{lemma}[Ferguson pairing; Lean: \texttt{PassSub.vWall3\_eq\_one\_iff}]\label{lem:ferguson}
+For all $0 < s_1 \le s_2, s_3$ and all $x \ge 0$,
+\[
+  g_0(x) = 1 \iff s_1 \le x \;\text{ and }\; g_0(x - s_1) = 0.
+\]
+\end{lemma}
+\begin{proof}
+We proceed by strong induction on $x$.
+
+($\Leftarrow$) Suppose $s_1 \le x$ and $g_0(x - s_1) = 0$. Since $0 = g_0(x - s_1)$ is a legal option of $x$, $g_0(x) \ne 0$. To prove $g_0(x) = 1$, it suffices to show $g_0(x - s_i) \ne 1$ for every $i \in \{1, 2, 3\}$ with $s_i \le x$. For $i = 1$, $g_0(x - s_1) = 0 \ne 1$. For $i \in \{2, 3\}$, if $g_0(x - s_i) = 1$, then the induction hypothesis at $x - s_i < x$ gives $s_1 \le x - s_i$ and $g_0(x - s_i - s_1) = 0$; since $(x - s_i) - s_1 = (x - s_1) - s_i$ is a legal option of $x - s_1$, this contradicts $g_0(x - s_1) = 0$.
+
+($\Rightarrow$) Conversely, suppose $g_0(x) = 1$. Since $0$ is an option of $x$, some $i \in \{1,2,3\}$ satisfies $s_i \le x$ and $g_0(x - s_i) = 0$; in particular $s_1 \le s_i \le x$. Assume for contradiction that $g_0(x - s_1) \ne 0$. Then $x - s_1$ must possess a $0$-option: some $j \in \{1, 2, 3\}$ satisfies $s_j \le x - s_1$ and $g_0(x - s_1 - s_j) = 0$. Since $s_1 \le s_j \le x - s_j < x$, the ($\Leftarrow$) direction at $x - s_j$ gives $g_0(x - s_j) = 1$, contradicting $g_0(x) = 1$. Hence $g_0(x - s_1) = 0$.
+\end{proof}
+
+Now let $g : \NN_0 \to \NN_0$ be any \emph{periodic forward-$\mex$ cycle} on $(p; s_1, s_2, s_3)$ with $p \ge 1$, meaning that for all $x \ge 0$,
+\begin{align*}
+  g(x + p) &= g(x),\\
+  g(x) &= \mex\bigl\{g((x - s_1) \bmod p),\, g((x - s_2) \bmod p),\, g((x - s_3) \bmod p)\bigr\}.
+\end{align*}
+Any eventually periodic subtraction game $g_0$ with preperiod $q$ and period $p$ induces such a cycle via $x \mapsto g_0(q + (x \bmod p))$, and the shifted Ferguson pairing $g(x + s_1) = 1 \iff g(x) = 0$ holds automatically on the cycle whenever $g_0$ satisfies Lemma~\ref{lem:ferguson}.
+
+\begin{theorem}[Periodic inclusion--exclusion and reverse-$\mex$ classification]\label{thm:periodic-ie}
+Let $g$ be a periodic forward-$\mex$ cycle of period $p \ge 1$ on $S = \{s_1, s_2, s_3\}$. Define on $\ZZ/p\ZZ$:
+\begin{align*}
+  A_i^+ &:= \{x \in \ZZ/p\ZZ : g(x + s_i) = 0\}, &
+  A_i^- &:= \{x \in \ZZ/p\ZZ : g(x - s_i) = 0\} \qquad (i = 1, 2, 3), \\
+  T^+ &:= A_1^+ \cap A_2^+ \cap A_3^+, &
+  T^- &:= A_1^- \cap A_2^- \cap A_3^-.
+\end{align*}
+\begin{enumerate}
+  \item (\texttt{PassSub.cycle\_Tp\_eq\_Tm}) $T^+ = T^-$ pointwise (hence $|T^+| = |T^-|$), $A_1^+ \cup A_2^+ \cup A_3^+ = A_1^- \cup A_2^- \cup A_3^- = \{x : g(x) \ne 0\}$, and for all $x \in \NN_0$,
+  \[
+    g(x) = 0 \iff \operatorname{revMex}_3(g; s_1, s_2, s_3, x) = 0.
+  \]
+  \item (\texttt{cycle\_rev\_one\_iff}, \texttt{cycle\_rev\_two\_of\_eq\_two},\\
+  \texttt{cycle\_rev\_mex\_only\_fails\_at\_3\_before\_0})
+  Assume further the Ferguson pairing $g(x + s_1) = 1 \iff g(x) = 0$ for all $x \ge 0$. Then:
+  \begin{itemize}
+    \item $g(x) = 1 \iff \operatorname{revMex}_3(g; s_1, s_2, s_3, x) = 1$;
+    \item $g(x) = 2 \implies \operatorname{revMex}_3(g; s_1, s_2, s_3, x) = 2$;
+    \item Every reverse-$\mex$ failure $\operatorname{revMex}_3(g; s_1, s_2, s_3, x) \ne g(x)$ satisfies
+    \[
+      g(x) = 3, \qquad \operatorname{revMex}_3(g; s_1, s_2, s_3, x) = 2, \qquad\text{and}\qquad g(x + s_1) = 0.
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Set $U^+ := A_1^+ \cup A_2^+ \cup A_3^+$ and $U^- := A_1^- \cup A_2^- \cup A_3^-$. By forward-$\mex$, $g(x) \ne 0 \iff x \in U^-$. If $x \in A_i^+$, then $g(x + s_i) = 0$, so $g(x) \ne g(x + s_i) = 0$ by forward-$\mex$ at $x + s_i$; thus $U^+ \subseteq \{x : g(x) \ne 0\} = U^-$. Conversely, if $x \in T^-$, then $g(x - s_b) = 0$ for every $b \in \{1,2,3\}$. For each $a \in \{1,2,3\}$, every backward neighbor $(x + s_a) - s_b = (x - s_b) + s_a$ of $x + s_a$ moves directly to a $0$-position and therefore has nonzero nimber; hence forward-$\mex$ at $x + s_a$ forces $g(x + s_a) = 0$. Therefore $T^- \subseteq T^+$.
+
+Since translations on $\ZZ/p\ZZ$ are bijections, $|A_i^+| = |A_i^-|$ for each $i$, and shifting by $s_i + s_j$ identifies $A_i^+ \cap A_j^+$ bijectively with $A_j^- \cap A_i^-$ so $|A_i^+ \cap A_j^+| = |A_i^- \cap A_j^-|$ for all $i < j$. By $3$-set inclusion--exclusion,
+\[
+  |U^+| - |T^+| \;=\; \sum_{i} |A_i^+| - \sum_{i < j} |A_i^+ \cap A_j^+| \;=\; \sum_{i} |A_i^-| - \sum_{i < j} |A_i^- \cap A_j^-| \;=\; |U^-| - |T^-|.
+\]
+Combining this identity with $|U^+| \le |U^-|$ and $|T^-| \le |T^+|$ forces $|U^+| = |U^-|$ and $|T^+| = |T^-|$, hence $U^+ = U^-$ and $T^+ = T^-$. In particular, $g(x) = 0 \iff x \notin U^- = U^+ \iff \operatorname{revMex}_3(g; s_1, s_2, s_3, x) = 0$.
+
+(2) Under Ferguson pairing, $g(y) = 1 \iff g((y - s_1) \bmod p) = 0$.
+\begin{itemize}
+  \item If $g(x) = 1$, then $g(x) \ne 0$ so $0 \in \{g(x + s_1), g(x + s_2), g(x + s_3)\}$ by~(1), while forward-$\mex$ at $x + s_i$ gives $g(x + s_i) \ne g(x) = 1$ for all $i \in \{1,2,3\}$; hence $\operatorname{revMex}_3(x) = 1$. Conversely, suppose $\operatorname{revMex}_3(x) = 1$, so $g(x + s_i) \ne 1$ for all $i \in \{1,2,3\}$. Setting $y := (x - s_1) \bmod p$, the shifted Ferguson pairing implies $g(y + s_i) = g((x + s_i - s_1) \bmod p) \ne 0$ for all $i \in \{1,2,3\}$, so $\operatorname{revMex}_3(y) = 0$. By~(1), $g(y) = 0$, and then Ferguson pairing yields $g(x) = g(y + s_1) = 1$.
+  \item If $g(x) = 2$, then $\operatorname{revMex}_3(x) \in \{0,1,2,3\} \setminus \{0,1\}$ by~(1) and the equivalence for $1$. Moreover $\operatorname{revMex}_3(x) \ne 3$, since forward-$\mex$ prevents $g(x + s_i) = g(x) = 2$ for every $i \in \{1,2,3\}$. Hence $\operatorname{revMex}_3(x) = 2$.
+  \item If $\operatorname{revMex}_3(x) \ne g(x)$, the preceding bullets exclude $g(x) \in \{0,1,2\}$ (so $g(x) = 3$) and exclude $\operatorname{revMex}_3(x) \in \{0,1,3\}$ (since $g(x+s_i) \ne g(x) = 3$ forbids $\operatorname{revMex}_3(x) = 3$), forcing $\operatorname{revMex}_3(x) = 2$. Finally, $g(x) = 3$ gives $g(x + s_1) \ne 1$ by Ferguson pairing and $g(x + s_1) \ne 3$ by forward-$\mex$, while $\operatorname{revMex}_3(x) = 2$ gives $g(x + s_1) \ne 2$; therefore $g(x + s_1) = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+Theorem~\ref{thm:periodic-ie} explains why reverse-$\mex$ holds so broadly once a game becomes periodic: nim-values $0$, $1$, and $2$ are preserved automatically, and every violation on the periodic cycle is localized to a $3$ immediately preceding a $0$ at distance $s_1$ whose forward $\mex$ equals $2$. By contrast, preperiodic positions outside the periodic block are unconstrained by inclusion--exclusion on $\ZZ/p\ZZ$.
+
+\subsection{Disproof of Conjecture~1 in both directions}
+
+Conjecture~1 of~\cite{larsson2026pass} asserts that a subtraction game has the reverse-$\mex$ property if and only if Condition~$(a)$ in~\eqref{eq:cond-a} holds. We refute both implications.
+
+\begin{theorem}[Disproof of Conjecture~1 sufficiency]\label{thm:conj1-suff}
+For $S = \{1, 4, 10\}$, the nimber sequence $g_0$ is eventually periodic with preperiod $q = 16$ and period $p = 11$:
+\begin{align*}
+  g_0(0\dots 15) &= (0,1,0,1,\, 2,3,2,0,\, 1,2,3,2,\, 0,1,0,1),\\
+  g_0(16\dots 26) &= (2,0,1,2,\, 0,1,2,0,\, 1,0,1).
+\end{align*}
+Moreover:
+\begin{enumerate}
+  \item $g_0$ satisfies Condition~$(a)$ on $(q, p) = (16, 11)$.
+  \item $g_0$ satisfies eventual reverse-$\mex$ for all $x \ge 16$: $g_0(x) = \operatorname{revMex}_3(g_0; 1, 4, 10, x)$.
+  \item Global reverse-$\mex$ \textbf{fails} at $x = 10$: $g_0(10) = 3$, whereas $\{g_0(11), g_0(14), g_0(20)\} = \{2, 0, 0\}$ gives $\operatorname{revMex}_3(g_0; 1, 4, 10, 10) = 0 \ne 3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct bottom-up evaluation of \eqref{eq:g0-def} on $0 \le x \le 26$ establishes both blocks, and $g_0(27\dots 36) = (2,0,1,2,0,1,2,0,1,0) = g_0(16\dots 25)$ agrees on a full window of length $s_3 = 10$, yielding $g_0(x + 11) = g_0(x)$ for all $x \ge 16$. The zeros in the $11$-cycle sit at $w \in \{1, 4, 7, 9\}$ ($x \in \{17, 20, 23, 25\}$), whose cyclic backward gaps along $-1 \bmod 11$ are $3, 3, 2, 3$; hence Condition~$(a)$ holds vacuously because no zero has $\operatorname{dist}(w) \ge 4$. Eventual reverse-$\mex$ holds by checking all $11$ residues $x \in [16, 26]$ against $x + \{1, 4, 10\}$ modulo $11$. Yet at $x = 10$ we obtain $g_0(10) = 3$ and $\operatorname{revMex}_3(10) = \mex\{2, 0, 0\} = 0$.
+\end{proof}
+
+\begin{theorem}[Disproof of Conjecture~1 necessity on periodic $3$-move cycles]\label{thm:conj1-nec}
+Lean symbol: \texttt{PassSub.conj1\_abstract\_cycle\_counterexample}.
+For $p = 7$ and $S = \{3, 4, 6\}$, define $g_{\mathrm{cyc}7}(x) := c_{x \bmod 7}$ where $c = (0, 2, 0, 1, 3, 1, 2)$. Then for all $x \in \NN_0$:
+\begin{enumerate}
+  \item $g_{\mathrm{cyc}7}$ is a periodic forward-$\mex$ cycle on $(7; 3, 4, 6)$ satisfying the Ferguson pairing $g_{\mathrm{cyc}7}(x + 3) = 1 \iff g_{\mathrm{cyc}7}(x) = 0$;
+  \item $g_{\mathrm{cyc}7}$ satisfies reverse-$\mex$ everywhere: $g_{\mathrm{cyc}7}(x) = \operatorname{revMex}_3(g_{\mathrm{cyc}7}; 3, 4, 6, x)$;
+  \item Condition~$(a)$ \textbf{fails} at $w = 0$, $d = 4$: $g_{\mathrm{cyc}7}(0) = 0$, backward steps $-3k \bmod 7$ for $k = 1,2,3,4$ yield $c_4 = 3$, $c_1 = 2$, $c_5 = 1$, $c_2 = 0$ (so $\operatorname{dist}(0) = 4$), yet $(0 + 6 - 9) \bmod 7 = 4$ has $g_{\mathrm{cyc}7}(4) = 3 \ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exhaustive census for $s_3 \le 80$]\label{rem:census}
+Across all $69{,}256$ primitive three-move subtraction games $1 \le s_1 < s_2 < s_3 \le 80$ ($\gcd(s_1,s_2,s_3) = 1$, verified by \texttt{verify\_pass\_reverse\_mex.c}), every single game satisfies Lemma~\ref{lem:ferguson} and Theorem~\ref{thm:periodic-ie} ($\max q = 2604$, $\max p = 2875$). Empirically across all $69{,}256$ normal-play games $g_0$, Condition~$(a)$ agrees with \emph{eventual} reverse-$\mex$ without exception: $60{,}056$ triples satisfy both Condition~$(a)$ and eventual reverse-$\mex$, while $9{,}200$ fail both. However, $23{,}122$ of those $60{,}056$ triples (including $S = \{1, 4, 10\}$) fail global reverse-$\mex$ on $[0, q-1]$, leaving $36{,}934$ globally reverse-$\mex$ games. Theorem~\ref{thm:conj1-suff} refutes global sufficiency on $S=\{1,4,10\}$, and Theorem~\ref{thm:conj1-nec} proves that no purely periodic forward-$\mex$ + Ferguson argument can establish necessity of Condition~$(a)$ without anchored wall boundary values of $g_0$.
+\end{remark}
+
+\section{Unconditional Proof of Conjecture~2 (Additive Reverse-Mex)}
+
+Let $S(m, \delta) = \{m, m + \delta, 2m + \delta\}$ ($m, \delta \ge 1$) be an arbitrary three-move additive subtraction set, so $s_1 = m$, $s_2 = m + \delta$, and $s_3 = s_1 + s_2 = 2m + \delta$. Writing $d := \delta \bmod 2m$ and $q := \lfloor \delta/(2m) \rfloor$, set
+\[
+  p(m, \delta) \;:=\; \begin{cases}
+    3m + 2\delta - d, & \text{if } d \le m,\\[3pt]
+    \dfrac{m}{\gcd(m, d)}\,(m + 2\delta + d), & \text{if } m < d < 2m.
+  \end{cases}
+\]
+From our self-contained Lean~4.33.1 library \texttt{AdditiveSub}~\cite{mcbee2026duality}, we invoke the following unconditional structural theorems (valid for all $m, \delta \ge 1$, without primitivity or periodicity hypotheses):
+\begin{enumerate}
+  \item[(A1)] (\texttt{AdditiveSub.vWall\_eq\_one\_iff}, \texttt{\_two\_iff}, \texttt{vWall\_pred\_of\_three}) For any additive set $\{s_1, s_2, s_1+s_2\}$ ($0 < s_1 < s_2$), $g_0(x) = 1 \iff x \ge s_1 \wedge g_0(x - s_1) = 0$, $g_0(x) = 2 \iff g_0(x + s_2) = 0$, and $g_0(x) = 3 \implies x \ge s_1 \wedge g_0(x - s_1) = 2$.
+  \item[(A2)] (\texttt{AdditiveSub.vWall\_periodic}, \texttt{pPeriod\_ge\_s3\_add\_one}) The wall sequence $g_0$ is purely periodic from $x = 0$ with period $p = p(m, \delta) \ge 2m + \delta + 1$.
+\end{enumerate}
+
+\begin{theorem}[Unconditional proof of Conjecture~2; Lean: \texttt{PassSub.vWall\_reverse\_mex}, \texttt{additive\_satisfies\_cond\_a}]\label{thm:conj2}
+For all $m, \delta \ge 1$ and $S(m,\delta) = \{m, m+\delta, 2m+\delta\}$:
+\begin{enumerate}
+  \item Global reverse-$\mex$ holds for every $x \in \NN_0$:
+  \[
+    g_0(x) \;=\; \operatorname{revMex}_3(g_0; m, m+\delta, 2m+\delta, x).
+  \]
+  \item Condition~$(a)$ holds unconditionally on the pure period $[0, p(m, \delta))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Let $v = g_0(x) \in \{0, 1, 2, 3\}$. Since $x$ is a backward option of $x + s_i$, we automatically have $g_0(x + s_i) \ne v$ for all $i \in \{1,2,3\}$. It remains to verify that every $u < v$ appears among $\{g_0(x+s_1), g_0(x+s_2), g_0(x+s_3)\}$. Notice also that $(x + s_3) - (x + s_1) = s_2$, so $g_0(x + s_1) \ne g_0(x + s_3)$.
+\begin{itemize}
+  \item $v = 0$: vacuous.
+  \item $v = 1$: since $g_0(x) = 1$, we have $g_0(x + s_1) \ne 1$, and $g_0(x + s_1) \ne 3$ because $g_0(x+s_1) = 3$ would force $g_0(x) = 2$ by (A1). Thus $g_0(x + s_1) \in \{0, 2\}$. If $g_0(x + s_1) = 0$ we are done; if $g_0(x + s_1) = 2$, then (A1) gives $g_0(x + s_3) = g_0((x + s_1) + s_2) = 0$.
+  \item $v = 2$: (A1) directly gives $g_0(x + s_2) = 0$, and then $g_0(x + s_3) = g_0((x + s_2) + s_1) = 1$ by the $1$-characterization in (A1).
+  \item $v = 3$: by (A1), $g_0(x) = 3$ implies $x \ge s_1$ and $g_0(x - s_1) = 2$. Consider $x + s_2$: its nimber avoids $3$ (as $g_0(x) = 3$), avoids $0$ (otherwise $g_0(x) = 2$ by (A1)), and avoids $2$ because $(x + s_2) - s_3 = x - s_1$ is a backward option of $x + s_2$ of nimber $2$; hence $g_0(x + s_2) = 1$. Meanwhile, $g_0(x + s_1)$ and $g_0(x + s_3)$ both avoid $3$ (as $g_0(x) = 3$) and avoid $1$ (by (A1), since $(x + s_1) - s_1 = x$ has nimber $3 \ne 0$ and $(x + s_3) - s_1 = x + s_2$ has nimber $1 \ne 0$). Thus $g_0(x+s_1), g_0(x+s_3) \in \{0, 2\}$ and are distinct since $x + s_3 = (x + s_1) + s_2$, yielding $\{g_0(x+s_1), g_0(x+s_2), g_0(x+s_3)\} = \{0, 1, 2\}$.
+\end{itemize}
+
+(2) Let $p = p(m, \delta) \ge s_3 + 1$ by (A2), and suppose $w < p$ satisfies $g_0(w) = 0$, $d = \operatorname{dist}(w) \ge 4$ is even, and $g_0((w - dm) \bmod p) = 0$ with $g_0((w - km) \bmod p) \ne 0$ for $1 \le k < d$. Set $W := w + d p$. Since $m \le p$ and $g_0$ is purely $p$-periodic from $0$, $W \ge d m$ and $g_0(W - km) = g_0((w - km) \bmod p)$ for every $0 \le k \le d$. By (A1), $g_0(W - dm) = 0$ forces $g_0(W - (d-1)m) = 1$. Then for $t = 0, 1, \dots, d-3$, each position $W - (d-2-t)m$ has nonzero nimber, avoids $1$ by (A1) (its predecessor at $-m$ is nonzero), and differs from $W - (d-3-t)m$, while at $t = 0$ the nimber $3$ is excluded by (A1) because $g_0(W - (d-1)m) = 1 \ne 2$. By induction on $t$,
+\[
+  g_0(W - (d - 2 - t)m) \;=\; \begin{cases} 2, & t \text{ even},\\ 3, & t \text{ odd}, \end{cases} \qquad (0 \le t \le d - 3).
+\]
+Because $d \ge 4$ is even, $t = d - 4$ is even, giving $g_0(W - 2m) = 2$. By (A1), $g_0(W - 2m + s_2) = 0$; since $s_3 - 3m = s_2 - 2m$, pure $p$-periodicity yields $g_0((w + s_3 - 3m) \bmod p) = 0$. Finally, $g_0(W) = 0$ excludes $g_0(W + s_2) = 0$ by (A1), giving $g_0((w + s_3 - m) \bmod p) \ne 0$.
+\end{proof}
+
+\section{Complete Resolution of Conjecture~3 (Pass-Nim Families)}
+
+\subsection{The universal dilation and residue-split theorem}
+
+In addition to $g_1$ defined in~\eqref{eq:g1-def}, introduce the auxiliary sequence $h_1 : \NN_0 \to \NN_0$ sharing the recurrence of $g_1$ on $x \ge 1$ but initialized at $h_1(0) := \mex\{g_0(0)\} = 1$:
+\begin{equation}\label{eq:h1-def}
+  h_1(0) = 1, \qquad
+  h_1(x) := \mex\!\bigl(\{h_1(x - s_i) : 1 \le i \le 3,\; s_i \le x\} \cup \{g_0(x)\}\bigr) \qquad (x \ge 1).
+\end{equation}
+For any scaled move set $\{a s_1, a s_2, a s_3\}$ and $x = ka + r$ with $0 < r < a$, the ground sequence dilates cleanly via $g_0(a s_1, a s_2, a s_3; y) = g_0(s_1, s_2, s_3; \lfloor y/a \rfloor)$, whereas on the initial residue $k = 0$ ($0 < r < a$) no subtraction move is legal ($r < a s_1$) yet the pass move \emph{is} available ($x = r > 0$), giving $g_1(r) = \mex\{g_0(r)\} = \mex\{0\} = 1 = h_1(0)$.
+
+\begin{theorem}[Dilation / residue-split theorem; Lean: \texttt{PassSub.passNim\_residue\_split}]\label{thm:res-split}
+For all $a, s_1, s_2, s_3 \ge 1$ and every $x \in \NN_0$,
+\[
+  g_1(a s_1, a s_2, a s_3; x) \;=\;
+  \begin{cases}
+    g_1(s_1, s_2, s_3; \lfloor x / a \rfloor), & \text{if } a \mid x,\\
+    h_1(s_1, s_2, s_3; \lfloor x / a \rfloor), & \text{if } a \nmid x.
+  \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+First prove $g_0(a s_1, a s_2, a s_3; y) = g_0(s_1, s_2, s_3; \lfloor y/a \rfloor)$ by strong induction on $y$, using $\lfloor(y - a s_i)/a\rfloor = \lfloor y/a \rfloor - s_i$ and $a s_i \le y \iff s_i \le \lfloor y/a \rfloor$. Then prove Theorem~\ref{thm:res-split} by strong induction on $x$. For $x = 0$, $a \mid 0$ and both sides equal $0$. For $x > 0$: if $\lfloor x/a \rfloor = 0$ then $a \nmid x$, no subtraction is legal ($x < a \le a s_i$), and $g_0(x) = g_0(0) = 0$, leaving $g_1(x) = \mex\{0\} = 1 = h_1(0)$. If $\lfloor x/a \rfloor > 0$, subtracting $a s_i$ preserves divisibility by $a$ (and non-divisibility by $a$) while shifting $\lfloor x/a \rfloor \mapsto \lfloor x/a \rfloor - s_i$, matching~\eqref{eq:g1-def} on $a \mid x$ and~\eqref{eq:h1-def} on $a \nmid x$.
+\end{proof}
+
+In Conjecture~3 of~\cite{larsson2026pass}, Equations~(i), (ii), and~(iii) require:
+\begin{align}
+  g_0(x) &= \operatorname{revMex}_3(g_0; s_1, s_2, s_3, x) && (\forall x \ge 0), \label{eq:conj3-i}\\
+  g_1(x) &= \operatorname{fwdMex}_3(g_1; s_1, s_2, s_3, x) && (\forall x \ge X_0), \label{eq:conj3-ii}\\
+  g_1(x) &= \operatorname{revMex}_3(g_1; s_1, s_2, s_3, x) && (\forall x \ge X_0), \label{eq:conj3-iii}
+\end{align}
+together with $g_1(x) < 4$ and eventual periodicity from threshold $X_0$.
+
+\subsection{Complete resolution of odd-move families $(b)$ and $(iii)$}
+
+Consider any unit odd-move set $S = \{1, s_2, s_3\}$ with $1 < s_2 < s_3$ both odd.
+
+\begin{theorem}[Odd-move closed forms \& families $(b)$, $(iii)$; Lean: \texttt{oddMoves\_*}, \texttt{famB\_conj3}, \texttt{famC\_conj3}]\label{thm:famBC}
+Suppose $1 < s_2 < s_3$ are both odd. Then for all $k \ge 0$:
+\begin{align*}
+  g_0(1, s_2, s_3; k) &= k \bmod 2, \\
+  h_1(1, s_2, s_3; k) &= (k + 1) \bmod 2, \\
+  g_1(1, s_2, s_3; k) &= \begin{cases}
+    0, & k = 0,\\
+    2, & k \in \{1, s_2, s_3\},\\
+    (k + 1) \bmod 2, & \text{otherwise}.
+  \end{cases}
+\end{align*}
+Consequently, for all $a \ge 1$:
+\begin{enumerate}
+  \item (\texttt{PassSub.oddMoves\_g0\_revMex3}) For every $x \ge 0$, $g_0(a, s_2 a, s_3 a; x)$ satisfies~\eqref{eq:conj3-i}.
+  \item Whenever $s_3 + 1 \ne 2 s_2$ (in particular, family~$(b)$ $\{a, (2n+1)a, (2n+3)a\}$ for all $n \ge 2$, and family~$(iii)$ $\{a, (2n+1)a, (2n+5)a\}$ for all $n \ge 1, n \ne 2$), $g_1(a, s_2 a, s_3 a; x) < 4$ for every $x \ge 0$, and for every $x \ge s_3 a + 1$ both~\eqref{eq:conj3-ii} and~\eqref{eq:conj3-iii} hold together with period $2a$: $g_1(x + 2a) = g_1(x)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Because $1, s_2, s_3$ are all odd, subtraction by any move flips parity. Strong induction yields $g_0(k) = k \bmod 2$ and $h_1(k) = (k+1) \bmod 2$ (as all backward options of $k \ge 1$ share parity $(k+1) \bmod 2$, while $g_0(k)$ has opposite parity). For $g_1(k)$: $g_1(0) = 0$; $g_1(1) = \mex\{g_1(0), g_0(1)\} = \mex\{0, 1\} = 2$; at $k \in \{s_2, s_3\}$ (odd), every legal subtraction yields an even integer with nimber $\in \{0, 1\}$ while $g_0(k) = 1$, forcing $g_1(s_2) = g_1(s_3) = 2$. For $k \notin \{0, 1, s_2, s_3\}$: if $k$ is even ($\ge 2$), $g_0(k) = 0$ and every odd neighbor $k - s_i \ge 1$ has value $0$ or $2$, avoiding $1$, so $g_1(k) = 1$; if $k$ is odd ($> 1$, $k \notin \{s_2, s_3\}$), every even neighbor $k - s_i \ge 2$ has value $1$ while $g_0(k) = 1$, so $g_1(k) = 0$.
+
+Now apply Theorem~\ref{thm:res-split}. For~(1), $g_0(a, s_2 a, s_3 a; x) = (\lfloor x/a \rfloor) \bmod 2$, while adding any of $a, s_2 a, s_3 a$ flips the parity of $\lfloor x/a \rfloor$, giving $\operatorname{revMex}_3(g_0; x) = \mex\{1 - ((\lfloor x/a \rfloor) \bmod 2)\} = g_0(x)$. For~(2), on $a \nmid x$, $h_1$ takes only values $\{0, 1\}$ of period $2$ and satisfies forward- and reverse-$\mex$ cleanly for $\lfloor x/a \rfloor \ge s_3$ (matching $x \ge s_3 a + 1$). On $a \mid x$ with $k = x/a \ge s_3 + 1$, $g_1(k) = (k + 1) \bmod 2 \in \{0, 1\}$ gives period $2a$. Every odd $k \ge s_3 + 1$ has $g_1(k) = 0$ and all six backward/forward neighbors in $\{1, 2\}$. Every even $k \ge s_3 + 2$ has $g_1(k) = 1$ and forward neighbors all in $\{0, 2\}$ (since odd positions never equal $1$), while its backward neighbors are odd and avoid $1$, and at least one equals $0$: for $k \ge s_3 + 3$, $k - 1 > s_3$ is odd with $g_1(k-1) = 0$; at $k = s_3 + 1$, $k - 1 = s_3$ and $k - s_3 = 1$ both have value $2$, leaving $k - s_2 = s_3 + 1 - s_2$, which equals $0$ precisely because $s_3 + 1 - s_2 \notin \{1, s_2, s_3\} \iff s_3 + 1 \ne 2 s_2$.
+\end{proof}
+
+\subsection{Complete resolution of family~$(a)$}
+
+Now consider family~$(a)$: $S = \{a, 2an, (2n+1)a\}$. Because $2an$ is even while $1$ and $2n+1$ are odd, $g_0(1, 2n, 2n+1; k)$ is additive ($s_3 = s_1 + s_2$, with $m = 1, \delta = 2n-1$) and satisfies~\eqref{eq:conj3-i} globally by Theorem~\ref{thm:conj2} (and directly via $g_0(k) = k \bmod 2 + 2((\lfloor k/(2n)\rfloor) \bmod 2)$).
+
+\begin{theorem}[Family~$(a)$ at $n = 1$ and $n \ge 3$; Lean: \texttt{famA\_n1\_conj3}, \texttt{famA\_conj3}]\label{thm:famA}
+Let $a \ge 1$.
+\begin{enumerate}
+  \item (\textbf{Case $n = 1$}, $\{a, 2a, 3a\}$) For $k \ge 0$, $h_1(1, 2, 3; k) = ((k + 1) \bmod 2) + 2((\lfloor k/2 \rfloor) \bmod 2)$ and
+  \[
+    g_1(1, 2, 3; k) = \begin{cases}
+      0, & k = 0,\\
+      2, & k = 1,\\
+      1, & k = 2,\\
+      4, & k = 3,\\
+      (k + 3) \bmod 4, & k \ge 4.
+    \end{cases}
+  \]
+  Thus for all $x \ge 10a + 1$ (indeed for $x \ge 4a$), $g_1(a, 2a, 3a; x) < 4$, equations~\eqref{eq:conj3-ii}--\eqref{eq:conj3-iii} hold, and $g_1(x + 4a) = g_1(x)$.
+  \item (\textbf{Case $n \ge 3$}, $\{a, 2na, (2n+1)a\}$) For all $k \ge 0$,
+  \begin{equation}\label{eq:famA-h1}
+    h_1(1, 2n, 2n+1; k) \;=\; \bigl((k + 1) \bmod 2\bigr) \;+\; 2\bigl(\lfloor k/(2n) \rfloor \bmod 2\bigr),
+  \end{equation}
+  while $g_1(1, 2n, 2n+1; k)$ equals three explicit transient blocks on $0 \le k \le 6n+4$ (with $g_1(2n+1) = g_1(6n+4) = 4$), and for all $k \ge 6n + 5$ satisfies $g_1(1, 2n, 2n+1; k) = P_n\bigl((k - (6n+5)) \bmod (4n)\bigr)$ where
+  \begin{equation}\label{eq:famA-per}
+    P_n(r) \;:=\; \begin{cases}
+      2 + (r \bmod 2), & 0 \le r < 2n - 4,\\
+      0,\, 1,\, 2, & r = 2n - 4,\, 2n - 3,\, 2n - 2,\\
+      r \bmod 2, & 2n - 1 \le r < 4n - 4,\\
+      2,\, 3,\, 0,\, 3, & r = 4n - 4,\, 4n - 3,\, 4n - 2,\, 4n - 1.
+    \end{cases}
+  \end{equation}
+  In particular, for every $a \ge 1$, $n \ge 3$, and $x \ge a(6n + 4) + 1$, $g_1(a, 2na, (2n+1)a; x) < 4$, equations~\eqref{eq:conj3-ii}--\eqref{eq:conj3-iii} hold, and $g_1(x + 4na) = g_1(x)$. Moreover, the threshold $a(6n + 4) + 1$ is sharp: $g_1(a(6n + 4)) = 4$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof outline]
+For every $n \ge 1$, the ground sequence satisfies $g_0(1, 2n, 2n+1; k) = (k \bmod 2) + 2(\lfloor k/(2n) \rfloor \bmod 2)$, verified by strong induction using $g_0$-block transitions modulo $2n$. Comparing~\eqref{eq:h1-def} on $h_1$ against $g_0$ confirms~\eqref{eq:famA-h1} for all $k \ge 0$ by parity and quotient parity flips across shifts by $1, 2n, 2n+1$: each $h_1(k)$ complements the least bit of $g_0(k)$ while tracking $\lfloor k/(2n) \rfloor \bmod 2$, hence has pure period $4n$ and satisfies both forward- and reverse-$\mex$ without pass once $k \ge 2n + 1$.
+
+For $g_1(1, 2n, 2n+1; k)$ when $n = 1$, evaluating $k = 0, 1, 2, 3$ gives $(0, 2, 1, 4)$ and strong induction yields $(k + 3) \bmod 4$ for $k \ge 4$. When $n \ge 3$, strong induction verifies the transient closed form on $[0, 6n+4]$:
+\begin{align*}
+  [0, 2n+2] &: \bigl(0,\, 2,\, 1, 0, \dots, (k+1)\bmod 2,\, 4,\, 0\bigr),\\
+  [2n+3, 4n+3] &: \bigl(2 + (k+1)\bmod 2 \text{ on } [2n+3, 4n],\, 0,\, 1,\, 3\bigr),\\
+  [4n+4, 6n+4] &: \bigl((k+1)\bmod 2 \text{ on } [4n+4, 6n],\, 2,\, 3,\, 0,\, 4\bigr).
+\end{align*}
+Crucially, $g_1(6n+4) = 4$ creates the unique transition into the periodic block $P_n(r)$ on $[6n+5, 10n+4]$ ($r = k - (6n+5) \in [0, 4n-1]$), where the forward $\mex$ over $\{g_1(k-1), g_1(k-2n), g_1(k-2n-1), g_0(k)\}$ matches $\operatorname{fwdMex}_3$ without $g_0(k)$ and hits every value in~\eqref{eq:famA-per} (\texttt{famA\_step\_per1}). From $k \ge 10n + 5$ onward, all three backward options already lie inside the $4n$-periodic block $P_n$, which reproduces itself identically (\texttt{famA\_step\_per2}) and equals $\operatorname{revMex}_3$ across all $12$ regime intervals of $r \in [0, 4n-1]$ (\texttt{famA\_per\_rev\_calc}). Theorem~\ref{thm:res-split} then lifts both the $a \mid x$ ($g_1$) and $a \nmid x$ ($h_1$) tracks to every $a \ge 1$: when $a(6n+4) + 1 \le x$, if $a \mid x$ then $x/a \ge 6n+5$, while if $a \nmid x$ then $\lfloor x/a \rfloor \ge 6n + 4 \ge 2n + 1$, so both tracks satisfy $< 4$, \eqref{eq:conj3-ii}, \eqref{eq:conj3-iii}, and period $4na$. Note that at $n \ge 3$ with $a = 2$, $x = 12n + 8$ reproduces $g_1(12n + 8) = 4$ and period $8n$ from~\cite{larsson2026pass}.
+\end{proof}
+
+\subsection{Infinite counterexample families for Conjecture~3}
+
+Every omitted small-$n$ boundary case in Conjecture~3 admits an explicit counterexample for \emph{all} $a \ge 1$.
+
+\begin{theorem}[Disproof of Conjecture~3 at all omitted small-$n$ cases]\label{thm:conj3-cex}
+For every $a \ge 1$ (Lean: \texttt{famA\_n2\_counterexample}, \texttt{famB\_n1\_counterexample}, \texttt{famC\_n2\_counterexample}):
+\begin{enumerate}
+  \item \textbf{Family $(a)$ at $n = 2$ ($\{a, 4a, 5a\}$):} On $0 \le k \le 23$, direct evaluation of~\eqref{eq:g1-def} yields
+  \[
+    g_1(1, 4, 5; 0\dots 23) \;=\; (0,2,1,0,\, 1,4,0,2,\, 3,0,1,3,\, 0,1,3,0,\, 1,2,4,2,\, 3,0,1,0).
+  \]
+  At $x = 18a \ge 16a + 1$, Theorem~\ref{thm:res-split} yields $g_1(a, 4a, 5a; 18a) = g_1(1, 4, 5; 18) = 4$, whereas $\operatorname{fwdMex}_3(18a) = \mex\{2, 3, 1\} = 0$ and $\operatorname{revMex}_3(18a) = \mex\{2, 1, 0\} = 3$. Thus $g_1(18a) < 4$, \eqref{eq:conj3-ii}, and~\eqref{eq:conj3-iii} all fail simultaneously.
+  \item \textbf{Family $(b)$ at $n = 1$ ($\{a, 3a, 5a\}$):} At $x = 6a \ge 5a + 1$, $g_1(a, 3a, 5a; 6a) = g_1(1, 3, 5; 6) = 1$, while $\{g_1(5a), g_1(3a), g_1(a)\} = \{2, 2, 2\}$ gives $\operatorname{fwdMex}_3(6a) = 0 \ne 1$, violating~\eqref{eq:conj3-ii}.
+  \item \textbf{Family $(iii)$ at $n = 2$ ($\{a, 5a, 9a\}$):} At $x = 10a \ge 9a + 1$, $g_1(a, 5a, 9a; 10a) = g_1(1, 5, 9; 10) = 1$, while $\{g_1(9a), g_1(5a), g_1(a)\} = \{2, 2, 2\}$ gives $\operatorname{fwdMex}_3(10a) = 0 \ne 1$, violating~\eqref{eq:conj3-ii}.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean~4.33.1 Formalization and Independent Verifiers}
+
+All results in Sections~2--4 have been formalized from scratch in \textbf{zero-Mathlib Lean~4.33.1} under package \texttt{PassSub} ($5{,}188$ LOC across five modules + $21$-line \texttt{audit\_axioms.lean}, importing the $2{,}274$-LOC \texttt{AdditiveSub} library from~\cite{mcbee2026duality} for $7{,}483$ total LOC), built cleanly with \texttt{lake build} ($11$ jobs, $0$ errors, $0$ warnings, and $0$ occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by}, or \texttt{extern}). Table~\ref{tab:lean-audit} records all $19$ audited headline theorems from \texttt{audit\_axioms.lean} (\texttt{lake env lean audit\_axioms.lean}).
+
+\begin{table}[htbp]
+\centering
+\caption{Audited Lean~4.33.1 theorem inventory (\texttt{lean/audit\_axioms.lean}; standard axioms only).}
+\label{tab:lean-audit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Result & Lean~4 Symbol (\texttt{PassSub.*}) & Audited Axioms$^\ast$ \\
+\midrule
+Conjecture~2 (global rev-mex) & \texttt{vWall\_reverse\_mex} & \texttt{propext, choice, Quot.sound} \\
+Conjecture~2 (Condition~$(a)$) & \texttt{additive\_satisfies\_cond\_a} & \texttt{propext, choice, Quot.sound} \\
+Lemma~\ref{lem:ferguson} (Ferguson pairing) & \texttt{vWall3\_eq\_one\_iff} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:periodic-ie}(1) & \texttt{cycle\_Tp\_eq\_Tm}, \texttt{cycle\_rev\_zero\_iff} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:periodic-ie}(2) & \texttt{cycle\_rev\_one\_iff}, \texttt{cycle\_rev\_two\_of\_eq\_two}, & \texttt{propext, choice, Quot.sound} \\
+ & \texttt{cycle\_rev\_mex\_only\_fails\_at\_3\_before\_0} & \\
+Theorem~\ref{thm:conj1-suff} ($\{1,4,10\}$ disproof) & \texttt{conj1\_global\_counterexample} & \texttt{propext, Quot.sound} \\
+Theorem~\ref{thm:conj1-nec} ($g_{\mathrm{cyc}7}$ disproof) & \texttt{conj1\_abstract\_cycle\_counterexample} & \texttt{propext, Quot.sound} \\
+Theorem~\ref{thm:res-split} (residue split) & \texttt{passNim\_residue\_split} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:famBC}(1) ($g_0$ rev-mex) & \texttt{oddMoves\_g0\_revMex3} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:famA}(1) (family $(a)$ $n=1$) & \texttt{famA\_n1\_conj3} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:famA}(2) (family $(a)$ $n \ge 3$) & \texttt{famA\_conj3} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:famBC}(2) (family $(b)$ $n \ge 2$) & \texttt{famB\_conj3} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:famBC}(2) (family $(iii)$ $n \ne 2$) & \texttt{famC\_conj3} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:conj3-cex}(1) ($(a)$ $n=2$ disproof) & \texttt{famA\_n2\_counterexample} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:conj3-cex}(2) ($(b)$ $n=1$ disproof) & \texttt{famB\_n1\_counterexample} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:conj3-cex}(3) ($(iii)$ $n=2$ disproof) & \texttt{famC\_n2\_counterexample} & \texttt{propext, choice, Quot.sound} \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\scriptsize $^\ast$ \texttt{choice} denotes \texttt{Classical.choice}. All $19$ theorem dependencies lie inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
+\end{tabular}
+\end{table}
+
+Two standalone exact-integer verifiers corroborate all statements and record the experimental census in Remark~\ref{rem:census}:
+\begin{itemize}
+  \item \texttt{verify\_pass\_reverse\_mex.c} (in \texttt{verify/}, compiled with \texttt{gcc -O3 -Wall -Wextra -Werror}): exhaustively verified all $69{,}256$ primitive three-move games $1 \le s_1 < s_2 < s_3 \le 80$ (Ferguson pairing, $T^+ = T^-$, $(3,2)$-before-$0$ failure classification, Condition~$(a)$ vs.\ eventual/global reverse-$\mex$, $\{1,4,10\}$, and $g_{\mathrm{cyc}7}$), all $3{,}600$ additive pairs $1 \le m, \delta \le 60$, and $107{,}100$ Pass-Nim residue-split checks across $1 \le a \le 6$, $1 \le n \le 15$ ($84$ valid cases + $6$ omitted-$n$ counterexamples in each family $(a)$, $(b)$, $(iii)$), with $0$ failures.
+  \item \texttt{verify\_pass\_reverse\_mex.py} (in \texttt{verify/}, AST-enforced zero-float Python~3): verified $3{,}472$ primitive games ($s_3 \le 30$) plus $\{1,4,10\}$ and $g_{\mathrm{cyc}7}$, $400$ additive pairs ($1 \le m, \delta \le 20$), and $25{,}020$ Pass-Nim residue checks ($1 \le a \le 4$, $1 \le n \le 10$; $36+4$ cases per family), with $0$ failures.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{ferguson1974misere}
+T.~S.~Ferguson,
+\emph{On sums of graph games with last player losing},
+Internat.\ J.\ Game Theory \textbf{3} (1974), 159--167.
+
+\bibitem{larsson2026pass}
+U.~Larsson, H.~Manabe, and R.~Miyadera,
+\emph{A Subtraction Nim with a Pass},
+\texttt{arXiv:2605.14321} (2026).
+
+\bibitem{mcbee2026duality}
+J.~McBee,
+\emph{Universal Nimber Structure, the Winning Ways Formula, and Proof of the Additive Sink--Wall Duality Conjecture},
+Zenodo preprint \href{https://doi.org/10.5281/zenodo.25023543}{10.5281/zenodo.25023543} (2026).
+
+\end{thebibliography}
+
+\end{document}

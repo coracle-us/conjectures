@@ -1,0 +1,9 @@
+name = "pass_sub"
+version = "0.1.0"
+defaultTargets = ["PassSub"]
+
+[[lean_lib]]
+name = "AdditiveSub"
+
+[[lean_lib]]
+name = "PassSub"

@@ -84,4 +84,19 @@ def SatisfiesCondA (g : Nat → Nat) (q p s1 s3 : Nat) : Prop :=
     (∀ k : Nat, 1 ≤ k → k < d → g (q + subMod w (k * s1) p) ≠ 0) →
     g (q + subMod (w + s3) s1 p) ≠ 0 ∧ g (q + subMod (w + s3) (3 * s1) p) = 0
 
+/-- Pointwise symmetrized Condition (a): at every zero `w < p` whose minimal backward gap
+    `d` along `-s1 (mod p)` is even with `d ≥ 4`, the Condition (a) witness holds along
+    either `s3` or `s2`. -/
+def SatisfiesCondASym (g : Nat → Nat) (q p s1 s2 s3 : Nat) : Prop :=
+  0 < p ∧
+  ∀ w d : Nat,
+    w < p →
+    g (q + w) = 0 →
+    4 ≤ d →
+    d % 2 = 0 →
+    g (q + subMod w (d * s1) p) = 0 →
+    (∀ k : Nat, 1 ≤ k → k < d → g (q + subMod w (k * s1) p) ≠ 0) →
+    ((g (q + subMod (w + s3) s1 p) ≠ 0 ∧ g (q + subMod (w + s3) (3 * s1) p) = 0) ∨
+     (g (q + subMod (w + s2) s1 p) ≠ 0 ∧ g (q + subMod (w + s2) (3 * s1) p) = 0))
+
 end PassSub

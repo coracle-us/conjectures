@@ -1825,6 +1825,554 @@ theorem vWall3_condA_implies_revMexFrom {s1 s2 s3 q p : Nat}
   rw [hx_eq, hx1_eq, hx2_eq, hx3_eq]
   exact hrev_g (x - q)
 
+private theorem cycle_rmFail_breaks_condA_at_w_s2 {g : Nat → Nat} {p s1 s2 s3 : Nat}
+    (hc : PeriodicFwdCycle g p s1 s2 s3)
+    (hferg : ∀ x, g (x + s1) = 1 ↔ g x = 0) {x : Nat}
+    (hx3 : g x = 3) (hrm2 : revMex3 g s1 s2 s3 x = 2) :
+    ¬ (g (0 + subMod ((x + s1) % p + s2) s1 p) ≠ 0 ∧
+       g (0 + subMod ((x + s1) % p + s2) (3 * s1) p) = 0) := by
+  rintro ⟨hne0, h3eq0⟩
+  simp only [Nat.zero_add] at hne0 h3eq0
+  rw [subMod_add_mod_left hc.hp,
+      show x + s1 + s2 = x + s2 + s1 by omega] at hne0 h3eq0
+  have heq_w : subMod (x + s2 + s1) s1 p = (x + s2) % p := by
+    rw [add_subMod_eq hc.hp (by omega : s1 ≤ x + s2 + s1), Nat.add_sub_cancel]
+  rw [heq_w, periodic_eq_mod hc.hp hc.hper] at hne0
+  have h3_eq : subMod (x + s2 + s1) (3 * s1) p = subMod (subMod (x + s2) s1 p) s1 p := by
+    rw [show 3 * s1 = s1 + 2 * s1 by omega, ← subMod_subMod hc.hp, heq_w,
+        subMod_mod_left hc.hp, show 2 * s1 = s1 + s1 by omega, ← subMod_subMod hc.hp]
+  rw [h3_eq] at h3eq0
+  have h1 : g (subMod (x + s2) s1 p) = 1 := (hferg_sub hc hferg _).2 h3eq0
+  have hne1 : g (x + s2) ≠ 1 := by
+    have hne := (cycle_sub_ne hc (x + s2)).1
+    rw [h1] at hne
+    exact hne.symm
+  have hne2 : g (x + s2) ≠ 2 := by
+    unfold revMex3 at hrm2
+    exact ((mex3_eq_two_iff _ _ _).1 hrm2).2.2.2.1
+  have hne3 : g (x + s2) ≠ 3 := by
+    have hadd := cycle_add_ne hc x
+    rw [hx3] at hadd
+    exact hadd.2.1
+  have hlt := cycle_lt_four hc (x + s2)
+  omega
+
+/-- Symmetrized Condition `(a)` is sufficient for reverse-mex everywhere on every
+    periodic 3-move cycle satisfying forward-mex and Ferguson pairing. -/
+theorem cycle_condASym_implies_revMex {g : Nat → Nat} {p s1 s2 s3 : Nat}
+    (hc : PeriodicFwdCycle g p s1 s2 s3)
+    (hferg : ∀ x, g (x + s1) = 1 ↔ g x = 0)
+    (hcond : SatisfiesCondASym g 0 p s1 s2 s3) :
+    ∀ x, g x = revMex3 g s1 s2 s3 x := by
+  intro x
+  exact Classical.byContradiction fun hne => by
+    have hfail := cycle_rev_mex_only_fails_at_3_before_0 hc hferg (Ne.symm hne)
+    obtain ⟨d, hd4, hdeven, hd0, hdmin⟩ :=
+      cycle_rmFail_even_gap hc hferg hfail.1 hfail.2.1 hfail.2.2
+    have hw_lt : (x + s1) % p < p := Nat.mod_lt _ hc.hp
+    have hw0 : g (0 + (x + s1) % p) = 0 := by
+      rw [Nat.zero_add, periodic_eq_mod hc.hp hc.hper]
+      exact hfail.2.2
+    rcases hcond.2 ((x + s1) % p) d hw_lt hw0 hd4 hdeven hd0 hdmin with h3 | h2
+    · exact cycle_rmFail_breaks_condA_at_w hc hferg hfail.1 hfail.2.1 h3
+    · exact cycle_rmFail_breaks_condA_at_w_s2 hc hferg hfail.1 hfail.2.1 h2
+
+/-- Reverse-mex everywhere implies pointwise symmetrized Condition `(a)` on every
+    periodic 3-move cycle satisfying forward-mex and Ferguson pairing. -/
+theorem cycle_revMex_implies_condASym {g : Nat → Nat} {p s1 s2 s3 : Nat}
+    (hc : PeriodicFwdCycle g p s1 s2 s3)
+    (hferg : ∀ x, g (x + s1) = 1 ↔ g x = 0)
+    (hrev : ∀ x, g x = revMex3 g s1 s2 s3 x) :
+    SatisfiesCondASym g 0 p s1 s2 s3 := by
+  refine ⟨hc.hp, ?_⟩
+  intro w d hw hg0 hd4 hdeven hgd0 hmin
+  let a : Nat → Nat := fun m => subMod w (m * s1) p
+  have ha0 : g (a 0) = 0 := by
+    simpa [a, Nat.zero_mul, subMod_zero, Nat.zero_add, Nat.mod_eq_of_lt hw] using hg0
+  have ha_d : g (a d) = 0 := by
+    simpa [a, Nat.zero_add] using hgd0
+  have ha_step_add : ∀ m, g (a (m + 1) + s1) = g (a m) := fun m => g_sub_mul_add hc w m s1
+  have ha_step_sub : ∀ m, g (subMod (a m) s1 p) = g (a (m + 1)) := fun m =>
+    (g_sub_mul_succ hc w m s1).symm
+  have ha_mod_succ : ∀ m, (a (m + 1) + s1) % p = a m % p := fun m => by
+    dsimp only [a]
+    rw [show (m + 1) * s1 = m * s1 + s1 by rw [Nat.add_mul, Nat.one_mul],
+        ← subMod_subMod hc.hp, subMod_add_right hc.hp]
+  have g_add_shift_s1 : ∀ m c, g (a (m + 1) + c + s1) = g (a m + c) := fun m c => by
+    apply g_eq_of_mod_eq hc
+    rw [show a (m + 1) + c + s1 = (a (m + 1) + s1) + c by omega,
+        Nat.add_mod (a (m + 1) + s1), ha_mod_succ, ← Nat.add_mod]
+  have g_shift_sub_s1 : ∀ m c, g (subMod (a (m + 1)) c p + s1) = g (subMod (a m) c p) := fun m c => by
+    rw [g_sub_add_comm hc]
+    apply g_eq_of_mod_eq hc
+    rw [← subMod_mod_left hc.hp, ha_mod_succ, subMod_mod_left hc.hp]
+  have ha_ne0 : ∀ m, 1 ≤ m → m < d → g (a m) ≠ 0 := fun m hm1 hmd => by
+    simpa [a, Nat.zero_add] using hmin m hm1 hmd
+  have ha_ne1 : ∀ m, 1 ≤ m → m + 1 < d → g (a m) ≠ 1 := fun m hm1 hmd h1 => by
+    have h0 := (hferg_sub hc hferg (a m)).1 h1
+    rw [ha_step_sub m] at h0
+    exact ha_ne0 (m + 1) (by omega) (by omega) h0
+  have ha1_23 : g (a 1) = 2 ∨ g (a 1) = 3 := by
+    have hlt := cycle_lt_four hc (a 1)
+    have hn0 := ha_ne0 1 (by omega) (by omega)
+    have hn1 := ha_ne1 1 (by omega) (by omega)
+    omega
+  have ha2_23 : g (a 2) = 2 ∨ g (a 2) = 3 := by
+    have hlt := cycle_lt_four hc (a 2)
+    have hn0 := ha_ne0 2 (by omega) (by omega)
+    have hn1 := ha_ne1 2 (by omega) (by omega)
+    omega
+  -- Witness builder: from g (a 1 + s') = 1 and g (a 1 + s) ≠ 0, derive Condition (a) along axis s
+  have hbuild_axis : ∀ s s', ((s = s3 ∧ s' = s2) ∨ (s = s2 ∧ s' = s3)) →
+      g (a 1 + s') = 1 → g (a 1 + s) ≠ 0 →
+      g (0 + subMod (w + s) s1 p) ≠ 0 ∧ g (0 + subMod (w + s) (3 * s1) p) = 0 := by
+    intro s s' hax ha1_sp ha1_s_ne0
+    have ha2_sp0 : g (a 2 + s') = 0 := by
+      apply (hferg (a 2 + s')).1
+      rw [g_add_shift_s1 1 s']
+      exact ha1_sp
+    have hrm_a2 : revMex3 g s1 s2 s3 (a 2) = 2 ∨ revMex3 g s1 s2 s3 (a 2) = 3 := by
+      rcases ha2_23 with h2 | h3
+      · left; exact (hrev (a 2)).symm.trans h2
+      · right; exact (hrev (a 2)).symm.trans h3
+    have h1_mem_a2 : g (a 2 + s1) = 1 ∨ g (a 2 + s2) = 1 ∨ g (a 2 + s3) = 1 := by
+      unfold revMex3 at hrm_a2
+      rcases hrm_a2 with hr2 | hr3
+      · exact ((mex3_eq_two_iff _ _ _).1 hr2).2.1
+      · exact ((mex3_eq_three_iff _ _ _).1 hr3).2.1
+    have ha2_s1_ne1 : g (a 2 + s1) ≠ 1 := by
+      rw [ha_step_add 1]
+      rcases ha1_23 with h | h <;> omega
+    have ha2_s_1 : g (a 2 + s) = 1 := by
+      rcases hax with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · rcases h1_mem_a2 with h | h | h
+        · exact absurd h ha2_s1_ne1
+        · omega
+        · exact h
+      · rcases h1_mem_a2 with h | h | h
+        · exact absurd h ha2_s1_ne1
+        · exact h
+        · omega
+    constructor
+    · have hz1_eq : g (0 + subMod (w + s) s1 p) = g (a 1 + s) := by
+        simp only [Nat.zero_add]
+        rw [← g_sub_add_comm hc w s s1]
+        dsimp only [a]
+        rw [Nat.one_mul]
+      rw [hz1_eq]
+      exact ha1_s_ne0
+    · have hz2_eq : g (0 + subMod (w + s) (3 * s1) p) = g (subMod (a 2 + s) s1 p) := by
+        simp only [Nat.zero_add, a]
+        rw [← g_sub_add_comm hc w s (3 * s1), show 3 * s1 = 2 * s1 + s1 by omega,
+            ← subMod_subMod hc.hp, g_sub_add_comm hc (subMod w (2 * s1) p) s s1]
+      rw [hz2_eq, ← hferg_sub hc hferg (a 2 + s)]
+      exact ha2_s_1
+  rcases ha1_23 with ha1_2 | ha1_3
+  · -- Case g (a 1) = 2:
+    have hrm_a1 : revMex3 g s1 s2 s3 (a 1) = 2 := (hrev (a 1)).symm.trans ha1_2
+    unfold revMex3 at hrm_a1
+    have ht1 := (mex3_eq_two_iff _ _ _).1 hrm_a1
+    have ha1_s1_0 : g (a 1 + s1) = 0 := by rw [ha_step_add 0]; exact ha0
+    -- Choose s' with g (a 1 + s') = 1, s the other of {s2, s3}, and prove g (a 1 + s) ≠ 0
+    have hpair1 : (g (a 1 + s2) = 1 ∧ g (a 1 + s3) ≠ 1) ∨ (g (a 1 + s3) = 1 ∧ g (a 1 + s2) ≠ 1) ∨ (g (a 1 + s2) = 1 ∧ g (a 1 + s3) = 1) := by
+      rcases ht1.2.1 with h | h | h
+      · omega
+      · by_cases h3 : g (a 1 + s3) = 1
+        · exact Or.inr (Or.inr ⟨h, h3⟩)
+        · exact Or.inl ⟨h, h3⟩
+      · by_cases h2 : g (a 1 + s2) = 1
+        · exact Or.inr (Or.inr ⟨h2, h⟩)
+        · exact Or.inr (Or.inl ⟨h, h2⟩)
+    -- Contradiction lemma if g (a 1 + s) = 0 and g (a 1 + s') = 1 under ha1_2
+    have hno_zero : ∀ s s', ((s = s3 ∧ s' = s2) ∨ (s = s2 ∧ s' = s3)) →
+        g (a 1 + s') = 1 → g (a 1 + s) = 0 → False := by
+      intro s s' hax ha1_sp1 ha1_s0
+      have ha_val : ∀ m, 1 ≤ m → m + 1 < d → g (a m) = (if m % 2 = 1 then 2 else 3) := by
+        intro m
+        induction m with
+        | zero => intro hm; omega
+        | succ m ih =>
+          intro hm1 hmd
+          cases m with
+          | zero => exact ha1_2
+          | succ m =>
+            have hn0 := ha_ne0 (m + 2) (by omega) (by omega)
+            have hn1 := ha_ne1 (m + 2) (by omega) (by omega)
+            have hlt := cycle_lt_four hc (a (m + 2))
+            have ih_prev := ih (by omega) (by omega)
+            have hdiff : g (a (m + 2)) ≠ g (a (m + 1)) := by
+              have hne := (cycle_sub_ne hc (a (m + 1))).1
+              rw [ha_step_sub (m + 1)] at hne
+              exact hne
+            rw [show m + 1 + 1 = m + 2 by omega]
+            by_cases hmod : (m + 1) % 2 = 1
+            · have hmod2 : (m + 2) % 2 ≠ 1 := by omega
+              simp only [hmod, hmod2, ↓reduceIte] at ih_prev ⊢
+              omega
+            · have hmod2 : (m + 2) % 2 = 1 := by omega
+              simp only [hmod, hmod2, ↓reduceIte] at ih_prev ⊢
+              omega
+      have ha_23 : ∀ m, 1 ≤ m → m + 1 < d → g (a m) = 2 ∨ g (a m) = 3 := fun m hm1 hmd => by
+        have hv := ha_val m hm1 hmd
+        by_cases hm : m % 2 = 1 <;> simp [hm] at hv <;> omega
+      have ha_dm1 : g (a (d - 1)) = 1 := by
+        apply (hferg_sub hc hferg (a (d - 1))).2
+        rw [ha_step_sub (d - 1), show d - 1 + 1 = d by omega]
+        exact ha_d
+      let t := (d - 2) / 2
+      have ht1_ : 1 ≤ t := by omega
+      have hd_eq : d = 2 * t + 2 := by omega
+      have htop_1 : (g (a 1 + s2) = 0 ∧ g (a 1 + s3) = 1) ∨ (g (a 1 + s2) = 1 ∧ g (a 1 + s3) = 0) := by
+        rcases hax with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact Or.inr ⟨ha1_sp1, ha1_s0⟩
+        · exact Or.inl ⟨ha1_s0, ha1_sp1⟩
+      have htop_pair : ∀ k, k ≤ 2 * t - 1 →
+          (g (a (k + 1) + s2) = 0 ∧ g (a (k + 1) + s3) = 1) ∨
+          (g (a (k + 1) + s2) = 1 ∧ g (a (k + 1) + s3) = 0) := by
+        intro k hk
+        cases k with
+        | zero => exact htop_1
+        | succ k =>
+          rw [show k + 1 + 1 = k + 2 by omega]
+          apply pair01_of_add_rev23 hc hferg
+          · exact ha_23 (k + 2) (by omega) (by omega)
+          · rw [ha_step_add (k + 1)]
+            exact ha_23 (k + 1) (by omega) (by omega)
+      have htop_even : ∀ k, k ≤ 2 * t - 1 →
+          (k % 2 = 0 → g (a (k + 1) + s2) = g (a 1 + s2) ∧ g (a (k + 1) + s3) = g (a 1 + s3)) ∧
+          (k % 2 = 1 → g (a (k + 1) + s2) = g (a 1 + s3) ∧ g (a (k + 1) + s3) = g (a 1 + s2)) := by
+        intro k
+        induction k with
+        | zero => intro _; refine ⟨fun _ => ⟨rfl, rfl⟩, fun h => by omega⟩
+        | succ k ih =>
+          intro hk
+          have ihk := ih (by omega)
+          have hp0 := htop_pair k (by omega)
+          have hp1 := htop_pair (k + 1) hk
+          have hu_step : g (a (k + 1) + s2) = 1 ↔ g (a (k + 2) + s2) = 0 := by
+            have h1 := hferg (a (k + 2) + s2); rw [g_add_shift_s1 (k + 1) s2] at h1; exact h1
+          have hv_step : g (a (k + 1) + s3) = 1 ↔ g (a (k + 2) + s3) = 0 := by
+            have h1 := hferg (a (k + 2) + s3); rw [g_add_shift_s1 (k + 1) s3] at h1; exact h1
+          have hfl := strip_step_flip hu_step hv_step hp0 hp1
+          constructor <;> intro hm
+          · have hm' : k % 2 = 1 := by omega
+            rcases ihk.2 hm' with ⟨e2, e3⟩
+            rw [show k + 1 + 1 = k + 2 by omega]
+            rcases htop_1 with ⟨t2, t3⟩ | ⟨t2, t3⟩ <;> rcases hfl with ⟨_, b2, _, b3⟩ | ⟨_, b2, _, b3⟩ <;> omega
+          · have hm' : k % 2 = 0 := by omega
+            rcases ihk.1 hm' with ⟨e2, e3⟩
+            rw [show k + 1 + 1 = k + 2 by omega]
+            rcases htop_1 with ⟨t2, t3⟩ | ⟨t2, t3⟩ <;> rcases hfl with ⟨_, b2, _, b3⟩ | ⟨_, b2, _, b3⟩ <;> omega
+      have hbot_pair : ∀ k, k ≤ 2 * t - 2 →
+          (g (subMod (a (k + 1)) s2 p) = 0 ∧ g (subMod (a (k + 1)) s3 p) = 1) ∨
+          (g (subMod (a (k + 1)) s2 p) = 1 ∧ g (subMod (a (k + 1)) s3 p) = 0) := by
+        intro k hk
+        apply pair01_of_sub_mex23 hc
+        · exact ha_23 (k + 1) (by omega) (by omega)
+        · rw [ha_step_sub (k + 1)]
+          exact ha_23 (k + 2) (by omega) (by omega)
+      have hbot_even : ∀ k, k ≤ 2 * t - 2 →
+          (k % 2 = 0 → g (subMod (a (k + 1)) s2 p) = g (subMod (a 1) s2 p) ∧
+                       g (subMod (a (k + 1)) s3 p) = g (subMod (a 1) s3 p)) ∧
+          (k % 2 = 1 → g (subMod (a (k + 1)) s2 p) = g (subMod (a 1) s3 p) ∧
+                       g (subMod (a (k + 1)) s3 p) = g (subMod (a 1) s2 p)) := by
+        intro k
+        induction k with
+        | zero => intro _; refine ⟨fun _ => ⟨rfl, rfl⟩, fun h => by omega⟩
+        | succ k ih =>
+          intro hk
+          have ihk := ih (by omega)
+          have hp0 := hbot_pair k (by omega)
+          have hp1 := hbot_pair (k + 1) hk
+          have hu_step : g (subMod (a (k + 1)) s2 p) = 1 ↔ g (subMod (a (k + 1 + 1)) s2 p) = 0 := by
+            have h1 := hferg (subMod (a (k + 1 + 1)) s2 p); rw [g_shift_sub_s1 (k + 1) s2] at h1; exact h1
+          have hv_step : g (subMod (a (k + 1)) s3 p) = 1 ↔ g (subMod (a (k + 1 + 1)) s3 p) = 0 := by
+            have h1 := hferg (subMod (a (k + 1 + 1)) s3 p); rw [g_shift_sub_s1 (k + 1) s3] at h1; exact h1
+          have hfl := strip_step_flip hu_step hv_step hp0 hp1
+          have hbot1 := hbot_pair 0 (by omega)
+          constructor <;> intro hm
+          · have hm' : k % 2 = 1 := by omega
+            rcases ihk.2 hm' with ⟨e2, e3⟩
+            rcases hbot1 with ⟨t2, t3⟩ | ⟨t2, t3⟩ <;> rcases hfl with ⟨_, b2, _, b3⟩ | ⟨_, b2, _, b3⟩ <;> omega
+          · have hm' : k % 2 = 0 := by omega
+            rcases ihk.1 hm' with ⟨e2, e3⟩
+            rcases hbot1 with ⟨t2, t3⟩ | ⟨t2, t3⟩ <;> rcases hfl with ⟨_, b2, _, b3⟩ | ⟨_, b2, _, b3⟩ <;> omega
+      let z := a (2 * t)
+      have hz3 : g z = 3 := by
+        have hv := ha_val (2 * t) (by omega) (by omega)
+        have hne : (2 * t) % 2 ≠ 1 := by omega
+        simp only [hne, ↓reduceIte] at hv
+        exact hv
+      have hzm1 : g (subMod z s1 p) = 1 := by
+        rw [ha_step_sub (2 * t), show 2 * t + 1 = d - 1 by omega]
+        exact ha_dm1
+      have htop_eq_raw := (htop_even (2 * t - 1) (Nat.le_refl _)).2 (by omega)
+      rw [show 2 * t - 1 + 1 = 2 * t by omega] at htop_eq_raw
+      rcases htop_eq_raw with ⟨htop_s2, htop_s3⟩
+      have hbot_eq_raw := (hbot_even (2 * t - 2) (Nat.le_refl _)).1 (by omega)
+      rw [show 2 * t - 2 + 1 = 2 * t - 1 by omega] at hbot_eq_raw
+      rcases hbot_eq_raw with ⟨hbot_s2, hbot_s3⟩
+      have hcore : ∀ (u v : Nat),
+          ((u = s2 ∧ v = s3) ∨ (u = s3 ∧ v = s2)) →
+          g (subMod z u p) = 0 → g (subMod z v p) = 2 → False := by
+        intro u v huv hzu0 hzv2
+        have ha_u_ne0 : g (subMod (a (2 * t - 1)) u p) ≠ 0 := by
+          have hrm0 := (cycle_rev_zero_iff hc (subMod z u p)).1 hzu0
+          unfold revMex3 at hrm0
+          have hnz := (mex3_not_mem (g (subMod z u p + s1)) (g (subMod z u p + s2))
+            (g (subMod z u p + s3))).1
+          rw [hrm0] at hnz
+          have heq_p : g (subMod z u p + s1) = g (subMod (a (2 * t - 1)) u p) := by
+            have := g_shift_sub_s1 (2 * t - 1) u
+            rw [show 2 * t - 1 + 1 = 2 * t by omega] at this
+            exact this
+          omega
+        have hbp := hbot_pair (2 * t - 2) (Nat.le_refl _)
+        rw [show 2 * t - 2 + 1 = 2 * t - 1 by omega] at hbp
+        have ha_p_u1 : g (subMod (a (2 * t - 1)) u p) = 1 := by
+          rcases huv with ⟨hu2, _⟩ | ⟨hu3, _⟩
+          · rw [hu2] at ha_u_ne0 ⊢; rcases hbp with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+          · rw [hu3] at ha_u_ne0 ⊢; rcases hbp with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+        have ha_p_v0 : g (subMod (a (2 * t - 1)) v p) = 0 := by
+          rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+          · rw [hv3]; rw [hu2] at ha_p_u1; rcases hbp with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+          · rw [hv2]; rw [hu3] at ha_p_u1; rcases hbp with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+        have ha1_u1 : g (subMod (a 1) u p) = 1 := by
+          rcases huv with ⟨hu2, _⟩ | ⟨hu3, _⟩
+          · rw [hu2] at ha_p_u1 ⊢; rw [← hbot_s2]; exact ha_p_u1
+          · rw [hu3] at ha_p_u1 ⊢; rw [← hbot_s3]; exact ha_p_u1
+        have hrm1 := (cycle_rev_one_iff hc hferg (subMod (a 1) u p)).1 ha1_u1
+        unfold revMex3 at hrm1
+        have h0in := ((mex3_eq_one_iff _ _ _).1 hrm1).1
+        have h_a1us1_ne0 : g (subMod (a 1) u p + s1) ≠ 0 := by
+          rw [g_shift_sub_s1 0 u]
+          have hsub := cycle_sub_ne hc (a 0)
+          rw [ha0] at hsub
+          rcases huv with ⟨hu2, _⟩ | ⟨hu3, _⟩
+          · rw [hu2]; exact hsub.2.1
+          · rw [hu3]; exact hsub.2.2
+        have h_a1uu_eq : g (subMod (a 1) u p + u) = 2 := by
+          rw [g_sub_add hc (a 1) u, ha1_2]
+        have h_a1uv_0 : g (subMod (a 1) u p + v) = 0 := by
+          rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+          · subst hu2; subst hv3; rcases h0in with h | h | h
+            · exact absurd h h_a1us1_ne0
+            · omega
+            · exact h
+          · subst hu3; subst hv2; rcases h0in with h | h | h
+            · exact absurd h h_a1us1_ne0
+            · exact h
+            · omega
+        have h_a1v_ne0 : g (a 1 + v) ≠ 0 := by
+          have hne := cycle_sub_ne hc (a 1 + v)
+          have hcomm : g (subMod (a 1 + v) u p) = g (subMod (a 1) u p + v) := (g_sub_add_comm hc (a 1) v u).symm
+          rcases huv with ⟨hu2, _⟩ | ⟨hu3, _⟩
+          · intro h0; apply hne.2.1; rw [← hu2, hcomm, h_a1uv_0, h0]
+          · intro h0; apply hne.2.2; rw [← hu3, hcomm, h_a1uv_0, h0]
+        have htp1 := htop_1
+        have h_a1u_0 : g (a 1 + u) = 0 := by
+          rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+          · subst hu2; subst hv3; rcases htp1 with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+          · subst hu3; subst hv2; rcases htp1 with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+        have hrm2z := cycle_rev_two_of_eq_two hc hferg hzv2
+        unfold revMex3 at hrm2z
+        have ht2 := (mex3_eq_two_iff _ _ _).1 hrm2z
+        have h_zvs1_0 : g (subMod z v p + s1) = 0 := by
+          have hs := g_shift_sub_s1 (2 * t - 1) v
+          rw [show 2 * t - 1 + 1 = 2 * t by omega] at hs
+          rw [show z = a (2 * t) from rfl, hs]
+          exact ha_p_v0
+        have h_zvv_3 : g (subMod z v p + v) = 3 := by rw [g_sub_add hc z v, hz3]
+        have h_zvu_1 : g (subMod z v p + u) = 1 := by
+          have h1m := ht2.2.1
+          rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+          · subst hu2; subst hv3; rcases h1m with h | h | h
+            · omega
+            · exact h
+            · omega
+          · subst hu3; subst hv2; rcases h1m with h | h | h
+            · omega
+            · omega
+            · exact h
+        have h_zu_ne1 : g (z + u) ≠ 1 := by
+          have hne := cycle_sub_ne hc (z + u)
+          have hcomm : g (subMod (z + u) v p) = g (subMod z v p + u) := (g_sub_add_comm hc z u v).symm
+          rcases huv with ⟨_, hv3⟩ | ⟨_, hv2⟩
+          · intro h1; apply hne.2.2; rw [← hv3, hcomm, h_zvu_1, h1]
+          · intro h1; apply hne.2.1; rw [← hv2, hcomm, h_zvu_1, h1]
+        have h_a1v_1 : g (a 1 + v) = 1 := by
+          rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+          · subst hu2; subst hv3; rcases htp1 with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+          · subst hu3; subst hv2; rcases htp1 with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+        rcases huv with ⟨hu2, hv3⟩ | ⟨hu3, hv2⟩
+        · rw [hu2] at h_zu_ne1; rw [hv3] at h_a1v_1
+          have heq : g (z + s2) = g (a 1 + s3) := htop_s2
+          omega
+        · rw [hu3] at h_zu_ne1; rw [hv2] at h_a1v_1
+          have heq : g (z + s3) = g (a 1 + s2) := htop_s3
+          omega
+      have hmz := hc.hmex z
+      rw [hz3, hzm1] at hmz
+      have h2mem := ((mex3_eq_three_iff _ _ _).1 hmz.symm).2.2.1
+      have h0mem := ((mex3_eq_three_iff _ _ _).1 hmz.symm).1
+      rcases h2mem with h | h | h
+      · omega
+      · refine hcore s3 s2 (Or.inr ⟨rfl, rfl⟩) ?_ h
+        rcases h0mem with h0 | h0 | h0 <;> first | exact h0 | omega
+      · refine hcore s2 s3 (Or.inl ⟨rfl, rfl⟩) ?_ h
+        rcases h0mem with h0 | h0 | h0 <;> first | exact h0 | omega
+    rcases hpair1 with ⟨h2_1, h3_ne1⟩ | ⟨h3_1, h2_ne1⟩ | ⟨h2_1, h3_1⟩
+    · have h3_ne0 : g (a 1 + s3) ≠ 0 := fun h0 => hno_zero s3 s2 (Or.inl ⟨rfl, rfl⟩) h2_1 h0
+      exact Or.inl (hbuild_axis s3 s2 (Or.inl ⟨rfl, rfl⟩) h2_1 h3_ne0)
+    · have h2_ne0 : g (a 1 + s2) ≠ 0 := fun h0 => hno_zero s2 s3 (Or.inr ⟨rfl, rfl⟩) h3_1 h0
+      exact Or.inr (hbuild_axis s2 s3 (Or.inr ⟨rfl, rfl⟩) h3_1 h2_ne0)
+    · exact Or.inl (hbuild_axis s3 s2 (Or.inl ⟨rfl, rfl⟩) h2_1 (by omega))
+  · -- Case g (a 1) = 3:
+    have hrm_a1 : revMex3 g s1 s2 s3 (a 1) = 3 := (hrev (a 1)).symm.trans ha1_3
+    unfold revMex3 at hrm_a1
+    have ht3 := (mex3_eq_three_iff _ _ _).1 hrm_a1
+    have ha1_s1_0 : g (a 1 + s1) = 0 := by rw [ha_step_add 0]; exact ha0
+    have h1m := ht3.2.1
+    have h2m := ht3.2.2.1
+    rcases h1m with h | h | h
+    · omega
+    · have h3_2 : g (a 1 + s3) = 2 := by
+        rcases h2m with h2 | h2 | h2 <;> first | exact h2 | omega
+      exact Or.inl (hbuild_axis s3 s2 (Or.inl ⟨rfl, rfl⟩) h (by omega))
+    · have h2_2 : g (a 1 + s2) = 2 := by
+        rcases h2m with h2 | h2 | h2 <;> first | exact h2 | omega
+      exact Or.inr (hbuild_axis s2 s3 (Or.inr ⟨rfl, rfl⟩) h (by omega))
+
+/-- **Cycle Equivalence Theorem (`RevMex <-> Cond(a^{sym})`)**: On every periodic 3-move cycle
+    satisfying forward-mex and Ferguson 0–1 pairing, reverse-mex everywhere is equivalent to
+    pointwise symmetrized Condition `(a)`. -/
+theorem cycle_revMex_iff_condASym {g : Nat → Nat} {p s1 s2 s3 : Nat}
+    (hc : PeriodicFwdCycle g p s1 s2 s3)
+    (hferg : ∀ x, g (x + s1) = 1 ↔ g x = 0) :
+    (∀ x, g x = revMex3 g s1 s2 s3 x) ↔ SatisfiesCondASym g 0 p s1 s2 s3 :=
+  ⟨cycle_revMex_implies_condASym hc hferg, cycle_condASym_implies_revMex hc hferg⟩
+
+/-- **Anchored Eventual Equivalence Theorem (`RevMexFrom <-> Cond(a^{sym})`)**: For any
+    anchored 3-move subtraction game `0 < s1 < s2 < s3` periodic from `q` with period `p > 0`,
+    eventual reverse-mex (`x ≥ q`) is equivalent to pointwise symmetrized Condition `(a)`
+    on `[q, q + p)`. -/
+theorem vWall3_revMexFrom_iff_condASym {s1 s2 s3 q p : Nat}
+    (hs1 : 0 < s1) (hs12 : s1 < s2) (hs23 : s2 < s3) (hp : 0 < p)
+    (hper : ∀ x, q ≤ x → vWall3 s1 s2 s3 (x + p) = vWall3 s1 s2 s3 x) :
+    RevMexFrom (vWall3 s1 s2 s3) q s1 s2 s3 ↔ SatisfiesCondASym (vWall3 s1 s2 s3) q p s1 s2 s3 := by
+  have hs2 : 0 < s2 := by omega
+  have hs3 : 0 < s3 := by omega
+  let g : Nat → Nat := fun u => vWall3 s1 s2 s3 (q + u % p)
+  have hcyc : PeriodicFwdCycle g p s1 s2 s3 := by
+    refine ⟨hp, ?_, ?_⟩
+    · intro u; dsimp only [g]; rw [Nat.add_mod_right]
+    · intro u
+      let M := q + u % p + (s3 + 1) * p
+      have hs3_mul : s3 ≤ (s3 + 1) * p :=
+        Nat.le_trans (by omega : s3 ≤ s3 + 1) (Nat.le_mul_of_pos_right (s3 + 1) hp)
+      have hgu : g u = vWall3 s1 s2 s3 M := by
+        dsimp only [g]; rw [vWall3_shift_mul_p hper (s3 + 1) (q + u % p) (by omega)]
+      have hg_sub : ∀ a, a ≤ s3 → g (subMod u a p) = vWall3 s1 s2 s3 (M - a) := by
+        intro a ha
+        have hm := vWall3_period_mod hp hper (M - a) (by omega)
+        have hrem : (M - a - q) % p = subMod u a p := by
+          have hsub_q : M - a - q = u % p + ((s3 + 1) * p - a) := by
+            have ha_mul : a ≤ (s3 + 1) * p := Nat.le_trans ha hs3_mul; omega
+          rw [hsub_q]; unfold subMod
+          have hle : a % p ≤ p := Nat.le_of_lt (Nat.mod_lt a hp)
+          have hdm : (a / p) * p + a % p = a := by rw [Nat.mul_comm]; exact Nat.div_add_mod a p
+          have heq : u % p + ((s3 + 1) * p - a) + (a / p + 1) * p = u % p + p - a % p + (s3 + 1) * p := by
+            have ha_mul : a ≤ (s3 + 1) * p := Nat.le_trans ha hs3_mul
+            have h3 : (a / p + 1) * p = a / p * p + p := by rw [Nat.add_mul, Nat.one_mul]
+            omega
+          rw [← Nat.add_mul_mod_self_right (u % p + ((s3 + 1) * p - a)) (a / p + 1) p,
+              heq, Nat.add_mul_mod_self_right]
+          exact subMod_mod_left (a := u) (b := a) hp
+        have hg_sub_eq : g (subMod u a p) = vWall3 s1 s2 s3 (q + (M - a - q) % p) := by
+          rw [hrem]; dsimp only [g]; rw [Nat.mod_eq_of_lt (subMod_lt hp)]
+        rw [hm, hg_sub_eq]
+      rw [hgu, hg_sub s1 (by omega), hg_sub s2 (by omega), hg_sub s3 (Nat.le_refl _),
+          vWall3_eq hs1 hs2 hs3 M]
+      unfold wall3Opts mex3
+      simp only [show s1 ≤ M by omega, show s2 ≤ M by omega, show s3 ≤ M by omega, ↓reduceIte]
+      rfl
+  have hferg_g : ∀ u, g (u + s1) = 1 ↔ g u = 0 := by
+    intro u
+    let N := q + u % p + (s1 + 1) * p
+    have hgu : g u = vWall3 s1 s2 s3 N := by
+      dsimp only [g]; rw [vWall3_shift_mul_p hper (s1 + 1) (q + u % p) (by omega)]
+    have hgu1 : g (u + s1) = vWall3 s1 s2 s3 (N + s1) := by
+      rw [vWall3_period_mod hp hper (N + s1) (by omega)]
+      dsimp only [g]
+      have heq : (N + s1 - q) % p = (u + s1) % p := by
+        have hs : N + s1 - q = u % p + s1 + (s1 + 1) * p := by omega
+        rw [hs, Nat.add_mul_mod_self_right, Nat.add_mod (u % p), Nat.mod_mod, ← Nat.add_mod]
+      rw [heq]
+    have hf := vWall3_eq_one_iff hs1 (by omega : s1 ≤ s2) (by omega : s1 ≤ s3) (N + s1)
+    have hle : s1 ≤ N + s1 := by omega
+    rw [hgu1, hgu]
+    simp only [hle, Nat.add_sub_cancel, true_and] at hf
+    exact hf
+  have hiff_g := cycle_revMex_iff_condASym hcyc hferg_g
+  have hrev_iff : RevMexFrom (vWall3 s1 s2 s3) q s1 s2 s3 ↔ ∀ u, g u = revMex3 g s1 s2 s3 u := by
+    constructor
+    · intro hrm u
+      have hx := hrm (q + u % p) (by omega)
+      have h0 : vWall3 s1 s2 s3 (q + u % p) = g u := rfl
+      have hsh : ∀ c, vWall3 s1 s2 s3 (q + u % p + c) = g (u + c) := fun c => by
+        rw [vWall3_period_mod hp hper (q + u % p + c) (by omega)]
+        dsimp only [g]
+        have hh : (q + u % p + c - q) % p = (u + c) % p := by
+          have : q + u % p + c - q = u % p + c := by omega
+          rw [this, Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+        rw [hh]
+      unfold revMex3 at hx ⊢
+      rw [h0, hsh s1, hsh s2, hsh s3] at hx
+      exact hx
+    · intro hrg x hx
+      have hx_eq : vWall3 s1 s2 s3 x = g (x - q) := vWall3_period_mod hp hper x hx
+      have hsh : ∀ c, vWall3 s1 s2 s3 (x + c) = g ((x - q) + c) := fun c => by
+        rw [vWall3_period_mod hp hper (x + c) (by omega)]
+        dsimp only [g]
+        have hh : (x + c - q) % p = ((x - q) + c) % p := by
+          have : x + c - q = (x - q) + c := by omega
+          rw [this]
+        rw [hh]
+      unfold revMex3 at hrg ⊢
+      rw [hx_eq, hsh s1, hsh s2, hsh s3]
+      exact hrg (x - q)
+  have hca_iff : SatisfiesCondASym (vWall3 s1 s2 s3) q p s1 s2 s3 ↔ SatisfiesCondASym g 0 p s1 s2 s3 := by
+    constructor
+    · intro ⟨_, hq⟩
+      refine ⟨hp, fun w d hw hg0 hd4 hdeven hgd0 hmin => ?_⟩
+      have hca := hq w d hw
+        (by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt hw] using hg0)
+        hd4 hdeven
+        (by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w) (b := d * s1) hp)] using hgd0)
+        (fun k hk1 hkd => by
+          have hk := hmin k hk1 hkd
+          simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w) (b := k * s1) hp)] using hk)
+      rcases hca with ⟨ha, hb⟩ | ⟨ha, hb⟩
+      · left; exact ⟨by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s3) (b := s1) hp)] using ha,
+                     by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s3) (b := 3 * s1) hp)] using hb⟩
+      · right; exact ⟨by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s2) (b := s1) hp)] using ha,
+                      by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s2) (b := 3 * s1) hp)] using hb⟩
+    · intro ⟨_, h0⟩
+      refine ⟨hp, fun w d hw hg0 hd4 hdeven hgd0 hmin => ?_⟩
+      have hca := h0 w d hw
+        (by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt hw] using hg0)
+        hd4 hdeven
+        (by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w) (b := d * s1) hp)] using hgd0)
+        (fun k hk1 hkd => by
+          have hk := hmin k hk1 hkd
+          simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w) (b := k * s1) hp)] using hk)
+      rcases hca with ⟨ha, hb⟩ | ⟨ha, hb⟩
+      · left; exact ⟨by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s3) (b := s1) hp)] using ha,
+                     by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s3) (b := 3 * s1) hp)] using hb⟩
+      · right; exact ⟨by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s2) (b := s1) hp)] using ha,
+                      by simpa [g, Nat.zero_add, Nat.mod_eq_of_lt (subMod_lt (a := w + s2) (b := 3 * s1) hp)] using hb⟩
+  exact hrev_iff.trans (hiff_g.trans hca_iff.symm)
+
 end CondASufficiency
 
 end PassSub

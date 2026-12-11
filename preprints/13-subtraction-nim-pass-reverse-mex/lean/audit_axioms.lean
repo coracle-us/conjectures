@@ -12,6 +12,8 @@ import PassSub
 #print axioms PassSub.conj1_abstract_cycle_counterexample
 #print axioms PassSub.cycle_condA_implies_revMex
 #print axioms PassSub.vWall3_condA_implies_revMexFrom
+#print axioms PassSub.cycle_revMex_iff_condASym
+#print axioms PassSub.vWall3_revMexFrom_iff_condASym
 #print axioms PassSub.passNim_residue_split
 #print axioms PassSub.oddMoves_g0_revMex3
 #print axioms PassSub.famA_n1_conj3

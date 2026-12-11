@@ -45,9 +45,9 @@
 \keywords{subtraction games, reverse-mex, Nim with a pass, Grundy values, Ferguson pairing, Condition (a), Lean 4}
 
 \begin{abstract}
-In Section~5 (\emph{Conjectures}) of \texttt{arXiv:2605.14321} (\emph{A Subtraction Nim with a Pass}), Larsson, Manabe, and Miyadera formulated three conjectures on the reverse-$\mex$ property of three-move subtraction games $S = \{s_1, s_2, s_3\}$ ($0 < s_1 < s_2 < s_3$), both without and with a one-time pass move. We resolve all three conjectures completely and provide a self-contained, zero-Mathlib Lean~4.33.1 formalization across all $21$ headline results.
+In Section~5 (\emph{Conjectures}) of \texttt{arXiv:2605.14321} (\emph{A Subtraction Nim with a Pass}), Larsson, Manabe, and Miyadera formulated three conjectures on the reverse-$\mex$ property of three-move subtraction games $S = \{s_1, s_2, s_3\}$ ($0 < s_1 < s_2 < s_3$), both without and with a one-time pass move. We resolve all three conjectures completely and provide a self-contained, zero-Mathlib Lean~4.33.1 formalization across all $23$ headline results.
 
-First, we settle \textbf{Conjecture~1} in full by separating periodic/eventual sufficiency from global sufficiency and abstract cycle necessity. By proving a universal periodic inclusion--exclusion theorem on $\ZZ/p\ZZ$ ($T^+ = T^-$) together with Ferguson's $0$-$1$ pairing, we show that on every periodic forward-$\mex$ cycle over $\{s_1, s_2, s_3\}$, reverse-$\mex$ automatically holds at all nim-values $0, 1, 2$ and can fail only when $g(x) = 3$, $\operatorname{revMex}_3(x) = 2$, and $g(x + s_1) = 0$. Via a coupled top/bottom $(0,1)$ strip-parity induction, we prove unconditionally that \textbf{Condition~$(a)$ implies reverse-$\mex$} on every periodic forward-$\mex$ cycle satisfying Ferguson pairing (\texttt{cycle\_\allowbreak condA\_\allowbreak implies\_\allowbreak revMex}), and therefore implies \textbf{eventual reverse-$\mex$} ($x \ge q$) for every anchored three-move subtraction game $0 < s_1 < s_2 < s_3$ (\texttt{vWall3\_\allowbreak condA\_\allowbreak implies\_\allowbreak revMexFrom}). Conversely, Condition~$(a)$ is neither sufficient for \emph{global} reverse-$\mex$---refuted by $S = \{1, 4, 10\}$ (period $p = 11$, preperiod $q = 16$), which satisfies Condition~$(a)$ and eventual reverse-$\mex$ for $x \ge 16$ yet fails at $x = 10$ ($g_0(10) = 3 \ne 0 = \operatorname{revMex}_3(10)$)---nor necessary even for periodic forward-$\mex$ cycles satisfying Ferguson pairing and reverse-$\mex$ everywhere, refuted by the primitive $7$-cycle $g_{\mathrm{cyc}7} = (0, 2, 0, 1, 3, 1, 2)$ on $S = \{3, 4, 6\}$ at $(w, d) = (0, 4)$.
+First, we settle \textbf{Conjecture~1} in full by separating periodic/eventual sufficiency from global sufficiency and abstract cycle necessity, and by establishing an exact eventual equivalence. By proving a universal periodic inclusion--exclusion theorem on $\ZZ/p\ZZ$ ($T^+ = T^-$) together with Ferguson's $0$-$1$ pairing, we show that on every periodic forward-$\mex$ cycle over $\{s_1, s_2, s_3\}$, reverse-$\mex$ automatically holds at all nim-values $0, 1, 2$ and can fail only when $g(x) = 3$, $\operatorname{revMex}_3(x) = 2$, and $g(x + s_1) = 0$. Via a coupled top/bottom $(0,1)$ strip-parity induction, we prove unconditionally that \textbf{Condition~$(a)$ implies reverse-$\mex$} on every periodic forward-$\mex$ cycle satisfying Ferguson pairing (\texttt{cycle\_\allowbreak condA\_\allowbreak implies\_\allowbreak revMex}), and therefore implies \textbf{eventual reverse-$\mex$} ($x \ge q$) for every anchored three-move subtraction game $0 < s_1 < s_2 < s_3$ (\texttt{vWall3\_\allowbreak condA\_\allowbreak implies\_\allowbreak revMexFrom}). Conversely, Condition~$(a)$ is neither sufficient for \emph{global} reverse-$\mex$---refuted by $S = \{1, 4, 10\}$ (period $p = 11$, preperiod $q = 16$), which satisfies Condition~$(a)$ and eventual reverse-$\mex$ for $x \ge 16$ yet fails at $x = 10$ ($g_0(10) = 3 \ne 0 = \operatorname{revMex}_3(10)$)---nor necessary even for periodic forward-$\mex$ cycles satisfying Ferguson pairing and reverse-$\mex$ everywhere, refuted by the primitive $7$-cycle $g_{\mathrm{cyc}7} = (0, 2, 0, 1, 3, 1, 2)$ on $S = \{3, 4, 6\}$ at $(w, d) = (0, 4)$. Closing this necessity gap completely, we prove that pointwise symmetrizing Condition~$(a)$ across $\{s_2, s_3\}$ (Condition~$(a^{\mathrm{sym}})$) gives an \textbf{exact if-and-only-if characterization} of reverse-$\mex$ on every periodic forward-$\mex$ cycle satisfying Ferguson pairing (\texttt{cycle\_\allowbreak revMex\_\allowbreak iff\_\allowbreak condASym}) and of eventual reverse-$\mex$ ($x \ge q$) on every anchored three-move subtraction game (\texttt{vWall3\_\allowbreak revMexFrom\_\allowbreak iff\_\allowbreak condASym}).
 
 Second, we prove \textbf{Conjecture~2} unconditionally for every additive set $S(m, \delta) = \{m, m+\delta, 2m+\delta\}$ ($m, \delta \ge 1$): reverse-$\mex$ holds globally for all $x \ge 0$, and Condition~$(a)$ holds across both linear and quadratic regimes.
 
@@ -94,10 +94,11 @@ Condition~$(a)$ thus tests every even gap $d \ge 4$ between consecutive $\cP$-po
 \toprule
 Conjecture & Verdict & Exact Mathematical Content \& Witnesses \\
 \midrule
-\textbf{Conj.~1} & \textbf{Proved (eventual)} & Universal sufficiency: Cond.~$(a) \Rightarrow$ rev-mex on every fwd-$\mex$ cycle \\
+\textbf{Conj.~1} & \textbf{Proved (iff eventual)} & Universal sufficiency: Cond.~$(a) \Rightarrow$ rev-mex on every fwd-$\mex$ cycle \\
 (global / & \textbf{Refuted} & \quad w/ Ferguson pairing and anchored $x \ge q$ (Thm.~\ref{thm:condA-suff}). \\
-abstract) & \textbf{(global suff. \&} & Global suff.\ fails at $S=\{1,4,10\}$ ($q=16, p=11$, fails at $x=10$). \\
- & \textbf{cycle nec.)} & Cycle nec.\ fails at $g_{\mathrm{cyc}7}$ on $\{3,4,6\}$ ($p=7$, $(w,d)=(0,4)$). \\
+abstract) & \textbf{(global suff. \&} & Exact iff: $\operatorname{revMex}_3$ (for $x \ge q$) $\iff$ Cond.~$(a^{\mathrm{sym}})$ (Thm.~\ref{thm:condASym-iff}). \\
+ & \textbf{cycle nec.)} & Global suff.\ fails at $S=\{1,4,10\}$ ($q=16, p=11$, fails at $x=10$). \\
+ & & Cycle nec.\ fails at $g_{\mathrm{cyc}7}$ on $\{3,4,6\}$ ($p=7$, $(w,d)=(0,4)$). \\
  & & Universal structure: $T^+=T^-$; rev-mex fails only at $(3,2)$ before $0$. \\[3pt]
 \textbf{Conj.~2} & \textbf{Proved} & Global rev-mex ($\forall x \ge 0$) and Cond.~$(a)$ hold unconditionally for \\
 (additive) & ($\forall m, \delta \ge 1$) & \quad every $S(m,\delta) = \{m, m+\delta, 2m+\delta\}$. \\[3pt]
@@ -234,6 +235,28 @@ Hence $d \ge 4$ is even, contradicting Step~1 via Condition~$(a)$ at $(w, d)$.
 (2) Define $g(u) := g_0(q + (u \bmod p))$ for $u \in \NN_0$. Evaluating at shifted offsets $M := q + (u \bmod p) + (s_3 + 1)p$ and $N := q + (u \bmod p) + (s_1 + 1)p$ via eventual $p$-periodicity from $q$ and Lemma~\ref{lem:ferguson} shows that $g$ is a periodic forward-$\mex$ cycle on $(p; s_1, s_2, s_3)$ satisfying $g(u + s_1) = 1 \iff g(u) = 0$ for all $u \in \NN_0$, together with Condition~$(a)$ on $[0, p)$. Applying part~(1) gives $g(u) = \operatorname{revMex}_3(g; s_1, s_2, s_3, u)$ for all $u \in \NN_0$, and evaluating at $u = x - q$ proves $g_0(x) = \operatorname{revMex}_3(g_0; s_1, s_2, s_3, x)$ for all $x \ge q$.
 \end{proof}
 
+As noted below in Theorem~\ref{thm:conj1-nec}, Condition~\eqref{eq:cond-a} fails necessity on $g_{\mathrm{cyc}7}$ only because~\eqref{eq:cond-a} privileges $s_3$ over $s_2$. Defining pointwise symmetrized Condition~$(a^{\mathrm{sym}})$ (\texttt{PassSub.\allowbreak SatisfiesCondASym}) yields an exact if-and-only-if characterization. Specifically, for every $w \in \{0, \dots, p-1\}$ with $g(q + w) = 0$ whose minimal backward gap $d = \operatorname{dist}(w) \ge 4$ along $-s_1 \pmod{p}$ is even, Condition~$(a^{\mathrm{sym}})$ holds if and only if
+\begin{multline}\label{eq:cond-a-sym}
+  \bigl(g(q + ((w + s_3 - s_1) \bmod p)) \ne 0 \land g(q + ((w + s_3 - 3 s_1) \bmod p)) = 0\bigr)\\
+  \;\lor\;
+  \bigl(g(q + ((w + s_2 - s_1) \bmod p)) \ne 0 \land g(q + ((w + s_2 - 3 s_1) \bmod p)) = 0\bigr).
+\end{multline}
+
+\begin{theorem}[Exact equivalence for periodic and eventual reverse-$\mex$; Lean: \texttt{cycle\_\allowbreak revMex\_\allowbreak iff\_\allowbreak condASym}, \texttt{vWall3\_\allowbreak revMexFrom\_\allowbreak iff\_\allowbreak condASym}]\label{thm:condASym-iff}
+Let $0 < s_1 < s_2 < s_3$ and $p \ge 1$.
+\begin{enumerate}
+  \item Every periodic forward-$\mex$ cycle $g$ of period $p$ on $S = \{s_1, s_2, s_3\}$ satisfying Ferguson pairing $g(x + s_1) = 1 \iff g(x) = 0$ (for all $x \in \NN_0$) satisfies reverse-$\mex$ everywhere if and only if Condition~$(a^{\mathrm{sym}})$~\eqref{eq:cond-a-sym} holds on $[0, p)$.
+  \item If the anchored wall sequence $g_0$ of $S = \{s_1, s_2, s_3\}$ is eventually periodic from $q \ge 0$ with period $p$, then $g_0$ satisfies eventual reverse-$\mex$ ($g_0(x) = \operatorname{revMex}_3(g_0; s_1, s_2, s_3, x)$ for all $x \ge q$) if and only if Condition~$(a^{\mathrm{sym}})$~\eqref{eq:cond-a-sym} holds on $[q, q + p)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) ($\Leftarrow$) In Theorem~\ref{thm:condA-suff}(1), Step~2 and Step~3 depend only on symmetric periodic forward-$\mex$ and Ferguson pairing, forcing $d \ge 4$ even at any reverse-$\mex$ violation $x = a_1$ with $w = (x + s_1) \bmod p$. Step~1 applied along either $s_3$ or $s_2$ (\texttt{cycle\_\allowbreak rmFail\_\allowbreak breaks\_\allowbreak condA\_\allowbreak at\_\allowbreak w\_\allowbreak s2}) shows that \emph{both} disjuncts of~\eqref{eq:cond-a-sym} fail at $(w, d)$, contradicting Condition~$(a^{\mathrm{sym}})$.
+
+($\Rightarrow$) Conversely, assume reverse-$\mex$ holds everywhere on $g$, let $g(w) = 0$ have minimal even backward gap $d \ge 4$ along $-s_1 \pmod{p}$, and set $a_m := (w - m s_1) \bmod p$. Since $d \ge 4$, $g(a_0) = 0$, $g(a_1), g(a_2) \in \{2, 3\}$ (by forward-$\mex$, Ferguson pairing, and minimality of $d$), and $g(a_{d-1}) = 1$. Whenever $\{s, s'\} = \{s_2, s_3\}$ satisfies $g(a_1 + s') = 1$ and $g(a_1 + s) \ne 0$, Ferguson pairing gives $g(a_2 + s') = 0$, while reverse-$\mex$ at $a_2$ ($g(a_2) \in \{2, 3\}$) forces $1 \in \{g(a_2 + s_1), g(a_2 + s), g(a_2 + s')\}$; since $g(a_2 + s_1) = g(a_1) \in \{2, 3\}$ and $g(a_2 + s') = 0$, this forces $g(a_2 + s) = 1$, whence Ferguson pairing yields $g((w + s - 3 s_1) \bmod p) = g(a_2 + s - s_1) = 0$ alongside $g((w + s - s_1) \bmod p) = g(a_1 + s) \ne 0$. If $g(a_1) = 3 = \operatorname{revMex}_3(a_1)$, then $\{g(a_1 + s_2), g(a_1 + s_3)\} = \{1, 2\}$, supplying such a pair $(s, s')$ immediately. If $g(a_1) = 2 = \operatorname{revMex}_3(a_1)$, then $1 \in \{g(a_1 + s_2), g(a_1 + s_3)\}$, and the same coupled even-$d$ strip-parity contradiction from Theorem~\ref{thm:condA-suff}(1) excludes $\{g(a_1 + s_2), g(a_1 + s_3)\} = \{0, 1\}$, forcing the non-$1$ neighbor $g(a_1 + s)$ to be nonzero (either $g(a_1 + s) = 1$ as well, in which case we still pick $(s_3, s_2)$, or $g(a_1 + s) \ge 2$). Thus Condition~$(a^{\mathrm{sym}})$ holds along either $s_3$ or $s_2$.
+
+(2) Follows immediately from part~(1) via the same eventual-to-periodic reduction $g(u) := g_0(q + (u \bmod p))$.
+\end{proof}
+
 \subsection{Disproof of global sufficiency and periodic-cycle necessity}
 
 Conjecture~1 of~\cite{larsson2026pass} asserts that a subtraction game has the \emph{global} reverse-$\mex$ property ($x \ge 0$) if and only if Condition~$(a)$ in~\eqref{eq:cond-a} holds. While Theorem~\ref{thm:condA-suff} proves that Condition~$(a)$ is unconditionally sufficient for \emph{eventual} reverse-$\mex$ ($x \ge q$), both global sufficiency and periodic-cycle necessity fail.
@@ -266,7 +289,7 @@ For $p = 7$ and $S = \{3, 4, 6\}$, define $g_{\mathrm{cyc}7}(x) := c_{x \bmod 7}
 \end{theorem}
 
 \begin{remark}[Exhaustive census for $s_3 \le 80$]\label{rem:census}
-Across all $69{,}256$ primitive three-move subtraction games $1 \le s_1 < s_2 < s_3 \le 80$ ($\gcd(s_1,s_2,s_3) = 1$, verified by \texttt{verify\_pass\_reverse\_mex.c}), every single game satisfies Lemma~\ref{lem:ferguson} and Theorem~\ref{thm:periodic-ie} ($\max q = 2604$, $\max p = 2875$). Empirically across all $69{,}256$ normal-play games $g_0$, Condition~$(a)$ agrees with \emph{eventual} reverse-$\mex$ without exception: $60{,}056$ triples satisfy both Condition~$(a)$ and eventual reverse-$\mex$, while $9{,}200$ fail both. Theorem~\ref{thm:condA-suff} proves the ``Condition~$(a) \Rightarrow$ eventual reverse-$\mex$'' implication unconditionally for all $0 < s_1 < s_2 < s_3$. However, $23{,}122$ of those $60{,}056$ triples (including $S = \{1, 4, 10\}$) fail global reverse-$\mex$ on $[0, q-1]$, leaving $36{,}934$ globally reverse-$\mex$ games. Theorem~\ref{thm:conj1-suff} refutes global sufficiency on $S=\{1,4,10\}$, and Theorem~\ref{thm:conj1-nec} proves that no purely periodic forward-$\mex$ + Ferguson argument can establish necessity of Condition~$(a)$ without anchored wall boundary values of $g_0$, isolating anchored eventual necessity as the sole surviving boundary question.
+Across all $69{,}256$ primitive three-move subtraction games $1 \le s_1 < s_2 < s_3 \le 80$ ($\gcd(s_1,s_2,s_3) = 1$, verified by \texttt{verify\_pass\_reverse\_mex.c}), every single game satisfies Lemma~\ref{lem:ferguson} and Theorem~\ref{thm:periodic-ie} ($\max q = 2604$, $\max p = 2875$). Empirically across all $69{,}256$ normal-play games $g_0$, Condition~$(a)$ agrees with \emph{eventual} reverse-$\mex$ without exception: $60{,}056$ triples satisfy both Condition~$(a)$ and eventual reverse-$\mex$, while $9{,}200$ fail both. Theorem~\ref{thm:condA-suff} proves the ``Condition~$(a) \Rightarrow$ eventual reverse-$\mex$'' implication unconditionally for all $0 < s_1 < s_2 < s_3$, and Theorem~\ref{thm:condASym-iff} establishes the exact equivalence ``eventual reverse-$\mex$ $\iff$ Condition~$(a^{\mathrm{sym}})$'' both on every periodic forward-$\mex$ cycle and on every anchored game. Meanwhile, $23{,}122$ of those $60{,}056$ triples (including $S = \{1, 4, 10\}$) fail global reverse-$\mex$ on $[0, q-1]$, leaving $36{,}934$ globally reverse-$\mex$ games. Theorem~\ref{thm:conj1-suff} refutes global sufficiency on $S=\{1,4,10\}$, and Theorem~\ref{thm:conj1-nec} proves that no purely periodic forward-$\mex$ + Ferguson argument can establish necessity of the asymmetric Condition~$(a)$ without anchored boundary constraints.
 \end{remark}
 
 \section{Unconditional Proof of Conjecture~2 (Additive Reverse-Mex)}
@@ -435,7 +458,7 @@ For every $a \ge 1$ (Lean: \texttt{famA\_n2\_counterexample}, \texttt{famB\_n1\_
 
 \section{Lean~4.33.1 Formalization and Independent Verifiers}
 
-All results in Sections~2--4 have been formalized from scratch in \textbf{zero-Mathlib Lean~4.33.1} under package \texttt{PassSub} ($5{,}945$ LOC across five modules + $23$-line \texttt{audit\_axioms.lean}, importing the $2{,}274$-LOC \texttt{AdditiveSub} library from~\cite{mcbee2026duality} for $8{,}242$ total LOC), built cleanly with \texttt{lake build} ($11$ jobs, $0$ errors, $0$ warnings, and $0$ occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by}, or \texttt{extern}). Table~\ref{tab:lean-audit} records all $21$ audited headline theorems from \texttt{audit\_axioms.lean} (\texttt{lake env lean audit\_axioms.lean}).
+All results in Sections~2--4 have been formalized from scratch in \textbf{zero-Mathlib Lean~4.33.1} under package \texttt{PassSub} ($6{,}508$ LOC across five modules + $25$-line \texttt{audit\_axioms.lean}, importing the $2{,}270$-LOC \texttt{AdditiveSub} library from~\cite{mcbee2026duality} for $8{,}803$ total LOC), built cleanly with \texttt{lake build} ($11$ jobs, $0$ errors, $0$ warnings, and $0$ occurrences of \texttt{sorry}, \texttt{admit}, custom \texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by}, or \texttt{extern}). Table~\ref{tab:lean-audit} records all $23$ audited headline theorems from \texttt{audit\_axioms.lean} (\texttt{lake env lean audit\_axioms.lean}).
 
 \begin{table}[htbp]
 \centering
@@ -455,6 +478,8 @@ Theorem~\ref{thm:periodic-ie}(2) & \texttt{cycle\_rev\_one\_iff}, \texttt{cycle\
  & \texttt{cycle\_rev\_mex\_only\_fails\_at\_3\_before\_0} & \\
 Theorem~\ref{thm:condA-suff}(1) (cycle Cond.~$(a)$) & \texttt{cycle\_condA\_implies\_revMex} & \texttt{propext, choice, Quot.sound} \\
 Theorem~\ref{thm:condA-suff}(2) (anchored Cond.~$(a)$) & \texttt{vWall3\_condA\_implies\_revMexFrom} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:condASym-iff}(1) (cycle $\iff$ $(a^{\mathrm{sym}})$) & \texttt{cycle\_revMex\_iff\_condASym} & \texttt{propext, choice, Quot.sound} \\
+Theorem~\ref{thm:condASym-iff}(2) (anchored $\iff$ $(a^{\mathrm{sym}})$) & \texttt{vWall3\_revMexFrom\_iff\_condASym} & \texttt{propext, choice, Quot.sound} \\
 Theorem~\ref{thm:conj1-suff} ($\{1,4,10\}$ disproof) & \texttt{conj1\_global\_counterexample} & \texttt{propext, Quot.sound} \\
 Theorem~\ref{thm:conj1-nec} ($g_{\mathrm{cyc}7}$ disproof) & \texttt{conj1\_abstract\_cycle\_counterexample} & \texttt{propext, Quot.sound} \\
 Theorem~\ref{thm:res-split} (residue split) & \texttt{passNim\_residue\_split} & \texttt{propext, choice, Quot.sound} \\
@@ -467,7 +492,7 @@ Theorem~\ref{thm:conj3-cex}(1) ($(a)$ $n=2$ disproof) & \texttt{famA\_n2\_counte
 Theorem~\ref{thm:conj3-cex}(2) ($(b)$ $n=1$ disproof) & \texttt{famB\_n1\_counterexample} & \texttt{propext, choice, Quot.sound} \\
 Theorem~\ref{thm:conj3-cex}(3) ($(iii)$ $n=2$ disproof) & \texttt{famC\_n2\_counterexample} & \texttt{propext, choice, Quot.sound} \\
 \bottomrule
-\multicolumn{3}{@{}l@{}}{\scriptsize $^\ast$ \texttt{choice} denotes \texttt{Classical.choice}. All $21$ theorem dependencies lie inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
+\multicolumn{3}{@{}l@{}}{\scriptsize $^\ast$ \texttt{choice} denotes \texttt{Classical.choice}. All $23$ theorem dependencies lie inside $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.}
 \end{tabular}
 \end{table}
 

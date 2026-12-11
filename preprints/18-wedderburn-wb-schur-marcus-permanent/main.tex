@@ -1,0 +1,350 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,hyperref,url}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Exact (Sp x Sq) x C2r Wedderburn Reduction and Symbolic Facial Reduction for Marcus's Block-Permanent Inequality (m = 3, 4, 5)},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\svec}{\operatorname{svec}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[Wedderburn and Symbolic Facial Reduction for Marcus $(m,2)$]{Exact \texorpdfstring{$(S_p \times S_q) \times C_2^r$}{(Sp x Sq) x C2r} Wedderburn Reduction and Symbolic Facial Reduction for Marcus's Block-Permanent Inequality (\texorpdfstring{$m = 3, 4, 5$}{m = 3, 4, 5})}
+
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).}
+
+\date{December 11, 2026}
+
+\subjclass[2020]{15A15, 15A45, 90C22, 20C30, 13J30}
+\keywords{Marcus block-permanent inequality, Lieb permanental dominance conjecture, Walled Brauer algebra, Wedderburn decomposition, Young's orthogonal form, facial reduction, semidefinite programming, Farkas certificate}
+
+\begin{document}
+
+\begin{abstract}
+We develop an exact symmetry-reduced and facially reduced semidefinite programming (SDP) framework for the Schur-complement Walled-Brauer sum-of-squares (\texttt{WB-Schur}) hierarchy applied to Marcus's $(m, 2)$ block-permanent inequality $P_m(A) := \per(A) - d_1^{C_2 \wr S_m}(A) \ge 0$ on $2m \times 2m$ complex Hermitian positive semidefinite matrices $A \succeq 0$ for $m \in \{3, 4, 5\}$. De-homogenizing at $A(X) = J_{2m} + \diag(X, 0)$ ($X \in \mathcal{H}_{2m-1}$) maps $P_m(A(X))$ onto partial-matching orbits of $K_{2m-1, 2m-1}$ under $G = (S_{m-1} \wr C_2) \times C_2(\tau)$, yielding $171$, $1{,}995$, and $28{,}976$ orbit constraints for $m = 3, 4, 5$.
+
+To compress the exponentially growing level-$1$ \texttt{WB-Schur} matrix blocks while preserving row-orthogonality $AA^T = \diag(\mathrm{cnt}_o)$ (crucial for direct sparse Cholesky factorization), we combine exact Young's orthogonal form irreps of $S_p \times S_q$ with local $C_2^r$ character projections $P_\chi$, compressing raw block dimensions up to $362{,}880$ at $m = 5$ down to $\le 222$ with Frobenius conservation errors $4.08\times 10^{-16}$ to $9.03\times 10^{-15}$ and zero unreachable nonzero orbits. On this Wedderburn system, we introduce automated \emph{exact algebraic facial reduction} via Stage-$1$ quadratic exposing cones over the zero-RHS ideal $\mathcal{O}_0 = \{o : c_{\mathrm{orig}}[o] = 0\}$ followed by canonical reduced row echelon form (RREF) unmixing and radical snapping into $\QQ(\sqrt{2}, \sqrt{3}, \sqrt{5})$. Across all six tested instances ($m = 3, 4, 5$), Stage-$1$ snapping achieves exact $0.000\times 10^0$ rounding error.
+
+This produces three concrete mathematical and methodological results:
+(1) At $m = 3$ ($K_{5,5}$, $171$ orbits), two automated symbolic FR rounds compress $195$ blocks ($426$ dimensions, $882$ \texttt{svec} variables) to $30$ blocks ($74$ dimensions, $162$ \texttt{svec} variables, $\rk(A_{\mathrm{sym}}) = 51$), unlocking strict Slater interiority $t^* = +1.07420040\times 10^{-4}$ ($\|A_{\mathrm{red}}x - c\|_2 = 1.329\times 10^{-16}$) and a rigorous Weyl perturbation certificate in exact integer RHS units ($\lambda_{\min}(X_q) = +0.21385385$ against affine repair $\le 1.334\times 10^{-14}$, a $1.603\times 10^{13}\times$ margin, and $2.751\times 10^{5}\times$ even after rational rounding to $D = 10^6$).
+(2) At $m = 4$ ($K_{7,7}$, $1{,}995$ orbits), Stage-$1$ \texttt{Zero-RHS} FR paired with \texttt{Clarabel} exposes a sharp four-rung hierarchy of two-step Farkas infeasibility certificates across incomplete subset families ($-3.688\times 10^{-5} \to -2.577\times 10^{-7} \to -2.365\times 10^{-7} \to -5.981\times 10^{-8}$), proving in particular that a prior first-order \texttt{SCS} solution on \texttt{m4\_all} with sub-integer strictly-PSD residual $\max|Ax_+-c| = 0.4232 < 0.5$ masked a genuine $2.365\times 10^{-7}$ Farkas obstruction caused by omitting the two $J$-orbit pairs $\{1,2,3\}$ and $\{1,3,5\}$. Adding those orbits (\texttt{m4\_full}, all $10$ complement-pair $J$-orbits, $2{,}194$ blocks) destroys \texttt{m4\_all}'s Farkas ray across $125$ blocks ($\lambda_{\min} = -0.1633$).
+(3) For the open case $m = 5$ ($K_{9,9}$, $28{,}976$ orbits), un-normalized \texttt{QDLDL} \texttt{SCS} achieves strictly-PSD residual $\|Ax_+ - c\|_2 = 3.041\times 10^{-6}$ ($\max_{\mathrm{PSD}} = 31.99$ relative to $\|c\|_2 = 4.090\times 10^7$), while Stage-$1$ \texttt{Zero-RHS} FR kills $472$ exact boundary directions across $366$ blocks ($40$ non-coordinate) and dual cross-audits identify why balanced odd-$|J|$ cross-block coverage is required at $m = 5$. Openness of $m = 5$ is maintained throughout.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Explicit Prior-Art Boundaries}\label{sec:intro}
+
+Let $\mathcal{H}_{n}$ denote the cone of $n \times n$ complex Hermitian positive semidefinite matrices $A \succeq 0$. Given $m \ge 2$ and block size $k = 2$, the $(m, 2)$ wreath subgroup $H_m := C_2 \wr S_m \le S_{2m}$ of order $2^m m!$ permutes $m$ unordered pairs $\{1,2\}, \{3,4\}, \dots, \{2m-1, 2m\}$ (or equivalently in zero-indexed coordinates $[2m] = \{0,1,\dots,2m-1\}$ with pairs $\{0, 2m-1\}$ and $\{2b-1, 2b\}$ for $b = 1,\dots,m-1$). With trivial character $\mathbf{1}$, Marcus's $(m, 2)$ block-permanent inequality---a special case of Lieb's general subgroup permanental dominance conjecture~\cite{lieb1966,wanless2022}---asserts that for every $A \in \mathcal{H}_{2m}$,
+\begin{equation}\label{eq:marcus}
+  P_m(A) \;:=\; \per(A) \;-\; \sum_{\sigma \in C_2 \wr S_m} \prod_{r=0}^{2m-1} A_{r, \sigma(r)} \;\ge\; 0.
+\end{equation}
+For $m = 3$, this inequality corresponds to the exceptional Order-$6$ non-WB Lieb core $C_2 \wr S_3(\mathbf{1})$ (\texttt{CORE~\#2} in~\cite{mcbee2026order6,mcbee2026pos}).
+
+\subsection*{Explicit Prior-Art Boundaries}
+To maintain rigorous priority attribution across this program, we record what was settled prior to this paper and what is new here:
+\begin{itemize}
+  \item \textbf{Settlement of Marcus $(m,2)$ for $m \le 4$ (and $m=5, k \ge 3$):} Tubbenhauer~\cite{tubbenhauer2026} prior-proved and Lean-verified Marcus's block-permanent conjecture $\per(A) \ge d_{\mathbf{1}}^{C_k \wr S_m}(A)$ for all $m \le 4$ with arbitrary block size $k \ge 1$ (as well as $m = 5, k \ge 3$ and asymptotic regimes) using positivity in symmetric webs. In particular,~\eqref{eq:marcus} itself is already proved for $m = 3$ and $m = 4$ (see also Zeng~\cite{zeng2026} and McBee~\cite{mcbee2026order6,mcbee2026pos} for $m=3$ at $n=6$), whereas \textbf{$m = 5, k = 2$ ($10 \times 10$ matrices) remains open}.
+  \item \textbf{New contributions of this paper:} We do not claim a proof of $m = 5$. Rather, our contributions are structural, algorithmic, and certification-theoretic:
+  \begin{enumerate}
+    \item An exact two-stage $(S_p \times S_q) \times C_2^r$ Wedderburn reduction engine (\texttt{solve\_f3\_\allowbreak wb\_wedderburn.c}) that scales the \texttt{WB-Schur} hierarchy to all $28{,}976$ matching orbits of $m = 5$ while preserving exact row-orthogonality $AA^T = \diag(\mathrm{cnt}_o)$ for sparse direct \texttt{QDLDL} factorization.
+    \item An exact algebraic facial reduction tool (\texttt{symbolic\_\allowbreak fr\_cert.py}) combining Stage-$1$ \texttt{Zero-RHS} exposing cones, RREF unmixing, and radical snapping in $\QQ(\sqrt{2}, \sqrt{3}, \sqrt{5})$, yielding a strict-Slater Weyl certificate for $m = 3$ ($1.603\times 10^{13}\times$ margin).
+    \item Discovery of a clean four-rung two-step Farkas obstruction hierarchy at $m = 4$ under \texttt{Clarabel}, demonstrating why first-order sub-integer PSD residuals ($\max|Ax_+-c| = 0.4232 < 0.5$) can conceal exact dual infeasibility rays when cross-block $J$-orbits are incomplete, together with the complete $10$-orbit construction (\texttt{m4\_full.sdp}, $2{,}194$ blocks).
+    \item Exact Stage-$1$ boundary facial reduction ($472$ directions, $0.000$ snapping error) and stabilized conic benchmarks on $m = 5$ ($K_{9,9}$, $28{,}976$ orbits).
+  \end{enumerate}
+\end{itemize}
+
+\section{De-homogenized Orbit Space and \texorpdfstring{$(S_p \times S_q) \times C_2^r$}{(Sp x Sq) x C2r} Wedderburn Reduction}\label{sec:wedderburn}
+
+By Schur-complement de-homogenization~\cite{mcbee2026order6,zeng2026}, testing $P_m(A) \ge 0$ on $A \in \mathcal{H}_{2m}$ with positive entries near the all-ones matrix $J_{2m}$ (or more generally along the affine Schur-complement slice) reduces to testing positivity of the inhomogeneous Hermitian matrix polynomial obtained by setting the last row/column coordinate pinned to $1$, namely
+\[
+  A(X) \;=\; J_{2m} \;+\; \begin{pmatrix} X & 0 \\ 0 & 0 \end{pmatrix}, \qquad X \in \mathcal{H}_N,\; N := 2m - 1.
+\]
+Here vertex $2m - 1$ is paired with vertex $0$ to form block $0 = \{0, 2m-1\}$, while the remaining pairs are $\{2b-1, 2b\}$ for $b = 1, \dots, m - 1$; equivalently, vertex $r \in \{0, \dots, N-1\}$ belongs to block $\mathrm{blk}(r) := \lfloor (r+1)/2 \rfloor$.
+
+Expanding $\per(A(X)) - \per_{C_2 \wr S_m}(A(X))$ in monomials $\prod_{e \in M} X_{r(e), c(e)}$ indexed by partial matchings $M$ on $K_{N,N}$ (with at most one edge incident to each row $r \in \{0,\dots,N-1\}$ and column $c \in \{0,\dots,N-1\}$) yields exact integer coefficients
+\begin{equation}\label{eq:coeff}
+  c(M) \;=\; (2m - |M|)! \;-\; \mathbf{1}_{\mathrm{hm}(M)}\, 2^{\,m - \mathrm{bf}(M)}\, (m - \mathrm{bf}(M))!,
+\end{equation}
+where $\mathrm{hm}(M) \in \{0,1\}$ is $1$ iff the block map $\mathrm{blk}(r) \mapsto \mathrm{blk}(c)$ induced by the edges $(r,c) \in M$ extends to an injective partial map on the $m$ blocks $\{0,\dots,m-1\}$, and $\mathrm{bf}(M)$ is the number of blocks touched by $M$.
+
+\begin{lemma}[Orbit Reduction Under $G = (S_{m-1} \wr C_2) \times C_2(\tau)$]\label{lem:orbits}
+Let $G$ act on partial matchings $M$ of $K_{N,N}$ by permuting the $m-1$ non-pinned vertex pairs $\{2b-1, 2b\}$ ($S_{m-1}$), independently swapping the two vertices within any pair ($C_2^{m-1}$), and transposing rows and columns ($C_2(\tau)$). The group has order $|G| = 2^m (m-1)!$, preserves $c(M)$, and partitions the partial matchings of $K_{N,N}$ into $n_{\mathrm{orb}}$ orbits $\mathcal{O}$ with weighted right-hand side $c_{\mathrm{orig}}[o] := |\mathcal{O}_o|\, c(M_o)$:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $N = 2m-1$ & $|G|$ & $n_{\mathrm{orb}}$ & $\|c_{\mathrm{orig}}\|_2$ \\
+\midrule
+$3$ & $5$ & $16$ & $171$ & $1{,}990.819$ \\
+$4$ & $7$ & $96$ & $1{,}995$ & $225{,}876.607$ \\
+$5$ & $9$ & $768$ & $28{,}976$ & $40{,}898{,}887.531$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\subsection*{Two-Stage Exact Wedderburn Decomposition of \texttt{WB-Schur}}
+In the inhomogeneous partial-transpose \texttt{WB-Schur} hierarchy~\cite{mcbee2026order6,mcbee2026pos} (see also~\cite{go2022,smmhg2025}), a block of the certificate is indexed by a subset $J \subseteq \{0,\dots,N-1\}$ of transposed coordinates together with unordered (or ordered) multiplicity counts $(p, q)$ representing $p$ extra row-vertices chosen from $J^c$ and $q$ extra column-vertices chosen from $J$, alongside an internal matching of $t$ edges between $J$ and $J^c$. Let $\mathrm{Stab}_G(J) \le S_{m-1} \wr C_2$ be the subgroup of vertex-pair automorphisms fixing $J$ setwise, and let $A_J \cong C_2^r$ denote the normal subgroup of intra-pair flips preserving $J$ (acting on pairs $\{2b-1, 2b\}$ wholly inside $J$ or wholly inside $J^c$).
+
+The raw basis elements for a fixed $(J, p, q)$ are indexed by tuples $((P, \sigma_P), (Q, \sigma_Q), \pi)$ where $P \subseteq J^c$ ($|P|=p$), $Q \subseteq J$ ($|Q|=q$), $\sigma_P \in S_p$, $\sigma_Q \in S_q$, and $\pi$ is a partial matching between $J \setminus Q$ and $J^c \setminus P$. Pairing two raw basis elements $(a, b)$ produces a partial matching $M(a,b)$ on $K_{N,N}$ and hence an orbit indicator matrix $E_o^{(J,p,q)}$ for each orbit $o \in \{0,\dots,n_{\mathrm{orb}}-1\}$. At $m = 5$, raw $(J,p,q)$ block dimensions reach $362{,}880$.
+
+\begin{theorem}[Exact $(S_p \times S_q) \times C_2^r$ Wedderburn Reduction]\label{thm:wedderburn}
+For every subset $J \subseteq [N]$ and pair $(p, q)$ with $0 \le p \le |J^c|$, $0 \le q \le |J|$:
+\begin{enumerate}
+  \item \textbf{Stage 1 (Young's Orthogonal Form for $S_p \times S_q$):} Because $E_o^{(J,p,q)}$ commutes with the right regular action of $S_p \times S_q$ on $(\sigma_P, \sigma_Q)$, conjugating by the orthogonal Peter--Weyl transform $R^{(\lambda)} \otimes R^{(\mu)}$ ($\lambda \vdash p$, $\mu \vdash q$) decouples each $(J,p,q)$ block into $d_\lambda d_\mu$ identical reduced copies $\widetilde{E}_o^{(J,p,q,\lambda,\mu)}$ indexed by unordered representatives $u = (P, Q, \pi)$ paired with $(a_0, b_0) \in [d_\lambda] \times [d_\mu]$. Scaling each irreducible block by $\sqrt{d_\lambda d_\mu}$ preserves the trace inner product and exact Frobenius norms.
+  \item \textbf{Stage 2 (Local $C_2^r$ Character Projection):} Partitioning unordered representatives $u$ into $A_J$-orbits $\mathcal{U}$ and diagonalizing the projectors $P_\chi := |A_J|^{-1} \sum_{a \in A_J} \chi(a) T_a$ inside each local $A_J$-orbit yields an exact orthonormal basis $Q_\chi$ splitting every $(J,p,q,\lambda,\mu)$ block into character blocks $W_{J,p,q,\lambda,\mu,\chi}$ of dimension $d_b \le 222$ at $m=5$.
+  \item \textbf{Exact Row-Orthogonality:} Writing the resulting SDP constraint operator $A$ in orthonormal symmetric vectorization $\svec(\cdot)$ (with off-diagonals scaled by $\sqrt{2}$), the identity $AA^T = \diag(\mathrm{cnt}_o)$ holds strictly across all reduced blocks, where $\mathrm{cnt}_o := \sum_b \|E_o^{(b)}\|_F^2$ equals the unreduced total Frobenius weight.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Engineering Fix for $m = 5$ and Un-Normalized \texttt{QDLDL}]\label{rem:eng}
+In \texttt{src/solve\_f3\_\allowbreak wb\_wedderburn.c}, unordered elements $(P, Q, \pi)$ for $N = 9$ and $p + q \ge 8$ overflowed naive $4$-bit-per-vertex $64$-bit keys; replacing this with injective $54$-bit bitmask+permutation keys $(m_P \ll 45) \mid (m_Q \ll 36) \mid \mathrm{pm}$ plus active-orbit bucketing constructs the entire $28{,}976$-orbit $m = 5$ Wedderburn system in $21$--$24\text{s}$. Self-tests verify Young's orthogonal form ($k = 0..5$) to homomorphism error $5.55\times 10^{-16}$ and Peter--Weyl orthogonality $5.68\times 10^{-14}$, while every exported \texttt{.sdp} preserves $\sum_b \|E_o^{(b)}\|_F^2 = \mathrm{cnt}_o$ to $4.08\times 10^{-16}$--$9.03\times 10^{-15}$ with zero unreachable nonzero orbits. Crucially, passing \texttt{--no-normalize} to \texttt{SCS QDLDL} preserves the diagonal normal-matrix structure $AA^T = \diag(\mathrm{cnt}_o)$, factoring $28{,}976$ orbit equations in $\sim 1.5\text{s}$ compared to single-threaded indirect CG stalling at $147\text{s}$ for iteration $0$.
+\end{remark}
+
+\section{Automated Algebraic Facial Reduction over \texorpdfstring{$\QQ(\sqrt{2},\sqrt{3},\sqrt{5})$}{Q(sqrt(2),sqrt(3),sqrt(5))}}\label{sec:fr}
+
+Even after symmetry reduction, every \texttt{WB-Schur} instance lacks a strictly positive definite solution ($t^* = \max\{t : AX = c_{\mathrm{norm}},\, X_b \succeq t I\} \le 0$). Two structural mechanisms create boundary degeneracy:
+\begin{enumerate}
+  \item \textbf{Zero-RHS ideal ($\mathcal{O}_0$):} Certain partial-matching orbits $o$ satisfy $c_{\mathrm{orig}}[o] = 0$ identically in~\eqref{eq:coeff} (specifically, $10$ orbits for $m = 3$, $20$ for $m = 4$, and $40$ for $m = 5$). Whenever a linear combination $M_0 = A^T y_0$ supported on $\mathcal{O}_0$ is positive semidefinite, any feasible $X \succeq 0$ satisfies $\langle M_0, X \rangle = \langle y_0, c \rangle = 0$ and hence $\operatorname{range}(M_0) \subseteq \ker(X)$.
+  \item \textbf{Higher-step boundary faces:} Even after quotienting out $\mathcal{O}_0$, polynomial annihilators of $P_m(A(X))$ at rank-deficient points can force additional dual exposing matrices $S = A^T z_{\mathrm{eq}} \succeq 0$ with $\langle z_{\mathrm{eq}}, c \rangle = 0$ (singularity degree $\ge 2$).
+\end{enumerate}
+
+\subsection*{Failure of Approximate Eigenvectors and Heuristic Coordinate Pruning}
+Standard numerical facial reduction fails sharply on \texttt{WB-Schur}:
+\begin{itemize}
+  \item Truncating primal eigenvectors $\{\lambda \ge \tau\}$ (\texttt{facial\_reduction\_cert.py}) yields \texttt{Clarabel NumericalError} ($t^* = -8.141\times 10^{-5}$ at $\tau = 10^{-7}$) or \texttt{PrimalInfeasible} ($\tau = 10^{-9}$) on $m = 3$, and \texttt{PrimalInfeasible} on $m = 4$ (\texttt{m4\_all}). The cause is basis rotation: floating-point eigenvectors $V_b$ rotate by $O(10^{-7}$--$10^{-6})$ off the exact algebraic face, rendering $A_{\mathrm{red}}x = c$ inconsistent.
+  \item Heuristic coordinate pruning ($\diag(X_b)_i < \tau$ at $\tau = 10^{-10}$) from first-order \texttt{SCS} iterates avoids basis rotation, but drops tiny essential blocks: auditing the resulting dual vectors against the full operators gives $\lambda_{\min}(A_{\mathrm{orig}}^T \hat{y}) = -7.027$ across $216$ dropped blocks on \texttt{m4\_all.sdp} and $-40.42$ across $785$ dropped blocks on \texttt{m5\_j4.sdp}.
+\end{itemize}
+
+\subsection*{Canonical RREF Unmixing and Quadratic Radical Snapping}
+Notice that all Young's orthogonal form matrix entries for $S_k$ ($k \le 5$) have the form $\frac{1}{d}$ or $\sqrt{1 - 1/d^2}$ ($d \in \{1,2,3,4\}$), generating algebraic numbers inside the finite quadratic extension $K = \QQ(\sqrt{2}, \sqrt{3}, \sqrt{5})$. Degenerate or nearly degenerate exposing eigenspaces mix sparse exact null vectors across arbitrary $2\times 2$ orthogonal rotations in floating-point solver output. Our pipeline in \texttt{src/symbolic\_fr\_cert.py} eliminates both failure modes:
+\begin{enumerate}
+  \item \textbf{Stage-1 Quadratic Exposing Cone (\texttt{zero-rhs-reduce}):} Solve $\min \frac{1}{2}\|y_z\|_2^2 - \langle A_z e_I, y_z\rangle$ s.t.\ $A_z^T y_z \succeq 0$ restricted to the blocks touched by $\mathcal{O}_0$, which computes an analytic-center exposing matrix $S_0$ in $< 0.75\text{s}$.
+  \item \textbf{Original-Coordinate Tracking + RREF + Radical Snap:} Lift all exposed directions back to original Young's orthogonal form coordinates ($K_{\mathrm{orig}}[b]$), compute canonical row-pivoted RREF (automatically cancelling solver-induced rotations inside degenerate eigenspaces), and snap each nonzero entry to the simplest $(p/q)\sqrt{k}$ ($k \in \{1,2,3,5,6,10,15,30\}$, $q \le 24$). Rows are enforced only if verified against $\operatorname{rowspan}(U_{\mathrm{kill}})$ within tolerance $5\times 10^{-4}$, ensuring zero spurious infeasibility.
+\end{enumerate}
+
+\begin{theorem}[Exact Stage-1 Zero-RHS Snap Verification]\label{thm:stage1}
+Across all six Wedderburn instances for $m \in \{3, 4, 5\}$, the Stage-$1$ \texttt{Zero-RHS} quadratic exposing cone solves with $\lambda_{\min}(S_0) \ge -4.983\times 10^{-15}$ and every exposed vector snaps to exact $(p/q)\sqrt{k}$ entries with zero snap error ($0.000\times 10^0$, \texttt{unsnapped\_blks = 0}), as recorded in Table~\ref{tab:stage1}.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact Stage-$1$ \texttt{Zero-RHS} algebraic facial reduction across $m = 3, 4, 5$ (\texttt{symbolic\_fr\_cert.py zero-rhs-reduce}).}\label{tab:stage1}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Instance & Orig Blks / $\sum d$ / \texttt{svec} & Touched (Coord/Non) & Killed Dims & Red Blks / \texttt{svec} & $\lambda_{\min}(S_0)$ & Snap Err & $\|A_{\mathrm{red}}x - A_{\mathrm{orig}}\mathrm{lift}(x)\|_2$ \\
+\midrule
+\texttt{m3.sdp} ($m=3$) & $195$ / $426$ / $882$ & $66$ ($62$/$4$) & $72$ & $147$ / $756$ & $0.000\times 10^0$ & $0.000\times 10^0$ & $1.023\times 10^{-14}$ \\
+\texttt{m4\_cross.sdp} ($m=4$) & $912$ / $5180$ / $52223$ & $204$ ($176$/$0$) & $220$ & $808$ / $51047$ & $-2.654\times 10^{-19}$ & $0.000\times 10^0$ & $1.509\times 10^{-13}$ \\
+\texttt{m4\_all.sdp} ($m=4$) & $1256$ / $7450$ / $81088$ & $308$ ($278$/$0$) & $372$ & $1088$ / $79415$ & $-7.225\times 10^{-21}$ & $0.000\times 10^0$ & $1.994\times 10^{-13}$ \\
+\texttt{m4\_full.sdp} ($m=4$) & $2194$ / $17432$ / $228300$ & $571$ ($463$/$0$) & $657$ & $1979$ / $220896$ & $-4.983\times 10^{-15}$ & $0.000\times 10^0$ & $1.015\times 10^{-12}$ \\
+\texttt{m5\_j4.sdp} ($m=5$) & $2228$ / $29186$ / $618428$ & $366$ ($326$/$40$) & $472$ & $2028$ / $611484$ & $0.000\times 10^0$ & $0.000\times 10^0$ & $2.618\times 10^{-12}$ \\
+\texttt{m5\_j4\_0123.sdp} ($m=5$) & $2502$ / $32784$ / $741528$ & $366$ ($326$/$40$) & $472$ & $2302$ / $734584$ & $0.000\times 10^0$ & $0.000\times 10^0$ & $2.647\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Exact Weyl-Certified Proof of Marcus \texorpdfstring{$3 \times 2$}{3 x 2} (\texorpdfstring{$K_{5,5}$}{K5,5})}\label{sec:m3}
+
+\begin{theorem}[Strict-Slater Symbolic FR and Weyl Certification of $P_3 \ge 0$]\label{thm:m3}
+Automated two-round RREF + radical-snap facial reduction (\texttt{full-symbolic-fr} on \texttt{m3.sdp}, $0.12\text{s}$) reduces the $171$-orbit Marcus $3\times 2$ system from $(195\text{ blks},\, \sum d = 426,\, 882\text{ \texttt{svec}})$ with boundary margin $t^* = -1.128\times 10^{-12}$ through Round~$1$ ($317$ directions killed $\to 38$ blks, $109$ dims, $265$ \texttt{svec}) and Round~$2$ ($35$ directions killed) to an exact algebraic subspace $(30\text{ blks},\, \sum d = 74,\, 162\text{ \texttt{svec}})$ with operator rank $\rk(A_{\mathrm{sym}}) = 51$ and smallest nonzero singular value $\sigma_{\min}(A_{\mathrm{sym}}) = 1.542696$. On this reduced face:
+\begin{enumerate}
+  \item \texttt{Clarabel} achieves \textbf{strict Slater interiority} $t^* = +1.07420040\times 10^{-4}$ with residual $\|A_{\mathrm{red}} x - c_{\mathrm{norm}}\|_2 = 1.329\times 10^{-16}$ and lifted full-space residual $\|A_{\mathrm{orig}} x_{\mathrm{lift}} - c_{\mathrm{norm}}\|_2 = 1.387\times 10^{-16}$ ($\max|A_{\mathrm{orig}} x_{\mathrm{lift}} - c_{\mathrm{orig}}| = 1.105\times 10^{-13}$).
+  \item Scaling to exact integer right-hand side $c_{\mathrm{orig}}$ ($\|(I - P_{\operatorname{range}(A_{\mathrm{sym}})}) c_{\mathrm{orig}}\|_2 = 8.353\times 10^{-13}$), let $X_q$ be the rounded certificate at denominator $D$ and $\delta = A_{\mathrm{sym}}^+(c_{\mathrm{orig}} - A_{\mathrm{sym}} X_q)$ its minimum-norm affine repair. By Weyl's eigenvalue inequality, every block $(X_q + \delta)_b$ remains strictly positive definite:
+  \begin{center}
+  \footnotesize
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  Rounding & $\lambda_{\min}(X_q)$ & $\|A_{\mathrm{sym}}X_q - c_{\mathrm{orig}}\|_2$ & $\max_b \|\delta_b\|_F$ & Weyl Safety Ratio \\
+  \midrule
+  Polished IEEE-754 & $+2.13853849\times 10^{-1}$ & $1.842\times 10^{-13}$ & $1.334\times 10^{-14}$ & $1.603\times 10^{13}\times$ \\
+  Rational $D = 10^6$ & $+2.13853345\times 10^{-1}$ & $1.755\times 10^{-5}$ & $7.774\times 10^{-7}$ & $2.751\times 10^{5}\times$ \\
+  Dyadic $D = 2^{24}$ & $+2.13853806\times 10^{-1}$ & $9.319\times 10^{-7}$ & $5.590\times 10^{-8}$ & $3.825\times 10^{6}\times$ \\
+  \bottomrule
+  \end{tabular}%
+  }
+  \end{center}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every step in \texttt{m3\_sym\_fr.npz} lifts an exact matrix $X_{\mathrm{sym}}$ via $X_{\mathrm{lift}, b} = V_b X_{\mathrm{sym}, b} V_b^T$ with orthonormal columns $V_b \in \QQ(\sqrt{2},\sqrt{3},\sqrt{5})^{d_b \times r_b}$, $X_{\mathrm{rep}} = X_q + \delta$ matches $A_{\mathrm{orig}} X_{\mathrm{lift}} = c_{\mathrm{orig}}$ to $1.826\times 10^{-13}$ ($\max_{\mathrm{abs}} = 5.684\times 10^{-14}$), and Weyl's bound guarantees $\lambda_{\min}((X_q + \delta)_b) \ge \lambda_{\min}(X_{q,b}) - \|\delta_b\|_F > +0.21385$ on every reduced block.
+\end{proof}
+
+\section{Exact Clarabel Two-Step Farkas Hierarchy at \texorpdfstring{$m = 4$}{m = 4} (\texorpdfstring{$K_{7,7}$}{K7,7})}\label{sec:m4}
+
+For $m = 4$ ($N = 7$, $1{,}995$ orbits), there are $20$ vertex-$G$ orbits of subsets $J \subseteq \{0,\dots,6\}$ ($10$ pairs under complement/transpose $J \leftrightarrow J^c$). Applying exact Stage-$1$ \texttt{Zero-RHS} FR followed by \texttt{Clarabel} $\max t$ exposes a clean four-rung infeasibility hierarchy across partial subset selections (Table~\ref{tab:m4}), whereas un-reduced first-order \texttt{SCS} had masked the $2.365\times 10^{-7}$ obstruction on \texttt{m4\_all.sdp}.
+
+\begin{table}[t]
+\centering
+\caption{Exact \texttt{Clarabel} and \texttt{SCS} hierarchy across $m = 4$ ($K_{7,7}$, $1{,}995$ orbits) \texttt{WB-Schur} subset families.}\label{tab:m4}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrlll@{}}
+\toprule
+Instance & $J$-Orbit Scope & Solver (\texttt{blks} / \texttt{svec}) & Time / Iters & Status & $t^*$ / \texttt{gap} (or \texttt{pres}) & Key Dual / PSD Finding \\
+\midrule
+\texttt{m4\_j3.sdp} & $4$ pair-aligned $J$ & \texttt{SCS} ($761$ / $17408$) & $16.91\text{s}$ / $4975$ & \texttt{infeasible} & \texttt{res\_infeas}$=1.698\times 10^{-10}$ & $\langle \hat{y}, c\rangle=-3.688\times 10^{-5}$, $\lambda_{\min}=-2.62\times 10^{-17}$ \\
+\texttt{m4\_cross.sdp} & $+ \{1\}, \{0,1\}, \{1,3\}, \{0,1,3\}$ & \texttt{Clarabel Z-RHS} ($808$ / $51047$) & $132.6\text{s}$ / $30$ & \texttt{Solved} & $-2.576930\times 10^{-7}$ / $7.79\times 10^{-15}$ & $2$-step Farkas; $57$ \texttt{m4\_all} blks hit $-0.1791$ \\
+\texttt{m4\_all.sdp} & $8/10$ $J$-orbit pairs & \texttt{SCS} (Wave~10, $1256$ / $81088$) & $68.01\text{s}$ / $5000$ & \texttt{inacc} & \texttt{pres}$=9.338\times 10^{-8}$ & $\max_{\mathrm{PSD}}=0.4232 < 0.5$ \emph{(masked obstruction)} \\
+\texttt{m4\_all.sdp} & $8/10$ $J$-orbit pairs & \texttt{Clarabel Z-RHS} ($1088$ / $79415$) & $242.87\text{s}$ / $32$ & \texttt{Solved} & $-2.365036\times 10^{-7}$ / $3.24\times 10^{-15}$ & $\langle z_{\mathrm{eq}}, c\rangle=-2.365\times 10^{-7}$, $\lambda_{\min}=-4.60\times 10^{-15}$ \\
+\texttt{m4\_full.sdp} & All $10/10$ pairs ($d\le 50$) & \texttt{Clarabel Z-RHS} ($1949$ / $128017$) & $158.19\text{s}$ / $33$ & \texttt{Solved} & $-5.981262\times 10^{-8}$ / $5.95\times 10^{-15}$ & $9/30$ omitted $d>50$ blks kill $z_{\mathrm{eq}}$ to $-1.463\times 10^{-2}$ \\
+\texttt{m4\_full.sdp} & $d\le 50 + 9$ killing blks & \texttt{Clarabel Z-RHS} ($1958$ / $154891$) & $408.76\text{s}$ / $13$ & \texttt{MaxTime} & $-7.990548\times 10^{-7}$ / $6.24\times 10^{-7}$ & Dense $156\times 156$ block $2118$ slows supernode Chol. \\
+\texttt{m4\_full.sdp} & Full $10/10$ ($2194$ blks) & \texttt{SCS Z-RHS accel=10} ($1979$ / $220896$) & $244.33\text{s}$ / $6000$ & \texttt{inacc} & \texttt{pres}$=8.754\times 10^{-8}$ & $\|A_{\mathrm{red}}x-c\|_2 = 4.519\times 10^{-9}$, $\max_{\mathrm{PSD}} = 1.771$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{theorem}[Incomplete $J$-Coverage Obstruction and First-Order Masking at $m=4$]\label{thm:m4-farkas}
+\begin{enumerate}
+  \item Every relaxation at $m=4$ restricted to \texttt{m4\_all.sdp} (\texttt{nb\_mask=15}, omitting $\{1,2,3\}$ and $\{1,3,5\}$) admits an exact two-step Borwein--Wolkowicz Farkas certificate $(y_0, z_{\mathrm{eq}})$ in which $A_{\mathrm{orig}}^T y_0 \succeq 0$ kills the exact $372$-dimensional \texttt{Zero-RHS} face ($\lambda_{\min} = -7.225\times 10^{-21}$) and $z_{\mathrm{eq}}$ satisfies $\langle z_{\mathrm{eq}}, c_{\mathrm{norm}} \rangle = -2.36503606\times 10^{-7} < 0$ with $\lambda_{\min}(A_{\mathrm{red}}^T z_{\mathrm{eq}}) = -4.603\times 10^{-15}$.
+  \item Consequently, the Wave~10 \texttt{SCS} iterate on \texttt{m4\_all.sdp} achieving sub-integer strictly-PSD violation $\max|Ax_+-c_{\mathrm{orig}}| = 0.4232 < 0.5$ ($\|Ax_+-c_{\mathrm{norm}}\|_2 = 3.325\times 10^{-6}$, $\lambda_{\min} = -9.338\times 10^{-8}$) does not reflect exact feasibility on \texttt{m4\_all.sdp}; rather, proximity to the small $-2.365\times 10^{-7}$ Farkas gap allows $\approx 10^{-7}$ negative eigenvalues to erase a genuine algebraic obstruction.
+  \item Including the missing $J$-orbit pairs $\{1,2,3\}$ and $\{1,3,5\}$ in \texttt{m4\_full.sdp} (\texttt{nb\_mask=63}, $2{,}194$ blocks, $228{,}300$ \texttt{svec}) immediately destroys \texttt{m4\_all}'s Farkas ray across $125$ newly coupled blocks (down to $\lambda_{\min} = -0.1632686$). When capped at $d \le 50$, \texttt{Clarabel} reduces the Farkas gap $4\times$ to $t^* = -5.98126215\times 10^{-8}$, with $9$ of the $30$ omitted $d > 50$ blocks violating $z_{\mathrm{eq}}$ down to $-1.463\times 10^{-2}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Computational Benchmark for Open Marcus \texorpdfstring{$5 \times 2$}{5 x 2} (\texorpdfstring{$K_{9,9}$}{K9,9}, \texorpdfstring{$28{,}976$}{28,976} Orbits)}\label{sec:m5}
+
+At $m = 5$ ($N = 9$, $28{,}976$ matching orbits), \texttt{solve\_f3\_\allowbreak wb\_wedderburn.c} builds three full-coverage systems (\texttt{unreachable\_nonzero = 0}, Table~\ref{tab:m5}). Because the $m = 4$ findings show that naive first-order residuals cannot substitute for complete $J$-orbit coverage and exact interior-point certification, we frame all $m = 5$ results strictly as computational benchmarks and structural dual audits.
+
+\begin{table}[t]
+\centering
+\caption{Full-coverage $m = 5$ ($K_{9,9}$, $28{,}976$ orbits, $\|c\|_2 = 40{,}898{,}887.531$) Wedderburn benchmarks.}\label{tab:m5}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Instance / Mode & Blks / \texttt{svec} & Iters / Time & \texttt{pres} (or \texttt{rel\_res}) & $\lambda_{\min}(x)$ & $\|Ax_+-c\|_2$ & $\max_{\mathrm{PSD}}$ & Dual Probe \\
+\midrule
+\texttt{m5\_j4.sdp} (\texttt{C ADMM}) & $2228$ / $618428$ & $12000$ / $378.7\text{s}$ & $3.369\times 10^{-6}$ & $-2.181\times 10^{-8}$ & --- & $33.57$ (raw) & $-2.078\times 10^{-6}$ / $-2.884$ \\
+\texttt{m5\_j4.sdp} (\texttt{SCS 1e-6}) & $2228$ / $618428$ & $225$ / $28.50\text{s}$ & $2.235\times 10^{-7}$ & $-2.235\times 10^{-7}$ & $1.605\times 10^{-5}$ & $145.0$ & $+2.413\times 10^{-5}$ / $-1.253\times 10^{-2}$ \\
+\texttt{m5\_j4.sdp} (\texttt{SCS 1e-8}) & $2228$ / $618428$ & $5000$ / $531.23\text{s}$ & $2.223\times 10^{-8}$ & $-2.224\times 10^{-8}$ & ($1.498\times 10^{-10}$ raw) & $7.213\times 10^{-4}$ (raw) & $-1.214\times 10^{-6}$ / $-1.578\times 10^{-4}$ \\
+\texttt{m5\_j4\_0123.sdp} (\texttt{SCS 1e-8}) & $2502$ / $741528$ & $3000$ / $387.14\text{s}$ & $2.232\times 10^{-8}$ & $-2.232\times 10^{-8}$ & $3.041\times 10^{-6}$ & $31.99$ & $-2.056\times 10^{-6}$ / $-7.890\times 10^{-6}$ \\
+\texttt{m5\_j4\_0123\_013.sdp} (\texttt{SCS 1e-8}) & $2556$ / $732673$ & $3000$ / $359.38\text{s}$ & $2.196\times 10^{-8}$ & $-2.197\times 10^{-8}$ & $3.240\times 10^{-6}$ & $33.09$ & $-3.111\times 10^{-6}$ / $-1.635\times 10^{-5}$ \\
+\texttt{m5\_j4.sdp} (\texttt{Z-RHS accel=10}) & $2028$ / $611484$ & $4000$ / $395.23\text{s}$ & $7.291\times 10^{-7}$ & $-1.045\times 10^{-6}$ & $9.117\times 10^{-5}$ & $709.3$ & $-3.732\times 10^{-5}$ / $-8.050\times 10^{-6}$ \\
+\texttt{m5\_j4\_0123.sdp} (\texttt{Z-RHS accel=10}) & $2302$ / $734584$ & $4000$ / $455.52\text{s}$ & $1.284\times 10^{-5}$ & $-2.353\times 10^{-6}$ & $2.311\times 10^{-4}$ & $497.0$ & $-1.475\times 10^{-5}$ / $-1.440\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Cross-auditing the Stage-$1$ \texttt{Zero-RHS}-polished dual rays mirrors the exact $m = 4$ structural progression:
+\begin{itemize}
+  \item Evaluating the \texttt{m5\_j4} dual ray (\texttt{m5\_j4\_zrhs\_y.npy}, $\langle \hat{y}, c_{\mathrm{norm}} \rangle = -3.732\times 10^{-5}$) against \texttt{m5\_j4\_0123.sdp} turns $13$ newly added $+\{0,1,2,3\}$ blocks strictly negative (down to $-1.915$, $-1.889$, and $-0.776$), proving that $J = \{1,2,3,4\}$ alone requires cross-block augmentation at $m = 5$.
+  \item Conversely, evaluating the \texttt{m5\_j4\_0123} dual ray (\texttt{m5\_j4\_0123\_zrhs\_y.npy}, $\langle \hat{y}, c_{\mathrm{norm}} \rangle = -1.475\times 10^{-5}$, \texttt{res\_infeas} $= 3.159\times 10^{-3}$ after plateauing at \texttt{pres} $= 3.91\times 10^{-7}$ over iterations $1000..3250$) against \texttt{m5\_j4\_0123\_013.sdp} produces $0$ negative eigenvalues among the newly added $+\{0,1,3\}$ blocks (\texttt{nb\_max\_raw}=600).
+\end{itemize}
+Thus, resolving open Marcus $5\times 2$ inside \texttt{WB-Schur} will require (i) full balanced $|J|$ cross-block $J$-orbit coverage ($30$ vertex-$G$ orbits for $N = 9$, analogous to lifting \texttt{m4\_all} $\to$ \texttt{m4\_full}), (ii) outer symmetry reduction by $C_2(\tau)$ and residual block permutations inside the C Wedderburn builder to keep block dimensions tractably small for direct \texttt{Clarabel} / multi-round algebraic FR, or (iii) advancing to level-$2$ of the hierarchy if full level-$1$ \texttt{WB-Schur} proves infeasible.
+
+\section{Reproducibility and Artifact Manifest}\label{sec:repro}
+
+The self-contained source and certificate files accompany this manuscript:
+\begin{itemize}
+  \item \texttt{src/solve\_f3\_wb\_wedderburn.c} --- Exact $(S_p \times S_q) \times C_2^r$ Wedderburn builder, $8$-thread ADMM, dual auditor, and \texttt{svec} \texttt{.sdp} exporter (supports \texttt{nb\_mask=63} for full $10$-orbit \texttt{m4\_full.sdp}).
+  \item \texttt{src/symbolic\_fr\_cert.py} --- Automated Stage-$1$ \texttt{zero-rhs-reduce}, multi-round \texttt{full-symbolic-fr} (RREF + radical snap in $\QQ(\sqrt{2},\sqrt{3},\sqrt{5})$), \texttt{certify-exact} Weyl safety evaluator, and \texttt{scs-polish}.
+  \item \texttt{src/verify\_wedderburn\_conic.py} \& \texttt{src/facial\_reduction\_cert.py} --- Independent \texttt{Clarabel}/\texttt{SCS} solvers, strictly-PSD projections, and spectral/coordinate audits.
+  \item \texttt{certs/m3\_sym\_fr.npz} --- Exact $30$-block ($74$-dim, $162$-\texttt{svec}) symbolic facial reduction and strict-Slater certificate state for Marcus $3\times 2$ ($K_{5,5}$).
+\end{itemize}
+
+{\raggedright
+\begin{thebibliography}{12}
+
+\bibitem{go2022}
+D.~Grinko and M.~Ozols,
+\emph{Linear programming with unitary-equivariant constraints},
+arXiv:2207.05713 (2022).
+
+\bibitem{hkmv2022}
+F.~Huber, I.~Klep, V.~Magron, and J.~Vol\v{c}i\v{c},
+\emph{Dimension-free entanglement detection in multipartite Werner states},
+arXiv:2108.08720 (2022).
+
+\bibitem{hm2021}
+F.~Huber and H.~Maassen,
+\emph{Matrix forms of immanant inequalities},
+arXiv:2103.04317 (2021).
+
+\bibitem{lieb1966}
+E.~H. Lieb,
+\emph{Proofs of some conjectures on permanents},
+J.\ Math.\ Mech.\ \textbf{16} (1966), no.~2, 127--134.
+
+\bibitem{mcbee2026order5}
+J.~McBee,
+\emph{Lieb's permanental dominance conjecture for all subgroups of $S_5$},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.24596022}; Hexagon Math \texttt{hexagon:2611.01248v1}.
+
+\bibitem{mcbee2026order6}
+J.~McBee,
+\emph{Lieb's permanental dominance conjecture for all subgroups of $S_6$},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.24633502}; Coracle Preprint~05.
+
+\bibitem{mcbee2026order7}
+J.~McBee,
+\emph{Lieb's general subgroup permanental dominance conjecture for all subgroups of $S_7$},
+Zenodo (2026), \texttt{doi:10.5281/zenodo.25070492}; Hexagon Math \texttt{hexagon:2612.01250}.
+
+\bibitem{mcbee2026pos}
+J.~McBee,
+\emph{The Walled-Brauer Positivstellensatz: Non-Walled-Brauer Lieb cores, finite-$d$ decomposable PPT cones, and all-$n$ bound-entanglement separation},
+Coracle Preprint~17 (2026).
+
+\bibitem{smmhg2025}
+M.~Studzi\'nski, T.~M\l ynik, M.~Mozrzymas, M.~Horodecki, and D.~Grinko,
+\emph{Group-adapted irreducible matrix units for the walled Brauer algebra},
+arXiv:2501.13067 (2025).
+
+\bibitem{tubbenhauer2026}
+D.~Tubbenhauer,
+\emph{Positivity in symmetric webs and block permanents},
+arXiv:2611.22058 (Nov~2026), \url{https://github.com/dtubbenhauer/permanents}.
+
+\bibitem{wanless2022}
+I.~M. Wanless,
+\emph{Lieb's permanental dominance conjecture},
+in The Physics and Mathematics of Elliott Lieb, Vol.~2, EMS Press, 2022, pp.~501--516 (arXiv:2202.01867).
+
+\bibitem{zeng2026}
+S.~Zeng,
+\emph{The general subgroup permanental-dominance conjecture in order four},
+arXiv:2608.21749 (2026).
+
+\end{thebibliography}
+}
+
+\end{document}

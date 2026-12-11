@@ -1,6 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
 
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,url}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref,url}
 
 \setlength{\textwidth}{6.2in}
 \setlength{\textheight}{8.6in}
@@ -57,7 +57,7 @@ We prove Lieb's general subgroup permanental dominance conjecture in order $n=7$
 \[
   d_\chi^H(A) \;:=\; \frac{1}{\chi(1)} \sum_{\sigma \in H} \chi(\sigma) \prod_{i=0}^{6} A_{i,\sigma(i)} \;\le\; \per(A).
 \]
-Exhaustive enumeration partitions $S_7$ into $11{,}300$ subgroups in $96$ conjugacy classes carrying $679$ irreducible characters: $89$ intransitive classes ($10{,}788$ subgroups, $625$ characters) and $7$ primitive transitive classes ($512$ subgroups, $54$ characters). All $89$ intransitive classes reduce elementarily via Lieb's block permanent inequality, Schur's product theorem, order $\le 6$ dominance, exact Clifford pairings, and sharp $3\times 3$ permanent bounds on the two higher-quotient Goursat classes $A_4 \times_{C_3} C_3$ and $S_4 \times_{S_3} S_3$. On the transitive side, $C_7$, four of five irreps of $D_7$, three linear irreps of $F_{21}$, the $6$-dimensional irrep of $\AGL(1,7)$, and seven of nine irreps of $A_7$ follow from elementary $(2,2,2,1)$ matching AM--GM inequalities and subgroup/conjugation reductions; all $15$ irreps of $S_7$ are prior-settled by Pate (1999) and Li (2026). Contrary to order $6$---where $\PGL(2,5)$ and wreath subgroups fell outside the degree-$6$ homogeneous Walled-Brauer sum-of-squares (WB-SOS) cone---we prove that \emph{every} transitive irrep in order $7$, including the trivial character of $\PSL(2,7)$ (order $168$), lies strictly inside the $5$-block homogeneous degree-$7$ WB-SOS cone $B_{5,2} + B_{4,3}$. Using exact quadratic-integer column generation and primitive integer row-reduction over $\QQ$, $\QQ(\omega)$ ($\omega^2+\omega+1=0$), and $\QQ(\beta)$ ($\beta^2+\beta+2=0$), we exhibit $28$ exact positive-rational sparse rank-$1$ vector-norm certificates verified with zero floating-point arithmetic across all $5{,}040$ permutations of $S_7$ by a standalone Python~3 standard-library checker. Together with elementary downward-induction reductions on $D_7$ and $F_{21}$, the entire proof—quantified unconditionally over every subgroup $H \le S_7$, every finite-dimensional irreducible complex representation, and every $7 \times 7$ Hermitian PSD matrix—is kernel-verified end-to-end in Lean~4.33.1 + Mathlib (\nolinkurl{Conjectures.LiebOrder7.Main.lieb_order7_all_subgroups}, $61$ modules, $28{,}903$~LOC, $49$ audited theorems strictly on \texttt{[propext, Classical.choice, Quot.sound]}, zero \texttt{sorry}, zero \texttt{native\_decide}).
+Exhaustive enumeration partitions $S_7$ into $11{,}300$ subgroups in $96$ conjugacy classes carrying $679$ irreducible characters: $89$ intransitive classes ($10{,}788$ subgroups, $625$ characters) and $7$ primitive transitive classes ($512$ subgroups, $54$ characters). All $89$ intransitive classes reduce elementarily via Lieb's block permanent inequality, Schur's product theorem, order $\le 6$ dominance, exact Clifford pairings, and sharp $3\times 3$ permanent bounds on the two higher-quotient Goursat classes $A_4 \times_{C_3} C_3$ and $S_4 \times_{S_3} S_3$. On the transitive side, $C_7$, four of five irreps of $D_7$, three linear irreps of $F_{21}$, the $6$-dimensional irrep of $\AGL(1,7)$, and seven of nine irreps of $A_7$ follow from elementary $(2,2,2,1)$ matching AM--GM inequalities and subgroup/conjugation reductions; all $15$ irreps of $S_7$ are prior-settled by Pate (1999) and Li (2026). Contrary to order $6$---where $\PGL(2,5)$ and wreath subgroups fell outside the degree-$6$ homogeneous Walled-Brauer sum-of-squares (WB-SOS) cone---we prove that \emph{every} transitive irrep in order $7$, including the trivial character of $\PSL(2,7)$ (order $168$), lies strictly inside the $5$-block homogeneous degree-$7$ WB-SOS cone $B_{5,2} + B_{4,3}$. Using exact quadratic-integer column generation and primitive integer row-reduction over $\QQ$, $\QQ(\omega)$ ($\omega^2+\omega+1=0$), and $\QQ(\beta)$ ($\beta^2+\beta+2=0$), we exhibit $28$ exact positive-rational sparse rank-$1$ vector-norm certificates verified with zero floating-point arithmetic across all $5{,}040$ permutations of $S_7$ by a standalone Python~3 standard-library checker. Together with elementary downward-induction reductions on $D_7$ and $F_{21}$, the entire proof---quantified unconditionally over every subgroup $H \le S_7$, every finite-dimensional irreducible complex representation, and every $7 \times 7$ Hermitian PSD matrix---is kernel-verified end-to-end in Lean~4.33.1 + Mathlib (\nolinkurl{Conjectures.LiebOrder7.lieb_order7_all_subgroups}, $61$ modules, $28{,}919$~LOC, $49$ audited theorems strictly on \texttt{[propext, Classical.choice, Quot.sound]}, zero \texttt{sorry}, zero \texttt{native\_decide}).
 \end{abstract}
 
 \maketitle
@@ -258,7 +258,7 @@ Every transitive irrep of $D_7, F_{21}, \AGL(1,7), \PSL(2,7), A_7$ not already c
 \end{theorem}
 
 \begin{theorem}[All $14$ Nontrivial $S_7$ Immanants — Self-Contained Certificates]\label{thm:s7certs}
-Independently of the prior proofs by Pate~\cite{pate1999} and Li~\cite{li2026}, \nolinkurl{certs/S7_01.json}--\nolinkurl{S7_14.json} certify all $14$ nontrivial $S_7$ immanants inside $B_{5,2} + B_{4,3}$ over $\QQ$ using $2$--$14$ positive-rational sparse rank-$1$ terms each ($506{,}022$ upper pairs total; Table~\ref{tab:masters}).
+Independently of the prior proofs by Pate~\cite{pate1999} and Li~\cite{li2026}, \nolinkurl{certs/S7_01.json}--\nolinkurl{S7_14.json} certify all $14$ nontrivial $S_7$ immanants inside $B_{5,2} + B_{4,3}$ over $\QQ$ using $2$--$14$ positive-rational sparse rank-$1$ terms each ($506{,}024$ upper pairs total; Table~\ref{tab:masters}).
 \end{theorem}
 
 \begin{table}[t]
@@ -292,16 +292,44 @@ Certificate & Group & Irrep(s) & Ring & Terms & Pairs & Certificate & Group & Ir
 Combining Theorem~\ref{thm:direct}, Propositions~\ref{prop:s5s2}--\ref{prop:s4s3}, and Theorem~\ref{thm:goursat} resolves all $89$ intransitive classes ($625$ irreps). Combining Theorems~\ref{thm:elem}, \ref{thm:masters}, and~\ref{thm:s7certs} (together with Lemma~\ref{lem:prelim}(2) for complex conjugate pairs) resolves all $7$ transitive classes ($54$ irreps), completing all $96$ classes and $679$ irreducible characters of $S_7$.
 \end{proof}
 
-\section{Exact Reproducibility and Verification}\label{sec:repro}
+\section{Lean~4.33.1 Formalization and Exact Reproducibility}\label{sec:repro}
 
-The entire proof is independently verified with zero floating-point arithmetic and zero third-party packages by the Python~3 standard-library verifier \nolinkurl{verify_lieb7_all.py} (together with \nolinkurl{verify_lieb7_intransitive.py}, \nolinkurl{s7_lattice.json}, \nolinkurl{transitive_s7_data.json}, and the $28$ certificates in \nolinkurl{certs/}, totaling $1.7\text{ MB}$):
+\subsection*{Standalone Zero-Floating-Point Python~3 Verification}
+The entire mathematical proof is independently verified with zero floating-point arithmetic and zero third-party packages by the Python~3 standard-library verifier \nolinkurl{verify_lieb7_all.py} (together with \nolinkurl{verify_lieb7_intransitive.py}, \nolinkurl{s7_lattice.json}, \nolinkurl{transitive_s7_data.json}, and the $28$ certificates in \nolinkurl{certs/}, totaling $1.7\text{ MB}$):
 \begin{enumerate}
   \item \texttt{check\_1\_transitive\_groups}: constructs all $7$ transitive conjugacy classes directly from permutations on $\{0,\dots,6\}$ and checks exact Murnaghan--Nakayama orthogonality for $S_7$.
   \item \texttt{check\_2\_elementary\_transitive}: verifies the vertex-disjoint $(2,2,2,1)$ cycles for $C_7$, involution cycle types for $D_7 \setminus C_7$, the exact index-$2$ identities for $F_{21} < \AGL(1,7)$, the $6\mathrm{D}$ restriction on $\AGL(1,7)$, and the $A_7$ parity identity.
   \item \texttt{check\_3\_wb7\_exact\_certs}: checks positivity of every rational weight $w_m > 0$ and verifies the exact degree-$7$ WB-SOS identity over $\ZZ$, $\ZZ[\omega]$, or $\ZZ[\beta]$ across all $5{,}040$ permutations of $S_7$ for all $28$ sparse rank-$1$ certificates in \nolinkurl{certs/}.
   \item \texttt{check\_4\_intransitive}: enumerates all $11{,}300$ subgroups and $96$ classes of $S_7$ and verifies all $89$ intransitive classes ($625$ irreps) in pure integer / $\QQ(i,\omega)$ arithmetic.
 \end{enumerate}
-Running \texttt{python3 verify\_lieb7\_all.py} completes all $679/679$ checks in under one minute on standard hardware. In addition, the complete proof is formalized and kernel-verified end-to-end in Lean~4.33.1 + Mathlib under \nolinkurl{Conjectures.LiebOrder7} ($61$ modules, $28{,}903$~LOC; unified entrypoint \nolinkurl{Conjectures.LiebOrder7.Main.lieb_order7_all_subgroups}), built on \nolinkurl{Defs7}, \nolinkurl{FastWBSOS7}, \nolinkurl{FastOrbits7}, \nolinkurl{Intransitive7}, \nolinkurl{TransitiveClassify7}, \nolinkurl{CharTable7}, \nolinkurl{Order7Base}, \nolinkurl{CertsS7E}, $30$ deduplicated row-sliced term shards (\nolinkurl{CertsS7_A7T0}, \nolinkurl{CertsS7_S7T0..4}, \nolinkurl{CertsS7_PSLT0..9}, \nolinkurl{CertsS7_AGLT0..13}; $768$ unique terms, $1{,}062{,}615$ pairs), and $10$ assemblers (\nolinkurl{CertsS7_AS1..3}, \nolinkurl{CertsS7_PSL0..2}, \nolinkurl{CertsS7_AGL0..3}). Running \texttt{lake build Conjectures.LiebOrder7.Main} and \texttt{lake env lean audit\_all\_axioms.lean} confirms all $49/49$ audited Track~7 theorems depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]} with zero \texttt{sorry} and zero \texttt{native\_decide}.
+Running \texttt{python3 verify\_lieb7\_all.py} passes all $679/679$ checks in under one minute on standard hardware.
+
+\subsection*{End-to-End Lean~4.33.1 + Mathlib Formalization}
+Theorem~\ref{thm:main} is formalized and kernel-verified end-to-end in Lean~4.33.1 + Mathlib under \texttt{formal/\allowbreak Conjectures/\allowbreak LiebOrder7/} across $61$ modules totaling $28{,}919$~LOC (Table~\ref{tab:lean-modules}), with zero \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_\allowbreak decide}, \texttt{bv\_\allowbreak decide}, \texttt{unsafe}, \texttt{implemented\_\allowbreak by}, \texttt{partial}, \texttt{CSimp}, or \texttt{skip\allowbreak KernelTC}. The top-level theorem \texttt{Conjectures.\allowbreak LiebOrder7.\allowbreak lieb\_\allowbreak order7\_\allowbreak all\_\allowbreak subgroups} (defined in \nolinkurl{Main.lean}, wrapping \texttt{LiebOrder7.\allowbreak lieb\_\allowbreak order7\_\allowbreak all\_\allowbreak subgroups}) quantifies over every subgroup \texttt{H} of $S_7$ (\texttt{Subgroup (Equiv.\allowbreak Perm (Fin 7))}), every irreducible finite-dimensional complex representation \texttt{$\rho$ : Representation $\CC$ H V}, and every $7 \times 7$ complex Hermitian PSD matrix \texttt{A} (\texttt{A.PosSemidef}), establishing \texttt{(d\_chi\_H H $\rho$.character A).im = 0} and \texttt{(d\_chi\_H H $\rho$.character A).re $\le$ A.permanent.re}.
+
+Deduplicating the $24$ minimal WB-SOS masters into $768$ unique row-sliced contraction terms ($1{,}062{,}615$ pairs) via \nolinkurl{FastOrbits7}, evaluating sums strictly over balanced binary trees (\nolinkurl{FastWBSOS7}, \nolinkurl{Order7Base}), and sharding across $30$ term files (\nolinkurl{CertsS7_A7T0}, \nolinkurl{CertsS7_S7T0..4}, \nolinkurl{CertsS7_PSLT0..9}, \nolinkurl{CertsS7_AGLT0..13}) enables pure Lean~4 kernel verification (\texttt{decide +kernel}). Running \texttt{lake build Conjectures.\allowbreak LiebOrder7.\allowbreak Main} and \texttt{lake env lean audit\_all\_axioms.lean} confirms that all $49/49$ audited Track~7 theorems (including \texttt{Conjectures.\allowbreak LiebOrder7.\allowbreak lieb\_\allowbreak order7\_\allowbreak all\_\allowbreak subgroups}) depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[t]
+\centering
+\caption{Module and theorem breakdown of \texttt{Conjectures.\allowbreak LiebOrder7} ($61$ modules, $28{,}919$~LOC, Lean~4.33.1).}\label{tab:lean-modules}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}rr>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+Layer / Modules & Files & LOC & Key Formalized Results \\
+\midrule
+\nolinkurl{Defs7}, \nolinkurl{FastWBSOS7}, \nolinkurl{OrbitsS7}, \nolinkurl{FastOrbits7}, \nolinkurl{Order7Base} & $5$ & $4{,}448$ & $S_7$ permutation engine, $\ZZ/\ZZ[\omega]/\ZZ[\beta]$ evaluators, WB-SOS soundness \\
+\nolinkurl{Intransitive7} & $1$ & $5{,}754$ & \nolinkurl{order7_intransitive_dominance} (all $89$ classes, $625$ irreps) \\
+\nolinkurl{TransitiveClassify7}, \nolinkurl{CharTable*} & $12$ & $4{,}326$ & \nolinkurl{transitive_subgroup_S7_classify}, exact tables \& completeness \\
+\nolinkurl{CertsS7E} & $1$ & $1{,}289$ & \nolinkurl{dominance_canonC7_all}, \nolinkurl{dominance_canonD7_elem}, \nolinkurl{dominance_canonF21_ind1} \\
+\nolinkurl{CertsS7_A7T0}, \nolinkurl{S7T0..4}, \nolinkurl{AS1..3} & $9$ & $2{,}410$ & \nolinkurl{dominance_A7_split}, \nolinkurl{dominance_S7_01..14} ($142$ terms) \\
+\nolinkurl{CertsS7_PSLT0..9}, \nolinkurl{PSL0..2} & $13$ & $3{,}570$ & \nolinkurl{dominance_PSL27_triv}, \texttt{3a}, \texttt{6}, \texttt{7}, \texttt{8} ($190$ terms) \\
+\nolinkurl{CertsS7_AGLT0..13}, \nolinkurl{AGL0..3} & $18$ & $6{,}662$ & \nolinkurl{dominance_AGL17_lin0..3} ($436$ terms) \\
+\nolinkurl{Order7Complete}, \nolinkurl{Main} & $2$ & $460$ & \nolinkurl{dominance_canonD7_triv}, \nolinkurl{dominance_of_downward_3_7}, \nolinkurl{dominance_canon*_all}, \nolinkurl{order7_all_subgroups}, \nolinkurl{Conjectures.LiebOrder7.lieb_order7_all_subgroups} \\
+\midrule
+\textbf{Total (\nolinkurl{Conjectures.LiebOrder7})} & \textbf{$61$} & \textbf{$28{,}919$} & \textbf{$49/49$ audited theorems on \texttt{[propext, Classical.choice, Quot.sound]}} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \noindent\textbf{Methodology Note.} Subgroup lattice enumeration, elementary reduction discovery, quadratic-integer column generation, exact rational verification, and cross-validation were conducted using an error-corrected multi-agent mathematical research workflow inspired by Loader, Oppenheim, and Osborne~\cite{loader2026}, with independent zero-trust verification across all $5{,}040$ permutations and all $679$ irreducible characters.
 

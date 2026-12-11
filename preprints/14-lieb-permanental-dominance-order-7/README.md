@@ -20,8 +20,20 @@ Complete resolution, zero-floating-point Python 3 standard-library verifier, exa
    - All remaining non-$S_7$ transitive irreps (including $\operatorname{PSL}(2,7)$ trivial!) and all $14$ nontrivial $S_7$ immanants lie strictly inside the $5$-block degree-$7$ homogeneous Walled-Brauer SOS cone $B_{5,2} + B_{4,3}$ over $\mathbb{Q}$, $\mathbb{Q}(\omega)$ ($\omega^2+\omega+1=0$), or $\mathbb{Q}(\beta)$ ($\beta^2+\beta+2=0$).
    - `certs/*.json` (`28` standalone files, `1.7 MB` total) provide exact positive-rational sparse rank-1 vector-norm certificates (`4,153,314` strict upper pairs total; reducing via the formalized $D_7$/$F_{21}$ reductions to `24` minimal Lean masters with `1,517,269` strict upper pairs, deduplicated into `768` unique terms / `1,062,615` pairs across `30` Lean shards).
 3. **Complete Lean 4.33.1 + Mathlib Formalization (`Conjectures.LiebOrder7`):**
-   - Headline theorem [`LiebOrder7.lieb_order7_all_subgroups`](../../formal/Conjectures/LiebOrder7/Main.lean) quantifies unconditionally over every subgroup $H \le S_7$, every finite-dimensional irreducible complex representation $\rho$, and every $7 \times 7$ complex Hermitian PSD matrix $A$ (`61` modules, `28,903` LOC).
-   - `49 / 49` Track 7 theorems in [`formal/audit_all_axioms.lean`](../../formal/audit_all_axioms.lean) depend strictly on `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `admit`, `0` `axiom`, `0` `native_decide`).
+   - Headline theorem [`Conjectures.LiebOrder7.lieb_order7_all_subgroups`](../../formal/Conjectures/LiebOrder7/Main.lean) (wrapping `LiebOrder7.lieb_order7_all_subgroups`) quantifies unconditionally over every subgroup $H \le S_7$, every finite-dimensional irreducible complex representation $\rho$, and every $7 \times 7$ complex Hermitian PSD matrix $A$ (`61` modules, `28,919` LOC).
+   - `49 / 49` Track 7 theorems in [`formal/audit_all_axioms.lean`](../../formal/audit_all_axioms.lean) depend strictly on `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `admit`, `0` `axiom`, `0` `native_decide`, `0` `bv_decide`, `0` `unsafe`/`implemented_by`/`partial`/`CSimp`).
+
+| Layer / Modules | Files | LOC | Key Formalized Theorems |
+|:---|---:|---:|:---|
+| `Defs7`, `FastWBSOS7`, `OrbitsS7`, `FastOrbits7`, `Order7Base` | 5 | 4,448 | $S_7$ Perm engine, $\mathbb{Z}/\mathbb{Z}[\omega]/\mathbb{Z}[\beta]$ evaluators, WB-SOS soundness |
+| `Intransitive7` | 1 | 5,754 | `order7_intransitive_dominance` (all 89 classes, 625 irreps) |
+| `TransitiveClassify7`, `CharTable*` | 12 | 4,326 | `transitive_subgroup_S7_classify`, exact tables & completeness |
+| `CertsS7E` | 1 | 1,289 | `dominance_canonC7_all`, `dominance_canonD7_elem`, `dominance_canonF21_ind1` |
+| `CertsS7_A7T0`, `S7T0..4`, `AS1..3` | 9 | 2,410 | `dominance_A7_split`, `dominance_S7_01..14` (142 terms) |
+| `CertsS7_PSLT0..9`, `PSL0..2` | 13 | 3,570 | `dominance_PSL27_triv`, `3a`, `6`, `7`, `8` (190 terms) |
+| `CertsS7_AGLT0..13`, `AGL0..3` | 18 | 6,662 | `dominance_AGL17_lin0..3` (436 terms) |
+| `Order7Complete`, `Main` | 2 | 460 | `dominance_canonD7_triv`, `dominance_of_downward_3_7`, `dominance_canon*_all`, `order7_all_subgroups`, `Conjectures.LiebOrder7.lieb_order7_all_subgroups` |
+| **Total (`Conjectures.LiebOrder7`)** | **61** | **28,919** | **49/49 audited theorems on `[propext, Classical.choice, Quot.sound]`** |
 
 ## Files
 

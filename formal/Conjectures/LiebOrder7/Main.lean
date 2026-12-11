@@ -32,3 +32,19 @@ theorem lieb_order7_all_subgroups
 #print axioms lieb_order7_all_subgroups
 
 end LiebOrder7
+
+namespace Conjectures.LiebOrder7
+
+/-- Alias under `Conjectures.LiebOrder7.lieb_order7_all_subgroups` matching the
+module path `Conjectures.LiebOrder7.Main`. -/
+theorem lieb_order7_all_subgroups
+    (H : Subgroup (Equiv.Perm (Fin 7)))
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ H V) [Representation.IsIrreducible ρ]
+    {A : Matrix (Fin 7) (Fin 7) ℂ} (hA : A.PosSemidef) :
+    (d_chi_H H ρ.character A).im = 0 ∧ (d_chi_H H ρ.character A).re ≤ A.permanent.re :=
+  _root_.LiebOrder7.lieb_order7_all_subgroups H ρ hA
+
+#print axioms lieb_order7_all_subgroups
+
+end Conjectures.LiebOrder7

@@ -4,6 +4,7 @@
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Zenodo Preprint DOI (`v1.0`):** [`10.5281/zenodo.25070492`](https://doi.org/10.5281/zenodo.25070492) ([Zenodo Record](https://zenodo.org/records/25070492)) · **Concept DOI:** [`10.5281/zenodo.25070491`](https://doi.org/10.5281/zenodo.25070491)  
+**Hexagon Math:** [`hexagon:2612.01250`](https://hexagonmath.org/abs/2612.01250) *(submitted, pending moderation; [receipt](https://hexagonmath.org/submit/5448d3cc-31aa-49e8-bbb8-4e6ddeac04d3))*  
 **License:** CC BY 4.0
 
 Complete resolution, zero-floating-point Python 3 standard-library verifier, exact positive-rational sparse rank-1 Walled-Brauer SOS certificates, and complete **Lean 4.33.1 + Mathlib kernel-verified formalization** for Lieb's general subgroup permanental dominance conjecture in order $n=7$ (**all $96$ subgroup conjugacy classes, $11{,}300$ subgroups, and $679$ irreducible characters**).

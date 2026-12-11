@@ -1,0 +1,6 @@
+name = "four_move"
+version = "0.1.0"
+defaultTargets = ["FourMove"]
+
+[[lean_lib]]
+name = "FourMove"

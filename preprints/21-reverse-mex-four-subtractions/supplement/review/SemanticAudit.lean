@@ -1,0 +1,23 @@
+import Bridge
+#print axioms Bridge.copies_length
+#print axioms Bridge.read_copies
+#print axioms Bridge.literal3_length
+#print axioms Bridge.literal4_length
+#print axioms Bridge.literal3_read
+#print axioms Bridge.literal4_read
+#print axioms Bridge.h_index
+#print axioms Bridge.k_index
+#print axioms Bridge.translated_zero
+#print axioms Bridge.least_missing
+#print axioms Bridge.legal_list
+#print axioms Bridge.reverse_list
+#print axioms Bridge.three_steps
+#print axioms Bridge.four_steps
+#print axioms Bridge.residue_guard
+#print axioms Bridge.branches
+#print axioms Bridge.indexed
+#print axioms Bridge.count_total
+#print axioms Bridge.indexed_count
+#print axioms Bridge.false_zero
+#print axioms Bridge.reverse_total
+#print axioms Bridge.graph_check

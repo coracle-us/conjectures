@@ -1,0 +1,744 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.65in}
+\calclayout
+\hypersetup{hidelinks,pdftitle={Reverse mex after adjoining a fourth subtraction},
+  pdfauthor={Jon McBee},pdfsubject={Preprint 21, version 1.0. Ordinary subtraction games.}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dig}[1]{\mathtt{#1}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\DeclareMathOperator{\mex}{mex}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+
+\title[Reverse mex after adjoining a fourth subtraction]%
+  {Reverse mex after adjoining a fourth subtraction}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\urladdr{https://orcid.org/0009-0000-7524-4470}
+\date{11 December 2026. Version 1.0. \href{https://doi.org/10.5281/zenodo.25106177}{doi:10.5281/zenodo.25106177}. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\subjclass[2020]{91A46, 68V20}
+\keywords{Subtraction game, reverse mex, losing position, pure periodicity, Lean}
+\begin{abstract}
+On a periodic three-move subtraction cycle, replacing predecessors by successors
+in the mex rule preserves the losing positions. A fourth move can destroy this
+property even when deleting any one move restores full reversal. For every $m\ge1$
+we adjoin an arbitrary $d>4m+2$ to $\{2,4m+1,4m+2\}$. We give the Grundy word,
+prove pure periodicity, determine the common least period of values and
+outcomes, and classify reversal of each. The fraction of heaps falsely
+declared losing in a period is at most $1/12$, with equality exactly at
+$d=8m-1$.
+For arbitrary four shifts we express the number of false zeros by counting
+positions with exactly three or four losing neighbors. Five Lean~4 theorems certify the results.
+\end{abstract}
+\maketitle
+
+\section{A failure at heap three}
+In ordinary normal play on one heap of size $x\in\N$, a move subtracts
+$s\in S$ with $s\le x$. Here $S$ is a finite set of positive integers and
+there is no pass. Write $\mex$ for the least missing nonnegative integer.
+The Grundy function $g$ and its reverse test $R$ are
+\begin{equation}\label{eq:rules}
+ g(x)=\mex\{g(x-s):s\in S,\ s\le x\},\qquad
+ R(x)=\mex\{g(x+s):s\in S\}.
+\end{equation}
+Strong induction determines $g$ uniquely. A heap is losing exactly when
+$g(x)=0$. Since $x+s$ has a move to $x$, each successor has value different
+from $g(x)$. Thus $R(x)\le g(x)$. In particular a mistake about the outcome
+must be a \emph{false zero}, a position where $g(x)>0$ and $R(x)=0$.
+
+\begin{example}\label{ex:first}
+For $S=\{2,5,6,7\}$ the first twelve positions give
+\[
+\begin{array}{c|*{12}{c}}
+x&0&1&2&3&4&5&6&7&8&9&10&11\\ \hline
+g(x)&0&0&1&\mathbf1&0&\mathbf2&1&3&2&2&3&3\\
+R(x)&0&0&1&\mathbf0&0&\mathbf1&1&3&2&2&3&3
+\end{array}
+\]
+Continue the first row of values by the recurrence. Heaps $12$ through $18$
+give $\dig{0011021}$ again. The preceding seven entries determine the next
+one once all moves are legal, so the period repeats from heap zero.
+At heap $3$ the sole move reaches heap $1$ of value zero, while the
+four successors $5,8,9,10$ have values $2,2,2,3$. Thus reversal gives
+a false zero. At heap $5$ it lowers a positive value to another positive value.
+\end{example}
+
+\noindent
+Each deletion of one move gives full equality $R=g$. In lexicographic order
+the four triples have periods $11,22,13,12$, as checked in
+Section~\ref{sec:subfamily}. The example motivates asking which fourth moves
+preserve all values, which preserve only the zeros, and how often a false
+zero can occur.
+
+\newpage
+\section{The residue classification}\label{sec:main}
+For $m\ge1$ put
+\[
+ b=4m+1,\qquad c=4m+2,\qquad L=b+c=8m+3.
+\]
+A word is indexed from zero. Superscripts on words denote concatenation.
+Write $W_x$ for the digit at $x\bmod L$ of
+\begin{equation}\label{eq:base}
+ W=(\dig{0011})^m(\dig{0213})^m\dig{021}.
+\end{equation}
+This is the period word for $\{2,b,c\}$, with $R(x)=W_x$
+(Lemma~\ref{lem:base}). A period in this section holds from heap zero.
+The outcome period is a period of the indicator of $g(x)=0$.
+
+\begin{theorem}[Adjoining the largest move]\label{thm:main}
+Let $m\ge1$ and $d>c$ be integers. For $S=\{2,b,c,d\}$, first reduce
+$d-c-1$ modulo $L$ and then reduce the result modulo four. Thus
+\begin{equation}\label{eq:decomp}
+ d=c+1+u+kL,\qquad 0\le u<L,\qquad u=4t+r,\qquad 0\le r<4.
+\end{equation}
+The Grundy function and its outcome indicator are purely periodic with
+the same least period $p$. The table gives this period, whether
+$g(x)=W_x$ at every heap, and the extent of reverse agreement.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & $p$ & Base word retained & Reverse agreement\\
+\midrule
+$r=2$ or $u=8m+1$ & $L$ & yes & all values\\
+$r=1$, $u\ne8m+1$ & $d+c$ & no & all values\\
+$r=3$ & $d+b$ & no & all values\\
+$u=8m$ & $d+b$ & no & zeros only\\
+$r=0$, $u<8m$ & $d+b$ & no & zeros fail\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $h$ count the false zeros among $0\le x<p$. Then
+\begin{equation}\label{eq:maincount}
+ h=\begin{cases}
+ \min(t+1,2m-t)&r=0,\\
+ 0&r\ne0.
+ \end{cases}
+ \qquad 12h\le p,\qquad 12h=p\ \Longleftrightarrow\ d=8m-1.
+\end{equation}
+\end{theorem}
+
+Here the row $u=8m$ gives $g(p-2)=3$ and $R(p-2)=2$. Thus testing
+only the outcomes would merge this row with the three fully reversible
+rows. At $m=1$, the consecutive moves $d=15,16,17$ illustrate the two
+exceptional residues $8m,8m+1$ and the last residue $8m+2$.
+Their least periods are $20,11,11$, respectively.
+
+\begin{corollary}[All errors in a subfamily]\label{cor:family}
+Let $1\le \ell\le m$ and $d=4(m+\ell)-1$. The period word and its length are
+\[
+ (\dig{0011})^m(\dig{0213})^\ell(\dig{2233})^m,\qquad p=8m+4\ell.
+\]
+For $m\le j<m+\ell$ the residues $4j-1$ are false zeros, and the residues
+$4j+1$ have $g=2$ and $R=1$. These are all errors. No heap has four
+losing successors, and no heap $x\ge d$ has four losing predecessors.
+\end{corollary}
+
+\noindent
+Taking $\ell=m$ realizes equality in \eqref{eq:maincount} for every $m$.
+The error count grows without requiring any fourfold intersection of the
+translated zero sets.
+
+\section{What the fourth move changes}\label{sec:balance}
+
+The role of the number of moves is visible without the positive Grundy
+values. Let $p>0$ and let $g\colon\Z\to\N$ be $p$-periodic. For four
+nonnegative integers $s_1,\ldots,s_4$ define
+\[
+ Z=\{x:g(x)=0\},\qquad A(x)=\sum_{i=1}^4 1_Z(x+s_i),\qquad
+ B(x)=\sum_{i=1}^4 1_Z(x-s_i).
+\]
+Count indices separately even for repeated shifts. Assume only
+\begin{equation}\label{eq:zero}
+ x\in Z\quad\Longleftrightarrow\quad B(x)=0.
+\end{equation}
+For an ordinary subtraction game this holds on the periodic extension of
+any eventual cycle. Indeed, take a representative of each residue far
+enough along the cycle to have all its predecessors in that cycle.
+The full sequence is eventually periodic since it has a finite alphabet
+and its last $\max S$ entries determine the next one.
+
+For a function $F$ on the circle write $N_j(F)=\#\{0\le x<p:F(x)=j\}$.
+Over the same interval put
+\[
+ h=\#\{x:A(x)=0,\ x\notin Z\},\qquad
+ e=\#\{x:A(x)=4,\ B(x)\ne4\}.
+\]
+
+\begin{theorem}[Counting losing neighbors]\label{thm:balance}
+Under \eqref{eq:zero}, $x\in Z$ implies $A(x)=0$, and $B(x)=4$ implies
+$A(x)=4$. Moreover
+\begin{equation}\label{eq:defect}
+ N_3(B)-N_3(A)=h+3e.
+\end{equation}
+In particular, $N_3(B)=N_3(A)$ if and only if $x\in Z\Longleftrightarrow
+A(x)=0$ for all $x\in\Z$.
+\end{theorem}
+
+\begin{proof}
+If $x\in Z$ then $B(x+s_i)>0$, so $x+s_i\notin Z$ for every $i$.
+If every $x-s_j$ lies in $Z$, it follows that every $x+s_i-s_j$ lies
+outside $Z$. Hence $B(x+s_i)=0$ for each $i$, proving the second implication.
+
+Sum over one period. Translation gives $\sum A=\sum B$. Also
+$\sum\binom A2=\sum\binom B2$, since for each $i<j$ the substitution
+$x\mapsto x+s_i+s_j$ interchanges the factors in the positive-shift pair
+when it is read as a negative-shift pair. This argument still counts the
+correct pairs if residues coincide. For $n=0,\ldots,4$ we have
+\[
+ n-\binom n2=1-\ind{n=0}-\ind{n=3}-3\ind{n=4}.
+\]
+Equating sums and using the two implications gives
+\[
+ N_3(B)-N_3(A)
+ =\bigl(N_0(A)-N_0(B)\bigr)+3\bigl(N_4(A)-N_4(B)\bigr)=h+3e.
+\]
+Equality of the exact-three counts forces $h=e=0$. Conversely, if $h=0$
+then $x\in Z$ exactly when $A(x)=0$. Apply the second implication with
+the directions interchanged to get $A(x)=4\Rightarrow B(x)=4$. Thus $e=0$
+and the counts agree.
+\end{proof}
+
+For three moves the same computation gives $N_3(B)-N_3(A)=h$,
+but the full intersection already satisfies $\{B=3\}\subseteq\{A=3\}$.
+This forces $h=0$. With four moves that inclusion applies to the
+fourth bin. In Example~\ref{ex:first} the exact-three counts are $1$ and
+$0$, and $e=0$. Section~\ref{sec:data} also gives a game with $e>0$.
+
+
+\section{Relation to earlier work}\label{sec:prior}
+
+Larsson, Manabe and Miyadera~\cite[\S4.1]{LMM} study reverse mex
+for three subtractions. Their separate pass variant allows a single
+pass. Here the fourth subtraction is reusable.
+
+Manabe~\cite[Table~1 and Theorems~35, 43, 54]{Manabe} already gives the
+base period and a reconstruction of the values in \eqref{eq:base}. In his
+notation $a=2$, $b=2m a+1$ and $\rho=c=4m+2$. The quotient $2m$ is
+even, $\rho\bmod 2a=2$, and $\rho=b+1$. The applicable row gives least
+period $b+c$ for both sequences. His Lemmas~47 and~48 pass to the period
+circle and prove the three-move reverse outcome rule by inclusion and
+exclusion. Theorem~\ref{thm:balance} keeps the same single and pair
+cancellations and computes the remaining terms for four shifts.
+
+The three-move cycle theorem in~\cite{McBee} also gives the reverse
+equality for $W$. With the pairing $g(x+2)=1\Longleftrightarrow g(x)=0$,
+the only possible failure is a $3$ that drops to $2$ with a zero two
+places ahead. In $W$ every $3$ has a $2$ two places ahead.
+We check this directly below.
+
+Ho~\cite[Remark~1 and Theorem~1]{Ho} tests expansion by comparing digits
+at the added distance. His criterion leaves the changed word to be found.
+Zhang~\cite[Conjectures~1.2 and~1.3]{Zhang} studied period growth under
+adjunction. Zhao, Zhang and Shi~\cite[Theorem~1]{Zhao} and
+Pan~\cite[Theorem~1]{Pan} give examples of quadratic growth.
+Pan~\cite[Theorem~5]{Pan} also treats every added move for $\{3,6,17\}$.
+Here both $m$ and $d$ vary, and we compute reverse errors as well as periods.
+
+\section{The base word and the unchanged cases}\label{sec:base}
+
+\begin{lemma}\label{lem:base}
+The repetition of \eqref{eq:base} gives the ordinary game
+$\{2,b,c\}$ and satisfies $R(x)=W_x$ for every $x\ge0$.
+\end{lemma}
+
+\begin{proof}
+On the circle of length $L$ the two long moves are negatives of each
+other. Thus forward and reverse mex use the same pair $W_{x+b},W_{x+c}$
+and either $W_{x-2}$ or $W_{x+2}$. For each row the mex of the long pair
+and any short digit in column four equals the last entry.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$x$ & $x\bmod4$ & $(W_{x+b},W_{x+c})$ & $W_{x\pm2}$ & $W_x$\\
+\midrule
+$[0,4m]$ &0& $(2,1)$ & $1,2$ &0\\
+ &1& $(1,3)$ & $1$ &0\\
+ &2& $(3,0)$ & $0$ &1\\
+ &3& $(0,2)$ & $0,2$ &1\\
+\midrule
+$[4m+1,8m+2]$ &0& $(1,1)$ & $1$ &0\\
+ &1& $(1,0)$ & $0,1,3$ &2\\
+ &2& $(0,0)$ or $(0,2)$ & $0$ &1\\
+ &3& $(0,1)$ & $2$ &3\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain the first four rows, $x+b,x+c$ are successive positions
+in the $\dig{0213}$ portion and its final three digits. In the other
+four rows use $x-c,x-b$ on the circle. Only at $x=b$ is $x-c$ negative,
+and only at $x=L-1$ does $x-b$ exceed $4m$.
+
+At the initial boundary the values at 0 and 1 are zero. From 2 through
+$4m$ only subtraction by 2 is legal and the digits alternate at
+distance 2. At $x=b$ the options have values $1,0$, giving $2$.
+Thereafter all three moves are legal.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{lem:unchanged}
+If $r=2$ or $u=8m+1$, adjoining $d$ preserves the word and full reversal.
+\end{lemma}
+\begin{proof}
+It suffices to prove $W_{x+d}\ne W_x$ for every $x$. An extra option
+different from the old mex preserves that mex in either direction,
+whenever the option is present. For $u=8m+1$ we have $d\equiv b\pmod L$.
+
+For $r=2$ we can take $d\equiv\pm s\pmod L$ with $2\le s\le4m+2$
+and $s\equiv2\pmod4$. Indeed $s=|4m+5+4t-L|$ works.
+It suffices by translation to test $+s$. For $0\le x<L$ the parity
+of $W_x$ is $\lfloor x/2\rfloor\bmod2$. If $x+s<L$ the parities differ.
+Otherwise put $y=x+s-L$. Then $y\equiv x-1\pmod4$. Equal parities
+would require $x$ odd and $y$ even. But $x\ge L-s\ge4m+1$, so at such
+an odd position $W_x\ge2$, whereas $W_y\le1$ at any even position.
+\end{proof}
+
+
+\section{Constructing a changed word}\label{sec:build}
+
+Exclude the two cases of Lemma~\ref{lem:unchanged}. Put $a=c+1+u$, so
+$d=a+kL$, and take
+\[
+ v=\begin{cases}c&r=1,\\ b&r=0\text{ or }3.\end{cases}
+ \qquad p=d+v.
+\]
+The first $d$ letters are forced by the smaller game. Append $v$ letters
+$T_0,\ldots,T_{v-1}$ and repeat. Denote this candidate by $C$. Use the
+following rule for the appended letters.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$r$ & Condition & Pattern at index $i\bmod4$\\
+\midrule
+0 & all $i$ & $\dig{3223}$\\
+1 & $a+i<L$ & $\dig{2233}$\\
+1 & $a+i\ge L$ & $\dig{2130}$\\
+3 & $a+i<12m+3$ & $\dig{1302}$\\
+3 & $a+i\ge12m+3$ & $\dig{3322}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The index $i$ always counts from $d$, even at a change of pattern.
+For example, at $m=1,d=8$ we have $u=1$, $a=8$, $v=6$.
+The first three letters use $\dig{2233}$ and the next three use
+indices $3,0,1$ of $\dig{2130}$. The result is
+$\dig{00110213}\,\dig{223021}$.
+
+\begin{lemma}[Local verification]\label{lem:local}
+For this candidate the cyclic predecessor mex is $C(x)$ at every position.
+The cyclic successor mex agrees with $C(x)$ for $r=1,3$.
+For $r=0$, the false zeros in $[0,p)$ are precisely $kL$ plus the following
+progressions, of step four with both endpoints included.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Range & First & Last\\
+\midrule
+$0\le t<m$ & $4m-1$ & $4m-1+4t$\\
+$m\le t\le2m$ & $4t+3$ & $8m-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last progression is empty when $t=2m$.
+\end{lemma}
+
+\begin{proof}
+On the circle, $d\equiv -v\pmod p$. Thus all reads for either direction
+are within distance $c$ of $x$. The two lists to check, in order of the
+subtractions $2,b,c,d$, are
+\begin{equation}\label{eq:reads}
+ \bigl(C(x+2\epsilon), C(x+b\epsilon), C(x+c\epsilon),
+       C(x-v\epsilon)\bigr),\qquad \epsilon\in\{-1,1\}.
+\end{equation}
+Here $\epsilon=-1$ means the original mex. We first give the finite case
+calculation for $k=0,1$, with $m,t$ unbounded. The supplement implements
+this calculation in \texttt{review/families.py} and \texttt{review/symbolic.py}.
+The Lean proof uses coordinates relative to $d$ (Section~\ref{sec:data}).
+
+\newpage
+\noindent\emph{Case calculation.}
+Fix $r=0,1,3$, the choice $t<m$ or $t\ge m$, and $k=0,1$.
+Impose $m\ge1$, $t\ge0$, $4t+r<L$, and $t<2m$ if $r=1$.
+For each $\alpha=0,1,2,3$ put $x=4q+\alpha$ and impose $0\le x<p$.
+All conditions on the remaining variables $(q,m,t)$ are affine.
+The following steps specify the enumeration.
+\begin{enumerate}
+\item For each of $x$ and the four arguments in \eqref{eq:reads} add
+one of $-p,0,p$ to obtain $z$ with $0\le z<p$. Only one wrap is possible.
+For $z<d$ split at
+\[
+ jL,\quad jL+4m,\quad jL+8m,\quad (j+1)L
+ \qquad(0\le j\le k+1)
+\]
+and use $\dig{0011},\dig{0213},\dig{021}$ in order, taking the digit
+relative to the left end of the interval. These intervals suffice since
+$d<(k+2)L$. For $d\le z<p$ use the table with $i=z-d$.
+\item Record each half-open interval $l\le z<h'$ as $z-l\ge0$ and
+$h'-1-z\ge0$. Within each choice of intervals the digit is constant.
+Indeed, every variable coefficient of a digit index is divisible by four.
+The table can also be read by restarting patterns. In row $r=1$ the
+possible change is at $i=4(m-t)-1$, where $\dig{0213}$ starts. In row
+$r=3$ it is at $i=4(2m-t)-2$, where $\dig{2233}$ starts.
+\item For the negative sign test that the mex equals the central digit.
+For the positive sign test the same when $r\ne0$. For $r=0$ split
+$x-kL$ below, inside and above the stated interval, checking its residue
+modulo four. Test that a positive central digit and mex zero occur
+together exactly on the indicated progression.
+\end{enumerate}
+For completeness, the rejection rule for impossible branches uses
+only integers. In each inequality $a\cdot(q,m,t)+b'\ge0$, divide the
+variable coefficients by their positive gcd and round the divided
+constant down. This preserves the integer solutions. To eliminate a
+variable, keep inequalities with zero coefficient and combine each pair
+$A z+U\ge0$, $-B z+V\ge0$, where $A,B>0$, to give $BU+AV\ge0$.
+A negative constant with all coefficients zero rules out the branch.
+Every branch retained after these operations passes the digit tests.
+Only necessity of the derived inequalities is used, so incomplete
+elimination could lead to an extra test but cannot discard a witness.
+
+\smallskip
+\noindent\emph{Checking the false zeros directly.}
+Both progressions have the form $x=kL+4j-1$ with
+$\max(m,t+1)\le j\le\min(m+t,2m)$. Here $C(x)$ is $1$ or $3$,
+and $C(x+2)=2$ since $x+2<d$. The next two successors are in the appended
+word at offsets $4(j-t)-3$ and $4(j-t)-2$, both giving $2$.
+The fourth is at $x-b=kL+4(j-m)-2$ modulo $p$. For $j>m$ this gives $1$.
+At $j=m$ it gives $W_{L-2}=2$ if $k>0$ and $T_{b-2}=3$ if $k=0$.
+Thus all four options are positive. The exhaustive calculation also rules
+out any other false zero.
+
+\smallskip
+\noindent\emph{Arbitrary $k$.}
+For $k\ge1$, the first copy of $W$ is followed by at least $c+1$
+uninterrupted digits of the next copy. Insert one whole $W$ immediately
+after the first copy. Each old position keeps its radius-$c$ neighborhood
+because both sides of the insertion already agree with the repeated base
+word for at least $c$ digits. Every inserted position has its base
+neighborhood. Its fourth read is at distance $v$ in the opposite
+direction and differs from the central digit by Lemma~\ref{lem:base}.
+Consequently the inserted positions satisfy both mex tests. We have
+increased $d$ and $p$ by $L$ and kept $v$ fixed. Every false zero was
+after the insertion point and moves forward by $L$. This proves the table
+for all $k$.
+\end{proof}
+
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First consider the changed-word construction. Below $d$, the fourth
+subtraction is illegal, so Lemma~\ref{lem:base} gives the required initial
+recurrence. From $d$ on, all four moves are legal and the cyclic
+predecessor calculation of Lemma~\ref{lem:local} applies. This proves
+that the candidate repeated from zero is the unique game word.
+Successors always exist, so the cyclic successor calculation applies
+even at the initial boundary.
+
+\smallskip
+\noindent\emph{Least periods.}
+The starts of $\dig{00}$ in $W$ are precisely the residues
+$0,4,\ldots,4m-4$ modulo $L$. In the changed word the appended part
+contains no adjacent zeros. Its first and last digits are nonzero, as
+one sees from the table using $v=b$ or $v=c$. Thus any pair in
+the first period starts in the prefix with one of the same residues
+and has more than $4m$ places left before the period ends.
+
+Suppose that $0<D<p$ is a period of the zero indicator. There must be a
+pair at $D$ because there is one at zero. Put $w=D\bmod L$. If $w>0$,
+there is a pair at $4m-w$ in the initial block. Translation by $D$
+would give a pair at $D+4m-w<p$ with base residue $4m$, which is
+impossible. Hence $L\mid D$. Since the zero indicator is $p$-periodic,
+$p-D$ is also a positive period. Applying the same argument gives
+$L\mid p$, contrary to
+\[
+ L<a+v<2L,\qquad p=a+v+kL.
+\]
+The strict inequalities follow directly from the allowed $u$ in each
+row. For the unchanged cases, the very same pair argument within
+$W$ rules out $0<D<L$. Every full period is a zero period, which proves
+both minimalities. Since $p>L$ for the changed word, it cannot equal the
+base word.
+
+\smallskip
+\noindent\emph{Errors and equality.}
+Only $r=0$ remains to be analyzed. The two progressions of
+Lemma~\ref{lem:local} have lengths $t+1$ and $2m-t$ in their respective
+ranges. This gives $h$ in \eqref{eq:maincount}. At $t=2m$ there are
+no false zeros. Here $p=d+b$ and the penultimate digit is
+$T_{b-2}=3$. Its successors have indices
+$0,b-2,c-2,d-2$ modulo $p$, giving values $0,1,0,1$ since
+$d-2\equiv4m-2\pmod L$. Their mex is $2$.
+For $t<2m$ a false zero already witnesses failure of full reversal.
+
+Finally, $p=8m+4+4t+kL$ for $r=0$, so
+\[
+ p-12h=
+ \begin{cases}
+  8(m-1-t)+kL & t<m,\\
+  16(t-m)+4+kL & t\ge m .
+ \end{cases}
+\]
+This is nonnegative and vanishes exactly at $t=m-1,k=0$, or
+$d=8m-1$. All other rows have $h=0$ and $p>0$.
+\end{proof}
+
+\subsection*{One complete residue interval}
+For $m=1$ take $d=7+u$ with $0\le u\le10$. The following are the
+values given by Theorem~\ref{thm:main}. They can also be reproduced by
+the ordinary recurrence, starting afresh at heap zero for each column.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+u&0&1&2&3&4&5&6&7&8&9&10\\
+d&7&8&9&10&11&12&13&14&15&16&17\\ \hline
+p&12&14&11&15&16&18&11&19&20&11&11\\
+h&1&0&0&0&1&0&0&0&0&0&0
+\end{array}
+\]
+Adding $11$ to $d$ preserves $u$ and $h$. It adds $11$ to the period
+in every changed case and leaves a retained base period equal to $11$.
+For example, the false zero at residue $3$ for $d=7$ moves to $14$ for
+$d=18$, giving density $1/23$.
+
+\newpage
+\section{A direct calculation of all errors in the subfamily}\label{sec:subfamily}
+
+\begin{proof}[Proof of Corollary~\ref{cor:family}]
+For $d=4(m+\ell)-1$ one has $u=4(\ell-1)$ and $k=0$.
+The first $d$ digits stop one letter short of
+$(\dig{0011})^m(\dig{0213})^\ell$. The appended $\dig{3223}$
+pattern supplies that missing $3$ followed by $(\dig{2233})^m$.
+This gives the word and period in the corollary. Its least period,
+even for the zero set, follows from Theorem~\ref{thm:main}.
+
+One can also see minimality directly. The last zero in the middle block
+is at $4(m+\ell)-4$. The gap from there to the initial zero of the next
+copy is $4m+4$. Every other gap between consecutive zeros is $1$, $3$
+or $4$. Any rotation preserving the zero set fixes the start of this
+unique long gap, so it is the identity.
+
+Here is a calculation that keeps track of the positive errors too.
+Write $M=2m+\ell$, $x=4q+\alpha$ with $0\le q<M$ and $0\le\alpha<4$.
+Read the subscripts modulo $M$ and choose representatives in $[0,M)$.
+Define
+\[
+ U_q=\ind{q\ge m},\qquad V_q=\ind{q\ge m+\ell}.
+\]
+The four digits in block $q$ are $2V_q,2U_q,1+2V_q,1+2U_q$.
+Since $d\equiv-b\pmod p$, the successor entries are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\alpha$ & $+2$ & $+b$ & $+c$ & $+d$\\
+\midrule
+0 & $1+2V_q$ & $2U_{q+m}$ & $1+2V_{q+m}$ & $1+2U_{q-m-1}$\\
+1 & $1+2U_q$ & $1+2V_{q+m}$ & $1+2U_{q+m}$ & $2V_{q-m}$\\
+2 & $2V_{q+1}$ & $1+2U_{q+m}$ & $2V_{q+m+1}$ & $2U_{q-m}$\\
+3 & $2U_{q+1}$ & $2V_{q+m+1}$ & $2U_{q+m+1}$ & $1+2V_{q-m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the only even option is $2$ for $q<m+\ell$ and $0$
+thereafter. In the latter case $+c$ gives $1$. The mex is $2V_q$.
+
+In the second row, $+d$ gives $2$ for $q<m$ and zero thereafter.
+For $m\le q<m+\ell$ all three other options are $3$, since
+$\ell\le m$. For $q\ge m+\ell$ the $+b$ and $+c$ options are $1$.
+This proves precisely the claimed errors at $4j+1$.
+
+In the third row, for $q<m+\ell$ the odd option is $3$ and a zero
+comes from $+2$, or from $+c$ when $q=m+\ell-1$. For $q\ge m+\ell$
+the options $+b,+c,+d$ give $1,0,2$. The mex is $1+2V_q$.
+
+In the last row put $z=(q+1)\bmod M$. The three even options are all
+nonzero exactly when $m\le z<m+\ell$. This gives precisely the false
+zeros at $4j-1$. Otherwise a zero occurs. For $q<m$ the sole odd option
+is $3$, giving mex $1$. For $q\ge m$ it is $1$, and a $2$ comes from
+$+2$ if $z\ge m+\ell$ or from $+c$ if $z=0$. This gives mex $3$.
+
+Finally, every zero has residue 0 or 1 modulo four. The two moves
+$b,d$ differ by 2 modulo four, and $4\mid p$. They cannot both reach
+zeros in either direction. This proves the two assertions about
+fourfold intersections.
+\end{proof}
+
+
+\subsection*{Deleting a move in Example~\ref{ex:first}}
+Check each word for one period and one more window the length of the
+largest move. Reading successors cyclically then gives full reversal.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Moves & Period & Grundy word\\
+\midrule
+$\{2,5,6\}$ & 11 & $\dig{00110213021}$\\
+$\{2,5,7\}$ & 22 & $\dig{0011021322031001122332}$\\
+$\{2,6,7\}$ & 13 & $\dig{0011001120312}$\\
+$\{5,6,7\}$ & 12 & $\dig{000001111122}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\section{Verification and a further question}\label{sec:data}
+
+\subsection*{Formal proofs}
+The supplement contains the mathematical statements in
+\texttt{ORIGINAL.md} and the definitions of the five propositions in
+\texttt{FourMove/Statements.lean}. Here is the correspondence, with
+the common namespace \texttt{FourMove} suppressed.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+ & Result & Proposition & Theorem in Lean\\
+\midrule
+I & Lemma~\ref{lem:base} & \texttt{TripleClaim}& \texttt{triple}\\
+II & Corollary~\ref{cor:family} & \texttt{FamilyClaim}& \texttt{family}\\
+III & Theorem~\ref{thm:main}, period and reversal & \texttt{ExtensionClaim}& \texttt{extension\_rule}\\
+IV & Theorem~\ref{thm:balance} & \texttt{BalanceClaim}& \texttt{balance}\\
+V & Equation~\eqref{eq:maincount} & \texttt{DamageClaim}& \texttt{damage}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A record stores four move slots. Membership is a disjunction over those
+slots. In I the last slot repeats the third, and the theorem gives the
+exact membership equivalence. In IV each slot contributes separately. Mex is
+specified by absence of the proposed value and presence of every smaller
+one. The proof of III constructs a single function satisfying the
+ordinary recurrence, uniqueness, periodicity and all three equivalences.
+
+An alternative to insertion in Lemma~\ref{lem:local} makes the size of
+the formal case analysis independent of $k$. Put $N(j)=C(d-c+j)$.
+Before the appended word $N(j)=W_{1+u+j}$ for $0\le j<c$. Next read
+$T_{j-c}$ for $c\le j<c+v$, then the initial prefix for the next $c$
+positions. At $d+i$ with $0\le i<v$ the four predecessors have digits
+\[
+ N(c+i-2),\quad N(i+1),\quad N(i),\quad W_i.
+\]
+The formal proof checks their mex, then checks options newly available
+after wrapping. A short move $s$ missing at $x<s$ reaches $x+p-s$,
+in the appended word or immediately before it. A missing $d$-move
+reaches $x+v$, which already differs in value because subtracting $v$
+returns to $x$. Below $d-c$ the first three successors give the base
+mex and the fourth cannot equal it. At $x=d-c+i$ with $0\le i<c+v$
+the first three successor digits are $N(i+2),N(i+b),N(i+c)$. Put
+$y=1+u+i$. The last is
+\[
+ \begin{cases}
+ T_y &y<v,\ k=0,\\
+ W_{y+L-v} &y<v,\ k\ge1,\\
+ W_{y-v} &y\ge v .
+ \end{cases}
+\]
+These reductions underlie the integer case splits in
+\texttt{Residues.lean} and \texttt{Extension.lean}. No census is an
+input to the proofs.
+
+From the supplement directory, \texttt{bash reproduce.sh} copies
+source files into a fresh directory and runs the build, axiom audit,
+checker replay and exact computations. The build used Lean~4.33.1 and
+its standard library. All five theorems passed \texttt{leanchecker}.
+For each, \texttt{\#print axioms} gave exactly \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The file \texttt{paper\_checks.py} checks the worked examples and
+compares the tables with legal play for $1\le m\le12$, $0\le k\le2$
+and all residues $u$. This finite test covers 1,980 enlarged games.
+The supplementary files \texttt{Bridge.lean} and \texttt{Phase.lean}
+check the digit encodings, mex definitions and the two conventions
+for indexing the appended patterns.
+
+\newpage
+\subsection*{Counting on an eventual cycle}
+A case in which both terms of \eqref{eq:defect} matter is
+$\{5,11,12,14\}$. Direct recurrence gives a preperiod of 73 followed by
+a period of 42. With cycle index zero at heap 73 the false zero occurs
+at index 12, and $A=4$, $B\ne4$ occurs at index 26. The counts give
+$N_3(B)-N_3(A)=5-1=1+3\cdot1$.
+
+We enumerated all four-element sets of positive integers of gcd one
+with largest move at most $D$. The Python computation stores full
+Grundy windows until one repeats. The C++ computation starts a binary
+register at zero, with a set bit denoting a losing predecessor, and
+uses Floyd's algorithm to find the cycle. On a cycle the register reads
+the last $D'$ outcomes, where $D'$ is the largest move of the set.
+Thus its least cycle length equals the least outcome period. Counting
+on a full Grundy cycle can repeat an outcome cycle, which leaves $h/p$
+and the tests $h>0$, $e>0$ unchanged. All ratios were compared by
+integer cross multiplication.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & $D$ & Sets & $h>0$ & $e>0$ & Max.\ $h/p$ & Ties\\
+\midrule
+Grundy & 29 & 22,619 & 960 & 69 & $1/12$ & 4\\
+Binary & 29 & 22,619 & 960 & 69 & $1/12$ & 4\\
+Binary & 96 & 3,088,691 & 233,153 & 79,258 & $1/12$ & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Question}
+For every ordinary game with four distinct positive subtractions, is
+$12h\le p$ on the eventual outcome cycle?
+The family above would make the constant sharp.
+There are equality cases outside it. For $\{1,2,6,11\}$ the cycle
+$\dig{012301201234}$ starts at heap 3 and its only false zero has index 9.
+Theorem~\ref{thm:balance} gives an identity but no such upper bound.
+The computations leave this question open.
+
+\subsection*{AI assistance and review}
+OpenAI Codex assisted with the constructions, proofs, formalization,
+computations and writing. Separate AI sessions reviewed the mathematical
+statements, the Lean declarations and their correspondence without seeing
+the proof files. This preprint has not undergone journal peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{Ho}
+N.~B. Ho,
+\emph{On the expansion of three-element subtraction sets},
+Theoret. Comput. Sci. \textbf{582} (2015), 35--47.
+\arxiv{1202.2986v3}.
+
+\bibitem{LMM}
+U.~Larsson, H.~Manabe and R.~Miyadera,
+\emph{A Subtraction Nim with a Pass}, 2026.
+\arxiv{2605.14321v1}.
+
+\bibitem{Manabe}
+H.~Manabe,
+\emph{Purely Periodic Three-move Subtraction Games},
+8 December 2026. \arxiv{2609.05358v3}.
+
+\bibitem{McBee}
+J.~McBee,
+\emph{Complete Resolution of the Larsson--Manabe--Miyadera
+Reverse-Mex and Pass-Nim Conjectures}, version 3.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25100379}{\texttt{doi:10.5281/zenodo.25100379}}.
+See the \href{https://github.com/coracle-us/conjectures/blob/e6303f55ffd6f44e4c2195a37e684640734958c4/preprints/13-subtraction-nim-pass-reverse-mex/lean/PassSub/GeneralReverseMex.lean\#L685-L769}{cycle lemmas in \texttt{GeneralReverseMex.lean}}.
+
+\bibitem{Pan}
+Y.~Pan, \emph{Quadratic periods after adjoining one move to a fixed
+subtraction game}, 2026. \arxiv{2611.31336v2}.
+
+\bibitem{Zhang}
+S.~Zhang, \emph{On the linearity of the periods of subtraction games},
+Theoret. Comput. Sci. \textbf{985} (2024), 114350.
+\href{https://doi.org/10.1016/j.tcs.2023.114350}{\texttt{doi:10.1016/j.tcs.2023.114350}}.
+
+\bibitem{Zhao}
+R.~Zhao, Q.~Zhang and Z.~Shi, \emph{Quadratic periods and preperiods in
+subtraction games with one varying move}, 2026. \arxiv{2611.28065v1}.
+
+\end{thebibliography}
+\end{document}

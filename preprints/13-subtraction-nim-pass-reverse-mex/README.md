@@ -4,6 +4,7 @@
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Zenodo Preprint DOI (`v2.0`):** [`10.5281/zenodo.25093849`](https://doi.org/10.5281/zenodo.25093849) ([Zenodo Record](https://zenodo.org/records/25093849)) · **Concept DOI:** [`10.5281/zenodo.25052982`](https://doi.org/10.5281/zenodo.25052982) · `v1.0`: [`10.5281/zenodo.25052983`](https://doi.org/10.5281/zenodo.25052983)  
+**Hexagon Math:** [`hexagon:2612.01257`](https://hexagonmath.org/abs/2612.01257) *(submitted, pending moderation; [receipt](https://hexagonmath.org/submit/5ac876f8-e74e-4d76-8089-af9665428ad9))*  
 **License:** CC BY 4.0
 
 Complete resolution and **zero-Mathlib Lean 4.33.1** formalization of all three conjectures in Section~5 (*Conjectures*) of Urban Larsson, Hikaru Manabe, and Ryohei Miyadera, *"A Subtraction Nim with a Pass"* ([`arXiv:2605.14321`](https://arxiv.org/abs/2605.14321)).

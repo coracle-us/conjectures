@@ -3,7 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25021322.svg)](https://doi.org/10.5281/zenodo.25021322)
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
-**Zenodo Preprint DOI (`v1.0`):** [`10.5281/zenodo.25021322`](https://doi.org/10.5281/zenodo.25021322) ([Zenodo Record](https://zenodo.org/records/25021322)) · **Concept DOI:** [`10.5281/zenodo.25021321`](https://doi.org/10.5281/zenodo.25021321)
+**Zenodo Preprint DOI (`v1.0`):** [`10.5281/zenodo.25021322`](https://doi.org/10.5281/zenodo.25021322) ([Zenodo Record](https://zenodo.org/records/25021322)) · **Concept DOI:** [`10.5281/zenodo.25021321`](https://doi.org/10.5281/zenodo.25021321)  
+**Hexagon Math:** [`hexagon:2612.01254`](https://hexagonmath.org/abs/2612.01254) *(submitted, pending moderation; [receipt](https://hexagonmath.org/submit/1ff90e46-ac9b-4fea-a5a8-44623ac61972))*
 
 Complete zero-Mathlib Lean 4.33.1 kernel-verified disproof, independent exact C and Python verifiers, and standalone preprint refuting **Conjecture 3.1** of Alon Danai, Paul Ellis, and Thotsaporn Aek Thanatipanonda, *"Generalizing OOOOOOB"* (*Discrete Mathematics Letters* **18** (2026), 129–136; [`arXiv:2605.23213`](https://arxiv.org/abs/2605.23213)).
 

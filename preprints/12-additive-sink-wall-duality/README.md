@@ -4,6 +4,7 @@
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Zenodo Preprint DOI (`v1.0`):** [`10.5281/zenodo.25023543`](https://doi.org/10.5281/zenodo.25023543) ([Zenodo Record](https://zenodo.org/records/25023543)) · **Concept DOI:** [`10.5281/zenodo.25023542`](https://doi.org/10.5281/zenodo.25023542)  
+**Hexagon Math:** [`hexagon:2612.01256`](https://hexagonmath.org/abs/2612.01256) *(submitted, pending moderation; [receipt](https://hexagonmath.org/submit/4a357d9c-4209-45e9-bf7e-01e4fbe572a5))*  
 **License:** CC BY 4.0
 
 Complete, unconditional resolution and **zero-Mathlib Lean 4.33.1** formalization of **Bhagat–Larsson–Manabe–Yamashita's Additive Sink–Wall Duality Conjecture** ([`arXiv:2601.18715v3`](https://arxiv.org/abs/2601.18715v3), Eq.~(3) / `eq:conj`) together with the unconditional **Winning Ways (1982) / Flammenkamp (1997)** closed form across all 3-move additive subtraction games $S(m, \delta) = \{m, m + \delta, 2m + \delta\}$ ($m, \delta \ge 1$).

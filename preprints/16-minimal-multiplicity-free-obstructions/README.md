@@ -4,6 +4,7 @@
 
 **Author:** Jon McBee (Independent Researcher, Coracle · `jon@coracle.us` · ORCID [`0009-0000-7524-4470`](https://orcid.org/0009-0000-7524-4470))  
 **Zenodo Preprint DOI (`v1.0`):** [`10.5281/zenodo.25063252`](https://doi.org/10.5281/zenodo.25063252) ([Zenodo Record](https://zenodo.org/records/25063252)) · **Concept DOI:** [`10.5281/zenodo.25063251`](https://doi.org/10.5281/zenodo.25063251)  
+**Hexagon Math:** [`hexagon:2612.01262`](https://hexagonmath.org/abs/2612.01262) *(submitted, pending moderation; [receipt](https://hexagonmath.org/submit/0dc2797d-3419-400e-b75f-ca7c026ae5e5))*  
 **License:** CC BY 4.0
 
 ## Main Results

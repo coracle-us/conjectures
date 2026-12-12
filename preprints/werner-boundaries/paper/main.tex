@@ -1,0 +1,1047 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Separable on every cut, with exactly r unentangled particles},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Exactly $r$ unentangled particles]{Separable on every cut, with exactly $r$ unentangled particles}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 12, 2026}
+\keywords{Werner states, partial separability, unentangled particles, entanglement depth, exterior power, common unitary symmetry}
+\begin{document}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Spt}{\mathcal S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\CCone}{\mathcal C}
+\newcommand{\op}{\mathrm{op}}
+\begin{abstract}
+For every $n\ge3$, $d\ge n-1$ and $1\le r\le n-2$
+we construct an $n$-party Werner state with the following
+exact rule. A convex mixture over any allowed list of
+partitions exists if and only if the list contains at
+least one partition with at most $r$ singleton blocks.
+In particular the state is separable across every cut,
+has entanglement depth two and contains exactly $r$
+unentangled particles in the mixed-state sense. When
+$r=1$ no mixture whose terms each leave two or more
+parties alone is sufficient. We give rational states,
+a single separating observable against the entire
+forbidden convex hull, and an explicit positive white
+fraction preserving the rule. The proof uses the
+penultimate exterior power and an interpolation
+construction for products over several blocks. A single
+white-noise line passes through every successive
+singleton threshold, with different exact powers
+of the perturbation size.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Call a partition $\pi$ of $[n]$ allowed in a decomposition
+if we permit pure states product over its blocks. Write
+$s(\pi)$ for the number of singleton blocks. Given a
+nonempty list $L$ of partitions, let $\Spt(L)$ be the
+convex hull of all normalized pure projectors of these
+types. Different terms can use different partitions.
+We abbreviate $\Spt(\{\pi\})$ to $\Spt(\pi)$.
+
+In the terminology of \cite{Toth,Hong,Xing}, a mixed state
+contains at least $k$ unentangled particles when it
+belongs to $\Spt(\{\pi:s(\pi)\ge k\})$. This allows the
+identities of the isolated particles to change in every
+term. A state may be separable across all bipartitions
+and nevertheless fail this condition at $k=2$.
+We give examples in every order, with the complete
+list of both individual and mixed answers.
+
+\begin{theorem}\label{th:main}
+For every $n\ge3$, $d\ge n-1$ and $1\le r\le n-2$
+there exists a real rational state $\rho$ on
+$(\CC^d)^{\otimes n}$, invariant under $U^{\otimes n}$
+for every unitary $U$, such that for every nonempty
+list $L$,
+\begin{equation}\label{eq:rule}
+           \rho\in\Spt(L)\quad\Longleftrightarrow\quad
+                           \min_{\pi\in L}s(\pi)\le r.
+\end{equation}
+It lies in the interior of every true test in the
+trace-one Hermitian space. One observable, independent
+of $L$, is strictly negative on $\rho$ and nonnegative
+on every false test. The state and all its partial
+transposes are positive definite. All proper marginals
+are interior to full separability.
+\end{theorem}
+
+We record three consequences.
+\begin{enumerate}
+\item Every bipartition is allowed individually, since
+it leaves at most one singleton. For $1\le k\le n-2$
+there exist partitions with exactly $k$ singletons.
+Thus the largest guaranteed number of unentangled
+particles in an ensemble is $r$.
+\item The entanglement depth (the smallest possible
+largest block size) is two. Indeed pair off the sites
+with at most one leftover. The all-singleton partition
+is forbidden.
+\item The largest $k$ allowing a mixture of $k$-block
+products is $\lfloor(n+r)/2\rfloor$. Any partition
+with $k$ blocks leaves at least $2k-n$ singletons.
+Using pairs and singletons attains the bound.
+\end{enumerate}
+
+For example take $n=4,d=3,r=1$. The rule allows all
+three pairings and all four cuts isolating a single
+party. A mixture of states in which just one pair
+may be entangled fails, even if the pair is selected
+afresh in every term. Every proper marginal is nevertheless
+fully separable. We establish this additional assertion
+for the whole construction below. See \cite{Quartet}
+for a compact four-site example with a sharp noise
+threshold. Here we obtain a different quantitative
+conclusion. For a fixed number of sites the same
+signal, with increasing white noise, can exhibit
+every successive singleton rule. We determine the
+different asymptotic powers at which they occur
+in Theorem~\ref{th:orders}.
+
+Bennett and collaborators \cite{Bennett} already gave
+a three-qubit state separable across every cut and
+entangled. The distinction also occurs within tripartite
+Werner states \cite{EW}. For the order on mixtures
+over lists of partitions see \cite{Szalay}. The case
+$r=n-2$ of the individual and mixed partition rule
+can be realized on qubits by the method of \cite{Pairs}.
+Without unitary invariance, the construction in
+\cite{Classes} also gives these rules by taking the
+forbidden partitions to be those with at least $r+1$
+singletons. Its off-diagonal constant-word terms
+vanish under averaging over diagonal unitaries.
+Our construction realizes all the rules within the
+Werner family and permits sharp asymptotic analysis.
+
+\section{An exterior-power reading}
+
+For a tensor $\xi$, define linear maps by their
+values on simple tensors,
+\[
+ \omega=x_1\wedge\cdots\wedge x_n,\quad
+ Y_i=x_i\otimes(-1)^{i-1}
+           x_1\wedge\cdots\widehat{x_i}\cdots\wedge x_n .
+\]
+Exterior products of distinct orthonormal vectors
+have norm one. Use a linear operator-valued statistic
+on states, determined by
+\[
+        \Y(\proj\xi)_{ij}=\ip{Y_i\xi}{Y_j\xi}.
+\]
+Here and below the juxtaposition denotes application
+of the map, and the inner product is conjugate linear
+on the left. This matrix is positive semidefinite on
+all positive inputs.
+
+For $\sigma\in S_n$ put $P_\sigma(\otimes_i x_i)=
+\otimes_i x_{\sigma(i)}$ and
+$\mu_\sigma(X)=\tr(X P_\sigma)$. Expanding the
+exterior products on simple tensors and then using
+the spanning property of product projectors gives
+\begin{equation}\label{eq:per}
+ \Y(X)_{ij}=\sum_{\sigma(i)=j}\sgn(\sigma)\mu_\sigma(X),
+ \qquad
+ \Y(X)\one=\left(\sum_\sigma\sgn(\sigma)\mu_\sigma(X)\right)\one.
+\end{equation}
+The parenthesis on $\proj\xi$ equals $\norm{\omega\xi}^2$.
+The common unitary twirl $\Tw$ preserves all the
+readings. So does isometric embedding of all local
+spaces into a common larger one. In dimension $n-1$
+we identify $\wedge^{n-1}\CC^{n-1}$ with $\CC$ by a
+fixed volume form. The $Y_i\xi$ become ordinary vectors
+and $\sum_i Y_i\xi=0$. The latter identity is expansion
+of a determinant with a repeated row.
+
+\section{Choosing a target Gram matrix}\label{sec:design}
+
+Choose $n$ real integer columns $v_i\in\RR^r$ summing
+to zero, any $r$ independent, and put $G_{ij}=v_i^\T v_j$.
+We shall use for each $(r+1)$-set $U$ a relation
+\begin{equation}\label{eq:circuit}
+       \sum_{i\in U} c_i^U v_i=0
+\end{equation}
+whose coefficients are nonzero integers on $U$.
+Extend by zero away from $U$. In the case $r=1$
+take $(v_1,\ldots,v_n)=(1,\ldots,1,1-n)$ with
+$c_i^{\{i,j\}}=v_j$, $c_j^{\{i,j\}}=-v_i$ for $i<j$.
+In particular no two columns sum to zero.
+
+For $r\ge2$ take
+\[
+ v_i=(-1)^{n-i}\binom{n-1}{i-1}
+                  (1,i,\ldots,i^{r-1})^\T,\qquad
+ c_i^U=\prod_{j\notin U}(i-j)\quad(i\in U).
+\]
+For distinct points $z_1,\dots,z_b$ the identity
+$\sum_i z_i^k/\prod_{j\ne i}(z_i-z_j)=0$ for
+$0\le k<b-1$ follows by taking the leading coefficient
+in Lagrange interpolation. Apply this to the full
+list $1,\ldots,n$ and to $U$, multiplying by $(n-1)!$.
+Independence is Vandermonde independence.
+
+We use the bounds
+\[
+ H=n!,\qquad s=\tr G,\qquad
+ C=\max_{U,i}|c_i^U|,\qquad
+ L_0=2s+n^n,\qquad T=n(1+2s)^2(2L_0)^{2n}.
+\]
+They are deliberately loose.
+
+
+\section{Representing the Gram matrix on each allowed partition}
+
+\begin{lemma}\label{le:produce}
+If $\pi$ has at most $r$ singleton blocks, there is a
+positive Werner operator $B_\pi$ on $n$ sites of dimension
+$n-1$, in the cone over $\Spt(\pi)$, such that
+$\Y(B_\pi)=G$ and $\tr B_\pi\le T$.
+\end{lemma}
+\begin{proof}
+Write $S$ for the singletons and $A=[n]\setminus S$.
+First suppose $S$ is nonempty. The following construction
+also allows a singleton vector to be prescribed as zero
+in the output of $Y_i$.
+
+\smallskip
+\noindent\emph{One vector family.}
+Take independent singleton inputs $p_i$ spanning a
+space $E$ of dimension $|S|$, with Gram determinant
+at least one. Use the orthogonal splitting
+\[
+          \CC^{n-1}=E\oplus F\oplus\CC z,\qquad
+                          \dim F=|A|-2,\quad \norm z=1 .
+\]
+We can realize arbitrary target vectors $y_j\in E$
+summing to zero, provided $y_i$ is a multiple of
+$p_i$ for $i\in S$. On $A$ choose columns
+$f_i=(1,i,\ldots,i^{|A|-3})^\T$ in $F$, with $i$
+the positive integer site number, and empty columns
+when $|A|=2$. Any $|A|-2$ form a basis with absolute
+determinant at least one, including the empty choice.
+
+Begin each nonsingleton block with the simple tensor
+of its $f_i$. For each of its sites $j$ choose another
+site $k$ in that same block. Add to the block tensor a
+term with $f_j$ replaced by $y_j$ and $f_k$ by $z$,
+leaving its other entries unchanged. Divide this term
+by the signed determinant of the list outside $j$
+with $z$ at $k$, singleton inputs $p_i$ and all
+remaining entries $f_i$. Use the sign $(-1)^{j-1}$.
+Its absolute value is at least one by the two
+determinant conditions. Call the product of the
+resulting blocks and the singleton inputs $\xi$.
+
+To check $Y_i\xi=y_i$, expand by the number of changed
+blocks. With no changes the span has dimension at
+most $n-2$. With at least two changes its dimension
+is at most $|S|+1+|A|-4=n-3$. In a term changed at
+$j$ alone, $Y_j$ gives $y_j$ by the denominator.
+For any other site of $A$ its exterior product contains
+all the $p_i$ and also $y_j\in E$, hence is zero.
+Thus all outputs on $A$ are correct. Those on $S$
+are multiples of the independent $p_i$ and their
+sum is prescribed by $\sum_i Y_i\xi=0$. They too
+are correct.
+
+\smallskip
+\noindent\emph{An arbitrary Gram family.}
+Set $p_i=v_i$ for $i\in S$. Independence follows
+from $|S|\le r$ and the Gram determinant is a positive
+integer. Project all $v_j$ orthogonally onto $E$ to
+get $y_j$. Their sum is zero. Apply the preceding
+construction. The remaining Gram matrix consists
+of the orthogonal components in $E^\perp$. For
+each coordinate in an orthonormal basis there, let
+$u_j$ denote that scalar component of $v_j$.
+Then $u_i=0$ on $S$ and $\sum_j u_j=0$. Choose new
+orthonormal singleton inputs and take $y_j=u_j p_{i_0}$
+for one fixed $i_0\in S$. Applying the construction
+to each coordinate and adding projectors realizes
+the missing Gram matrix. Together these require
+at most $n$ pure terms.
+
+\smallskip
+\noindent\emph{No singletons.}
+If some block has size at least three, separate
+one of its members as a singleton and apply the
+proved case. If all blocks are pairs and $r\ge2$,
+split one pair into two singletons instead. Products
+on the refinement remain products on $\pi$.
+
+It remains to treat an all-pair partition with $r=1$.
+Choose one pair $i,j$. Start with these two sites as
+orthonormal singleton inputs $p_i,p_j$. Prescribe
+$y_i=(v_i+v_j)p_i$, $y_j=0$ and $y_k=v_kp_i$ on
+all other sites, identifying the one-row columns
+with scalars. Use the one-family construction.
+The sum $v_i+v_j$ is nonzero. Replacing
+$p_i\otimes p_j$ in its two slots by
+\begin{equation}\label{eq:anchor}
+ \frac{v_i}{v_i+v_j}\,p_i\otimes p_j
+          -\frac{v_j}{v_i+v_j}\,p_j\otimes p_i
+\end{equation}
+preserves the alternating product on these slots and
+thus all $Y_k$ outside them. On the two sites, swapping
+inputs swaps outputs with a common minus sign.
+This follows directly by permuting the columns in
+the signed minors. Hence the new outputs are
+$v_i p_i,v_j p_i$, as required.
+
+\smallskip
+\noindent\emph{Size.}
+All vectors inserted in any term have norm at most
+$L_0$. Each block of size $b$ uses at most $1+b\le2^b$
+terms, with divisors of modulus at least one.
+The final replacement \eqref{eq:anchor} increases
+the bound by a factor at most $1+2s$ because all
+$v_i$ are integers. Thus each projector has trace at
+most $(1+2s)^2(2L_0)^{2n}$. Add the projectors and
+twirl. This gives exactly the stated bound and
+preserves the statistic.
+\end{proof}
+
+
+\section{One state for all the allowed partitions}
+
+We turn the operators of Lemma~\ref{le:produce} into
+different decompositions of the same state. Put
+$m=n-2$, let $P_m$ be the projection onto the first
+$m$ basis vectors in $\CC^d$, and write
+\[
+       \rho_b=\Tw\big((P_m/m)^{\otimes n}\big),\qquad
+       \mu_\sigma=\frac{n-1}{n!}\sgn(\sigma)
+                                  \sum_i G_{i,\sigma(i)} .
+\]
+Set $(d)_k=d(d-1)\cdots(d-k+1)$ and
+\begin{equation}\label{eq:line}
+ E=\frac{1}{(d+1)(d)_{n-1}}\sum_{\sigma\in S_n}\mu_\sigma P_\sigma^*,
+ \qquad
+ t=\frac{1}{4m^{2n}n!(s+T)},\qquad
+ \rho_*=\frac{\rho_b+t E}{1+t\mu_{\rm id}} .
+\end{equation}
+This extends the linear section in \cite{Partitions} to
+$d=n-1$. In this dimension the permutations are linearly
+dependent. The formula remains valid.
+
+\begin{lemma}\label{le:lift}
+We have $\Y(\rho_*)=tG/(1+t\mu_{\rm id})$. The state
+$\rho_*$ belongs to $\Spt(\pi)$ for every $\pi$ with
+$s(\pi)\le r$. All its proper marginals are fully
+separable.
+\end{lemma}
+\begin{proof}
+For $(K_\sigma)_{ij}=[\sigma(i)=j]$ one has
+\[
+ \sum_\sigma\sgn(\sigma)d^{\#\mathrm{cycles}(\sigma)}
+       K_\sigma=(d)_{n-1}\big((d+1)I-\one\one^\T\big).
+\]
+Indeed count fixed words of $\sigma$ and fix $\sigma(i)=j$.
+For any word with two equal letters away from $i$,
+right composition by their transposition cancels signs.
+Otherwise the word is injective away from $i$. For
+$j=i$ the identity contributes with any choice of letter
+at $i$, and for $j\ne i$ only the transposition $(ij)$
+contributes with the letter at $i$ forced. This proves
+the identity. In computing $\tr(E P_\tau)$ write
+$\sigma=\tau\circ\eta$ and use this identity on $\eta$,
+since $\tr(P_\sigma^*P_\tau)=d^{\#\mathrm{cycles}(\eta)}$.
+The all-ones term vanishes by centering, so the result
+is $\mu_\tau$. Summing $\sum_k G_{k,\sigma(k)}$ over
+$\sigma(i)=j$ gives $((n-1)!+(n-2)!)G_{ij}$ by the
+zero row and column sums. Thus $\Y(E)=G$.
+Also $\Y(\rho_b)=0$ by dimension, and
+$|\mu_\sigma|\le (n-1)s/n!\le s$ by Cauchy--Schwarz.
+
+We give the needed kernel and norm facts. Embedding
+a Werner operator on $l$ levels into $d\ge l$ levels
+and twirling there preserves permutation readings,
+hence is injective by Schur--Weyl duality. Its range
+has real dimension
+\[
+                  \sum_{\lambda\vdash n,\ \ell(\lambda)\le l}
+                                    (f^\lambda)^2
+\]
+on Hermitian inputs, where $f^\lambda$ is the dimension
+of the symmetric-group representation of shape $\lambda$.
+At $l=n-1$, among all partitions only $(1^n)$ is missing.
+At $l=m$ one also loses $(2,1^{n-2})$ of dimension
+$n-1$. The kernel of $\Y$ consists exactly of the
+embedded $m$-level span. In fact the latter lies in
+the kernel by exterior degree, and the centered
+Hermitian image has full dimension $(n-1)^2$ by
+the preceding section formula, valid with any centered
+Hermitian matrix in place of $G$. For $d\ge n$ the
+orthogonal-list product on $n$ different basis vectors
+has image $I$, giving the one additional dimension.
+The row sum condition in \eqref{eq:per} rules out
+any other dimensions.
+
+For a Hermitian Werner operator $R$ on $k$ sites at
+any local dimension,
+\begin{equation}\label{eq:norm}
+                \norm R_F^2\le\sum_{\sigma\in S_k}
+                                      |\mu_\sigma(R)|^2 .
+\end{equation}
+Indeed the Gram matrix of the permutation operators is
+central convolution by the integer class function
+$l^{\#\mathrm{cycles}}$. Its eigenvalues are rational
+by taking traces on irreducibles, since symmetric-group
+characters are rational. To see the latter, cyclotomic
+automorphisms take a character value to that of a
+power coprime to the group order and hence of the same
+cycle type. As the Gram matrix has integer entries, its
+nonzero eigenvalues are then positive integers. Apply
+the same nonzero squared singular values to the adjoint
+of the synthesis map of the permutations. Their span
+contains $R$ by Schur--Weyl duality, proving
+\eqref{eq:norm}.
+
+In dimension $m$ on $k$ sites, $I+Q$ is fully
+separable up to scale if $Q$ is Hermitian and
+$\norm Q_F\le m^{-k}$. Expand in an orthonormal
+Hermitian tensor basis. The sum of absolute coefficients
+is at most $m^k\norm Q_F$. Each basis tensor has norm
+at most one in operator norm and is diagonal in a
+product basis, so the identity plus or minus that tensor
+is fully separable up to scale.
+
+Embed $B_\pi$ from Lemma~\ref{le:produce} into the
+final space and twirl again, retaining its name.
+Then $E-B_\pi$ is the embedded twirl of some $R$
+on $m$ levels. Its permutation readings are at most
+$s+T$ in modulus. By \eqref{eq:norm} and the step
+in \eqref{eq:line}, $I/m^n+tR$ is in the fully
+separable cone. Its embedded twirl plus $t B_\pi$
+equals $\rho_b+t E$. This proves positivity and all
+claimed partitions after normalization.
+
+For completeness consider the marginal omitting
+site $j$, writing $E_{-j}$ for the partial trace.
+The alternating sum of its $k=n-1$ site readings
+is $G_{jj}$ by \eqref{eq:per} since the contributing
+permutations fix $j$. Subtract $G_{jj}$ times the
+twirled product on $k$ orthogonal unit vectors. That
+product has alternating sum one, and the kernel of
+the alternating sum on $k$ sites is precisely the
+embedded $k-1=m$ level span by the same one-missing-block
+dimension count. The residual has permutation readings
+of modulus at most $2s\le s+T$. The same norm bound
+with $k=n-1$ therefore absorbs its multiple by $t$
+into the marginal of $\rho_b$. The subtracted term
+can be restored with nonnegative weight. Tracing
+further proves the claim for all proper marginals.
+\end{proof}
+
+
+\section{One observable against every forbidden mixture}
+
+For positive $X$ use the two nonnegative linear readings
+\[
+ R(X)=\tr\Y(X),\qquad
+ K(X)=\one^\T\Y(X)\one+
+       \sum_{|U|=r+1}(c^U)^\T\Y(X)c^U.
+\]
+On $\rho_*$ we have
+\begin{equation}\label{eq:target}
+         R(\rho_*)=\frac{ts}{1+t\mu_{\rm id}}=:R_0>0,\qquad
+         K(\rho_*)=0 .
+\end{equation}
+The next estimate is uniform over the choice of
+singleton sites and works in every $d$ under consideration.
+
+\begin{lemma}\label{le:bound}
+For a normalized mixture $\sigma$ of pure products
+each with at least $r+1$ singleton sites,
+\[
+                    R(\sigma)^2\le B_* K(\sigma),
+            \qquad B_*=n^2 H(1+rC+rC^2)^2 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices by convexity of the square to treat one normalized pure product $\xi$.
+Write $y_i=Y_i\xi$, $z=\sqrt{K(\proj\xi)}$, $h=\sqrt H$.
+Then
+\[
+ \norm{\sum_i y_i}\le z,\qquad
+ \norm{\sum_{i\in U}c_i^U y_i}\le z
+                      \quad\text{for every }(r+1)\text{-set }U .
+\]
+Each $\norm{y_i}\le\sqrt{(n-1)!}$, since the exterior
+map on $b$ tensor factors has norm $\sqrt{b!}$
+by its action on the antisymmetric subspace.
+
+Fix $r+1$ singleton sites $U$, with unit vectors
+$x_i$ on them. Put $\gamma=\norm{\bigwedge_{i\in U}x_i}$
+and let $\gamma_{-i}$ omit $x_i$ from this wedge.
+Then
+\begin{equation}\label{eq:wedge}
+    \norm{y_k}\le h\gamma\quad(k\notin U),\qquad
+    y_i=x_i\otimes \eta_i,\qquad
+    \norm{y_i}\le h\gamma_{-i}\quad(i\in U).
+\end{equation}
+Indeed the remaining tensor after factoring out
+the singletons is a unit vector. Extract the indicated
+fixed exterior factors and use that wedge multiplication
+by a simple exterior vector has norm at most its norm,
+as seen in an adapted orthonormal basis.
+
+Let $t'=\max_{i\in U}\norm{y_i}$, achieved at $i$.
+For $t'>0$ apply wedge multiplication by the list
+$U\setminus\{i\}$ on the first factor of the relation
+sum for $U$. This is a contraction, annihilates all
+terms except $i$ and gives
+\[
+         \gamma t'\le |c_i^U|\gamma t'\le\gamma_{-i} z,\qquad
+                               \gamma_{-i}\ge t'/h .
+\]
+Here we have kept the factor $\gamma_{-i}$ in the
+operator norm of wedge multiplication. The relation
+on $U$ gives some $j\in U\setminus\{i\}$ with
+$\norm{y_j}\ge(t'-z)/(rC)$, by the triangle inequality.
+
+Now choose $k$ outside $U$ and use the relation on
+$U'=(U\setminus\{i\})\cup\{k\}$. Multiply on the
+first factor by the wedge of $U\setminus\{i,j\}$,
+of norm at most one. Of the old terms only $j$
+survives, with norm
+$|c_j^{U'}|\gamma_{-i}\norm{y_j}$. The new term
+has norm at most $C\norm{y_k}\le Ch\gamma$.
+Consequently
+\[
+     \gamma_{-i}(t'-z)/(rC)
+          \le z+Ch\gamma\le z+Ch\gamma_{-i}z/t' .
+\]
+Multiplying by $rCt'/\gamma_{-i}$ and using
+$t'/\gamma_{-i}\le h$ proves
+\[
+                (t')^2\le h(1+rC+rC^2)z .
+\]
+This conclusion also holds for $t'=0$.
+
+For every $k$ outside $U$, the same replacement
+relation gives $\norm{y_k}\le z+rC t'$, since
+the coefficient at $k$ has modulus at least one.
+Also $t'\norm{y_k}\le h t'\gamma\le h z$,
+including $t'=0$. Thus
+$\norm{y_k}^2\le \norm{y_k}z+r C t'\norm{y_k}\le h(1+r C)z$. Summing over all sites
+gives $R\le nh(1+r C+rC^2) z$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The linear observable with reading
+\begin{equation}\label{eq:W}
+        B_* K(X)-2R_0 R(X)+R_0^2\tr X
+\end{equation}
+is nonnegative on the entire forbidden hull by
+Lemma~\ref{le:bound} and the tangent to $u^2$ at
+$R_0$. On $\rho_*$ it reads $-R_0^2$. The observable
+is Werner by \eqref{eq:per}. For any state, $R\le H$
+and $K\le K_{\max}$, where
+\[
+           K_{\max}=\left(1+\binom{n}{r+1}\right)n C^2 H .
+\]
+Indeed $\Y$ is positive semidefinite with norm at most
+its trace. Take
+\[
+     \delta=\frac{R_0^2}{B_* K_{\max}+3R_0^2},
+       \qquad \rho=(1-\delta)\rho_*+\delta I/d^n.
+\]
+The reading remains at most $-\delta R_0^2<0$,
+by direct substitution. Thus all lists with no allowed
+partition fail, even after mixing over their members.
+
+Every other list contains a partition covered by
+Lemma~\ref{le:lift}. The added white noise is interior
+to full separability by the product-basis norm argument
+of that lemma applied in dimension $d$. The same is
+true on taking marginals, so these memberships are
+interior. This includes separability on every cut.
+Partial transpose is an invertible linear map taking
+the separable cone of the cut into the positive cone,
+hence every partial transpose is positive definite.
+Finally the entries of $\rho_b$ are rational, since
+twirling is orthogonal projection onto a space
+spanned by real permutation matrices. Choose an
+independent subset and use its rational Gram inverse.
+All other ingredients of the state are visibly real
+rational.
+\end{proof}
+
+
+
+\section{What each additional singleton costs}\label{sec:powers}
+
+There is finer information in the order of vanishing
+in Lemma~\ref{le:bound}. We use the cones
+$\widehat{\Spt}(L)$ of unnormalized states of the
+indicated types. Define the effective count
+\[
+      b(L)=\min\big\{n-1,\min_{\pi\in L}s(\pi)\big\}.
+\]
+The truncation is forced. Requiring $n-1$ singletons
+already requires full product structure.
+
+\begin{lemma}\label{le:powers}
+Fix $r<k\le n-1$ and put $a=k-r$. On the cone of
+mixtures with at least $k$ singleton sites per term,
+\begin{equation}\label{eq:power}
+       R(X)^{a+1}\le D_a\,(\tr X)\,K(X)^a,\qquad
+ D_a=H\left(\frac{C+1}{b_0}\right)^{2(a+1)},\qquad
+ b_0=\frac1{2rC\sqrt n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to prove this on pure terms. Apply
+H\"older's inequality to the resulting estimates for
+$R$, with exponents $a+1$ and $(a+1)/a$, to obtain
+the statement for sums.
+
+Take a pure term with positive $R$ and rescale to
+$R=1$. Write $\tau=\tr X$, $e=\sqrt{K(X)}$ and
+$y_i=Y_i\xi$ as before. If $e\ge1/(2\sqrt n)$,
+then \eqref{eq:power} follows from $1\le H\tau$.
+Suppose henceforth $e<1/(2\sqrt n)$. Every $r$-set
+of indices has some $\norm{y_i}\ge b_0$. Otherwise
+using its circuit with any further site gives norm
+at most $rCb_0+e<1/\sqrt n$ on every further site,
+contradicting $\sum_i\norm{y_i}^2=1$.
+
+Choose $k$ singletons $U$, with unit inputs $x_i$.
+Let $S$ consist of $r-1$ sites of $U$ of smallest
+output norm, so $\norm{y_i}\ge b_0$ on $U\setminus S$.
+For $r=1$ take $S=\varnothing$. Write $E$ for the
+span of the $x_i$ on $S$. For $i\in U\setminus S$
+and $j\notin S\cup\{i\}$ project the circuit on
+$S\cup\{i,j\}$ off $E$ in the first factor. Because
+$y_i=x_i\otimes\eta_i$ and $\norm{\eta_i}=\norm{y_i}$,
+\begin{equation}\label{eq:distance}
+     \operatorname{dist}(x_i,E)\le
+                     (C\norm{y_j}+e)/b_0 .
+\end{equation}
+If $j$ is also a singleton we may project off
+$E+\CC x_j$ instead, giving distance at most $e/b_0$
+to this enlarged space.
+
+If some $j\notin U$ has $0<\norm{y_j}$ and
+$\norm{y_j}\ge e$, order the wedge of all singleton
+inputs on $U$ by starting with $S$, then one site
+$i\in U\setminus S$, then the other $a$ sites.
+Gram--Schmidt and \eqref{eq:distance} give
+\[
+ \norm{\bigwedge_{\ell\in U}x_\ell}
+ \le \frac{(C+1)\norm{y_j}}{b_0}
+                    \left(\frac{e}{b_0}\right)^a .
+\]
+On the other hand $\norm{y_j}$ is at most $\sqrt{H\tau}$
+times this volume by the same exterior contraction as
+in \eqref{eq:wedge}. Cancel $\norm{y_j}$ to obtain
+\eqref{eq:power}.
+
+Otherwise every outside norm is at most $e$. Some
+$i\in U\setminus S$ has $\norm{y_i}\ge1/\sqrt n$.
+There is an outside index since $k\le n-1$.
+Use it in \eqref{eq:distance} for all $a$ sites of
+$U\setminus(S\cup\{i\})$. The wedge omitting $i$
+has norm at most $((C+1)e/b_0)^a$. Hence
+\[
+ b_0\le\norm{y_i}\le \sqrt{H\tau}
+                         \left((C+1)e/b_0\right)^a .
+\]
+This too implies \eqref{eq:power}. These alternatives
+cover $e=0$ as well.
+\end{proof}
+
+Let $P_0=I-\one\one^\T/n$ and
+$G_\epsilon=G+\epsilon P_0$. Define the minimum mass
+\[
+ M_L(\epsilon)=\min\{\tr X:X\in\widehat{\Spt}(L),\
+                                      \Y(X)=G_\epsilon\}.
+\]
+One may impose Werner invariance without changing it.
+The minimum, when feasible, exists by compactness at
+bounded trace.
+
+\begin{lemma}\label{le:mass}
+For every nonempty list $L$ and $0<\epsilon\le1$,
+\[
+   M_L(\epsilon)\asymp \epsilon^{-\max(0,b(L)-r)} .
+\]
+The implicit positive constants can depend on $n,d,r,L$.
+\end{lemma}
+\begin{proof}
+If $b(L)>r$, take $k=b(L)$ in Lemma~\ref{le:powers}.
+The trace of $G_\epsilon$ is at least $s$ while the
+reading $K$ is $\epsilon\sum_U\norm{P_0 c^U}^2$.
+The coefficient is positive because the supports
+are proper subsets. This gives the lower bound.
+Otherwise $R\le H\tr X$ suffices.
+
+For the upper bound choose a minimizing partition.
+The projector $P_0$ is available at bounded mass from
+a fully product input. Indeed for any centered Gram
+matrix $M$ positive definite on $\one^\perp$, take
+its $n$ Gram vectors in dimension $n-1$. Their sum
+is zero and hence their signed maximal minors all
+agree. The product of those vectors gives image
+$M$ times its common principal cofactor. Divide the
+projector by this cofactor. This also realizes
+$G_\epsilon$ at cost $O(\epsilon^{-(n-1-r)})$
+for the discrete partition, since its principal
+cofactor is the product of the nonzero eigenvalues
+divided by $n$. If $b(L)\le r$, add $\epsilon P_0$
+by this procedure to Lemma~\ref{le:produce} at the
+level of images.
+
+It remains to consider exactly $k$ singletons with
+$r<k\le n-2$. Represent $G_\epsilon$ by bounded
+columns in $\CC^{n-1}$. Their singleton subfamily
+has volume
+\[
+ \Delta=\det\big((G_\epsilon)_{S,S}\big)^{1/2}
+                       \asymp\epsilon^{(k-r)/2},
+\]
+since $|S|=k$, $G_{S,S}$ has rank $r$ and
+$(P_0)_{S,S}$ is positive definite. Use these
+singleton inputs and project the columns to their
+span as in Lemma~\ref{le:produce}. In the one-family
+construction prescribe \emph{all} projected target
+vectors multiplied by $\Delta$. Each determinant in
+a denominator has modulus at least $\Delta$ because
+its other factor is the fixed Vandermonde minor.
+Thus every block remains bounded. Divide the whole
+resulting ket once by $\Delta$ to realize the desired
+outputs. Its projector costs $O(\Delta^{-2})$,
+independent of the number of nonsingleton blocks.
+The orthogonal residual coordinates use fresh
+orthonormal singleton inputs as before and have
+bounded cost. This proves the estimate.
+\end{proof}
+
+We now return to physical states. Replace the fixed
+step in \eqref{eq:line} by a variable $t>0$ and write
+\[
+        \sigma(t)=\frac{\rho_b+tE}{1+t\mu_{\rm id}},\qquad
+       \Omega=I/d^n,\qquad
+       \sigma(t,z)=(1-z)\sigma(t)+z\Omega .
+\]
+For all sufficiently small $t$ the proof of
+Lemma~\ref{le:lift} applies. In particular these
+states are separable on every bipartition and have
+fully separable proper marginals.
+For $L$ let $z_L(t)$ be the least $z\in[0,1]$
+giving membership in $\Spt(L)$. By convexity and
+compactness this is a threshold.
+
+\begin{theorem}\label{th:orders}
+If $b(L)\le r$, then $z_L(t)=0$ for small $t$.
+If $a=b(L)-r>0$, there is a positive real algebraic
+constant $\beta_L$ such that
+\begin{equation}\label{eq:asymp}
+       z_L(t)\sim\beta_L\, t^{1+1/a}
+                                      \qquad (t\downarrow0).
+\end{equation}
+The same exponent and a positive algebraic leading
+constant hold for the trace distance from $\sigma(t)$
+to $\Spt(L)$. For any finite nonempty intersection
+of list tests use the largest $b(L)$ in these rules.
+\end{theorem}
+
+\begin{proof}
+True tests at zero noise follow from
+Lemma~\ref{le:lift}. For a false test,
+$R(\sigma(t))\asymp t$ and $K(\sigma(t))=0$.
+For any normalized $\eta\in\Spt(L)$, write
+$\ell=\norm{\eta-\sigma(t)}_1$. The fixed linear
+readings imply
+\[
+       R(\eta)\ge c t-C'\ell,\qquad K(\eta)\le C'\ell
+\]
+for constants $c,C'>0$. Either $\ell\ge ct/(2C')$
+or Lemma~\ref{le:powers} gives
+$\ell\gtrsim t^{1+1/a}$. This also bounds $z_L(t)$
+from below since $\norm{\sigma(t,z)-\sigma(t)}_1\le2z$.
+
+For the upper bound write $E(M)$ for the linear
+section of \eqref{eq:line}, so $E=E(G)$.
+Take $\epsilon=D t^{1/a}$ with fixed sufficiently
+large $D$. Lemma~\ref{le:mass} provides a Werner
+$X$ in the cone with image $G_\epsilon$ and trace
+$O(\epsilon^{-a})$. The difference
+$E(G_\epsilon)-X$ belongs to the embedded $m$-level
+span. As in Lemma~\ref{le:lift}, its preimage has
+Frobenius norm $O(1+\epsilon^{-a})$ by
+\eqref{eq:norm}. Multiplying by $t$ makes this as
+small as needed for absorption into $\rho_b$, by
+choosing $D$ large and then $t$ small. Restoring
+$tX$ gives
+\[
+        \rho_b+tE+t\epsilon E(P_0)
+                            \in\widehat{\Spt}(L).
+\]
+Choose $c_0>0$ so $c_0\Omega-E(P_0)$ belongs to
+the fully separable cone, using interior at white
+noise. Add $t\epsilon$ times this operator and
+normalize. This proves $z_L(t)=O(t^{1+1/a})$
+and the distance upper bound. For simultaneous
+tests the noise threshold is the maximum of the
+individual ones. Apply the lower distance bound
+to a test of largest count.
+
+Finally these minimum functions are semialgebraic
+over the rationals. By the convex hull theorem of
+Carath\'eodory one can bound the number of product terms by the
+ambient real dimension plus one. Unit norms,
+products, weights and equality are real polynomial
+conditions in real and imaginary parts. Trace norm
+is semialgebraic by the positive square root, and
+all data of the path are rational. Apply real
+quantifier elimination also to minimality. Dividing
+by the asserted rational power gives a semialgebraic
+function bounded above and away from zero. It has
+a limit, since the inverse image of each open ray
+is a finite union of intervals and points. That
+limit is uniquely definable over the rationals by
+the limit condition, hence algebraic.
+\end{proof}
+
+In particular start with $r=1$. For small fixed $t$,
+as $z$ increases, there are open intervals on which
+the complete list rule is successively
+$\min_{\pi\in L}s(\pi)\le j$ for $j=1,\ldots,n-2$,
+followed by full separability. Indeed there are only finitely many distinct list
+tests, and the exponents for successive
+effective counts strictly decrease. At the transition
+scales we do not require equal thresholds for lists
+of the same count. In the open intervals the true
+memberships are interior by convexity with white
+noise. Strict inequalities also allow rational choices
+of $t,z$. Even a single direction thus displays all
+the intermediate rules.
+
+\section{The full image in the first nonzero dimension}\label{sec:image}
+
+There is a reason for using the penultimate exterior
+power. Already in dimension $n-1$ it yields a
+complete description of the conic images of all
+partition tests. In lower dimensions this particular
+power vanishes. Here the weight of a state is
+unrestricted. Use $\widehat{\Spt}$ for a cone of
+unnormalized states.
+
+Write $\CCone_n$ for the centered Hermitian matrices
+that are block diagonal for some partition, positive
+definite on the zero-sum space of each block. Here
+centered means $M\one=0$, and singleton blocks are
+zero. For the union $A$ of nonsingleton blocks of
+$\pi$ let $L_A$ be the zero-sum space supported on
+$A$. Write $\operatorname{Herm}(L_A)$ for Hermitian
+operators there, extended by zero.
+
+\begin{theorem}\label{th:image}
+In local dimension $n-1$ we have
+\begin{equation}\label{eq:image}
+ \Y(\widehat{\Spt}(\pi))=
+ \{M\succeq0\}\cap
+      \big(\CCone_n+\operatorname{Herm}(L_A)\big).
+\end{equation}
+For an allowed list take the sum of these images.
+For an intersection of list tests take the intersection
+of their images. All assertions are unchanged by a
+Werner restriction.
+\end{theorem}
+
+\begin{proof}
+For necessity consider a pure product over the blocks.
+Write $S=[n]\setminus A$. On each singleton the output
+is $y_i=a_i x_i$ for a scalar $a_i$ and a unit input $x_i$.
+If the singleton inputs are dependent all outputs on $A$
+vanish. If some $y_i$ is nonzero, deleting its input
+leaves an independent family of singleton inputs by
+the exterior formula. The dependence is therefore
+unique up to scale. Since $\sum_i y_i=0$, the nonzero
+outputs form one centered block of rank its size minus
+one. If all vanish the matrix is zero.
+
+If the singleton inputs are independent, then $A$ is
+nonempty. Delete any zero singleton rows and columns.
+Add to the Gram matrix the orthogonal projector onto
+$L_A$. The resulting positive semidefinite matrix has
+only constants in its kernel. Indeed a kernel vector
+must be constant on $A$. Subtract this constant on the
+whole reduced set. What remains gives a relation among
+the surviving singleton outputs, which are independent.
+Restoring the zero rows shows membership in the asserted
+sum. Finally $\CCone_n$ is closed under addition since
+the kernels of the positive summands intersect in the
+vectors constant on the join of their block partitions.
+
+We recall why each block of $\CCone_n$ is
+available in dimension $n-1$. Use the block as a
+Gram matrix on those sites, appending the identity
+on its complement. This matrix has rank $n-1$ and
+its kernel is generated by the ones on the block.
+The signed minors in the exterior formula give that
+block times its positive principal cofactor, with
+zeros elsewhere. Divide by the cofactor and add
+blocks. This deals with $A=\varnothing$.
+
+For $A\ne\varnothing$ write $M=N+K$ as on the right
+of \eqref{eq:image}. Remove the blocks of $N$ disjoint
+from $A$, which are available individually and have
+zero couplings to the rest in $M$. Leave zero rows
+in their places. Write the remaining positive
+semidefinite matrix as a Gram matrix of vectors
+$v_i$ in $\CC^{n-1}$ summing to zero. If the singletons
+$S$ are nonempty, their nonzero vectors are independent.
+Indeed in each remaining block of $N$ one has a
+proper principal submatrix on those singletons and
+it is positive definite. $K$ does not affect this
+submatrix. Use these nonzero vectors as singleton
+inputs and complete to an independent family for
+the zero rows. Project all $v_j$ to its span.
+The one-family construction in Lemma~\ref{le:produce}
+works with every nonzero determinant when no norm
+bound is sought. Apply it and add the orthogonal
+coordinates as there.
+
+For $S=\varnothing$, decompose the centered matrix
+into rank-one terms, each represented by scalar
+columns $v_i$ summing to zero. Split off one singleton
+from a block of size at least three, if available.
+This uses the preceding case. For an all-pair partition
+with some pair sum nonzero, use \eqref{eq:anchor} on
+that pair, with the same proof over complex scalars.
+If every pair sum is zero, choose all baseline columns
+in a space of dimension $n-2$ such that every $n-2$
+are independent. Let $e$ be a perpendicular unit vector.
+In every pair block add a multiple of $e\otimes e$
+to the baseline tensor. With one such replacement
+the two outputs on that pair are opposite nonzero
+multiples of $e$, adjustable to give the prescribed
+opposite scalars, and all other outputs vanish.
+With two or more replacements every exterior product
+contains repeated $e$'s. The baseline alone also has
+zero image. This proves sufficiency.
+
+Linearity gives the assertion about lists. To treat
+intersections pick any common image matrix and use
+\eqref{eq:line} with this matrix in place of $G$,
+without trace normalization. For each cone choose
+one realizing Werner operator. Its difference from
+the common section lies in the embedded $m$-level
+span proved in Lemma~\ref{le:lift}. The same norm
+argument absorbs every difference for a sufficiently
+small common positive step. Scaling by the reciprocal
+of the step realizes the matrix in the intersection.
+Twirling preserves all cones and the statistic.
+\end{proof}
+
+For example let $M_{ij}=\overline v_i v_j$ be centered
+of rank one and suppose at least three $v_i$ are nonzero.
+For a partition, membership in \eqref{eq:image} holds
+exactly when at most one nonzero $v_i$ is a singleton.
+For necessity, with two such singletons the corresponding
+$Y_i$ must be parallel in every pure term of nonzero
+image, since positive summands have range in the
+same line. They are nonzero multiples of the two
+singleton inputs, so those inputs are parallel and
+every other $Y_k$ vanishes, a contradiction. For
+sufficiency the singleton construction in the proof
+works because there is at most one nonzero singleton
+vector. The case of no singleton has already been
+proved. On this ray the same dichotomy holds for a
+list, since rank-one positive matrices cannot be
+split into different positive directions.
+
+\section{Scope}
+
+Theorem~\ref{th:main} is a statement about physical
+states after a positive white admixture. In contrast
+\eqref{eq:image} concerns linear images of cones.
+A test on such an image need not decide membership
+for every state in the fiber. The linear statistic
+alone is zero for $d<n-1$, so our lower bound on
+dimension is a condition on this construction.
+The formula and the observable can be evaluated by
+\path{proofs/verify/boundary.py}. All estimates above
+are exact. Their constants favor a simple finite
+choice over a large separation margin.
+
+The accompanying Lean project covers the existence theorem,
+two-sided power bounds and simultaneous intervals of white
+noise. The explicit step, certain auxiliary estimates, the
+algebraic leading constants and Section~\ref{sec:image} rely
+on the written arguments. The verification guide lists the
+formal statements and the scope of the finite checks.
+
+OpenAI Codex contributed extensively to the mathematics,
+formalization, computation and writing. This manuscript is
+primarily AI-generated and has not undergone human review.
+
+\begin{thebibliography}{10}
+\bibitem{Bennett} C.~H.~Bennett et al.,
+\emph{Unextendible product bases and bound entanglement},
+\arx{quant-ph/9808030}.
+\bibitem{EW} T.~Eggeling and R.~F.~Werner,
+\emph{Separability properties of tripartite states with
+$U\otimes U\otimes U$-symmetry}, \arx{quant-ph/0010096}.
+\bibitem{Hong} Y.~Hong, X.~Qi, T.~Gao and F.~Yan,
+\emph{Detection of the quantum states containing at
+most $k-1$ unentangled particles}, \arx{2103.07313}.
+\bibitem{Partitions} J.~McBee, \emph{Which partitions
+can share one Werner state?}, companion draft.
+\bibitem{Classes} J.~McBee, \emph{Which partial separability
+classes exist?}, \href{https://doi.org/10.5281/zenodo.25132545}{doi:10.5281/zenodo.25132545} (2026).
+\bibitem{Quartet} J.~McBee, \emph{An exact noise threshold
+for three-separability on four sites}, companion draft.
+\bibitem{Pairs} J.~McBee, \emph{Any pair can carry the
+entanglement}, \href{https://doi.org/10.5281/zenodo.25132536}{doi:10.5281/zenodo.25132536} (2026).
+\bibitem{Szalay} Sz.~Szalay, \emph{Multipartite entanglement
+measures}, \arx{1503.06071}.
+\bibitem{Toth} G.~T\'oth, \emph{Multipartite entanglement and
+high precision metrology}, \arx{1006.4368}.
+\bibitem{Xing} Y.~Xing, Y.~Hong, L.~Gao, T.~Gao and F.~Yan,
+\emph{Efficient detection for quantum states containing
+fewer than $k$ unentangled particles in multipartite
+quantum systems}, \arx{2306.12856}.
+\end{thebibliography}
+\end{document}
+

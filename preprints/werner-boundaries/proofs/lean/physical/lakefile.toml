@@ -1,0 +1,20 @@
+name = "wb_exterior"
+defaultTargets = ["WBExterior"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "wb_boundary_kernel"
+path = ".."
+
+[[lean_lib]]
+name = "WBExterior"
+roots = ["Alternation", "Average", "BlockFactor", "BoundarySection", "CenterCorrection", "DispForms", "LinearReadings", "MomentOperators", "PermConditional", "PermScalar", "PermSection", "PermSigns", "PermTensor", "PermWerner", "PermWords", "PhysicalCones", "PhysicalWitness", "PowerConsequences", "SignedGram", "SingletonProducts", "TensorOutput", "TensorSlice", "WBExterior", "WordVectors"]

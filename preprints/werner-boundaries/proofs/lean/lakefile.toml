@@ -1,0 +1,16 @@
+name = "wb_boundary_kernel"
+defaultTargets = ["WBBoundary"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "WBBoundary"
+roots = ["CircuitCuts", "ColumnOps", "ExteriorData", "PowerAddition", "PowerCones", "PowerEstimate", "PowerSites", "QuadraticEstimate", "RateLower", "RateUpper", "Scaling", "Simultaneous", "WBBoundary", "WhiteBounds", "Witness"]

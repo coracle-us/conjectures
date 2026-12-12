@@ -1,0 +1,40 @@
+name = "wb_projection"
+defaultTargets = ["WBProjection"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "wb_boundary_kernel"
+path = "../../../../../.."
+
+[[require]]
+name = "wb_exterior"
+path = "../../../../.."
+
+[[require]]
+name = "wb_moment_kernel"
+path = "../../../.."
+
+[[require]]
+name = "wb_collective"
+path = "../../.."
+
+[[require]]
+name = "wb_lift"
+path = "../.."
+
+[[require]]
+name = "wb_production"
+path = ".."
+
+[[lean_lib]]
+name = "WBProjection"
+roots = ["Augmented", "Coordinates", "Extraction", "Full", "Mixed", "Residual", "Triangular", "UpperMass", "WBProjection"]

@@ -1,0 +1,61 @@
+SHA256 eebcf4c04c348ca05c9bacd02fe052e68d15c73d99b751d2e83049afa95201c6 CircuitCuts.lean
+SHA256 db27f7ba85570a7a64dc812b56295b785aa31471673907f2c1e6c694fbe568b6 ColumnOps.lean
+SHA256 42858b54355de9236bd66ec6670bb60b07d1d6c0a9ced779ffdcb2f60e2e25bf ExteriorData.lean
+SHA256 0e3d81653217c56127407236780262fa7a8c476405dcbf7436dde622e075ee31 PowerAddition.lean
+SHA256 d46c06dc4e57bd10d781cde1167fba3a84d593d82a5019f0402089f49c0da46c PowerCones.lean
+SHA256 2ba37010f84ffdceb3a5ff39e12ff0916dd734487e3e674c51cd5aa98af063a4 PowerEstimate.lean
+SHA256 f650a6f88ced96f1b84c93dd4e6ead1edc7e538aa61c3dde31ed7f0301068a6d PowerSites.lean
+SHA256 75344457ecb38a9a60845310bd2f534596b1a8d63f6c4b532547e2941e2cf70f QuadraticEstimate.lean
+SHA256 9273f55f53d5f48d7950d43add635c05810ebf96f5f778ac23a8b324d13e48ff RateLower.lean
+SHA256 cc221cc50b40c448c0eb268ca20dc8e0a7a31f1b20ad7c24621898e4a9b9efab RateUpper.lean
+SHA256 d4f92040667356fdc5c3b3d13282c03394086c78d8671d1634fb2506bcf424b0 Scaling.lean
+SHA256 70e430661654a88a882e4662d58bf275ebb5b492689e01554378da101782329c Simultaneous.lean
+SHA256 dd1cf4f81db2407d59ce1e81f37987c554e17bd28f8846dab6b957511e8b2df2 WBBoundary.lean
+SHA256 b8ac07b6e221583d843dc9abf4fbdc719d83a04b91599c62f81c12ec9821e27f WhiteBounds.lean
+SHA256 7164f78a7dd4f0ec4811b66be9f6ff85c0d01e26572a1332210a22ace432ca6f Witness.lean
+SHA256 8cd3e7857db416a8a02d7165a17541f99640c1e35228fcffd6a4c46091e81b9c check.py
+SHA256 c07077a94f01fef4ae46ff603ed4dae1d8ef8da9277908cc6186d6682089e231 lake-manifest.json
+SHA256 2177734f5f516987dd91d3c20f4f0d83820c58d959e36690ec0ec30b28004037 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+Clean source scan 15 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2400 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-nvajxrmm/CheckAll.lean
+MODULE CircuitCuts CONSTANTS 5 THEOREMS 5 FULL 4
+MODULE ColumnOps CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE ExteriorData CONSTANTS 50 THEOREMS 21 FULL 21
+MODULE PowerAddition CONSTANTS 16 THEOREMS 10 FULL 10
+MODULE PowerCones CONSTANTS 26 THEOREMS 9 FULL 9
+MODULE PowerEstimate CONSTANTS 6 THEOREMS 6 FULL 4
+MODULE PowerSites CONSTANTS 13 THEOREMS 10 FULL 9
+MODULE QuadraticEstimate CONSTANTS 12 THEOREMS 10 FULL 7
+MODULE RateLower CONSTANTS 21 THEOREMS 18 FULL 17
+MODULE RateUpper CONSTANTS 7 THEOREMS 4 FULL 4
+MODULE Scaling CONSTANTS 23 THEOREMS 16 FULL 16
+MODULE Simultaneous CONSTANTS 4 THEOREMS 3 FULL 3
+MODULE WBBoundary CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE WhiteBounds CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Witness CONSTANTS 17 THEOREMS 13 FULL 11
+AXIOM UNION OK
+AXIOM REPORT 15 modules 213 constants, 138 theorem constants, 128 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose CircuitCuts ColumnOps ExteriorData PowerAddition PowerCones PowerEstimate PowerSites QuadraticEstimate RateLower RateUpper Scaling Simultaneous WBBoundary WhiteBounds Witness
+replaying Witness
+replaying WhiteBounds
+replaying WBBoundary
+replaying Simultaneous
+replaying Scaling
+replaying RateUpper
+replaying RateLower
+replaying QuadraticEstimate
+replaying PowerSites
+replaying PowerEstimate
+replaying PowerCones
+replaying PowerAddition
+replaying ExteriorData
+replaying ColumnOps
+replaying CircuitCuts
+KERNEL REPLAY 15 modules
+leanchecker EXIT 0

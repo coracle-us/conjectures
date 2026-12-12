@@ -1,0 +1,56 @@
+name = "wb_marginals"
+defaultTargets = ["WBMarginals"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "wb_boundary_kernel"
+path = "../../../../../../../../../.."
+
+[[require]]
+name = "wb_exterior"
+path = "../../../../../../../../.."
+
+[[require]]
+name = "wb_moment_kernel"
+path = "../../../../../../../.."
+
+[[require]]
+name = "wb_collective"
+path = "../../../../../../.."
+
+[[require]]
+name = "wb_lift"
+path = "../../../../../.."
+
+[[require]]
+name = "wb_production"
+path = "../../../../.."
+
+[[require]]
+name = "wb_projection"
+path = "../../../.."
+
+[[require]]
+name = "wb_classification"
+path = "../../.."
+
+[[require]]
+name = "wb_designs"
+path = "../.."
+
+[[require]]
+name = "wb_attainment"
+path = ".."
+
+[[lean_lib]]
+name = "WBMarginals"
+roots = ["Cuts", "DistinctWords", "MarginalSign", "PartialTrace", "ProperMarginals", "TraceActions", "WBMarginals"]

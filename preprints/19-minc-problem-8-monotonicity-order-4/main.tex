@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={Permanent monotonicity in order four via flags of the Birkhoff polytope},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title[Permanent monotonicity in order four]{Permanent monotonicity in order four via flags of the Birkhoff polytope}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint, v1.0. CC BY 4.0.
+\href{https://doi.org/10.5281/zenodo.25108864}{doi:10.5281/zenodo.25108864}.}
+\date{December 11, 2026}
+\subjclass[2020]{15A15, 15B51, 52B12, 05C70}
+\keywords{Permanent, doubly stochastic matrix, Birkhoff polytope, Holens--\DJ okovi\'c inequality, exact computation}
+\begin{document}
+\begin{abstract}
+On the segment from the uniform doubly stochastic matrix of order
+four to any other doubly stochastic matrix, the permanent increases
+strictly. The derivative at the outer endpoint vanishes in exactly
+72 nonconstant directions, those ending at the midpoint of two
+permutation matrices differing by a four-cycle. We prove the
+corresponding sharp inequality between the permanent and the
+sum of the permanents of its third-order submatrices. A
+computer-assisted proof covers the cone of nonnegative matrices
+with equal line sums by flags of supports. Of 32,688 flag
+representatives, 25,944 have nonnegative quartic coefficients
+immediately. At most five binary subdivisions suffice for each of
+the others. Two integer calculations verify the cover and all equality
+cases. A separate argument gives a quantitative derivative bound.
+\end{abstract}
+\maketitle
+
+\section{An endpoint inequality}
+
+Write $\Omega_n$ for the set of real nonnegative $n\times n$ matrices
+with every row and column sum one. Put $J_n=\one\one^T/n$ and
+\[
+  f_A(t)=\per\big((1-t)J_n+tA\big),\qquad 0\le t\le1 .
+\]
+Let $\sigma_k(A)$ be the sum of the permanents of the
+$\binom nk^2$ submatrices of order $k$, including $\sigma_0=1$.
+Thus $\sigma_n=\per$. Following Friedland and Minc~\cite{FM},
+Problem 8 in the list reproduced by Cheon and Wanless~\cite[pp.~335--336]{CW}
+asks for the boundary points $A$ for which $f_A$ increases. We show
+that in order four every boundary point qualifies. The endpoint
+derivative distinguishes 72 of them.
+
+\begin{theorem}\label{th:main}
+For every $A\in\Omega_4$,
+\begin{equation}\label{eq:end}
+       D(A):=16\per A-\sigma_3(A)\ \ge\ 0.
+\end{equation}
+Equality holds precisely at $J_4$ and at
+\begin{equation}\label{eq:mid}
+       M=\tfrac12(P+Q),\qquad P,Q\text{ permutation matrices},
+       \qquad P^{-1}Q\text{ a four-cycle}.
+\end{equation}
+There are 72 distinct matrices in \eqref{eq:mid}.
+\end{theorem}
+
+\begin{theorem}\label{th:deriv}
+Let $A\in\Omega_4$ and $S=\|A-J_4\|_F^2$. For $0\le t\le1$,
+\begin{equation}\label{eq:quant}
+ f'_A(t)\ \ge\ \frac{t^3}4 D(A)+\frac{t(1-t)(3+t)}{24}\,S .
+\end{equation}
+Equality in this estimate at an interior $t$ holds exactly for $J_4$
+and the matrices $(4J_4-P)/3$ with $P$ a permutation matrix.
+If $A\ne J_4$, then $f'_A>0$ on $(0,1)$ and $f_A$ is strictly
+increasing on $[0,1]$. At $t=1$, $f'_A(1)=D(A)/4$.
+\end{theorem}
+
+For a midpoint \eqref{eq:mid}, direct expansion gives
+\[
+ f_M(t)=\frac3{32}+\frac{t^2}{16}-\frac{t^4}{32},\qquad
+ f'_M(t)=\frac{t(1-t^2)}8 .
+\]
+Thus strict increase allows a stationary boundary point.
+Monotonicity for these particular midpoints already follows from
+the full-cycle results of Sinkhorn and London~\cite{Sinkhorn,London}.
+Lih and Wang~\cite{LW} treated order three. Foregger~\cite{Foregger}
+gave several order-four cases. Lavi's account~\cite{Lavi} also records
+the equality classification under a bound of two on each row and
+column support. Our assertion concerns arbitrary supports in order four,
+including the exclusion of all further equality cases.
+Wanless~\cite{Wanless} gives failures of the general
+Holens--\DJ okovi\'c conjecture, including at the top order.
+No higher-order extrapolation is used here.
+
+\section{From the endpoint to the segment}\label{sec:path}
+
+Write $X_t=(1-t)J_n+tA$. In differentiating $\sigma_k(X_t)$
+at $t=1$, choosing a differentiated entry from $A$ counts every
+matching
+$k$ times. Choosing it from $J_n$ extends each $(k-1)$-matching in
+$(n-k+1)^2$ ways with weight $1/n$. Hence
+\begin{equation}\label{eq:identity}
+ \left.\frac{\dd}{\dd t}\sigma_k(X_t)\right|_{t=1}
+ =k\sigma_k(A)-\frac{(n-k+1)^2}{n}\sigma_{k-1}(A).
+\end{equation}
+Since $f_{X_t}(u)=f_A(tu)$, we have $t f'_A(t)=f'_{X_t}(1)$.
+Consequently, at a fixed order $n$, monotonicity for every $A$
+is equivalent to the weak top inequality
+$\sigma_{n-1}(A)\le n^2\per A$ throughout $\Omega_n$.
+The same argument applies to each $\sigma_k$. In order four,
+Theorem~\ref{th:main} alone gives strict increase away from $J_4$,
+since $X_t$ is positive and nonuniform for $0<t<1$ and $A\ne J_4$.
+
+\begin{proof}[Proof of Theorem~\ref{th:deriv} assuming Theorem~\ref{th:main}]
+Set $B=A-J_4$ and $T=\sum_{i,j}B_{ij}^3$. All line sums of $B$
+vanish. Thus
+\[
+ \sigma_2(B)=S/2,\qquad \sigma_3(B)=2T/3 .
+\]
+Indeed, $k!\sigma_k$ sums over ordered tuples of entries with
+distinct rows and distinct columns. Enforce distinctness by
+inclusion--exclusion separately in the two sets of labels. Any
+singleton block in either partition gives a zero line sum. For
+two labels the coefficient of identifying both is $-1$, and for
+three labels the coefficient of identifying all is $3-1=2$.
+Squaring these coefficients gives the two formulas.
+Expanding by the entries selected from $tB$ yields
+\[
+ f_A(t)=\sum_{k=0}^4 \frac{(4-k)!}{4^{4-k}}\sigma_k(B)t^k
+       =\frac3{32}+\frac{S}{16}t^2+\frac{T}{6}t^3+(\per B)t^4 .
+\]
+The quartic term cancels in
+\begin{equation}\label{eq:cancel}
+ f'_A(t)-t^3 f'_A(1)
+  = t(1-t)\left(\frac{1+t}{8}S+\frac{t}{2}T\right).
+\end{equation}
+For a row $x$ of $B$, choose a minimum entry $-a$ and call the
+other three entries $y_1,y_2,y_3$. Then $0\le a\le1/4$ and
+$\sum_j y_j=a$. Expanding the squares and using this sum gives
+\[
+ \sum_i x_i^3+\frac{2a}{3}\sum_i x_i^2
+  =\sum_{j=1}^3 (y_j-a/3)^2(y_j+4a/3)\ \ge\ 0.
+\]
+It follows that $T\ge-S/6$. Equality requires every row of $A$ to
+be uniform or a permutation of $(0,1/3,1/3,1/3)$. If $h$ rows
+are uniform, each column must contain $(4-h)/4$ zeros. Integrality
+forces $h=0$ or $4$. This proves both the estimate and its equality
+statement by \eqref{eq:identity} and \eqref{eq:cancel}.
+Theorem~\ref{th:main} now gives the strict assertions.
+\end{proof}
+
+\begin{corollary}
+For $A\in\Omega_4\setminus\{J_4\}$ all three functions
+$\sigma_k(X_t)$, $k=2,3,4$, increase strictly on $[0,1]$.
+Only $k=4$ can have zero derivative at $t=1$.
+\end{corollary}
+\begin{proof}
+The same matching expansion gives
+$\sigma_2(A)=9/2+S/2$ and
+$\sigma_3(A)=3/2+S/2+2T/3$. Hence
+$\sigma_3(A)-\sigma_2(A)/3\ge 2S/9$.
+Use \eqref{eq:identity} and apply these estimates also to $X_t$.
+\end{proof}
+
+\section{Cones indexed by flags}\label{sec:flags}
+
+Let $\mathcal C$ be the cone of nonnegative $4\times4$ matrices
+with a common line sum $w=w(X)$. Homogenize \eqref{eq:end} by putting
+\[
+ H(X)=16\per X-w(X)\sigma_3(X).
+\]
+The function $w$ is linear on the space of matrices with equal line sums.
+For $X\ne0$ in $\mathcal C$, $H(X)=w^4D(X/w)$.
+We next give a finite cover on which coefficients certify the sign.
+
+A support $F$ is a subset of the 16 positions. Write $\mathcal P(F)$
+for the permutation matrices supported in $F$ and set
+\[
+     V_F=\sum_{P\in\mathcal P(F)}P,\qquad w_F=|\mathcal P(F)|.
+\]
+Call $F$ admissible if it is nonempty and the support of $V_F$ is
+exactly $F$. The normalized matrix $V_F/w_F$ is the average of
+the vertices of the face specified by vanishing outside $F$.
+Every nonzero $X\in\mathcal C$ has admissible support. Indeed, a
+set of $k$ rows sends mass $kw$ to its neighbors, so there are at
+least $k$ neighbors. Hall's theorem gives a supported permutation.
+Subtract its smallest occupied entry times that permutation and
+repeat on the smaller support. This decomposes $X$ into a nonnegative
+sum of permutation matrices and proves admissibility.
+
+\begin{lemma}\label{lem:cover}
+The cones generated by $V_{F_0},\ldots,V_{F_r}$ over maximal chains
+$F_0\subsetneq\cdots\subsetneq F_r$ of admissible supports cover
+$\mathcal C$.
+\end{lemma}
+\begin{proof}
+For $X\ne0$ with support $F$, let
+$t=\min_{ij\in F}X_{ij}/(V_F)_{ij}>0$.
+Then $X-tV_F$ belongs to $\mathcal C$ and has strictly smaller
+support. Iterate until the residual vanishes. The resulting chain
+extends to a maximal chain by inserting supports with coefficient
+zero. The zero matrix belongs to every cone.
+\end{proof}
+
+\subsection*{Exhaustive generation}
+Number rows and columns from 0 in the calculation. Encode a support
+by $\sum_{ij\in F}2^{4i+j}$. Test each nonempty mask against all
+24 permutations, retaining it precisely when the union of the
+contained permutations gives the mask. To find the immediate
+successors of a retained mask, inspect its strict admissible
+supersets in increasing integer order and keep a candidate if it
+contains no previously kept one. This selects exactly the minimal
+strict supersets, since strict inclusion increases the integer.
+A maximal chain starts at a permutation and ends at the full mask.
+All chains have ten members, as is also checked in the enumeration.
+
+The independent row and column permutations preserve $H$, as does
+transposition. We can therefore start at the identity mask $33825$.
+Its stabilizer consists of simultaneous permutations of row and
+column labels, optionally composed with transposition. At each
+step retain the least next mask in each orbit of the current
+stabilizer, then restrict the stabilizer to elements fixing the
+chosen mask. Induction on prefixes gives one representative of each
+orbit. Indeed, two extensions of the same prefix can be equivalent
+only by a symmetry fixing that prefix.
+
+There are 7,443 admissible supports. In increasing order of face
+dimension the numbers are
+\[
+   24,\ 240,\ 978,\ 1968,\ 2176,\ 1392,\ 528,\ 120,\ 16,\ 1 .
+\]
+Counting suffixes recursively from the full mask gives 37,656,576
+maximal flags, of which 1,569,024 start at the identity.
+Each terminal stabilizer is trivial. The 32,688 representatives
+therefore account for $48\cdot32{,}688=1{,}569{,}024$ flags.
+An independent check ranks every identity flag by its successive
+choices, using suffix counts as offsets, and marks its rank
+once under the orbit expansion. It checks for collisions as well
+as for omissions.
+
+\section{A finite sign certificate}\label{sec:sign}
+
+For ten rays $v_0,\ldots,v_9$ define the symmetric table
+\begin{equation}\label{eq:table}
+ C_{i_1i_2i_3i_4}=\sum_{E\subseteq\{1,2,3,4\}}(-1)^{4-|E|}
+       H\left(\sum_{h\in E}v_{i_h}\right).
+\end{equation}
+This is $4!$ times the symmetric polarization of $H$. In the
+expansion the alternating sum retains precisely the terms using all
+four slots, even when some arguments coincide. It is enough to
+store $\binom{13}4=715$ weakly increasing quadruples. With $m_j$
+the multiplicity of $j$ in the quadruple, one obtains
+\begin{equation}\label{eq:pol}
+ H\left(\sum_j t_j v_j\right)
+   =\sum_{i_1\le\cdots\le i_4}
+        C_{i_1i_2i_3i_4}\prod_{j=0}^9\frac{t_j^{m_j}}{m_j!}.
+\end{equation}
+
+\begin{lemma}\label{lem:terminal}
+Suppose all entries of $C$ are nonnegative. Let
+$Z=\{i:C_{iiii}=0\}$. If $C_{iijj}>0$ for every distinct $i,j\in Z$,
+then $H$ is nonnegative on the cone, and its nonzero zeros there
+are exactly the rays with indices in $Z$.
+\end{lemma}
+\begin{proof}
+Every summand in \eqref{eq:pol} is nonnegative for $t_j\ge0$.
+The diagonal terms force every positive $t_j$ at equality to have
+$j\in Z$. Two such positive coefficients would give a positive
+mixed term. Conversely $C_{iiii}=24H(v_i)$.
+\end{proof}
+
+\subsection*{Subdivision rule}
+If some entry is negative, take the lexicographically first quadruple
+attaining the minimum. Let $a<b$ be its two smallest distinct
+indices. Absence of a second index is a failure of the check.
+In one child replace $v_a$ by $v_a+v_b$, and in the other replace
+$v_b$ by this same sum. The first child contains the part with
+$t_a\le t_b$ by writing the two terms as
+$t_a(v_a+v_b)+(t_b-t_a)v_b$. The second contains the rest.
+The two child cones thus cover their parent. Multilinearity updates
+each entry by the binomial rule. For example, replacing $v_a$ where
+$a$ occurs $m$ times gives
+\[
+ C'_{a^m I}=\sum_{h=0}^m\binom mh C_{a^{m-h}b^h I},
+\]
+where $I$ lists the remaining slots and indices are sorted for lookup.
+This rule does not require division or approximation.
+
+\begin{proposition}[Finite check]\label{prop:calc}
+Starting at the flag representatives with $v_i=V_{F_i}$, every
+branch passes Lemma~\ref{lem:terminal} after at most five subdivisions.
+Every zero generator at a terminal cone is an unchanged original
+generator. Among all original generators the zeros are precisely
+the full support and the 72 supports with $w_F=2$ and $|F|=8$.
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The two standalone programs of Section~\ref{sec:verify} carry out
+the finite enumeration in Section~\ref{sec:flags} and the recursion
+above. To make the equality check explicit, start with the set of
+indices marked by the stated support test and verify on all 7,443
+supports that $H(V_F)$ is zero exactly when marked, and positive
+otherwise. In each child remove the replaced index from the set.
+At a terminal cone require that the marked set equal $Z$ and that
+the mixed entries in Lemma~\ref{lem:terminal} be positive. An
+unresolved negative entry at depth five is a failure.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Depth & Cones visited & Subdivided & Certified \\
+\midrule
+0 & 32,688 & 6,744 & 25,944\\
+1 & 13,488 & 3,264 & 10,224\\
+2 & 6,528 & 1,512 & 5,016\\
+3 & 3,024 & 624 & 2,400\\
+4 & 1,248 & 168 & 1,080\\
+5 & 336 & 0 & 336\\
+\midrule
+Total & 57,312 & 12,312 & 45,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the terminal cones, 36,192 have one marked index and 8,808
+have two. For the latter the minimum entry of type $iijj$ on the
+marked pair is 4,608 in the normalization \eqref{eq:table}.
+There are no unresolved cones.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemmas~\ref{lem:cover} and \ref{lem:terminal} and
+Proposition~\ref{prop:calc} give nonnegativity and reduce equality
+to the stated original rays. The full support normalizes to $J_4$.
+A support with two matchings and eight positions consists of two
+disjoint permutations. Their relative permutation has no fixed
+points. Two disjoint transpositions would give four matchings by
+choosing independently on the two components. Thus the relative
+permutation is a four-cycle. Conversely the union in \eqref{eq:mid}
+is one alternating cycle, with just two perfect matchings. Its
+normalized ray is $M$. There are $24\cdot6/2=72$ unordered pairs,
+and the support determines the pair.
+\end{proof}
+
+\section{Verification and scope}\label{sec:verify}
+
+The supplement contains the two standalone programs described below.
+Neither requires input data. A third calculation checks the numerical
+tables by a different identity. All sign and equality tests use integers.
+
+\subsection*{Finite differences in C++20}
+In \texttt{verify\_flags.cpp}, the function \texttt{defect} computes $H$
+by expanding $\per(X+z\one\one^T)$ in the pair of columns used by the
+first two rows. For each of the six choices let $p,q$ be the permanents
+of the two complementary $2\times2$ blocks and $u,v$ their respective
+entry sums. The contribution is $16pq-w(pv+qu)$, since the coefficient
+of $z$ in the full permanent is $\sigma_3(X)$. The function
+\texttt{polar} applies \eqref{eq:table} directly. The functions
+\texttt{make\_faces}, \texttt{visit} and \texttt{certify} implement
+the support enumeration, orbit recursion and subdivision test.
+
+Signed 64-bit arithmetic suffices. Every initial ray has line sum at
+most 24. Each matrix in \eqref{eq:table} has entries and line sum
+at most 96, so the absolute sum of all terms of a single evaluation
+is bounded by $(16\cdot24+16\cdot6)96^4$. The 16 evaluations together
+give a bound below $2^{40}$. Each child update increases the bound
+by at most $2^4$. The enforced depth limit of five therefore bounds
+even the intermediate sums by $2^{60}$. The path counts are checked
+during the recursion, and the mask and table indices are bounded
+by $2^{16}-1$ and 714, respectively.
+
+\subsection*{Direct labeled expansion in Python}
+The independent \texttt{audit/verify\_flags.py} uses arbitrary-precision
+integers. To see its formula, assign the first two labeled arguments
+$X,Y$ to a two-row, two-column block $B$. Let $p_B(X,Y)$ be the sum
+over both matchings and both assignments of the labels, and set
+\[
+ h_B(X,Y)=w(Y)\sum_{ij\in B}X_{ij}+w(X)\sum_{ij\in B}Y_{ij}.
+\]
+For the other two arguments use the complementary block $B^c$.
+Suppressing the labels, the entry of $C$ is
+\[
+  \sum_B \left[p_B(8p_{B^c}-h_{B^c})+
+                    (8p_B-h_B)p_{B^c}\right].
+\]
+Indeed, a labeled perfect matching fixes $B$ uniquely. In a term of
+$w\sigma_3$, one label contributes its line sum and the missing row
+and column determine its position in the completed matching. These are
+exactly the terms subtracted above. The implementation sums over all
+36 blocks. At a subdivision it independently expands each repeated
+slot. For the cover relation it takes the minimal proper unions of a
+support with one additional matching. Every immediate successor
+must occur this way, since it contains a matching that uses a new
+position. Equality supports are generated by testing the cycle type
+of each pair of permutations.
+
+\subsection*{A further check on all coefficients}
+For sign vectors $s,t\in\{-1,1\}^4$ with first coordinates fixed to
+$1$, write $L(X)=s^TXt$, $\epsilon=\prod_i s_it_i$ and
+$h=L(\one\one^T)$. Average over the 64 pairs of signs. Then
+\[
+ C(X_1,X_2,X_3,X_4)=
+ \mathbb E\left[\epsilon\left(
+   16\prod_r L(X_r)-h\sum_r w(X_r)\prod_{u\ne r}L(X_u)
+                      \right)\right].
+\]
+Indeed, averaging forces each of the last three row labels and each
+of the last three column labels to occur an odd number of times.
+With four slots, all four rows and columns must occur once each.
+The term $h$ supplies the missing position in the second product.
+The script \texttt{audit/sign\_crosscheck.py} reuses the Python
+flag enumeration. It compares all 714,411 distinct initial entries
+and evaluates child tables afresh on summed matrices, covering
+852,303 distinct argument tuples in total.
+
+\subsection*{What is formalized}
+The Lean 4.33.1 supplement proves derivative identities, the cubic
+estimate, the quantitative inequality with the endpoint term, and
+abstract subdivision and equality lemmas. The joint conclusion on monotonicity
+and endpoint equality in Lean assumes Theorem~\ref{th:main},
+including its equality cases. We prove that theorem in
+Sections~\ref{sec:flags}--\ref{sec:sign}, using the external
+integer verification of Proposition~\ref{prop:calc}. The archive includes reproduction
+instructions and a numbered proof with the dependencies of each claim.
+
+\section*{Disclosure}
+AI systems assisted extensively with the mathematics, literature
+search, independent implementations, formalization and exposition.
+This preprint has not undergone journal peer review.
+
+\begin{thebibliography}{99}
+\bibitem{CW}
+G.-S. Cheon and I. M. Wanless,
+An update on Minc's survey of open problems involving permanents,
+\emph{Linear Algebra Appl.} \textbf{403} (2005), 314--342.
+\doi{10.1016/j.laa.2005.02.030}.
+\bibitem{Foregger}
+T. H. Foregger, Permanents of convex combinations of doubly stochastic
+matrices, \emph{Linear Multilinear Algebra} \textbf{23} (1988), 79--90.
+\doi{10.1080/03081088808817858}.
+\bibitem{FM}
+S. Friedland and H. Minc, Monotonicity of permanents of doubly
+stochastic matrices, \emph{Linear Multilinear Algebra} \textbf{6}
+(1978/79), 227--231. \doi{10.1080/03081087808817241}.
+\bibitem{Lavi}
+Y. Lavi, Problem 8, monotonicity toward the boundary, in
+\emph{Minc's list}, research notes, accessed 11 December 2026.
+\url{https://yair-lavi.com/mincs-list/problem-8/}.
+\bibitem{LW}
+K.-W. Lih and E. T. H. Wang, Monotonicity conjecture on permanents
+of doubly stochastic matrices, \emph{Proc. Amer. Math. Soc.}
+\textbf{82} (1981), 173--178. \doi{10.1090/S0002-9939-1981-0609645-5}.
+\bibitem{London}
+D. London, Monotonicity of permanents of certain doubly stochastic
+matrices, \emph{Pacific J. Math.} \textbf{95} (1981), 125--131.
+\doi{10.2140/pjm.1981.95.125}.
+\bibitem{Sinkhorn}
+R. Sinkhorn, Concerning the question of monotonicity of the
+permanent on the doubly stochastic matrices,
+\emph{Linear Multilinear Algebra} \textbf{8} (1980), 323--328.
+\doi{10.1080/03081088008817336}.
+\bibitem{Wanless}
+I. M. Wanless, The Holens--Djokovic conjecture on permanents fails!,
+\emph{Linear Algebra Appl.} \textbf{286} (1999), 273--285.
+\end{thebibliography}
+\end{document}

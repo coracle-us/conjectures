@@ -1,0 +1,1167 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={Permanent minimization on Brualdi's family of faces},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title[Permanent minimization on Brualdi's family]{Permanent minimization on Brualdi's family of faces}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint, v1.0. CC BY 4.0.
+\href{https://doi.org/10.5281/zenodo.25108867}{doi:10.5281/zenodo.25108867}.}
+\date{December 11, 2026}
+\subjclass[2020]{15A15, 15B51, 05A05}
+\keywords{Permanent, doubly stochastic matrix, cohesive matrix, Birkhoff polytope, sum of squares}
+\begin{document}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fa}{\alpha_n}
+\newcommand{\xs}{X_*}
+\newcommand{\ps}{p_*}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sph}{R_n}
+\newcommand{\innerR}{\widehat R_n}
+
+\begin{abstract}
+Among doubly stochastic matrices of order $n$ with every diagonal entry
+except the first prescribed to be zero, we determine the minimum permanent
+and the unique matrix attaining it. For every $n\ge4$ this matrix is positive
+at every allowed position. This proves cohesion for Brualdi's family.
+We give a quantitative gap throughout the face. The global step uses a
+property of the full Birkhoff polytope. A lower bound for the permanent
+on one sphere about the uniform matrix extends to its exterior.
+In fact the sphere minima increase strictly with the radius.
+On the sphere we combine matching estimates with integer weighted squares
+in orders $4$ through $21$. Inside the sphere we estimate the Taylor
+expansion on the tangent space of the face. All orders from $60$ onward
+admit a uniform analytic proof.
+\end{abstract}
+\maketitle
+
+\section{The minimum and its stability}\label{sec:main}
+A support matrix is \emph{cohesive} if some doubly stochastic matrix
+minimizing the permanent on its face is positive at every allowed
+position. Brualdi~\cite{B} singled out a particularly simple support.
+Write $J_n$ for the all-ones matrix, use labels $0,\ldots,n-1$ and put
+\[
+ C_n=J_n-I_n+E_{00},\qquad P=J_n/n,\qquad
+ \fa=\frac{n!}{n^n}.
+\]
+Let $\Om_n$ be the polytope of nonnegative real $n\times n$ matrices
+with all line sums one, and put
+$\Om(C_n)=\{X\in\Om_n:X_{ii}=0,\ 1\le i<n\}$.
+We use the Frobenius norm. Let $d_j$ count derangements of $j$ objects.
+In particular $d_0=1$, $d_1=0$ and
+\begin{equation}\label{eq:der}
+ d_j=j d_{j-1}+(-1)^j,\qquad
+ d_j=(j-1)(d_{j-1}+d_{j-2})\quad(j\ge2).
+\end{equation}
+These follow by inclusion-exclusion.
+
+\begin{theorem}\label{thm:main}
+Let $n=m+1\ge4$ and set
+\begin{equation}\label{eq:star}
+ \begin{aligned}
+ D&=m d_m+(m-1)d_{m-1},\\
+ t&=\frac{(m-1)d_{m-1}}D,\qquad
+ a=\frac{d_m}D,\qquad b=\frac{d_m+d_{m-1}}D,\\
+ \xs&=\begin{pmatrix}
+ t&a\one^T\\ a\one&b(J_m-I_m)
+ \end{pmatrix},\qquad \ps=d_m b^m .
+ \end{aligned}
+\end{equation}
+Then $\xs$ is the unique minimizer of the permanent on $\Om(C_n)$.
+It has full allowed support and permanent $\ps$. For every $X$ on the face,
+\begin{equation}\label{eq:gap}
+ \per X-\ps\ \ge\
+ \frac{\fa}{50}\min\left\{\norm{X-\xs}^2,\frac1{24m}\right\}.
+\end{equation}
+\end{theorem}
+
+\subsection{Scope and antecedents}
+Minc's Problem~14 asks for a characterization of cohesive supports
+\cite{Mlist}. Theorem~\ref{thm:main} resolves the family $C_n$ in
+orders at least four. The general characterization remains open.
+A related property is \emph{barycentricity}, meaning that the average of
+the supported permutation matrices is a minimizer.
+Song~\cite{Song} established nonbarycentricity here. We recover it below.
+
+The candidate in \eqref{eq:star} has a history. Hong, Jun, Kim and
+Song~\cite[p.~128]{H} attribute the local candidate to Minc~\cite{M}.
+Their Theorem~4 proves cohesion at order four. On p.~132 they ask whether
+minimality of the uniform off-diagonal matrix on the zero-diagonal face
+would imply cohesion of $C_n$ for $n\ge4$. Their Proposition~8 gives
+positivity at the exceptional position under that hypothesis. Our proof
+gives all allowed positions unconditionally. See also the account in
+\cite[pp.~337--338]{CW}. Lavi~\cite{L14} announces the exact unique
+minimizer for $n=5$. We give one proof for all orders, in particular
+for the cases $n\ge6$.
+
+For clarity, the denominator printed below (1) in \cite[p.~128]{H}
+equals $\per C_n-\per C_{n-1}=D$, since $\per C_j=d_j+d_{j-1}$.
+The tail entry there requires $\per C_{n-1}/D$ by the row sums. The
+printed numerator $\per C_n$ appears to be a slip. The order-four
+matrix displayed on p.~130 agrees with \eqref{eq:star}.
+The exceptional entry satisfies
+\[
+ \frac1n-t=\frac{m(m-1)d_{m-2}}{nD},
+\]
+which vanishes at $n=4$ and is positive for $n\ge5$.
+
+Lavi's work on the zero-diagonal minimum \cite{L0} is central to our
+method. We use its centered matching expansion, tensor estimates and
+bounds by polarization, and give the arguments needed here.
+The proof below is independent of the zero-diagonal minimum theorem
+and its finite certificates. In particular we work on the whole
+polytope at a single radius in each order. We use graphs to evaluate
+weighted squares there. For the inner estimate the central matrix acts
+by two scalars on $\one^\perp$, and the distinguished position breaks
+the full permutation symmetry. A contraction with one distinguished
+entry and a reduction to five types of pairs of edges handle this loss
+of symmetry.
+
+\subsection{The invariant line}
+Let $X(u)$ denote the matrix in \eqref{eq:star} with parameters
+\[
+ u,\qquad a(u)=\frac{1-u}{m},\qquad
+ b(u)=\frac{m-1+u}{m(m-1)},\qquad 0\le u\le1.
+\]
+It gives exactly the points of the face fixed by simultaneous permutations
+of the $m$ tail labels. In particular $X(t)=\xs$. Splitting bijections
+according to whether they fix $0$ gives
+\begin{equation}\label{eq:line}
+ p(u):=\per X(u)=u b(u)^m d_m+a(u)^2 b(u)^{m-1}d_n .
+\end{equation}
+The cofactor $c_{ij}$ is the permanent with row $i$ and column $j$
+deleted. On the line,
+\[
+ c_{00}=d_m b(u)^m,\qquad
+ c_{01}=c_{10}=a(u)b(u)^{m-1}(d_m+d_{m-1}).
+\]
+Indeed the second class counts $d_n/m$ choices by symmetry. Comparing
+the expansions in rows $0,1$ yields
+$(m-1)b(u)(c_{12}-c_{01})=u(c_{00}-c_{01})$.
+Thus
+\begin{equation}\label{eq:deriv}
+ \begin{aligned}
+ p'(u)&=c_{00}-2c_{01}+c_{12}\\
+ &=\left(1+\frac{u}{(m-1)b(u)}\right)
+ b(u)^{m-1}\frac{D}{m(m-1)}(u-t).
+ \end{aligned}
+\end{equation}
+All allowed cofactors at $\xs$ therefore agree. Expanding one row
+gives $\per\xs=\ps$. The derivative in every direction of the face
+vanishes. Also $0<t\le a\le b$ by \eqref{eq:der}, and
+\begin{equation}\label{eq:zero}
+ \ps<p(0)=\frac{d_n}{(n-1)^n}.
+\end{equation}
+
+The barycenter is on this line with parameter $d_m/(d_n+d_m)$.
+Equality with $t$ would imply
+$r^2=(m-1)(r+1)$ for the positive rational $r=d_m/d_{m-1}$.
+The monic equation makes $r$ an integer, and then $r+1$ divides $1$,
+which is impossible. Equation~\eqref{eq:deriv} already rules out
+barycentricity.
+
+\begin{remark}
+The transition at four is sharp. At order three put $x=X_{12}$,
+$y=X_{21}$ and $s=x+y$. The margins give $X_{00}=s-1$ and $1\le s\le2$.
+Expanding yields $\per X=s+(2s-5)xy$. For fixed $s$ the unique
+minimum has $x=y$. On this line \eqref{eq:deriv} holds for $m=2,t=0$,
+so the unique minimum is at $(J_3-I_3)/2$, on the boundary.
+\end{remark}
+
+\subsection{Two comparisons}
+The proof uses row averaging at a local minimum in the full polytope.
+The next section explains why a sphere about $P$ then suffices
+to control its entire exterior. The radii in the proof are
+\begin{equation}\label{eq:radii}
+ \sph=
+ \begin{cases}
+ r_n/1000 &4\le n\le11,\\
+ \lfloor 10800/\sqrt m\rfloor/10000&12\le n\le21,\\
+ 27/(25\sqrt m)&n\ge22,
+ \end{cases}
+ \quad
+ \innerR=
+ \begin{cases}
+ \sph & n\le11,\\
+ 27/(25\sqrt m)&n\ge12,
+ \end{cases}
+\end{equation}
+where $(r_4,\ldots,r_{11})=(543,510,480,450,430,410,400,390)$.
+Rounding down gives rational input for the square certificates
+and leaves $\sph\le\innerR$.
+
+\begin{proposition}[Outer comparison]\label{pr:outer}
+For $X\in\Om_n$ with $\norm{X-P}=\sph$,
+\[
+ \frac{\per X-\ps}{\fa}>\frac{1}{1200m}.
+\]
+\end{proposition}
+
+\begin{proposition}[Inner comparison]\label{pr:inner}
+For $X\in\Om(C_n)$ with $\norm{X-P}\le\innerR$,
+\[
+ \frac{\per X-\ps}{\fa}\ge\frac1{50}\norm{X-\xs}^2.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the comparisons]
+Apply Lemma~\ref{lem:sphere} below with threshold
+$\ps+\fa/(1200m)$ and Proposition~\ref{pr:outer}.
+This gives \eqref{eq:gap} throughout the exterior.
+The interior is covered by Proposition~\ref{pr:inner}.
+The bound is strict over $\ps$ away from $\xs$.
+All allowed entries of $\xs$ are positive.
+\end{proof}
+
+
+\section{From a sphere to its exterior}\label{sec:sphere}
+
+We record the two-row inequality in the form used in the
+Alexandrov--Fenchel proof of the van der Waerden bound
+\cite{E,V}. The sphere-to-exterior lemma needs only the inequality.
+
+\begin{lemma}\label{lem:af}
+Fix $n-2$ nonnegative rows, $n\ge2$. Let $B(x,y)$ be the permanent
+after adjoining the rows $x,y$. For nonnegative $x,y$,
+\[
+ B(x,x)B(y,y)\le B(x,y)^2.
+\]
+\end{lemma}
+\begin{proof}
+By continuity suppose all rows are strictly positive.
+Apply the directional derivatives corresponding to the fixed rows
+to $\prod_i z_i$. By expansion the result is $B(z,z)/2$.
+At each stage the homogeneous polynomial $f$ has nonnegative coefficients
+and is nonzero when all $\operatorname{Im}z_i>0$.
+Indeed this holds initially. For a positive direction $r$,
+$g(u)=f(z+ur)$ has degree $\deg f$ since $f(r)>0$.
+All its roots $\lambda$ are strictly below the real axis. Thus
+$g'(0)/g(0)=\sum_\lambda(-\lambda)^{-1}$ has strictly negative
+imaginary part, proving the induction. Now $B(x+uy,x+uy)$ is a real
+quadratic with no zero in the upper half-plane. Its roots are real,
+so its discriminant is nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:sphere}
+Let $n\ge2$, $R\ge0$ and $c\in\RR$. If $\per X>c$ on the sphere
+$\norm{X-P}=R$ in $\Om_n$, then $\per X>c$ everywhere in $\Om_n$
+with $\norm{X-P}\ge R$.
+\end{lemma}
+\begin{proof}
+Otherwise minimize the permanent on the compact exterior and, among
+the minimizers, choose $Y$ closest to $P$. Then $p=\per Y\le c$ and
+$\norm{Y-P}>R$. Hence $Y$ is a local minimizer on $\Om_n$. Its
+permanent is positive by Hall's theorem, since any set of rows sends
+its mass to at least as many columns.
+
+For two rows $x,y$ consider the classical averaging operation
+\cite{MN}
+\begin{equation}\label{eq:mix}
+ x_h=(1-h)x+hy,\qquad y_h=hx+(1-h)y \qquad(0\le h\le1).
+\end{equation}
+With all other rows fixed, its permanent is
+\begin{equation}\label{eq:affine}
+ p+h(1-h)\big(B(x,x)+B(y,y)-2p\big).
+\end{equation}
+The bipartite support of $Y$ must be connected. Each component has
+as many rows as columns by the line sums. If $x,y$ come from distinct
+components, repeating either row leaves too few rows to cover one
+component's columns. Both repeated-row permanents vanish, contradicting
+local minimality in \eqref{eq:affine}.
+
+We give the local cofactor argument explicitly
+\cite{London,M75,Hedrick}. Let $c_{ij}$ be the cofactors of $Y$,
+and set $V_{ij}=Y_{ij}(c_{ij}-p)$. Expansion along each line gives
+zero margins for $V$. Both signs of a small step in this direction
+are feasible. Taking the derivative gives
+\[
+ 0=\sum_{ij}c_{ij}V_{ij}=\sum_{ij}Y_{ij}(c_{ij}-p)^2 .
+\]
+Thus all supported cofactors equal $p$. Each missing edge closes a
+simple even cycle through the support. Perturb with alternating signs,
+starting with a plus on that edge. The one-sided derivative
+$c_{ij}-p$ is nonnegative. Consequently all cofactors are at least $p$.
+
+For any two rows we now have $B(x,x),B(y,y)\ge p$ by expansion along
+the replaced row. Lemma~\ref{lem:af} forces equality for both.
+Thus \eqref{eq:mix} preserves the permanent. Some pair is unequal
+since $Y\ne P$. Mixing this pair decreases the squared distance to $P$
+by $2h(1-h)\norm{x-y}^2$. For sufficiently small $h>0$ the resulting
+matrix stays in the exterior, contrary to the choice of $Y$.
+\end{proof}
+
+\begin{remark}
+Lavi~\cite[Lemma~5.1]{LR} uses a related two-row variation to prove
+concavity of sphere minima in the squared radius on the real affine
+space of prescribed margins. Here nonnegativity can forbid varying
+past the original pair in one direction. The local cofactor inequalities
+and Lemma~\ref{lem:af} supply the equality needed for the inward step
+in the polytope. The lemma makes no monotonicity assertion on individual
+rays. In particular, taking $R=0$ and letting $c$ increase to
+$\fa=\per P$ recovers the van der Waerden lower bound.
+\end{remark}
+
+
+\subsection{Strict increase of sphere minima}
+The same proof has a useful consequence for the full polytope.
+We give it separately since the face comparison only needs
+Lemma~\ref{lem:sphere}.
+
+\begin{corollary}\label{cor:shell}
+The uniform matrix is the only local minimum of the permanent on
+$\Om_n$. Every nonempty permanent sublevel in $\Om_n$, open or closed
+at its upper endpoint, is connected. If $g:\Om_n\to\RR$ is continuous
+and $g(P)\le r<g(X)$, there is a $Y\in\Om_n$ with $g(Y)=r$ and
+$\per Y<\per X$. In particular the minimum permanent over
+$\norm{X-P}=\rho$ in $\Om_n$ is strictly increasing for
+$0\le\rho\le\sqrt{n-1}$.
+\end{corollary}
+\begin{proof}
+The local argument in Lemma~\ref{lem:sphere} shows that at any local
+minimum all two-row averages preserve the permanent.
+For a strictly positive matrix, equality in Lemma~\ref{lem:af}
+forces the two rows to be proportional
+\cite[Theorem~2.1 and Remark~2.3]{V}. Thus a positive local minimum
+has identical rows and equals $P$. At a boundary local minimum choose
+a zero entry and a row positive in the same column. Mix these two rows
+with $0<h<1/2$ sufficiently small to stay inside the minimizing
+neighborhood. This gives another local minimum, since its value is
+unchanged. It has fewer zero entries and the two rows still differ.
+Iteration would produce a positive local minimum different from $P$.
+This proves the first claim, with the case $n=1$ immediate.
+
+If a closed sublevel were separated into two nonempty relatively open
+parts, each part would be compact. A minimum on either part would be
+a local minimum on $\Om_n$, since points outside the sublevel have
+larger value. Both parts would contain $P$. The strict sublevels
+follow by taking nested unions. Now $X\ne P$, so there is an
+$X'$ arbitrarily close to $X$ with $\per X'<\per X$ and $g(X')>r$.
+The closed sublevel at $\per X'$ contains both $X'$ and $P$.
+Apply continuity on this connected set.
+
+Finally $\norm{X-P}^2=\norm X^2-1\le n-1$. Every radius in the
+stated interval is attained on the segment to a permutation matrix.
+Apply the preceding claim with $g(X)=\norm{X-P}$ at a minimizing
+matrix on the larger sphere.
+\end{proof}
+
+This conclusion compares minima over entire spheres. It gives no comparison along a prescribed segment from $P$.
+
+\section{Centered matching estimates}\label{sec:match}
+For a matrix $Y$ let $\sigma_k(Y)$ be the sum of all order-$k$
+subpermanents, with $\sigma_0=1$. Define
+\[
+ A_k=\frac{n^k(n-k)!}{n!},\qquad H_k(Y)=A_k\sigma_k(Y).
+\]
+Completing a matching of $k$ selected entries gives
+\begin{equation}\label{eq:matching}
+ \frac{\per(P+Y)}{\fa}=\sum_{k=0}^n H_k(Y).
+\end{equation}
+On the sphere put $X=P+RZ$ with $R=\sph$, $\norm Z=1$ and all
+row and column sums of $Z$ zero. In particular $H_1(Z)=0$.
+We recall the coefficient estimates used below from
+\cite[\S\S3--4 and Appendix~E.1]{L0} and
+\cite[Lemmas~3.1 and~3.3, \S4.1]{LR}, including proofs to fix all
+normalizations.
+
+\subsection{Polarization and the tail}
+Let $\E_{n,k}$ be the maximum of $|e_k(x)|$ for real unit vectors
+$x\perp\one$, where $e_k$ is the elementary symmetric polynomial.
+For $k\ge2$ we have
+\begin{equation}\label{eq:Ek}
+ \E_{n,k}^2=\max_{1\le j<n}
+ \frac{\big([w^k](1+(n-j)w)^j(1-jw)^{n-j}\big)^2}
+      {(n j(n-j))^k}.
+\end{equation}
+To see the two-value reduction \cite[Theorem~2]{KKR}, choose the
+sign of $e_k$ attaining the absolute maximum. Among maximizers choose
+one maximizing the squared norm of the coefficient vector of
+$f(w)=\prod_i(w-x_i)$. Its two coefficients after the leading one
+are $0,-1/2$. If there are at least three distinct roots, factor
+$f=gh$ where $h$ contains one copy of each distinct root. For small
+$\epsilon>0$, $h\pm\epsilon$ both have only real roots, by sign changes
+near their simple roots at $\epsilon=0$. The polynomials
+$g(h\pm\epsilon)$ still satisfy the two coefficient constraints.
+Both maximize the chosen linear functional since their average does.
+Strict convexity contradicts the secondary maximum. There are therefore
+two coordinate values, and centering and normalization give
+\eqref{eq:Ek}.
+
+For the symmetric $k$-linear polarization $T_k$ of $e_k$ on $\one^\perp$,
+Banach's theorem \cite[\S3, Hilfssatz~2]{Banach} gives
+$\norm{T_k}=\E_{n,k}$. Here is a short proof. Among maximizing unit
+tuples for $|T_k|$ maximize also the sum of squared pairwise inner
+products. For any nonparallel pair write $v=\alpha s+\beta t$,
+$w=\alpha s-\beta t$ with $s,t$ orthonormal and
+$\alpha^2+\beta^2=1$. By symmetry the value on the pair is
+$\alpha^2T_k(s,s,\ldots)-\beta^2T_k(t,t,\ldots)$.
+Both repeated pairs must attain the norm. In their weighted average
+with weights $\alpha^2,\beta^2$ the sum of squared inner products with
+the remaining vectors is unchanged. The selected pair's squared inner
+product increases to one. This contradicts the secondary maximum.
+All vectors are parallel, as required.
+
+\begin{lemma}\label{lem:tail}
+Let $S_0=1$ and
+$S_k=\sum_{h=2}^k\binom{k-1}{h-1}(h-1)S_{k-h}$ for $k\ge1$.
+For $2\le k\le n$,
+\begin{equation}\label{eq:tail}
+ |H_k(RZ)|\le T_{n,k}(R):=
+ R^k\E_{n,k}\min\{n^{k/2},A_k S_k\},\qquad S_k\le k!.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v_i$ for row $i$ of $Z$. The form $k!T_k$ sums products over
+ordered distinct column choices. Hence $\sigma_k(Z)$ is the sum of
+$T_k(v_{i_1},\ldots,v_{i_k})$ over ordered distinct rows.
+The sum of the corresponding products of row norms is at most
+$n!n^{-k/2}/(n-k)!$. Indeed, the row norms sum to at most $\sqrt n$,
+and pairwise averaging cannot decrease their elementary symmetric
+polynomial. This gives the first bound.
+
+For the second, impose distinctness by summing over permutations of
+the $k$ slots with their signs, requiring identical row labels on
+each cycle. At a fixed row tuple this is the signed sum over its
+stabilizer, one when all labels differ and zero otherwise.
+Any permutation with a singleton cycle contributes zero after summation,
+as $\sum_i v_i=0$. Regroup the remaining terms by the actual equality
+partition of row labels. On a block of size $h$ the signed count of
+derangements is $\det(J_h-I_h)=(-1)^{h-1}(h-1)$. Bound $T_k$ by its
+norm times the product of norms and drop distinctness across blocks.
+Each block costs at most $\sum_i\norm{v_i}^{h}\le1$ apart from its
+weight. Selecting the block of the first position gives precisely the
+recursion for $S_k$. Replacing $h-1$ by $(h-1)!$ counts permutations
+with no singleton cycles, at most $k!$.
+\end{proof}
+
+\subsection{The first four degrees}\label{sub:quartic}
+Impose distinctness on both sides of $k!\sigma_k(Z)$ by the same
+signed permutation sum. In this expansion labels on different cycles
+are unrestricted. Each block of size $h$ in a cycle partition now has
+weight $(-1)^{h-1}(h-1)!$. Singleton blocks vanish by the margins.
+Thus
+\begin{equation}\label{eq:low}
+ \sigma_2(Z)=1/2,\qquad \sigma_3(Z)=\frac23\sum_{ij} Z_{ij}^3,
+ \qquad \sigma_4(Z)\ge-3/8.
+\end{equation}
+For the last assertion put $V=\sum Z_{ij}^4$, $K=\norm{ZZ^T}^2$,
+and let $L$ be the sum of fourth powers of all row and column norms.
+The single four-block and three pairings on each side give
+\[
+ 24\sigma_4=36V-18L+3+6K .
+\]
+Here the two four-blocks yield $36V$, the mixed choices $-18L$,
+the equal pairings $3$ and the unequal pairings $6K$.
+For each unordered rectangle let $x,y$ be its diagonal products.
+Set $W=\sum(x^2+y^2)$ and $T=\sum xy$. Separating equal row
+and column indices gives $2W=1-L+V$ and $K=L-V+4T$. This gives
+the identity of \cite[(3.18)]{LR},
+\[
+ \sigma_4+3/8=3V/4+\sum_{\text{rectangles}}(x^2+xy+y^2)\ge0 .
+\]
+
+
+\section{The outer comparison}\label{sec:outer}
+Write $u=R^2$ and $G(X)=(\per X-\ps)/\fa$. In orders $n\ge22$
+the preceding bounds suffice. For the smaller orders we use
+nonnegativity of the entries of $X$ in weighted sums of squares.
+
+\subsection{Orders 22 through 59}\label{sub:middle}
+Since $RZ_{ij}\ge-1/n$, \eqref{eq:low} bounds the cubic term below
+by $-2A_3u/(3n)$. Thus
+\begin{equation}\label{eq:middle}
+ G(X)\ge
+ 1-\frac{\ps}{\fa}+
+ u\left(\frac{A_2}{2}-\frac{2A_3}{3n}-\frac{3A_4u}{8}\right)
+ -\sum_{k=5}^n T_{n,k}(R).
+\end{equation}
+Evaluate \eqref{eq:Ek} and \eqref{eq:tail} with $u=(27/25)^2/m$.
+The least resulting lower bound over these 38 orders exceeds
+$45/10^6$, at $n=22$. This is greater than $1/(1200m)$ throughout.
+For reproducibility, if $c_k$ denotes the coefficient in the numerator
+of \eqref{eq:Ek} before squaring, logarithmic differentiation gives
+\[
+ c_0=1,\qquad c_1=0,\qquad
+ k c_k=(2j-n)(k-1)c_{k-1}-j(n-j)(n-k+2)c_{k-2}.
+\]
+One may therefore use only integers before the division in \eqref{eq:Ek}.
+For an upper bound on $T_{n,k}(R)$ we first compute its rational
+square $a'/b'$ and take the least integer $l\ge0$ with
+$l^2 b'\ge10^{24}a'$, divided by $10^{12}$. This convention is used
+for all upper square roots in the primary checks.
+
+\subsection{Orders from 60 onward}\label{sub:largeouter}
+Cauchy's estimate on $|w|=\sqrt k$ gives
+$\E_{n,k}\le(e/k)^{k/2}$. Indeed, for a centered unit vector $x$,
+\[
+ \prod_i|1+wx_i|^2
+ \le\prod_i\exp(2x_i\Re w+|w|^2x_i^2)=\exp(|w|^2).
+\]
+Use $e<11/4$ by the exponential series.
+For $k\ge20$ we claim
+\begin{equation}\label{eq:high}
+ T_{n,k}(R)/u\le 2k^2\,2^{-k}.
+\end{equation}
+If $n\le k^2$, use $u^{-1}(\sqrt{nu}\sqrt{e/k})^k$,
+$u^{-1}<k^2$ and $\sqrt{nu}<11/10$.
+If $n>k^2$, use
+$\log A_k\le k(k-1)/(2(n-k+1))<1/2$, $S_k\le k^k$ and
+$\sqrt u\le27/(25k)$. Then
+\[
+ A_k S_k (e/k)^{k/2} u^{(k-2)/2}
+ \le 2 k^2\big((27/25)\sqrt{e/k}\big)^k .
+\]
+Both cases give \eqref{eq:high} since $(11/10)\sqrt{e/k}<1/2$.
+
+All remaining losses per $u$ in \eqref{eq:middle}, using the
+$A_k S_k$ choice in the tail, are bounded by their values at $n=60$
+since $u$ and each $A_k$ are nonincreasing. At that order,
+\begin{equation}\label{eq:constants}
+ \begin{aligned}
+ \frac{2A_3}{3n}+\frac{3A_4u}{8}
+ &=\frac{190832}{9590155}<\frac1{50},\\
+ \sum_{k=5}^{19} A_k S_k
+ \left(\frac{11}{4k}\right)^{k/2}u^{(k-2)/2}
+ + \frac{2(2\cdot20^2+4\cdot20+6)}{2^{20}}
+ &<\frac3{100}.
+ \end{aligned}
+\end{equation}
+The last fraction sums \eqref{eq:high} to infinity. The second
+inequality is a 15-term rational square-root check by the preceding
+rule, applied to each entire summand. Thus
+$\per X/\fa>1+9u/20$.
+
+For comparison, the alternating series for $d_n/n!$ and
+$(1+y)\log(1+y)\le y+y^2/2$ for $y\ge0$ give
+\[
+ \log\frac{d_n}{m^n\fa}
+ \le\frac1{2m}+\frac3{(n+1)!}<\frac{51}{100m}.
+\]
+Using \eqref{eq:zero} and $\exp(s)\le1/(1-s)$ for $0\le s<1$ gives
+$\ps/\fa-1<13/(25m)$. Finally
+$(9/20)(27/25)^2-13/25>1/1200$, as required.
+
+\subsection{Orders 4 through 21}\label{sub:cert}
+We give the complete certificate semantics. The only inputs besides
+$n$ and the radius in \eqref{eq:radii} are lists of integer coefficients
+and monomials. For a bipartite multigraph $G$ with edge multiplicities
+$m_{ij}$ let
+\[
+ t_G(Z)=\sum_{\rho,\kappa}\prod_{i,j}
+     Z_{\rho(i),\kappa(j)}^{m_{ij}},\qquad
+ \bar t_G(Z)=\tfrac12(t_G(Z)+t_G(Z^T)).
+\]
+All maps from the row and column vertices to the respective label sets
+are allowed, independently. We use the transpose average since the
+target is invariant under transpose and both evaluations of every
+weighted square are nonnegative. In particular identifying a graph
+with its transpose does not require a symmetric matrix.
+
+\begin{lemma}\label{lem:graph}
+An isolated vertex contributes a factor $n$, a vertex of degree one
+gives zero, and a component of two parallel edges contributes one.
+After these rules every remaining averaged moment has absolute value
+at most one.
+\end{lemma}
+\begin{proof}
+The first rules follow from the free summation, the zero margins and
+$\norm Z^2=1$. For a graph of minimum degree at least two,
+fix the column labels and sum absolute products at each row vertex.
+H\"older's inequality with exponent the row degree $d$ and
+$\norm{v}_d\le\norm{v}_2$ bound this by the product of the Euclidean
+norms of the selected columns, with multiplicities. Summing over
+each column vertex of degree $e$ now costs at most
+$\sum_j\norm{Z_{\cdot j}}_2^e\le1$. The same proof applies to $Z^T$.
+\end{proof}
+
+Expand $1-\ps/\fa+\sum_{k=2}^{\min(n,6)}H_k(RZ)$ in averaged moments.
+For each $k$, take a row and a column permutation of the $k$ slots.
+Their cycles supply the two vertex sets. Each slot is one edge between
+its two cycles, and the coefficient is the product of the two signs
+times $A_k R^k/k!$. This is the distinctness expansion of
+\S\ref{sub:quartic}. For example the unique pair of derangements
+at $k=2$ gives a double edge and contributes $A_2 R^2/2$.
+
+\subsubsection*{The weighted squares}
+Use two ordered distinct external rows $i_0,i_1$ and two ordered
+distinct external columns $j_0,j_1$. A \emph{flag} is the product
+of entries $Z_{i_rj_s}$ specified by a list of pairs $(r,s)$
+with $0\le r,s\le2$, summed over any internal labels $i_2,j_2$
+that occur. An internal label is shared within a flag, unrestricted,
+and summed afresh in each factor of a product of flags. The empty
+flag is one. For example $[(0,2),(1,2)]$ means
+$\sum_b Z_{i_0b} Z_{i_1b}$.
+
+Each block in the data gives a weight list $W$ on external
+indices only, a list of flags $f_h$, and an integer matrix $C$ whose
+rows are the lists named \texttt{squares}. The denominator $L=10^{10}$
+is applied before squaring. Subtract the transpose average of
+\begin{equation}\label{eq:block}
+ \sum_{\substack{i_0\ne i_1\\j_0\ne j_1}}
+ \left(\prod_{(r,s)\in W} X_{i_rj_s}\right)
+ \sum_\ell\left(\frac{\sum_h C_{\ell h}f_h}{L}\right)^2 .
+\end{equation}
+It is nonnegative since $X\in\Om_n$. An unweighted block uses
+82 flags of degree at most three. Blocks with one or two weight
+entries use 21 flags of degree at most two. Each identity has degree
+at most six in $Z$.
+
+\subsubsection*{Expansion and residual bound}
+Use $C^TC$ and double the off-diagonal terms. In a product of two
+flags rename label 2 on each side of the second flag to 3, even in
+a square. Choose the $d$ weight entries contributing $RZ$ in
+$X=P+RZ$ and multiply by $R^d/(L^2 n^{|W|-d})$. Expand the two
+inequalities between external labels by inclusion-exclusion, merging
+the corresponding vertices in the equality terms. Retain a factor
+$n$ for each unused external vertex after the merges. Apply
+Lemma~\ref{lem:graph}. Combine like moments by simultaneous relabeling
+within each vertex class and by transpose. Concretely one may try
+all row orders of the multiplicity matrix, sort its columns and
+retain the least representation over both orientations.
+
+Let $b_G$ denote the coefficients after subtracting the blocks,
+with $b_{\varnothing}$ the constant. By Lemmas~\ref{lem:tail}
+and~\ref{lem:graph},
+\begin{equation}\label{eq:resid}
+ G(X)\ge b_{\varnothing}
+ -\sum_{G\ne\varnothing}|b_G|-\sum_{k=7}^n T_{n,k}(R).
+\end{equation}
+Linear independence of the moments is unnecessary.
+The exact lower bounds in Table~\ref{tab:finite} exceed $1/2000$.
+For instance, at $n=4$ the last sum vanishes and the bound is
+$12711575461373209563423/25000000000000000000000000$.
+Since $m\ge3$, this completes Proposition~\ref{pr:outer}.
+
+\begin{table}[tb]
+\caption{Outer and inner estimates, in millionths, rounded down.
+The outer column bounds $G(X)$ on the sphere. The inner column
+bounds $G(X)/\norm{X-\xs}^2$ on the face for $X\ne\xs$ in the
+ball of radius $\innerR$.}\label{tab:finite}
+\centering
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$n$ & Outer & Inner & $n$ & Outer & Inner\\
+\midrule
+4&508&25168&13&3097&363677\\
+5&3963&58451&14&3325&373102\\
+6&19496&77311&15&4000&380740\\
+7&23463&105255&16&4220&387058\\
+8&21331&95248&17&4513&392374\\
+9&17051&106262&18&4560&396911\\
+10&13276&62916&19&4544&400832\\
+11&7780&31974&20&4491&404258\\
+12&2784&351758&21&4385&24350\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{The inner comparison in finite orders}\label{sec:inner}
+Write $B_0=\xs-P$, $\Delta=X-\xs$ and $s=\norm\Delta$.
+The tangent space $\mathcal T$ consists of matrices with zero margins
+and zero diagonal at the tail labels. The Frobenius projection of $P$
+on the affine hull $\xs+\mathcal T$ is invariant under simultaneous
+permutations of the tails, so it lies on the extended line $X(u)$.
+On that line the squared distance is
+\[
+ \frac1m-\frac{2u}{m}+\beta u^2,\qquad
+ \beta=\frac{m^2+m-1}{m(m-1)}.
+\]
+Consequently the projection is $X(t_0)$, where
+\begin{equation}\label{eq:proj}
+ t_0=\frac{m-1}{m^2+m-1},\qquad
+ q=\frac1m-\beta t_0^2,\qquad d=\sqrt\beta\,|t-t_0|.
+\end{equation}
+Orthogonality and the triangle inequality give
+\begin{equation}\label{eq:S}
+ \norm{B_0}^2=q+d^2,\qquad
+ s\le S:=\sqrt{\innerR^2-q}+d
+ \quad\text{when }\norm{X-P}\le \innerR.
+\end{equation}
+On $\one^\perp$ the matrix $B_0$ acts by $-b$ on the zero-sum tail
+vectors and by $t-a$ on their orthogonal complement there. Thus
+$\norm{B_0}_{\op}=b$ since $0<t\le a\le b$.
+
+\subsection{A projected coefficient bound}
+For the projected Gram matrix and related completion estimates at a
+scalar reference see \cite[Appendices F.1 and F.4]{L0}. Here we track
+whether the exceptional row and column survive in each complementary minor.
+For $V\in\mathcal T$ the term of degree $k$ in the Taylor expansion
+of $\per(\xs+V)/\fa$ is
+\begin{equation}\label{eq:Taylor}
+ F_k(V)=\fa^{-1}\sum_{|I|=|J|=k}
+   \per\xs[I^c,J^c]\,\per V[I,J].
+\end{equation}
+We use the empty permanent one. Selecting the $k$ entries from $V$
+proves the identity. We have $F_0=\ps/\fa$ and $F_1=0$ on $\mathcal T$.
+The inner bound requires a lower bound on $F_2$ and upper bounds on
+$|F_k|$ for $k\ge3$.
+
+Fix $k\ge3$ and put $h=k-1$. For $h$-subsets $I,J$ define
+\begin{equation}\label{eq:dist}
+ \cC_V(I,J)=\fa^{-1}
+ \sum_{\substack{i\notin I\\j\notin J}} V_{ij}\,
+ \per\xs[(I\cup\{i\})^c,(J\cup\{j\})^c].
+\end{equation}
+Distinguishing one entry among the $k$ selected gives
+$F_k(V)=k^{-1}\sum_{I,J}\cC_V(I,J)\per V[I,J]$.
+
+Let $Q=I_n-P$. In $(\RR^n)^{\otimes h}$ let $v_I$ be the sum of
+elementary tensors over the $h!$ orderings of $I$, divided by $\sqrt{h!}$.
+Let $W$ have columns $Q^{\otimes h}v_I$. Since $QVQ=V$,
+\[
+ (W^T V^{\otimes h}W)_{IJ}=\per V[I,J].
+\]
+Indeed each bijection occurs $h!$ times before normalization.
+Using $Q^2=Q=Q^T$ and expanding its identity part gives the Gram matrix
+\begin{equation}\label{eq:gram}
+ G_{IJ}:=(W^TW)_{IJ}=\per Q[I,J]
+ =\sum_{j=0}^{|I\cap J|}\binom{|I\cap J|}{j}(h-j)!(-1/n)^{h-j}.
+\end{equation}
+Define the symmetric bilinear form
+\[
+ L_k(V,U)=k^{-2}\tr(\cC_V G\cC_U^T G).
+\]
+It is the Frobenius inner product of $W\cC_V W^T/k$ and
+$W\cC_U W^T/k$. We have
+\begin{equation}\label{eq:bound}
+ \begin{aligned}
+ |F_k(\Delta)|
+ &=\left|\ip{W\cC_\Delta W^T/k}{\Delta^{\otimes h}}_F\right|
+ \le\sqrt{L_k(\Delta,\Delta)}\,s^h\le M_k s^k,\\
+ M_k^2&=\max_{0\ne V\in\mathcal T}\frac{L_k(V,V)}{\norm V^2}.
+ \end{aligned}
+\end{equation}
+The bound uses all tangent constraints on one entry and both margin
+constraints on the other $h$ entries. For $F_2$ the analogous
+polarization and the needed minimum are
+\begin{equation}\label{eq:L2}
+ L_2(V,U)=\frac1{2\fa}
+ \sum_{\substack{i\ne r\\j\ne c}} V_{ij}U_{rc}
+    \per\xs[\{i,r\}^c,\{j,c\}^c],\qquad
+ g_n=\min_{0\ne V\in\mathcal T}\frac{L_2(V,V)}{\norm V^2}.
+\end{equation}
+
+\subsection{Five edge types}\label{sub:five}
+A symmetric bilinear form $L$ equal to one of these $L_k$ is invariant
+under simultaneous permutations of tail labels and transposition.
+A basis of $\mathcal T$ is
+\[
+ V_{ij}=E_{00}+E_{ij}-E_{i0}-E_{0j},\qquad 1\le i\ne j\le m .
+\]
+Its coordinates are the off-diagonal entries of the tail matrix $H$ in
+\[
+ V=\begin{pmatrix}h_0&y^T\\x&H\end{pmatrix},\qquad
+ x=-H\one,\quad y=-H^T\one,\quad h_0=\sum_{ij}H_{ij}.
+\]
+It suffices to know the values of $L(V_{12},V_{ij})$ for
+\begin{equation}\label{eq:types}
+ (i,j)=(1,2),(2,1),(1,3),(2,3),(3,4)
+ \quad\text{in order } A,B,C,D',E.
+\end{equation}
+Set $E=0$ if $m=3$. Indeed, two directed edges may be interchanged,
+reversed together or relabeled. The possibilities are equal edges,
+reversals, a common origin or destination, consecutive edges without
+reversal, and disjoint edges.
+
+Put $w=\norm H^2$, $\tau=\tr(H^2)$, $\ell=\norm x^2+\norm y^2$,
+$j=x^Ty$, $z=h_0^2$. Summing the products of coordinates in these
+five classes gives
+\begin{equation}\label{eq:quot}
+ \frac{L(V,V)}{\norm V^2}=
+ \frac{Aw+B\tau+C(\ell-2w)+2D'(j-\tau)+E(z+w+\tau-\ell-2j)}
+ {w+\ell+z}.
+\end{equation}
+The first two sums are $w,\tau$. Common origins and destinations
+give $\ell-2w$ after excluding equal edges. Both orientations of
+consecutive edges give $2(j-\tau)$. Subtraction from $z$ gives the
+remaining sum.
+
+The extrema in \eqref{eq:quot} are the extreme values among the
+rows of Table~\ref{tab:modes}. To see completeness, first split $H$
+into symmetric and skew parts. In the symmetric part the first two
+rows fit the margins, since their row sums are $(m-1)\one$ and
+$(m-2)u$. In the skew part the third row fits every zero-sum margin
+by its row sum $mu$. What remains has zero margins. The spaces
+are orthogonal for the polarizations of all five quantities by
+symmetry and the margin identities. The symmetric residual is zero
+at $m=3$ and contains the alternating weights on a four-cycle at
+$m\ge4$. The skew residual contains the difference of an oriented
+three-cycle and its transpose. This proves the claim.
+
+\begin{table}[tb]
+\caption{Substitutions for \eqref{eq:quot}. Here $r=m(m-1)$,
+$\sum_i u_i=0$, $\norm u=1$. Specified entries are off the diagonal.
+The last two rows use matrices of unit Frobenius norm with zero margins.}
+\label{tab:modes}
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tail $H$ & $w$ & $\tau$ & $\ell$ & $j$ & $z$\\
+\midrule
+$H_{ij}=1$ & $r$ & $r$ & $2r(m-1)$ & $r(m-1)$ & $r^2$\\
+$H_{ij}=u_i+u_j$ & $2(m-2)$ & $2(m-2)$ & $2(m-2)^2$ & $(m-2)^2$ & $0$\\
+$H_{ij}=u_i-u_j$ & $2m$ & $-2m$ & $2m^2$ & $-m^2$ & $0$\\
+Skew & $1$ & $-1$ & $0$ & $0$ & $0$\\
+Symmetric, $m\ge4$ & $1$ & $1$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluating the five entries}\label{sub:evaluate}
+Here are finite counting rules to reconstruct all the entries from $n$.
+For a complementary permanent in \eqref{eq:dist} or \eqref{eq:L2}, let
+$q'=n-k$. Let $i,j$ indicate whether the deleted row and column sets
+include $0$, and let $l$ be their number of common tail labels. There
+are $r'=m-2k+i+j+l$ forbidden diagonals in the complement. Write
+\[
+ N(q',r')=\sum_{a'=0}^{r'}(-1)^{a'}\binom{r'}{a'}(q'-a')!,
+ \qquad (T,U,B')=D(t,a,b).
+\]
+By inclusion-exclusion $N$ counts the allowed bijections.
+The complementary permanent multiplied by $D^{q'}$ equals
+\begin{equation}\label{eq:completion}
+ \begin{cases}
+ (B')^{q'}N(q',r') & i=j=1,\\
+ U(B')^{q'-1}N(q',r') & i+j=1,\\
+ T(B')^{q'-1}N(q'-1,r')\\
+ \quad{}+U^2(B')^{q'-2}\big(N(q',r')-N(q'-1,r')\big) & i=j=0.
+ \end{cases}
+\end{equation}
+The last case splits according to whether $0$ is fixed. Its
+second term is omitted if $q'=1$. The first case covers the empty
+complement. Equation~\eqref{eq:L2} now requires at most sixteen products
+for each pair of edges.
+
+For $k\ge3$ and basis directions $V=V_{ij}$ use the integer matrices
+$\widehat C_V=\fa D^{n-k}\cC_V$, $\widehat G=n^h G$ and
+$H_V=\widehat C_V\widehat G$. By symmetry of $\xs$ we have
+$\widehat C_{V^T}=\widehat C_V^T$, so
+\begin{equation}\label{eq:trace}
+ L_k(V_{12},V_{ab})=
+ \frac{\sum_{I,J} H_{V_{12}}(I,J)\,H_{V_{ba}}(J,I)}
+ {(\fa D^{n-k}n^h k)^2}.
+\end{equation}
+In particular the second edge is reversed.
+
+The following orbit count makes these sums small. Distinguish $d'$
+labels. Group a pair of $h$-sets by their intersections with the
+distinguished labels and their overlap $l$ on the remaining $N'=n-d'$
+labels. If their residual sizes are $u,v$, the multiplicity is
+$\binom{N'}u\binom ul\binom{N'-u}{v-l}$. For $H_{V_{12}}$, distinguish
+$0,1,2$. In the matrix product, enumerate the intermediate set's
+intersection with the distinguished labels. On the other labels
+split the universe into the intersection, first set only, second set
+only and neither. The four sizes are $l,u-l,v-l,N'-u-v+l$.
+For each choice of counts in these cells completing the intermediate
+set to size $h$, multiply the four binomial counts. Its two overlaps
+are thereby known. Finally evaluate \eqref{eq:trace} distinguishing
+$\{0,1,2,a,b\}$ and relabeling the relevant ordered triples for the
+two factors. This computation uses only the two set sizes and the
+stated intersections. A second implementation factors the Gram
+operation through incidences between subsets of different sizes.
+
+\subsection{Finite comparisons}
+For $5\le n\le20$ and $s>0$, \eqref{eq:S} and \eqref{eq:bound} give
+\begin{equation}\label{eq:innercheck}
+ \frac{\per X-\ps}{\fa s^2}\ge
+ g_n-\sum_{k=3}^n M_k S^{k-2}>\frac1{50}.
+\end{equation}
+The last comparison is given by \eqref{eq:completion}--\eqref{eq:trace}
+and Tables~\ref{tab:finite}--\ref{tab:modes}, using the upward
+square-root rule of \S\ref{sub:middle}.
+
+At $n=4$, the computations give
+\[
+ g_4=\frac{11}{24},\quad
+ M_3^2=\frac{272}{81},\quad M_4^2=\frac{25}{9},\quad
+ q=\frac3{11},\quad d^2=\frac3{352},\quad
+ q+d^2=\frac9{32},\quad S<\frac{121}{500}.
+\]
+The constant-tail quadratic quotient is $8/11$.
+If $0<s\le1/5$, the loss $M_3s+M_4s^2$ is less than $434/1000$.
+If $s>1/5$, let $f=(\xs-X(t_0))/d$, a unit constant-tail direction.
+By orthogonality at the projection,
+\[
+ s^2+2d\ip f\Delta+9/32\le R_4^2,\qquad
+ \frac{|\ip f\Delta|}{s}
+ \ge\frac{s^2+9/32-R_4^2}{2ds}>\frac7{10}.
+\]
+The final ratio is increasing in $s$ since $R_4^2>9/32$, and the
+last bound holds at $s=1/5$. The quadratic quotient is therefore at
+least $11/24+(8/11-11/24)\,49/100>59/100$, while
+$M_3 S+M_4 S^2<55/100$. Both cases give the required bound.
+The case $s=0$ is immediate. This proves Proposition~\ref{pr:inner}
+through order 20.
+
+
+\section{A uniform inner estimate from order 21}\label{sec:largeinner}
+
+We adapt the tensor estimate of \cite[Lemma~4.1 and (8.8)]{L0}.
+Here the two different eigenvalues of $B_0$ on $\one^\perp$ enter
+only through its operator norm. Recall the projected tensors of
+\S\ref{sec:inner}, now taken in degree $k$. Put
+\[
+ w_k=\sqrt{A_k}\, Q^{\otimes k}\sum_{|I|=k}v_I,\qquad
+ c_k=\norm{w_k}^2.
+\]
+For any zero-margin matrix $Y$,
+\begin{equation}\label{eq:tens}
+ H_k(Y)=\ip{w_k}{Y^{\otimes k}w_k},\qquad c_k=H_k(Q).
+\end{equation}
+The first identity follows by summing over the two $k$-sets, and
+the second by projection.
+
+Consider the functional $L\mapsto
+\ip{w_k}{(L\otimes I^{\otimes(k-1)})w_k}$ on operators of
+$\one^\perp$. Its representing matrix, extended by zero on $\one$,
+is invariant under all simultaneous coordinate permutations. Hence
+it has constant diagonal and constant off-diagonal and is scalar on
+$\one^\perp$. Its trace is $c_k$, so the scalar is $c_k/m$.
+The same holds in every slot. For any arrangement of $j\ge2$ copies
+of $\Delta$ and $k-j$ copies of $B_0$, we obtain
+\begin{equation}\label{eq:slot}
+ \left|\ip{w_k}{(Y_1\otimes\cdots\otimes Y_k)w_k}\right|
+ \le\frac{c_k}{m}s^j b^{k-j}.
+\end{equation}
+Indeed move one $\Delta$ to the left as $\Delta^T$ and keep one on
+the right. The resulting two vectors have norms
+$\sqrt{c_k/m}\,s$ by the one-slot trace calculation applied to
+$\Delta\Delta^T$ or $\Delta^T\Delta$. Bound the remaining factors
+by their operator norms and apply Cauchy--Schwarz.
+
+To compute $c_k$, select the identity entries in
+$P+yQ=(1-y)P+yI_n$. Thus
+\[
+ \sum_{k=0}^n c_k y^k=
+ \frac{\per(P+yQ)}{\fa}
+ =(1-y)^n\sum_{j=0}^n\frac1{j!}
+ \left(\frac{ny}{1-y}\right)^j.
+\]
+Through degree $n$ this agrees with
+\begin{equation}\label{eq:series}
+ \exp\left(n\sum_{\ell\ge2}\frac{\ell-1}{\ell}y^\ell\right).
+\end{equation}
+
+Expand $H_k(B_0+\Delta)$ in slots. The constants sum to $\ps/\fa$
+and the linear terms sum to zero by stationarity on the face.
+Keep $H_2(\Delta)=A_2s^2/2$ exactly, using \eqref{eq:low}.
+For $k\ge3$ and $j\ge2$ use \eqref{eq:slot}. The total possible
+loss after division by $s^2$ for $s>0$ is at most
+\begin{equation}\label{eq:loss}
+ \sum_{k=3}^{n}\frac{c_k}{m^{k/2}}
+ \sum_{j=2}^k \binom kj (\sqrt m\,b)^{k-j}(\sqrt m\,s)^{j-2}.
+\end{equation}
+
+Let $m\ge20$. We use the rational bounds
+\[
+ m^{-1/2}\le\sqrt m\,b<v=\frac9{40},\qquad
+ \sqrt m\,s\le \sqrt m\,S<z=\frac{47}{100}.
+\]
+For the first, $t\le1/(m+1)$ and
+$\sqrt m\, b=(1+t/(m-1))/\sqrt m$.
+For the second, $mq=1-(m-1)/(m^2+m-1)>1-1/m$. By
+\eqref{eq:der}, \eqref{eq:star} and \eqref{eq:proj},
+\[
+ |t-t_0|=\frac{m(m-1)}{D(m^2+m-1)},\qquad
+ \sqrt m\,d\le\frac{2}{d_{m-1}}<10^{-4},
+\]
+where $D\ge m(m-1)d_{m-1}$ and $\beta<2$.
+Thus \eqref{eq:S} gives
+$\sqrt m\,S<\sqrt{(27/25)^2-1+1/20}+10^{-4}<z$.
+
+By \eqref{eq:series}, $c_k/m^{k/2}\le C_k$ for $k\le n$,
+where $A=21/20$ and
+\[
+ F(x)=\sum_{k\ge0} C_k x^k=
+ \exp\left(A\sum_{\ell\ge2}\frac{\ell-1}{\ell}v^{\ell-2}x^\ell\right).
+\]
+This follows coefficientwise from $n/m\le A$ and $m^{-1/2}\le v$.
+Set $x=v+z$ and $u=vx$. Directly,
+\[
+ \log F(x)\le A x^2
+ \left(\frac12+\frac{2u}{3}+\frac{3u^2}{4}+\frac{u^3}{1-u}\right)
+ <\frac7{22}.
+\]
+Bounding the ratios of exponential terms from degree two on by $7/66$
+gives
+\[
+ F(x)<1+\frac7{22}+\frac{(7/22)^2}{2(1-7/66)}
+ =\frac{3569}{2596}<\frac{11}{8}.
+\]
+The sum in \eqref{eq:loss} is at most
+\[
+ \frac{F(x)-F(v)-z F'(v)-C_2z^2}{z^2}.
+\]
+Since $C_2=A/2$, $C_3=2Av/3$ and $C_4\ge A^2/8$, keeping
+terms through degree four in the subtractions gives the strict upper bound
+\[
+ \frac{3/8-(A/2)x^2-(2Av/3)(v^3+3zv^2)-(A^2/8)(v^4+4zv^3)}{z^2}
+ =\frac{4303705611}{9048064000}<\frac{12}{25}.
+\]
+The retained quadratic contributes at least $1/2$. This proves
+Proposition~\ref{pr:inner} for all $n\ge21$, hence completes the
+proof of Theorem~\ref{thm:main}.
+
+\section{Verification and scope of the computation}\label{sec:check}
+
+The supplement at \doi{10.5281/zenodo.25108867} contains the article,
+a numbered proof, all eighteen files of integer squares, and two
+implementations of each finite comparison. From the extracted root run
+\texttt{python3 -B reproduce.py} with Python 3.11 or later.
+The driver verifies the manifest. Only the standard library is needed
+for the arithmetic.
+
+\begin{itemize}
+\item The outer programs independently expand \eqref{eq:block},
+bound all residual moments and tails, and verify the analytic
+constants. One enumerates signed derangements of slots, the other
+uses set partitions. As an additional test the blocks are evaluated
+directly at nonsymmetric rational examples and compared with the
+reduced expressions. These examples serve only as tests.
+\item The inner programs independently evaluate the complementary
+permanents and quadratic forms. One uses the four cell counts in
+\S\ref{sub:evaluate}, the other uses subset incidence operators and
+includes direct small-order evaluations.
+\item The proof uses integers and rational inequalities. The search
+for the weighted squares used numerical semidefinite optimization
+with Clarabel and numerical factorization followed by rounding.
+Only the resulting integer coefficients enter \eqref{eq:block}.
+Any error introduced in the search must be absorbed in the explicit
+residual cost of \eqref{eq:resid}.
+\end{itemize}
+
+The accompanying Lean 4.33.1 development checks the stationary candidate,
+its value and first variation, strict local minimality, the two-row
+inequality and the single-sphere reduction. The formal proof of the two-row
+inequality uses induction and a real quadratic form, providing the
+positive equality case as well. It also verifies the local minimum
+and sublevel conclusions of Corollary~\ref{cor:shell}, including
+strict descent to any smaller sphere. It derives the global
+conclusion from the two comparison hypotheses. The estimates proving
+those hypotheses are the ordinary mathematical arguments and exact
+computations in \S\S\ref{sec:match}--\ref{sec:largeinner}.
+The archive lists each audited declaration and its hypotheses.
+
+\subsection*{Acknowledgment and disclosure}
+AI systems assisted extensively with the research, proofs, computation,
+formalization and writing. Separately written checks help detect
+implementation errors. This preprint has not undergone independent
+specialist review. Priority remains open to further evidence.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Banach}
+S. Banach, \emph{\"Uber homogene Polynome in $(L^2)$},
+Studia Math. \textbf{7} (1938), 36--44.
+\doi{10.4064/sm-7-1-36-44}.
+
+\bibitem{B}
+R.~A. Brualdi, \emph{An interesting face of the polytope of doubly
+stochastic matrices}, Linear Multilinear Algebra \textbf{17} (1985),
+5--18. \doi{10.1080/03081088508817637}.
+
+\bibitem{CW}
+G.-S. Cheon and I.~M. Wanless,
+\emph{An update on Minc's survey of open problems involving permanents},
+Linear Algebra Appl. \textbf{403} (2005), 314--342.
+\doi{10.1016/j.laa.2005.02.030}.
+
+\bibitem{E}
+G.~P. Egorychev, \emph{The solution of van der Waerden's problem for
+permanents}, Adv. Math. \textbf{42} (1981), 299--305.
+\doi{10.1016/0001-8708(81)90044-X}.
+
+\bibitem{Hedrick}
+M.~B. Hedrick, \emph{$p$-Minors of a doubly stochastic matrix at which
+the permanent achieves a minimum}, Linear Algebra Appl. \textbf{10}
+(1975), 177--179. \doi{10.1016/0024-3795(75)90009-9}.
+
+\bibitem{H}
+S.-M. Hong, Y.-B. Jun, S.-J. Kim and S.-Z. Song,
+\emph{A cohesive matrix in a conjecture on permanents},
+Bull. Korean Math. Soc. \textbf{33} (1996), no.~1, 127--133.
+\href{https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=JAKO199611919481995}{KISTI JAKO199611919481995}.
+
+\bibitem{KKR}
+A. Kova\v{c}ec, S. Kuhlmann and C. Riener,
+\emph{A note on extrema of linear combinations of elementary symmetric
+functions}, Linear Multilinear Algebra \textbf{60} (2012), 219--224.
+\doi{10.1080/03081087.2011.588438}.
+\href{https://arxiv.org/abs/1103.0430v2}{arXiv:1103.0430v2}.
+
+\bibitem{L0}
+Y. Lavi, \emph{The permanent minimum for zero-diagonal doubly stochastic
+matrices}, preprint, 29 November 2026. \doi{10.5281/zenodo.24656925}.
+
+\bibitem{LR}
+Y. Lavi, \emph{Analytic bounds and convergence for the real van der
+Waerden radius}, preprint, 6 December 2026. \doi{10.5281/zenodo.24895273}.
+
+\bibitem{L14}
+Y. Lavi, \emph{Characterizing cohesive matrices}, Minc's list,
+Problem~14, online research announcement, accessed 11 December 2026.
+\url{https://yair-lavi.com/mincs-list/problem-14/}.
+
+\bibitem{London}
+D. London, \emph{Some notes on the van der Waerden conjecture},
+Linear Algebra Appl. \textbf{4} (1971), 155--160.
+\doi{10.1016/0024-3795(71)90036-X}.
+
+\bibitem{MN}
+M. Marcus and M. Newman, \emph{On the minimum of the permanent of a
+doubly stochastic matrix}, Duke Math. J. \textbf{26} (1959), 61--72.
+\doi{10.1215/S0012-7094-59-02606-7}.
+
+\bibitem{M75}
+H. Minc, \emph{Doubly stochastic matrices with minimal permanents},
+Pacific J. Math. \textbf{58} (1975), 155--157.
+\href{https://msp.org/pjm/1975/58-1/pjm-v58-n1-p14-p.pdf}{Publisher's text}.
+
+\bibitem{M}
+H. Minc, \emph{On a conjecture of R.~A. Brualdi}, Linear Algebra Appl.
+\textbf{94} (1987), 61--66. \doi{10.1016/0024-3795(87)90078-4}.
+
+\bibitem{Mlist}
+H. Minc, \emph{Theory of permanents 1982--1985},
+Linear Multilinear Algebra \textbf{21} (1987), 109--148.
+\doi{10.1080/03081088708817786}.
+
+\bibitem{Song}
+S.-Z. Song, \emph{A conjecture on permanents},
+Linear Algebra Appl. \textbf{222} (1995), 91--95.
+\doi{10.1016/0024-3795(93)00286-9}.
+
+\bibitem{V}
+J.~H. van Lint, \emph{Notes on Egoritsjev's proof of the van der
+Waerden conjecture}, Eindhoven University of Technology,
+Department of Mathematics Memorandum 8101 (1981).
+\href{https://pure.tue.nl/ws/portalfiles/portal/4254844/696880.pdf}{University archive}.
+
+\end{thebibliography}
+\end{document}

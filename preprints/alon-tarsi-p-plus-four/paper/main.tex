@@ -1,0 +1,349 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.98in,left=1.03in,right=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{122C40}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The extended Alon--Tarsi conjecture at odd orders p + 4},pdfauthor={Jon McBee}}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\bfseries\color{ink}LATIN SQUARES\hfil\color{teal}THE EXTENDED ALON--TARSI CONJECTURE}\vskip5pt\color{teal}\hrule height .45pt}}%
+\def\@oddfoot{\vbox{\color{teal}\hrule height .4pt\vskip6pt\hbox to\textwidth{\sffamily\footnotesize\color{ink}Jon McBee\hfil Unrefereed preprint\hfil\bfseries\thepage}}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\setlength{\headheight}{15pt}\pagestyle{paper}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.09}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\AT}{\operatorname{AT}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\pair}[1]{\left\langle #1\right\rangle}
+\newcommand{\secname}[2]{\noindent{\color{teal}\small\bfseries #1}\par\vspace{6pt}\noindent{\color{ink}\LARGE\bfseries #2}\par\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}\noindent{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\note}[1]{\par\vspace{6pt}\noindent\begingroup\color{teal}\small #1\par\endgroup}
+\begin{document}
+\noindent{\small\bfseries\color{teal} UNREFEREED PREPRINT \hfill 12 DECEMBER 2026}\par\vspace{10pt}
+\noindent{\color{ink}\fontsize{23pt}{28pt}\selectfont\bfseries The extended Alon--Tarsi conjecture\\[3pt]at odd orders \textit{p} + 4}\par\vspace{9pt}
+\noindent{\small \textbf{Jon McBee}\quad Independent Researcher, Coracle\hfill
+\href{https://orcid.org/0009-0000-7524-4470}{ORCID 0009-0000-7524-4470}}\par\vspace{5pt}
+\noindent
+For a prime \(p\ge5\), we give a criterion for nonvanishing of the Alon--Tarsi constant at \(p+4\). Keeping one permutation fixed in a signed count of Latin rectangles removes a parity obstruction. The resulting calculation reduces to a triangular array of integers. It gives a nonzero digit for all five odd composite orders below 100 left over in Juenemann's list \cite[Section 5.3]{two}. The reduction, the integer algorithm and the five congruences are checked in Lean~4. A further power series calculation gives a test using \(O(p)\) operations over \(\F_p\).
+
+\note{\textbf{AI disclosure.} OpenAI Codex contributed substantially to the mathematical investigation, proofs, formalization, computational checks and preparation of this manuscript.}
+
+\sub{The signed count}
+A Latin square of order \(n\) has row, column and symbol sets \(\{0,\dots,n-1\}\). Its sign is the product of the signs of all rows and columns, each a permutation. A unipotent square has constant diagonal. Let \(\AT(n)\) be the sum of signs over unipotent squares whose first row is in order. Equivalently, fix the diagonal symbol to 0 and divide the sign sum by \((n-1)!\). Indeed the symbol permutations fixing 0 act freely and preserve the sign, and each orbit has exactly one representative with its first row in order.
+
+Zappa's extension \cite{zappa,drisko} asks whether \(\AT(n)\ne0\) for every \(n\ge1\). For even \(n\), the sign sum over all squares equals \(n!(n-1)!\AT(n)\). For odd \(n>1\), swapping two columns reverses the unrestricted sign. The results below concern the normalized unipotent count.
+
+\begin{theorem}\label{five}
+The five congruences in the last column hold. In particular, the exact exponent of the indicated prime \(p\) in \(\AT(n)\) is one in each case.
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{rrrrr}
+\toprule
+\(n\)& \(p\)& \(B_n/p\bmod p\)& \(\AT(n)/p\bmod p\)& \(\AT(n)\bmod p^2\)\\
+\midrule
+51&47&7&20&940\\
+57&53&37&44&2332\\
+65&61&54&12&732\\
+77&73&5&51&3723\\
+93&89&51&20&1780\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The auxiliary integer \(B_n\) is defined on the next page. No nonvanishing assertion for all primes \(p\) follows from the criterion. For instance, at \(p=7\) it yields zero modulo \(49\), although \(\AT(11)\) is known to be nonzero \cite{data}.
+
+\newpage
+\secname{01 \quad REDUCTION}{Keeping the identity fixed}
+Let \(p\) be prime and \(m\) even with \(4\le m<p\). Put \(n=p+m\), \(k=m-1\). Let \(\mathcal D_k(N)\) consist of ordered tuples of \(k\) permutations of \(N\) letters such that \(v,\sigma_1(v),\ldots,\sigma_k(v)\) are distinct for every \(v\). For permutation matrices \(P_\sigma\), put
+\[
+ B_{k,N}(a)=\sum_{\sigma\in\mathcal D_k(N)}
+ \Big(\prod_{i=1}^k\sg\sigma_i\Big)
+ \det\Big(a I+\sum_{i=1}^kP_{\sigma_i}\Big),\qquad B_N=B_{3,N}(1).
+\]
+\begin{theorem}\label{bridge}
+For these \(m,p\) one has \(p\mid\AT(n)\) and
+\[
+ m^2 k!\,\AT(n)\equiv(-1)^{\binom n2} B_{k,n}(1)\pmod {p^2}.
+\]
+In particular \(96\,\AT(p+4)\equiv(-1)^{(p+3)/2}B_{p+4}\pmod{p^2}\).
+\end{theorem}
+\begin{proof}
+Write \(U_n\) for the sum, on the same squares, of the product of the signs of the symbol permutations (row to column). Janssen's identity \cite{janssen} gives \(U_n=(-1)^{\binom n2}\AT(n)\). We use Juenemann's reduced circuit polynomial \(g_n(t)\), obtained by dividing the circuit partition polynomial of the complete loopless digraph by \(t(t+1)\cdots(t+n-2)\). By \cite[Lemma 2.4, Proposition 4.1, Lemma 7.1]{orders},
+\[
+ U_n=g_n(1-n)\equiv g_n(-k)\equiv
+ \frac{((p-1)!)^{n-1}}{n^2 k!}\, B_{k,n}(1+p)\pmod{p^2},
+ \qquad p\mid U_n.
+\]
+Here \(n\) is odd. Each weight \((-1)^{\#\mathrm{cycles}(\sigma)}\) in the cited formula is \((-1)^n\sg\sigma\), so the two factors \((-1)^k\) cancel.
+
+Conjugate each tuple simultaneously by a \(p\)-cycle. Its weight and determinant polynomial are invariant. The nonfixed orbits therefore contribute multiples of \(p\) to the derivative at \(a=1\). A fixed tuple sends each of the \(m\) fixed letters into that same set. On these letters the matrix has block \(J_m+(a-1)I_m\), where \(J_m\) has all entries 1. Its determinant is \((a-1)^{m-1}(a+m-1)\). Hence every fixed tuple gives derivative zero. Taylor expansion over \(\Z\) gives
+\(B_{k,n}(1+p)\equiv B_{k,n}(1)\pmod{p^2}\).
+Now \(p\mid B_{k,n}(1)\). Wilson's theorem, the evenness of \(n-1\), and \(n\equiv m\pmod p\) give the result.
+\end{proof}
+\noindent
+For even \(k\), \cite[Lemma 7.2]{orders} frees the identity and sums all \(k+2\) permutation signs. For odd \(k\), a common transposition reverses that product. For \(N\ge 2\) the sum is zero. We retain the fixed identity in the matching problem below.
+
+\newpage
+\secname{02 \quad COMBINATORICS}{A pairing with a fixed label}
+Write \(I=\{0,1,2,3\}\). Slot 0 is a supported permutation obtained by expanding the determinant, and \(1,2,3\) are the three derangements. Use an extra slot \(*\) for the fixed identity. At each source \(v\), the four values in slots \(*,1,2,3\) must be distinct and the value in slot 0 must be among them.
+
+\sub{An explicit row polynomial}
+For a set partition \(\tau\), put \(\mu(\tau)=\prod_{D\in\tau}(-1)^{|D|-1}(|D|-1)!\). Order the blocks by increasing binary mask, with bit \(i\) for \(i\in D\). Let \(\epsilon(\tau)\) be the sign of listing the elements of its underlying set block by block, increasing within each block, relative to increasing order. For each nonempty \(D\subseteq I\), introduce \(y_D,z_D\). On either side odd sets give exterior variables and even sets give commuting variables. The two sides commute with each other. Write \(y^\tau\) for the ordered product, and similarly for \(z^\rho\). Set
+\[
+ S=\sum_{C\subseteq I} -(-1)^{4-|C|}(4-|C|)!
+ \left(\sum_{\substack{\tau\text{ partitions } C\\\{0\}\notin\tau}}
+      \mu(\tau)\epsilon(\tau)y^\tau\right)
+ \left(\sum_{\rho\text{ partitions } C}\epsilon(\rho)z^\rho\right).
+\]
+The empty partition is allowed. In canonical order the contraction \(\langle\cdot\rangle\) kills a monomial unless corresponding exponents on the two sides agree. If they agree it returns the product of the factorials of all even-block exponents on one side.
+
+\begin{prop}\label{pair} For all \(N\ge0\), \(B_N=\langle S^N\rangle\). \end{prop}
+\begin{proof}
+The local test is the difference of the distinctness indicators on \(\{*,1,2,3\}\) and on all five slots. Partition inversion yields weight \(-\mu\) for each partition of all five slots in which 0 is not a singleton. Each block prescribes equality and does not forbid further coincidences. The block of \(*\) forces its entries to equal \(v\). Its other slots are \(I\setminus C\). The remaining blocks form \(\tau\).
+
+At a target \(v\) the same slots \(I\setminus C\) are already used. Incoming free blocks partition \(C\), giving \(\rho\). For each \(D\) we match occurrences of \(D\) at sources to occurrences at targets by a bijection. This determines the tuple and conversely. The product of signs is the sign on pairs \((v,i)\), \(i\in I\). All forced pairs are fixed points and may be deleted. Grouping free pairs into blocks gives the two local shuffle signs. Swapping blocks contributes \((-1)^{|D||D'|}\). Repeated odd blocks cancel by exchanging two matches. Even blocks give their factorials. For distinct odd blocks the two sorting signs are precisely the exterior signs.
+\end{proof}
+
+\newpage
+\secname{03 \quad FINITE CALCULATION}{Eliminating the odd variables}
+Use \(x,x'\) for the variables indexed by \(I\) and \(y_1,\ldots,y_6\) and \(z_1,\ldots,z_6\) for those indexed by
+\[
+ 01,\quad23,\quad02,\quad13,\quad03,\quad12.
+\]
+For instance \(01\) means \(\{0,1\}\). Put \(Q(y)=y_1 y_2-y_3 y_4+y_5 y_6\). Separating the terms without exterior variables gives
+\begin{align*}
+ S&=H+R,\qquad H=H_0+AE,\\
+ H_0&=-24+2\sum_{i=1}^6 y_i z_i,\qquad
+ A=6x-Q(y),\qquad E=x'+Q(z).
+\end{align*}
+Indeed only \(|C|=0,2,4\) contribute to \(H\). At \(|C|=4\) one can take the full block or a partition into complementary pairs. The three shuffle signs are \(+,-,+\).
+
+There are 242 nonzero summands in \(S\), including 23 in \(H\). The singleton \(\{0\}\) cannot occur on the left, so a term containing it on the right can never contribute and may be discarded. This leaves 148 terms of \(R\) and seven odd variables on each side. Each such term uses at least two odd variables in total, with equal parity on the two sides. Consequently the terms commute and products of more than seven vanish.
+
+\sub{The finite table}
+Contract only the odd variables, retaining the ordinary monomials \(w\), and define integers \(c_{d,w}\) by
+\[
+ \sum_{d,w} c_{d,w} t^d w
+ =\left\langle\sum_{d=0}^7\frac{t^d R^d}{d!}\right\rangle_{\rm odd}.
+\]
+For reproducibility the following recursion specifies every coefficient. Give each of the fourteen odd variables a slot. Each retained term of \(R\) occupies its slots and carries its coefficient times \(t w\). Add seven dummy terms of weight 1, each occupying the left and right slots of one label. These represent matched absences.
+
+For a set of remaining slots choose the first slot and sum over terms containing it whose slots are all still available. Multiply each weight by the answer after deleting those slots and by the two signs of moving the selected odd lists ahead of the remaining lists. The empty set returns 1. The signs are computed by counting ordered pairs in which the earlier list has the larger label, separately on the two sides. A dummy pair can be moved to the end of a complete product without changing the sign, since every term has equal parity on the two sides.
+
+Each cover occurs once, accounting for division by \(d!\) without fractions. The implementation visits the masks \(14,7,11,13,2,4,8\) in that order, left before right for each mask. It has 257 states including the terminal one, 1,286 transitions, 140,008 covers and 4,214 nonzero terms in the resulting polynomial. All choices and coefficients are checked in the Lean files \code{Cover} and \code{DAG0} through \code{DAG4}.
+
+\newpage
+\secname{04 \quad FORMAL SERIES}{Contraction of the ordinary variables}
+Work over \(\Q[[t,s,r]]\), with ordinary contraction acting coefficientwise. Set
+\[
+ J_w=\pair{w\exp(t H_0+s A+r E)}_{\rm ord},\qquad
+ \mathcal J=\sum_{d,w} c_{d,w}\,t^d J_w .
+\]
+Expanding the exponentials and then taking equal powers of \(s,r\) reassembles the factors \(AE\). Explicitly,
+\begin{equation}\label{diag}
+ B_N=N!\sum_{k=0}^N k!\,[t^{N-k}s^k r^k]\,\mathcal J.
+\end{equation}
+The extra \(k!\) reduces the two denominators from \(A^k,E^k\) to one.
+
+\sub{A small denominator}
+Write \(h=1-2t\), \(u=sr\), \(D=h^2+u\). Let \(i^*\) be the image of \(i\) under \((1\,2)(3\,4)(5\,6)\), and let \(\varepsilon_i\) be \(+1,-1,+1\) on the three respective pairs. Factorial contraction satisfies \(\langle y_i f\rangle=\langle\partial_{z_i} f\rangle\), as can be checked on monomials. The same rule holds with \(y,z\) interchanged and for \(x,x'\). Applying it gives
+\begin{align*}
+ J_{xw}&=J_{\partial_{x'} w}+r J_w,&
+ J_{x'w}&=J_{\partial_x w}+6s J_w,\\
+ hJ_{y_i w}&=J_{\partial_{z_i}w}+r\varepsilon_i J_{z_{i^*}w},&
+ hJ_{z_i w}&=J_{\partial_{y_i}w}-s\varepsilon_i J_{y_{i^*}w}.
+\end{align*}
+Here \(J\) is extended linearly in \(w\). Eliminate the partner to get
+\begin{align}
+ D J_{y_i w}&= h J_{\partial_{z_i}w}+r\varepsilon_i J_{\partial_{y_{i^*}}w},\nonumber\\
+ D J_{z_i w}&= h J_{\partial_{y_i}w}-s\varepsilon_i J_{\partial_{z_{i^*}}w}.\label{wick}
+\end{align}
+This recursion strictly lowers the ordinary degree. At the constant monomial the same rules give
+\[
+ D\partial_t J_1=(-24D+12h)J_1,\qquad
+ D\partial_s J_1=(6D-3)r J_1,\qquad
+ D\partial_r J_1=(6D-3)s J_1.
+\]
+Thus \(D^3 J_1=\exp(-24t+6u)\) by the product rule and the constant coefficient 1. For each of the 4,214 terms the recursion \eqref{wick} uses at most six factors of \(D\) in the denominator of a surviving term. Clearing them and collecting terms gives
+\begin{equation}\label{numerator}
+ \mathcal J=\mathcal N(t,u)\,C,\qquad C=\frac{\exp(-24t+6u)}{D^9}.
+\end{equation}
+The polynomial \(\mathcal N(t,u)=\sum n_{ab}t^a u^b\) has 145 nonzero terms, of degrees 19 in \(t\) and 9 in \(u\). Its full coefficient list in \code{PlusFour/Numerator.lean} is checked by the recursion. The algorithm on these two pages also generates it from scratch.
+
+\newpage
+\secname{05 \quad INTEGER EVALUATION}{A triangular recurrence}
+Define \(G_{i,k}=i!(k!)^2[t^i s^k r^k] C\) with negative indices assigned zero. The two equations
+\[
+ D\partial_t C=(-24D+36h)C,\qquad D\partial_s C=(6D-9)r C
+\]
+give the following recurrence. Initialize \(G_{0,0}=1\), then compute in increasing order of the sum of the indices.
+\begin{align*}
+ G_{0,k+1}={}&-(k+3)(k+1)G_{0,k}+6k^2(k+1)G_{0,k-1},\\
+ G_{i+1,k}={}&(4i+12)G_{i,k}+(24i-4i(i-1))G_{i-1,k}\\
+ &-96i(i-1)G_{i-2,k}-k^2(G_{i+1,k-1}+24G_{i,k-1}).
+\end{align*}
+For the first line take the coefficient of \(s^kr^{k+1}\) at \(t=0\) in the equation for \(\partial_s\), and for the second take \(t^is^kr^k\) in the equation for \(\partial_t\). Multiplying by the corresponding factorials yields the displayed factors. In particular, all entries are integers.
+
+\begin{prop}\label{triangle}
+Write \(\fall{v}{j}=v(v-1)\cdots(v-j+1)\) with \(\fall{v}{0}=1\). Then
+\begin{equation}\label{answer}
+ B_n=\sum_{\substack{a,b\\a\le n}} n_{ab}\fall{n}{a}
+ \sum_{k=b}^{n-a}\binom{n-a}{k}(\fall{k}{b})^2 G_{n-a-k,k-b}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Use \eqref{numerator} in \eqref{diag}. The monomial \(t^a(sr)^b\) has multiplier \(n!k!/((n-a-k)!((k-b)!)^2)\) on the indicated entry of \(G\). This is exactly the product of the three combinatorial factors in \eqref{answer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{five}]
+Evaluating \eqref{answer} through \(i+k\le93\) needs 4,465 table entries. The integer values of \(B_n\) are given in \code{PlusFour/Exact.lean}. Reducing them gives the third column on page 1. Theorem~\ref{bridge} and \(p\nmid96\) give the last two columns. For example \(B_{51}\equiv7\cdot47\pmod{47^2}\). Since \(96\equiv2\pmod{47}\) and \(\binom{51}2\) is odd, we obtain \(2\,\AT(51)/47\equiv-7\equiv40\pmod{47}\). Thus \(\AT(51)\equiv940\pmod{2209}\).
+\end{proof}
+\sub{Small checks}
+For \(n=5\), the four disjoint permutations leave exactly one unused permutation \(\rho\). The determinant is \(\det(J_5-P_\rho)=4\,\sg\rho\). Naming the four off-diagonal symbols gives \(B_5=4\cdot4!\,U_5=-2304\), using \(\AT(5)=-24\). At \(p=5\), the computed \(B_9=-23781703680\equiv20\pmod{25}\) gives \(\AT(9)\equiv20\pmod{25}\), in agreement with \(2086844497920\) \cite[Table 2.2]{berndsen}.
+
+\newpage
+\secname{06 \quad A FASTER TEST}{One Euler series}
+The following refinement is separate from the kernel proof of Theorem~\ref{five}. Let \(P_j=[t^j]P(t)\) where \(P(t)=e^{24t}\sum_{n\ge0}B_n t^n/n!\). Put \(q=1-6t\), \(G=q h^2\), \(X=-t/G\) and \(F(z)=\sum_{\ell\ge0}\ell!\,z^\ell\), a formal series. Then
+\begin{equation}\label{euler}
+ P(t)=\frac{1+2t}{t^3 h^6 q}\big(2 h^4 A_0(t) F(X)-V_0(t)\big).
+\end{equation}
+Here the two polynomials, specified by their coefficient vectors in ascending order, are
+\begin{align*}
+ A_0:\ & (1,-5,-16,192,-1216,4880,-13120,23296,3072,\\[-2pt]
+ &\hspace{12pt}-92160,221184),\\
+ V_0:\ & (2,-28,106,371,-6304,41564,-185152,600848,-1393280,\\[-2pt]
+ &\hspace{12pt}1896256,317440,-7782400,16908288,-17104896,7077888).
+\end{align*}
+\begin{proof}
+For the linear map \(\mathcal L_t(u^k)=k!\,t^k\), the binomial series gives \(\mathcal L_t(e^{6u}R)=q^{-1}\mathcal L_{t/q}(R)\) on every monomial \(R\), hence on formal series by continuity. Thus \(qP=\mathcal L_{t/q}(\mathcal N/D^9)\) by \eqref{diag} and \eqref{numerator}. Write \(\mathcal N/D^9=\sum_{j=0}^9 M_j(t)D^{-j}\), so
+\[
+ M_{9-i}=\sum_{a,b\ge0,\,b\ge i}n_{ab}\binom bi t^a(-h^2)^{b-i}.
+\]
+For \(0\le j\le8\),
+\[
+ \mathcal L_{t/q}(D^{-j-1})
+ =\frac{h^{-2j-2}}{j!}\sum_{\ell\ge0}(\ell+j)!\,X^\ell
+ =\frac{(-q/t)^j}{h^2 j!}
+ \Big(F(X)-\sum_{i<j}i!\,X^i\Big).
+\]
+Substituting and collecting the constant and the coefficient of \(F(X)\) gives \eqref{euler}. The two finite polynomial identities after multiplication of \(qP\) by \(8!\,t^8 h^{18}\) are checked in \code{experiments/check.py}. This also shows \(P_j\in\Z\), since \(G,h,q\) have constant coefficient 1 and the numerator vanishes through degree two.
+\end{proof}
+\noindent
+For computation put \(Y(t)=F(X)\). Using \(F(z)=1+zF(z)+z^2F'(z)\) gives
+\[
+ t^2 G Y' +(G+t)(G-tG')Y=G(G-tG').
+\]
+The multiplier of \(Y\) has constant coefficient 1. Its coefficients and those of \(G\) have bounded support, so computing \(P_0,\ldots,P_{p+4}\) uses \(O(p)\) field operations. No factorial denominators are inverted.
+
+\newpage
+\secname{07 \quad THE FIRST DIGIT}{What a vanishing test means}
+\begin{prop}\label{sum}
+For every prime \(p\ge5\),
+\[
+ \frac{\AT(p+4)}{p}\equiv
+ \frac{(-1)^{(p+3)/2}}{4}
+ \left(\sum_{\ell=0}^{p-1}\frac{\ell!}{24^\ell}\,P_{\ell+5}-82944\right)
+ \pmod p .
+\]
+\end{prop}
+\begin{proof}
+We have \(P_j=24^j/j!\) through \(j=4\), since \(B_0=1\), there are no triples at orders 1 to 3 and the only possible matrix at order 4 is \(J_4\), of determinant zero. For \(n=p+4\), expand
+\[
+ B_n=\sum_{j=0}^{n}\fall n j(-24)^{n-j}P_j.
+\]
+The first five terms sum to \((-24)^n\binom{n-1}{4}\) by the alternating binomial identity. After division by \(p\) their contribution modulo \(p\) is \((-24)^5/4\) by Fermat's theorem. In the remaining terms set \(j=\ell+5\). Then
+\[
+ \frac{\fall n{\ell+5}}{p}(-24)^{p-1-\ell}
+ \equiv 24\,(-1)^\ell\ell!\,(-24)^{-\ell}
+ =24\,\frac{\ell!}{24^\ell}\pmod p .
+\]
+Now \(24^4/4=82944\). Apply Theorem~\ref{bridge}.
+\end{proof}
+\noindent
+This test has the same factorial-sum structure as Berndsen's formula for \(p+2\) \cite[Theorem 2.25]{berndsen} and Juenemann's criterion for even orders with odd offsets \cite[Theorem 1.1]{criterion}. The shifted coefficients \(P_{\ell+5}\) come from the fixed identity in the four-slot calculation.
+
+\sub{Extent of the computation}
+For the 82,023 primes \(5\le p<2^{20}\), the field calculation gives a nonzero digit 82,020 times. The three zeros occur at \(p=7,\,317,\,795103\). Recomputing \(B_{p+4}\) directly from \eqref{euler} modulo \(p^3\) gives \(B_{p+4}/p^2\bmod p\) equal to \(1,\,59,\,712996\), respectively. These are digits of the auxiliary count.
+
+Of the positive tests, 57,500 have \(n>16\) outside the prime orders, the \(q+2\) orders certified in \cite[Theorem 2.25]{berndsen} and the \(2q+1\) family in \cite{two}, where \(q\) is prime. This is a comparison with a specified list. It cannot establish priority for every individual order. The inputs, raw digits and cross-checks are in \code{experiments/} and \code{evidence/}.
+\sub{Limitations}
+A zero digit is a divisibility statement. It does not force the integer itself to vanish. At \(n=11\), for instance, the value \(9904985329671708711321600\) \cite[Table 1]{data} is a nonzero multiple of \(49\). Determining a further digit would need information lost in the reduction modulo \(p^2\). Nothing here proves infinitely many nonzero digits. The five cases are independent of the large numerical screen.
+
+\newpage
+\secname{08 \quad BROADER SCOPE}{A series for every fixed even offset}
+The fixed-identity construction has a general consequence. The argument parallels the odd-offset criterion for even orders \cite[Theorem 1.1, Proposition 8.1]{criterion}. Let \(m\ge4\) be even and \(c=m!\). Define
+\[
+ P^{(m)}(t)=\sum_{j\ge0}P^{(m)}_j t^j
+   =e^{ct}\sum_{N\ge0} B_{m-1,N}(1)\,\frac{t^N}{N!}.
+\]
+\begin{prop}\label{general}
+The series \(P^{(m)}\) has integer coefficients and satisfies a nontrivial linear differential equation with polynomial coefficients. For every prime \(p>m\), with \(n=p+m\),
+\[
+ \frac{\AT(n)}p\equiv\frac{(-1)^{\binom n2}}m
+ \left(\sum_{\ell=0}^{p-1}\frac{\ell!}{c^\ell}\,P^{(m)}_{\ell+m+1}
+       -\frac{c^m}{m}\right)\pmod p .
+\]
+\end{prop}
+\begin{proof}
+In Proposition~\ref{pair}, replace \(I\) by \(\{0,\ldots,m-1\}\) and 4 by \(m\) in the row polynomial, denoted now by \(S_m\). The proof applies verbatim since no cancellation uses the cardinality four. Its constant term is \(-c\), so \(P^{(m)}=\langle\exp(t(S_m+c))\rangle\).
+
+All terms commute, since each has the same parity on the two sides. In expanding the exponential as a product, terms containing odd variables can occur at most once. For each other monomial choose one of its left variables and assign its multiplicity \(d\) to that variable. The denominator \(d!\) occurs for each such multiplicity. For a variable with exponent \(e\), the product of assigned factorials divides \(e!\) by the multinomial formula. This uses each contraction factorial just once. Every term without odd variables has a nonempty left partition because the constant has been removed. This proves integrality.
+
+After the finite exterior contraction the series is a polynomial times the exponential of a polynomial. Take its coefficientwise product with
+\((1-t)^{-1}\prod_D F(y_D z_D)\), over the even blocks. This enforces equality of exponents with the correct factorials. Then multiply by \(\prod_D ((1-y_D)(1-z_D))^{-1}\). The complete diagonal gives \(P^{(m)}\), because no variable occurs more than once in a row. The differential-equation assertion follows by the closure theorems of Lipshitz \cite{lip}.
+
+Finally, \(B_{m-1,N}(1)=0\) for \(1\le N\le m\) by the same empty-set and all-ones arguments as for \(m=4\). In the falling factorial expansion the first \(m+1\) terms sum to \((-c)^n\binom{n-1}{m}\). Divide by \(p\) and reduce as in Proposition~\ref{sum}. This gives \(-c^{m+1}/m\) from those terms and \(c\) times the displayed sum from the others. Theorem~\ref{bridge} finishes the proof.
+\end{proof}
+\noindent
+Existence of a differential equation alone gives no practical bound on its order. Explicit elimination at \(m=4\) is what makes the calculation feasible.
+\newpage
+\secname{09 \quad VERIFICATION}{How to check the claims}
+\sub{Scope and prior work}
+The starting point is Juenemann's reduction \cite[Sections 2--4 and 7]{orders}, including the partition inversion and the matching argument for signed blocks. His symmetric pairing gives a useful quotient by \(N!\) for even \(k\). At odd \(k\), retaining the fixed label changes which blocks can cancel. Conjugation handles the derivative without parity. This yields the odd-order criterion, its explicit four-slot evaluation and the residues on page 1. The \(2p+1\) theorem in \cite{two} uses a different symmetry calculation. Its list of remaining cases is the source of the five targets.
+
+\sub{Lean verification}
+The directory \code{proofs/lean/} contains libraries from \href{https://github.com/totallyunknown/latin-squares-lean/tree/alon-tarsi-26-v1}{N.~Juenemann, tag alon-tarsi-26-v1}. The proof of Proposition~\ref{pair} adapts his sign argument. The supplied \code{Blind.lean} imports only Mathlib. It defines the question using bijections. The file \code{PlusFour/Review.lean} proves the normalization, \code{Blind.FiveOrders} and \code{Blind.FiveResidues}. The universal proposition \code{Blind.FullConjecture} is stated only.
+
+The formal proof uses rational power series and the differential equations for \(C\) directly. Generated integer tables serve as witnesses for kernel-checked equalities. The refinements on pages 7--9 and the prime screen are outside the Lean proof. With Lean and Mathlib v4.34.0, from a clean copy of \code{proofs/lean/}, run
+\begin{verbatim}
+lake exe cache get
+LEAN_NUM_THREADS=3 lake build PlusFour
+lake env lean Check.lean
+lake env leanchecker -v --fresh PlusFour
+\end{verbatim}
+\noindent
+The reported axioms for the results are \code{propext}, \code{Classical.choice}, \code{Quot.sound}. No externally computed residue is assumed. From the parent directory, \code{python3 -B experiments/check.py} checks three exact evaluations through order 100 and direct enumeration through order~6.
+
+\sub{References}
+\vspace{-7pt}
+\begingroup
+\renewcommand{\section}[2]{}%
+\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{zappa} P. Zappa. \href{https://doi.org/10.1006/aama.1996.0522}{The Cayley determinant of the determinant tensor and the Alon--Tarsi conjecture}. Adv. Appl. Math. 19 (1997), 31--44.
+\bibitem{drisko} A. Drisko. \href{https://doi.org/10.37236/1366}{Proof of the Alon--Tarsi conjecture for \(n=2^rp\)}. Electron. J. Combin. 5 (1998), R28. Used for the definition and Conjecture 2 only.
+\bibitem{janssen} J. C. M. Janssen. \href{https://doi.org/10.1016/0097-3165(95)90115-9}{On even and odd Latin squares}. J. Combin. Theory Ser. A 69 (1995), 173--181.
+\bibitem{berndsen} J. Berndsen. \href{https://pure.tue.nl/ws/portalfiles/portal/47046131/739259-1.pdf}{Three problems in algebraic combinatorics}. TU Eindhoven, 2012.
+\bibitem{orders} N. Juenemann. \href{https://hexagonmath.org/pdf/2611.01286v1}{The Alon--Tarsi conjecture at orders 26, 94 and 118}. Hexagon 2611.01286v1.
+\bibitem{criterion} N. Juenemann. \href{https://hexagonmath.org/pdf/2612.00602v2}{A modular criterion for the Alon--Tarsi conjecture at orders \(p+m\)}. Hexagon 2612.00602v2.
+\bibitem{two} N. Juenemann. \href{https://hexagonmath.org/pdf/2612.00953v1}{The extended Alon--Tarsi conjecture at orders \(2p+1\)}. Hexagon 2612.00953v1.
+\bibitem{data} N. Juenemann. \href{https://hexagonmath.org/pdf/2611.01511v1}{The Alon--Tarsi constants of orders 11 to 16}. Hexagon 2611.01511v1.
+\bibitem{lip} L. Lipshitz. \href{https://doi.org/10.1016/0021-8693(89)90222-6}{D-finite power series}. J. Algebra 122 (1989), 353--373.
+\end{thebibliography}
+\endgroup
+\end{document}

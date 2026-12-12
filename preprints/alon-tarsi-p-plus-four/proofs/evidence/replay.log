@@ -1,0 +1,3 @@
+replaying PlusFour with --fresh
+lake env leanchecker -v --fresh PlusFour  1167.71s user 24.04s system 98% cpu 20:13.63 total
+Exit code 0

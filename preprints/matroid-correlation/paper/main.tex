@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.23in,right=1.23in,top=1.05in,bottom=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ocean}{HTML}{075F68}
+\definecolor{ink}{HTML}{172C40}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+ pdfauthor={Jon McBee},pdftitle={Exchange inequalities and the correlation constants of fields}}
+\makeatletter
+\def\ps@research{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\color{ocean}\bfseries MATROID CORRELATION\hfil\mdseries\color{ink}JON MCBEE}\vskip 3pt\color{ocean}\hrule}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hbox to\textwidth{\footnotesize\color{ocean}Unrefereed preprint\hfil 12 December 2026\quad $\cdot$\quad \thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[2]{{\large\bfseries\color{ink}#1\quad #2}\par\vspace{1mm}}
+\newcommand{\labelt}[1]{\textbf{\color{ocean}#1}\enspace}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Sx}{\mathcal S}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\mt}{\mathrm{Mat}}
+\newcommand{\rref}[2]{\textbf{[#1]}\enspace #2}
+\newcommand{\br}{\par\vspace{3pt}}
+\begin{document}
+\fontsize{10.95}{14.65}\selectfont
+\color{ink}
+\thispagestyle{plain}
+{\fontsize{23}{27}\selectfont\bfseries Exchange inequalities and the\\correlation constants of fields\par}
+\vspace{5pt}
+{\large\bfseries Jon McBee}\quad Independent Researcher, Coracle\hfill
+\href{https://orcid.org/0009-0000-7524-4470}{\small 0009-0000-7524-4470}\par
+{\small\color{ocean} UNREFEREED PREPRINT\quad $\cdot$\quad 12 DECEMBER 2026}
+\br
+\labelt{Abstract.} We bound the odds ratio for two elements of a random weighted
+matroid basis by $(3+2\sqrt2)/4$. Signed transfers between basis cliques give a
+stronger bound over finite fields. Comparing it with explicit families shows
+that the binary field uniquely minimizes the correlation constant up to isomorphism.
+
+Choose a basis of a finite matroid with probability proportional to the product of
+its positive element weights. Fix distinct elements $e,f$, each present in some
+bases and absent in others. Let $N_{ab}$ be the total basis weight for which their
+membership indicators are $a,b$, in that order. Define
+\[
+ R_{ef}=\frac{N_{11}N_{00}}{N_{10}N_{01}}.
+\]
+Both factors in the denominator are positive. Starting with a basis containing
+$e$, exchange out $f$ if necessary using a basis omitting $f$. Interchange the marks
+for the other factor. Multiplying the weight of either mark by any positive number
+leaves the ratio unchanged.
+
+Huh, Schr\"oter and Wang [1] take the supremum over pairs and weights, then over
+all matroids, or only those representable over a field $K$. Write these constants
+as $\alpha_{\mt}$ and $\alpha_K$. Their Theorem 5 gives $R_{ef}\le 2(1-1/d)$
+in rank $d$. The rank-independent estimate below can be combined with that bound by taking the smaller value. After Theorem 7 they ask whether $\alpha_K$ depends on $K$.
+Here the answer is yes.
+
+\br
+\labelt{Theorem 1.} For finite matroids with arbitrary positive real weights,
+\[
+ \boxed{\displaystyle \frac43\ \le\ \alpha_{\mt}\ \le\
+ \frac{3+2\sqrt{2}}4 = 1.45710678\ldots}
+\]
+For a finite field $K$ of order $q$,
+\[
+ \boxed{\displaystyle \frac{4q}{3q+1}\le\alpha_K\le
+ \left[1-(1-1/q)(3-2\sqrt{2})\right]^{-2}.}
+\]
+In particular $\alpha_K<4/3$ for $q\le4$, whereas $\alpha_K\ge4/3$ for
+\emph{every} infinite field. The latter lower bound follows from the construction
+of Divoux and Wang [2]. We include a proof over arbitrary infinite fields.
+
+\br
+\labelt{Scope.} The exact supremum and the conjecture $\alpha_{\F_2}=8/7$
+from [1] remain open. Section 5 gives strict $R_{ef}<4/3$ for a class
+containing the distinguished pairs in the free constructions of [2].
+
+\vfill
+{\small\labelt{AI disclosure.} OpenAI Codex was used extensively for mathematical
+discovery, proof development, Lean formalization, checking and manuscript preparation.}
+\newpage
+\head{1}{Two families of cliques}
+Give every element weight one for now. Suppose the rank is $m+1$. Working on the
+remaining ground set $E$, strip the marks from the bases and define
+\[
+\begin{array}{lll}
+ \I=\{I:I+e+f\text{ is a basis}\}, &|\I|=i,& |I|=m-1,\\
+ \Sx=\{S:S\text{ is a basis}\}, &|\Sx|=s,& |S|=m+1,\\
+ Q=\{B:B+f\text{ is a basis}\}, &|Q|=b,& |B|=m,\\
+ P=\{B:B+e\text{ is a basis}\}, &|P|=p,& |B|=m.
+\end{array}
+\]
+Here $+$ and $-$ denote insertion and removal. We may assume $i,s>0$.
+Set $L=Q\setminus P$, $D=P\setminus Q$, $O=P\cap Q$, with sizes $u,v,w$.
+Thus $b=u+w$, $p=v+w$ and $R_{ef}=is/(bp)$.
+
+For each $I\in\I$ form the lower clique $Q_I=\{B\in Q:I\subset B\}$.
+For $S\in\Sx$ form the upper clique $Q_S=\{B\in Q:B\subset S\}$.
+They are nonempty by exchanging $e$ out of $I+e+f$ towards $S$, or
+$f$ into $S$ from $I+e+f$. Join two members of $Q$ if they share a
+clique of either kind.
+
+\br
+\labelt{Lemma 2.} Each connected component of this graph contains the same
+number of lower cliques, and the same number of upper cliques. Count cliques
+with their indices, including singleton cliques.
+
+\emph{Proof.} The family $Q$ is the set of bases of $(M/f)\setminus e$. Its ordinary basis graph is connected by basis exchange. Suppose $X$ and $X'=X-x+y$ are ordinary
+neighbors in distinct components. We show that the transposition $(x\,y)$
+carries the whole component of $X$ onto that of $X'$.
+
+If $X\in Q_I$, then $x\in I$, since otherwise $X'\in Q_I$. Exchange $x$
+out of $I+e+f$ towards $X'+f$. The only alternative to inserting $y$ gives
+$X-x\in\I$, which would connect the two components. Hence
+$I'=I-x+y\in\I$. Also $I+y\notin Q$, as this would lie in both cliques.
+Every $Z=I+z\in Q_I$ therefore lacks $y$. Exchange $e$ out of $I'+e+f$
+towards $Z+f$. Inserting $x$ is excluded by $I+y\notin Q$. Thus
+$Z-x+y=I'+z\in Q_{I'}$.
+
+For $X\in Q_S$ use the dual argument. Explicitly $y\notin S$ and $X+y$
+cannot be in $\Sx$. Exchange $y$ into $S$ from $X'+f$. The only possible
+removal is $x$, so $S'=S-x+y\in\Sx$. Then $S-x\notin Q$, since it
+would lie in both cliques. Every $Z=S-z\in Q_S$ contains $x$. Exchanging
+$f$ into $S'$ from $Z+f$ must remove $z$, giving $Z-x+y\in Q_{S'}$.
+
+At each step the transported neighbors still belong to different components.
+Induct along paths and reverse the transposition for the inverse. Ordinary
+connectivity now proves the lemma.\hfill$\square$
+
+\newpage
+\head{2}{Balancing and the exchange identity}
+Put $t=\sqrt{is}$, $\sigma=\sqrt{t/i}$ and $\tau=\sqrt{t/s}$, so
+$\sigma\tau=1$. Write $h_I,h_S$ for the averages of $h:Q\to\R$ on the
+cliques. At incidences define the signed numbers
+\[
+ \alpha_{BI}=\sigma/|Q_I|+h_I-h_B,\qquad
+ \beta_{BS}=\tau/|Q_S|+h_B-h_S.
+\]
+Each lower clique has total $\sigma$, each upper clique total $\tau$.
+Choose $h$ so that
+\begin{equation}
+ W_B=\sigma\sum_{I\subset B}\alpha_{BI}
+     =\tau\sum_{S\supset B}\beta_{BS}.
+\end{equation}
+Indeed the operator on $h$ is the sum of the projections subtracting the clique
+means on their cliques, extended by zero off each clique, with positive
+coefficients $\sigma,\tau$. The kernel consists of functions constant on each
+component. The right side has sum zero on each component by Lemma 2 and
+$i\sigma^2=s\tau^2=t$. Symmetry gives solvability. In particular
+$\sum_{B\in Q}W_B=t$.
+
+Expand $\sum W_B^2$ using the product of the two expressions in (1).
+Each term corresponds to $I\subset B\subset S$. Write $A$ for the other
+intermediate set. In the rank-two contraction $M/I$, the marks are independent,
+as are the two elements of $S-I$. If $A\notin Q$, its completion element is
+parallel to $f$, so $A\in D$.
+
+\br
+\labelt{Missing intermediates.} Fix $A\in D$. The set $A$ is independent in
+$M$, spans $f$ and does not span $e$. Remove $f$ from the unique circuit in $A+f$
+to obtain $C$. Set $Y=E\setminus\cl_M(A)$. The triples with other
+intermediate $A$ form the full rectangle
+\[
+ I=A-y,\quad S=A+x,\quad B=A-y+x,\qquad y\in C,\quad x\in Y .
+\]
+For $y\in C$, $I+f$ is independent with the same closure as $A$, so $I\in\I$
+and exactly the insertions in $Y$ give $Q_I$. For $x\in Y$, the fundamental
+circuit of $f$ in $S+f$ is $C+f$, giving all of $Q_S$. Conversely, the two
+independence conditions force $x\in Y$ and $y\in C$.
+
+Let $H_{yx}=h_{A-y+x}$ and let $P_r,P_c$ subtract row and column means.
+These are commuting orthogonal projections for the Frobenius inner product.
+The contribution is
+\begin{align*}
+ \left\langle \frac{\sigma}{|Y|}\mathbf 1-P_rH,\,
+               \frac{\tau}{|C|}\mathbf 1+P_cH\right\rangle
+  &=1-\|P_rP_cH\|^2\le1 .
+\end{align*}
+Here $C$ is nonempty because $f$ is a nonloop, and $Y$ is nonempty because an unmarked basis exists. Thus these rectangles contribute at most $v$.
+\newpage
+\head{3}{What each exchange costs}
+\labelt{Two intermediates.} If $A=B'\in Q$, the expansion contains both $B$
+and $B'$. Call this unordered pair a swap. Its lower and upper indices are
+uniquely $I=B\cap B'$ and $S=B\cup B'$. Abbreviate the transfers at $B$ by
+$\alpha,\beta$ and those at $B'$ by $\alpha',\beta'$. They satisfy
+$\alpha+\beta=\alpha'+\beta'$ because the potentials at the middle sets cancel.
+Consequently
+\[
+ \alpha\beta+\alpha'\beta'
+ =\alpha\alpha'+\beta\beta'-(\alpha-\beta')^2.
+\]
+In a lower clique $Q_I$, partition the completions according to their parallel
+classes in $M/I$. Swaps join exactly pairs in different classes, since the union
+must be a basis. The members of $L$ constitute the class parallel to $e$, when
+present. Dually, take complements and interchange the marks in the dual.
+This gives the same conclusions for each upper clique $Q_S$.
+
+Let $m_{Ic}$ denote the sum of $\alpha$ in class $c$ of $Q_I$ and $n_{Sc}$
+the sum of $\beta$ in class $c$ of $Q_S$. The sum of $\alpha\alpha'$ over swaps
+in $Q_I$ is $(\sigma^2-\sum_c m_{Ic}^2)/2$. The dual formula holds upstairs.
+Adding the rectangle contributions gives the exact identity
+\begin{equation}
+\begin{split}
+ t+v={}&\sum_{B\in Q} W_B^2+\frac12\sum_{I,c}m_{Ic}^2
+                   +\frac12\sum_{S,c}n_{Sc}^2 \\
+       &+\sum_{\text{swaps}}(\alpha-\beta')^2
+           +\sum_{A\in D}\|P_rP_cH_A\|^2 .
+\end{split}
+\end{equation}
+No sign condition on the transfers is needed.
+
+\labelt{Class budget.} Suppose each clique has at most $k\ge1$ classes in $O$.
+For a representation over $\F_q$ take $k=q-1$, since the rank-two line
+has at most $q+1$ points and the two mark directions are excluded.
+For arbitrary matroids take a finite upper bound or let $k=\infty$ with
+$1/k=0$. Set $\ell=\sum_L W_B$ and $j=\sum_O W_B=t-\ell$.
+The $L$-class totals below sum to $\ell/\sigma$ and those above to $\ell/\tau$.
+Apply Cauchy--Schwarz to each list, and then to the $O$ classes, to get
+\begin{equation}
+ \sum_{Q}W_B^2+\frac{\ell^2}{t}+\frac{j^2}{kt}\ \le\ t+v.
+\end{equation}
+In particular, minimizing again over the two parts of $Q$ gives the symmetric
+constraint
+\begin{equation}
+ \boxed{\displaystyle \frac{u}{t+u}+\frac{v}{t+v}
+       +\frac{w}{t+w/k}\ \ge\ 1.}
+\end{equation}
+Indeed (3) bounds $\ell^2(1/u+1/t)+j^2(1/w+1/(kt))$. Apply weighted
+Cauchy--Schwarz to $t=\ell+j$ and divide by $t(t+v)$. Omit terms for empty parts.
+
+\newpage
+\head{4}{The scalar bound and the field parameter}
+Write $r=\sqrt b$, $y=\sqrt p$, $g=\sqrt{b+p}$, $\delta=r+y-g$.
+Use two constants $a,c$ with $a-c=g-y$.
+Multiply (3) by $b$ and bound each square by a supporting line. Specifically,
+\begin{align*}
+ b\sum_Q W_B^2
+   &\ge 2ry\ell+2rgj-pu-(b+p)w,\\
+ b\left(\frac{\ell^2}{t}+\frac{j^2}{kt}\right)
+   &\ge 2r(a\ell+cj)-(a^2+kc^2)t .
+\end{align*}
+For $k=\infty$ put $c=0$ and replace $kc^2$ by zero. The coefficients of
+$\ell$ and $j$ add to the same value. Since $v=p-w$ and $u=b-w$,
+\[
+ 2bp\ge (2rg-r^2-a^2-kc^2+2rc)t.
+\]
+Put $\lambda=k/(k+1)$, interpreted as $1$ at infinity. Choosing
+$c=\delta/(k+1)$ and $a=r-\lambda\delta$ turns the last inequality into
+\begin{equation}
+ 2bp\ \ge\ (2ry-\lambda\delta^2)t.
+\end{equation}
+As $r+y\le\sqrt2\,g$,
+\[
+ \frac{\delta^2}{2ry}
+ =\frac{r+y-g}{r+y+g}\le
+ \frac{\sqrt2-1}{\sqrt2+1}=3-2\sqrt2.
+\]
+Divide (5) by $2ry$ and square to obtain
+\[
+ \frac{is}{bp}\le [1-\lambda(3-2\sqrt2)]^{-2}.
+\]
+The case $\lambda=1$ gives $(3+2\sqrt2)/4$. For $\lambda=1-1/q$ the
+right side increases in $q$ and is below $4/3$ at $q=4$.
+
+\br
+\labelt{Weights.} Normalize the two mark weights to one. Approximate the
+other weights by positive rationals with a common denominator. Scaling them
+to integers multiplies $i,s,b,p$ by respective powers $m-1,m+1,m,m$ of that
+denominator, preserving the ratio. Replace each unmarked element by that
+many parallel copies. Bases over each original basis are counted by the
+product of its multiplicities. A representation simply repeats columns.
+This proves the upper bounds for positive rational weights, and continuity
+proves them for all positive real weights.
+
+The same argument preserves (4) with $u,v,w$ interpreted as total weights of
+the stripped sets. Parallel copies introduce no extra directions in a lower
+clique. In an upper clique, a basis $S$ contains at most one copy of each
+element, and its deletion choices are unchanged.
+
+\newpage
+\head{5}{The free construction and the lower endpoint}
+\labelt{Comparable pairs.} Suppose $Q\subseteq P$, so $u=0$ and $w=b$.
+Use a finite $k$ in (4). Then
+\[
+  t^2\le b(p-b)+(1-1/k)bt < b(p-b)+bt .
+\]
+The strict inequality uses $t>0$. Thus
+$bp>t^2-bt+b^2=3t^2/4+(b-t/2)^2$. If $t=0$ the odds vanish.
+This proves strict $R_{ef}<4/3$ for either orientation of comparable families,
+including all positive weights.
+
+For a rank-$m$ seed $N$, freely extend by $e$, then freely coextend by $f$.
+Bases containing $f$ are obtained from bases of the free extension. Bases
+omitting $f$ are its spanning $(m+1)$-sets, by duality. Therefore $Q$ is
+the seed basis family and $P$ consists of the $m$-sets of rank at least
+$m-1$. The families $\I,\Sx$ are the independent $(m-1)$-sets and
+spanning $(m+1)$-sets of $N$. Set
+$F=is/b^2-(p/b-1)$ and $x=\sqrt{is}/b$. We have proved $F\le x$ for
+\emph{every} seed, strictly if $is>0$. In particular the strict
+inequality $F>x$ fails even for connected seeds.
+
+\br
+\labelt{Divoux and Wang's lower bound [2].} Take two copies of $U_{d,2d}$.
+Put $H=\binom{2d}{d}$, $J=\binom{2d}{d-1}=\binom{2d}{d+1}$. Distributing
+the subset sizes over the blocks gives
+\[
+ (s,p,b,i)=(2HJ,H^2+2J^2,H^2,2HJ),\qquad
+ R_{ef}=\frac{4d^2}{3d^2+2d+1}\ \longrightarrow\ \frac43 .
+\]
+In $P$ the possible sizes are $(d,d)$, $(d-1,d+1)$ and $(d+1,d-1)$.
+In the two adjacent layers only one size differs from $d$.
+
+For completeness let $K$ be any infinite field. In each copy of $K^d$ take
+$2d$ distinct Vandermonde columns, and reserve a further point $v$ of the
+same curve. Use the direct sum of the two blocks and add $e=(v,v)$ and the
+zero column $f$. On a set of $2d+1$ columns at least one block has $d$ or more entries. The new $e$ completes the other block when it has
+$d-1$ columns. A larger deficiency cannot be
+filled. Append a generic row. For any $2d+1$ columns, full rank now means
+that their old rank was $2d$. On each such set of old rank $2d$, choose the new row outside the old row space. Each forbidden condition defines a proper
+subspace in the space of all rows, and a finite union of proper subspaces
+cannot cover it. This gives precisely the four families just counted over $K$.
+
+This gives the asserted lower bound over infinite fields and hence for
+$\alpha_{\mt}$.
+
+\newpage
+\head{6}{A lower bound over a fixed finite field}
+Let $|K|=q$ and $d\ge1$. Put $u=(1,0,\ldots,0)\in K^d$. In
+$K^d\oplus K^d\oplus K$ take two blocks with one labelled copy each of
+\[
+ (x,0,z)\quad\text{and}\quad (0,x,z),\qquad (x,z)\in K^d\times K.
+\]
+Adjoin $e=(u,u,0)$ and $f=(0,0,1)$. This gives a rank-$(2d+1)$ matroid
+with loops and parallel elements allowed.
+
+\labelt{One block.} In $K^d\times K$ use external marks $a=(u,0)$ and
+$f=(0,1)$. Write $B,I,U$ for the numbers of bases with just $f$, with both,
+and with neither, respectively. Counting ordered bases gives
+\[
+ B=\frac{\prod_{k=1}^{d}(q^{d+1}-q^k)}{d!},\qquad
+ I=\frac{dB}{q^{d+1}-q},\qquad U=\frac{(q^{d+1}-1)B}{d+1}.
+\]
+For $I$, single out one ordinary element in a basis containing $f$ alone.
+Any vector outside $Kf$ can occur and all have equally many completions.
+For $U$, single out a nonzero vector in a basis without marks.
+
+Call the $B$ stripped bases $Q$. The span of each member is the graph of
+a linear functional $h$ on $K^d$. Shearing the last coordinate makes $h(u)$
+uniform on $K$. Interchanging marks shows that the count with just $a$ is
+also $B$. A member of $Q$ fails to complete with $a$ exactly when $h(u)=0$.
+Thus $B/q$ of the stripped bases with just $a$ lie outside $Q$.
+
+\labelt{Two blocks.} The four counts in order $00,10,01,11$ are
+\[
+ \big(2BU,\quad 2IU+(1+1/q)B^2,\quad B^2,\quad 2IB\big).
+\]
+Contracting $f$ gives the two separate projections, with or without the
+extra column $(u,u)$. Without either mark one block must have full rank
+$d+1$ and the other must give a basis in projection. With $e$ alone, unequal
+block sizes contribute $2IU$. At equal sizes, when the first block belongs to
+$Q$, contracting it leaves a nonzero marked vector in the second block,
+giving $B^2$ choices. Otherwise the second must be in $Q$. The first must
+then complete with $a$ and has $B/q$ choices independently of the last
+coordinate added to $a$, since its span contains $f$.
+
+Putting $x_d=IU/B^2$ yields
+\[
+ x_d=\frac{d}{d+1}\frac{q^{d+1}-1}{q^{d+1}-q},\qquad
+ R_{ef}=\frac{4x_d}{2x_d+1+1/q}\longrightarrow\frac{4q}{3q+1}.
+\]
+This proves Theorem 1. For $q\ge3$ the last limit is at least $6/5$, whereas
+the binary upper bound in Theorem 1 is strictly below $6/5$. Together with
+Section 5 this gives $\alpha_{\F_2}<\alpha_K$ whenever $|K|>2$.
+\hfill$\square$
+
+\newpage
+\head{7}{Scope, verification and sources}
+\labelt{A code interpretation.} The small-field estimate also holds if there
+is a code on an alphabet of size $q$ for which restriction to every basis is a
+bijection onto all assignments on that basis. Relabel symbols separately at
+each coordinate so that one word is all zero. For $B\in O$ take the unique
+word zero on $B$ and equal to $1$ on $f$. Its value on $e$ is nonzero by
+injectivity on $B+e$. If two common sets form a swap and receive the same
+value, injectivity on $I+e+f$ makes their words identical. That word vanishes
+on $S$, contradicting the value $1$ on $f$. Thus any two distinct classes of
+common sets in a clique must use disjoint sets of nonzero symbols. This
+proves the $q-1$ bound without any linearity assumption. Repeated coordinates
+handle parallel copies.
+
+\labelt{Formal statements.} The accompanying proof package records the theorem signatures and axiom checks. The Lean proof
+works with Mathlib's \textit{Matroid} and its basis axiom. It proves the
+inequality from (2), discarding the last two nonnegative terms. In the
+unrestricted case it uses an equivalent scalar minimization. For the field
+bound it uses the supporting lines in Section 4 directly on the class sums.
+The generic-row construction and the limit over positive block ranks are
+also formalized. For Section 6 the files prove the cell decomposition and
+the lower bound using a counting inequality sufficient for the limit. The refinement (4) and its strictness argument are given
+here as ordinary mathematical deductions. The formal comparable-pair result
+records the non-strict inequality $t^2\le b(p-b)+bt$.
+
+\labelt{Context.} The method was motivated by Leake and Li's use of the
+Bochner method [3]. Their Theorem 27 treats inclusion probabilities in
+graphic independent sets. Here we balance transfers on bases of a
+deletion-contraction minor and use the two possible intermediate sets.
+The distinction matters when discussing odds ratios. Independent mathematical review and a priority check remain appropriate.
+
+\br
+{\small
+\rref{1}{J. Huh, B. Schr\"oter and B. Wang,
+\href{https://doi.org/10.4171/JEMS/1119}{\emph{Correlation bounds for fields and matroids}},
+J. Eur. Math. Soc. 24 (2022), 1335--1351, Theorems 5 and 7 and the questions
+on p. 1339.}
+
+\rref{2}{ICARM, \href{https://matroid-correlation-constants.icarm.cloud/mathematics}{\emph{Matroid correlation constants: mathematics}},
+counting identities and Family 1, A. Divoux and S. Wang, August 2026.
+See also the \href{https://matroid-correlation-constants.icarm.cloud/families}{family catalogue}.}
+
+\rref{3}{J. Leake and A. Li, \href{https://arxiv.org/abs/2611.05228}{\emph{Beyond the Bochner Method}},
+arXiv:2611.05228 (2026), Section 5.}
+
+\br
+\textit{Acknowledgment.} This research used the records and mathematical resources
+of the NSF Institute for Computer-Aided Reasoning in Mathematics (ICARM),
+NSF DMS 2425401. 
+}
+\end{document}

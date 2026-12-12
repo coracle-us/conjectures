@@ -1,0 +1,16 @@
+Local research and verification copy. No publication or endorsement is implied.
+
+The code in AlonTarsiConstants/ is from Nils Juenemann's repository
+https://github.com/totallyunknown/alon-tarsi-constants/tree/083e1c9ae009f85d022675a95b40faa7943cf66b
+Copyright (c) 2026 Nils Juenemann. Apache License 2.0, see LICENSE.
+SHA256 of the source archive as fetched at refs/heads/main
+5399aaeb21576c470b6d4e5f7fce0ac50057ce820ccdc2a7efc3edda3132d3be
+
+Eight source modules, LICENSE, lean-toolchain, lake-manifest.json,
+and the upstream README.md as UPSTREAM.md were copied unchanged.
+The package configuration is adapted to build the targets used here.
+Rect/Rows.lean adapts the substitution proof in Transport.lean.
+Rect/Diagonal.lean adapts a coefficient expansion in Cayley.lean.
+Instructions in UPSTREAM.md pertain to the original project.
+See the accompanying README.md for verification of this package.
+Rect/MinorTest.lean adapts the adjointness argument from Cayley.lean.

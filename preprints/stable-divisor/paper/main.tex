@@ -1,0 +1,321 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.98in,left=1.03in,right=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{122C40}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={The stable divisor of signed edge colorings and its first width},pdfauthor={Jon McBee}}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\bfseries\color{ink}SIGNED EDGE COLORINGS\hfil\color{teal}THE FIRST STABLE WIDTH}\vskip5pt\color{teal}\hrule height .45pt}}%
+\def\@oddfoot{\vbox{\color{teal}\hrule height .4pt\vskip6pt\hbox to\textwidth{\sffamily\footnotesize\color{ink}Jon McBee\hfil Unrefereed preprint\hfil\bfseries\thepage}}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\setlength{\headheight}{15pt}\pagestyle{paper}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.09}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\AT}{\operatorname{AT}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\pair}[1]{\left\langle #1\right\rangle}
+\newcommand{\secname}[2]{\noindent{\color{teal}\small\bfseries #1}\par\vspace{6pt}\noindent{\color{ink}\LARGE\bfseries #2}\par\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}\noindent{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\note}[1]{\par\vspace{6pt}\noindent\begingroup\color{teal}\small #1\par\endgroup}
+\newcommand{\vp}{v_p}
+\newcommand{\ep}{e_p}
+\newcommand{\vpX}[1]{v_p\bigl(#1\bigr)}
+\newcommand{\fac}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\lo}{L_p}
+\newcommand{\up}{U_p}
+\newcommand{\res}{C_p}
+\newcommand{\gr}{G_r}
+\newcommand{\veeP}{\mathop{\rm min}}
+\newcommand{\smallbox}[1]{\par\vskip4pt{\color{teal}\noindent\hrulefill}\par\vskip2pt\noindent #1\par}
+\begin{document}
+\newcommand{\rval}[2]{R(#1,#2)}
+\newcommand{\detx}{\det(X)}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\newcommand{\de}{\partial}
+\newcommand{\den}[1]{\left\lfloor #1\right\rfloor}
+\noindent{\small\bfseries\color{teal} UNREFEREED PREPRINT \hfill 12 DECEMBER 2026}\par\vspace{10pt}
+\noindent{\color{ink}\fontsize{23pt}{28pt}\selectfont\bfseries The stable divisor of signed edge\\[3pt]colorings and its first width}\par\vspace{7pt}
+\noindent{\small \textbf{Jon McBee}\quad Independent Researcher, Coracle\hfill
+\href{https://orcid.org/0009-0000-7524-4470}{ORCID 0009-0000-7524-4470}}\par\vspace{5pt}
+\noindent
+Ercan proved that the greatest common divisor of signed edge-coloring counts stabilizes at fixed degree. We determine every prime exponent of the stable integer. For labeled bipartite multigraphs the first width attaining it is exactly \(r-1+v_2((r-1)!)\) in degree \(r\ge2\). The proof combines a permanent at a missing edge with an integral straightening argument and a matching chain of partial determinants.
+
+\note{\textbf{AI disclosure.} OpenAI Codex contributed substantially to the mathematical investigation, proofs, formalization, computational checks and preparation of this manuscript.}
+
+\sub{Arithmetic formulation}
+Let \(X\) be a generic \(m\times m\) matrix. For nonnegative integral tables \(M\) of that shape set \(M!=\prod_{i,j}M_{ij}!\) and write
+\[
+ F_r(M)=M!\,[X^M]\det(X)^r,\qquad
+ G_r(m)=\gcd_M |F_r(M)|,\qquad e_p(r,m)=v_p(G_r(m)).
+\]
+Only tables with all margins \(r\) contribute. In particular \(F_r(rI)=(r!)^m\), so the gcd is positive. Write \(f_p(i)=v_p(i!)\). For a prime \(p\) put \(t=p-1\) and define
+\[
+ U_p(r)=\sum_{i=0}^{r-1}\Big[f_p\big(i+\lfloor i/t\rfloor\big)-f_p(i)\Big],
+ \qquad W_p(i)=i+f_p(\lfloor i/t\rfloor).
+\]
+
+\begin{theorem}\label{main}
+For \(r,m\ge1\), one has \(e_p(r,m)\le U_p(r)\), with equality if \(m\ge W_p(r-1)\). Necessarily \(m\ge a+f_p(a)\) for equality, where \(a=\lfloor(r-1)/t\rfloor\). In particular \(U_2(r)=\binom r2\) and
+\[
+ \boxed{\quad G_r(m)=\prod_{p\le r}p^{U_p(r)}
+ \quad\Longleftrightarrow\quad m\ge r-1+v_2((r-1)!) .\quad}
+\]
+\end{theorem}
+\noindent All products indexed by \(p\) run over primes. The width bound is at most \(2r-3\) for \(r\ge2\). For odd primes the two individual thresholds can differ. For \(r\ge2\) the theorem specifies the exact first width for the whole integer and for its 2-part. At \(r=1\) every positive width attains the limit.
+\smallbox{The arithmetic theorem and the recurrence below have Lean 4 proofs. The graph and Specht interpretations use published or preprint results. The final small-degree calculation is separate. No conclusion on the general Alon--Tarsi nonvanishing question follows.}
+
+\newpage
+\secname{01 \quad THE OBJECT}{What the integer measures}
+An \(r\)-regular bipartite multigraph has \(m\) vertices on each side and incidence table \(M\). Give each vertex an ordering of its incident edges. Color the labeled edges with \(r\) named colors and sum, over proper colorings, the product of the signs of the color lists at all vertices. Changing an ordering changes at most the overall sign.
+
+Each color gives a perfect matching. The determinant expansion records the product of their matching signs. For a fixed matching decomposition with ordered colors, the edges in each cell can be assigned in \(M_{ij}!\) ways. The two sign conventions differ by a fixed sign. To see this, order the edges by vertex and port on either side. Reorder through the two orders by color and vertex. The two changes within vertices give the local color signs, the change within colors gives the matching signs, and the remaining reorders are fixed. Thus the absolute sum is \(|F_r(M)|\).
+
+\sub{Normalization and scope}
+Permuting all colors acts freely and preserves the sign since there are \(2m\) vertices. Ercan's normalized multigraph gcd is \(h_r(m)=G_r(m)/r!\). For fixed \(r\ge2\), his Theorem 13 identifies this gcd with the gcd for connected simple graphs and for all simple graphs when \(m>(r-1)^2\) [1]. Hence both simple-graph gcds in that range are exactly
+\[
+                    g_r=\prod_{p\le r} p^{U_p(r)-f_p(r)}.
+\]
+Indeed \(2r-3\le(r-1)^2\). We do not transfer the earlier multigraph onset to the simple graphs. At \(r=5\), for example, the respective first stable widths are 7 and 8 [1, Proposition 52].
+
+For the integral Specht lattice of shape \((m^r)\), the Gram entries are signed contractions of the same kind. The columns of the two tableaux are vertices, their shared labels are edges, and row numbers in the common tabloids are colors. See [1, p.\ 19] and [3, \S2]. Thus \(e_p(r,m)\) is the rectangular \(p\)-Schaper number. There is no \(r!\) normalization in this identification.
+
+\sub{What is being added}
+Ercan proves eventual constancy, determines the prime support and the common prime squares, and calculates low degrees. Juenemann [2] obtains a general lower bound by contraction. We use his factorial cost on alternating subsets of a permanent. This gives the complete stable valuation, a linear threshold with a sharp obstruction at two, and a finite recurrence. The all-ones table at \(m=r\) is a particular entry. Even exact knowledge of the gcd leaves that entry free to vanish.
+
+\newpage
+\secname{02 \quad UPPER WITNESSES}{Two chains of minors}
+Fix \(p\), abbreviate \(f=f_p\), and put
+\[
+ R(r,k)=v_p(\rise{r}{k})=f(r+k-1)-f(r-1),\qquad
+ \rise{r}{k}=\prod_{j=0}^{k-1}(r+j).
+\]
+For an integer polynomial \(P\), its divided coefficients are \(M![X^M]P\). They are the values of the monomial differential operators at zero. A common divisor survives integral differentiation and multiplication by any integral polynomial. The latter follows from the componentwise binomial coefficients in the product rule. In fact, the product of the two common divisors divides every divided coefficient of the product.
+
+\sub{A family of multiples}
+Choose nonnegative \(n_0,\ldots,n_l\) summing to \(r\), \(l\le m\), and set \(b_j=\sum_{i=0}^j n_i\). Then
+\begin{equation}\label{chain}
+ e_p(r,m)\le
+ \sum_{j=0}^{l-1}\big[f(r+j)-f(b_j+j)\big]
+       +\sum_{j=0}^{l}(m-j)f(n_j).
+\end{equation}
+Let \(D_j\) be the trailing principal determinant of size \(m-j\). For \(k=l,l-1,\ldots,1\) apply \(n_k\) times the leading \(k\)-minor of the derivative matrix. Each application replaces \(D_0^s\) by \(\rise{s}{k}D_0^{s-1}D_k\) by the classical minor identity [4, Theorem 2.1]. The previously extracted determinants use none of the differentiated variables. The scalars telescope for each offset \(j<k\), giving the first sum.
+
+In \(\prod_j D_j^{n_j}\) use the antidiagonal from each determinant. This term has coefficient \(\pm1\) since it is the unique choice minimizing the total weight with cell weights \((i+j)^2\), by strict rearrangement. The antidiagonals lie on distinct lines of constant index sum, yielding the second sum in \eqref{chain}. This proves the bound.
+
+\sub{The stable chain}
+Write \(r=at+b\), \(1\le b\le t\). We have
+\begin{equation}\label{row}
+ U_p(r)=\sum_{j=0}^{a-1}\big[f(r+j)-f(b+pj)\big].
+\end{equation}
+Indeed expand the defining difference as \(\sum_{j<\lfloor i/t\rfloor}v_p(i+1+j)\). At fixed \(j\), \(i\) runs from \((j+1)t\) to \(r-1\). The subtracted factorial cost is \(f(pj+t)=f(pj+b)\). Formula \eqref{chain} with \(n_0=b\), \(n_1=\cdots=n_a=t\) gives precisely \eqref{row}. This works for \(m\ge a\). Monotonicity in width, proved on page 4, covers smaller \(m\).
+
+\newpage
+\secname{03 \quad CONTRACTION}{The permanent at a missing edge}
+Let \(n\ge1\), and use \(X\) of size \(m\) after contracting one vertex on each side at width \(m+1\). Put \(\langle Q,P\rangle=Q(\partial)P|_{X=0}\), so that \(\langle X^B,D_0^n\rangle=F_n(B)\). In the original table let the corner be \(c\), the rest of the top row \(u\), the rest of the left column \(v\), and the remaining block \(B\). We need only balanced tables. List the column indices with multiplicities \(u_j\) as \(U_1,\ldots,U_{n-c}\), and the row indices with multiplicities \(v_i\) as \(V_1,\ldots,V_{n-c}\).
+\begin{equation}\label{route}
+ F_n(M)=(-1)^{n-c} c!\,
+ \left\langle X^B \operatorname{per}(X_{V_i,U_j}),D_0^n\right\rangle .
+\end{equation}
+To check the factorials substitute 1 at the corner, \(-y^\top\) along the top, \(z\) down the side, and \(X\) in the remaining block. The Schur complement gives \(\det(X+zy^\top)^n\). The fixed row sum recovers the corner exponent and the substitution gives the sign. Differentiate once in each listed \(z_{V_i}\). Each derivative introduces \(\sum_j y_j\partial_{V_i,j}\). Differentiating next in each \(y_{U_j}\) and setting the auxiliary variables to zero sums over all label matchings. The \(B\) derivatives finish the pairing, with just \(c!\) left. The formula includes repeated labels.
+
+It follows that \(G_n(m)\mid G_n(m+1)\). The repeated columns or rows in the permanent contribute the corresponding product of factorials as well. In particular a row or column of multiplicities \(u\) gives the additional factor \(u!=\prod_i u_i!\) on that entry. This is the contraction used in [1,2].
+
+\sub{The second chain}
+For \(a\ge2\) and \(m\ge a-1\) take
+\[
+ n_0=p+b,\qquad n_1=\cdots=n_{a-2}=t,\qquad n_{a-1}=t-1.
+\]
+Compared with \eqref{row}, the first sum in \eqref{chain} omits the last numerator \(f(r+a-1)=a+f(a)\) and the first denominator \(f(b)=0\). All the other denominator arguments are \(b+p(j+1)\), \(0\le j\le a-2\). The second sum costs only \(m\) since \(f(p+b)=1\). Consequently
+\[
+             e_p(r,m)\le U_p(r)-a-f(a)+m .
+\]
+At \(m=a+f(a)-1\) this misses the limit by at least one. Monotonicity gives necessity in Theorem~\ref{main} for all \(m\). The cases \(a\le1\) are immediate.
+
+\newpage
+\secname{04 \quad STRAIGHTENING}{How alternating tests control a sum}
+For \(k\ge1\) use Juenemann's minimum [2, Lemma 2.3]
+\[
+ \mu_p(n,k)=\min_{\sum x_i=n}\sum_{i=1}^k f(x_i)
+  =\sum_{h\ge1}\left(\left\lfloor\frac{n+k-1}{p^h}\right\rfloor-k+1\right)_+.
+\]
+Here \(x_i\ge0\) are integers, \(u_+=\max(0,u)\), and the minimum is nonincreasing in \(k\). For \(w:S_n\to\Z\), let \(A_Iw(\sigma)=\sum_{\pi\in S_I}\sg(\pi)w(\sigma\pi)\), where \(S_I\) fixes the complement of \(I\).
+
+\begin{lemma}\label{straight}
+For \(n\ge1\) let \(z\) divide \(p^{\mu_p(n,|I|)}A_Iw(\sigma)\) for every nonempty \(I\subseteq[n]\) and every \(\sigma\). Then \(z\mid\sum_\sigma w(\sigma)\).
+\end{lemma}
+\begin{proof}
+Process the permutations in increasing lexicographic order, maintaining that the values already visited are multiples of \(z\). At the current permutation \(\sigma\), take a longest decreasing subsequence of length \(k\) on positions \(I\). Every nonidentity shuffle on \(I\) gives an earlier permutation. The hypothesis therefore gives
+\[
+                         z\mid p^{\mu_p(n,k)} w(\sigma).
+\]
+Partition the positions into \(k\) classes in which \(\sigma\) increases. One may color a position by the length of the longest decreasing subsequence ending there. If \(i<j\) and \(\sigma(i)>\sigma(j)\), appending \(j\) to a longest decreasing subsequence ending at \(i\) shows that these two colors differ.
+
+Write \(H\) for the product of symmetric groups on the classes, and \(L\) for the indicator of \(\sigma H\). Its first nonzero term is at \(\sigma\). Moreover \(\sum L\) is the product of the class factorials and so is divisible by \(p^{\mu_p(n,k)}\). Replace \(w\) by \(w-w(\sigma)L\). This changes the total by a multiple of \(z\) and clears the current term.
+
+For subsets of size at most \(k\), monotonicity of \(\mu_p\) preserves the hypotheses. For larger subsets two positions have the same color. Right multiplication by their transposition pairs the summands of each alternating test of \(L\) with opposite signs and identical values. Thus all tests persist. At the end every entry is divisible by \(z\).
+\end{proof}
+
+\noindent The indicator construction is related to the unitriangular systems in Bowman--Doty--Martin [5, \S3]. The particular feature used here is the simultaneous divisibility with a different integer weight at each alternating size. It retains information beyond vanishing of a permanent in prime characteristic [6].
+
+\newpage
+\secname{05 \quad FINITE WIDTH}{A recurrence for the content}
+Set \(e(r,m)=e_p(r,m)\), and \(e(0,m)=e(r,0)=0\).
+\begin{theorem}\label{rec}
+For \(n\ge1,\ m\ge0\) one has
+\begin{align*}
+ e(n,m+1)\ge\min\Big\{&
+        R(n,m+1)+e(n-1,m+1),\\[-2pt]
+        &\min_{1\le k\le m}\big[\mu_p(n,k)
+         +\max\{e(n,m),\,R(n,k)+e(n-1,m)\}\big]\Big\}.
+\end{align*}
+Omit the inner minimum at \(m=0\).
+\end{theorem}
+\begin{proof}
+Let \(d\) be the right hand side. First suppose the table contains a zero, moved to the corner by relabeling. Relabeling changes at most the sign. Equation \eqref{route} reduces the problem to the sum of the weights
+\[
+ w(\sigma)=F_n\left(B+\sum_{i=1}^n E_{V_i,U_{\sigma(i)}}\right),
+\]
+where \(E_{i,j}\) is the matrix unit. An alternating test on \(k\) positions gives the pairing of \(D_0^n\) with a monomial times a \(k\)-minor. Repeated row or column labels in the minor give zero, covering \(k>m\). Otherwise the pairing is divisible by \(p^{e(n,m)}\) and also by \(p^{R(n,k)+e(n-1,m)}\). For the latter claim apply the minor identity
+\[
+ \det(\de_{I,J})D_0^n
+      =\pm \rise{n}{k}D_0^{n-1}\det(X_{I^c,J^c}).
+\]
+The complementary factor preserves divisibility of the divided coefficients. Lemma~\ref{straight} now applies with \(z=p^d\).
+
+For a table with every diagonal entry positive, write \(M=B+I\). Pairing the full determinant derivative against \(X^B\) gives
+\[
+ \sum_{\pi\in S_{m+1}}\sg(\pi)\,F_n(B+P_\pi)
+                   =\rise{n}{m+1}F_{n-1}(B),
+\]
+where \(P_\pi\) is the permutation matrix. The right side is divisible by \(p^d\). Every term except that of the identity has smaller trace, so induction on the trace, with the zero-entry case as boundary, gives \(p^d\mid F_n(M)\).
+\end{proof}
+\noindent The proof works with any certified lower bounds in the three smaller positions. In particular it gives a numerical recurrence starting with the zero-width and zero-degree boundaries.
+
+\newpage
+\secname{06 \quad LOWER BOUND}{Controlling the remaining deficit}
+Write \(n=s+1\), \(a=\lfloor s/t\rfloor\), \(L_i=f(\lfloor i/t\rfloor)\), \(W_i=i+L_i\). The increment of \(U=U_p\) is
+\[
+ \delta=U(s+1)-U(s)=R(s+1,a)=a+f(a)-f(s).
+\]
+Indeed \(s+a=pa+(s\bmod t)\). In particular \(\delta\le a\le s\), with equality at two, proving the claim about \(U_2\).
+\begin{prop}\label{deficit}
+For all degrees and widths, including zero,
+\[
+        e(r,m)+P(r,m)\ge U(r),\qquad
+        P(r,m)=\sum_{i=0}^{r-1}(W_i-m)_+ .
+\]
+\end{prop}
+\begin{proof}
+Induct first on degree, then width. Degree zero is immediate and \(P(r,0)\ge U(r)\) by \(\delta\le s\). Put \(R_k=R(s+1,k)\). For the full derivative branch at width \(k=m+1\), it suffices that
+\[
+        (W_s-k)_+\ge\delta-R_k.
+\]
+This holds for \(k\ge a\) by monotonicity. For \(k\le a\) use \(s+k\ge pk\), hence \(f(s+k)\ge k\), and \(\delta-R_k=a+f(a)-f(s+k)\).
+
+Consider any remaining size \(1\le k\le m\). Let \(\mu=\mu_p(s+1,k)\), \(j=(s-\mu)_+\), \(d=\lfloor(s+k)/p\rfloor\). We have
+\[
+             \delta-R_k\le \mu + L_s-L_j .
+\]
+Indeed \(\mu\ge d-k+1\) by the first floor. Since \(s+k\le pd+t\), we obtain \(s<t(d+1)+\mu\). Thus \(\lfloor j/t\rfloor\le d\) and \(a\le d+\mu\). Use \(f(s+k)=d+f(d)\) to get the displayed inequality.
+
+If \(W_j\le m\), at most \(s-j\le\mu\) terms can change from \(P(s+1,m)\) to \(P(s+1,m+1)\). Use the width entry of the maximum in Theorem~\ref{rec}. Otherwise
+\[
+ P(s+1,m+1)-P(s,m)=
+ \sum_{i=1}^s\big[(W_i-m-1)_+-(W_{i-1}-m)_+\big]\ge L_s-L_j.
+\]
+Each difference is nonnegative. Beyond \(j\) it is exactly \(L_i-L_{i-1}\). In particular \(P(s+1,m+1)\ge P(s,m)+\delta-R_k-\mu\). This gives the claimed lower bound via the degree entry of the maximum, completing the induction.
+\end{proof}
+\newpage
+\secname{07 \quad THE FIRST WIDTH}{Why two decides the integer}
+By Proposition~\ref{deficit}, the lower bound reaches \(U_p(r)\) as soon as \(m\ge W_p(r-1)\). The stable chain gives the reverse inequality. Legendre's formula gives \(f_p(i)\le f_2(i)\) term by term, whence
+\[
+ W_p(r-1)\le W_2(r-1)=r-1+f_2(r-1).
+\]
+At two the second chain on page 4 makes this condition necessary as well. No prime exceeding \(r\) divides \(G_r(m)\), since \(F_r(rI)=(r!)^m\). This completes Theorem~\ref{main}. For \(r\ge2\) the first simultaneous width is \(2(r-1)-s_2(r-1)\), where \(s_2\) counts ones in base two.
+
+\sub{A second lower bound}
+The recurrence also yields, for \(m\ge1\),
+\begin{equation}\label{progress}
+           e(r,m)\ \ge\ \min\{U_p(r),\ f_p(r)+m-1\}.
+\end{equation}
+Here is a verification. For \(r=s+1\), retain the notation of page 7. When \(k\le a\), the cost \(\mu_p(r,k)\) is at least one. Thus
+\[
+ e(r,m+1)\ge \min\{e(r,m)+1,\ e(r-1,m)+\delta\}.
+\]
+For \(m+1\le a\) use the ordinary row contraction directly. Otherwise use the recurrence and width monotonicity on the full branch. Also \(e(r,m)\ge e(r-1,m)+v_p(r)\) by differentiating once in any occupied cell. Induct on \(r\), then \(m\), starting with \(r=0\) or \(m=1\). If \(\delta\le v_p(r)\) use the single derivative. If \(\delta\ge v_p(r)+1\) the two-entry minimum propagates \eqref{progress}.
+
+\sub{A check by hand}
+Take \(r=6\). At two, \(U_2=15\) and \(W_2(5)=5+3=8\). At width 7 only the last summand of \(P(6,7)\) survives, giving \(e_2(6,7)\ge14\). The chain \(n=(3,1,1,1)\) costs
+\[
+          [f_2(6)-f_2(3)]+[f_2(7)-f_2(5)]+[f_2(8)-f_2(7)]+7
+              =3+1+3+7=14.
+\]
+At three the stable exponent is \(3\), and at five it is \(1\). Thus at every \(m\ge8\), the normalized gcd is \(2^{15}3^3 5/6!=6144\). This example checks the jump at two, where a bound on the limiting value alone would miss the first width.
+
+\newpage
+\secname{08 \quad FINITE COMPUTATION}{Four exceptional boundary tests}
+The following refinement uses ordinary mathematics and a reproducible finite check. In degrees \(1\) through \(15\) the minimum in \eqref{chain} over all chains is exact at every positive width. Here is the check. Run the recurrence from zero and optimize the chain by dynamic programming over the position and remaining sum. At and beyond \(W_p(r-1)\) the arithmetic theorem applies, with the stable chain fitting whenever \(m\ge a\). Primes above \(r\) cost zero.
+
+Before that threshold, updating each lower bound immediately after proving it, only the four cases below need extra work. Put \(n=m-1\), \(w=e_p(r,n)\), \(T\) the optimal chain value at \(m\), and \(c=T-w-1\). The full derivative branch already gives at least \(T\). At a zero the two arms \(u,v\) must each have factorial cost at most \(c\). All such sorted arms have cost exactly \(c\).
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\(p\)&\(r\)&\(m\)&\(w\)&\(T\)&\(c\)&Possible arms of length \(n\)\\
+\midrule
+3&14&8&20&21&0&\(2^7\)\\
+2&15&6&46&52&5&\(3^5\)\\
+2&15&7&52&58&5&\(0,3^5\) or \(1,2,3^4\)\\
+3&15&7&21&23&1&\(2^5,5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Superscripts in the last column indicate repetitions. Write \(D=\det X\) at size \(n\). In \eqref{route} divide the permanent by \(u!\). The quotient is
+\[
+              Q=[z^u]\prod_{i=1}^n\Big(\sum_j X_{ij}z_j\Big)^{v_i}.
+\]
+It suffices to identify \(Q\bmod p\), since the discarded terms already cost \(c+1+w=T\). A useful observation is that if all arm entries are \(q-1\) for \(q=p^h\), then \(Q\equiv D^{q-1}\). Indeed linear substitution acts on the top line in \(\mathbb F_p[z]/(z_i^q)\) by this character. Check diagonals, permutations and elementary shears over the algebraic closure, then use density of invertible matrices.
+
+In row one, applying the full derivative twice gives \(3+3+e_3(12,7)=21\). In row two, three applications give \(5+6+5+e_2(12,5)=48\), before adding \(c\). In row four, Frobenius forces the extra cubic onto the unique exceptional column. Thus \(Q\equiv D^2 X_{ij}^3\) at the exceptional row and column. The two derivatives alone give \(3+3+e_3(13,6)=22\), as required.
+
+\newpage
+\secname{09 \quad COMPUTATION AND SOURCES}{The mixed binary arms}
+For row three of the table, each arm has five units in each of the two binary digit positions. Modulo two, the five ordinary linear factors must supply the five odd target exponents. The five squared linear factors supply the second bits. Consequently \(Q\equiv A C^2\) for two order-five minors on the corresponding supports, since a permanent is a determinant modulo two.
+
+Apply \(A(\de)\) first. The cost is \(R(15,5)=5\), leaving \(xD^{14}\) for a variable \(x\). Applying \(C(\de)^2\) gives
+\[
+ x C(\de)^2D^{14}+2(\de_x C)(\de) C(\de)D^{14}.
+\]
+The second term costs at least \(1+e_2(14,6)=48\). The first has cost at least \(R(14,5)+R(13,5)+1+e_2(12,6)=6+5+1+36=48\). Indeed the complementary variable \(y\) is untouched by the second application of \(C(\de)\), and \(y^2\) contributes the additional \(2!\) to divided coefficients. Together with \(c=5\) and the first minor, this gives 58. The four corrections finish the finite check. The accompanying scripts expose the initial gaps and the updated table separately.
+
+\sub{Scope of verification}
+The proof of \code{Rect.stability} uses the independent \code{StableContent.lean} statement sheet. It includes the recurrence, progress bound, deficit bound, necessary width, and simultaneous threshold in terms of common prime powers. Pages 9--10 and the graph and lattice interpretations are outside the formal theorem. The first stable width for a given odd prime and the general exact finite-width formula remain separate questions.
+
+\sub{Primary comparisons}
+\begingroup\small\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+[1] E. Ercan, \emph{Rota's basis conjecture in dimension and characteristic \(p\)}, \href{https://arxiv.org/pdf/2612.11136v1\#page=14}{arXiv:2612.11136v1}, \S3.2, Theorems 13--14 and Proposition 52.
+
+[2] N. Juenemann, \emph{The Alon--Tarsi constants of orders 11 to 16}, \href{https://hexagonmath.org/pdf/2611.01511v1\#page=5}{Hexagon 2611.01511v1}, \S2. His \href{https://github.com/totallyunknown/alon-tarsi-constants/tree/083e1c9ae009f85d022675a95b40faa7943cf66b}{Lean sources} provide the underlying transport and full Cayley proofs.
+
+[3] L. Jolliffe and S. Martin, \href{https://doi.org/10.1093/qmath/haab023}{\emph{On the Schaper Numbers of Partitions}}, Q. J. Math. 73 (2022), 127--148, \S2 on the graph model of M. Fayers.
+
+[4] S. Caracciolo, A. D. Sokal and A. Sportiello, \href{https://arxiv.org/pdf/1105.6270\#page=4}{\emph{Algebraic/combinatorial proofs of Cayley-type identities for derivatives of determinants and pfaffians}}, Adv. Appl. Math. 50 (2013), 474--594.
+
+[5] C. Bowman, S. Doty and S. Martin, \href{https://arxiv.org/pdf/2206.12001\#page=8}{\emph{Canonical bases and new applications of increasing and decreasing subsequences to invariant theory}}, \S3.
+
+[6] D. Glynn, \href{https://doi.org/10.1007/s10623-011-9501-5}{\emph{The factorization of the permanent of a matrix with minimal rank in prime characteristic}}, Des. Codes Cryptogr. 62 (2012), 175--177.
+\par\endgroup
+\end{document}

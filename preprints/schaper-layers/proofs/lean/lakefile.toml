@@ -1,0 +1,19 @@
+name = "alon-tarsi-constants"
+version = "0.1.0"
+defaultTargets = ["Schaper"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[lean_lib]]
+name = "AlonTarsiConstants"
+
+[[lean_lib]]
+name = "Rect"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Schaper"
+moreLeanArgs = ["-s","131072"]

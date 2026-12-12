@@ -1,0 +1,3 @@
+replaying Rect with --fresh
+lake env leanchecker -v --fresh Rect  942.81s user 18.68s system 97% cpu 16:24.25 total
+Exit code 0

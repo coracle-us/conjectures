@@ -1,0 +1,29 @@
+name = "partition_classes"
+defaultTargets = ["PartitionClasses"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "PartitionClasses"
+roots = [
+  "Compression",
+  "Ensembles",
+  "GHZ",
+  "Layers",
+  "Obstruction",
+  "PartitionClasses",
+  "Partitions",
+  "Physical",
+  "Products",
+  "Profiles",
+  "Seven",
+  "TraceBound"
+]

@@ -1,0 +1,867 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Which separability properties of Werner states survive a change of dimension?},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Werner states and changes of dimension]{Which separability properties of Werner states survive a change of dimension?}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 12, 2026}
+\keywords{Werner states, separability, partial transpose, symmetric extensions, entanglement depth}
+\begin{document}
+
+\newcommand{\Ha}{H_a}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\sep}{\mathrm{Sep}}
+\newcommand{\alt}{\operatorname{Alt}}
+\newcommand{\Tw}{\mathcal T}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\Om}{\Omega}
+\newcommand{\atan}[1]{\frac{3#1-2}{11#1-10}}
+\begin{abstract}
+Compare multipartite Werner states in different local dimensions
+by fixing every permutation expectation. Huber, Klep, Magron and
+Vol\v ci\v c proved that full separability is unchanged.
+We determine precisely which fixed partitions retain this property.
+For bipartitions, the answer is exactly the cuts isolating one
+site, for both separability and positive partial transpose.
+For partitions with three or more blocks, descent to qubits has an
+additional rigidity. We derive classifications for entanglement
+depth and the number of separable groups. We give a four-party
+family whose singleton cuts are separable in every dimension.
+Its three balanced cuts become separable together at an arbitrary
+dimension threshold, with all permutation data realizable on qubits. We also give a state in every order
+at least four whose smaller-dimensional realization is outside the
+convex hull of all positive-partial-transpose cuts.
+\end{abstract}
+\maketitle
+
+\section{What can change when the permutation data agree?}
+
+Throughout, local dimensions are integers at least two.
+A Werner state on $n$ sites of local dimension $a$ is a trace-one
+positive operator $\rho_a$ on $H_a^{\otimes n}$, $H_a=\CC^a$,
+commuting with $U^{\otimes n}$ for every $U\in\mathrm U(a)$.
+For $\pi\in S_n$ let $V_\pi$ move position $i$ to $\pi(i)$.
+Two such states are \emph{matched} if
+\[
+                    y_\pi=\tr(\rho_a V_\pi)
+\]
+is the same for every $\pi$ in both dimensions. We allow complex
+moments. We always assume that \emph{both} states exist.
+Holding the coefficients in a permutation expansion of a density
+matrix fixed would be a different operation.
+
+A partition $\mathcal P$ consists of disjoint nonempty groups of
+sites covering all $n$ positions. A state is $\mathcal P$-separable
+if it is a convex combination of products over those groups.
+Entanglement inside the groups is allowed. A bipartition is a cut.
+A state is biseparable if it is a mixture of states separable
+across cuts that may vary in the mixture. Otherwise it is genuinely
+multipartite entangled. We call a state PPT on a cut if its partial
+transpose on one side is positive semidefinite, and a PPT mixture
+if it is a convex combination of states PPT on possibly different
+cuts \cite{JMG}. Biseparable states are PPT mixtures.
+
+\begin{theorem}\label{thm:partition}
+Fix $2\le d<D$ and a partition $\mathcal P$. The following
+statements are equivalent.
+\begin{enumerate}
+ \item Every matched pair $\rho_d,\rho_D$ agrees on
+       $\mathcal P$-separability.
+ \item At most one group has more than one site, or $d=2$ and
+       $\mathcal P$ has at least three groups.
+\end{enumerate}
+For a fixed cut, both separability and PPT are individually
+dimension independent exactly when one side is a singleton.
+\end{theorem}
+
+\begin{theorem}\label{thm:mixtures}
+For every $2\le d<D$ and $n\ge4$, there are matched states for
+which $\rho_D$ is separable on a $2\mid n-2$ cut and $\rho_d$ is
+outside the PPT mixtures. For $n=2,3$, biseparability and
+membership in the PPT mixtures are each dimension independent.
+\end{theorem}
+
+\subsection{The smallest example}
+On four sites the five conjugacy classes are denoted by
+$e,2,3,22,4$ (fixed points omitted). Consider central moments
+\begin{equation}\label{eq:line}
+               (1,x,c,x,c),\qquad c=(3x-1)/2 .
+\end{equation}
+In particular these are moments of a state invariant also under
+permuting sites. Put $x_a=\atan a$.
+
+\begin{theorem}\label{thm:line}
+For $1/4\le x\le1/3$ the data \eqref{eq:line} define a unique
+Werner state in every dimension $a\ge2$. It is separable across
+each singleton cut throughout this interval. The following are
+equivalent.
+\begin{enumerate}
+\item $x\ge x_a$.
+\item It is PPT on a balanced cut.
+\item It is separable across every fixed bipartition.
+\end{enumerate}
+Full separability holds exactly at $x=1/3$.
+\end{theorem}
+
+For example at $x=7/23$ the qubit state is NPT on all balanced
+cuts, while its qutrit match is separable on each of the seven
+cuts. The product decomposition can depend on the cut.
+Neither state is fully separable. More generally, taking $x=x_D$
+gives the exact transition at any prescribed integer $D\ge3$.
+The required local dimension of the moments stays at two.
+In particular this is a separation of the all-cut PPT sets even on
+their common two-row part. It sharpens the dimension examples of
+\cite{WB} on this common support.
+
+\subsection{Context}
+Eggeling and Werner use permutation data both for tripartite
+entanglement \cite{EW} and in data hiding \cite{EW2}.
+Huber, Klep, Magron and Vol\v ci\v c \cite[Corollary~5]{HKMV}
+prove dimension independence of \emph{full} separability, written
+in their coordinates $\mu_a(r)$ with $r\in J_d$. Their coordinates
+fix precisely the moments used here. In \cite{EW} the word
+biseparable refers to a specified cut. Our mixture convention
+allows the cut to vary. The results above concern both notions
+and separate them from full separability.
+
+\section{A four-site threshold on two-row support}
+\label{sec:line}
+
+We prove Theorem~\ref{thm:line} first. Write $\Tw_a$ for averaging
+over collective unitaries with normalized Haar measure. By
+Schur--Weyl duality the invariant operators are the span of the
+permutations, so the moments determine the state. Twirling
+preserves products across a fixed partition in the convex sense,
+and preserves positivity under each partial transpose.
+
+Use the two letters $0,1$ and put
+\[
+ s=(\ket{01}-\ket{10})/\sqrt2,\qquad
+ M_a=\frac{1}{\sqrt a}\sum_{i=0}^{a-1}\ket{ii}.
+\]
+A vector in an ensemble stands for its rank-one projector.
+First use the following ensemble and twirl. The last line is also
+averaged over the six permutations of sites $2,3,4$.
+\[
+\begin{array}{c|c}
+ \text{vector}&\text{weight}\\ \hline
+ \ket{0000}&(4x-1)/3\\
+ \ket{0111}&(1-x)/3\\
+ \ket0\otimes s\otimes\ket1&1-x
+\end{array}
+\]
+All products split off the first site. To check the moments directly,
+average the last seed over the indicated three sites. For a
+transposition meeting the first site it gives $1/3$, for another
+transposition it gives zero. On a three-cycle meeting the first site
+it gives $-1/6$, on one avoiding it $-1/2$. On double transpositions
+and four-cycles the values are $1/3,-1/6$, respectively.
+These entries follow by taking the signed overlap of the two words
+$0011,0101$ with their images. The second line contributes one for
+permutations fixing the first site and zero otherwise. Combining
+the lines gives \eqref{eq:line}. This proves existence in every
+dimension and separability for every singleton by centrality.
+
+
+For the balanced cut $12|34$, abbreviate $z=\ket{00}$,
+$w=\ket{11}$. At $x=x_a$ twirl the following ensemble with weights
+divided by $11a-10$.
+\[
+\begin{array}{c|c}
+  M_a\otimes M_a & a\\
+  z\otimes w &4(a-1)\\
+  s\otimes z &2(a-1)\\
+  z\otimes s &2(a-1)\\
+  s\otimes s &2(a-1).
+\end{array}
+\]
+The following check uses the average of the third and fourth
+rows as one line. For a transposition between groups the value
+is the trace of the product of the one-site reductions. A
+within-group swap on either end multiplies by the symmetry sign
+of that pair. A group exchange gives the squared overlap of the
+pair vectors. These rules give the entire table.
+\[
+\begin{array}{c|rrrrrrr}
+ & (12)&(13)&(123)&(12)(34)&(13)(24)&(1234)&(1324)\\ \hline
+ M_a,M_a &1&1/a&1/a&1&1&1/a&1\\
+ z,w &1&0&0&1&0&0&0\\
+ s,z\text{ or }z,s&0&1/2&0&-1&0&-1/2&0\\
+ s,s&-1&1/2&-1/2&1&1&1/2&-1
+\end{array}
+\]
+The representatives and the identity exhaust the permutations up
+to conjugation by pair symmetries and exchange of the groups for
+these expectations. The weighted sums give \eqref{eq:line}.
+At $x=1/3$ one may use the fully separable twirl of $\ket{0011}$
+averaged over permutations. Interpolation proves sufficiency in
+the whole asserted range.
+
+For necessity project each pair locally onto its symmetric space.
+Write $P=(I+V_{(12)})(I+V_{(34)})/4$ and put $\sigma=P\rho_a P$.
+The trace, one-cross-swap and two-cross-swap moments are
+\[
+     \tr\sigma=\frac{1+3x}{4},\qquad
+     f_1=\frac{11x-3}{8},\qquad f_2=\frac{5x-1}{4}.
+\]
+Indeed the compression commutes with the central state, so expand
+one copy of $P$ in each trace. The projection preserves PPT
+across the displayed cut. On partial transpose of the first pair,
+a cross swap becomes $\proj{\Omega}$, where
+$\Omega=\sum_i\ket{ii}$ has squared norm $a$. Positivity implies
+$f_2\le a f_1$ by bounding the second factor by $aI$.
+This is precisely $(11a-10)x\ge3a-2$.
+
+Finally every triple has alternating projection of expectation
+$(1-3x+2c)/6=0$. Thus in a fully separable decomposition every
+product has all triples linearly dependent, since the alternating
+projection is positive. Its four unit vectors $v_i$ span at most
+a plane. With $T=\sum_i\proj{v_i}$, the bound
+$\tr T^2\ge(\tr T)^2/2=8$ gives
+\[
+             \sum_{i<j}|\ip{v_i}{v_j}|^2\ge2 .
+\]
+Our six transposition moments all equal $x$, forcing $x\ge1/3$.
+This completes Theorem~\ref{thm:line}.
+
+A second obstruction uses only the Gram matrix $G$ of four unit
+vectors. The polynomial
+$\tr((G-2I)G(G-2I))$ is nonnegative. For a fully separable ensemble
+with moments \eqref{eq:line}, the averages of $\tr G,\tr G^2$ and
+$\tr G^3$ are $4,4+12x,4+36x+24c$, respectively, by grouping
+the triples of indices according to repetitions. The averaged
+polynomial is therefore $24x-8$. In particular, the threshold
+also has a direct dimension-free witness.
+
+\begin{remark}
+The balanced test just used is the two-pair overlap inequality
+in \cite[Example~7]{VW}. The identical maximally entangled pair
+seed also occurs there. The balanced test reproduces the witness of \cite[Theorem~3]{WB}
+up to scale. With residual slots in group order, the sum of the four
+single contractions is $4 C_0 P$ for a fixed one $C_0$. Thus the
+earlier $B_\delta$ evaluates to $16(f_1-f_2/\delta)$ here, since
+$P$ is local and real. The five-class family, the matching
+singleton ensemble and the dimension threshold involve all
+permutations for one common unitary action. The ordinary Schur support stays within two rows.
+\end{remark}
+
+\section{Descent of permutation data}\label{sec:height}
+We give the underlying transfer argument to make the support
+condition explicit. The \emph{height} of a tensor or state means
+the largest number of rows of a Young diagram occurring in its
+support under the action of $S_n$. Let $\alt_I$ denote the
+orthogonal alternating projector on the positions $I$.
+
+\begin{lemma}\label{lem:height}
+A Werner state in dimension $D$ has a match in $d\le D$ exactly
+when its height is at most $d$, equivalently when
+$\tr(\rho_D\alt_I)=0$ for every $|I|=d+1$.
+Ascending from $d$ to $D$ always preserves the moments and the
+properties of separability and PPT on any fixed cut.
+\end{lemma}
+\begin{proof}
+By Schur--Weyl duality an invariant density has blocks
+$I_{U_\lambda}/\dim U_\lambda\otimes B_\lambda$ with
+$B_\lambda\succeq0$ on the permutation modules. The moments
+determine precisely the $B_\lambda$, since the group algebra
+acts as the full matrix algebra on each of these irreducibles.
+Only the availability of the labels $\lambda$ depends on dimension.
+By the branching rule the restriction to $S_{d+1}$ contains its
+sign representation precisely for labels of height greater than
+$d$. The conjugates of the projection onto that component span,
+by their ranges, every such irreducible. Positivity proves the
+alternator characterization. To ascend, embed each system by the
+same isometry, then twirl. This keeps every permutation expectation
+and preserves all the indicated convex properties.
+\end{proof}
+
+Whenever a matched upper state is a mixture, each term has the
+same height bound by nonnegativity of the forbidden alternating
+projections. The terms need not be invariant. Twirl them separately
+and descend the resulting moments. This observation will also
+handle mixtures in which different terms use different partitions.
+It applies to marginals because each permutation on surviving
+positions is a permutation on all positions with the rest fixed.
+
+\subsection{Extensions supported on symmetric powers}
+Select $s$ individual sites and assign each a number $m_i\ge1$
+of copies. Leave all other positions alone. A Bose extension
+has support on the symmetric power of the copies of each selected
+site, with the original state as its one-copy marginal. This is
+a support condition, stronger than invariance under permutations
+of the copies.
+
+\begin{theorem}\label{thm:bose}
+Every fixed list of copy numbers admits a simultaneous Bose extension
+in dimension $D$ if and only if it does in dimension $d$, for matched
+Werner states. The equivalence also holds with any specified
+singleton PPT constraints on the extension.
+\end{theorem}
+\begin{proof}
+For descent twirl the entire extension. The marginal is unchanged.
+Any $d+1$ slots contain either two copies from one group, whose
+alternator vanishes by symmetry, or at most one copy from each.
+In the second case the alternating expectation is zero by
+Lemma~\ref{lem:height} on the marginal. Hence the extension itself
+has height at most $d$. Descend it by that lemma. The symmetric
+projections of the copy groups are sums of permutations. They
+retain expectation one, so the descended extension has the required
+support. Its marginal has the prescribed moments, hence equals
+$\rho_d$. The reverse direction is embedding followed by twirling.
+For singleton PPT apply Theorem~\ref{thm:single} below on the
+enlarged set of sites.
+\end{proof}
+
+\begin{remark}
+The ordinary extension test, allowing states merely invariant
+under the local permutations, can depend on dimension. The
+normalized two-body alternating projector has swap moment $-1$.
+In dimension three it admits an extension to two copies of the
+second site by the completely alternating three-body state.
+In dimension two that extension would have both swaps involving
+the first site equal to $-1$ on its support, forcing total
+antisymmetry, which is impossible. Compare the general bound of
+Johnson and Viola \cite[Theorem~III.7]{JV}.
+\end{remark}
+
+
+\subsection{A partition with at most one unrestricted group}
+For completeness we explain why the extensions suffice to recover
+separability. If the state in dimension $D$ is a mixture of
+products on $s$ singletons and one remaining group, extend each
+singleton pure state to its $m$-fold power in the decomposition.
+For full separability take all sites as singletons. By
+Theorem~\ref{thm:bose} these extensions descend to $d$ for every
+$m$. For a positive operator $Z$ supported on $\sym^m H_d$ and
+an arbitrary reference space $R$, consider the channel on the
+first factor given by
+\begin{equation}\label{eq:mp}
+ \dim(\sym^m H_d)\int \proj v\otimes
+ \bra{v^{\otimes m}}Z\ket{v^{\otimes m}}\,d\nu(v)
+     = \frac{m Z_{1R}+I_d\otimes Z_R}{m+d}.
+\end{equation}
+Here $\nu$ is uniform on unit vectors. To verify the identity,
+use $\int\proj{v^{\otimes(m+1)}}d\nu(v)=
+P_{\mathrm{sym}}^{m+1}/\dim(\sym^{m+1} H_d)$ by irreducibility
+and trace. In the partial trace with $Z$ the symmetrizer reduces
+to the average of the identity and the $m$ swaps with the output
+slot, since the inputs are symmetric. Their contributions are
+$I_d\otimes Z_R$ and $m Z_{1R}$, and the dimension ratio gives
+\eqref{eq:mp}. This identity and count are due to
+Navascu\'es, Owari and Plenio \cite[Theorem~2, Eqs.~(55)--(59)]{NOP}.
+
+On a state the trace norm error from keeping a single copy is at
+most $2d/(m+d)$. Apply the channels to all $s$ groups and telescope
+using trace norm contractivity. The result is separable across
+the desired partition, at trace norm distance at most $2sd/(m+d)$
+from $\rho_d$. Taking $m\to\infty$ and using closedness of the
+convex hull of the compact product set proves descent.
+
+\subsection{What is special about height two}
+Suppose $d=2$ and a partition has at least three groups. As above,
+work termwise with a pure group product of height at most two in
+dimension $D$. Let $L_i$ be the joint span of the supports of all
+one-site reductions in group $i$. For representatives $x,y,z$ from
+three distinct $L_i$ we have
+\[
+                         x\wedge y\wedge z=0.
+\]
+Indeed the three-site state for sites in distinct groups is a
+product of its reductions. Its alternating projection has zero
+expectation. This gives the assertion on the individual supports,
+and multilinearity gives it on their spans.
+
+If the joint span of the $L_i$ has dimension at most two, embed
+it in $H_2$ and twirl. Otherwise choose independent $x\in L_1$,
+$y\in L_2$, relabeling the groups. Such a pair exists since the
+spaces are nonzero and the total span has dimension greater than
+two. Every $L_j$ for $j\ge3$ lies in $E=\operatorname{span}(x,y)$.
+There is a $z$ outside $E$ in one of $L_1,L_2$, say $L_1$.
+Using $z,y$ forces every such $L_j$ into
+$E\cap\operatorname{span}(z,y)=\CC y$. Using $y$ from $L_3$
+and $x,z$ in turn forces $L_2$ into the same line. All but the
+first group thus consist of copies of a single pure vector.
+The preceding singleton argument descends this refined partition.
+Forgetting the refinement finishes the positive direction of
+Theorem~\ref{thm:partition} for separability.
+
+\section{A dimension-independent test for one transposed site}
+\label{sec:one}
+
+\begin{theorem}\label{thm:single}
+PPT on any fixed singleton cut is equivalent in all dimensions in
+which the moments are realized. It is tested by a matrix of order
+$(n-1)!$ with entries drawn directly from the moments.
+\end{theorem}
+
+\begin{proof}
+Transpose the last site and put $X=\rho_a^\Gamma$.
+For $i<n$ let $J_i$ insert $\Omega=\sum_{u=1}^a\ket{uu}$ in
+positions $i,n$ of an $(n-2)$-fold tensor, keeping the other
+positions in order. Put $W=\sum_{i<n}\ran J_i$. The partial
+transpose of a permutation moving the last position has the form
+$J_i V_\pi J_j^*$ for some $i,j$ and $\pi\in S_{n-2}$, by
+tracking the two wires at the transposed position. Every such
+triple arises. Permutations fixing the last site preserve $W$.
+Thus $W$ reduces $X$. This decomposition and the insertion maps
+are standard in the algebra of partially transposed permutations
+\cite{SHM}. In the harmonic Gram test of \cite[Lemma~3.1]{WB},
+the matrix below is the depth-one block. No opposite colors remain
+after a contraction, so the residual harmonic projector is the
+identity. The new simplification on a singleton cut is automatic
+positivity of the depth-zero sector.
+
+First $X|_{W^\perp}$ is automatically positive. Lift
+$\sqrt{\rho_a}$ to the group algebra by Schur--Weyl duality and
+take the adjoint product to obtain a positive lift of $\rho_a$.
+Restrict its coefficients to $S_{n-1}$. This preserves positivity
+since in the left regular representation it is compression to the
+subgroup, and the regular representation is faithful. The image of
+this restriction agrees with $X$ on $W^\perp$.
+
+On $W$ positivity is equivalent to positivity of the block matrix
+$M=[J_i^*XJ_j]_{i,j<n}$. Each block is in the image $\mathcal A$
+of $\CC S_{n-2}$ since the $J_i$ intertwine the ordinary action
+with the mixed action and $X$ commutes with the latter. Form the
+scalar matrix
+\begin{equation}\label{eq:singleton}
+   G_{i\sigma,j\tau}=
+       \tr\big((J_i V_\sigma)^* X(J_j V_\tau)\big),
+       \qquad \sigma,\tau\in S_{n-2}.
+\end{equation}
+Its entries are permutation moments. Indeed cyclicity and moving
+the partial transpose back give the expectation of
+$(J_j V_{\tau\sigma^{-1}}J_i^*)^\Gamma$, a single permutation.
+With the unnormalized $\Omega$ no dimension factor occurs.
+
+If $M\succeq0$ then $G\succeq0$. Conversely $G\succeq0$ tests
+$\tr(Z^*MZ)\ge0$ for every column $Z\in\mathcal A^{n-1}$. A
+negative spectral projection of $M$ belongs to
+$\mat_{n-1}(\mathcal A)$ by polynomial interpolation. Applying
+the test to every column of that projection and summing contradicts
+negativity unless the projection is zero. Thus $G\succeq0$ suffices.
+This proof also works for $n=2$ with a scalar zero-slot algebra.
+\end{proof}
+
+\subsection{A finite test for separability on the same cut}
+For the same singleton there is an exact semidefinite
+representation. Fix a unit vector $e$ for that site. An invariant
+state is separable on this cut precisely when its moments have the form
+\begin{equation}\label{eq:fixed}
+        y_\pi=\tr(B\,\bra e V_\pi\ket e),\qquad B\succeq0,\quad
+        \tr B=1
+\end{equation}
+on the remaining $n-1$ sites. Indeed every pure singleton can be
+rotated to $e$ before twirling the product, with the same rotation
+on the other factor. Conversely twirl $\proj e\otimes B$. This
+fixed-vector reduction already appears in the tripartite setting
+\cite{EW}.
+
+Here is a dimension-independent version of this test on matched
+data. Split each of the remaining sites as $\CC e\oplus e^\perp$.
+In the sector with $k$ positions in $e^\perp$ label the summands
+by the $k$-subsets $I$ of the remaining sites. The compressed
+permutation in \eqref{eq:fixed} is zero on that summand if
+$\pi(I)$ hits the singleton. Otherwise it takes $I$ to $\pi(I)$
+and permutes the $k$ surviving letters by their induced order.
+These matrices preserve $k$. Use for each induced order the left
+regular matrix of $S_k$, of order $k!$. This gives explicit
+coefficient matrices for one positive variable of order
+$\binom{n-1}k k!$ per $k$, with traces summing to one.
+
+To see exactness, in any dimension $a\ge n$ the permutation action
+on $(e^\perp)^{\otimes k}$ contains the regular representation
+by using distinct letters. Conversely any finite representation
+of $S_k$ is a subrepresentation of a sum of regular representations.
+One may discard off-diagonal blocks between copies and sum their
+positive diagonal blocks without changing the moments. Thus this
+test is equivalent to \eqref{eq:fixed} in dimension $a\ge n$.
+Theorem~\ref{thm:partition}, whose positive direction has already
+been proved, transfers the answer to every smaller dimension in
+which the input data are physical.
+
+
+\section{Two nonsingleton groups}\label{sec:two}
+Let the groups $A,B$ have sizes $2\le p\le q$, put $r=q-p$, and
+consider the subspace
+\[
+                 S=\sym^p H_a\otimes\sym^q H_a .
+\]
+Every vector in $S$ has height at most two, since any three sites
+contain two in the same symmetric group. For an operator supported
+on $S$ let $f_j$ be the expectation of $j$ disjoint cross swaps.
+The choices of the positions are immaterial. On the invariant
+operators these numbers together with the trace determine every
+moment, since the double cosets of $S_p\times S_q$ are indexed by
+the number of positions crossing in each direction.
+
+\begin{lemma}\label{lem:ratio}
+Every positive operator supported on $S$ that is PPT across $A|B$
+satisfies
+\begin{equation}\label{eq:bound}
+                 (r+1)f_p\le(a+r)f_{p-1}.
+\end{equation}
+The ratio $(a+r)/(r+1)$ is the exact supremum of $f_p/f_{p-1}$
+when $f_{p-1}>0$, even among block products.
+\end{lemma}
+\begin{proof}
+Partially transpose the first group. The result is positive and
+still supported on $S$, since the two symmetric projectors are
+real. Contract $p-1$ pairs against $\Omega$. The residual operator
+is positive with trace $f_{p-1}$ and support in
+$H_a\otimes\sym^{r+1}H_a$. The last contraction $C$ on this space
+and its adjoint are
+\[
+ (Cu)_z=\sum_i u_{i,iz},\qquad
+ (C^*w)_{i,j}=\frac1{r+1}\sum_{\ell=1}^{r+1}
+               \delta_{i,j_\ell}w_{j\setminus\ell},
+\]
+where $z,j$ are words of lengths $r,r+1$ and $j\setminus\ell$
+deletes the indicated position. Therefore
+$CC^*=(a+r)I/(r+1)$. The trace after that contraction is $f_p$.
+This proves \eqref{eq:bound}. The same bound follows by conditioning
+on the first contractions and using the isotropic sharability
+bound of Johnson and Viola \cite[Theorem~III.8]{JV}.
+
+For sharpness work in dimension $D$ and use letters $1,\ldots,D$.
+For $t>0$ set
+\begin{align*}
+  \alpha_t &= t\ket{1^p}+\sum_{i=2}^D\ket{i^p},\\
+  \beta_t &= \ket{1^q}+\frac{t}{r+1}
+         \sum_{i=2}^D\sum_{w\in W_i}\ket w ,
+\end{align*}
+where $W_i$ consists of all words with $p$ letters $i$ and $r$
+letters $1$. Use the normalized product and put
+$N=\norm{\alpha_t}^2\norm{\beta_t}^2$. Direct contraction gives
+\begin{align}
+ N&=(t^2+D-1)\left(1+\frac{t^2(D-1)}{(r+1)^2}\binom qp\right),
+ \nonumber\\
+ Nf_p&=\frac{t^2}{(r+1)^2}
+       \left((D+r)^2+t^2(D-1)\binom rp\right),\label{eq:seeds}\\
+ Nf_{p-1}&=\frac{t^2}{(r+1)^2}
+       \left((r+1)(D+r)+t^2(D-1)\binom{r+1}p\right).
+ \nonumber
+\end{align}
+After $p$ contractions the all-$1$ word has amplitude
+$t(D+r)/(r+1)$. The remaining possible words contain $p$ copies
+of a letter $i>1$ and have amplitude $t^2/(r+1)$. After $p-1$
+contractions the last left letter distinguishes the terms. Letter
+$1$ contributes $t^2$ and the terms with $p$ copies of another
+letter. Each other left letter contributes $t^2/(r+1)$ to the
+squared norm. This also covers $r=0$ with impossible binomials
+zero. The ratio tends to $(D+r)/(r+1)$ as $t\downarrow0$.
+\end{proof}
+
+\begin{proposition}\label{prop:attain}
+The supremum in Lemma~\ref{lem:ratio} is attained on block products
+exactly when $p\ge3$ or $p=2$ and $q$ is even.
+\end{proposition}
+\begin{proof}
+In the stated cases choose residues $b_i\in\{0,\ldots,p-2\}$ whose
+sum is the least nonnegative residue of $r$ modulo $p$. The first
+two coordinates suffice, since that residue is zero for $p=2$ in
+the even case and $2(p-2)\ge p-1$ for $p\ge3$. For occupation
+vectors $v$ define $h(v)=0$ unless $v_i\equiv b_i\bmod p$ for all
+$i$, and otherwise put
+\[
+ h(v)=\prod_{i=1}^a\ \prod_{s=0}^{(v_i-b_i)/p-1}(b_i+sp+1).
+\]
+Then $h(v+p e_i)=(v_i+1)h(v)$. Use left vector
+$\sum_i\ket{i^p}$ and right vector with word amplitudes
+$h(\operatorname{occ}(w))$. The vector after $p-1$ contractions
+has entry $h(\operatorname{occ}(j)+(p-1)e_i)$ at $(i,j)$.
+It vanishes if $j$ contains no $i$, by the forbidden residue $p-1$.
+Otherwise it equals the number of copies of $i$ times
+$h(\operatorname{occ}(j)-e_i)$. Thus this vector is $(r+1)C^*w$
+for the nonzero $r$-site vector with the same amplitude rule.
+It attains the operator norm.
+
+For $p=2$ write the partially conjugated product as $f(x)g(y)$ in
+symmetric polynomial coordinates, with $f(x)=x^T Bx$, $B=B^T$.
+One contraction is proportional to $x^T B\nabla g$.
+At equality with $f_1>0$ it must belong to the range of $C^*$,
+so $B\nabla g=yw$ with $w\ne0$. The right side spans $H_a$ as
+$y$ varies. Hence $B$ is invertible. Put $Q=y^T B^{-1}y$.
+Euler's identity gives $qg=Qw$ and $2Q\nabla g=qg\nabla Q$,
+so the rational function $g^2/Q^q$ is a nonzero constant. A
+nondegenerate quadratic in at least two variables is square-free.
+Unique factorization rules out odd $q$. This argument also excludes
+equality for any separable mixture with $f_1>0$, since each
+positive term would have to attain equality.
+\end{proof}
+
+\subsection{A simultaneous gap in every smaller dimension}
+Normalize and twirl the product in \eqref{eq:seeds}. Subtraction
+in dimension $d<D$ gives
+\begin{align*}
+ &\frac{(r+1)^2N}{t^2}\big((r+1)f_p-(d+r)f_{p-1}\big)\\
+ &\hspace{7mm}=(r+1)(D+r)(D-d)-t^2(D-1)(d+p-1)\binom{r+1}p .
+\end{align*}
+Choose
+\begin{equation}\label{eq:small}
+                  t=\frac1{(D+p)(1+\binom{r+1}p)}.
+\end{equation}
+The subtracted term is less than one. The moments have height at
+most two, so a state exists in \emph{every} dimension $d\ge2$.
+Its two symmetric projections retain expectation one. For $d<D$
+it is NPT across $A|B$ by Lemma~\ref{lem:ratio}.
+
+In this subspace biseparability coincides with separability across
+$A|B$ by the symmetric-support lemma \cite[Lemma~2]{ADTA}.
+Indeed every product in a biseparable decomposition lies in $S$.
+Any different cut splits a group. Two sites of that group on
+opposite sides have independent one-site reductions with swap
+expectation one. Those reductions are identical and pure.
+Symmetry propagates purity throughout the split group, which thus
+factors off. Consequently the descended state is genuinely
+multipartite entangled. This proves the fixed-cut negative direction
+and also shows that a mixture over any specified nonempty family of
+cuts is dimension independent exactly when every cut in the family
+isolates one site, for mixtures of separable states.
+
+\subsection{A witness against all PPT mixtures}
+For $p=2$ the same construction proves more.
+\begin{lemma}\label{lem:mixture}
+On $\sym^2 H_a\otimes\sym^q H_a$ every PPT mixture satisfies
+\[
+                      (q-1)f_2\le(a+q-2) f_1 .
+\]
+\end{lemma}
+\begin{proof}
+The inequality holds on the original cut by Lemma~\ref{lem:ratio}.
+Every term on another cut has the same support by positivity.
+Color the positions according to that cut. Choose two positions
+from $B$ so that the four selected positions are neither monochrome
+nor separated exactly by $A|B$. If $A$ is split, take any two.
+Otherwise $B$ is split and we take one of each color.
+
+If possible, match the two groups so one pair crosses colors
+and the other has equal colors. The partial transpose of the
+double swap is then $\proj{\Omega}$ on the first pair times a
+swap on the second. Its expectation in the positive transposed
+operator is between $-f_1$ and $f_1$, with $f_1\ge0$. The only
+remaining case has one of each color in each group. Both colors
+then occur once on each side. On the four-site marginal,
+one can use the commutator test
+\[
+        (x,\bar x,y,\bar y)\ \longmapsto\
+        [\proj x,\proj y]/\sqrt2 .
+\]
+Here is a direct verification. Twirl the marginal first, preserving
+support, moments and PPT. The displayed expression is linear on
+the four tensor positions. The expectation of its squared norm
+on a transposed twirl of two coherent powers of unit vectors is
+$z(1-z)$, where $z=|\ip xy|^2$. The corresponding moments are
+$1,z,z^2$. These twirls span the invariant operators on two
+symmetric pairs since the three moments determine them and one
+can choose three distinct values of $z$. Thus the test evaluates
+to $f_1-f_2$ on the marginal in question. Its nonnegativity and
+the single opposite-color contraction $f_1\ge0$ finish the proof.
+\end{proof}
+
+The choice \eqref{eq:small} violates this inequality in every
+smaller dimension. This proves Theorem~\ref{thm:mixtures} for
+$n\ge4$. For $n=2,3$ use the singleton results term by term,
+as justified after Lemma~\ref{lem:height}.
+
+
+\section{Two transitions on the same ray}\label{sec:phase}
+For $p=2$ and odd $q\ge3$, dimension can change the answer
+twice. For local dimension two, Breuer \cite[Sec.~IV, Theorems~1--2]{Bre}
+already established the PPT versus separability distinction between
+odd and even $q$ for these spin representations. Here we fix the
+moments as the dimension varies. The same two numbers can describe NPT entanglement,
+PPT entanglement, and separability across the specified groups,
+in that order.
+
+\begin{theorem}\label{thm:phase}
+Fix $d\ge2$, $q\ge3$ odd. For every sufficiently small $b>0$
+the trace-one moments
+\[
+             f_1=b,\qquad f_2=\frac{d+q-2}{q-1}b
+\]
+are realized on $S$ in every dimension $a\ge2$. Across $2|q$ the
+unique invariant realization is NPT for $a<d$, PPT entangled for
+$a=d$, and separable for $a>d$. At $a=d$ it is genuinely multipartite
+entangled and belongs to the PPT mixtures. All three regimes
+occur for $d\ge3$. Every other cut is NPT in every dimension.
+\end{theorem}
+\begin{proof}
+In $D=d+1$ the product of \eqref{eq:seeds}, \eqref{eq:small}
+has strictly greater slope $f_2/f_1$ than the prescribed one.
+The product of
+$(\ket{12}+\ket{21})/\sqrt2$ and $\ket{1^q}$ gives the point
+$(1/2,0)$, and orthogonal powers give the origin. The triangle of
+these three separable twirls contains the required short segment.
+Ascend to every $a>d$, and use height two to descend the moments
+to $a\le d$. Lemma~\ref{lem:ratio} proves the NPT assertion,
+and Proposition~\ref{prop:attain} the lack of separability at $d$.
+Every other cut would require $f_2\le f_1$ for PPT by the preceding
+mixture argument, while the slope here exceeds one.
+
+For PPT at $d$, the partial transpose of the orthogonal-power
+twirl is positive and has zero contraction moments. For the other
+endpoint use the normalized projector $Y$ onto
+\[
+ \left\{ (x\cdot y)^2g(y): g\in\sym^{q-2}H_d\right\}
+     \subset\sym^2\overline H_d\otimes\sym^q H_d
+\]
+in symmetric polynomial coordinates. This is invariant under the
+conjugate action on the first group and the ordinary action on the
+second. Multiplication by $x\cdot y$ is the adjoint of a single
+contraction in the inherited tensor norm. The latter is the mixed
+derivative $\sum_i\partial_{x_i}\partial_{y_i}/(2q)$ in this
+bidegree. It maps $(x\cdot y)^2g$ to
+$(d+q-1)(x\cdot y)g/q$. Thus $Y^\Gamma$ has first moment
+$(d+q-1)/q$ and second moment $(d+q-2)/(q-1)$ times the first,
+by equality in the last contraction. The appropriate convex
+combination of the orthogonal-power twirl and $Y^\Gamma$ has
+the prescribed moments. It equals the previously constructed
+positive state by uniqueness among invariant Hermitian operators.
+Its partial transpose is manifestly positive. The symmetric-support
+argument above gives genuine multipartite entanglement.
+\end{proof}
+
+\begin{example}
+Take $q=d=3$ and $(f_1,f_2)=(1/8,1/4)$. In dimension four use
+$t=1/2$ in \eqref{eq:seeds}, giving $(43/325,4/13)$.
+Use weights $13/16,7/200,61/400$ on this point, $(1/2,0)$ and
+the origin. In dimension three the weight on $Y^\Gamma$ in the
+proof is $3/40$. In dimension two the bound is
+$f_2\le 3f_1/2$. Moreover in every dimension every other cut
+is NPT since the proof of Lemma~\ref{lem:mixture} on another
+cut would require $f_2\le f_1$.
+\end{example}
+
+\section{Completing the classifications}
+For a fixed partition with two nonsingleton groups and $d\ge3$,
+apply \eqref{eq:seeds}, \eqref{eq:small} to those two entire
+groups. Append any necessary additional sites in a common pure
+power before twirling. The resulting vector has height at most
+three, since four sites contain two from the same one of the
+three symmetric groups. The larger state is product-separable
+over the desired partition. The descended marginal on the two
+distinguished groups is genuinely multipartite entangled, so the
+smaller state cannot be separable over the partition. If the
+partition consists of just the two groups, height two suffices.
+Together with the positive directions this finishes
+Theorem~\ref{thm:partition}.
+
+A state is $k$-separable if it is a mixture of products over
+partitions with at least $k$ groups. Its entanglement depth is at
+most $k$ if it is a mixture of products over partitions whose
+groups each have size at most $k$. In each case the partitions
+are allowed to vary.
+
+\begin{corollary}\label{cor:depth}
+Let $1\le k\le n$ and $2\le d<D$. The properties in the left
+column fail to agree on some matched pair exactly in the
+respective ranges at right.
+\[
+\begin{array}{ll}
+\toprule
+\text{property} &\text{range of failure}\\
+\midrule
+ k\text{-separability} &
+       2\le k\le n-2,\quad (d\ge3\ \text{or}\ k=2)\\
+ \text{depth at most } k &
+       n\ge4,\quad 2\le k<n,\quad(d\ge3\ \text{or}\ 2k\ge n)\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For $k$-separability in the indicated range use two groups of
+sizes $2,n-k$ with $k-2$ padding sites as above. The distinguished
+$n-k+2$ sites cannot all lie in a single group of any partition
+into at least $k$ groups. Their marginal in any such mixture is
+biseparable, impossible after descent. If $d=2$ the construction
+only uses $k=2$, with no padding.
+
+For depth, when $2k\ge n$ use two groups of sizes
+$\lfloor n/2\rfloor,\lceil n/2\rceil$. Their total size exceeds
+$k$ and each has size at most $k$. If $2k<n$ and $d\ge3$ use two
+groups of size $k$ and pad. The distinguished marginal again has
+more than $k$ sites, ruling out this depth in the lower dimension.
+In all remaining cases the property is automatic or every allowed
+partition satisfies Theorem~\ref{thm:partition}. Descend termwise
+using Lemma~\ref{lem:height}.
+\end{proof}
+
+\subsection*{Checks and limits}
+The accompanying Python script checks the four-site ensembles
+of Section~\ref{sec:line} on all 24 permutations, including the
+balanced thresholds for $2\le a\le10$. It separately reconstructs
+the physical matrices at $x=1/4,5/17,7/23,1/3$ for $a=2,3,4$
+and tests each partial transpose by exact arithmetic. These finite
+tests illustrate the proofs. The classifications concern matched
+moments and do not give a membership test for arbitrary PPT
+mixtures.
+
+\subsection*{AI disclosure}
+The author used OpenAI Codex in the research, calculations,
+manuscript preparation and verification. This unrefereed preprint
+has not undergone independent human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{ADTA} R.~Augusiak, M.~Demianowicz, J.~Tura and A.~Ac\'in,
+\emph{Entanglement and nonlocality are inequivalent for any number
+of particles}, \arx{1407.3114}.
+\bibitem{Bre} H.-P.~Breuer, \emph{State space structure and entanglement
+of rotationally invariant spin systems}, \arx{quant-ph/0506224}.
+\bibitem{EW} T.~Eggeling and R.~F.~Werner,
+\emph{Separability properties of tripartite states with
+$U\otimes U\otimes U$-symmetry}, \arx{quant-ph/0010096}.
+\bibitem{EW2} T.~Eggeling and R.~F.~Werner,
+\emph{Hiding classical data in multi-partite quantum states},
+\arx{quant-ph/0203004}.
+\bibitem{HKMV} F.~Huber, I.~Klep, V.~Magron and J.~Vol\v ci\v c,
+\emph{Dimension-free entanglement detection in multipartite Werner
+states}, \arx{2108.08720}.
+\bibitem{JV} P.~D.~Johnson and L.~Viola,
+\emph{Compatible quantum correlations: on extension problems for
+Werner and isotropic states}, \arx{1305.1342}.
+\bibitem{JMG} B.~Jungnitsch, T.~Moroder and O.~G\"uhne,
+\emph{Taming multiparticle entanglement}, \arx{1010.6049}.
+\bibitem{WB} J.~McBee, \emph{The Walled-Brauer Positivstellensatz},
+\href{https://doi.org/10.5281/zenodo.25108469}{Zenodo,
+10.5281/zenodo.25108469}, v1.0.
+\bibitem{NOP} M.~Navascu\'es, M.~Owari and M.~B.~Plenio,
+\emph{The power of symmetric extensions for entanglement detection},
+\arx{0906.2731}.
+\bibitem{SHM} M.~Studzi\'nski, M.~Horodecki and M.~Mozrzymas,
+\emph{Commutant structure of $U^{\otimes(n-1)}\otimes U^*$
+transformations}, \arx{1305.6183}.
+\bibitem{VW} K.~G.~H.~Vollbrecht and R.~F.~Werner,
+\emph{Entanglement measures under symmetry},
+\arx{quant-ph/0010095}.
+\end{thebibliography}
+\end{document}

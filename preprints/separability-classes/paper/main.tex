@@ -1,0 +1,843 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Which partial separability classes exist?},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Which partial separability classes exist?]{Which partial separability classes exist?}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint. OpenAI Codex contributed substantially to the mathematical exploration, proof development, Lean formalization, computational checks and writing.}
+\date{December 12, 2026}
+\keywords{Multipartite entanglement, partial separability, Szalay conjectures, convexity, local operations, dimension bounds}
+\begin{document}
+
+
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Lat}{\mathcal L}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\Spt}{\mathcal S}
+\newcommand{\prof}{\mathcal U}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Down}{\mathord\downarrow}
+\newcommand{\Up}{\mathord\uparrow}
+\newcommand{\eqp}{\operatorname{eq}}
+\newcommand{\trn}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\begin{abstract}
+Szalay asked whether every label allowed by the partial
+separability order is realized by a state. In fixed local dimensions
+there is an obstruction. On seventeen qubits the label
+requiring all seven-block partitions in a minimal mixture
+is empty. There are $25\,708\,104\,786$ such partitions,
+whereas at most $4^{17}=17\,179\,869\,184$ terms suffice.
+If the local dimensions can grow, every label is realizable.
+A coherent sum over constant words together with a prescribed
+diagonal gives a state separating any partition ideal from
+all partitions outside it. Local classical registers combine
+the resulting states. This gives simultaneous rational
+representatives of all classes, with nonempty interiors,
+such that deterministic local operations with classical
+communication realize exactly the label order on these
+representatives. We also bound the dimension needed for
+universality on a logarithmic scale.
+\end{abstract}
+\maketitle
+
+\section{Two different dimension questions}
+
+A mixed state can have a separate product decomposition for
+each of several partitions. It can also have a decomposition
+whose terms use different partitions. The latter freedom leads
+to the partial separability hierarchy of Szalay and
+K\"ok\'enyesi \cite{SK} and Szalay \cite{Thesis,S}. Its labels record
+all the families of partitions that can be used in a mixture.
+We ask which labels actually occur.
+
+Let $\Pos_n$ be the partitions of $[n]=\{1,\ldots,n\}$,
+$n\ge2$, ordered by refinement. Thus $\pi\le\tau$ means each
+block of $\pi$ is contained in a block of $\tau$. Let
+$\Lat_n$ be the nonempty down-sets of this poset, ordered
+by inclusion. We use the word ideal for a down-set here,
+without imposing closure under joins. For example,
+$\Down\pi=\{\sigma:\sigma\le\pi\}$. Each party has
+Hilbert space $\CC^{d_i}$ with $2\le d_i<\infty$.
+Write $D=\prod_i d_i$. For $L\in\Lat_n$, define
+\begin{equation}\label{eq:sets}
+ \Spt(L)=\conv\{\proj{x}:\norm x=1,\quad
+          x=\bigotimes_{B\in\pi}x_B\text{ for some }\pi\in L\}.
+\end{equation}
+Each $\Spt(L)$ is compact. Put
+\[
+       \prof(\rho)=\{L\in\Lat_n:\rho\in\Spt(L)\}.
+\]
+This is a nonempty up-set, since the largest ideal contains
+the one-block partition. A label is any nonempty up-set $U$
+of $\Lat_n$. Its class is
+$\cl_U=\{\rho:\prof(\rho)=U\}$. In particular, the label
+$\Up T=\{L:T\subseteq L\}$ prescribes $T$ as the unique
+minimal ideal sufficient for forming the state.
+
+In \cite[Sec.~III.A]{S} the local spaces are fixed with
+finite dimensions greater than one. Conjecture~1 of
+\cite[p.~11]{S} asserts nonemptiness for every label in
+the full classification. Conjecture~2 concerns conversion
+by local operations and classical communication (LOCC).
+We distinguish the fixed-space assertion from existence in
+some finite dimensions, and distinguish conversion of
+representatives from conversion of every member of a class.
+
+\begin{theorem}\label{th:neg}
+For every $T\in\Min\prof(\rho)$ one has
+\[
+                        |\Max T|\le(\rank \rho)^2\le D^2 .
+\]
+For $n=17$ qubits let $T$ consist of the partitions with
+at least seven blocks. Then $\cl_{\Up T}$ is empty.
+In particular the universal fixed-space assertions of
+Conjectures~1 and~2 in \cite{S} fail.
+\end{theorem}
+
+\begin{theorem}\label{th:pos}
+Let $U$ be a label. If $r=|\Max(\Lat_n\setminus U)|>0$,
+put
+\[
+ q=\max\{|\pi|:\pi\in\Max H,\quad H\in\Max(\Lat_n\setminus U)\},
+\]
+where $|\pi|$ counts blocks. Then $2\le q\le n$ and the
+class exists whenever
+\begin{equation}\label{eq:space}
+                     \prod_i\lfloor d_i/q\rfloor\ge r.
+\end{equation}
+For $r=0$ the class exists in every dimension.
+Every nonempty class in any fixed dimensions contains
+an open ball in the trace-one Hermitian space. The ball
+can be centered at a positive definite rational matrix
+over $\mathbb Q(i)$.
+\end{theorem}
+
+\begin{theorem}\label{th:joint}
+In one common choice of finite dimensions there are real
+rational positive definite states $\rho_U\in\operatorname{int}
+\cl_U$ and deterministic LOCC channels $\Phi_V$ for all
+labels, satisfying
+\[
+ \Phi_V(\rho_U)=\rho_{U\cup V},\qquad
+ \Phi_V\Phi_W=\Phi_{V\cup W}.
+\]
+In particular, an LOCC conversion from $\rho_U$ to
+$\rho_V$ is possible exactly when $U\subseteq V$. This
+proves the weak class conversion rule in sufficiently
+large dimensions.
+\end{theorem}
+
+Write $K_n=|\Lat_n|$. Let $D_n$ be the smallest total
+dimension of a single choice of local spaces realizing
+all labels. Write $D_n^{=}$ if the local dimensions must
+be equal and $D_n^{\rm joint}$ if we require the simultaneous
+conclusion of Theorem~\ref{th:joint}.
+
+\begin{theorem}\label{th:size}
+With dimension denoting total dimension we have
+\[
+    K_n^{\,1/5-o(1)}\le D_n\le D_n^{=}\le K_n^{\,1+o(1)},
+    \qquad D_n^{=}\ge K_n^{\,1/4-o(1)}.
+\]
+For the simultaneous channels there is a sharper bound
+\[
+       \frac{K_n+1}{2}\le D_n^{\rm joint}
+       \le \big(n\lceil(K_n-1)^{1/n}\rceil\big)^n
+       = K_n^{\,1+o(1)} .
+\]
+\end{theorem}
+
+Equivalently, the number of qubits of total Hilbert-space
+capacity required is of order $\log_2 K_n$. This
+interpretation counts dimension. It keeps the original
+$n$ parties fixed.
+
+\section{A forbidden label on seventeen qubits}
+
+\begin{proof}[Proof of Theorem~\ref{th:neg}]
+Take a decomposition witnessing $\rho\in\Spt(T)$.
+Every term with positive weight is supported in the
+range of $\rho$, by testing on its kernel. If $\rho$
+has rank $h$, trace-one Hermitian matrices on the
+range form an affine space of real dimension $h^2-1$.
+By Carath\'eodory's theorem choose at most $h^2$
+terms of this same kind. Explicitly, while there are
+more terms one takes a nonzero real linear dependence
+of their projectors. Its coefficients sum to zero by
+trace. Subtract a multiple of these coefficients from
+the weights until one weight reaches zero and remove
+the term.
+
+Each remaining term can be assigned to a maximal
+partition of $T$ above its original partition. The
+ideal generated by these choices is contained in $T$
+and suffices for the mixture. Minimality makes it $T$,
+so every maximal element must have been chosen.
+For the specified $T$, the maximal elements are all
+partitions into seven blocks. Their number follows from
+\[
+ S(j,k)=S(j-1,k-1)+k S(j-1,k),\qquad S(0,k)=[k=0]
+\]
+with out-of-range entries zero, by adding the last
+element. We find $S(17,7)=25\,708\,104\,786>4^{17}$.
+The label $\Up T$ obeys the up-set condition and
+contains the largest ideal, proving the first failure.
+
+To see the second failure, take the source label
+$\{\Pos_{17}\}$, realized by the pure state proportional
+to $\ket{0}^{\otimes17}+\ket{1}^{\otimes17}$ at the
+vector level. Every nontrivial cut has Schmidt rank two
+and a pure state only decomposes on its own ray.
+The source label is contained in the missing target
+label. No map can send the source into an empty class.
+This uses the quantifier over \emph{all} labels in
+\cite[Conjecture~2]{S}. It leaves open the strong
+conversion question restricted to nonempty classes.
+\end{proof}
+
+Seventeen is the first party count at which a uniform
+block-count layer violates this bound for qubits. The
+six- and eight-block layers also violate it at that size. We make no minimality claim
+for the party count among all possible obstructions.
+For any fixed upper bound on local dimension, empty
+labels occur for all sufficiently large $n$. For
+example the number of pair partitions on $2m$ sites
+is $(2m-1)!!$, which eventually exceeds any fixed
+exponential. One can add a distinguished singleton for
+odd $n$. Take the ideal generated by this antichain.
+
+
+\section{One ideal, one state}\label{sec:atom}
+
+Fix a proper ideal $H\in\Lat_n$. Take $q\ge
+\max_{\sigma\in\Max H}|\sigma|$ and local dimension $q$
+at every site. For a word $w\in[q]^n$, write $\eqp(w)$ for
+the partition into equal letters. Let $c_a=a\cdots a$,
+$u=\sum_a\ket{c_a}$ and $C=\sum_a\proj{c_a}$. Define
+\begin{equation}\label{eq:atom}
+ X_H=\proj{u}
+       +\sum_{\substack{w\ {\rm nonconstant}\\\eqp(w)\notin H}}\proj w,
+ \qquad
+ N_H=\tr X_H=\#\{w:\eqp(w)\notin H\}.
+\end{equation}
+This is a positive semidefinite integer matrix.
+We work with unnormalized operators and write
+$\widehat{\Spt}(L)$ for the cone over $\Spt(L)$.
+
+\begin{theorem}\label{th:atom}
+The exact profile of the state in \eqref{eq:atom} is
+\[
+        X_H/N_H\in\Spt(L)\quad\Longleftrightarrow\quad
+                                L\not\subseteq H.
+\]
+In fact $X_H$ is separable on each individual partition
+outside $H$. When $q=\max_{\sigma\in\Max H}|\sigma|$
+and $h=|\Max H|$, the exact white-noise threshold is
+\begin{equation}\label{eq:white}
+ X_H+\epsilon I\in\widehat{\Spt}(H)
+         \quad\Longleftrightarrow\quad
+                 \epsilon\ge\frac{1}{q-2+h}\qquad(\epsilon\ge0).
+\end{equation}
+For unit-trace states mixed with $I/q^n$, the critical
+white fraction is $q^n/(q^n+N_H(q-2+h))$.
+\end{theorem}
+
+\subsection{Product decompositions}
+Given a nonempty set of colors $A\subseteq[q]$ and a
+partition $\pi=\{B_1,\ldots,B_b\}$ form the unnormalized
+block product
+\[
+         \bigotimes_{j=1}^b\ \sum_{a\in A}
+               z_{ja}\,\ket a^{\otimes |B_j|},
+ \qquad z_{ba}=\prod_{j<b}\overline{z_{ja}} .
+\]
+Tensor factors are placed back at their original sites.
+Average its projector over independent uniform cube roots
+of unity for $j<b$ and $a\in A$. Denote the result by
+$Y(\pi,A)$. It has unit diagonal on the words using $A$
+that are constant on each block of $\pi$, and zero diagonal
+elsewhere. Its only off-diagonal entries join two distinct
+constant words with colors in $A$, and they all equal one.
+
+Indeed for a pair of block colorings $a_j,b_j$ the exponents
+tested by the average are entries of
+\[
+                  e_{a_j}-e_{b_j}-e_{a_b}+e_{b_b}.
+\]
+Their absolute values are at most two. Vanishing modulo
+three therefore forces the same difference vector on
+every block. A zero difference gives a diagonal entry,
+and a nonzero difference specifies the same ordered
+pair of distinct colors on each block. The description
+also holds for one block.
+
+If $\pi\notin H$, every coarsening of $\pi$ is outside
+$H$. Thus $X_H-Y(\pi,[q])$ is nonnegative diagonal and is
+fully separable. This proves the positive direction.
+For the negative direction consider any pure product on
+a partition in $H$, grouped further to some $\sigma\in\Max H$.
+If its vector lies in the range of $X_H$, its amplitudes
+on constant words are all equal. Were the common amplitude
+nonzero, every block would have nonzero amplitude on every
+constant color. Give the blocks distinct colors. The word
+thereby obtained has nonzero amplitude and equality
+partition $\sigma$, although it is absent in
+\eqref{eq:atom}. Hence all constants must vanish. Such
+vectors alone cannot produce the constant diagonal of
+$X_H$. This proves the profile assertion, including
+exclusion of mixtures over all of $H$.
+
+\subsection{A sparse observable and the sharp threshold}
+
+For each $\sigma\in\Max H$ select one coloring of its
+blocks by distinct colors and take its $q$ translates
+under cyclic addition to all letters. Let $F$ be the
+diagonal projector onto the resulting $qh$ words.
+Different partitions give disjoint lists since $\eqp(w)$
+recovers the partition. Put
+\begin{equation}\label{eq:witness}
+                   W_H=(q-1)C+F-\proj u .
+\end{equation}
+We prove that $W_H$ is nonnegative on $\Spt(H)$.
+The scalar inequality needed is
+\begin{equation}\label{eq:scalar}
+ \left(\sum_{a=1}^q x_a\right)^2
+ \le(q-1)\sum_{a=1}^q x_a^2+q\left(\prod_{a=1}^q x_a^2\right)^{1/q}
+ \qquad(x_a\ge0).
+\end{equation}
+Here is a short proof. Put $S=\sum x_a$ and
+$G=(\prod x_a^2)^{1/q}$. Maximize $S^2-qG$ on the
+nonnegative unit sphere. On the boundary the result follows
+by Cauchy--Schwarz. At an interior maximum the multiplier
+$\gamma=S^2-qG$ satisfies
+$\gamma x_a^2-Sx_a+G=0$ for every $a$. The equal case
+gives $\gamma=q-1$. For two different positive roots $r,s$
+of multiplicities $k,l$, one has
+$\gamma=S/(r+s)=(kr+ls)/(r+s)\le q-1$. This proves
+\eqref{eq:scalar}.
+
+For a product grouped to $\sigma\in\Max H$, let $x_a$
+be the absolute values of its constant-word amplitudes.
+The product of the squared amplitudes on the $q$
+translates chosen for $\sigma$ equals $\prod_a x_a^2$,
+because each block receives each color once. By the
+arithmetic--geometric mean inequality their sum is
+at least $qG$. Now \eqref{eq:scalar} and the triangle
+inequality give the claimed nonnegativity. In particular
+\[
+              \tr(W_H X_H)=-q,\qquad
+              \tr W_H=q(q-2+h).
+\]
+This proves the lower bound in \eqref{eq:white}, valid
+even for larger $q$.
+
+For equality use a maximal $\sigma_0$ with $q$ blocks
+and set $e=1/(q-2+h)$. Consider the sum
+\begin{equation}\label{eq:repair}
+  e\sum_{\sigma\in\Max H}Y(\sigma,[q])
+      +e\sum_{a=1}^q Y(\sigma_0,[q]\setminus\{a\}).
+\end{equation}
+Each constant off-diagonal entry is $e(h+q-2)=1$ and
+each constant diagonal entry is $1+e$. A nonconstant
+word with equality partition in $H$ can occur only in
+the first sum, and only if its partition is the very
+maximal partition being used. In the second sum at most
+$q-1$ colors occur, so the equality partition would be
+strictly coarser than $\sigma_0$. Thus each such forbidden
+word costs at most $e$. A nonconstant word outside $H$
+costs at most $e(h+q-2)=1$ since at least two colors
+are used. This leaves a nonnegative diagonal remainder
+in $X_H+eI$. The construction includes $q=2$. Adding
+further identity proves \eqref{eq:white}.
+
+\begin{example}
+For four parties take $H$ generated by all partitions
+into three blocks. There are six maximal partitions,
+$q=3$ suffices and $N_H=3+7\cdot6=45$. Each of the
+seven bipartitions is individually separable. The state
+lies outside even the convex hull of the three-block
+classes. The exact white fraction for entering that hull
+is $81/(81+7\cdot45)=9/44$.
+\end{example}
+
+For $H$ generated by bipartitions the construction
+uses two colors. In this case the mixture test already
+follows from the fixed-partition criterion of D\"ur and
+Cirac \cite{DC} by projecting
+each term and summing the resulting cones. It gives
+the same threshold $1/h$. The construction here permits
+maximal partitions with arbitrary block counts, including
+cases that need the higher-color constraints. A related
+companion draft \cite{Colors} studies the broader color-symmetric
+section. The argument here is self-contained.
+
+
+\section{Putting the states together}
+
+\begin{proof}[Proof of Theorem~\ref{th:pos}]
+If $r=0$ all tests are true and any fully separable
+state suffices. Otherwise use the common color count
+$q$ in the theorem. At each site allocate disjoint
+coordinate subspaces of dimension $q$, indexed by local
+classical labels. Condition \eqref{eq:space} permits
+different label tuples for the $r$ maximal false ideals
+$H$. Put a copy of $X_H$ in the corresponding tensor
+product of subspaces and add these operators. Normalize
+by the sum of their traces.
+
+For $L\in U$ no false $H$ contains $L$. Each summand
+therefore passes $L$ by Theorem~\ref{th:atom}, so the
+sum passes. If $L\notin U$ choose a maximal false $H$
+containing $L$. The product of the local projections
+onto its label tuple selects $X_H$ alone. Local
+projection preserves each cone $\widehat{\Spt}(L)$
+because it takes every allowed product to another
+such product or zero. Thus $L$ cannot hold. Equivalently
+use the operator $W_H$ extended by zero outside that
+tuple as a separating observable.
+
+Finally the maximally mixed state $\Omega=I/D$ is
+interior to full separability. For example at each site
+take the projectors onto the standard basis vectors
+and the unnormalized $e_i+\zeta e_j$ for $i<j$ and
+$\zeta\in\{1,-1,i,-i\}$. These span the Hermitian space
+and sum to a positive multiple of the identity. Tensor
+the lists to obtain a spanning positive combination.
+Mixing any member of any nonempty class slightly with
+$\Omega$ therefore moves it into the interior of
+every true test. All false tests remain false by
+closedness and finiteness. Density of rational
+Hermitian trace-one matrices gives the claim. This
+also answers the nonzero-measure question raised
+for nonempty classes in \cite[Sec.~VII]{S}, in the
+ordinary affine volume sense. For the underlying
+interior argument and its use on particular three-qubit
+sets see \cite[Proposition~7.4]{HHK18} and \cite{HKS}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+Use a classical tuple for \emph{each} proper ideal
+$H\in\Lat_n$ and $q=n$ for every tuple. Equal local
+dimensions $n\lceil(K_n-1)^{1/n}\rceil$ suffice.
+For a label $U$ give each tuple weight $1/(K_n-1)$
+and put on it
+\[
+       \begin{cases}
+        X_H/N_H,& H\notin U,\\
+        I/n^n,& H\in U.
+       \end{cases}
+\]
+Use no mass on unused tuples. Denote this state by
+$\sigma_U$. The same local projection proof shows
+$\prof(\sigma_U)=U$. For example $L\notin U$ is
+excluded by its own tuple $H=L$.
+
+For $\Phi_V$, read all local labels, communicate the
+tuple, and replace the local data by independent
+maximally mixed data if the tuple names an ideal
+in $V$. Otherwise keep the data unchanged. Leave unused
+tuples unchanged after reading. Extra local dimensions,
+if any, have their own labels. This is a unital
+deterministic LOCC channel. The projections dephase the
+tuple and the conditional resets are idempotent. Thus
+the displayed composition identity holds on \emph{all}
+operators. On the indicated states the channel
+implements union of labels.
+
+Use the same rational white fraction $\delta>0$ on
+all states and put $\rho_U=(1-\delta)\sigma_U+\delta\Omega$.
+The channel relations persist. For an explicit common
+choice take
+\[
+ \delta=\frac{1}{2\big(1+(K_n-1)n^n(n-2+|\Pos_n|)\big)} .
+\]
+Indeed an extended $W_H$ on a false tuple reads
+$-n/((K_n-1)N_H)$ before mixing, while on $\Omega$
+it reads $n(n-2+|\Max H|)/D$. The new reading stays
+strictly negative. All true tests become interior.
+Conversely an LOCC channel preserves every set in
+\eqref{eq:sets}. Hence it can only increase the true
+label under inclusion.
+\end{proof}
+
+The same conclusions for a chosen subcollection of
+tests containing $\Pos_n$ follow by taking upward
+closures in $\Lat_n$ and restricting back. The
+construction concerns general multipartite systems.
+It imposes no collective-unitary symmetry on the
+individual parties.
+
+\subsection{An invariant realization on groups of qubits}
+
+If the parties are allowed to be laboratories, with
+operations inside each laboratory unrestricted, there
+is also a common-unitary invariant realization. Encode
+a local alphabet of size $d$ in $4\lceil\log_2 d\rceil$
+qubits. For each four-qubit group the product of two
+singlets on pairs $12,34$ and the product on pairs
+$13,24$ are independent, since one has a nonzero
+$0011$ coefficient and the other does not. Both
+transform by the scalar $(\det U)^2$ under
+$U^{\otimes4}$. An orthonormal basis of their span
+therefore encodes one qubit. Tensoring and restricting
+to $d$ coordinates gives a local isometry. Apply
+these isometries to all parties. The encoded density
+matrix is a Werner state of the physical qubits,
+invariant under every common $U\in U(2)$. Isometries
+preserve every test on partitions of laboratories,
+and local compression by their adjoints proves the
+converse. The channels on the encoded subspaces are
+also local to laboratories after communication.
+This observation does not give the same classification
+for partitions splitting a laboratory into its
+physical qubits.
+
+
+\section{How much dimension does universality require?}
+
+We give a self-contained counting argument. The underlying
+methods are the critical point method, Hermite trace forms
+and bounds on polynomial sign conditions. We give the
+degree estimates because the number of convex membership
+tests grows much faster than the number of parties.
+
+\begin{lemma}\label{le:sign}
+The number of sign lists, including zeros, attained by $s$
+real polynomials of degree at most $p$ in $a$ variables
+is at most $(4sp+1)^a$ for integers $s,p\ge1$.
+\end{lemma}
+\begin{proof}
+Choose one representative of each attained list. Take
+$\eta>0$ smaller than every nonzero absolute reading on
+these finitely many points, choosing any positive $\eta$
+if there are none. The two signs for $f\pm\eta$ now
+distinguish the three original signs. Write $Q$ for
+the product of all $2s$ shifted polynomials. The chosen
+points lie in different connected components of
+$\{Q\ne0\}$. For small enough $t>0$,
+\[
+                    Q(x)^2-t\sum_i x_i^{4sp+2}
+\]
+is positive at each chosen point, is nonpositive on
+the boundary of its component and tends to minus infinity
+at infinity. Hence each such component contains a critical
+point. The gradient equations express each $x_i^{4sp+1}$
+through terms of lower total degree. Their quotient
+algebra has dimension at most $(4sp+1)^a$ by monomial
+reduction. Any finite set of distinct common zeros gives
+at least as many independent evaluations by polynomial
+interpolation. This bounds the number of chosen points.
+\end{proof}
+
+\begin{lemma}\label{le:zero}
+Let $F(y,z)$ be a nonnegative real polynomial of degree
+at most an integer $p\ge2$ in parameters $y$ and $k\ge1$ real
+unknowns $z$. Suppose $F(y,z)$ tends to infinity with
+$\norm z$ for each fixed $y$. The existence of a real
+zero in $z$ is determined by signs of at most
+$p^{O(k)}$ polynomials in $y$ of degrees $p^{O(k)}$,
+with absolute constants.
+\end{lemma}
+\begin{proof}
+For $t>0$ use the critical points of
+\[
+                F(y,z)+t^2\sum_i z_i^{2p}.
+\]
+There is a real zero of $F$ if and only if for all
+sufficiently small positive $t$ some real critical
+point has $F<t$. Indeed a zero bounds the perturbed
+minimum by a constant times $t^2$. In its absence the
+unperturbed minimum is positive by the growth condition.
+
+For fixed $y,t$ the gradient equations solve for
+$z_i^{2p-1}$ by polynomials of lower degree with
+denominator $2pt^2$. The monomials with individual
+exponents less than $2p-1$ give a basis of the quotient
+algebra of dimension $b=(2p-1)^k$. For clarity the
+reduction terminates by total degree and is unique.
+If two different powers can be replaced, doing both
+on their original disjoint factors gives the same
+polynomial in either order. Induction on degree then
+makes all complete reductions agree. Thus all multiples
+of the equations have zero remainder, proving independence.
+
+For $g=t-F$ and $g=(t-F)^2$ form the real symmetric
+matrices of the bilinear forms on this algebra
+\[
+          (a_1,a_2)\longmapsto
+             \trn(\text{multiplication by }g a_1 a_2).
+\]
+Their signatures equal the sums of $\sgn(g)$ over
+the distinct real critical points. Here is the trace
+argument, including multiple roots. Over $\CC$ the
+commuting multiplication matrices are simultaneously
+upper triangular, by successive common eigenvectors
+on invariant quotients. Their diagonal characters
+evaluate at common zeros, since the equations vanish
+in the algebra. Every such zero occurs, as evaluation
+there is a common left eigenvector and one may take a
+linear combination distinguishing the finite set of
+points. Thus the trace form factors through evaluation
+with positive integer multiplicities. Interpolation
+allows arbitrary values at the points subject to conjugacy
+for real polynomials. Each nonreal conjugate pair has
+zero signature, since the form on that pair is a real
+part of a complex multiple of a product. The real
+points contribute one sign each. The sum of the two
+signatures is twice the number of real points with
+$F<t$.
+
+To track degrees, the products for a matrix entry,
+including a basis vector for the multiplication trace,
+have degree $O(kp)$ in $z$. Each reduction branch
+takes $O(kp)$ steps. Clear a common positive power
+of $2pt^2$ from the denominators. The resulting
+entries have degree $O(kp^2)$ in $(y,t)$. For each
+resulting matrix $A$, take the leading principal
+minors of $\pm A+uI$ as polynomials in $u$.
+Their signs for sufficiently small $u>0$ determine
+both inertia counts of $A$, by successive symmetric
+pivots, since the shifted minors are monic and zero
+eigenvalues shift positively. The coefficient
+polynomials in $(y,t)$ have degree $O(bkp^2)$.
+For fixed $t$, use the first nonvanishing coefficient
+in increasing powers of $u$. For eventual behavior
+as $t$ decreases to zero do the same in increasing
+powers of $t$ in each coefficient. Identically zero
+coefficients are recognized by zero signs. The resulting
+number of signs and the degrees are polynomial in
+$b,k,p$, hence $p^{O(k)}$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:size}]
+Put $B=|\Pos_n|$, $K=K_n$.
+Partition the $K$ ideals into at most $B$ layers by
+cardinality. A largest layer has at least $K/B$ members
+and is an antichain. Its nonempty subfamilies generate
+distinct up-sets. Thus any universal system must realize
+at least $2^{K/B}-1$ labels.
+
+Conversely apply the rank argument to every test.
+Enumerate lists of $D^2$ partitions, allowing repetitions
+and zero weights. There are at most $B^{D^2}$ lists.
+For each list, membership using it is described by a
+polynomial zero test. Write a normalized block vector
+for every block of each entry. Write the weights as
+squares of real numbers $r_j$ with $\sum r_j^2=1$.
+Use the sum of squares of all normalization residuals
+and the squared Frobenius norm of the difference
+between the reconstructed mixture and the input
+Hermitian matrix. This polynomial is coercive in all
+unknowns for fixed input because of the normalization
+residuals. Its degree is $O(n)$. The sum of the block
+dimensions for a partition is at most $D$, since
+$a+b\le ab$ for integers $a,b\ge2$. There are therefore
+$O(D^3)$ real unknowns and $D^2$ real input parameters.
+
+By Lemma~\ref{le:zero}, signs of at most
+$B^{D^2}n^{O(D^3)}$ polynomials of degrees
+$n^{O(D^3)}$ suffice for all lists. The full profile
+follows, since an ideal passes if and only if it
+contains a successful list. Lemma~\ref{le:sign}
+bounds the logarithm of the number of profiles by
+\[
+       O(D^4\log B+D^5\log n)=O(D^5\log n),
+\]
+using $B\le n^n$ and $D\ge2^n$.
+Thus $D^5\log n$ is at least a constant times $K/B$
+for large $n$. The partition poset itself has a layer
+of size at least $B/n$, so $K\ge2^{B/n}-1$. Since
+already $B\ge2^{n-1}$, we have
+$\log(B\log n)=o(\log K)$. This proves the lower
+bound for $D_n$. The total dimension in
+Theorem~\ref{th:joint} is at most $(2n)^nK=K^{1+o(1)}$,
+proving the upper bounds.
+
+For equal local dimensions we can reduce the cost
+of the zero test. Keep only partitions whose blocks
+have size at most $t=\lceil 3n\log\log n/\log n\rceil$,
+for $n$ sufficiently large. The number $b$ of removed
+partitions is at most $2^n n^{n-t}$, by specifying
+a large block and a partition of the remaining sites.
+For $m=\lfloor n/\log n\rfloor$ there are at least
+$m^{n-m}$ partitions formed by attaching each of the
+last $n-m$ parties to one of $m$ separate anchors.
+Consequently $b=o(B/n)$ by taking logarithms.
+Intersection with the retained down-set is nonempty
+and loses at most $b$ bits of information per ideal,
+so there are at least $K/2^b=K^{1-o(1)}$ retained
+ideals. These are themselves full-system ideals.
+Use their largest cardinality layer to give the lower
+bound on profile counts, taking full upward closures
+of its subfamilies. The lower bound on the logarithm
+is now $K^{1-o(1)}$.
+
+In the list count for these tests, every block has
+dimension at most $D^{t/n}=D^{o(1)}$. The unknowns
+therefore number at most $D^{2+o(1)}$, including all
+block coordinates and weights. Inserting this in the
+two lemmas gives an upper bound of $D^{4+o(1)}$
+for the logarithm of the restricted profile count.
+Here $n\le\log_2 D$. This gives the equal-dimension
+lower bound.
+
+Finally take a chain of $K$ nonempty up-sets by adding
+the tests in reverse linear extension order.
+The adjoint channels $\Phi_V^*$ are unital completely
+positive projections by the composition law. Their ranges
+are their fixed spaces. For $V\subsetneq W$ the
+range of $\Phi_W^*$ lies strictly inside that of
+$\Phi_V^*$. Indeed equality, together with the two
+ordered composition identities, would give equal
+channels. Yet $\Phi_V$ fixes $\rho_V$ whereas
+$\Phi_W$ sends it to $\rho_W$ of a different class.
+
+Each range is a unital $*$-subalgebra. In fact the
+faithful state $\rho_{\Lat_n}$ is fixed by all
+$\Phi_V$. For $X$ in the adjoint fixed space, the
+Schwarz inequality gives $\Phi_V^*(X^*X)\ge X^*X$,
+as follows by applying complete positivity to the
+two-by-two block matrix with block rows
+$(X^*X,X^*)$ and $(X,I)$. The faithful state gives
+zero reading on the difference, forcing equality.
+Polarization and preservation of adjoints give the
+algebra assertion.
+
+A strict chain of unital $*$-subalgebras of $M_D$
+has at most $2D-1$ members \cite[Lemma~3.5]{JR}.
+To recall the count, a direct sum of matrix algebras
+of sizes $a_i$ has height $\sum_i(2a_i-1)$.
+Under a unital inclusion into one with sizes $b_j$
+the multiplicities $c_{ji}$ satisfy $b_j=\sum_i c_{ji}a_i$
+with no zero row or column, by the finite-dimensional
+$*$-algebra decomposition. The height gain is
+\[
+  2\sum_i a_i\big(\sum_j c_{ji}-1\big)+\# i-\# j
+             \ \ge\ 2\sum_{ij}c_{ji}-\# i-\# j\ge0 ,
+\]
+where $\# i,\# j$ count simple summands. Equality requires
+a permutation multiplicity matrix and hence equal
+algebras by dimension. Thus $K\le2D-1$.
+This last inequality uses the joint channel law
+and a faithful common fixed state. It need not hold
+by the same argument for weak conversions witnessed
+by different representatives.
+\end{proof}
+
+\section{Small systems and scope}
+
+For three parties the full classification has twenty
+labels. Han and Kye \cite{HK} showed that all twenty
+are attained already on three qubits. Our sufficient
+dimensions can be much larger than necessary. The
+distinction between the two questions is visible even
+here. Existence of one state for each label does not
+prescribe conversions of an arbitrary supplied state.
+
+For four parties the fifteen partitions give $346$
+nonempty ideals. The proper nonempty ideals have width
+$45$. These finite counts have short certificates in
+the accompanying code. One enumerates down-sets by
+bit masks, exhibits $45$ incomparable members, and
+covers all $345$ proper ideals by $45$ chains.
+Thus $r\le45$. Unless the only maximal false ideal
+consists of the singleton partition, every maximal
+partition of a maximal false ideal has at most three
+blocks. Indeed that exceptional ideal is comparable
+with every nonempty ideal. Therefore $d_i=9$ suffices
+for every label individually by \eqref{eq:space},
+using $3^4\ge45$ and treating the exception with $q=4$.
+
+The tests here use the full level-II lattice and the
+level-III labels in \cite[Eqs.~(43)--(46)]{S}. The restriction
+to one partition at a time is related to the separability
+polytopes of \cite{Z}. The corresponding question for
+statistical correlation \cite{SC} uses different state
+sets. Lattices obtained by iterating intersections and
+convex hulls \cite{HKS,HHK} have additional tests that
+are outside our quantifiers. For more general sign
+condition estimates see \cite{BPR}. No minimality
+of the sufficient dimensions for a given label is
+assumed.
+
+\subsection*{Verification materials}
+The accompanying Lean sources cover the rank obstruction, the
+seventeen-qubit example, realization with growing dimensions,
+interior points and the simultaneous family with its explicit
+finite local protocol. The positive conversion statement concerns
+chosen representatives. The dimension asymptotics in
+Theorem~\ref{th:size} rely on the written proof. The supplement
+includes exact finite checks and replay instructions.
+
+\begin{thebibliography}{10}
+\bibitem{BPR} S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{An asymptotically tight bound on the number of
+semi-algebraically connected components of realizable
+sign conditions}, \arx{math/0603256}.
+\bibitem{DC} W.~D\"ur and J.~I.~Cirac,
+\emph{Classification of multi-qubit mixed states:
+separability and distillability properties},
+\arx{quant-ph/9911044}.
+\bibitem{HHK18} K.-C.~Ha, K.~H.~Han and S.-H.~Kye,
+\emph{Separability of multi-qubit states in terms of
+diagonal and anti-diagonal entries}, \arx{1803.00175}.
+\bibitem{HHK} K.-C.~Ha, K.~H.~Han and S.-H.~Kye,
+\emph{There exist infinitely many kinds of partial
+separability/entanglement}, \arx{2112.05338}.
+\bibitem{HK} K.~H.~Han and S.-H.~Kye,
+\emph{Construction of three-qubit biseparable states
+distinguishing kinds of entanglement in a partial
+separability classification}, \arx{1812.01227}.
+\bibitem{HKS} K.~H.~Han, S.-H.~Kye and S.~Szalay,
+\emph{Partial separability/entanglement violates
+distributive rules}, \arx{1911.06496}.
+\bibitem{JR} S.~Jaques and M.~Rahaman, \emph{Spectral
+properties of tensor products of channels}, \arx{1710.00427}.
+\bibitem{Colors} J.~McBee, \emph{A polyhedral test for
+mixed GHZ states in every local dimension}, companion draft.
+\bibitem{Thesis} S.~Szalay, \emph{Quantum entanglement in
+finite-dimensional Hilbert spaces}, \arx{1302.4654}.
+\bibitem{S} S.~Szalay, \emph{Multipartite entanglement
+measures}, \arx{1503.06071}.
+\bibitem{SC} S.~Szalay, \emph{The classification of
+multipartite quantum correlation}, \arx{1806.04392}.
+\bibitem{SK} S.~Szalay and Z.~K\"ok\'enyesi,
+\emph{Partial separability revisited: Necessary and
+sufficient criteria}, \arx{1206.6253}.
+\bibitem{Z} R.~R.~Zapatrin, \emph{Combinatorial topology
+of multipartite entangled states}, \arx{quant-ph/0207058}.
+\end{thebibliography}
+\end{document}
+

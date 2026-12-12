@@ -1,0 +1,475 @@
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+✔ [8924/9020] Built PlusFour.Sparse (1.2s)
+✔ [8925/9020] Built PlusFour.Jet (1.7s)
+✔ [8926/9020] Built Blind (3.9s)
+✔ [8927/9020] Built AlonTarsiOrders.PairingMobius (4.8s)
+✔ [8928/9020] Built AlonTarsiOrders.PairingSign (4.7s)
+✔ [8929/9020] Built AlonTarsiOrders.ClassificationEGF (4.7s)
+✔ [8930/9020] Built AlonTarsiOrders.SignCancellation (5.7s)
+✔ [8931/9020] Built AlonTarsiOrders.PadicDigits (4.5s)
+✔ [8932/9020] Built AlonTarsiOrders.ForestExpansion (4.6s)
+✔ [8933/9020] Built Common.WeightedPermanent (4.1s)
+✔ [8934/9020] Built Common.LatinSquare (3.0s)
+⚠ [8935/9020] Built AlonTarsiOrders.ClassificationPowers (14s)
+warning: AlonTarsiOrders/ClassificationPowers.lean:67:32: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:67:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:67:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:67:32: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:67:51: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:106:9: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:122:11: Variable name `β` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:146:9: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:161:10: Variable name `α` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _α
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:167:12: Variable name `β` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:170:12: Variable name `β` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _β
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:253:34: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:61: This simp argument is unused:
+  cf3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:66: This simp argument is unused:
+  cf4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:71: This simp argument is unused:
+  cf5
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:76: This simp argument is unused:
+  cf6
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:81: This simp argument is unused:
+  cf7
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:280:102: This simp argument is unused:
+  cf11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf12, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:281:4: This simp argument is unused:
+  cf12
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf13, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:281:10: This simp argument is unused:
+  cf13
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf14, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:281:16: This simp argument is unused:
+  cf14
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf15, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:281:22: This simp argument is unused:
+  cf15
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf16]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationPowers.lean:281:28: This simp argument is unused:
+  cf16
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [wST, cf0, cf1, cf2, cf3, cf4, cf5, cf6, cf7, cf8, cf9, cf10, cf11, cf12, cf13, cf14, cf15]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8936/9020] Built PlusFour.CodeJet (1.5s)
+✔ [8937/9020] Built AlonTarsiOrders.CircuitPolynomial (5.7s)
+✔ [8938/9020] Built AlonTarsiOrders.PairingAlgebra (5.2s)
+✔ [8939/9020] Built AlonTarsiOrders.ClassificationExpansion (4.0s)
+✔ [8940/9020] Built AlonTarsiOrders.MatrixTree (4.0s)
+✔ [8941/9020] Built PlusFour.Expand (1.4s)
+✔ [8942/9020] Built Common.PermanentFormula (4.0s)
+✔ [8943/9020] Built AlonTarsiOrders.SecondDigit (12s)
+✔ [8944/9020] Built AlonTarsiOrders.PairingTokens (4.0s)
+✔ [8945/9020] Built AlonTarsiOrders.ClassificationLeibniz (4.7s)
+✔ [8946/9020] Built AlonTarsiOrders.Lucas (7.9s)
+✔ [8947/9020] Built Common.DeterminantFormula (4.2s)
+✔ [8948/9020] Built AlonTarsiOrders.BEST (5.4s)
+✔ [8949/9020] Built AlonTarsiOrders.ClassificationSeries (4.0s)
+✔ [8950/9020] Built AlonTarsiOrders.ClassificationWeights (4.7s)
+⚠ [8951/9020] Built AlonTarsiOrders.ClassificationTransfer (4.6s)
+warning: AlonTarsiOrders/ClassificationTransfer.lean:63:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:66:6: `finRotate_succ_apply` has been deprecated: Use `finRotate_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {n : ℕ} (i : Fin n), (finRotate n) i = i + 1
+instead of
+  ∀ {n : ℕ} (i : Fin (n + 1)), (finRotate (n + 1)) i = i + 1
+warning: AlonTarsiOrders/ClassificationTransfer.lean:81:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:83:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:84:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: AlonTarsiOrders/ClassificationTransfer.lean:126:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.mem_supported`:
+  [DecidableEq L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationTransfer.lean:164:22: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:203:30: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:209:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.pow_apply_eq_iterate`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationTransfer.lean:260:40: `finRotate_succ_apply` has been deprecated: Use `finRotate_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {n : ℕ} (i : Fin n), (finRotate n) i = i + 1
+instead of
+  ∀ {n : ℕ} (i : Fin (n + 1)), (finRotate (n + 1)) i = i + 1
+warning: AlonTarsiOrders/ClassificationTransfer.lean:280:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:284:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:297:21: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:298:21: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:302:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:342:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:360:65: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: AlonTarsiOrders/ClassificationTransfer.lean:364:38: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8952/9020] Built AlonTarsiOrders.Unipotent (4.1s)
+✔ [8953/9020] Built AlonTarsiOrders.FullLayers (5.2s)
+✔ [8954/9020] Built AlonTarsiOrders.ClassificationReduce (4.3s)
+✔ [8955/9020] Built AlonTarsiOrders.Pairing (4.3s)
+✔ [8956/9020] Built AlonTarsiOrders.CircuitDet (5.5s)
+✔ [8957/9020] Built AlonTarsiOrders.ClassificationRestrict (4.9s)
+✔ [8958/9020] Built AlonTarsiOrders.ClassificationClosure (4.4s)
+⚠ [8959/9020] Built AlonTarsiOrders.ClassificationGF (15s)
+warning: AlonTarsiOrders/ClassificationGF.lean:140:35: This simp argument is unused:
+  map_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationGF.lean:353:8: Unused tactic linter: `(try simp only [mul_inv_cancel₀ hn0])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [8960/9020] Built AlonTarsiOrders.LadderReduction (4.9s)
+✔ [8961/9020] Built AlonTarsiOrders.LadderSum (4.7s)
+✔ [8962/9020] Built AlonTarsiOrders.PairingCongruence (6.6s)
+✔ [8963/9020] Built AlonTarsiOrders.ClassificationSplit (4.3s)
+✔ [8964/9020] Built AlonTarsiOrders.ClassificationStructure (4.2s)
+✔ [8965/9020] Built AlonTarsiOrders.ClassificationLocal (4.6s)
+✔ [8966/9020] Built AlonTarsiOrders.FullLayerReduction (4.8s)
+⚠ [8967/9020] Built AlonTarsiOrders.ClassificationCycles (11s)
+warning: AlonTarsiOrders/ClassificationCycles.lean:59:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:59:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:60:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:60:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:90: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:39: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, h3, and_self, true_and, and_false, false_and, if_true, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:49: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, h3, and_self, and_true, and_false, false_and, if_true, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:141:81: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, h3, and_self, and_true, true_and, and_false, false_and, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:173:26: This simp argument is unused:
+  Fintype.sum_sum_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Φ, kappaW, sgnIf, Fin.sum_univ_three, Fin.sum_univ_two, SU, Ssig, Stau]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:173:48: This simp argument is unused:
+  Fin.sum_univ_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Φ, kappaW, sgnIf, Fintype.sum_sum_type, Fin.sum_univ_two, SU, Ssig, Stau]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:173:68: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Φ, kappaW, sgnIf, Fintype.sum_sum_type, Fin.sum_univ_three, SU, Ssig, Stau]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationCycles.lean:218:14: `finRotate_succ_apply` has been deprecated: Use `finRotate_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {n : ℕ} (i : Fin n), (finRotate n) i = i + 1
+instead of
+  ∀ {n : ℕ} (i : Fin (n + 1)), (finRotate (n + 1)) i = i + 1
+warning: AlonTarsiOrders/ClassificationCycles.lean:245:30: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:248:34: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationCycles.lean:249:20: `if_false` has been deprecated: Use `ite_false` instead
+✔ [8968/9020] Built AlonTarsiOrders.ClassificationTheta (4.4s)
+⚠ [8969/9020] Built AlonTarsiOrders.ClassificationMarks (6.2s)
+warning: AlonTarsiOrders/ClassificationMarks.lean:40:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.ClassificationGF.prod_dual`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationMarks.lean:70:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: AlonTarsiOrders/ClassificationMarks.lean:80:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationMarks.lean:87:57: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DualNumber.eps, fst_mul, snd_mul, fst_inr, snd_inr, zero_mul, smul_eq_mul, zero_add,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, h1, one_mul, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationMarks.lean:87:79: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DualNumber.eps, fst_mul, snd_mul, fst_inr, snd_inr, zero_mul, smul_eq_mul, zero_add,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, mul_one, h1, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationMarks.lean:147:55: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Leps, Lfun, fst_mul, snd_mul, fst_inl, snd_inl, fst_add, snd_add, smul_eq_mul,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, mul_zero, add_zero, zero_smul, smul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationMarks.lean:147:65: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Leps, Lfun, fst_mul, snd_mul, fst_inl, snd_inl, fst_add, snd_add, smul_eq_mul,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, zero_mul, add_zero, zero_smul, smul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationMarks.lean:147:85: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Leps, Lfun, fst_mul, snd_mul, fst_inl, snd_inl, fst_add, snd_add, smul_eq_mul,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, zero_mul, mul_zero, add_zero, smul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8970/9020] Built AlonTarsiOrders.MainTheorems (4.7s)
+✔ [8971/9020] Built PlusFour.Marker (4.3s)
+⚠ [8972/9020] Built AlonTarsiOrders.ClassificationLetters (8.6s)
+warning: AlonTarsiOrders/ClassificationLetters.lean:34:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.ClassificationGF.restrictPerm_pow_apply`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:70:80: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:172:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:263:32: This simp argument is unused:
+  Finset.prod_const_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_const, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:263:55: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_const, Finset.prod_const_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:304:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.ClassificationGF.enc_B`:
+  hv
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hv in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:322:18: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:325:80: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:368:68: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [psiL, PsiA, leibPsi_eq_lpsi, eπ, eσ, eτ, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:379:0: automatically included section variable(s) unused in theorem `AlonTarsiOrders.ClassificationGF.mem_image_perm`:
+  hv
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hv in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:494:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: AlonTarsiOrders/ClassificationLetters.lean:510:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: AlonTarsiOrders/ClassificationLetters.lean:514:24: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:523:24: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:524:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:534:24: `if_true` has been deprecated: Use `ite_true` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:535:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:542:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: AlonTarsiOrders/ClassificationLetters.lean:552:24: `if_false` has been deprecated: Use `ite_false` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:664:55: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: AlonTarsiOrders/ClassificationLetters.lean:671:55: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8973/9020] Built AlonTarsiOrders.Classification (3.6s)
+✔ [8974/9020] Built AlonTarsiOrders.OrderTwentySix (3.6s)
+✔ [8975/9020] Built AlonTarsiOrders.Janssen (4.1s)
+✔ [8976/9020] Built PlusFour.Bridge (3.9s)
+✔ [8977/9020] Built PlusFour.Frozen (3.8s)
+✔ [8978/9020] Built PlusFour.Match (3.7s)
+✔ [8979/9020] Built PlusFour.Pairs (3.6s)
+✔ [8980/9020] Built PlusFour.Parity (3.7s)
+✔ [8981/9020] Built PlusFour.Parts (5.4s)
+✔ [8982/9020] Built PlusFour.Keys (4.9s)
+✔ [8983/9020] Built PlusFour.Moments (3.9s)
+✔ [8984/9020] Built PlusFour.Rows (3.7s)
+✔ [8985/9020] Built PlusFour.Alphabet (6.2s)
+✔ [8986/9020] Built PlusFour.Shuffle (3.7s)
+✔ [8987/9020] Built PlusFour.Pivot (3.8s)
+✔ [8988/9020] Built PlusFour.Canonical (3.9s)
+✔ [8989/9020] Built PlusFour.Cover (4.4s)
+✔ [8990/9020] Built PlusFour.Coordinates (4.5s)
+✔ [8991/9020] Built PlusFour.Action (4.7s)
+✔ [8992/9020] Built PlusFour.Decode (4.8s)
+✔ [8993/9020] Built PlusFour.Weyl (3.0s)
+✔ [8994/9020] Built PlusFour.Gaussian (3.8s)
+✔ [8995/9020] Built PlusFour.Seed (3.9s)
+✔ [8996/9020] Built PlusFour.Recurrence (4.5s)
+✔ [8997/9020] Built PlusFour.Wick (4.5s)
+✔ [8998/9020] Built PlusFour.Combine (4.1s)
+✔ [8999/9020] Built PlusFour.Table (4.1s)
+✔ [9000/9020] Built PlusFour.Diagonal (4.1s)
+✔ [9001/9020] Built PlusFour.DAG0 (37s)
+✔ [9002/9020] Built PlusFour.TableData (21s)
+✔ [9003/9020] Built PlusFour.DAG1 (27s)
+✔ [9004/9020] Built PlusFour.DAG2 (26s)
+✔ [9005/9020] Built PlusFour.DAG3 (26s)
+✔ [9006/9020] Built PlusFour.DAG4 (16s)
+✔ [9007/9020] Built PlusFour.WickBatch0 (19s)
+✔ [9008/9020] Built PlusFour.WickBatch1 (29s)
+✔ [9009/9020] Built PlusFour.WickBatch2 (34s)
+✔ [9010/9020] Built PlusFour.Grid (11s)
+✔ [9011/9020] Built PlusFour.WickBatch3 (42s)
+✔ [9012/9020] Built PlusFour.WickBatch4 (41s)
+✔ [9013/9020] Built PlusFour.WickGrid (4.6s)
+✔ [9014/9020] Built PlusFour.Numerator (5.8s)
+✔ [9015/9020] Built PlusFour.Eval (3.8s)
+✔ [9016/9020] Built PlusFour.Exact (65s)
+✔ [9017/9020] Built PlusFour.Result (3.6s)
+✔ [9018/9020] Built PlusFour.Review (3.6s)
+✔ [9019/9020] Built PlusFour (3.5s)
+Build completed successfully (9020 jobs).
+lake build PlusFour  770.82s user 240.39s system 219% cpu 7:39.86 total

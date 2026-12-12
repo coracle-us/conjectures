@@ -1,0 +1,325 @@
+@[reducible] def SchaperQuestion.Box : List ℕ → Type :=
+fun (l : List ℕ) => (i : Fin l.length) × Fin (l.get i)
+@[reducible] def SchaperQuestion.Label : List ℕ → Type :=
+fun (l : List ℕ) => Fin (Fintype.card (SchaperQuestion.Box l))
+@[reducible] def SchaperQuestion.Tableau : List ℕ → Type :=
+fun (l : List ℕ) => SchaperQuestion.Label l ≃ SchaperQuestion.Box l
+@[reducible] def SchaperQuestion.Record : List ℕ → Type :=
+fun (l : List ℕ) => SchaperQuestion.Label l → Fin l.length
+@[reducible] def SchaperQuestion.Ambient : List ℕ → Type :=
+fun (l : List ℕ) => SchaperQuestion.Record l → ℤ
+def SchaperQuestion.column : {l : List ℕ} → SchaperQuestion.Box l → ℕ :=
+fun {l : List ℕ} (x : SchaperQuestion.Box l) => ↑x.snd
+@[reducible] def SchaperQuestion.ColGroup : List ℕ → Type :=
+fun (l : List ℕ) =>
+  { g : Equiv.Perm (SchaperQuestion.Box l) //
+    ∀ (x : SchaperQuestion.Box l), SchaperQuestion.column (g x) = SchaperQuestion.column x }
+def SchaperQuestion.columnSum : {l : List ℕ} → SchaperQuestion.Tableau l → SchaperQuestion.Ambient l :=
+fun {l : List ℕ} (s : SchaperQuestion.Tableau l) (u : SchaperQuestion.Record l) =>
+  ∑ g : SchaperQuestion.ColGroup l,
+    if (fun (i : SchaperQuestion.Label l) => (↑g (s i)).fst) = u then ↑(Equiv.Perm.sign ↑g) else 0
+def SchaperQuestion.specht : (l : List ℕ) → Submodule ℤ (SchaperQuestion.Ambient l) :=
+fun (l : List ℕ) => Submodule.span ℤ (Set.range SchaperQuestion.columnSum)
+def SchaperQuestion.divisibleLayer : (l : List ℕ) → ℕ → ℕ → Set (SchaperQuestion.Ambient l) :=
+fun (l : List ℕ) (p i : ℕ) =>
+  {x : SchaperQuestion.Ambient l |
+    x ∈ SchaperQuestion.specht l ∧ ∀ y ∈ SchaperQuestion.specht l, ↑p ^ i ∣ ∑ u : SchaperQuestion.Record l, x u * y u}
+def SchaperQuestion.reduced : (l : List ℕ) → (p : ℕ) → ℕ → Set (SchaperQuestion.Record l → ZMod p) :=
+fun (l : List ℕ) (p i : ℕ) =>
+  (fun (x : SchaperQuestion.Ambient l) (u : SchaperQuestion.Record l) => ↑(x u)) '' SchaperQuestion.divisibleLayer l p i
+def SchaperQuestion.AtLeastThree : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) =>
+  SchaperQuestion.divisibleLayer l p 3 = ↑(SchaperQuestion.specht l) ∧
+    ∀ i < 3, SchaperQuestion.reduced l p i = SchaperQuestion.reduced l p (i + 1)
+def SchaperQuestion.Diagram : List ℕ → Prop :=
+fun (l : List ℕ) => (∀ k ∈ l, 0 < k) ∧ List.Pairwise (fun (x1 x2 : ℕ) => x1 ≥ x2) l
+def SchaperQuestion.Block : List ℕ → List ℕ → Prop :=
+fun (l w : List ℕ) => ∃ (u : List ℕ) (v : List ℕ), l = u ++ w ++ v
+def SchaperQuestion.Spread : List ℕ → ℕ → Prop :=
+fun (w : List ℕ) (d : ℕ) => ∀ x ∈ w, ∀ y ∈ w, x ≤ y + d
+def SchaperQuestion.First : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) =>
+  ∃ (a : ℕ) (b : ℕ) (c : ℕ) (u : List ℕ) (v : List ℕ) (w : List ℕ) (z : List ℕ),
+    l = u ++ List.replicate p a ++ v ++ List.replicate p b ++ w ++ List.replicate p c ++ z
+def SchaperQuestion.Second : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) =>
+  ∃ (w : List ℕ),
+    w.length = 2 * p - 1 ∧
+      SchaperQuestion.Spread w 1 ∧
+        p ≤ (List.filter (fun (k : ℕ) => decide (2 ≤ k)) w).length ∧
+          ∃ (k : ℕ) (u : List ℕ) (v : List ℕ) (z : List ℕ),
+            l = u ++ w ++ v ++ List.replicate p k ++ z ∨ l = u ++ List.replicate p k ++ v ++ w ++ z
+def SchaperQuestion.Third : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) => ∃ k ≥ 2, SchaperQuestion.Block l (List.replicate (2 * p) k)
+def SchaperQuestion.Fourth : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) => ∃ k ≥ 3, SchaperQuestion.Block l (List.replicate p k ++ List.replicate p (k - 1))
+def SchaperQuestion.Fifth : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) =>
+  ∃ (w : List ℕ),
+    SchaperQuestion.Block l w ∧
+      w.length = 3 * p - 2 ∧
+        SchaperQuestion.Spread w 2 ∧
+          2 * p - 1 ≤ (List.filter (fun (k : ℕ) => decide (2 ≤ k)) w).length ∧ ∃ k ≥ 3, p ≤ List.count k w
+def SchaperQuestion.Criterion : List ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p : ℕ) =>
+  SchaperQuestion.First l p ∨
+    SchaperQuestion.Second l p ∨ SchaperQuestion.Third l p ∨ SchaperQuestion.Fourth l p ∨ SchaperQuestion.Fifth l p
+def SchaperQuestion.Conjecture42 : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    Odd p → ∀ (l : List ℕ), SchaperQuestion.Diagram l → SchaperQuestion.Criterion l p → SchaperQuestion.AtLeastThree l p
+def SchaperQuestion.RemainingFamily : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    Odd p →
+      ∀ (a b c : ℕ),
+        a < p →
+          b < p →
+            a + b + c = 3 * p - 2 →
+              SchaperQuestion.AtLeastThree (List.replicate a 5 ++ List.replicate b 4 ++ List.replicate c 3) p
+def SchaperQuestion.Exactly : List ℕ → ℕ → ℕ → Prop :=
+fun (l : List ℕ) (p d : ℕ) =>
+  SchaperQuestion.divisibleLayer l p d = ↑(SchaperQuestion.specht l) ∧
+    SchaperQuestion.divisibleLayer l p (d + 1) ≠ ↑(SchaperQuestion.specht l) ∧
+      (∀ i < d, SchaperQuestion.reduced l p i = SchaperQuestion.reduced l p (i + 1)) ∧
+        SchaperQuestion.reduced l p d ≠ SchaperQuestion.reduced l p (d + 1)
+def SchaperQuestion.Threshold : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    Odd p →
+      ∀ (a b c : ℕ),
+        a < p →
+          b < p →
+            a + b + c = 3 * p - 2 →
+              SchaperQuestion.Exactly (List.replicate a 5 ++ List.replicate b 4 ++ List.replicate c 3) p
+                (if c < 2 * p then 3 else 4)
+Schaper.remaining : SchaperQuestion.RemainingFamily
+Schaper.conjecture42 : SchaperQuestion.Conjecture42
+Schaper.threshold : SchaperQuestion.Threshold
+'Schaper.last_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.transfer_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.sh_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.exists_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.ev_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.adj_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_C_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.act_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.action_fis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.check_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_fis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.translate_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.tr_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.tr_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.tr_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.probe_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cutBelt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cutBelt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cutBelt_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.first_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.legal_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.on_specht' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.legal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.belt_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.belt_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.belt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.atC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.atX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.head_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.co_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.co_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.co_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.co_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.lin_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.along_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.extend_thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.bottom4_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.fourth_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.bottom4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.ev_subst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.chain_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.eval_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.eval_dquad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.test_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.depth_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.depth_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.up_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.flag_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.flag_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.flag_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.flag_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.flag_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.head_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.head_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.widen_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.widen_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Depth.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.of_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.exact_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.diagram543' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cut_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.first_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.first_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.rank_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.rank_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.weight_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.contract_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.at_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.partial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.tri_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.tri_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.semi_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Semi.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.semi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Semi.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Semi.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cuts_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.witness_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.same_run' depends on axioms: [propext]
+'Schaper.four_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.first_count_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.second_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.third_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.from_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.to_specht' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.place_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.column_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.deepen_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.once1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.twice1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.two_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.two_high'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.two_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.hist_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.card_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.signRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.clear_cut_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.last_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.diff_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.last_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.lower_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.merge_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.op_co' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.test_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Test.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Test.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.alt_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cost_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.divisor_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.signed_out' depends on axioms: [propext]
+'Schaper.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.deepen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.Bound.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.route_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.route_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.rev_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.rev_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.small_fac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.antidiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.three_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.conjecture42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cut_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cut_zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.cut_zero_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.root_headD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.act_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.act_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.inCol_eq' depends on axioms: [propext]
+'Schaper.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.find_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.four_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.signed_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.full_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.mixed23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.mixed12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.triple_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.triple_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.last_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.third_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.triple_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.triple_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.block_pos' depends on axioms: [propext]
+'Schaper.Bound.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.max_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.parts_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.parts_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.short_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.long_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schaper.windows' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+replaying Schaper with --fresh
+replaying Schaper with --fresh
+lake env leanchecker -v --fresh Schaper  1169.64s user 21.08s system 95% cpu 20:45.12 total
+Exit code 0

@@ -1,0 +1,66 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Fresh build directory [path omitted]
+Checking Imports
+Checking Scalar
+Checking Potential
+Checking Rectangle
+Checking Swap
+Checking Energy
+Checking Basis
+Checking Tiles
+Checking Colors
+Checking Moves
+Checking Balance
+Checking Correlation
+'Corr.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.Pair.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Palette
+Checking Spectrum
+Checking Field
+Checking Representation
+'Corr.finite_field_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lift
+Checking Blocks
+Checking Counts
+Checking Odds
+'Corr.DW.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Copies
+Checking Weights
+'Corr.weighted_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.weighted_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Constants
+'Corr.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.finite_field_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.field_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Corr.correlation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (M : Matroid α) (e f : α) (hne : e ≠ f) :
+  4 * ↑(Corr.cell M e f true true) * ↑(Corr.cell M e f false false) ≤
+    (3 + 2 * √2) * ↑(Corr.cell M e f true false) * ↑(Corr.cell M e f false true)
+Corr.weighted_correlation.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (M : Matroid α) (e f : α) (hne : e ≠ f)
+  (w : α → ℝ) (hw : ∀ (i : α), 0 < w i) :
+  4 * Corr.mass M w e f true true * Corr.mass M w e f false false ≤
+    (3 + 2 * √2) * Corr.mass M w e f true false * Corr.mass M w e f false true
+Corr.code_correlation.{u_1, u_2, u_3} {α : Type u_1} {κ : Type u_2} {V : Type u_3} [DecidableEq α] [Fintype α]
+  [Fintype κ] [Zero κ] [One κ] [NeZero 1] (M : Matroid α) {v : α → V → κ} (hv : Corr.Code M v) (x₀ : V)
+  (h₀ : ∀ (i : α), v i x₀ = 0) (e f : α) (hne : e ≠ f) :
+  Corr.factor ↑(Fintype.card κ) ^ 2 * (↑(Corr.cell M e f true true) * ↑(Corr.cell M e f false false)) ≤
+    ↑(Corr.cell M e f true false) * ↑(Corr.cell M e f false true)
+Corr.finite_field_upper (K : Type) [Field K] [Fintype K] : Corr.fieldConstant K ≤ 1 / Corr.factor ↑(Fintype.card K) ^ 2
+Corr.small_field (K : Type) [Field K] [Fintype K] (hq : Fintype.card K ≤ 4) : Corr.fieldConstant K < 4 / 3
+Corr.infinite_field_lower (K : Type) [Field K] [Infinite K] : 4 / 3 ≤ Corr.fieldConstant K
+Corr.interval : 4 / 3 ≤ Corr.matroidConstant ∧ Corr.matroidConstant ≤ (3 + 2 * √2) / 4
+Corr.field_dependence (K : Type) [Field K] [Infinite K] : Corr.fieldConstant (ZMod 2) < Corr.fieldConstant K
+'Corr.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.Pair.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.code_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.DW.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.weighted_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.weighted_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.finite_field_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.small_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.infinite_field_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.field_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Constants with --fresh
+Fresh replay passed.
+All requested checks passed.

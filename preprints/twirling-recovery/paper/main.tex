@@ -1,0 +1,501 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={How much entanglement can collective twirling hide?},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Distances to separability after collective twirling]{How much entanglement can collective twirling hide?}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint. OpenAI Codex assisted substantially with the mathematical arguments, drafting, and computational checks.}
+\date{December 12, 2026}
+\keywords{Werner states, reference frames, multipartite separability, LOCC, trace distance, symmetry, quantum channels}
+\begin{document}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tw}{\mathcal T}
+\newcommand{\enc}{\mathcal E}
+\newcommand{\rec}{\mathcal R}
+\newcommand{\Spt}{\mathcal S}
+\newcommand{\PPT}{\mathcal P}
+\newcommand{\Dist}{\operatorname{dist}}
+\newcommand{\projD}{\mathfrak D}
+\newcommand{\Mix}{\operatorname{conv}}
+\begin{abstract}
+Append $M$ independent reference particles to $n$ qudits
+and twirl all $n+M$ sites by the same unitary. We bound
+the loss in trace distance to every class defined by an
+allowed list of product partitions. In fixed local
+dimension the optimal worst-case loss has order
+$n^2/(M+n^2)$. Our upper bound uses a fixed product
+reference and a deterministic recovery protocol measuring
+only one site at a time. It holds simultaneously for
+every grouping of the references and for mixtures of
+states positive under specified partial transposes.
+The lower bound holds even for classically correlated
+separable references. Consequently every state admits
+a finite Werner realization of its entire partial
+separability profile in which the added sites can be
+placed in arbitrary blocks, including singletons.
+\end{abstract}
+\maketitle
+
+\section{An inequality for all partitions at once}
+
+Fix $d,n\ge2$. For a state $\omega$ on $M$ extra
+$d$-level sites write
+\begin{equation}\label{eq:enc}
+ \enc_\omega(X)=\int_{U(d)}
+       U^{\otimes(n+M)}(X\otimes\omega)(U^*)^{\otimes(n+M)}\,dU
+\end{equation}
+with Haar probability measure. The output is a Werner
+state for every input state. Let $L$ be any nonempty
+list of partitions of the output sites. Write $L|_n$
+for the list obtained by deleting the last $M$ sites
+and discarding empty blocks. For any list $J$, write
+$\Spt(J)$ for the convex hull of states product over
+the blocks of one of its partitions. For a state $\rho$
+and a compact set $K$ put
+\[
+             \Dist(\rho,K)=\tfrac12\min_{\sigma\in K}
+                                             \norm{\rho-\sigma}_1.
+\]
+Define the loss
+\[
+ \Delta_J(\rho,\omega)=
+ \Dist(\rho,\Spt(J|_n))-
+       \Dist(\enc_\omega(\rho),\Spt(J)).
+\]
+Each reference site is an individual physical party.
+In particular the list may assign the same reference
+to different blocks in different terms.
+
+\begin{theorem}\label{th:main}
+Let $h=3d-2$ and $v=d^2+d-2$. For $M\ge h$ there is
+a product of pure reference projectors with real
+rational entries such that for all $\rho,L$,
+\begin{equation}\label{eq:main}
+         0\le\Delta_L(\rho,\omega)\le
+            \min\left\{1,\frac{4 n^2 h v}{\lfloor M/h\rfloor}\right\}.
+\end{equation}
+The same reference obeys the same inequalities with
+$\Spt$ replaced by the convex hull of states positive
+under partial transpose on one of a list of specified
+cuts. A trivial restricted cut means all states.
+For $M<h$ the bound one holds for every product
+reference.
+\end{theorem}
+
+\begin{theorem}\label{th:lower}
+For any fully separable $\omega$ and any $M\ge0$ take
+$\rho$ to be the projector onto
+$(\ket{0}^{\otimes n}+\ket{1}^{\otimes n})/\sqrt2$.
+For every nonempty $L$ whose restricted partitions
+all have at least two blocks,
+\begin{equation}\label{eq:lower}
+            \Delta_L(\rho,\omega)
+      \ \ge\ \frac{1-\exp(-n^2/(2M))}{2}
+      \ \ge\ \frac{n^2}{4(M+n^2)}.
+\end{equation}
+At $M=0$ take the exponential to be zero. For $M<n$
+the loss equals $1/2$. The same lower bound holds for mixtures of partial
+transpose tests when every restricted cut is nontrivial.
+\end{theorem}
+
+Thus for each fixed $d$ the infimum over fully
+separable references of the supremum loss over states
+and lists is of order $n^2/(M+n^2)$. We do not claim
+optimal constants or optimal dependence on $d$.
+
+\subsection{Context}
+Collective twirling may erase entanglement, an obstacle
+in applying Werner-state methods to general states
+\cite[Sec.~7.2]{HKMV}. Quantum reference frames for
+transmission, recovery and entanglement detection are
+well established \cite{BRST,Costa,Jennings,Yang}.
+In particular Bartlett, Rudolph, Spekkens and Turner
+\cite[Sec.~III]{BRST} give deterministic decoding by
+measuring a reference token and reorienting the system.
+Their effective rotation law has inversion symmetry.
+Here we obtain this symmetry by drawing twice conditionally
+on a record of separate one-site measurements.
+Skotiniotis, D\"ur and Sekatski \cite{SDS} identified
+the quadratic reference-size scale for distinguishing
+macroscopic superpositions from their incoherent
+mixtures. Our lower bound uses this same charge
+separation, with an explicit finite inequality for
+the distances to all the indicated convex sets of states.
+The upper bound concerns a deterministic operation
+that is local on every physical particle. For comparison,
+the companion draft \cite{Frames} considers joint operations
+on a datum and its reference sites. Here we allow arbitrary
+placement of the references and control absolute errors
+in operational distance.
+
+\section{Learning the common rotation by local measurements}
+
+\subsection{A short list of input directions}
+Take the $h=3d-2$ projectors $P_j$ onto
+\[
+  e_i\quad(1\le i\le d),\qquad
+         (e_i\pm e_d)/\sqrt2\quad(1\le i<d).
+\]
+The reference consists of $m=\lfloor M/h\rfloor$
+copies of each, with arbitrary extra basis states.
+
+\begin{lemma}\label{le:control}
+For a unitary $W$ put
+$\delta(W)=\min_{|z|=1}\norm{W-zI}_F^2$.
+Then
+\[
+             \delta(W)\le2\sum_j \norm{W P_j W^*-P_j}_F^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $\ell(x)=1-|\ip{x}{Wx}|^2$ for unit $x$,
+and $w_i=W_{ii}$. For $x_\pm=(e_i\pm e_d)/\sqrt2$
+the two cross entries $\ip{x_-}{Wx_+}$ and
+$\ip{x_+}{Wx_-}$ add to $w_i-w_d$. Their squared
+moduli are bounded by $\ell(x_+)$ and $\ell(x_-)$,
+respectively. Hence
+\[
+ \begin{split}
+ \delta(W)/2&=d-|\tr W|\le d-|\tr W|^2/d\\
+     &=\sum_i\ell(e_i)+\sum_i |w_i-\tr W/d|^2\\
+     &\le\sum_i\ell(e_i)+\sum_{i<d}|w_i-w_d|^2
+       \le 2\sum_{x}\ell(x).
+ \end{split}
+\]
+The last sum runs over the reference directions and
+each squared projector distance is $2\ell(x)$.
+\end{proof}
+
+\subsection{A finite measurement}
+Choose a random rank-one projector $P$ by the following
+law $\nu$. With probability $1/(d+1)$ choose a uniform
+basis vector. Otherwise choose a vector with entries
+$z_i/\sqrt d$ for independent uniform fourth roots
+of unity $z_i$. For the swap operator $F$ one has
+\begin{equation}\label{eq:design}
+ \mathbb E_\nu P=I/d,\qquad
+ \mathbb E_\nu(P\otimes P)=(I+F)/(d(d+1)).
+\end{equation}
+Indeed the flat vectors contribute when the two row
+letters have the same multiset as the two column
+letters. The basis vectors supply the extra copy when
+all four indices coincide. Since $d\mathbb E_\nu P=I$,
+the effects $d\nu(P)P$ form a measurement.
+On outcome $P$ use the matrix estimate $B=(d+1)P-I$.
+For a pure state $R$, \eqref{eq:design} gives
+$\mathbb E B=R$ under the actual outcome law.
+Furthermore
+\[
+        \mathbb E\norm{B-R}_F^2
+            =\mathbb E\tr B^2-\tr R^2=d^2+d-2=v .
+\]
+All effects are Gaussian rational. Each reference site
+is measured separately. For direction $j$ the mean of
+its $m$ estimates has expected squared error $v/m$
+at every rotation $U$.
+
+\subsection{A second draw from the conditional law}
+
+Let $Y$ be the full measurement record and draw a
+unitary $V$ from the conditional law of $U$ given $Y$,
+independently of $U$ conditional on $Y$. This is an
+instruction to the decoder. Its prior is Haar and
+the likelihood of the record is known from the
+reference alone. On a zero probability record choose
+any unitary. Communicate the correction and apply
+$V^*$ to each unmeasured data site.
+
+For $R_j(U)=UP_jU^*$, the conditional mean is the
+least-squares estimator given $Y$. The two independent
+draws have conditional squared difference twice the
+conditional variance. Comparing with the sample means
+above gives
+\[
+       \mathbb E\norm{R_j(U)-R_j(V)}_F^2\le 2v/m .
+\]
+Consequently $W=V^*U$ satisfies
+\begin{equation}\label{eq:variance}
+   \mathbb E\,\delta(W)\le4hv/m,\qquad
+                     W\ \overset{\rm law}=\ W^* .
+\end{equation}
+The symmetry follows by interchanging the two draws.
+It removes the first-order rotation error.
+
+
+\section{From recovery to all distances}
+
+For a unitary $W$ let $T_W$ denote conjugation by
+$W^{\otimes n}$ on the data, allowing identity action
+on an arbitrary extra system. We use the trace norm,
+with induced operator norm on maps. For any unit
+scalar $z$, telescoping the tensor factors gives
+\[
+        \norm{T_W-I}_{1\to1}
+          \le2n\norm{W-zI}_{\op}
+          \quad\Longrightarrow\quad
+        \norm{T_W-I}_{1\to1}^2\le4n^2\delta(W).
+\]
+If $\rec$ is the recovery channel of the previous
+section, then $\rec\enc_\omega=\mathbb E T_W$.
+Using $T_W T_{W^*}=I$ and \eqref{eq:variance} gives
+\begin{align*}
+  \tfrac12\norm{\rec\enc_\omega-I}_{1\to1}
+      &=\tfrac14\norm{\mathbb E (T_W-I)(I-T_{W^*})}_{1\to1}\\
+      &\le n^2\mathbb E\,\delta(W)
+       \le4n^2hv/m .
+\end{align*}
+The estimate is independent of the extra system, so
+it also bounds half the diamond norm.
+
+Both channels admit finite mixtures in place of Haar
+integrals or conditional draws. For a fixed record,
+the average correcting channel belongs to the convex
+hull of a compact family in finite dimensions, so
+finitely many corrections suffice. The same reasoning
+applies to the encoding. This does not assert efficiency
+of implementing the conditional draw. These averaged
+channels also preserve Gaussian rationality. In
+\eqref{eq:enc} the twirl is orthogonal projection onto
+the span of tensor-factor permutations by Schur--Weyl duality.
+A basis selected from those permutation matrices has an
+invertible integer Gram matrix, whose inverse is rational.
+For the recovery, the posterior channel numerator is a
+Haar moment with each likelihood factor of the form
+$\tr(E_i U P_i U^*)$ and the data correction given
+by conjugation by $(U^*)^{\otimes n}$. These are
+contractions of the same permutation projection on
+the data and references, using its adjoint if necessary.
+Indeed the entries of a balanced monomial with $r$
+factors from $U$ and $r$ from $\bar U$ are entries of
+the $r$-site twirl on matrix units. Each nonzero
+normalizing probability is a rational contraction too.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For a term product on a restricted partition take a
+partition in the original list inducing it. Appending a
+product reference and rotating each site preserves the
+corresponding product structure. This also holds for
+a fully separable reference by linearity. Therefore
+$\enc_\omega$ takes $\Spt(L|_n)$ into $\Spt(L)$ and
+trace distance contraction gives the first inequality.
+
+The channel $\rec$ is local operations and classical
+communication on the individual sites. On every
+branch it maps a product on a physical partition to
+a product on the restricted partition, allowing
+renormalization and zero probability branches.
+Thus $\rec$ takes $\Spt(L)$ into $\Spt(L|_n)$.
+For any $\sigma\in\Spt(L)$ we obtain
+\[
+ \Dist(\rho,\Spt(L|_n))
+     \le \tfrac12\norm{\rho-\rec\enc_\omega(\rho)}_1+
+                 \tfrac12\norm{\enc_\omega(\rho)-\sigma}_1 .
+\]
+Minimize and apply the recovery bound. For a prescribed
+transpose each branch preserves positivity by local
+Kraus multiplication, with conjugation at transposed
+sites. Appending separable references, mixing branches,
+and deleting measured factors all preserve this
+assertion. This proves the second version.
+\end{proof}
+
+\section{A lower bound for every separable reference}
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Let $a=\ket0^{\otimes n}$, $b=\ket1^{\otimes n}$,
+and $\rho_{\rm diag}=(aa^*+bb^*)/2$.
+The input distance is exactly $1/2$. Indeed
+$\rho_{\rm diag}$ attains this distance and the
+two-outcome measurement with effect $\rho$ gives
+the lower bound. Its reading on a product across
+any nontrivial cut is at most $1/2$ by Schmidt
+coefficients. For the corresponding partial transpose
+test, the largest eigenvalue of the partially transposed
+$\rho$ is also $1/2$.
+
+The encoded diagonal state is fully separable. Thus
+the output distance is bounded above by
+$\tfrac12\norm{\enc_\omega(\rho-\rho_{\rm diag})}_1$.
+First take a pure product reference $r$. Before
+twirling we may average the common phase on letter
+$1$ without changing the subsequent Haar average.
+Write $r=\sum_j r_j$ with $r_j$ its orthogonal
+component in the subspace with $j$ occurrences of
+that letter, $p_j=\norm{r_j}^2$, extended by zero.
+Under phase averaging the operator
+$ab^*\otimes rr^*$ becomes
+\[
+             ab^*\otimes\sum_j r_{j+n}r_j^* .
+\]
+Only equal total occupations survive. The sum has
+trace norm $\sum_j\sqrt{p_j p_{j+n}}=:A$, by orthogonal
+initial and final spaces across the summands.
+The adjoint term occupies the opposite off-diagonal
+block. The distance after further twirling is at
+most $A/2$.
+
+If $M<n$, then $A=0$. For $M>0$ let $J$ have
+law $p$. It is a sum of $M$ independent Bernoulli
+variables with possibly different parameters $b_i$.
+Cauchy--Schwarz applied with opposite exponential
+weights gives, for $t\ge0$,
+\begin{align*}
+ A&\le e^{-nt/2}\sqrt{\mathbb E e^{-tJ}\,\mathbb E e^{tJ}}\\
+   &=e^{-nt/2}\prod_i
+     \sqrt{1+4b_i(1-b_i)\sinh^2(t/2)}\\
+   &\le e^{-nt/2}\cosh(t/2)^M
+    \le \exp(-nt/2+Mt^2/8).
+\end{align*}
+The last inequality follows by integrating
+$\tanh x\le x$ for $x\ge0$. Taking $t=2n/M$
+gives $A\le e^{-n^2/(2M)}$. The rational bound follows
+from $e^s\ge1+s$ for $s\ge0$.
+This proves the claimed loss for product references.
+For a separable mixture use the trace norm triangle
+inequality on the encoded difference for each product
+component. One should apply the product
+estimate before mixing, since conditional independence
+is used to factor the exponential moments.
+\end{proof}
+
+When $M<n$ the coherence in the example disappears
+completely. In any dimension
+the same argument bounds the ability of an unrestricted
+decoder to recover the two opposite GHZ signs. The
+input trace distance is one and the output distance
+is at most $A$ for a pure product reference, with
+the same uniform bound for mixtures. At least one
+sign must incur error at least $(1-A)/2$ with the
+uniform upper bound substituted for $A$.
+
+\section{Finite realization of an entire profile}
+
+\begin{corollary}\label{cor:all}
+Given any state $\rho$ on $n$ qudits, there is a finite
+product reference such that for \emph{every} nonempty
+list of partitions $L$ of the enlarged set,
+\begin{equation}\label{eq:all}
+             \enc_\omega(\rho)\in\Spt(L)
+             \quad\Longleftrightarrow\quad
+             \rho\in\Spt(L|_n).
+\end{equation}
+The analogous statements for all lists of cuts and
+their partial transpose tests hold simultaneously.
+The output can be made positive definite and interior
+to every true test by the same small addition of white
+noise while preserving every answer. Gaussian rational
+input permits Gaussian rational output.
+\end{corollary}
+\begin{proof}
+There are only finitely many restricted tests, independent
+of $M$. If some tests fail, let $\eta$ be the smallest
+positive input distance. Take
+$m>4n^2hv/\eta$ and $M=hm$. Every false test remains
+false by \eqref{eq:main}, and every true test remains
+true by local preparation. In the absence of false tests
+any reference of the stated type works. A physical white
+fraction smaller than the guaranteed positive distance
+does not change any failure. White noise is interior
+to full separability, since local projectors onto basis
+vectors and their two-coordinate real and imaginary
+sums and differences span the Hermitian space and sum
+to a positive multiple of the identity. Their tensor
+products have the same properties. This proves the
+claim, using a rational fraction when desired.
+\end{proof}
+
+The corollary also applies to states on unequal local
+spaces, such as the examples considered in the companion
+draft \cite{Classes}. Embed the smaller local spaces
+isometrically into the largest one. Embedding
+preserves product partitions, and local compression
+reverses the embedding on supported inputs. The
+added sites may be singletons or may occur in any
+blocks, even in mixtures. Their presence changes
+neither the admissible data partitions nor the allowed
+mixtures. This is an existence conclusion for enlarged
+systems. It does not assert universal realizability
+on the original $n$ individual sites at a fixed
+dimension.
+
+\subsection{Transfer of observables}
+
+Take $M\ge h$ and the reference of Theorem~\ref{th:main}.
+Suppose a Hermitian observable $W$ has nonnegative reading on $\Spt(L|_n)$
+and $\tr(\rho W)=-a<0$. The observable
+$\Tw_{n+M}(\rec^* W)$, where $\Tw$ denotes common
+unitary twirling and $\rec^*$ is the trace adjoint,
+is Werner. It is nonnegative on $\Spt(L)$ and has
+reading at most
+\[
+                  -a+2\norm W_{\op}\frac{4n^2hv}{m}
+\]
+on the encoded state. This follows from the same
+locality and trace norm bound. It supplies a finite
+choice of reference without knowing the input distance
+optimum. The argument applies also to the cut tests.
+For example, let $\rho$ be the GHZ projector in
+Theorem~\ref{th:lower}. If every restricted partition
+is nontrivial, $W=I/2-\rho$ is nonnegative in expectation
+on $\Spt(L|_n)$ by the overlap bound in that proof.
+It has operator norm $1/2$ and reading $-1/2$ on $\rho$.
+Thus $m>8n^2hv$ suffices for the transferred observable
+to give a strictly negative reading on the encoded state.
+
+\begin{thebibliography}{9}
+\bibitem{BRST} S.~D.~Bartlett, T.~Rudolph, R.~W.~Spekkens
+and P.~S.~Turner, \emph{Quantum communication using a
+bounded-size quantum reference frame}, \arx{0812.5040}.
+\bibitem{Costa} F.~Costa, N.~Harrigan, T.~Rudolph and
+\v C.~Brukner, \emph{Entanglement detection with bounded
+reference frames}, \arx{0902.0935}.
+\bibitem{HKMV} F.~Huber, I.~Klep, V.~Magron and
+J.~Vol\v ci\v c, \emph{Dimension-free entanglement
+detection in multipartite Werner states}, \arx{2108.08720}.
+\bibitem{Jennings} D.~Jennings, \emph{Optimal primitive
+reference frames}, \arx{1011.4252}.
+\bibitem{Frames} J.~McBee, \emph{Product reference frames
+for Werner states}, companion draft.
+\bibitem{Classes} J.~McBee, \emph{Which partial
+separability classes exist?}, companion draft.
+\bibitem{SDS} M.~Skotiniotis, W.~D\"ur and P.~Sekatski,
+\emph{Macroscopic superpositions require tremendous
+measurement devices}, \arx{1705.07053}.
+\bibitem{Yang} Y.~Yang, Y.~Mo, J.~M.~Renes, G.~Chiribella
+and M.~P.~Woods, \emph{Optimal universal quantum error
+correction via bounded reference frames}, \arx{2007.09154}.
+\end{thebibliography}
+\end{document}
+

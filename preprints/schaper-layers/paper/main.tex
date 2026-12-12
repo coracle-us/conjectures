@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.98in,bottom=0.98in,left=1.03in,right=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{122C40}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Three vanishing Schaper layers for odd primes},pdfauthor={Jon McBee},pdfsubject={Integral Specht lattices and the Schaper filtration}}
+\makeatletter
+\def\ps@schaper{%
+  \def\@oddhead{\small\bfseries\color{teal}JON MCBEE\hfill SCHAPER LAYERS FOR ODD PRIMES\qquad\thepage}%
+  \let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{schaper}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{13pt}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.12}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\AT}{\operatorname{AT}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\pair}[1]{\left\langle #1\right\rangle}
+\newcommand{\secname}[2]{\noindent{\color{teal}\small\bfseries #1}\par\vspace{6pt}\noindent{\color{ink}\LARGE\bfseries #2}\par\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}\noindent{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\note}[1]{\par\vspace{6pt}\noindent\begingroup\color{teal}\small #1\par\endgroup}
+\newcommand{\vp}{v_p}
+\newcommand{\ep}{e_p}
+\newcommand{\vpX}[1]{v_p\bigl(#1\bigr)}
+\newcommand{\fac}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\lo}{L_p}
+\newcommand{\up}{U_p}
+\newcommand{\res}{C_p}
+\newcommand{\gr}{G_r}
+\newcommand{\veeP}{\mathop{\rm min}}
+\newcommand{\smallbox}[1]{\par\vskip4pt{\color{teal}\noindent\hrulefill}\par\vskip2pt\noindent #1\par}
+\begin{document}\thispagestyle{plain}
+\newcommand{\fil}[1]{\mathcal D_{#1}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\partial}
+\newcommand{\coat}{\operatorname{cof}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\win}[1]{\textcolor{teal}{\textbf{#1}}}
+\noindent{\small\bfseries\color{teal} REPRESENTATION THEORY \hfill UNREFEREED PREPRINT}\par\vspace{10pt}
+\noindent{\color{ink}\fontsize{23pt}{28pt}\selectfont\bfseries Three vanishing Schaper layers\\[3pt]for odd primes}\par\vspace{6pt}
+\noindent\textbf{Jon McBee}\enspace $\cdot$\enspace Independent Researcher, Coracle\hfill 12 December 2026\par
+\noindent{\small\href{https://orcid.org/0009-0000-7524-4470}{ORCID 0009-0000-7524-4470}}\par\vspace{6pt}
+\noindent{\small\color{teal}\textbf{AI disclosure.} OpenAI Codex contributed extensively to the mathematical research, proof development, Lean formalization, verification scripts and writing.}\par\vspace{8pt}
+\noindent
+We prove the sufficiency assertion of Jolliffe and Martin [1, Conjecture 4.2]. The missing family is \((5^a,4^b,3^c)\) with \(a,b<p\) and \(a+b+c=3p-2\). We give a formula for the third derivatives indexed by cofactors of a product of nested determinants. One factor in this formula is \(3p\), and its remaining terms retain enough divisibility to give the required third power. In this family the Schaper number is three for \(c<2p\) and four for \(c\ge2p\).
+
+\sub{Statement}
+Let \(p\) be an odd prime, \(\lambda\) a partition with positive parts in weakly decreasing order, and \(S\) its integral Specht lattice. Use the form in which the row tabloids are orthonormal. A window is a consecutive list of rows. Its spread is the difference between the largest and smallest lengths. A run is a constant window and can be part of a longer one. Exponents on parts indicate multiplicities.
+\begin{theorem}\label{main}
+If one of the following holds, then \(\langle S,S\rangle\subseteq p^3\Z\), and hence \(\nu_p(\lambda)\ge3\).
+\begin{enumerate}
+\item[(i)] There are three disjoint runs of \(p\) rows.
+\item[(ii)] A window of \(2p-1\) rows has spread at most one, with at least \(p\) lengths at least two. There is a disjoint run of \(p\) rows.
+\item[(iii)] There are \(2p\) equal lengths at least two.
+\item[(iv)] Some window is \((k^p,(k-1)^p)\) for \(k\ge3\).
+\item[(v)] A window of \(3p-2\) rows has spread at most two, with at least \(2p-1\) lengths at least two. It contains a run of \(p\) rows of length at least three.
+\end{enumerate}
+\end{theorem}
+\noindent The opposite implication is [1, Theorem 4.1]. We give an independent proof of sufficiency for all five alternatives. The common argument appears in Sections 1--5. Section 7 treats the missing family.
+
+\newpage
+\secname{01 \quad SPECHT FORM}{From a pair of tableaux to one coefficient}
+Use a generic \(m\times m\) matrix \(X\), where \(m\ge\lambda_1\). Write \(D_j\) for its leading principal minor of size \(j\), with \(D_0=1\), and put
+\[
+ P_\lambda=\prod_i D_{\lambda_i},\qquad
+ \ev{X^M}{P}=X^M(\dd)P(0)= M!\,[X^M]P,\quad M!=\prod_{u,v}M_{uv}!.
+\]
+Here \(X^M(\dd)\) substitutes the corresponding partials for the variables. Write \(P\in\fil h\) when every such pairing is divisible by \(p^h\). Extra unused variables do not affect membership. We refer to this property as depth at least \(h\).
+
+\begin{lemma}\label{gram}
+For tableaux \(s,t\), let \(M_{uv}\) count labels in column \(u\) of \(s\) and column \(v\) of \(t\). With the sign of the permutation of boxes taking \(t\) to \(s\), the polytabloid pairing is
+\[
+                      \langle e_s,e_t\rangle=\sg(t\to s)\ev{X^M}{P_\lambda}.
+\]
+Conversely every nonzero coefficient has a table obtained this way.
+\end{lemma}
+\begin{proof}
+View a tableau as a bijection from labels to boxes. Pair two column permutations \(C,D\) in the two signed sums. They contribute precisely when \(Cs\) and \(Dt\) agree on the row of every label. Then \(g=(Dt)(Cs)^{-1}\) is a permutation within rows, and \(\sg C\sg D=\sg(st^{-1})\sg g\).
+
+For fixed \(g\) we must biject labels to boxes \(x\) by \(e=Cs\), matching each pair of column indices to the columns of \(x,gx\). Given \(e\), both \(C=es^{-1}\) and \(D=get^{-1}\) are forced and preserve columns. The number of matches is \(M!\) if the tables of column pairs agree and zero otherwise. The row permutations with the prescribed table occur with their signs in precisely the determinant coefficient above. Any row permutation giving such a term can be used with \(s\) arbitrary and \(t=gs\) to realize its table.
+\end{proof}
+
+For \(S_i=\{x\in S:\ev xy\in p^i\Z\ \forall y\in S\}\), let \(\bar S_i\) be its reduction in the tabloid space. Then \(\nu_p\) is the first index with \(\bar S_i\ne\bar S_{i+1}\). Since polytabloids generate \(S\), depth three gives \(S_0=S_1=S_2=S_3=S\). This proves the required vanishing directly. The matching argument is the coefficient form of Fayers's graph construction [2, Prop.~3.6].
+
+\newpage
+\secname{02 \quad COLUMN REMOVAL}{Where an additional factor can enter}
+Leibniz's rule at zero gives \(\fil h\fil j\subseteq\fil{h+j}\). Each \(\fil h\) is an ideal preserved by all integer differential operators. Adding rows multiplies by further leading minors. Subtract one from all \(r\) positive parts of \(\lambda\) to get \(\mu\). Zero parts do not matter.
+\begin{lemma}\label{routing}
+Write the table as \(\left(\begin{smallmatrix}d&u^\top\\ v&B\end{smallmatrix}\right)\). For a nonzero pairing, the two arms have size \(s=r-d\). Let \(U_1,\ldots,U_s\) list column indices with counts \(u_j\), and \(V_1,\ldots,V_s\) list row indices with counts \(v_i\). On the smaller matrix \(X\),
+\[
+ \ev{X^M}{P_\lambda}
+   =(-1)^s d!\sum_{\sigma\in S_s}
+       \left\langle X^B \prod_{i=1}^s X_{V_i,U_{\sigma(i)}}, P_\mu\right\rangle .
+\]
+On the left \(X\) denotes the original matrix. Repeated labels on either arm remain distinct positions.
+\end{lemma}
+\begin{proof}
+The first row and column sums are both \(r\) by homogeneity. At
+\(\left(\begin{smallmatrix}1&-y^\top\\ z&X\end{smallmatrix}\right)\)
+each leading determinant of size \(j+1\) becomes the corresponding determinant of size \(j\) in \(X+zy^\top\) by row elimination. Thus the product is \(P_\mu(X+zy^\top)\). Differentiating in the \(z_{V_i}\) gives operators \(\sum_j y_j\dd_{V_i,j}\). Differentiating next in each listed \(y_{U_i}\) and setting \(z=y=0\) sums over all bijections of the positions. Applying \(\dd^B\) at zero finishes the pairing. On the original side the corner degree \(d\) is forced, the top row gives the sign and the missing differentiation contributes \(d!\).
+\end{proof}
+Thus depth persists when we add a common column to the rows. At \(d\ge p\) the corner factorial gains a power of \(p\). To handle every smaller \(d\) at once we will exploit the length of the two arms. In the rectangular case we may use \emph{any} corner by independently permuting the rows and columns of the matrix. Such a permutation changes a determinant power by at most a sign.
+\note{The contraction generalizes the rectangular coefficient calculation in [3, \S2]. The gain from short alternating tests on the sum is essential below.}
+
+
+\newpage
+\secname{03 \quad ALTERNATION}{A test for gaining one power of a prime}
+A \(k\)-minor of partials means the determinant of any \(k\)-row, \(k\)-column submatrix of \((\dd_{ij})\). The condition below is empty when \(k\) exceeds the smaller matrix size.
+\begin{lemma}\label{gain}
+Suppose \(r>k(p-1)\), \(k\ge1\), \(P_\mu\in\fil h\), and all \(k\)-minors of partials applied to \(P_\mu\) lie in \(\fil{h+1}\). Then \(P_\lambda\in\fil{h+1}\).
+\end{lemma}
+\begin{proof}
+For \(d<p\) in Lemma~\ref{routing}, the number \(s\) exceeds \((k-1)(p-1)\). Divide each integer pairing in the sum by \(p^h\) and reduce modulo \(p\), obtaining \(f:S_s\to\F_p\). For every \(k\)-element set \(I\) of positions and \(\sigma\in S_s\),
+\[
+ \sum_{\pi\in S_I}\sg(\pi) f(\sigma\pi)=0.
+\]
+Indeed, alternating the variables at these positions forms a \(k\)-minor. If labels repeat on either side it is zero. Otherwise the minor acts on \(P_\mu\) by differentiation and the remaining monomial is a test at zero.
+
+We prove \(\sum_\sigma f(\sigma)=0\). Take the lexicographically first nonzero value at \(\sigma\). A decreasing subsequence of size \(k\) is impossible, since every nonidentity shuffle of those positions comes earlier, leaving only \(f(\sigma)\) in the alternating sum. For \(k=1\) this already finishes.
+
+Color each position by the length of the longest decreasing subsequence ending there. Positions of the same color have increasing images. Let \(H\) permute positions within colors. Its right action gives the coset \(\sigma H\), whose first member is \(\sigma\). At most \(k-1\) colors are used. Some class has size at least \(p\), so \(|H|=0\) in \(\F_p\). Also every \(k\)-set contains two like colors, and right multiplication by their transposition cancels the alternating sums of the indicator of \(\sigma H\).
+
+Subtract \(f(\sigma)\) times this indicator. All tests persist, the total stays unchanged and the first nonzero term advances. This finite elimination proves the claim. The case \(d\ge p\) follows from the corner factorial.
+\end{proof}
+\noindent The argument is a one-power version of integral straightening. Compare the increasing and decreasing subsequence constructions of [4].
+
+\newpage
+\secname{04 \quad NESTED MINORS}{Evaluate the derivatives at the identity}
+Let \(P=\prod_{j=1}^m D_j^{n_j}\), with weights \(w_i=\sum_{j\ge i}n_j\). For \(I=\{i_1<\cdots<i_k\}\) put \(b(I)=\prod_{a=1}^k(w_{i_a}+k-a)\). Write \(\Omega=\det(\dd)\) at size \(m\), and \(G_{ij}\) for the signed determinant of partials omitting row \(i\) and column \(j\).
+\begin{lemma}\label{eigen}
+For two \(k\)-sets \(I,J\), at the identity matrix \(1_m\) we have
+\[
+ \big(\det(\dd_{I,J})P\big)(1_m)=[I=J]\, b(I).
+\]
+\end{lemma}
+\begin{proof}
+Expand \(P(1_m+Y)\), treating its determinant factors as individually labeled. Within a factor, selected variables form a permutation on a subset of its indices. Their union has matching row and column degrees at every index, forcing \(I=J\). For a permutation \(\sigma\) on \(I\), a cycle \(C\) must lie in one factor and there are \(w_{\max C}\) ways to choose it. Distinct cycles can choose the same factor. The signs from the factor and from the derivative determinant cancel, so we get
+\[
+             \sum_{\sigma\in S_I}\prod_{C\text{ cycle of }\sigma} w_{\max C}.
+\]
+Inserting the smallest element into an existing permutation either makes a singleton of weight \(w_{i_1}\), or leaves all maxima unchanged in any of \(k-1\) insertions into existing cycles. Induction gives \(b(I)\).
+\end{proof}
+\sub{Moving away from the identity}
+For lower triangular \(L\) and upper triangular \(U\), the first \(j\) rows of \(L\) and columns of \(U\) use only the first \(j\) inner indices. Consequently
+\[
+                  P(LYU)=P(LU)P(Y).
+\]
+Take \(L,U\) invertible over \(\Q\). The chain rule sends the matrix of derivatives to \(L^\top\dd U^\top\). Taking its determinant and then setting \(Y=1_m\) gives
+\begin{equation}\label{full}
+                     D_m\,\Omega P=b([m])P .
+\end{equation}
+The products \(LU\) contain the dense open set where all leading minors are nonzero. After clearing determinants these are polynomial identities over \(\Z\). This is the flag version of the classical Cayley calculation [5].
+
+\newpage
+\secname{05 \quad COFACTORS}{Keeping the factor \(r+2\) visible}
+Define \(E_{ij}P=\sum_{u,v} X_{iv} X_{uj}\dd_{uv} P\). For \(X=LU\) as in Section 4 put \(T_X(v)=L\diag(v)U\) and \(b_i=b([m]\setminus\{i\})\). Then
+\begin{equation}\label{action}
+ D_m(X)(G_{ij}P)(X)=P(X)T_X(b)_{ij},\qquad
+ (E_{ij}P)(X)=P(X)T_X(w)_{ij}.
+\end{equation}
+Indeed the cofactor matrix of \(L^\top\dd U^\top\) is
+\(D_m(X)L^{-1}\coat(\dd) U^{-1}\).
+Lemma~\ref{eigen} makes its action at the identity diagonal. For the second equation the matrix \(L^\top(\dd P)(X)U^\top\) is \(P(X)\diag(w)\), so multiply its transpose on the left and right by \(L,U\).
+
+\begin{prop}\label{formula}
+At size four let \(P=D_4^a D_3^b D_2^c\), \(a\ge1\), \(r=a+b+c\), \(F=D_3^b\), \(R=D_4^{a-1}D_2^c\), \(Q=FR\). Put \(A=(r+1)(a+b)+a(a-1)\). For all \(i,j\) we have
+\begin{equation}\label{pivot}
+ G_{ij}P=(r+2)\bigl(A X_{ij}Q-a E_{ij}Q-(r+1-a) R E_{ij}F\bigr).
+\end{equation}
+\end{prop}
+\begin{proof}
+The weights of \(P\) are \((r,r,a+b,a)\). Deleting one index at a time gives
+\[
+ (b_i)=(r+2)\big((a+b+1)a,(a+b+1)a,(r+1)a,(r+1)(a+b)\big).
+\]
+This vector equals \((r+2)(A\mathbf 1-a\,w(Q)-(r+1-a)\,w(F))\).
+Apply the linear map \(T_X\). Its value on \(\mathbf 1\) is \(X\). Equation~\eqref{action} and \(P=D_4 Q\) give \eqref{pivot}, with the factor \(D_4\) canceled in the polynomial ring.
+\end{proof}
+\noindent The feature of \eqref{pivot} needed here is that every term inside the parentheses retains \(D_2^c\), possibly inside a depth-preserving derivative. A scalar multiple of \(E_{ij}F\) is the only term requiring separate treatment. This arrangement permits a divisibility argument even when the matrix at which we test is singular.
+
+\note{Lean verifies the two identities in \eqref{action} without assuming invertibility. Its proof of Lemma~\ref{eigen} uses row operators and induction on the first index.}
+
+
+\newpage
+\secname{06 \quad FIRST FOUR CASES}{Two consecutive lengths and one transfer}
+A constant run of \(p\) positive lengths has depth one or more. Shorten to \(D_1^p\) and use \(p\mid p!\). A run of \(2p\) ones has depth at least two for the same reason. Products add the lower bounds. This settles (i).
+
+\sub{A window of \(2p-1\) rows}
+Suppose the spread is at most one with at least \(p\) lengths at least two. One value occurs at least \(p\) times. If it is the larger value, remove common columns down to \((2^a,1^b)\), with \(a\ge p\) and \(a+b=2p-1\). The shortened product \(D_1^a\) has depth at least one and no \(2\)-minor to test. Lemma~\ref{gain} with \(k=2\) gives depth two. This also covers a constant window.
+
+If the smaller value occurs at least \(p\) times, it is at least two, so reduce to \((3^a,2^b)\) with \(b\ge p\). The shortened product \(D_2^aD_1^b\) has depth at least one. The only \(2\)-minor of partials gives, for \(a>0\), by \eqref{full},
+\[
+                 \Omega(D_2^aD_1^b)=a(a+b+1)D_2^{a-1}D_1^b.
+\]
+The factor \(a+b+1=2p\) supplies the extra power. For \(a=0\) the derivative is zero. Again the gain gives depth two. Both bounds continue to hold for larger totals with the indicated multiplicity at least \(p\), by selecting \(2p-1\) factors. Multiplying by the disjoint run proves (ii).
+
+\sub{The two adjacent runs}
+At \((2^{2p})\), shortening gives \(D_1^{2p}\) of depth two. The gain with \(k=2\) and no nonzero minor proves (iii). For (iv) it is enough to treat \(D_3^p D_2^p\). Differentiate \(D_3^{2p}\) in \(X_{33}\) exactly \(p\) times. For any table \(M\) we have
+\[
+     \ev{X^{M+p e_{33}}}{D_3^{2p}} =
+               \frac{(2p)!}{p!}\ev{X^M}{D_3^p D_2^p}.
+\]
+Use the bottom right corner on the left in Lemma~\ref{routing}. It has multiplicity at least \(p\) and the shortened product has depth three by (iii). Thus the left side is divisible by \(p^4\). Since \(p>2\), the displayed ratio has valuation one. This proves (iv).
+
+\newpage
+\secname{07 \quad LAST CASE}{The window of \(3p-2\) rows}
+Write \(r=3p-2\), and let the lengths be \(t,t-1,t-2\) with counts \(a,b,c\), allowing zeros. In every application below reduce by common columns as specified, then use Lemma~\ref{gain} with \(k=3\). We need depth two after shortening and depth three for every third minor.
+
+\sub{At least \(p\) longest rows}
+If \(a\ge p\) and \(a+b\ge2p-1\), reduce to \((3^a,2^b,1^c)\). The shortened product \(D_2^aD_1^b\) works by Section 6 and has no third minor. If \(a\ge p\) and \(a+b<2p-1\), then \(c\ge p\) and the length condition forces \(t\ge4\). Reduce to \((4^a,3^b,2^c)\). The shortened product has depth two from \(D_3^a\) and \(D_1^c\). The only test is
+\begin{equation}\label{full3}
+        \Omega(D_3^aD_2^bD_1^c)=(r+2)(a+b+1)a\,D_3^{a-1}D_2^bD_1^c.
+\end{equation}
+We gain \(r+2=3p\). If \(a>p\), the residual product still has depth two. If \(a=p\), the scalar \(a\) replaces the lost power.
+
+\sub{Fewer than \(p\) longest rows, \(b\ge p\)}
+Here \(t\ge4\), since some run of length \(p\) has value at least three. Reduce to \((4^a,3^b,2^c)\). Now \(b+c\ge2p-1\), so \(D_2^bD_1^c\) has depth two. Use \eqref{full3} again. If \(a=0\) the full derivative vanishes.
+
+\sub{The outstanding family, \(a,b<p\)}
+Now \(t\ge5\), \(c\ge p\), \(b+c\ge2p-1\). Reduce to \((5^a,4^b,3^c)\). If \(a=0\) the preceding case with counts \(b,c,0\) applies. Otherwise the shortened product is Proposition~\ref{formula}'s \(P\). The factor \(D_3^bD_2^c\) gives depth two to \(P,Q\), hence to \(E_{ij}Q\). For \(b=0\) the last term in \eqref{pivot} vanishes. For \(b>0\) it contains \(D_3^{b-1}D_2^c\). If \(a\le p-2\), then \(b-1+c\ge2p-1\) and this suffices. If \(a=p-1\), use \(r+1-a=2p\) and the one power from \(D_2^c\). The outer \(3p\) finishes every cofactor. This proves (v) and Theorem~\ref{main}.\hfill\(\square\)
+
+\newpage
+\secname{08 \quad A SHARP CONSEQUENCE}{Where three layers become four}
+\begin{theorem}\label{sharp}
+For \(p>2\) prime and \(0\le a,b<p\), \(a+b+c=3p-2\), the exact Schaper number is
+\[
+              \nu_p(5^a,4^b,3^c)=
+              \begin{cases}3& p\le c<2p,\\ 4&c\ge2p.\end{cases}
+\]
+\end{theorem}
+\noindent We first determine the largest \(h\) with \(P_\lambda\in\fil h\). The relation to the reduced layers is given in Section 9.
+
+\sub{The small side of the threshold}
+In the product of determinants, take the antidiagonal of every factor. This gives a coefficient of absolute value one. Indeed in the smallest size \(j\) present the available entries satisfy \(u+v\ge j+1\). A permutation has sum of \(u+v\) equal to \(j(j+1)\), so equality holds for every entry. Remove all these factors and repeat. The pairing therefore has absolute value
+\[
+                              (a!)^5 (b!)^4 (c!)^3 .
+\]
+It has valuation three if \(c<2p\), proving sharpness there by Theorem~\ref{main}.
+
+\sub{The large side of the threshold}
+At \(c\ge2p\) we have \(D_2^c\in\fil3\) by (iii). If \(a>0\), repeat the last argument in Section 7 with target depth four. Now \(P,Q,E_{ij}Q\) and \(R E_{ij}F\) all have depth at least three directly. Each third minor gains another power from \(r+2\). If \(a=0\), apply \eqref{full3} to \(D_3^bD_2^c\), with the same conclusion, including the zero derivative at \(b=0\).
+
+To bound the depth from above, apply \(\dd_{55}^a\) and then \(\dd_{44}^{a+b}\) to the original product. We obtain \(a!(a+b)!\,D_3^r\). The integer is a unit modulo \(p\) since \(a+b\le p-2\). It remains to show that \(D_3^r\) has depth at most four. We use a short chain of partial determinants, which gives the needed bound even in characteristic three.
+\note{For \(p=3\), the lists \((5,5,4,4,3,3,3)\) and \((5,3,3,3,3,3,3)\) give opposite sides of the threshold. The first antidiagonal pairing has magnitude \(2^9 6^3=110\,592\).}
+
+
+\newpage
+\secname{09 \quad EXACTNESS}{Two derivatives and an integral lattice}
+Write \(T_j\) for the trailing principal determinant of size \(j\) in a \(3\times3\) matrix. The leading \(2\)-minor of partials sends \(D_3^s\) to \(s(s+1)D_3^{s-1}T_1\) by \eqref{action}. Apply it \(p-1\) times and then apply \(\dd_{11}\) another \(p-1\) times. These operators avoid the trailing factors as they are produced. The result is
+\[
+            \frac{r!\,(r+1)!}{p!\,(2p)!}\ D_3^p T_2^{p-1} T_1^{p-1}.
+\]
+The scalar has valuation \(2+2-1-2=1\), since \(r+1=3p-1<p^2\). Reversing both axes and using the antidiagonal argument in Section 8 gives a pairing of valuation \(3\) for the product after the scalar. Thus the input cannot lie in \(\fil5\).
+
+\sub{Why the exact depth detects the first nonzero layer}
+The Specht lattice is saturated in the tabloid lattice. Here is a direct argument. Write each tabloid as the word of row indices in increasing order of labels. Suppose \(d x\in S\) for an integral vector \(x\) and \(d\ne0\). If \(x\ne0\), let \(u\) be the first nonzero word in lexicographic order. Each prefix has at least as many labels in row \(i\) as in any row \(j>i\). Otherwise take the set \(A\) of labels in row \(j\) in the prefix and in row \(i\) in the suffix. Then \(|A|>\lambda_i\).
+
+Sum over words fixed outside \(A\) and assigning only \(i,j\) on \(A\). This functional vanishes on each polytabloid. If any term contributes, the labels of \(A\) are in the first \(\lambda_i\) columns, so two share a column. Swapping them pairs terms of opposite signs. But every other such tabloid precedes \(u\), a contradiction. Thus \(u\) is a ballot word. Filling its rows in increasing order yields a tableau with increasing columns. Its polytabloid starts with \(u\) of coefficient one, since the least moved label in a nontrivial column permutation moves down. Subtraction clears the leading word and finite induction proves saturation.
+
+Let \(h\) be the exact depth. Lemma~\ref{gram} gives \(S_h=S\), \(S_{h+1}\ne S\). If their reductions coincide, every \(x\in S\) is \(x'+py\) with \(x'\in S_{h+1}\), \(y\in S\) by saturation. Then \(x\in S_{h+1}\), a contradiction. This proves Theorem~\ref{sharp}.\hfill\(\square\)
+
+\newpage
+\secname{10 \quad REVIEW GUIDE}{Scope, prior work and verification}
+\sub{Division of credit}
+Jolliffe and Martin proved the necessary conditions and treated the sufficiency cases up to the family in Section 7 [1]. The same question appears in Jolliffe's thesis [6]. Fayers established the signed graph interpretation and column-removal comparison [2]. The rectangular contraction, the use of determinant coefficients and the Cayley identities have substantial precedents [3,5,7]. The step here is using alternating tests after column removal together with the integral expression \eqref{pivot}. It gives the remaining sufficiency implication. Sections 8--9 determine its exact threshold. These results concern all Gram entries. They do not imply nonvanishing of the signed Latin-square count at a prescribed order.
+
+\sub{What can be checked separately}
+The definition sheet \code{proofs/review/Question.lean} imports only Mathlib. Its \code{Conjecture42} includes all five alternatives. The proof builds through \code{Schaper.Review}. The matching argument uses the larger ambient space of all row records, where unattainable records have coefficient zero. The kernel verification of Theorem~\ref{main} includes both the integral equality and the three reduced equalities. Theorem~\ref{sharp} has its own sheet \code{ExactQuestion.lean} and proof in \code{Schaper.ExactReview}, including saturation. The test \code{proofs/experiments/flagcheck.py} evaluates both sides of \eqref{pivot} by different integer calculations.
+
+\sub{Sources}
+\begingroup\small
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+[1] L. Jolliffe and S. Martin, \href{https://doi.org/10.1093/qmath/haab023}{\emph{On the Schaper Numbers of Partitions}}, Quart. J. Math. 73 (2022), 127--148. Theorem 4.1, Conjecture 4.2 and final remark. See also \href{https://arxiv.org/pdf/2009.07617v1\#page=16}{the preprint}, Theorem 17 and Conjecture 18.
+
+[2] M. Fayers, \href{https://webspace.maths.qmul.ac.uk/m.fayers/papers/specht3.pdf\#page=9}{\emph{On the structure of Specht modules}}, J. London Math. Soc. 67 (2003), 85--102, Proposition 3.6 and Theorem 3.7.
+
+[3] N. Juenemann, \href{https://hexagonmath.org/pdf/2611.01511v1\#page=5}{\emph{The Alon--Tarsi constants of orders 11 to 16}}, \S2. The Lean package includes eight Apache-licensed modules from his repository.
+
+[4] C. Bowman, S. Doty and S. Martin, \href{https://arxiv.org/pdf/2206.12001\#page=8}{\emph{Canonical bases and new applications of increasing and decreasing subsequences to invariant theory}}, \S3.
+
+[5] S. Caracciolo, A. D. Sokal and A. Sportiello, \href{https://arxiv.org/pdf/1105.6270\#page=19}{\emph{Algebraic/combinatorial proofs of Cayley-type identities for derivatives of determinants and pfaffians}}, Adv. Appl. Math. 50 (2013), 474--594, including the historical notes and references to earlier work on products of minors.
+
+[6] L. Jolliffe, \href{https://api.repository.cam.ac.uk/server/api/core/bitstreams/eb30eed2-26cf-477a-bcfa-7c78d89aa453/content\#page=59}{\emph{Combinatorial methods in the representation theory of the symmetric group}}, Cambridge thesis, \S3.4.
+
+[7] \href{https://arxiv.org/pdf/2612.11136v1\#page=14}{E. Ercan, \emph{Rota's basis conjecture in dimension and characteristic \(p\)}}, rectangular Specht lattices and signed edge colorings.
+\endgroup
+\end{document}

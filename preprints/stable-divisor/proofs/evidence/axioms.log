@@ -1,0 +1,136 @@
+@[reducible] def StableContent.Table : ℕ → Type :=
+fun m => Fin m × Fin m →₀ ℕ
+def StableContent.Balanced : {m : ℕ} → ℕ → StableContent.Table m → Prop :=
+fun {m} r D => (∀ (i : Fin m), ∑ j, D (i, j) = r) ∧ ∀ (j : Fin m), ∑ i, D (i, j) = r
+def StableContent.Entry : {m : ℕ} → ℕ → StableContent.Table m → ℤ :=
+fun {m} r D => (∏ i, ∏ j, ↑(D (i, j)).factorial) * ((Matrix.mvPolynomialX (Fin m) (Fin m) ℤ).det ^ r).coeff D
+def StableContent.Common : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p r m h => ∀ (D : StableContent.Table m), ↑p ^ h ∣ StableContent.Entry r D
+def StableContent.Cost : ℕ → ℕ → ℕ → ℕ :=
+fun p r k => ∑ j ∈ Finset.range k, padicValNat p (r + j)
+def StableContent.Mu : ℕ → ℕ → ℕ → ℕ :=
+fun p r k => ∑ h ∈ Finset.Ico 1 (r + 1), ((r + k - 1) / p ^ h - (k - 1))
+def StableContent.U : ℕ → ℕ → ℕ :=
+fun p r => ∑ i ∈ Finset.range r, StableContent.Cost p (i + 1) (i / (p - 1))
+def StableContent.Recurrence : Prop :=
+∀ (p r m a b c d : ℕ),
+  Nat.Prime p →
+    StableContent.Common p (r + 1) m a →
+      StableContent.Common p r m b →
+        StableContent.Common p r (m + 1) c →
+          (∀ (k : ℕ), 0 < k → k ≤ m → d ≤ StableContent.Mu p (r + 1) k + max a (b + StableContent.Cost p (r + 1) k)) →
+            d ≤ StableContent.Cost p (r + 1) (m + 1) + c → StableContent.Common p (r + 1) (m + 1) d
+def StableContent.Progress : Prop :=
+∀ (p r m : ℕ),
+  Nat.Prime p → 0 < m → StableContent.Common p r m (min (StableContent.U p r) (padicValNat p r.factorial + (m - 1)))
+def StableContent.Sharp : Prop :=
+∀ (p r m : ℕ),
+  Nat.Prime p → 0 < m → ∃ D, StableContent.Balanced r D ∧ ¬↑p ^ (StableContent.U p r + 1) ∣ StableContent.Entry r D
+def StableContent.Threshold : Prop :=
+∀ (p r m : ℕ), Nat.Prime p → (r - 1) ^ 2 < m → StableContent.Common p r m (StableContent.U p r)
+def StableContent.Ceiling : Prop :=
+(∀ (p r : ℕ), Nat.Prime p → StableContent.U p r ≤ r.choose 2) ∧ ∀ (r : ℕ), StableContent.U 2 r = r.choose 2
+def StableContent.W : ℕ → ℕ → ℕ :=
+fun p i => i + padicValNat p (i / (p - 1)).factorial
+def StableContent.Linear : Prop :=
+∀ (p r m : ℕ),
+  Nat.Prime p → StableContent.Common p r m (StableContent.U p r - ∑ i ∈ Finset.range r, (StableContent.W p i - m))
+def StableContent.Necessary : Prop :=
+∀ (p r m : ℕ),
+  Nat.Prime p →
+    0 < r →
+      0 < m →
+        StableContent.Common p r m (StableContent.U p r) →
+          have a := (r - 1) / (p - 1);
+          a + padicValNat p a.factorial ≤ m
+def StableContent.First : Prop :=
+∀ (r m : ℕ),
+  0 < r →
+    0 < m →
+      ((∀ (p : ℕ), Nat.Prime p → StableContent.Common p r m (StableContent.U p r)) ↔
+        r - 1 + padicValNat 2 (r - 1).factorial ≤ m)
+def StableContent.Result : Prop :=
+StableContent.Recurrence ∧
+  StableContent.Progress ∧
+    StableContent.Sharp ∧
+      StableContent.Threshold ∧
+        StableContent.Ceiling ∧ StableContent.Linear ∧ StableContent.Necessary ∧ StableContent.First
+Rect.straighten {p n : ℕ} {z : ℤ} [Fact (Nat.Prime p)] (hn : 0 < n) (w : Equiv.Perm (Fin n) → ℤ)
+  (hw : Rect.Pays p z w) : z ∣ ∑ τ, w τ
+Rect.zero_routes {m n : ℕ} (M : Rect.Table (m + 1)) (hc : M (0, 0) = 0)
+  (hne : (AlonTarsiConstants.detX (m + 1) ^ n).coeff M ≠ 0) :
+  ∃ v u B, Rect.signed n M * (-1) ^ n = ∑ τ, Rect.signed n (B + Rect.links v u τ)
+Rect.test_any {k m r : ℕ} {z : ℤ} (hk : 0 < k) (hd : ∀ (d : Rect.Table m), z ∣ Rect.signed r d) (B : Rect.Table m)
+  (v u : Fin k → Fin m) : ↑(Rect.rising (r + 1) k) * z ∣ Rect.testSum (r + 1) B v u
+Rect.permanent_step {p m r a b c d : ℕ} [Fact (Nat.Prime p)]
+  (width : ∀ (M : Rect.Table m), ↑p ^ a ∣ Rect.signed (r + 1) M)
+  (degree : ∀ (M : Rect.Table m), ↑p ^ b ∣ Rect.signed r M)
+  (full : ∀ (M : Rect.Table (m + 1)), ↑p ^ c ∣ Rect.signed r M)
+  (corner :
+    ∀ (k : ℕ), 0 < k → k ≤ m → d ≤ AlonTarsiConstants.factorialMin p (r + 1) k + max a (b + Rect.risingVal p (r + 1) k))
+  (interior : d ≤ Rect.risingVal p (r + 1) (m + 1) + c) (M : Rect.Table (m + 1)) : ↑p ^ d ∣ Rect.signed (r + 1) M
+Rect.stable_step {p r m a b : ℕ} [hp : Fact (Nat.Prime p)]
+  (width : ∀ (M : Rect.Table m), ↑p ^ a ∣ Rect.signed (r + 1) M)
+  (degree : ∀ (M : Rect.Table m), ↑p ^ b ∣ Rect.signed r M) (M : Rect.Table (m + 1)) :
+  ↑p ^ min (a + 1) (b + Rect.risingVal p (r + 1) (r / (p - 1))) ∣ Rect.signed (r + 1) M
+Rect.stable_lower (p r : ℕ) [Fact (Nat.Prime p)] {m : ℕ} (hm : 0 < m) (M : Rect.Table m) :
+  ↑p ^ Rect.progress p r m ∣ Rect.signed r M
+Rect.stable_upper (p r m : ℕ) [Fact (Nat.Prime p)] : ∃ M, ¬↑p ^ (Rect.stable p r + 1) ∣ Rect.signed r M
+Rect.stable_two (r : ℕ) : Rect.stable 2 r = r.choose 2
+Rect.linear_lower (p r m : ℕ) [Fact (Nat.Prime p)] (M : Rect.Table m) : ↑p ^ Rect.guarantee p r m ∣ Rect.signed r M
+Rect.at_reach {p s m : ℕ} [hp : Fact (Nat.Prime p)] (h : Rect.reach p s ≤ m) (M : Rect.Table m) :
+  ↑p ^ Rect.stable p (s + 1) ∣ Rect.signed (s + 1) M
+Rect.late_value {p b l r : ℕ} [hp : Fact (Nat.Prime p)] (hl : 0 < l) (hb₀ : 0 < b) (hb : b < p)
+  (hr : r = b + (l + 1) * (p - 1)) (m : ℕ) :
+  padicValNat p (Rect.witness m l (Rect.late p b l)) + (l + 1 + padicValNat p (l + 1).factorial) = Rect.stable p r + m
+Rect.necessary {p s m : ℕ} [hp : Fact (Nat.Prime p)] (hm : 0 < m)
+  (hd : ∀ (M : Rect.Table m), ↑p ^ Rect.stable p (s + 1) ∣ Rect.signed (s + 1) M) : Rect.onset p s ≤ m
+Rect.first_stable (s m : ℕ) (hm : 0 < m) :
+  (∀ (p : ℕ), Nat.Prime p → ∀ (M : Rect.Table m), ↑p ^ Rect.stable p (s + 1) ∣ Rect.signed (s + 1) M) ↔
+    s + padicValNat 2 s.factorial ≤ m
+Rect.stability : StableContent.Result
+'AlonTarsiConstants.factorialMin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiConstants.omega_detC_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.extend_from_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.cayley_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.chain_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.paint_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.alt_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.route_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.zero_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.test_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.test_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.alt_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.per_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.permanent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stable_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.short_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.penalty_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.guarantee_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.at_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.late_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.stability' depends on axioms: [propext, Classical.choice, Quot.sound]

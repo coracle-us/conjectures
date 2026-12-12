@@ -1,0 +1,20 @@
+name = "wb_labels"
+defaultTargets = ["WBLabels"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "partition_classes"
+path = ".."
+
+[[lean_lib]]
+name = "WBLabels"
+roots = ["Atom", "AtomPositive", "Coherence", "ColorWords", "Kober", "KoberBase", "KoberPair", "MaximalColors", "OrbitProduct", "PhaseAction", "PhaseRule", "ProductCones", "Repair", "RepairCounts", "Sparse", "Threshold", "TraceSection", "WBLabels", "WhiteNoise", "Witness", "WitnessCone"]

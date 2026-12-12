@@ -1,0 +1,65 @@
+SHA256 07711c9d867e98e934d3ff47ddc098fbd0ae89dd806ac7d446f32f86b4d1b6ed Compression.lean
+SHA256 accdb0af4bef8678f1bedefd8b54fb5da8a2ffa6377202f0c9469dfe349e0b41 Ensembles.lean
+SHA256 295ef53cd091a195fb619ebe9719aabb0804459301c78a72901d16d7918ac7c0 GHZ.lean
+SHA256 1cb01b9eb810293ec15a7425123c515b26b44bf52785e14b71aa3bca3abc84f5 Layers.lean
+SHA256 b3e14593c448e4f489c51d61813810b89daf2d782c7ba4f31200e412109f30d1 Obstruction.lean
+SHA256 f5e77c3d1a15c310d67f465976b4778e08d6ef1415f490211822a2c3101b40ca PartitionClasses.lean
+SHA256 0478841e189f6542633156cb78f7348bcbd999236d84a2a4e8280ed8ae28b9d4 Partitions.lean
+SHA256 399491947d0d717b9b660797981acc17c5f7972cfacded0c2d2a29560681fb10 Physical.lean
+SHA256 de0b08ad53c60c00cad516d44ce5ecb4fdd157a53048d6d95cdd2c8d7669cdb0 Products.lean
+SHA256 73197559c0c43c0a9245ca17350346bbf23c59efa2028a91dde08dff42ea2dc5 Profiles.lean
+SHA256 3529f96a052cabee607278dd38b241fbcefd0a06b0deb72a796bfaf8d6664057 Seven.lean
+SHA256 e06e4ca03971f390ac6b53d9ca9901bafc89829a4d218421840620235134886a TraceBound.lean
+SHA256 0fb4c2a9237a84506b47f395cb04a31a2c3afd24b242a0a58ba16fe33778e22c check.py
+SHA256 43918994681f4902e03ae72ce30ad407d5d1852e7e9c0c1cc08af2f987d40ff6 lake-manifest.json
+SHA256 6ad21258710107d0888c0fc8b4a815769b5b36433b1a7ef59bf474a8b880ab60 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+Clean source scan 12 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2721 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-iw7h64n3/CheckAll.lean
+'PartitionClasses.rank_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.product_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.seventeen_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.threshold_maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.dimension_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.empty_class_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.ghz_in_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.labels_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.no_strong_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.Density.isLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartitionClasses.density_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Compression CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE Ensembles CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE GHZ CONSTANTS 23 THEOREMS 16 FULL 12
+MODULE Layers CONSTANTS 13 THEOREMS 12 FULL 12
+MODULE Obstruction CONSTANTS 17 THEOREMS 13 FULL 11
+MODULE PartitionClasses CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE Partitions CONSTANTS 15 THEOREMS 11 FULL 7
+MODULE Physical CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE Products CONSTANTS 12 THEOREMS 8 FULL 8
+MODULE Profiles CONSTANTS 10 THEOREMS 5 FULL 5
+MODULE Seven CONSTANTS 8 THEOREMS 8 FULL 4
+MODULE TraceBound CONSTANTS 7 THEOREMS 5 FULL 4
+AXIOM UNION OK
+AXIOM REPORT 12 modules 122 constants, 93 theorem constants, 78 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose Compression Ensembles GHZ Layers Obstruction PartitionClasses Partitions Physical Products Profiles Seven TraceBound
+replaying TraceBound
+replaying Seven
+replaying Profiles
+replaying Products
+replaying Physical
+replaying Partitions
+replaying PartitionClasses
+replaying Obstruction
+replaying Layers
+replaying GHZ
+replaying Ensembles
+replaying Compression
+KERNEL REPLAY 12 modules
+leanchecker EXIT 0

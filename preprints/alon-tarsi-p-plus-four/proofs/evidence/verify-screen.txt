@@ -1,0 +1,14 @@
+82023 primes through 1048576
+zero digit primes [7, 317, 795103]
+57500 positive tests outside the specified comparison families
+below 400 [51, 57, 65, 77, 93, 117, 155, 161, 171, 177, 185, 237, 245, 261, 267, 287, 297, 341, 357, 371, 377, 393]
+all 365 small digits through 2500 match
+7 B mod p^3 = 49 B/p^2 mod p = 1
+317 B mod p^3 = 5928851 B/p^2 mod p = 59
+795103 B mod p^3 = 450748071819094564 B/p^2 mod p = 712996
+Auxiliary residues only. No congruence for AT modulo p^3 is assumed.
+matched sample 104759 86231
+matched sample 224759 135506
+matched sample 479951 284656
+matched sample 1020401 91851
+matched sample 1048573 996068

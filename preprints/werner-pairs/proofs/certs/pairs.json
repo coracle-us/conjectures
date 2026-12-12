@@ -1,0 +1,553 @@
+{
+  "all_tables": 16,
+  "coefficient_checks": [
+    {
+      "N": 6,
+      "arcs": [
+        0,
+        1
+      ],
+      "center": "0",
+      "counts": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "n": 3,
+      "normalization": "32",
+      "pair": [
+        0,
+        1
+      ],
+      "radicand": "12",
+      "slack_singlet": "1",
+      "slack_triplet": "0",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 6,
+      "arcs": [
+        1,
+        0
+      ],
+      "center": "0",
+      "counts": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "n": 3,
+      "normalization": "32",
+      "pair": [
+        0,
+        2
+      ],
+      "radicand": "12",
+      "slack_singlet": "1",
+      "slack_triplet": "0",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 21,
+      "arcs": [
+        0,
+        2
+      ],
+      "center": "6",
+      "counts": [
+        3,
+        0,
+        0,
+        6
+      ],
+      "n": 4,
+      "normalization": "224",
+      "pair": [
+        0,
+        1
+      ],
+      "radicand": "57",
+      "slack_singlet": "0",
+      "slack_triplet": "7/5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 21,
+      "arcs": [
+        1,
+        1
+      ],
+      "center": "8",
+      "counts": [
+        0,
+        3,
+        6,
+        0
+      ],
+      "n": 4,
+      "normalization": "224",
+      "pair": [
+        0,
+        2
+      ],
+      "radicand": "25",
+      "slack_singlet": "11",
+      "slack_triplet": "1",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 21,
+      "arcs": [
+        2,
+        0
+      ],
+      "center": "6",
+      "counts": [
+        3,
+        0,
+        0,
+        6
+      ],
+      "n": 4,
+      "normalization": "224",
+      "pair": [
+        0,
+        3
+      ],
+      "radicand": "57",
+      "slack_singlet": "0",
+      "slack_triplet": "7/5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 60,
+      "arcs": [
+        0,
+        3
+      ],
+      "center": "12",
+      "counts": [
+        6,
+        0,
+        0,
+        21
+      ],
+      "n": 5,
+      "normalization": "1280",
+      "pair": [
+        0,
+        1
+      ],
+      "radicand": "624",
+      "slack_singlet": "1",
+      "slack_triplet": "6",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 60,
+      "arcs": [
+        1,
+        2
+      ],
+      "center": "16",
+      "counts": [
+        0,
+        6,
+        12,
+        9
+      ],
+      "n": 5,
+      "normalization": "1280",
+      "pair": [
+        0,
+        2
+      ],
+      "radicand": "208",
+      "slack_singlet": "25",
+      "slack_triplet": "2",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 60,
+      "arcs": [
+        2,
+        1
+      ],
+      "center": "16",
+      "counts": [
+        0,
+        6,
+        12,
+        9
+      ],
+      "n": 5,
+      "normalization": "1280",
+      "pair": [
+        0,
+        3
+      ],
+      "radicand": "208",
+      "slack_singlet": "25",
+      "slack_triplet": "2",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 60,
+      "arcs": [
+        3,
+        0
+      ],
+      "center": "12",
+      "counts": [
+        6,
+        0,
+        0,
+        21
+      ],
+      "n": 5,
+      "normalization": "1280",
+      "pair": [
+        0,
+        4
+      ],
+      "radicand": "624",
+      "slack_singlet": "1",
+      "slack_triplet": "6",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 183,
+      "arcs": [
+        0,
+        4
+      ],
+      "center": "42",
+      "counts": [
+        21,
+        0,
+        0,
+        60
+      ],
+      "n": 6,
+      "normalization": "7808",
+      "pair": [
+        0,
+        1
+      ],
+      "radicand": "5241",
+      "slack_singlet": "9",
+      "slack_triplet": "5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 183,
+      "arcs": [
+        1,
+        3
+      ],
+      "center": "56",
+      "counts": [
+        0,
+        21,
+        42,
+        18
+      ],
+      "n": 6,
+      "normalization": "7808",
+      "pair": [
+        0,
+        2
+      ],
+      "radicand": "1657",
+      "slack_singlet": "86",
+      "slack_triplet": "11/5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 183,
+      "arcs": [
+        2,
+        2
+      ],
+      "center": "50",
+      "counts": [
+        9,
+        12,
+        24,
+        36
+      ],
+      "n": 6,
+      "normalization": "7808",
+      "pair": [
+        0,
+        3
+      ],
+      "radicand": "1849",
+      "slack_singlet": "53",
+      "slack_triplet": "17/5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 183,
+      "arcs": [
+        3,
+        1
+      ],
+      "center": "56",
+      "counts": [
+        0,
+        21,
+        42,
+        18
+      ],
+      "n": 6,
+      "normalization": "7808",
+      "pair": [
+        0,
+        4
+      ],
+      "radicand": "1657",
+      "slack_singlet": "86",
+      "slack_triplet": "11/5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 183,
+      "arcs": [
+        4,
+        0
+      ],
+      "center": "42",
+      "counts": [
+        21,
+        0,
+        0,
+        60
+      ],
+      "n": 6,
+      "normalization": "7808",
+      "pair": [
+        0,
+        5
+      ],
+      "radicand": "5241",
+      "slack_singlet": "9",
+      "slack_triplet": "5",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "5/12"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        0,
+        5
+      ],
+      "center": "120",
+      "counts": [
+        60,
+        0,
+        0,
+        183
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        1
+      ],
+      "radicand": "48252",
+      "slack_singlet": "1",
+      "slack_triplet": "60",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        1,
+        4
+      ],
+      "center": "160",
+      "counts": [
+        0,
+        60,
+        120,
+        63
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        2
+      ],
+      "radicand": "15292",
+      "slack_singlet": "241",
+      "slack_triplet": "20",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        2,
+        3
+      ],
+      "center": "148",
+      "counts": [
+        18,
+        42,
+        84,
+        99
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        3
+      ],
+      "radicand": "15772",
+      "slack_singlet": "169",
+      "slack_triplet": "32",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        3,
+        2
+      ],
+      "center": "148",
+      "counts": [
+        18,
+        42,
+        84,
+        99
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        4
+      ],
+      "radicand": "15772",
+      "slack_singlet": "169",
+      "slack_triplet": "32",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        4,
+        1
+      ],
+      "center": "160",
+      "counts": [
+        0,
+        60,
+        120,
+        63
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        5
+      ],
+      "radicand": "15292",
+      "slack_singlet": "241",
+      "slack_triplet": "20",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    },
+    {
+      "N": 546,
+      "arcs": [
+        5,
+        0
+      ],
+      "center": "120",
+      "counts": [
+        60,
+        0,
+        0,
+        183
+      ],
+      "n": 7,
+      "normalization": "46592",
+      "pair": [
+        0,
+        6
+      ],
+      "radicand": "48252",
+      "slack_singlet": "1",
+      "slack_triplet": "60",
+      "t": "3/2",
+      "threshold": "N / (center + sqrt(radicand))",
+      "z": "1/2"
+    }
+  ],
+  "exposures": [
+    {
+      "axis_rank": 60,
+      "n": 3,
+      "rotated_rank": 63
+    },
+    {
+      "axis_rank": 255,
+      "n": 4,
+      "rotated_rank": 255
+    },
+    {
+      "axis_rank": 1020,
+      "n": 5,
+      "rotated_rank": 1023
+    },
+    {
+      "axis_rank": 4095,
+      "n": 6,
+      "rotated_rank": 4095
+    },
+    {
+      "axis_rank": 16380,
+      "n": 7,
+      "rotated_rank": 16383
+    }
+  ],
+  "thresholds_through": 66
+}

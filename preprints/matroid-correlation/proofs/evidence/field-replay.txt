@@ -1,0 +1,119 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Fresh build directory [path omitted]
+Checking Imports
+Checking Scalar
+Checking Potential
+Checking Rectangle
+Checking Swap
+Checking Energy
+Checking Basis
+Checking Tiles
+Checking Colors
+Checking Moves
+Checking Balance
+Checking Correlation
+'Corr.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.Pair.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Palette
+Checking Spectrum
+Checking Field
+Checking Representation
+'Corr.finite_field_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lift
+Checking Blocks
+Checking Counts
+Checking Odds
+'Corr.DW.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Copies
+Checking Weights
+'Corr.weighted_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.weighted_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Constants
+'Corr.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.finite_field_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corr.field_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Through
+Checking Orbit
+Checking Sheet
+Checking Residual
+Checking Shift
+Checking PairSpace
+Checking Extremes
+Checking Crossed
+Checking Inventory
+Checking Family
+Checking Ladder
+Checking Chromatic
+Checking TestEnergy
+Checking Covariance
+Checking OnePort
+Checking DoublePort
+Twin.normal.{u_1, u_2, u_3} {α : Type u_1} {K : Type u_2} {V : Type u_3} [DecidableEq α] [Fintype α] [Field K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V] {d : Corr.Pair α} {v : α → V →ₗ[K] K}
+  (h : Corr.Represents d.M v) : ∃ w, Twin.Normal d v w
+'Twin.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.c00 {K : Type} [Field K] [Fintype K] {r : ℕ} {M : Matroid (Twin.Ground K r)} (h : Corr.Represents M Twin.cols) :
+  Corr.cell M (Twin.e K r) (Twin.f K r) false false = 2 * Finset.card (Twin.mid K r) * Finset.card (Twin.upper K r)
+'Twin.c00' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.c10 {K : Type} [Field K] [Fintype K] {r : ℕ} {M : Matroid (Twin.Ground K r)} (h : Corr.Represents M Twin.cols) :
+  Corr.cell M (Twin.e K r) (Twin.f K r) true false =
+    2 * Finset.card (Twin.low K r) * Finset.card (Twin.upper K r) + Finset.card (Twin.mid K r) ^ 2 +
+      Finset.card (Twin.extra K r) * Finset.card (Twin.mid K r)
+'Twin.c10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.c01 {K : Type} [Field K] [Fintype K] {r : ℕ} {M : Matroid (Twin.Ground K r)} (h : Corr.Represents M Twin.cols) :
+  Corr.cell M (Twin.e K r) (Twin.f K r) false true = Finset.card (Twin.mid K r) ^ 2
+'Twin.c01' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.c11 {K : Type} [Field K] [Fintype K] {r : ℕ} {M : Matroid (Twin.Ground K r)} (h : Corr.Represents M Twin.cols) :
+  Corr.cell M (Twin.e K r) (Twin.f K r) true true = 2 * Finset.card (Twin.low K r) * Finset.card (Twin.mid K r)
+'Twin.c11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.exchange {K : Type} [Field K] [Fintype K] {r : ℕ} :
+  Finset.card (Twin.mid K r) ^ 2 * (r + 1) ≤ Finset.card (Twin.upper K r) * Finset.card (Twin.low K r) * (r + 2)
+'Twin.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.extra_count {K : Type} [Field K] [Fintype K] (r : ℕ) :
+  Fintype.card K * Finset.card (Twin.extra K r) = Finset.card (Twin.mid K r)
+'Twin.extra_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.finite_example (K : Type) [Field K] [Fintype K] (r : ℕ) :
+  ∃ M,
+    Corr.Represents M Twin.cols ∧
+      0 < Corr.cell M (Twin.e K r) (Twin.f K r) true false ∧
+        0 < Corr.cell M (Twin.e K r) (Twin.f K r) false true ∧
+          Twin.boundFn (↑(Fintype.card K)) (↑r + 1) ≤ Corr.weightedOdds M (fun x => 1) (Twin.e K r) (Twin.f K r)
+'Twin.finite_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.lower (K : Type) [Field K] [Fintype K] : 4 * ↑(Fintype.card K) / (3 * ↑(Fintype.card K) + 1) ≤ Corr.fieldConstant K
+'Twin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.sandwich (K : Type) [Field K] [Fintype K] :
+  4 * ↑(Fintype.card K) / (3 * ↑(Fintype.card K) + 1) ≤ Corr.fieldConstant K ∧
+    Corr.fieldConstant K ≤ 1 / Corr.factor ↑(Fintype.card K) ^ 2
+'Twin.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.compare (K L : Type) [Field K] [Field L] [Fintype K] [Fintype L]
+  (h :
+    Fintype.card K = 2 ∧ 3 ≤ Fintype.card L ∨
+      Fintype.card K = 3 ∧ 8 ≤ Fintype.card L ∨ Fintype.card K = 4 ∧ 28 ≤ Fintype.card L) :
+  Corr.fieldConstant K < Corr.fieldConstant L
+'Twin.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.newton.{u_1} {κ : Type u_1} [Fintype κ] (p : κ → ℝ) (h : ∑ i, p i = 1) (hq : 0 < ↑(Fintype.card κ)) (t : ℝ) :
+  have S := ∑ i, p i ^ 2;
+  have V := ∑ i, p i ^ 3 - S ^ 2;
+  2 * t * (1 - S) + 2 * V ≤ 1 - S + (1 - 1 / ↑(Fintype.card κ)) * t ^ 2
+'Twin.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.one_port.{u_3, u_4, u_5} {α : Type u_3} {K : Type u_4} {V : Type u_5} [DecidableEq α] [Fintype α] [Field K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V] {d : Corr.Pair α} {v : α → V →ₗ[K] K} {w : Finset α → V}
+  [Fintype K] (h : Corr.Represents d.M v) (hn : Twin.Normal d v w) (hi : d.I.Nonempty) (hs : d.S.Nonempty) :
+  2 * Twin.gain d ≤ 1 - ∑ c, Twin.colorLaw d v w c ^ 2 + (1 - 1 / ↑(Fintype.card K)) * Twin.rate d ^ 2
+'Twin.one_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin.two_ports.{u_2, u_3, u_4, u_5, u_6} {α : Type u_2} {β : Type u_3} {K : Type u_4} {V : Type u_5} {W : Type u_6}
+  [DecidableEq α] [Fintype α] [DecidableEq β] [Fintype β] [Field K] [Fintype K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W] (d : Corr.Pair α) (d' : Corr.Pair β)
+  {v : α → V →ₗ[K] K} {v' : β → W →ₗ[K] K} {w : Finset α → V} {w' : Finset β → W} (h : Corr.Represents d.M v)
+  (hn : Twin.Normal d v w) (h' : Corr.Represents d'.M v') (hn' : Twin.Normal d' v' w') (hi : d.I.Nonempty)
+  (hs : d.S.Nonempty) (hi' : d'.I.Nonempty) (hs' : d'.S.Nonempty) (he : Twin.rate d = Twin.rate d') (φ : K ≃ K)
+  {t p : ℝ} (ht : 4 * Twin.rate d ^ 2 ≤ t)
+  (hp : p = 1 - Twin.missing (Twin.colorLaw d v w) (Twin.colorLaw d' v' w') φ + t - Twin.gain d - Twin.gain d') :
+  (3 * ↑(Fintype.card K) + 1) * t ≤ 4 * ↑(Fintype.card K) * p
+'Twin.two_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Corr.finite_field_upper (K : Type) [Field K] [Fintype K] : Corr.fieldConstant K ≤ 1 / Corr.factor ↑(Fintype.card K) ^ 2
+'Corr.finite_field_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DoublePort with --fresh
+Fresh replay passed.
+All requested checks passed.

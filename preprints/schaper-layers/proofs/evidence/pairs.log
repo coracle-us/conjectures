@@ -1,0 +1,14 @@
+shape (5, 5, 4, 4, 3, 3, 3)
+  0 0 3 2 2
+  0 3 2 2 0
+  3 2 2 0 0
+  2 2 0 0 0
+  2 0 0 0 0
+relative sign -1 coefficient -1 unsigned 1 factorial 110592 pairing 110592 valuation 3
+shape (5, 3, 3, 3, 3, 3, 3)
+  3 2 2 0 0
+  2 3 2 0 0
+  2 2 3 0 0
+  0 0 0 1 0
+  0 0 0 0 1
+relative sign 1 coefficient -1680 unsigned 3360 factorial 13824 pairing -23224320 valuation 4

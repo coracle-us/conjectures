@@ -1,0 +1,5 @@
+Build success verified
+23 axiom checks passed, allowed: Classical.choice, Quot.sound, propext
+No forbidden proof tokens outside comments in 102 project sources
+Upstream archive SHA-256 96d648903ef07604346b96288f7429c5b9a2124a979c9fbc3ed31fa049508d2f
+55 matching upstream files, including licenses and manifests

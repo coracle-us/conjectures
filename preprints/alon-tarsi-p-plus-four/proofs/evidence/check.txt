@@ -1,0 +1,22 @@
+3.9.6
+agrees with marker-free expansion: 219 terms
+[6, 13, 2, 9, 4, 11, 5, 12, 0, 7, 1, 8, 3, 10] 0 4214 140008 Counter({'products': 41141, 'prered': 24566, 'terms': 21813, 'edges': 1286, 'states': 256})
+Wick CacheInfo(hits=4965, misses=2274, maxsize=None, currsize=2274) terms 174
+145 numerator coefficients and both Euler polynomials verified
+direct B 0 1
+direct B 1 0
+direct B 2 0
+direct B 3 0
+direct B 4 0
+direct B 5 -2304
+direct B 6 -46080
+all three evaluations agree through 100
+n= 9  p= 5  B/p mod p= 4  AT mod p^2=  20
+n=11  p= 7  B/p mod p= 0  AT mod p^2=   0
+n=15  p=11  B/p mod p= 6  AT mod p^2=  22
+n=51  p=47  B/p mod p= 7  AT mod p^2= 940
+n=57  p=53  B/p mod p=37  AT mod p^2=2332
+n=65  p=61  B/p mod p=54  AT mod p^2= 732
+n=77  p=73  B/p mod p= 5  AT mod p^2=3723
+n=93  p=89  B/p mod p=51  AT mod p^2=1780
+all checks passed

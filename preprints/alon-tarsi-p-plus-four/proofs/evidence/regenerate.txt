@@ -1,0 +1,23 @@
+states 257 root 4214 total 21814
+DAG0 75 250 94626
+DAG1 63 72 86412
+DAG2 45 2887 118915
+DAG3 54 125 82237
+DAG4 20 4214 118452
+batch count 5 compressed terms 174
+entries 145
+identical DAG0.lean
+identical DAG1.lean
+identical DAG2.lean
+identical DAG3.lean
+identical DAG4.lean
+identical Exact.lean
+identical Numerator.lean
+identical Result.lean
+identical TableData.lean
+identical WickBatch0.lean
+identical WickBatch1.lean
+identical WickBatch2.lean
+identical WickBatch3.lean
+identical WickBatch4.lean
+identical WickGrid.lean

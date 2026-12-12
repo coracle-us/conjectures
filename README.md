@@ -8,6 +8,8 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 > **Important Notice:** These are unrefereed mathematical proofs, standalone preprints, Lean 4 formalizations, and reproducible verification packages, not peer-reviewed journal publications. Every claim carries an explicit, strictly honest scope label below, in [`formal/README.md`](formal/README.md), and in [`CONTENTS.md`](CONTENTS.md). Please cite original conjecture publications and prior-priority work separately.
 
+[**Eight preprints from December 12, 2026**](preprints/2026-12-12.md) · Combinatorics, representation theory and quantum information, with versioned Zenodo records and supporting materials.
+
 ---
 
 ## Verified Results Scoreboard (`Conjectures` Root — All 7 Mathlib Tracks Verified in Lean 4 + Mathlib)

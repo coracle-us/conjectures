@@ -1,0 +1,21 @@
+zero at p = 7
+zero at p = 317
+5000 primes through 48623
+10000 primes through 104759
+15000 primes through 163853
+20000 primes through 224759
+25000 primes through 287141
+30000 primes through 350411
+35000 primes through 415013
+40000 primes through 479951
+45000 primes through 545759
+50000 primes through 611969
+55000 primes through 679297
+60000 primes through 746791
+zero at p = 795103
+65000 primes through 814327
+70000 primes through 882391
+75000 primes through 951221
+80000 primes through 1020401
+tested 82023 primes through 1048576; 3 zero digits
+tmp/screen 1048576 > release/evidence/screen.csv  567.02s user 2.49s system 99% cpu 9:32.36 total

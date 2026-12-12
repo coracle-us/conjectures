@@ -1,0 +1,6 @@
+POVM second moments exact for d=2,3,4,5
+Haar d=n=2 M=4, all 1296 posterior records, exact total 1
+recovered one-site Pauli multipliers 1834099003/8945814150 4198/67797 1834099003/8945814150
+recovered GHZ+ Bell probabilities 24752125954/73057482225 48305356271/146114964450 48305356271/146114964450 0
+opposite signs recovered trace distance 3437124976/219172446675 <= 1/4
+charge shifts passed 68068 including non-i.i.d. products and zero support

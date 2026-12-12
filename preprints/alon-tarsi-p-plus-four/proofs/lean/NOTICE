@@ -1,0 +1,20 @@
+Research verification copy. No publication or endorsement is implied.
+
+The following files are from Nils Juenemann's latin-squares-lean,
+https://github.com/totallyunknown/latin-squares-lean/tree/alon-tarsi-26-v1
+Copyright (c) 2026 Nils Juenemann. Apache License 2.0, see LICENSE.
+
+Common/, Common.lean, AlonTarsiOrders/, AlonTarsiOrders.lean,
+lean-toolchain, lake-manifest.json, LICENSE and the original README.md
+(retained here as UPSTREAM.md) were copied unchanged. The root Lake
+configuration has been adapted to build only the targets required here.
+UPSTREAM.md describes upstream projects and commands. Use the instructions
+in the accompanying README.md to reproduce the present claims.
+
+PlusFour/Frozen.lean modifies the upstream PairingTokens.lean sign
+argument to keep the identity permutation fixed. It carries the upstream
+header and notes the modification. The paired-block matching and row
+decomposition in PlusFour/Match.lean and PlusFour/Pairs.lean build on
+the objects and techniques in that development. The rest of PlusFour
+uses upstream lemmas and Mathlib. The calculations are a separate
+extension. See the accompanying provenance and review notes.

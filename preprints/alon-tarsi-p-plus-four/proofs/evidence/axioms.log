@@ -1,0 +1,83 @@
+structure LatinSquare.IsLatin.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} (L : ι → κ → σ) : Prop
+number of parameters: 4
+fields:
+  LatinSquare.IsLatin.row_inj : ∀ (i : ι), Function.Injective (L i)
+  LatinSquare.IsLatin.col_inj : ∀ (j : κ), Function.Injective fun i => L i j
+constructor:
+  LatinSquare.IsLatin.mk.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {L : ι → κ → σ}
+    (row_inj : ∀ (i : ι), Function.Injective (L i)) (col_inj : ∀ (j : κ), Function.Injective fun i => L i j) :
+    LatinSquare.IsLatin L
+def DeterminantFormula.rowPerm : {n : ℕ} →
+  {L : Fin n → Fin n → Fin n} → LatinSquare.IsLatin L → Fin n → Equiv.Perm (Fin n) :=
+fun {n} {L} hL i => Equiv.ofBijective (L i) ⋯
+def AlonTarsiOrders.colPerm : {n : ℕ} →
+  {L : Fin n → Fin n → Fin n} → LatinSquare.IsLatin L → Fin n → Equiv.Perm (Fin n) :=
+fun {n} {L} hL j => Equiv.ofBijective (fun i => L i j) ⋯
+def PlusFour.AT : (n : ℕ) → [NeZero n] → ℤ :=
+fun (n : ℕ) [NeZero n] =>
+  ∑ L : { L : Fin n → Fin n → Fin n // LatinSquare.IsLatin L ∧ (∀ (i : Fin n), L i i = 0) ∧ ∀ (j : Fin n), L 0 j = j },
+    (∏ i : Fin n, ↑(Equiv.Perm.sign (DeterminantFormula.rowPerm ⋯ i))) *
+      ∏ j : Fin n, ↑(Equiv.Perm.sign (AlonTarsiOrders.colPerm ⋯ j))
+def Blind.Latin : {n : ℕ} → Blind.Square n → Prop :=
+fun {n} L => (∀ (i : Fin n), Function.Bijective (L i)) ∧ ∀ (j : Fin n), Function.Bijective fun i => L i j
+def Blind.sign : {n : ℕ} → {L : Blind.Square n} → Blind.Latin L → ℤ :=
+fun {n} {L} h =>
+  (∏ i, ↑(Equiv.Perm.sign (Equiv.ofBijective (L i) ⋯))) * ∏ j, ↑(Equiv.Perm.sign (Equiv.ofBijective (fun i => L i j) ⋯))
+def Blind.fixedDifference : (n : ℕ) → [NeZero n] → ℤ :=
+fun (n : ℕ) [NeZero n] => ∑ L : { L : Blind.Square n // Blind.Latin L ∧ ∀ (i : Fin n), L i i = 0 }, Blind.sign ⋯
+def Blind.AT : (n : ℕ) → [NeZero n] → ℤ :=
+fun (n : ℕ) [NeZero n] =>
+  ∑ L : { L : Blind.Square n // Blind.Latin L ∧ (∀ (i : Fin n), L i i = 0) ∧ ∀ (j : Fin n), L 0 j = j }, Blind.sign ⋯
+def Blind.Normalization : Prop :=
+∀ (n : ℕ) [inst : NeZero n], Blind.fixedDifference n = ↑(n - 1).factorial * Blind.AT n
+def Blind.FullConjecture : Prop :=
+∀ (n : ℕ) [inst : NeZero n], Blind.AT n ≠ 0
+def Blind.FiveOrders : Prop :=
+Blind.AT 51 ≠ 0 ∧ Blind.AT 57 ≠ 0 ∧ Blind.AT 65 ≠ 0 ∧ Blind.AT 77 ≠ 0 ∧ Blind.AT 93 ≠ 0
+def Blind.FiveResidues : Prop :=
+Blind.AT 51 ≡ 940 [ZMOD 47 ^ 2] ∧
+  Blind.AT 57 ≡ 2332 [ZMOD 53 ^ 2] ∧
+    Blind.AT 65 ≡ 732 [ZMOD 61 ^ 2] ∧ Blind.AT 77 ≡ 3723 [ZMOD 73 ^ 2] ∧ Blind.AT 93 ≡ 1780 [ZMOD 89 ^ 2]
+PlusFour.normalization : Blind.Normalization
+PlusFour.reviewed_orders : Blind.FiveOrders
+PlusFour.reviewed_residues : Blind.FiveResidues
+'PlusFour.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.reviewed_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.reviewed_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.marker_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.odd_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PlusFour.B : ℕ → ℕ → ℤ :=
+fun k n =>
+  ∑ π,
+    (∏ v, if AlonTarsiOrders.RowCond (PlusFour.insertId v fun i => (π i) v) then 1 else 0) *
+      ∏ i, WeightedPermanent.sgnW (π i)
+PlusFour.plus_four_criterion {p : ℕ} (hp : Nat.Prime p) (h5 : 5 ≤ p) :
+  96 * PlusFour.AT (p + 4) ≡ (-1) ^ ((p + 4) * (p + 3) / 2) * PlusFour.fastB (p + 4) [ZMOD ↑p ^ 2]
+PlusFour.five_orders :
+  PlusFour.AT 51 ≠ 0 ∧ PlusFour.AT 57 ≠ 0 ∧ PlusFour.AT 65 ≠ 0 ∧ PlusFour.AT 77 ≠ 0 ∧ PlusFour.AT 93 ≠ 0
+'PlusFour.B_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.plus_four_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.series_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.two_mul_sub_one_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue9 : PlusFour.AT 9 ≡ 20 [ZMOD 5 ^ 2]
+'PlusFour.residue9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue11 : PlusFour.AT 11 ≡ 0 [ZMOD 7 ^ 2]
+'PlusFour.residue11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue15 : PlusFour.AT 15 ≡ 22 [ZMOD 11 ^ 2]
+'PlusFour.residue15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue51 : PlusFour.AT 51 ≡ 940 [ZMOD 47 ^ 2]
+'PlusFour.residue51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.nonzero51' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue57 : PlusFour.AT 57 ≡ 2332 [ZMOD 53 ^ 2]
+'PlusFour.residue57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.nonzero57' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue65 : PlusFour.AT 65 ≡ 732 [ZMOD 61 ^ 2]
+'PlusFour.residue65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.nonzero65' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue77 : PlusFour.AT 77 ≡ 3723 [ZMOD 73 ^ 2]
+'PlusFour.residue77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.nonzero77' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlusFour.residue93 : PlusFour.AT 93 ≡ 1780 [ZMOD 89 ^ 2]
+'PlusFour.residue93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.nonzero93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlusFour.five_orders' depends on axioms: [propext, Classical.choice, Quot.sound]

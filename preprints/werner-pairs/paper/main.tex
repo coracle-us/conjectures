@@ -1,0 +1,664 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Any pair can carry the entanglement},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Any pair can carry the entanglement]{Any pair can carry the entanglement}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 12, 2026}
+\keywords{Werner states, full correlations, multipartite separability, Pauli tensors, Hildebrand tensors, entanglement depth}
+\begin{document}
+
+
+\newcommand{\pa}{\mathcal P}
+\newcommand{\q}{\mathbf q}
+\newcommand{\sep}{\operatorname{Sep}}
+\newcommand{\uone}{\widehat I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\opp}{\mathrm{op}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ssig}{\vec{\sigma}}
+\begin{abstract}
+We determine when a family of collectively invariant $n$-qubit
+states admits a decomposition in which only a prescribed pair
+of sites may be entangled. The answer depends on the two
+cyclic distances between the sites. The most restrictive
+pairs are neighbors. With the fully separable threshold
+normalized to one, the threshold for all pairs is at least
+$21/(6+\sqrt{57})$, with equality exactly at $n=4$.
+It tends to $\sqrt{13}-2$. Thus a single rational parameter,
+$3/2$, gives for every $n\ge3$ an entangled state separable on
+every partition except the partition into singletons.
+All proper marginals are maximally mixed. The proof gives
+the decompositions and matching witnesses by reducing the
+problem to a two-by-two eigenvalue. A norm on matrix-valued tensors explains both certificates.
+The fully separable endpoints expose unique supporting rays
+in the unrestricted witness cone.
+\end{abstract}
+\maketitle
+
+\section{Which parties need to be grouped?}
+
+For a partition $\pi$ of $n$ sites, $\sep_\pi$ denotes the
+convex hull of products of states on its blocks. Write
+$\pa_{ij}$ for the partition whose only nonsingleton block
+is $\{i,j\}$. Denote the singleton partition by $\pi_0$.
+We ask whether one can have
+\begin{equation}\label{eq:question}
+ \rho\in\bigcap_{i<j}\sep_{\pa_{ij}},\qquad
+                         \rho\notin\sep_{\pi_0}.
+\end{equation}
+The first set equals the intersection over all partitions
+other than $\pi_0$, since grouping more sites is allowed.
+Each pair has its own decomposition. In particular, the
+phrase in the title describes what is possible in an ensemble.
+No individual two-site marginal in our examples is entangled.
+
+Our states are Werner states, invariant under $U^{\otimes n}$
+for every single-qubit unitary $U$. The sites are separately
+labeled in cyclic order. Write $\sigma_1=X,\sigma_2=Y,\sigma_3=Z$
+for the standard Pauli matrices. For $n\ge3$ let
+\[
+ \eta_n=\begin{cases}1&n\text{ even},\\ i&n\text{ odd},\end{cases}
+ \qquad s_w=\frac1{2\eta_n}\tr(\sigma_{w_1}\cdots\sigma_{w_n}),
+ \qquad K_n=\sum_{w\in\{1,2,3\}^n}s_w\,\sigma_w ,
+\]
+where $\sigma_w=\sigma_{w_1}\otimes\cdots\otimes\sigma_{w_n}$.
+The multiplication inside the trace is ordinary two-by-two
+matrix multiplication. Put
+\begin{equation}\label{eq:line}
+ N_j=\frac{3^j+3(-1)^j}4,\quad M_j=\frac{3^j-(-1)^j}4,\qquad
+ R_n(t)=2^{-n}\left(I+\frac{t}{N_n}K_n\right).
+\end{equation}
+We define $R_n(t)$ on the whole trace-one line. Membership
+in a separability set always implies positivity.
+
+\begin{theorem}\label{th:pair}
+Let $g,h$ be the numbers of sites strictly between $i$ and
+$j$ on the two arcs, so $m=g+h=n-2$. Set
+\[
+ U=N_m,\qquad V=3^m-U,\qquad b=3M_gM_h.
+\]
+Let $\Lambda(b)$ be the largest eigenvalue of
+\begin{equation}\label{eq:matrix}
+ L(b)=
+ \begin{pmatrix}
+  3U-2b & 2(V-2b)/\sqrt3\\
+  2(V-2b)/\sqrt3 & U+10b/3
+ \end{pmatrix}.
+\end{equation}
+Then
+\begin{align*}
+ R_n(t)\in\sep_{\pi_0}
+   &\quad\Longleftrightarrow\quad |t|\le1,\\
+ R_n(t)\in\sep_{\pa_{ij}}
+   &\quad\Longleftrightarrow\quad |t|\le N_n/\Lambda(b),\\
+ R_n(t)\in\bigcap_{\pi\ne\pi_0}\sep_\pi
+   &\quad\Longleftrightarrow\quad
+ |t|\le T_n^{\rm pair}:=\frac{N_n}{2U+\sqrt{U^2+4V^2/3}} .
+\end{align*}
+The minimum over prescribed pairs is attained exactly at
+adjacent pairs. For $n=3$ all pairs are adjacent.
+\end{theorem}
+
+\begin{corollary}\label{cor:universal}
+The minimum of $T_n^{\rm pair}$ over $n\ge3$ is
+$21/(6+\sqrt{57})>3/2$ at $n=4$ alone, and
+$\lim_{n\to\infty}T_n^{\rm pair}=\sqrt{13}-2$.
+For every $n\ge3$, $R_n(3/2)$ satisfies \eqref{eq:question},
+has entanglement depth exactly two, is positive definite after
+every partial transpose and has maximally mixed proper marginals.
+It lies in the interior of every indicated separability set
+other than full separability, in the entire trace-one space.
+The state and its decompositions for each pair can be written over
+$\mathbb Q(i)$.
+\end{corollary}
+
+\subsection{Examples}
+For three sites $K_3$ is the scalar triple product of the
+Pauli vectors. The threshold for any pair is $\sqrt3$.
+For four sites write $D_{ij}=\ssig_i\cdot\ssig_j$ and
+$Q_{ij|kl}=D_{ij}D_{kl}$. Then
+\[
+ K_4=Q_{12|34}-Q_{13|24}+Q_{14|23}.
+\]
+For neighboring sites $L$ has diagonal $9,3$ and off-diagonal
+$4\sqrt3$. For opposite sites it has diagonal $3,13$ and is
+diagonal. The two thresholds are $21/(6+\sqrt{57})$ and
+$21/13$. The state $(I+K_4/14)/16$ therefore has six different
+allowed choices for its pair. It fails full separability by
+$\tr(K_4\rho)=3/2$.
+
+\subsection{Relation to earlier work}
+The scalar tensor is already present in Hildebrand's
+orthogonal-design construction \cite{Hil}. In the convention of his Eq.~(2), Lemma~3.4 and
+Corollary~3.5, $\widetilde T^n=(-1)^{\lfloor n/2\rfloor}s$
+by the representation $U_j\mapsto-i\sigma_j$.
+For odd orders the distinct $\widehat T^n$ in his radius
+estimate has a different norm. We include the elementary
+proof of the fully separable threshold below. Eggeling and
+Werner \cite[Theorems~5 and 7]{EW} already give both
+thresholds at $n=3$. In their coordinates $r_+=1/2$,
+$r_-=r_1=r_2=0$ and $|r_3|=|t|/(2\sqrt3)$. Ben-Aryeh and Mann
+\cite{Ben} give sufficient conditions and explicit
+decompositions for three-qubit states with maximally mixed
+proper marginals. The companion study \cite{Width} uses
+\eqref{eq:line} with a three-site remainder to study
+symmetric extensions. In the present problem there is just
+one unrestricted pair. A two-site block need not be PPT
+internally. The distinction matters when copying the other
+sites and imposing simultaneous partial transpose constraints.
+
+\section{A general test for a block and single qubits}
+
+Let $\mathcal H$ be one finite-dimensional laboratory and let
+$m\ge1$ further laboratories be qubits. For an array $B_w$
+of Hermitian operators on $\mathcal H$, indexed by Pauli words
+of length $m$, write
+\[
+    \mathcal B=\sum_w B_w\otimes\sigma_w,\qquad
+    \mathcal B(v)=\sum_w B_w\prod_{a=1}^m v_{a,w_a},
+\]
+where $v=(v_1,\dots,v_m)$ is a list of unit real three-vectors.
+For any $C$ on $\mathcal H$ write $C\otimes v$ for the
+coefficient array with entries $C\prod_a v_{a,w_a}$.
+
+\begin{lemma}\label{le:norm}
+The least $l\ge0$ for which $lI+\mathcal B$ is an
+unnormalized separable operator for these laboratories is
+\begin{equation}\label{eq:primal}
+ \mu(B)=\min\left\{\left\|\sum_j A_j\right\|_{\opp}:
+       B=\sum_j C_j\otimes v^{(j)},\quad A_j\pm C_j\succeq0\right\}.
+\end{equation}
+The same value holds for $-\mathcal B$. Equivalently
+\[
+ \mu(B)=\max\left\{\sum_w\tr(B_wY_w):
+       \tr G=1,\quad G\pm\mathcal Y(v)\succeq0
+                     \ \text{for all }v\right\}.
+\]
+In the maximum $G,Y_w$ are Hermitian on $\mathcal H$.
+\end{lemma}
+\begin{proof}
+A separable decomposition into a positive block and pure
+singletons, absorbing all powers of two into the block,
+has terms $A_j\otimes\bigotimes_a(I+v^{(j)}_a\cdot\ssig)$.
+Comparing the identity and full coefficients gives
+$\sum_j A_j=l I_{\mathcal H}$ and $C_j=A_j$. Conversely the
+single term $A\otimes I+C\otimes\bigotimes_a(v_a\cdot\ssig)$
+is separable. In the corresponding product eigenbasis the
+conditional block is $A+C$ or $A-C$, according to parity.
+Add $(lI_{\mathcal H}-\sum_j A_j)\otimes I$ to finish.
+The separable cone is closed by compactness of the trace-one
+slice. Thus the infimum is attained. Negating each $C_j$
+shows sign symmetry. The triangle inequality and homogeneity
+are immediate, and vanishing forces $B=0$.
+
+For the dual, $\tr(C_j\mathcal Y(v^{(j)}))\le\tr(A_jG)$
+by pairing $A_j\pm C_j$ with $G\mp\mathcal Y(v^{(j)})$.
+Conversely the boundary point $\mu(B) I+\mathcal B$ has a
+nonzero supporting test $W$ nonnegative on products. Expand
+$W$ in Pauli words on the singletons. Keep only the identity
+and full words by averaging the signs of the Bloch vectors
+over even flips. For $m=1$ there are no intermediate words.
+These flips preserve product positivity and the pairing with
+the boundary point. The identity coefficient has positive
+trace since a nonnegative product reading with mean zero
+vanishes identically. Normalize that coefficient to trace
+one and call it $G$. Take $Y_w$ to be the negatives of the
+full coefficients in this normalization. Product positivity,
+also with one vector negated, gives the required inequalities.
+Zero pairing gives the dual value. The identity is interior
+to the separable cone, as follows for instance by taking an
+average with full support over all pure product states.
+\end{proof}
+
+For a one-dimensional block \eqref{eq:primal} reduces to the
+usual projective tensor norm on Euclidean spaces. With a
+matrix block, the positive matrices $A_j$ can distribute their
+mass in different eigenspaces. This freedom is essential in
+the calculation below.
+
+In matrix convex terminology the unit ball of $\mu$ is
+$\mathcal W^{\min}_{\dim\mathcal H}(K)$, where
+$K=\operatorname{conv}\{\bigotimes_a v_a:\|v_a\|=1\}$.
+Indeed $(A_j\pm C_j)/2$ are the positive weights at
+$\pm\bigotimes_a v_a^{(j)}$, with the remaining weight
+at zero. Conversely split each point of $K$ in a matrix
+convex combination into its scalar convex combination of
+unit tensors. See \cite[Eq.~(1.4)]{PSS} for this description
+of the minimal matrix convex set and \cite[Prop.~3.7]{BN}
+for the compatibility norm in the cube case.
+
+
+\section{The four-dimensional block}
+
+Choose the prescribed pair as the joint laboratory. Write
+$\mathcal B=K_n$ in the preceding notation, with the sites
+reordered for the tensor product. On the other sites take unit
+vectors and form $U_1,U_2$ by multiplying the matrices
+$i v_a\cdot\ssig$ along the two intervening arcs. Each lies
+in $\mathrm{SU}(2)$. For $U_1,U_2\in\mathrm{SU}(2)$ define
+\[
+ B=\sum_{a,b=1}^3 \frac{\tr(\sigma_a U_1\sigma_b U_2)}2
+                           \,\sigma_a\otimes\sigma_b,\qquad
+ \delta=\frac12\tr(U_1U_2),\qquad C=\frac{B+\delta I}2 .
+\]
+Here $\mathcal B(v)=\epsilon B$ with
+$\epsilon=i^{-m}/\eta_n=\pm1$. In particular $B_w$ is
+obtained this way at the corresponding list of coordinate axes.
+
+\begin{lemma}\label{le:flip}
+The coefficients of $B$ and $\delta$ are real and $-I\preceq C
+\preceq I$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the flip on two qubits. Then
+\[
+ C=\tfrac12\big((U_1\otimes U_2)F+F(U_1^*\otimes U_2^*)\big).
+\]
+Indeed the trace of $(A\otimes D)(U_1\otimes U_2)F$ is
+$\tr(AU_1DU_2)$. With $A,D$ Pauli matrices or the identity,
+this trace is real for zero or two nonidentity factors and
+purely imaginary for one. This follows by placing a factor $i$
+on every Pauli matrix and using reality of the trace on
+$\mathrm{SU}(2)$. The Pauli expansion proves the formula.
+The Hermitian part of a unitary is a contraction.
+\end{proof}
+
+Let $P=(I-F)/2$, $Q=I-P$. These are the singlet and triplet
+projections, of ranks one and three. At coordinate axes
+$U_1,U_2$ are, up to sign, in the list
+\[
+                 W_0=I,\quad W_a=i\sigma_a\quad(1\le a\le3).
+\]
+Write $i,j$ for the two list indices temporarily. Changing a
+sign changes both $B$ and $C$ by that sign and leaves all
+quantities in the next table unchanged.
+
+\begin{lemma}\label{le:table}
+For $z>0$ the matrix $A$ in the table satisfies $A\pm B\succeq0$.
+With $R=xP+yQ$, $x,y\ge0$, the last three columns are
+$\tr(PA)$, $\tr(QA)/3$ and $\tr(BRCR)$, respectively.
+\[
+\begin{array}{c|c|ccc}
+\toprule
+(i,j)& A & P & Q & \tr(BRCR)\\
+\midrule
+ (0,0)& (3I-\delta B)/2 &3&1&3x^2+3y^2\\
+ i=j\ne0 &(3I-\delta B)/2&1&5/3&x^2+5y^2\\
+ i,j\ne0,\ i\ne j &B^2/2&0&4/3&4y^2\\
+ \text{one zero} &2zP+QB^2Q/(2z)&2z&2/(3z)&4xy\\
+\bottomrule
+\end{array}
+\]
+Averaging $A$ uniformly within one row gives the indicated
+linear combination of $P$ and $Q$.
+\end{lemma}
+\begin{proof}
+Ignore overall signs. In the first row $B=2F-I$, with
+eigenvalues $-3,1$ on singlet and triplet. In the second row
+$B=2F-I-2\sigma_i\otimes\sigma_i$ and $\delta=-1$.
+Its singlet eigenvalue is $-1$ and its triplet eigenvalues are
+$3,-1,-1$. In both rows $A=|B|$ and $C$ is the sign of $B$.
+
+In the third row $B=-(\sigma_i\otimes\sigma_j+
+\sigma_j\otimes\sigma_i)$ and $\delta=0$. It is zero on
+the singlet and has eigenvalues $2,-2,0$ on the triplet.
+Again $A=|B|$. In the last row, say $(0,3)$, we have
+$B=Y\otimes X-X\otimes Y$, $\delta=0$. It exchanges the
+singlet with one triplet direction with modulus two and
+annihilates the two remaining directions. On the active plane
+$A$ has diagonal $2z,2/z$. Thus $A\pm B$ is positive there
+with determinant zero. These actions yield the trace entries.
+For the final assertion the signed permutations of the three
+axes induced by rotations preserve each row. On the triplet
+they act irreducibly, as is also seen by permuting the three
+orthogonal vectors $(\sigma_i\otimes I)$ applied to a singlet.
+Each $A$ commutes with the flip.
+\end{proof}
+
+\section{Proof of the pair thresholds}
+
+Products of $j$ letters $i\sigma_a$, modulo sign, give $W_0$
+in $N_j$ ways and each other $W_a$ in $M_j$ ways. Indeed
+$N_0=1,M_0=0$, and adjoining a letter gives
+$N_{j+1}=3M_j$, $M_{j+1}=N_j+2M_j$. Thus $s_w$ is zero
+except on $N_n$ words where it is a sign. In particular
+$\tr K_n^2=2^n N_n$ and $\tr(K_n R_n(t))=t$. On a product
+of pure qubits with Bloch vectors $v_a$ the expectation of
+$K_n$ is
+\[
+                    \frac{\tr\prod_a (v_a\cdot\ssig)}{2\eta_n}.
+\]
+It has absolute value at most one and is invariant under
+common rotation. This proves collective invariance since
+product projectors span. It also proves necessity of $|t|\le1$
+for full separability. At $t=\pm1$ use the uniform average of
+$2^{-n}(I\pm s_w\sigma_w)$ over nonzero words, each diagonal
+in a product basis. Partial tracing any site annihilates
+every nontrivial term of $K_n$.
+
+Return to a prescribed pair. The counts in the four rows of
+Lemma~\ref{le:table}, in order, are
+\[
+     N_gN_h=U-b,\qquad b,\qquad 2b,\qquad V-2b.
+\]
+The first two rows have three nonzero completions of a word
+on the pair and the last two have two. Hence $N_n=3U+2V$.
+Write
+\[
+        a=3U-2b,\qquad d=U+10b/3,\qquad c=V-2b.
+\]
+We will prove $\mu(B)=\Lambda(b)$.
+
+\subsection{Decompositions}
+In Lemma~\ref{le:norm} use one term per coordinate word of the
+$m$ qubits, with $C_j=B_w$ and the corresponding $A$ from
+Lemma~\ref{le:table}. The signs $\epsilon$ and either of the
+signs of $U_1,U_2$ do not affect $A$. The row averages give
+\begin{equation}\label{eq:balance}
+       \sum_w A_w=(a+2cz)P+(d+2c/(3z))Q .
+\end{equation}
+If $c=0$ the norm is $\max(a,d)=\Lambda(b)$.
+Otherwise take $z=(\Lambda(b)-a)/(2c)>0$. The two
+coefficients then agree by the characteristic equation of
+$L(b)$. This proves the upper bound on $\mu(B)$.
+
+\subsection{Witnesses}
+Take $G=R^2$, $x^2+3y^2=1$. Define the multilinear array
+$\mathcal Y(v)=\epsilon R C R$ using the two products along
+the arcs. Its coefficients are obtained by evaluating on the
+axes, since every site enters exactly once in $B$ and $\delta$.
+Lemma~\ref{le:flip} gives both dual inequalities for every
+list of unit vectors. Summing the last column of
+Lemma~\ref{le:table} now gives
+\[
+      \sum_w\tr(B_wY_w)=a x^2+4cxy+3d y^2
+                   =(x,\sqrt3 y)L(b)(x,\sqrt3 y)^T .
+\]
+As $c\ge0$, the largest eigenvalue is attained with
+$x,y\ge0$. This proves the matching lower bound. Rescale
+\eqref{eq:line} and use sign symmetry to obtain the second
+assertion of Theorem~\ref{th:pair}.
+
+\subsection{Which pair is most restrictive?}
+If $m=1$ then $U=b=0$ and $V=3$. Suppose $m\ge2$, so $U>0$
+and $u=V/U\ge2$. We have $0\le b\le U$. The function
+$\Lambda(b)$ is convex, as a maximum of affine functions.
+Its endpoint values divided by $U$ are
+\[
+  2+\sqrt{1+4u^2/3},\qquad
+  \tfrac83+\sqrt{25/9+4(u-2)^2/3}.
+\]
+The first is strictly larger at $u=2$. Its derivative stays
+larger for $u\ge2$, by squaring the comparison of the two
+nonnegative derivatives. Thus $\Lambda$ is strictly below
+$\Lambda(0)$ for every $b>0$. The zero case occurs precisely
+when one arc is empty. This proves Theorem~\ref{th:pair}.
+
+By $N_n=3U+2V$, the threshold is
+\[
+                  \frac{3+2u}{2+\sqrt{1+4u^2/3}} .
+\]
+Its derivative has the sign of
+$4\sqrt{1+4u^2/3}+2-4u>0$. The minimum $u=2$ occurs only
+at $m=2$. The $m=1$ value is the limit at $u=\infty$, and
+$u\to3$ for $m\to\infty$. These facts give the asserted
+minimum and limit.
+
+\subsection{A rational choice for all sizes}
+To realize the value $t=3/2$ in \eqref{eq:line}, it suffices
+in \eqref{eq:balance} to have both coefficients at most
+$2N_n/3=2U+4V/3$. For odd $m$ use $z=1/2$. The coefficients
+are $3U+V-4b$ and $U+4V/3+2b/3$, and $V\ge3U$.
+For even $m$ use $z=5/12$. The coefficients are
+$3U+5V/6-11b/3$ and $U+8V/5+2b/15$, and
+$2U\le V\le3U$. The requisite inequalities follow directly.
+The slack is a positive semidefinite block times the singleton identities.
+Pauli eigenprojectors, the $A_w$ and all coefficients now
+have entries in $\mathbb Q(i)$. This gives the claimed
+decomposition without computing a square root.
+
+For any $|t|<T_n^{\rm pair}$ mix the relevant endpoint
+with the maximally mixed state. The latter is interior to
+each separability set in the trace-one space. Therefore
+$R_n(t)$ is interior for every nonsingleton grouping,
+including every cut. Each partial transpose is positive
+definite by the same mixture. If also $|t|>1$, the
+state has depth exactly two by the singleton threshold and
+the pair decompositions. This proves Corollary~\ref{cor:universal}.
+
+
+\section{The supporting ray in the whole witness cone}\label{sec:smooth}
+
+Write $\mathcal W_n$ for all Hermitian operators nonnegative
+on pure products of the $n$ qubits. No invariance is imposed.
+
+\begin{theorem}\label{th:expose}
+For $\tau\in\{-1,1\}$ and $n\ge3$,
+\[
+ \{H\in\mathcal W_n:\tr(HR_n(\tau))=0\}
+                       =\RR_{\ge0}(I-\tau K_n).
+\]
+Thus $I-\tau K_n$ generates an exposed ray of the entire
+cone. It is outside the closure of the sum of the dual
+cones of the $\sep_{\pa_{ij}}$ and outside the closure of
+the sum of the partial transposes of positive operators.
+\end{theorem}
+\begin{proof}
+Use letters $0,1,2,3$ for the group $(\mathbb Z/2)^2$,
+with $0$ the identity and the other letters corresponding to
+$X,Y,Z$ modulo scalar phases. Write the ordinary Pauli
+expansion $H=\sum h_u\sigma_u$, where zero denotes an identity
+slot. The coefficient of the identity is $\alpha=\tr H/2^n\ge0$.
+
+Choose a full word $w$ with sum zero in the group.
+The axis decomposition of $R_n(\tau)$ uses every product
+point with Bloch vectors $e_j\,\mathbf e_{w_j}$ and
+$\prod_j e_j=\tau s_w$, where $e_j=\pm1$ and
+$\mathbf e_a$ is the $a$th coordinate axis. Every such
+reading of $H$ must be zero. Averaging over these signs gives
+$h_w=-\alpha\tau s_w$.
+
+If $a\ne0,w_j$, vary the $j$th unit vector along the tangent
+$\mathbf e_a$. The derivative is zero at these minima.
+It is independent of $e_j$ because the reading is affine
+in each Bloch vector. The remaining signs run freely, so all
+coefficients of their multilinear polynomial vanish by
+orthogonality. In particular
+\begin{equation}\label{eq:zero}
+ h_u=0\quad\text{if }u_j=a
+      \ \text{and}\ u_l\in\{0,w_l\}\text{ for every }l\ne j .
+\end{equation}
+
+Every word containing at least one identity and at least one
+nonidentity has this property for some $w$. Choose $j$ with
+$u_j\ne0$ and reserve an identity slot. Fill the other
+identity slots arbitrarily with nonzero letters. At $j$ choose
+a nonzero letter different from $u_j$ so the sum so far is
+nonzero. There are two choices and at most one exclusion.
+Use that sum in the reserved slot. This proves the assertion
+for all intermediate orders.
+
+Now let $u$ be full with nonzero group sum $r$. If any
+$u_j\ne r$, change that letter to $u_j+r$ to obtain a valid
+$w$ for \eqref{eq:zero}. The only possible differences between
+$H$ and $\alpha(I-\tau K_n)$ are therefore constant-letter
+full words, and only for odd $n$. Since $R_n(\tau)$ and
+$K_n$ are invariant, the difference must have this same
+property in every common rotated frame. This forces all three
+remaining coefficients to be zero. Indeed rotate the first two
+axes with cosine $3/5$ and sine $4/5$. The coefficients of
+the two mixed tensors with respectively one and two second
+axes are linear combinations of the two pure coefficients.
+Their rows, up to signs from the rotation convention, are
+\[
+ (c^{n-1}s,(-s)^{n-1}c),\qquad
+ (c^{n-2}s^2,(-s)^{n-2}c^2),\qquad (c,s)=(3/5,4/5).
+\]
+The determinant is $(-1)^{n-2}(cs)^{n-1}$ since
+$c^2+s^2=1$. Repeat with the third axis.
+The converse follows from the product bound and
+$\tr(K_n R_n(\tau))=\tau$.
+
+Finally $R_n(3\tau/2)$ is in all the indicated separability
+sets and has positive partial transposes. Its reading is
+$-1/2$ on the stated generator. Continuity gives both exclusions.
+\end{proof}
+
+The exposure uses a fully separable state itself. Even at a
+fixed number of sites the vanishing product tests can be made
+finite, using the coordinate frame and the two rotations in
+the proof. They are rational at the level of projectors.
+The use of product zeros and derivatives is related to the
+general tests of Hansen, Hauge, Myrheim and Sollid
+\cite{HHMS}. Kye \cite{Kye} gives indecomposable exposed
+positive bilinear maps on two-by-two matrices. The assertion
+here concerns a specific ray for every number of qubits.
+
+\section{Larger local dimensions}
+
+The thresholds transfer, with the same parameter $t$, to
+states obtained by embedding all qubits by a common isometry
+into $\CC^d$ and averaging by common unitaries of dimension
+$d$. This operation preserves the moments
+$\tr(\rho P_\pi)$ of every tensor permutation $P_\pi$.
+Within the invariant space those moments determine the state
+by Schur--Weyl duality. Here is a direct finite proof of the
+part of \cite{Dimension} needed for the transfer. It also
+gives a way to convert decompositions.
+
+\begin{lemma}\label{le:compress}
+Let $\rho$ be a qubit Werner state and $\rho'$ its embedded
+and averaged version. For any prescribed pair $i,j$,
+\[
+ \rho'\in\sep_{\pa_{ij}}\ \Longleftrightarrow\
+ \rho\in\sep_{\pa_{ij}}.
+\]
+The same equivalence holds for full separability.
+\end{lemma}
+\begin{proof}
+Embedding and averaging preserve these decompositions. Conversely
+the alternating projector on every triple has expectation zero
+on $\rho'$ because it does on qubits. Each term of any pure
+block product decomposition of $\rho'$ therefore has this
+property. In the fully separable case every three factors
+are dependent, so each term fits into two dimensions.
+
+For $\pa_{ij}$, consider one pure pair vector and the single
+factors. If two single factors are independent, every other
+single factor lies in their span. Each one-site support of
+the pair also lies in that span. Indeed the triple with the
+two independent factors and either paired site has zero
+alternating projection, so contract the other paired site
+against an arbitrary vector. Thus the whole term fits.
+
+Otherwise the singles all lie on one line $\CC e$, with $e$
+unit. Absorb their phases and write the pair vector as
+\[
+       \alpha e\otimes e+e\otimes u+v\otimes e+W,
+ \qquad u,v\in e^\perp,\quad W\in e^\perp\otimes e^\perp .
+\]
+The triple with one singleton forces $W$ to be symmetric,
+since exterior multiplication by $e$ is injective on
+$\bigwedge^2(e^\perp)$. Permutations preserve the number of
+entries orthogonal to $e$. In the zero sector use the
+unchanged vector $\alpha e\otimes e$. In the one sector
+expand $u,v$ in a common orthonormal basis and for each
+coordinate $j$ take the qubit pair vector
+$u_j e\otimes f+v_j f\otimes e$, with one fixed unit
+$f\perp e$. The sum of the corresponding projectors has the
+same moments, since distinct orthogonal letters never pair.
+For the two sector take $\norm W f\otimes f$. Only
+permutations preserving the pair as a set contribute, and
+they give $\norm W^2$ because $W$ is symmetric. Each new
+term has the original singleton factors, and the traces add
+to the original trace. Average the resulting qubit mixture
+collectively to recover $\rho$.
+\end{proof}
+
+The same proof applies on the whole line whenever its averaged
+operator is a state. Indeed the moment projection on the qubit
+side is unique even for a trace-one Hermitian input.
+Consequently the thresholds for full separability, any
+prescribed pair and every nonsingleton grouping in
+Theorem~\ref{th:pair} hold also for the matched states.
+For clarity, the last threshold concerns the intersection
+over all such groupings. Larger groups taken individually may
+have other thresholds.
+In dimensions above two the matched states need not be
+positive definite. For each fixed $n,d,t$ in the range below,
+a sufficiently small admixture of physical
+white noise makes all partial transposes definite and retains
+the separation for $1<|t|\le T_n^{\rm pair}$, by compactness
+of the fully separable set. No assertion about maximally
+mixed marginals after the change of dimension is needed.
+
+\section{Checks and scope}
+The exact verifier \path{proofs/verify/pairs.py} evaluates the
+two-qubit table over the Gaussian rationals, checks the two dual contractions and reconstructs
+the counts. It also checks the derivative constraints through
+seven sites and provides explicit block decompositions
+for a chosen pair at the rational parameter. The proof for
+arbitrary $n$ is the recurrence and matrix calculation above.
+The accompanying Lean project checks the tensor gauge,
+the prescribed-pair thresholds and the common example.
+The exposure and dimension-transfer arguments are written
+proofs. OpenAI Codex assisted substantially with the
+mathematics, computation, verification and writing.
+This preprint has not received external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BN} A.~Bluhm and I.~Nechita, \emph{A tensor norm
+approach to quantum compatibility}, \arx{2202.13993}.
+\bibitem{PSS} B.~Passer, O.~M.~Shalit and B.~Solel,
+\emph{Minimal and maximal matrix convex sets}, \arx{1706.05654}.
+\bibitem{Ben} Y.~Ben-Aryeh and A.~Mann,
+\emph{Biseparability of 3-qubits density matrices using
+Hilbert--Schmidt decompositions. Sufficient conditions
+and explicit expressions}, \arx{1610.07820}.
+\bibitem{EW} T.~Eggeling and R.~F.~Werner,
+\emph{Separability properties of tripartite states with
+$U\otimes U\otimes U$-symmetry}, \arx{quant-ph/0010096}.
+\bibitem{HHMS} L.~O.~Hansen, A.~Hauge, J.~Myrheim and P.~{\O}.~Sollid,
+\emph{Extremal entanglement witnesses}, \arx{1305.2385}.
+\bibitem{Kye} S.-H.~Kye, \emph{Indecomposable exposed positive
+bi-linear maps between two by two matrices}, \arx{1709.06705}.
+\bibitem{Hil} R.~Hildebrand, \emph{Entangled states close to
+the maximally mixed state}, \arx{quant-ph/0702040}.
+\bibitem{Width} J.~McBee, \emph{How many sites must a PPT
+symmetric extension copy?}, companion draft.
+\bibitem{Dimension} J.~McBee, \emph{Which separability properties
+of Werner states survive a change of dimension?}, companion draft.
+\end{thebibliography}
+\end{document}

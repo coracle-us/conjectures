@@ -1,0 +1,16 @@
+name = "pairs_lean"
+defaultTargets = ["PairThresholds"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "PairThresholds"
+roots = ["Bell","BellAbsolute","BellArc","BellArcs","BellAxis","BellBalance","BellCoefficients","BellCore","BellCounts","BellData","BellDiagonal","BellDistinct","BellDual","BellEvaluation","BellExchange","BellFrame","BellLetter","BellMixed","BellMixedGram","BellPaired","BellPairs","BellPhase","BellQuaternion","BellRows","BellSigns","BellSingleton","BellSwap","BellTotal","BellTraces","BellValues","BellVectors","BellWalk","BellWords","Gauge","GaugeAtoms","GaugeBloch","GaugeCone","GaugeData","GaugeDensity","GaugeDensityProducts","GaugeDual","GaugeParity","GaugePrimal","GaugeRead","GaugeSpin","GaugeStrong","GaugeStrongAdjoint","GaugeStrongCompact","GaugeStrongExtension","GaugeStrongMinimum","GaugeStrongNorm","GaugeStrongOrder","GaugeStrongSlice","GaugeStrongSpace","GaugeStrongTrace","GaugeStrongWitness","GaugeTensor","PairThresholds","ThresholdAlign","ThresholdCounts","ThresholdDual","ThresholdJoint","ThresholdOrder","ThresholdPrimal","ThresholdRotate","ThresholdScalar","ThresholdSingleton"]

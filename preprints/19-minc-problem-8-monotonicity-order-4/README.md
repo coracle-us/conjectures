@@ -1,6 +1,7 @@
 # Permanent monotonicity in order four via flags of the Birkhoff polytope
 
 **Jon McBee · Preprint 19 · Version 1.0 · 11 December 2026**  
+**Zenodo DOI:** [`10.5281/zenodo.25108864`](https://doi.org/10.5281/zenodo.25108864) · **Hexagon Math:** [`hexagon:2612.01345`](https://hexagonmath.org/abs/2612.01345) *(submitted, under review)*  
 [Zenodo record and source archive](https://doi.org/10.5281/zenodo.25108864) · [Article](main.pdf) · [LaTeX](main.tex) · [Numbered proof](PROOF.md)
 
 For every doubly stochastic matrix $A$ of order four other than the uniform matrix $J$, the permanent increases strictly on the segment from $J$ to $A$. Its derivative is positive throughout the open segment. At the outer endpoint the derivative vanishes for exactly 72 such matrices, the midpoints of two permutations differing by a four-cycle.

@@ -1,6 +1,7 @@
 # Permanent minimization on Brualdi's family of faces
 
 **Jon McBee · Version 1.0 · 11 December 2026**  
+**Zenodo DOI:** [`10.5281/zenodo.25108867`](https://doi.org/10.5281/zenodo.25108867) · **Hexagon Math:** [`hexagon:2612.01347`](https://hexagonmath.org/abs/2612.01347) *(submitted, compiling)*  
 [Zenodo and complete supplement](https://doi.org/10.5281/zenodo.25108867) · [Article](main.pdf) · [LaTeX](main.tex) · [Proof map](PROOF.md)
 
 For every \(n\ge4\), prescribe zeros on all diagonal entries except the first. Among doubly stochastic matrices with those zeros, Minc's candidate is the unique permanent minimizer. It is positive in every allowed position. Theorem 1 gives its entries, the minimum and a quantitative stability bound. The general identification of cohesive supports in Minc's Problem 14 remains open.

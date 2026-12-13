@@ -1,0 +1,153 @@
+"""Exhaustive verification of the S7 census from a list of representative generators."""
+from itertools import permutations
+from operator import itemgetter as select
+P = list(permutations(range(7)))
+ID = {p:i for i,p in enumerate(P)}
+INV = [ID[tuple(p.index(j) for j in range(7))] for p in P]
+GET = [select(*p) for p in P]
+
+
+def require(t, msg):
+    if not t:
+        raise ValueError(msg)
+
+
+def conj(x,h):
+    # x h x^-1
+    return ID[GET[INV[x]](GET[h](P[x]))]
+
+
+def closure(base, general, tables):
+    """Close a known subgroup under right multiplication by given generators."""
+    seen = set(base)
+    work = list(base)
+    for h in work:
+        for table in tables:
+            k = table[h]
+            if k not in seen:
+                work.append(k)
+                seen.add(k)
+        for get in general:
+            k = ID[get(P[h])]
+            if k not in seen:
+                work.append(k)
+                seen.add(k)
+    return frozenset(seen)
+
+
+def normalizer_generators(group, generators):
+    norm = [x for x in range(5040) if all(conj(x,g) in group for g in generators)]
+    maps, selected, have = [], [], {0}
+    for g in norm:
+        if g not in have:
+            maps.append(GET[g])
+            selected.append(g)
+            have = closure(have, maps, ())
+    require(set(norm)==have,'normalizer closure')
+    return selected
+
+
+def components(universe, maps):
+    seen = set()
+    leaders = []
+    for x in universe:
+        if x in seen:
+            continue
+        leaders.append(x)
+        orbit = [x]
+        seen.add(x)
+        for y in orbit:
+            for action in maps:
+                z = action[y]
+                if z not in seen:
+                    orbit.append(z)
+                    seen.add(z)
+    require(len(seen)==len(universe),'action outside universe')
+    return leaders
+
+
+def classify(H):
+    """Recover orbit sizes and every invariant two-block projection from elements."""
+    blocks = sorted({tuple(sorted({P[h][i] for h in H})) for i in range(7)},
+                    key=lambda b: (-len(b), b))
+    sizes = [len(b) for b in blocks]
+    if sizes == [7]:
+        return sizes, [], 'transitive_full' if len(H) == 5040 else 'transitive_proper'
+    indices = []
+    # Put the first orbit on the right to avoid counting a split twice.
+    for mask in range(1, 1 << (len(blocks)-1)):
+        left = {x for i,b in enumerate(blocks[1:]) if mask >> i & 1 for x in b}
+        def order(block):
+            return len({tuple(P[h][i] for i in sorted(block)) for h in H})
+        idx, rem = divmod(order(left) * order(set(range(7))-left),len(H))
+        require(not rem and idx >= 1, 'projection index')
+        indices.append(idx)
+    if min(indices) == 1:
+        kind = 'direct_fixed' if 1 in sizes else 'direct_free'
+    elif sizes == [4,3] and indices[0] > 2:
+        kind = 'exceptional_43'
+    else:
+        kind = 'other_subdirect'
+    return sizes, sorted(indices), kind
+
+
+def check(data):
+    """Require disjoint conjugacy orbits and closure under every one-element extension."""
+    rows = {}
+    right, conjugate = {}, {}
+    def mult(g):
+        if g not in right:
+            right[g] = [ID[GET[g](x)] for x in P]
+        return right[g]
+    def action(g):
+        if g not in conjugate:
+            conjugate[g] = [conj(g,h) for h in range(5040)]
+        return conjugate[g]
+    sym_actions = [action(ID[p]) for p in ((1,0,2,3,4,5,6),(1,2,3,4,5,6,0))]
+    catalogue, reps = {}, []
+    for r in data:
+        cid = r['cid']
+        require(cid not in rows,'duplicate id')
+        gens = [ID[tuple(g)] for g in r['gens']]
+        maps = [mult(g) for g in gens]
+        H = closure([0], [], maps)
+        require(len(H)==r['order'],('order',cid))
+        inner = components(sorted(H),[action(g) for g in gens])
+        require(len(inner)==r['nirr'],('classes',cid))
+        trans = len({P[h][0] for h in H})==7
+        require(trans==(r['status']=='TRANSITIVE'),('transitivity',cid))
+        sizes, _, kind = classify(H)
+        require(sizes==r['orb_sizes'] and kind.startswith('direct')==r['status'].startswith('DIRECT'),
+                ('partition',cid))
+        # Adjacent transpositions are conjugates of (0 1) under the 7-cycle.
+        orbit = [H]
+        seen = {H}
+        for K in orbit:
+            for t in sym_actions:
+                J = frozenset(t[k] for k in K)
+                if J not in seen:
+                    seen.add(J)
+                    orbit.append(J)
+        require(len(orbit)==r['class_size'],('orbit',cid))
+        for K in orbit:
+            require(K not in catalogue,('duplicate subgroup',cid))
+            catalogue[K] = cid
+        reps.append((cid,H,gens,maps))
+        rows[cid] = dict(internal_classes=len(inner),transitive=trans)
+    require(frozenset([0]) in catalogue and frozenset(range(5040)) in catalogue,'endpoints')
+    # Every subgroup is generated by successive additions of one element.
+    # For each representative H check one overgroup for each orbit of possible additions.
+    # Right multiplication by H and inversion preserve <H,g>. A normalizer element
+    # conjugates it to a member of the same class. These reductions preserve coverage.
+    count = 0
+    for cid,H,gens,maps in reps:
+        normal = normalizer_generators(H,gens)
+        leaders = components(range(5040), [INV] + maps + [action(g) for g in normal])
+        for g in leaders:
+            K = H if g in H else closure(H,[GET[g]],maps)
+            require(K in catalogue,('missing extension',cid,g))
+        count += len(leaders)
+    return dict(subgroups=len(catalogue),conjugacy_classes=len(rows),
+                sum_internal_classes=sum(x['internal_classes'] for x in rows.values()),
+                transitive_classes=sum(x['transitive'] for x in rows.values()),
+                addition_orbits=count,representative_element_pairs=len(reps)*len(P))

@@ -1,0 +1,438 @@
+{
+  "Errata": {
+    "sha256": "8eb45f2fa4c549d30990ec0b3eb1f3377d67ae308c8ac254b330d1b0843e6a27",
+    "url": "https://raw.githubusercontent.com/google-deepmind/formal-papers-2026/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2603.02031/Papers/arxiv_2603_02031/Errata.lean"
+  },
+  "RankPerturbation": {
+    "sha256": "61be963ec67de2599b7e33ba4249ae950f15c75cebbacc6ba9860736af07e334",
+    "url": "https://raw.githubusercontent.com/google-deepmind/formal-papers-2026/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2603.02031/Papers/arxiv_2603_02031/RankPerturbation.lean"
+  },
+  "alon-tarsi-p-plus-four-list": {
+    "sha256": "47d977adc8496a3f3c5a320444b60b74a2d93bfaef4ea749a0fea218f3fa3630",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/alon-tarsi-p-plus-four/SHA256SUMS"
+  },
+  "alon-tarsi-p-plus-four-note": {
+    "sha256": "387130a14a8ef2ab338b5af5756f489ffc4a8d66d251fdde3ea05d0fb8fc557a",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/alon-tarsi-p-plus-four/RELEASE.md"
+  },
+  "alon-tarsi-p-plus-four-pdf": {
+    "sha256": "067b885e9c6f1567b85869a06835551ea11f62994b6f4fca7fb81173e912b11a",
+    "url": "https://zenodo.org/records/25132500/files/mcbee-2026-alon-tarsi-p-plus-four.pdf"
+  },
+  "alon-tarsi-p-plus-four-zip": {
+    "sha256": "d145737dbad4ef65316bde8fa7843e62c6f79fc03707cab32efce0766fda13b9",
+    "url": "https://zenodo.org/records/25132500/files/mcbee-2026-alon-tarsi-p-plus-four-v1.0.zip"
+  },
+  "audit-tex": {
+    "sha256": "dda3a7d4e291dbf8631bdfe57acc71e9bd85da4fc5432975bcb56de203e5ab93",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/formal-papers-audit/preprint/main.tex"
+  },
+  "catalogue": {
+    "sha256": "d8e66b44933565543963b7d347f85d0a9401f468b65cc2193cf1a6ea62262f93",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/2026-12-12.md"
+  },
+  "collection": {
+    "sha256": "c0b6a6a477172ee2fbee4949983f8fca51a8d588688f59693ae6618c89c973cf",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/README.md"
+  },
+  "criterion": {
+    "sha256": "649c76705974f51dde38eb32e8e7b8766cd5c6448e02b7ba19a20bd6c451a89d",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/sumfree-preperiod/growth_check.py"
+  },
+  "doi-audit-v1.0": {
+    "sha256": "65b74e232b9255e4136925a3f1626fd3b63e34023b0e19765f2b49bc90a53374",
+    "url": "https://zenodo.org/records/24988499/files/mcbee-2026-formal-papers-audit.pdf"
+  },
+  "doi-audit-v1.1": {
+    "sha256": "fa7491d0dc01496d4548f8f251406e4f58dbfeebddfb1a8c322680e167c4fa4f",
+    "url": "https://zenodo.org/records/24990455/files/mcbee-2026-formal-papers-audit.pdf"
+  },
+  "doi-legacy-nim": {
+    "sha256": "1856ff45a256ec9e16006579d4c9046ec94a1cd687c292110c0c2d27d2fa0b5a",
+    "url": "https://zenodo.org/records/25093849/files/mcbee-2026-subtraction-nim-pass-reverse-mex.pdf"
+  },
+  "doi-p01": {
+    "sha256": "b9e6074a0fca425c22defdf0795cfe117e084e5ffaa3e1fe58fe62cffba7c6e9",
+    "url": "https://zenodo.org/records/24596018/files/mcbee-2026-chollet-order-10.pdf"
+  },
+  "doi-p02": {
+    "sha256": "b19dc84754ac74ff157dd417c9385fb22da36d981f18849ef58f4c099ecee6fc",
+    "url": "https://zenodo.org/records/24596022/files/mcbee-2026-lieb-order-5.pdf"
+  },
+  "doi-p03": {
+    "sha256": "a194f7f952db059250753c009ba53e2d1fb750b7a82dc77b899ccbb15d27dace",
+    "url": "https://zenodo.org/records/24596028/files/mcbee-2026-geometric-lattice-h-poly.pdf"
+  },
+  "doi-p04": {
+    "sha256": "83c97472508d5907644fd599341fa2d9f85fe41958cf576b82fd8975354c581b",
+    "url": "https://zenodo.org/records/24596030/files/mcbee-2026-vwc-counterexamples.pdf"
+  },
+  "doi-p05": {
+    "sha256": "9e955e328aec04537cb822e39c134c805dcd0578793f36459117136c70daa75b",
+    "url": "https://zenodo.org/records/24633502/files/mcbee-2026-lieb-order-6.pdf"
+  },
+  "doi-p06": {
+    "sha256": "e7f64e58ad6d11ce260cd511d30f12fa2ae2f55c249e3c3886c031591b50d07d",
+    "url": "https://zenodo.org/records/24633504/files/mcbee-2026-gyires-conjecture-20.pdf"
+  },
+  "doi-p07": {
+    "sha256": "62086007284f1dca46d2b619816ba0c3de3cf9397ad9f54fb990d06bf14a371c",
+    "url": "https://zenodo.org/records/24937938/files/mcbee-2026-boulanger-heptagon.pdf"
+  },
+  "doi-p08": {
+    "sha256": "0d45c1eb0e41f7f1369c51f30d18a8c842c476eade4ac09ded2cf2652f3bf58a",
+    "url": "https://zenodo.org/records/24938156/files/mcbee-2026-billey-pawlowski-conj-3.pdf"
+  },
+  "doi-p09": {
+    "sha256": "dff421d7da3a4d2f719a97a4350921cc175c41087e49b8653352ca380e5600ee",
+    "url": "https://zenodo.org/records/24938332/files/mcbee-2026-barker-a206198.pdf"
+  },
+  "doi-p10": {
+    "sha256": "5bbc1bebac63642b9b3baf782ab10e5cbb2eb29014271083c4ab4dbcf29a85cc",
+    "url": "https://zenodo.org/records/25021322/files/mcbee-2026-oooooob-version-c.pdf"
+  },
+  "doi-p11": {
+    "sha256": "b33f929e031e2dcfbbc8bfec84fe380e44a221ca7fd3b15e62134a66c7940fd9",
+    "url": "https://zenodo.org/records/25052431/files/mcbee-2026-oeis-a206206.pdf"
+  },
+  "doi-p12": {
+    "sha256": "1c0d78fd6609119aacbdbfa4c6b6b84cc5a5464d029fe98dea033c8ff024f979",
+    "url": "https://zenodo.org/records/25023543/files/mcbee-2026-additive-sink-wall-duality.pdf"
+  },
+  "doi-p13": {
+    "sha256": "8cccf111243de7b1356f0b945324a71669f68f2462de72626d092fcce83e0328",
+    "url": "https://zenodo.org/records/25100379/files/mcbee-2026-subtraction-nim-pass-reverse-mex-v3.pdf"
+  },
+  "doi-p14": {
+    "sha256": "e42ba584669b8a57777fde47da0f24538220211feeded581970e3cdcbd923728",
+    "url": "https://zenodo.org/records/25070492/files/mcbee-2026-lieb-order-7.pdf"
+  },
+  "doi-p15": {
+    "sha256": "90e11a06a23eec49cd3b7261ab352c8da9b81411c6a075a2e8774da5954b544d",
+    "url": "https://zenodo.org/records/25064438/files/mcbee-2026-hardin-q-arrays.pdf"
+  },
+  "doi-p16": {
+    "sha256": "d7a2ed63d47191e9897bcac13ae524ed32b76180c4c06b3440430ca7e2e85bdd",
+    "url": "https://zenodo.org/records/25063252/files/mcbee-2026-minimal-mf-obstructions.pdf"
+  },
+  "doi-p18": {
+    "sha256": "815f126d8f58c4fc3daabb31aed9c7a1247f65011d364e42daee4480757c75d9",
+    "url": "https://zenodo.org/records/25104282/files/mcbee-2026-wedderburn-wb-schur-marcus-permanent.pdf"
+  },
+  "doi-p19": {
+    "sha256": "eeebcd385c4cb3ac707844be1a80a5ad714a28cb7f1ae7541e3834ac423ed0c5",
+    "url": "https://zenodo.org/records/25108864/files/mcbee-2026-minc-problem-8-monotonicity-order-4.pdf"
+  },
+  "doi-p20": {
+    "sha256": "dca182364c3c782b37accdb3f6a66cc824a01cd7fdbf498ff533b004501e99db",
+    "url": "https://zenodo.org/records/25108867/files/mcbee-2026-minc-problem-14-brualdi-cohesive-family.pdf"
+  },
+  "doi-p21-reverse": {
+    "sha256": "2cdc21e7cdc8aace413fb97756cdf87ae07c973c3e05aff0d2380898031a32b6",
+    "url": "https://zenodo.org/records/25106177/files/mcbee-2026-reverse-mex-four-subtractions-v1.pdf"
+  },
+  "early": {
+    "sha256": "acdc5a98a9adaf2bbd708df75ea9b2c45a3260dd77d650997d4b1b27976b87f9",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/8b9206f44a7c14a85ae308fddda0046c0eb9a5cc/sumfree-preperiod/RESULT.md"
+  },
+  "fixed": {
+    "sha256": "09592f7ee5302c3e98097f6a4717a0103df5fa093d962349e3bcaf3c33f5d273",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/ed398886e8d99bbeba73fa5f23a699170540e4df/sumfree-preperiod/RESULT.md"
+  },
+  "generator": {
+    "sha256": "22851173469e4796efebfc885eb32bac5463f58e687d3e60a74a9c3f26a37cd2",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/formal-papers-audit/preprint/generate_tables.py"
+  },
+  "git-p01": {
+    "sha256": "b9e6074a0fca425c22defdf0795cfe117e084e5ffaa3e1fe58fe62cffba7c6e9",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/01-chollet-permanent-through-10/mcbee-2026-chollet-order-10.pdf"
+  },
+  "git-p02": {
+    "sha256": "b19dc84754ac74ff157dd417c9385fb22da36d981f18849ef58f4c099ecee6fc",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/02-lieb-permanental-dominance-order-5/mcbee-2026-lieb-order-5.pdf"
+  },
+  "git-p03": {
+    "sha256": "a194f7f952db059250753c009ba53e2d1fb750b7a82dc77b899ccbb15d27dace",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/03-matroid-order-complex-h-unimodality/mcbee-2026-geometric-lattice-h-poly.pdf"
+  },
+  "git-p04": {
+    "sha256": "83c97472508d5907644fd599341fa2d9f85fe41958cf576b82fd8975354c581b",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/04-levit-mandrescu-vwc/mcbee-2026-vwc-counterexamples.pdf"
+  },
+  "git-p05": {
+    "sha256": "9e955e328aec04537cb822e39c134c805dcd0578793f36459117136c70daa75b",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/05-lieb-permanental-dominance-order-6/mcbee-2026-lieb-order-6.pdf"
+  },
+  "git-p06": {
+    "sha256": "e7f64e58ad6d11ce260cd511d30f12fa2ae2f55c249e3c3886c031591b50d07d",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/06-gyires-conjecture-20/mcbee-2026-gyires-conjecture-20.pdf"
+  },
+  "git-p07": {
+    "sha256": "62086007284f1dca46d2b619816ba0c3de3cf9397ad9f54fb990d06bf14a371c",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/07-boulanger-heptagon-conjecture-3-6/mcbee-2026-boulanger-heptagon.pdf"
+  },
+  "git-p08": {
+    "sha256": "0d45c1eb0e41f7f1369c51f30d18a8c842c476eade4ac09ded2cf2652f3bf58a",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/08-billey-pawlowski-conjecture-3/mcbee-2026-billey-pawlowski-conj-3.pdf"
+  },
+  "git-p09": {
+    "sha256": "dff421d7da3a4d2f719a97a4350921cc175c41087e49b8653352ca380e5600ee",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/09-barker-oeis-a206198/mcbee-2026-barker-a206198.pdf"
+  },
+  "git-p10": {
+    "sha256": "5bbc1bebac63642b9b3baf782ab10e5cbb2eb29014271083c4ab4dbcf29a85cc",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/10-danai-ellis-thanatipanonda-oooooob/mcbee-2026-oooooob-version-c.pdf"
+  },
+  "git-p11": {
+    "sha256": "b33f929e031e2dcfbbc8bfec84fe380e44a221ca7fd3b15e62134a66c7940fd9",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/11-barker-oeis-a206206/main.pdf"
+  },
+  "git-p12": {
+    "sha256": "1c0d78fd6609119aacbdbfa4c6b6b84cc5a5464d029fe98dea033c8ff024f979",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/12-additive-sink-wall-duality/main.pdf"
+  },
+  "git-p13": {
+    "sha256": "8cccf111243de7b1356f0b945324a71669f68f2462de72626d092fcce83e0328",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/13-subtraction-nim-pass-reverse-mex/main.pdf"
+  },
+  "git-p14": {
+    "sha256": "35f56a972696493947b47f2be487cc39db87b77eb28f354da2fa5d6ffc9d44c3",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/14-lieb-permanental-dominance-order-7/main.pdf"
+  },
+  "git-p15": {
+    "sha256": "90e11a06a23eec49cd3b7261ab352c8da9b81411c6a075a2e8774da5954b544d",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/15-hardin-q-alphabet-cyclic-ascent-arrays/main.pdf"
+  },
+  "git-p16": {
+    "sha256": "d7a2ed63d47191e9897bcac13ae524ed32b76180c4c06b3440430ca7e2e85bdd",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/16-minimal-multiplicity-free-obstructions/main.pdf"
+  },
+  "git-p18": {
+    "sha256": "815f126d8f58c4fc3daabb31aed9c7a1247f65011d364e42daee4480757c75d9",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/18-wedderburn-wb-schur-marcus-permanent/main.pdf"
+  },
+  "git-p19": {
+    "sha256": "eeebcd385c4cb3ac707844be1a80a5ad714a28cb7f1ae7541e3834ac423ed0c5",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/19-minc-problem-8-monotonicity-order-4/main.pdf"
+  },
+  "git-p20": {
+    "sha256": "dca182364c3c782b37accdb3f6a66cc824a01cd7fdbf498ff533b004501e99db",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/20-minc-problem-14-brualdi-cohesive-family/main.pdf"
+  },
+  "git-p21-reverse": {
+    "sha256": "2cdc21e7cdc8aace413fb97756cdf87ae07c973c3e05aff0d2380898031a32b6",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/21-reverse-mex-four-subtractions/main.pdf"
+  },
+  "grid": {
+    "sha256": "c9fa413a341c5b2cd8bc05b051bb28ce6a20f51e00b2c1e4efb5889221f293da",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/sumfree-preperiod/results/preperiods_f1-40_d1-500.txt"
+  },
+  "growth": {
+    "sha256": "09592f7ee5302c3e98097f6a4717a0103df5fa093d962349e3bcaf3c33f5d273",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/sumfree-preperiod/RESULT.md"
+  },
+  "hex-p14": {
+    "sha256": "c90b8b3cb7bd01564dba746e46046e279918640eb7a17bb354a3448877fd51cf",
+    "url": "https://hexagonmath.org/pdf/2612.01250v1"
+  },
+  "lean-average": {
+    "sha256": "f931287c391896794a03df9c975db2c6a9511b5193fb3c088eb35d1dcdac85a3",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/formal/Conjectures/LiebOrder7/CertsS7E.lean"
+  },
+  "lean-transpose": {
+    "sha256": "0c63105c480e9211950e2b635d38519154c48e6350bb430918175b0be5547559",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/formal/Conjectures/LiebOrder7/CharTableEngine7.lean"
+  },
+  "lean-use": {
+    "sha256": "3955387984ee1cd752c61e64b690ec9362b88a3fb63ea79c9a1d5c4047fa49b9",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/formal/Conjectures/LiebOrder7/Order7Complete.lean"
+  },
+  "license": {
+    "sha256": "805b3245350cb334afb9af8146ae9ae099136cc95a750c293f6066f0f6c90522",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/LICENSE"
+  },
+  "matroid-correlation-list": {
+    "sha256": "8327fee8cfcfce049e2bc12c7d5bb2633c299f71217266fecfe5999094a6c54c",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/matroid-correlation/SHA256SUMS"
+  },
+  "matroid-correlation-note": {
+    "sha256": "10f475a8297fef1bd8cfe33ea4fcffbcd6ab48bcac3d24baa94d35320fcc5932",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/matroid-correlation/RELEASE.md"
+  },
+  "matroid-correlation-pdf": {
+    "sha256": "047554234907f194ed41217649505bc8b3c0a9670b55687f9728917029915b87",
+    "url": "https://zenodo.org/records/25132487/files/mcbee-2026-matroid-correlation.pdf"
+  },
+  "matroid-correlation-zip": {
+    "sha256": "73393530a0e9da5cf2a4813c0cea54a75e92a56637f2412495de9499523a6f4c",
+    "url": "https://zenodo.org/records/25132487/files/mcbee-2026-matroid-correlation-v1.0.zip"
+  },
+  "p14-new-pdf": {
+    "sha256": "35f56a972696493947b47f2be487cc39db87b77eb28f354da2fa5d6ffc9d44c3",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/preprints/14-lieb-permanental-dominance-order-7/main.pdf"
+  },
+  "p14-new-tex": {
+    "sha256": "de5f68cd733fe9b219c8597a41c1b83c3a68702bd6895a292b102348facfbfde",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/preprints/14-lieb-permanental-dominance-order-7/main.tex"
+  },
+  "p14-old-pdf": {
+    "sha256": "e42ba584669b8a57777fde47da0f24538220211feeded581970e3cdcbd923728",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/09d03b9166ec3e972801859ce1be6bd549fa67f4/preprints/14-lieb-permanental-dominance-order-7/main.pdf"
+  },
+  "p14-old-tex": {
+    "sha256": "1ff6e0db514794aca4b01a76efd68b23f5ae55047037ebd5c72c6ef584d12b9a",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/09d03b9166ec3e972801859ce1be6bd549fa67f4/preprints/14-lieb-permanental-dominance-order-7/main.tex"
+  },
+  "rank-source": {
+    "sha256": "444c7c3e4dbba9c43fdb0ba4acc70522257eab1b0f8cc605d6d020bd8c04a23b",
+    "url": "https://arxiv.org/pdf/2603.02031v1"
+  },
+  "reference-p10": {
+    "sha256": "7ce2cb74f6a7f37b39c348033186942889aec2846067cb20ab2d73291221da3d",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/10-danai-ellis-thanatipanonda-oooooob/README.md"
+  },
+  "reference-p11": {
+    "sha256": "6e76a9aa3a7bc75f83a383863c65270eb3d6bad461598667148684a8faaa8a2a",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/11-barker-oeis-a206206/README.md"
+  },
+  "reference-p12": {
+    "sha256": "6c003e39d154dc76fdaa41d220b6c207a660098db7eadee7609bb83b23594edd",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/12-additive-sink-wall-duality/README.md"
+  },
+  "reference-p13": {
+    "sha256": "f1a3fedb537c5367d1e6338a31a3fe6f6a0970fc621723139b2f5d0c607b26d2",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/13-subtraction-nim-pass-reverse-mex/README.md"
+  },
+  "reference-p14": {
+    "sha256": "8d5e687c4255303927fb4a8a2a498ebd04f7f502b0a59d64f932988b6250a6a4",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/14-lieb-permanental-dominance-order-7/README.md"
+  },
+  "reference-p15": {
+    "sha256": "10d70bdb047d262f8851fa4cb5821cf417cfc1c862dc5c6d3e67d0f64e84b8e7",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/15-hardin-q-alphabet-cyclic-ascent-arrays/README.md"
+  },
+  "reference-p16": {
+    "sha256": "5e8f77ca32da9037d24bcf33e49818941ae7ea5c34c30af6dbe303a7be768271",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/16-minimal-multiplicity-free-obstructions/README.md"
+  },
+  "reference-p18": {
+    "sha256": "6e3ea4730327e1bc766f8bbaec997c064b67218f3be32075f6963fc4d4caeca8",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/18-wedderburn-wb-schur-marcus-permanent/README.md"
+  },
+  "reference-p19": {
+    "sha256": "ec9bc065019d3bab756b7d07af2cb8fd4ba2c8299ab85b472280b2dcb43faab7",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/19-minc-problem-8-monotonicity-order-4/README.md"
+  },
+  "reference-p20": {
+    "sha256": "e367628db2b26f0ce8031c050a903f94a33ea228cb447f121d1992410dc7cf67",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/20-minc-problem-14-brualdi-cohesive-family/README.md"
+  },
+  "reference-p21-reverse": {
+    "sha256": "5db5508b1ca6fc57fafed0f91de32e27b64bfc57598a87af76a7f5747e8da365",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/preprints/21-reverse-mex-four-subtractions/README.md"
+  },
+  "schaper-layers-list": {
+    "sha256": "e0ab99cb662753deca34f7767a148d5780fd30778cff1d4023f748380017824c",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/schaper-layers/SHA256SUMS"
+  },
+  "schaper-layers-note": {
+    "sha256": "ab6c770e403fefd47705549e8f952e4201a5224c5c18387295fd1fac692341fd",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/schaper-layers/RELEASE.md"
+  },
+  "schaper-layers-pdf": {
+    "sha256": "813d1937e263bb047323958d718d0491b706daad3e56732950d54276ee601a37",
+    "url": "https://zenodo.org/records/25132501/files/mcbee-2026-schaper-layers.pdf"
+  },
+  "schaper-layers-zip": {
+    "sha256": "4f443d8b2ed9679c31e6e0d2f3d38a37152d58603fc4a1c90214636f1dc4fb9d",
+    "url": "https://zenodo.org/records/25132501/files/mcbee-2026-schaper-layers-v1.0.zip"
+  },
+  "separability-classes-list": {
+    "sha256": "050b9eec8c592b26d8f1a617ad3d38806fe799e4702ac142e9fc202c98566dea",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/separability-classes/SHA256SUMS"
+  },
+  "separability-classes-note": {
+    "sha256": "9fe8dc0f46c5b3dfb3303e39add08d6cd2907e2de68355b7e2e9fd72e7074c29",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/separability-classes/RELEASE.md"
+  },
+  "separability-classes-pdf": {
+    "sha256": "b8dd3727a7c2b133f4b9741820a189c1b1ad630126a48b47f77e291bcd1f61c2",
+    "url": "https://zenodo.org/records/25132545/files/mcbee-2026-separability-classes.pdf"
+  },
+  "separability-classes-zip": {
+    "sha256": "bf65fd22a384c8befa05187b6a0a5a596cb87a2d4295c1f06a133eecf0329007",
+    "url": "https://zenodo.org/records/25132545/files/mcbee-2026-separability-classes-v1.0.zip"
+  },
+  "stable-divisor-list": {
+    "sha256": "79c88140a6478d0ad5b68d189ed9749273d660cb5470b4b9f7885da7d228124f",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/stable-divisor/SHA256SUMS"
+  },
+  "stable-divisor-note": {
+    "sha256": "fc8028b34508dcc05952908a98034547ae48272d46d0c85017b5c223c1a954ed",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/stable-divisor/RELEASE.md"
+  },
+  "stable-divisor-pdf": {
+    "sha256": "fa507e50ffaf16d86ac3786c7cd743b9cfabf12409fcf585092d9cade61e66c8",
+    "url": "https://zenodo.org/records/25132528/files/mcbee-2026-stable-divisor.pdf"
+  },
+  "stable-divisor-zip": {
+    "sha256": "0d4f9eea36a790acfba00743cd89df72e437d45c0c8d2c56b6ba454bcca52108",
+    "url": "https://zenodo.org/records/25132528/files/mcbee-2026-stable-divisor-v1.0.zip"
+  },
+  "twirling-recovery-list": {
+    "sha256": "7367d793c678c752a7ee4ecb0dcbe01d1ea299e2b72b1ad54c4fefc0d28acd90",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/twirling-recovery/SHA256SUMS"
+  },
+  "twirling-recovery-note": {
+    "sha256": "e80963e58e2466ceda203a50b6a3cb840903afa163e4f36b6e1ac968cfe07f35",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/twirling-recovery/RELEASE.md"
+  },
+  "twirling-recovery-pdf": {
+    "sha256": "c2a6508b4e6ee3eab77967d848a0ea40852260ed5785d5fe477319fdba935aaa",
+    "url": "https://zenodo.org/records/25132547/files/mcbee-2026-twirling-recovery.pdf"
+  },
+  "twirling-recovery-zip": {
+    "sha256": "e43cdb155ad0debe058572333a73f4ea8b95fe43f251144fe5566f8b91a6c0cf",
+    "url": "https://zenodo.org/records/25132547/files/mcbee-2026-twirling-recovery-v1.0.zip"
+  },
+  "verdict": {
+    "sha256": "0c2a82927c838495383b8b24eece5773880921b36ca03d58e49b4c977dc0d339",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/623d378765504be8bd7d7c34a7497b909cace5d8/formal-papers-audit/play_b/verdicts/2603.02031.md"
+  },
+  "werner-dimension-list": {
+    "sha256": "bb0325b287b808cd4dcc237bd45738a6f3d213273132e79193d132af075812d0",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/werner-dimension/SHA256SUMS"
+  },
+  "werner-dimension-note": {
+    "sha256": "b4bfed8a89844fd10e4e172d5c07dfff8b131a1e6322a721d95e13e3cfd02302",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/werner-dimension/RELEASE.md"
+  },
+  "werner-dimension-pdf": {
+    "sha256": "ea0c5a3e989e9edf458581f1c670f230e2a83fd6e71372b24ba3a251c83079ae",
+    "url": "https://zenodo.org/records/25132505/files/mcbee-2026-werner-dimension.pdf"
+  },
+  "werner-dimension-zip": {
+    "sha256": "f55365c274d72b81858dc361f5b16eb78301ff2790a4cf696017c259c6e54f63",
+    "url": "https://zenodo.org/records/25132505/files/mcbee-2026-werner-dimension-v1.0.zip"
+  },
+  "werner-pairs-list": {
+    "sha256": "75a29a71ef3426a7008ebb139c76917732cd29bcebc95e17800f6422bd740e1b",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/werner-pairs/SHA256SUMS"
+  },
+  "werner-pairs-note": {
+    "sha256": "f21eb893556a5908ee0aabf8ddb8d8d1db84f4708959e83634d4ff96af523272",
+    "url": "https://raw.githubusercontent.com/coracle-us/conjectures/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/werner-pairs/RELEASE.md"
+  },
+  "werner-pairs-pdf": {
+    "sha256": "f4321638fd54a1219c597ca7d95bac471083dc52e4d36ccbbce4caa4733ee4fb",
+    "url": "https://zenodo.org/records/25132536/files/mcbee-2026-werner-pairs.pdf"
+  },
+  "werner-pairs-zip": {
+    "sha256": "85409aff9d919e47d99ecc3fd2d358528cd03876e728b63e386f08669ddf1d5f",
+    "url": "https://zenodo.org/records/25132536/files/mcbee-2026-werner-pairs-v1.0.zip"
+  },
+  "zip-p14": {
+    "sha256": "6ca69d380985f13cd9b155b846072dfc67e17b3795c07c3aa7a40614ca279384",
+    "url": "https://zenodo.org/records/25070492/files/mcbee-2026-lieb-order-7-supplement.zip"
+  }
+}

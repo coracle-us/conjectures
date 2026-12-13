@@ -1,0 +1,80 @@
+{
+  "edits": {
+    "00": {
+      "input_sha256": "f4a839e8dab61156ac37c591878a81f847a9498d794d8f381282ad2460cd5197",
+      "offsets": [],
+      "exit": 0,
+      "outcome": "pass"
+    },
+    "01": {
+      "input_sha256": "90aea9843e929b414f395a2d2914e6e4ff13d8ccefe75559edbc5b4ee70ad4fe",
+      "offsets": [
+        18122,
+        18133
+      ],
+      "exit": 1,
+      "outcome": "reject_order"
+    },
+    "10": {
+      "input_sha256": "7dc67ff387c915b61d72d5357f17e6886148e5fb226798a63bde6b14ab24068f",
+      "offsets": [
+        18029,
+        18040
+      ],
+      "exit": 1,
+      "outcome": "reject_order"
+    },
+    "11": {
+      "input_sha256": "1d85464dd5fe7b28a21489a258cd6fd2da0e62e1a52e1821823956f5bd34f6d5",
+      "offsets": [
+        18029,
+        18040,
+        18122,
+        18133
+      ],
+      "exit": 0,
+      "outcome": "pass"
+    }
+  },
+  "recoding": {
+    "00": {
+      "offsets": [],
+      "order": 8,
+      "original_coordinates": "00",
+      "sha256": "cf513a7296e3040c0569a771a4646fad297c3a957516e6420d16b77afc3b6ecc",
+      "stage": "pass"
+    },
+    "01": {
+      "offsets": [
+        18122,
+        18133
+      ],
+      "order": 16,
+      "original_coordinates": "01",
+      "sha256": "67861d89f0f3accad0e6c4e9a8cb314539dca6e80592201d0384cc851c752317",
+      "stage": "reject_order"
+    },
+    "10": {
+      "offsets": [
+        18029,
+        18040
+      ],
+      "order": 8,
+      "original_coordinates": "11",
+      "sha256": "c1669f98342bc3d0921df2f262173459d2e617b73fe86ec7bc8e2d214f46cd25",
+      "stage": "pass"
+    },
+    "11": {
+      "offsets": [
+        18029,
+        18040,
+        18122,
+        18133
+      ],
+      "order": 16,
+      "original_coordinates": "10",
+      "sha256": "987f2dfc80dde08273d2417d4a1cd61729630bfe0ec14a70fa8f3d7722e636c5",
+      "stage": "reject_order"
+    }
+  }
+}

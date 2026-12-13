@@ -1,0 +1,110 @@
+\input{layout.tex}
+\newcommand{\seriesname}{ERRATUM\quad / \quad ORDER SEVEN}
+\newcommand{\footname}{Erratum to the order-seven paper}
+\hypersetup{pdftitle={Erratum v1 to Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of S7}}
+\begin{document}
+\pdfbookmark[0]{Erratum v1}{cover}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Erratum to the order-seven paper\par}
+{\sffamily\bfseries\large\color{sea}Lieb's General Subgroup Permanental Dominance Conjecture\\for All Subgroups of $S_7$\par}
+\vspace{4pt}\byauthor
+
+This separate correction, version 1, accompanies \emph{What Did We Actually Verify?} It leaves all earlier files intact. Page numbers below refer to the original articles. The same locators apply to all three PDFs unless a difference is specified.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+Version & Equivalent PDF & SHA-256 prefix & Thm.\ 5.3, p.\ 7\\
+\midrule
+\ordseven\ v1.0 & \gitold & \file{e42ba584669b} & 506,022\\
+\gitnew & Git 623d378 & \file{35f56a972696} & 506,024\\
+\hexid & distinct file & \file{c90b8b3cb7bd} & 506,024\\
+\bottomrule
+\end{tabular*}\end{center}
+\captionline{Original DOI \href{https://doi.org/10.5281/zenodo.25070492}{10.5281/zenodo.25070492}. Full revisions, URLs and digests are in the accompanying \file{evidence/sources.json}. The deposit's TeX matches the early Git source.}
+
+\sub{Page 3, Lemma 2.1(2) and proof}
+Write $P_g(A)=\prod_{j=0}^6 A_{j,g(j)}$ and $d_\chi^H(A)=\chi(1)^{-1}\sum_{g\in H}\chi(g)P_g(A)$. Retain reality. Delete the equality of $d_\chi^H(A)$ and $d_{\bar\chi}^H(A)$ at fixed $A$. In the rendered PDFs the first bar on a matrix function covers the value and the last covers the character alone. Replace the chain by
+\[
+ \overline{d_\chi^H(A)}=d_\chi^H(A)\quad(A=A^*),\qquad
+ d_{\bar\chi}^H(A)=d_\chi^H(A^{\mathsf T}).
+\]
+Pairing inverses proves reality because both factors conjugate. For the second identity, reindex by inversion and use $P_{g^{-1}}(A)=P_g(A^{\mathsf T})$. Transposition preserves the Hermitian positive semidefinite cone and the permanent.
+
+For $r=(0\,1\,2\,3)$ fixing $4,5,6$, let $H=\langle r\rangle$, $\chi(r)=\ii$ and take
+\[
+ A=\Smat .
+\]
+Positive diagonal and strict diagonal dominance give positive definiteness. The four products in cyclic order are $81,\ii,0,-\ii$. The character sums are 79 and 83. Both are below $\per(A)=119$. Scaling the first block by $1/3$ divides all values by 81.
+
+\notice{The example refutes the printed equality. It gives no counterexample to the dominance inequality. This correction does not certify the entire theorem.}
+
+\newpage
+\head{1}{Enumeration and numerical claims}
+\sub{Page 3, Table 1 and paragraph after Lemma 2.1}
+Retain the census totals. Replace the attribution of independent exhaustive enumeration to the standalone scripts by the following statement.
+
+\notice{The supplied list represents 96 conjugacy classes containing 11,300 subgroups. The deposited programs check aggregate data, generate groups from specified generators and test particular structural and certificate conditions. A separate conjugacy and extension check establishes completeness of this list.}
+
+On pp.~1--3 and in the proof of Theorem 1.1 on p.~7, read 679 as the sum of irreducible character counts over one subgroup per class. The group $S_7$ itself has 15.
+
+\sub{Pages 7--8, Section 6 opening and item (4)}
+Withdraw the claim that the Python verifier independently verifies the entire proof. In item (4) replace the description of \file{check\_4\_intransitive} by checks on supplied lattice data, direct-product decompositions and selected subdirect cases. See \file{verify\_lieb7\_intransitive.py}, lines 125--159 and 342--510. The successful message is a program outcome, insufficient evidence of exhaustive enumeration.
+
+In row 24 write the generators as $(5\,6),(3\,4),(1\,2)(3\,5)(4\,6)$. Multiply either of the first two by $(1\,2)$ and the order becomes 16, rejected at line 145. Multiply both and the order returns to eight. The resulting list passes the full archived program although the changed row is conjugate to row 61 and lacks the original group's two transpositions. This is a test input. The archived list itself contains the original row.
+
+The new check requires disjoint conjugacy orbits whose union contains the trivial group and is closed under adjoining each permutation. Induction on generators proves coverage. The original passes. The joint edit produces a duplicate at row 61.
+
+\sub{Pages 1, 7 and 8, scope of exact arithmetic}
+Qualify the abstract, the text near Theorem 5.3, Section 6 and the Table 2 caption. In \file{verify\_lieb7\_all.py} lines 304--323, called at lines 285--287 and 441, character decoding uses floating-point tolerances, rounding and square roots. Distinguish this conversion from subsequent integer coefficient checks. We found no evidence here of a misdecoded value, but the whole execution cannot be described as free of floating-point arithmetic.
+
+\sub{Page 7, Theorem 5.3 and page 8, Table 2}
+Change the upper-pair count \textbf{506,022 to 506,024} in the Zenodo v1.0 PDF and matching early Git text. Later Git and Hexagon already show 506,024. All three tables sum to 506,024. For the 14 files \file{S7\_01.json} through \file{S7\_14.json}, summing $\binom{r}{2}$ over 162 sparse vectors of support size $r$ independently gives that number. The count excludes diagonal entries. This recount checks neither the coefficient identities nor any separately reported formal proof workload.
+
+\newpage
+\head{2}{Corrections to the transitive arguments}
+\sub{Page 6, Theorem 4.1(2)}
+For each two-dimensional dihedral character, replace the last single cyclic value by
+\[
+ d_{\chi_m}^{D_7}(A)=\tfrac12\big(d_{\zeta^m}^{C_7}(A)+d_{\zeta^{-m}}^{C_7}(A)\big)\le\per(A).
+\]
+The character vanishes on reflections and restricts to the sum on rotations. Apply the cyclic bounds to both summands. To see why the mean matters, put ones on the diagonal, $A_{j,j+1}=1/3$ for $0\le j<6$, $A_{6,0}=\ii/3$, their conjugate reverses, and zeros elsewhere. Strict diagonal dominance gives positivity. For a forward step with $\zeta=\exp(2\pi\ii/7)$, the two values for $m=1$ are $1\mp 2\sin(2\pi/7)/3^7$. Their mean is one.
+
+\sub{Page 7, Theorem 5.2 and proof of Theorem 1.1}
+For conjugate pairs, transfer the inequality on the full domain by transposition as on page 1 of this erratum. Delete the same-matrix identity even under the qualifier \emph{modulo}. It can fail within $A_7$ itself. A forward seven-cycle $r$ and its inverse are not conjugate there. Every inverter has the form $x\mapsto c-x$ modulo seven, an odd permutation. Since irreducible characters distinguish conjugacy classes, some $\chi$ has $\operatorname{Im}\chi(r)\ne0$. On the preceding matrix the only supported non-involutions are $r,r^{-1}$, since a longer simple cycle must traverse the polygon. Hence the difference of the two values is $-4\operatorname{Im}\chi(r)/(3^7\chi(1))$.
+
+\sub{Pages 6--7, Lemma 5.1 and proof}
+With the stated conjugate-linear first slot write $a_i=\tau_a(i)$, $b_i=\tau_b(i)$ and $T_{ab}=\mathrm{tbl}(a,b)$. Reverse the table indices in the single inner product. Direct expansion yields
+\[
+ \langle w_a,w_b\rangle =
+ \prod_{i<t}A_{a_{k+i},a_i}A_{b_i,b_{k+i}}
+ \prod_{t\le i<k}A_{b_i,a_i}
+ \prod_{i\ge k+t}A_{a_i,b_i}=P_{T_{ba}}(A).
+\]
+Here $T_{ba}=T_{ab}^{-1}$. Exchanging the two summation indices gives
+$\sum_{a,b}\bar v_a v_b P_{T_{ba}}=\sum_{a,b}v_a\bar v_b P_{T_{ab}}$.
+Thus the weighted norm expansion survives. For relabeling $g=h\pi_m$, set $B_{ij}=A_{g(i),g(j)}$ so $P_T(B)=P_{gTg^{-1}}(A)$.
+
+For $k=2,t=1$, take $\tau_a=1,\tau_b=(2\,3)$. On indices $0,2,3$ use diagonal three, $A_{02}=A_{23}=1,A_{30}=\ii$, conjugate reverses and an identity block elsewhere. The printed product is $\ii$, the inner product $-\ii$. The index check gives the inverse in all 98,496 ordered pairs. The inverse differs from the printed permutation in 94,296 pairs.
+
+\newpage
+\head{3}{Graph subgroups and proof scope}
+\sub{Pages 4--5, Theorem 3.5 and proof}
+For graph 76 the $S_4$ character degrees are $1,1,2,3,3$. Only the first three are pulled back from $S_3$. The others are the standard character and its sign twist. The proposed quotient degrees $1,1,2,2$ have squares summing to ten, exceeding six. The script has the correct degrees at lines 313--320. Lines 426--510 check graph and restriction data and scalar inequalities on a grid with denominator eight. They do not connect every character to the asserted envelope or evaluate the stated thirds. Withdraw that attribution.
+
+Replace the unweighted estimate and vertex argument with this \textbf{conditional derivation}. Assume the stated block permanent lower bound, nonnegativity and subgroup dominance in order four. By scaling take unit diagonal and principal blocks $B,C$ of sizes four and three. Let $p=\per(B)>0$ by repeated block bounds. Write the graph as $(g,\pi(g))$ for $g\in G=A_4$ or $S_4$ and $\pi:G\to S_3$. Transport its character $\chi$ to $G$ and put
+\[
+ W_u=\sum_{\pi(g)=u}\frac{\chi(g)}{\chi(1)}P_g(B),\qquad a=W_e/p .
+\]
+The graph value is $\sum_u W_uP_u(C)$. For a nonidentity element $u$ of the image of order $\ell$, restrict to $\pi^{-1}(\langle u\rangle)$ and twist by each cyclic character. With $\omega=\exp(2\pi\ii/\ell)$ the resulting normalized values satisfy
+\[
+ 0\le D_j=\sum_{k=0}^{\ell-1}\omega^{jk}W_{u^k}\le p .
+\]
+Reducible restrictions give convex combinations weighted by dimension times multiplicity. Averaging yields $0\le W_e\le p$. Fourier inversion on $D_j$ and $p-D_j$ yields $|W_u|\le\min(W_e,p-W_e)$.
+
+Put $s=\sum_{i<j}|C_{ij}|^2$, $t=|C_{01}C_{12}C_{20}|$. The graph value divided by $p$ is at most $a+\min(a,1-a)(s+2t)\le\max(1,(1+s+2t)/2)$ by linearity on each half interval. Since $t\le1$ and $s\ge3t^{2/3}\ge3t$, $q=\per(C)\ge1+s-2t\ge1$. Also $q=\det(C)+2s\ge2s$. Averaging these bounds gives $q\ge(1+s+2t)/2$. Thus the value is at most $pq\le\per(A)$. This replaces the argument for the conclusion only.
+
+\sub{Pages 1, 2 and 7, strict interior and verification}
+Withdraw the blanket strict-interior wording in the abstract and \emph{Structural Surprise} passage. Limit Theorem 5.2 to what a valid certificate establishes. Positive weights alone give no interior proof. For the trivial character of $S_7$ the gap is zero. Evaluation at the all-ones matrix is nonnegative on the norm cone and positive on a single basis-vector square, excluding zero even from its relative interior.
+
+\captionline{Individual interior claims, the full proof, priority and formal dependencies remain unaudited. OpenAI Codex assisted with drafting and calculations. AI reviewers shared inputs. Lean source inspection only. No kernel verification is claimed.}
+\end{document}

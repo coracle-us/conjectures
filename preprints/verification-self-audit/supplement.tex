@@ -1,0 +1,90 @@
+\input{layout.tex}
+\newcommand{\seriesname}{WHAT DID WE ACTUALLY VERIFY?\quad / \quad SUPPLEMENT}
+\newcommand{\footname}{Selected secondary cases}
+\newcommand{\F}{\mathbb F}
+\hypersetup{pdftitle={What Did We Actually Verify? Supplement to v1}}
+\begin{document}
+\head{A}{Which series could have failed?}
+These three secondary cases were selected retrospectively from the same program. All source keys refer to \file{evidence/sources.json}. The study's authorship and AI disclosure apply throughout. The observations overlap and cannot serve as a denominator of attempts.
+
+\sub{A corrected intercept}
+A \href{https://github.com/coracle-us/conjectures/commit/ed398886e8d99bbeba73fa5f23a699170540e4df}{public result note} studies the gaps of a strict greedy sum-free sequence. Start with $f,f+d$ and append the least larger integer that is not the sum of two distinct earlier terms. Write $k$ for the preperiod length of the gaps and $d=r+2fh$ with $1\le r\le 2f$. For $r=f$, the earlier expression $5f-1$ and revised intercept $4f+8$ both give 44 at the example $f=9$. With slope $4f+1$, extending the expressions to $(f,d)=(5,45)$ gives 108 and 112. The certified answer is 112.
+
+Among 407 grid rows with $r=f$, $5\le f\le40$, $h\ge4$, $d\le500$, the earlier extension fits only the 24 rows at nine. The revision fits all 407. A difference test alone cannot detect a shift of intercept.
+
+\sub{Eligibility for a late break}
+We reconstructed the \href{https://github.com/coracle-us/conjectures/tree/623d378765504be8bd7d7c34a7497b909cace5d8/sumfree-preperiod}{growth script} from public data. Split $r=f+2$ by parity of $h$. Among 1,656 series, 1,631 have at least five observations through $d=500$ and 758 through 250. Eligibility additionally requires the last three early observations to agree with the target first or second difference. At $f=8,r=11$ the values $265,438,653$ have second difference 42. The script expects 43. Changing the even-$f$ quadratic branch for negative $r-f-\lceil f/2\rceil$ as in the revised note yields 42.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule & Eligible & Quadratic & New violations after 250\\
+\midrule
+As coded & 612 & 144 & 0\\
+Revised branch & 646 & 178 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The zero persists under both eligibility rules, including differences across the split. These checks use known data. They cannot establish a law for all parameters.
+
+\sub{Why a finite check suffices for each pair}
+For proposed period $p$, generate through $x_{k+p}$. Set $X=\{x_0,\ldots,x_{k+p-1}\}$, $R=\{x_k,\ldots,x_{k+p-1}\}$ and $T=x_{k+p}-x_k$. Extend $X$ by $r+jT$ for $r\in R,j\ge1$. Beyond distinct sums within $X$, all sums are $x+r+jT$ with $x\in X$ and the same ranges for $r,j$, by moving both increments to one term. Each shifted term exceeds $\max X$. Both membership tests are periodic from $2\max R+T$. Check exclusive membership after the seeds through one full period beyond that point. Require a primitive gap word and, if $k>0$, a mismatch just before it. The independent \file{tails.py} calculation passed for all 20,000 pairs in $1\le f\le40$, $1\le d\le500$.
+
+\newpage
+\head{B}{A parameter changes the verdict}
+Theorem 1 in \href{https://arxiv.org/pdf/2603.02031v1\#page=3}{Vedantam and Ganti, arXiv:2603.02031v1, p.~3} gives a rank-increase bound in equation (3). Equation (5) concerns an expected column count. Our earlier audit (\href{https://zenodo.org/records/24988499}{first release} and \href{https://zenodo.org/records/24990455}{revision}, pp.~6, 7, 13) identified the bound as (5) and located its failure at the illustration $d=10$. The \href{https://github.com/google-deepmind/formal-papers-2026/tree/8cd73ceae7ea5b64c09aafdc37ce69971b5175cc/arxiv/2603.02031/Papers/arxiv_2603_02031}{formal witness} instead uses $d=1$. We inspected the source and checked the following argument separately.
+
+Take $d$ fixed linearly independent columns of length $M=1000$ over $\F_2$ and append their exclusive OR. Flip bits independently with probability $p=1/50$. Let $q$ be the probability of failing to reach rank $d+1$, conditional on at least one flip. The proposed bound in this model is
+\[
+ q\le Q(z),\qquad z=\frac{(M-d)^2-2M^2(d+1)p}{2M(d+1)\sqrt{Mp(1-p)}},
+ \qquad Q=1-\Phi ,
+\]
+with $\Phi$ the standard normal distribution function.
+
+\sub{The witness at one}
+Take a column of weight 500. Its parity column is identical. Flipping just the two bits in the first row preserves equality and entails an error. Thus
+\[
+ q\ge p^2(1-p)^{1998}>2^{-200}.
+\]
+Indeed $(1-p)^{25}\ge1-25p=1/2$ and $p^2>2^{-12}$. Here $z>0$ and $z^2=17198486449/6400000>400$. Integrating the normal density at $z+u$ for $u\ge0$ gives $Q(z)\le e^{-z^2/2}/2<2^{-200}$. The bound fails.
+
+\sub{The illustration at ten}
+All 11 original columns are nonzero. Failure requires a nonempty subset with noisy sum zero. Before conditioning, a singleton vanishes with probability at most $p(1-p)^{999}$. For a subset of size $w\ge2$, the expected sign of flip parity in a row is $(1-2p)^w$. Either parity has probability at most $(1+(1-2p)^2)/2=1201/1250$. Independence across rows and a union bound over the $2^{11}-1$ subsets give
+\[
+ q\le \frac{11p(1-p)^{999}+2036(1201/1250)^{1000}}{1-(1-p)^{11000}}<4\cdot10^{-10}.
+\]
+Now $z^2=241081/7840$ and $0<z<111/20$. On $[111/20,113/20]$ the normal density exceeds $1/(3\cdot3^{16})$ since $t^2/2<16$, $\sqrt{2\pi}<3$ and $e<3$. Hence $Q(z)>1/(30\cdot3^{16})>4\cdot10^{-10}$. The bound holds in this model.
+
+The illustration violates the formal conditions $100d<M$ and $p\le1/(10(d+1))$. The original discusses selection and approximation. No verdict is offered for every reading. For example, independently per row flip a uniformly random pair with probability 0.11 and otherwise nothing. Each bit has flip probability 0.02, yet the column sum stays zero and $q=1$.
+
+\newpage
+\head{C}{What survives a release?}
+\sub{Twenty PDF pairs}
+We compared the 20 numbered article PDFs in \href{https://github.com/coracle-us/conjectures/tree/623d378765504be8bd7d7c34a7497b909cace5d8/preprints}{Git 623d378} with Zenodo versions chosen using the root table for articles 1--9 and the first version DOI in each article README thereafter. This is a retrospective description of the choices. Nineteen SHA-256 pairs match. Only the order-seven PDF differs. Using the root table's earlier pass-Nim link instead changes the number of matches to 18. The order-seven erratum gives an assertion-level comparison.
+
+\sub{Eight later deposits}
+Every entry in the \href{https://github.com/coracle-us/conjectures/blob/dea0ffff70371f92ed57fffcd2c4d49c51bfad7c/preprints/2026-12-12.md}{12 December catalogue} has a PDF and a ZIP. We verified all 546 non-directory archive members, eight PDFs and eight release notes against Git manifests. The sixteen downloads also matched their release notes. These are checks of file identity. They give no assessment of theorem correctness.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Short title & Zenodo & Files & Evidence in the archive\\
+\midrule
+Matroid correlation & \href{https://zenodo.org/records/25132487}{25132487} & 51 & Two earlier formal check logs\\
+Extended Alon--Tarsi & \href{https://zenodo.org/records/25132500}{25132500} & 141 & Screen and five residues\\
+Schaper layers & \href{https://zenodo.org/records/25132501}{25132501} & 84 & Two statement sheets\\
+Werner dimension & \href{https://zenodo.org/records/25132505}{25132505} & 5 & Arithmetic examples\\
+Stable divisor & \href{https://zenodo.org/records/25132528}{25132528} & 65 & One statement sheet\\
+Prescribed pairs & \href{https://zenodo.org/records/25132536}{25132536} & 83 & 71 paths with recorded hashes\\
+Separability classes & \href{https://zenodo.org/records/25132545}{25132545} & 109 & 89 paths with recorded hashes\\
+Twirling recovery & \href{https://zenodo.org/records/25132547}{25132547} & 8 & Finite examples and an argument\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{What a reader could see}
+The Alon--Tarsi package asks about a signed Latin-square count at five orders. We regenerated the ordered set of 82,023 primes $5\le p<2^{20}$ in a screen for $n=p+4$. All but three stored digits are nonzero. Multiplying those digits by $p$ at orders $51,57,65,77,93$ gives $940,2332,732,3723,1780$. We checked the arithmetic, taking the digits as inputs.
+
+All five residues appear on a sheet named \file{Blind.lean}. A reader given the sheet can check translation without seeing a proof. Asking the same reader to predict the residues would disclose the answers. The materials establish what was available. They do not establish who read it.
+
+\sub{Shared evidence}
+Two matroid logs report 20 and 24 axiom reports with 26 distinct names in their union. In the Schaper and stable-divisor projects, following local source imports reaches 58 and 40 modules. Twenty-six agree by name and bytes. These dependencies do not measure error correlation or establish independent replication. No proof assistant was run for this comparison.
+\end{document}

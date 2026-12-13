@@ -1,0 +1,205 @@
+% Version 1.0. Run build.py to draw Figure 1 and typeset the article.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=75bp,right=75bp,top=66bp,bottom=66bp]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{19314B}
+\definecolor{sea}{HTML}{006759}
+\definecolor{soft}{HTML}{445D70}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Permutation averages of balanced real stable forms}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{4.4pt}
+\setlength\emergencystretch{1.6em}
+\setlength{\abovedisplayskip}{5.8pt}
+\setlength{\belowdisplayskip}{5.8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\linespread{1.13}
+\raggedbottom
+\newcommand{\head}[2]{\pdfbookmark[1]{#1. #2}{p#1}{\color{ink}\sffamily\bfseries\fontsize{17}{20}\selectfont #1\quad #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\field}[1]{{\color{ink}\bfseries #1}\enspace}
+\newcommand{\captext}[1]{{\small\color{soft}#1\par}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=21pt\hangafter=1\makebox[21pt][l]{\sffamily\color{sea}\bfseries #1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rr}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\nf}[1]{\lVert #1\rVert_F}
+\newcommand{\RL}[1]{\textcolor{sea}{[#1]}}
+\begin{document}
+\pdfbookmark[0]{Permutation averages of balanced real stable forms}{start}
+{\small\color{sea}\sffamily\bfseries PREPRINT\quad / \quad VERSION 1.0\qquad 12 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{ink}\sffamily\bfseries\fontsize{25}{28}\selectfont
+Permutation averages of balanced\\real stable forms\par}
+\vspace{4pt}
+{\color{soft}\sffamily With an exact range for mixed discriminants of order three\par}
+{\sffamily\bfseries Jon McBee}\quad{\small Independent Researcher (Coracle)\quad\href{https://orcid.org/0009-0000-7524-4470}{ORCID 0009-0000-7524-4470}\par}
+\vspace{4pt}
+\field{Abstract}
+We classify the permutation groups for which averaging preserves real stability on homogeneous forms with nonnegative coefficients and equal first derivatives at the all-ones vector. All groups work through degree two. In degree three a nontrivial group works exactly when it is transitive on two or three variables. In higher degrees only the trivial group works. In particular, a cyclic average of a ternary cubic can succeed where averaging over a single swap fails. Products of linear forms with positive coefficients witness every failure. The same calculation gives the exact range of the mixed discriminant of three trace-one positive semidefinite matrices summing to the identity at a prescribed distance from the center. A sharp bound relates that range to the commutator.
+
+\sub{The question}
+A real polynomial is \emph{real stable} if it never vanishes when all its arguments have positive imaginary parts. Let $m,d\ge1$, $e=(1,\ldots,1)^T$, and $L(x)=m^{-1}\sum_i x_i$. We call a real stable form $p$ of degree $d$ in $m$ variables \emph{balanced} if its coefficients are nonnegative, $p(e)=1$, and $\nabla p(e)=(d/m)e$. For $G\le S_m$ write
+\[
+ T_Gp(x)=\frac{1}{|G|}\sum_{g\in G}p(gx).
+\]
+The average retains the normalization. When is it stable for every balanced input?
+
+\field{Theorem 1} The table gives the complete list of groups for which $T_G$ preserves stability on every balanced input. Every excluded case has a counterexample that factors into linear forms with strictly positive coefficients.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Degree} & \textbf{Permitted groups}\\
+\midrule
+$1$ or $2$ & Every subgroup of $S_m$\\
+$3$ & The trivial group, and transitive groups for $m=2$ or $3$\\
+$4$ or more & The trivial group only\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Why the cubic case matters}
+When $m=d$, both cyclic and full averaging work precisely through degree three. This behavior depends on allowing repeated powers of a variable. Br\"and\'en and Wagner \RL{1} classify stability-preserving group averages on multiaffine polynomials, in which each exponent is at most one. For instance, averaging an input and its image under a swap preserves stability for multiaffine inputs. On page 2 the same operation destroys stability for a balanced cubic.
+
+\newpage
+\head{2}{The elementary cases and counterexamples}
+
+\field{Line test} For real $y$, the monic polynomial $p(y+te)$ has only real roots. Otherwise one of two conjugate roots would be in the upper half-plane. Centering $y$ at $y-L(y)e$ removes the coefficient of $t^{d-1}$, by the gradient condition.
+
+\sub{Degree two and the binary cubic}
+A balanced quadratic has the form $L^2-Q$, where $Q$ is a quadratic form on the centered coordinates, positive semidefinite by the line test. Its average is $L^2-\bar Q$ for another such form. If $x+\ii y$ were a zero with $y>0$ coordinatewise, the imaginary part would give $L(x)L(y)=\bar Q(x,y)$, using the polar form. Since $L(y)^2>\bar Q(y)$ by nonnegative coefficients, Cauchy--Schwarz gives $L(x)^2\le\bar Q(x)$. But the real part requires $L(x)^2-\bar Q(x)=L(y)^2-\bar Q(y)>0$.
+
+For a binary cubic put $h=(x_1-x_2)/2$. Balance gives $p=L^3-\alpha Lh^2+\beta h^3$ with $\alpha\ge0$ by the line test. Indeed, three real roots summing to zero have nonpositive pair sum. The average over the swap is $L(L-\sqrt\alpha h)(L+\sqrt\alpha h)$. Evaluating the average at $(1,0)$ gives $\alpha\le1$, so each factor is stable. Degree one and the trivial group are immediate.
+
+\sub{A family of counterexamples}
+Let $\ell(e)=0$ for a real linear form $\ell$. Scale it by a small positive constant so that every factor below has positive coefficients. In both products the perturbations of the gradients cancel, and all factors have value one at $e$. Fix $y=e_i-e/m$ and write $U=\ell(gy)$ for uniform $g\in G$.
+
+\field{Degree at least four} Pick distinct $i,j$ in one orbit and put $\ell=\epsilon(x_i-x_j)$. Then $U$ has equal positive probabilities at $\pm\epsilon$ and is otherwise zero. On $y+te$, averaging $L^{d-4}(L+\ell)^3(L-3\ell)$ gives
+\[
+  t^{d-4}\bigl(t^4-6\E(U^2)t^2-3\E(U^4)\bigr).
+\]
+The quadratic in $t^2$ has a negative root. The line test fails.
+
+\field{Degree three} Average $(L+\ell)^2(L-2\ell)$. The line polynomial is $t^3-3\E(U^2)t-2\E(U^3)$, whose discriminant has the sign of
+\[
+ \bigl(\E U^2\bigr)^3-\bigl(\E U^3\bigr)^2 .
+\]
+For a nontrivial intransitive group, take $i$ in an orbit of size $k>1$ and $j$ outside it. With $\ell=\epsilon(x_i-x_j)$ the expression is $\epsilon^6(1-k)/k^3<0$. This includes $m=3$ and $G=\langle(1\,2)\rangle$ with $i=1,j=3$.
+
+For a transitive group on $m\ge4$ letters take $\ell=\epsilon(mx_i-\sum_j x_j)$. Now $U/\epsilon$ is $m-1$ with probability $1/m$ and $-1$ otherwise. Its second and third moments are $m-1$ and $(m-1)(m-2)$. Since $(m-2)^2>m-1$, the discriminant is negative again. Only the transitive ternary cubic remains.
+
+\newpage
+\head{3}{Why the cyclic average works in degree three}
+\field{Representation} Use indices $0,1,2$. By the line test and the proved Lax conjecture \RL{2}, a balanced ternary cubic is $p(x)=\det\sum_j x_jA_j$ for real symmetric matrices with $\sum A_j=I$. Indeed, take $e$ as the first vector of a real coordinate basis and use $p(e)=1$. Each $A_j$ is positive semidefinite because $\det(tI+A_j)=p(te+e_j)>0$ for $t>0$. Differentiating at $e$ gives $\tr A_j=1$. See also \RL{3}, Proposition 4.7. The calculations below apply to complex Hermitian inputs as well.
+
+\sub{The four terms that survive}
+Set $\omega=\exp(2\pi\ii/3)$, $v=(1,\omega,\omega^2)^T$, and $H=\sum_j\omega^j A_j$. Write
+\[
+ x=ae+bv+c\bar v,\qquad
+ s=\tfrac13\tr(HH^*)=\tfrac12\sum_j\nf{A_j-I/3}^2,\qquad z=\det H.
+\]
+We have $\tr H=0$ and $3A_j=I+\omega^{-j}H+\omega^j H^*$, giving the norm identity by expansion. Here $a=\sum x_j/3$, $b=\sum\omega^{-j}x_j/3$, $c=\sum\omega^j x_j/3$. A cyclic permutation multiplies $b,c$ by opposite cube roots of unity. Only four terms of $\det(aI+bH+cH^*)$ survive. The coefficient of $a$ in $\det(aI+M)$ is $((\tr M)^2-\tr(M^2))/2$, so the cyclic average is
+\begin{equation}
+ F=a^3-3sabc+zb^3+\bar zc^3 .\tag{1}
+\end{equation}
+The following three conditions hold simultaneously.
+\begin{equation}
+ 0\le s\le1,\qquad |z|^2\le s^3,\qquad 1-3s+2\rr z\ge0 .\tag{2}
+\end{equation}
+Indeed $2s=\sum_j\tr(A_j^2)-1\le2$. The squared singular values of $H$ sum to $3s$ and multiply to $|z|^2$. Apply AM--GM. Finally $27F(e_0)=1-3s+2\rr z$ is nonnegative because $F(e_0)$ is the mean of the three determinants.
+
+\sub{A pencil for every point of (2)}
+Use the cubic weighted shift of Chien and Nakazato \RL{4}, also covered by \RL{5}. Choose $0\le t\le\sqrt s$ with $t(3s-t^2)/2=|z|$ by continuity between the endpoint values $0,s^{3/2}$. Put $u^2=(3s-t^2)/2$, $u\ge0$, and take $|w|=t$ with $u^2w=z$. Use zero weights at $s=0$. Set
+\[
+ K=\begin{pmatrix}0&u&0\\0&0&u\\ w&0&0\end{pmatrix},
+ \qquad 3B_j=I+\omega^{-j}K+\omega^j K^* .
+\]
+Expanding $\det(aI+bK+cK^*)$ gives (1) since $2u^2+|w|^2=3s$. The trace, sum of principal two-minors and determinant of $3B_j$ are $3,3-3s,1-3s+2\rr z$. Thus $\det(\lambda I+3B_j)>0$ for $\lambda>0$, proving $B_j\succeq0$. Their sum is $I$. Hence $F=\det\sum_jx_j B_j$ is stable, since the imaginary part of the pencil is positive definite on the product of upper half-planes. Swapping the last two variables exchanges $b,c$. Thus full averaging replaces $z$ by $\rr z$, preserving (2). These are the two transitive groups on three letters. This proves Theorem 1.
+\newpage
+\head{4}{The full range at fixed distance}
+\field{Theorem 2} Let $A_0,A_1,A_2$ be trace-one Hermitian positive semidefinite $3\times3$ matrices summing to $I$. Put $R^2=\sum_j\nf{A_j-I/3}^2$ and $s=R^2/2$. Write $D=[x_0x_1x_2]\det\sum_jx_jA_j$, with no factorial division. For $0\le s\le1$ the attainable values are exactly
+\begin{equation}
+ \max\left\{s,\frac{2+3s-4s^{3/2}}9\right\}
+ \ \le\ D\ \le\ \frac{2+3s+4s^{3/2}}9 .\tag{3}
+\end{equation}
+Every value has a diagonal realization. Every interior value also has a noncommuting realization. Maximizers always commute. A noncommuting minimizer exists exactly when $1/4<s<1$. All these realizations can be taken real.
+
+\begin{center}
+ \includegraphics[width=.98\linewidth]{range.pdf}
+\end{center}
+\captext{Figure 1.\quad The shaded region is the entire attainable set. The lower boundary changes at $R=1/\sqrt2$. Both marked minima admit commuting and noncommuting realizations.}
+
+\sub{Projection and equality}
+The cyclic average preserves the squarefree coefficient. Each of $a^3,b^3,c^3$ contributes $6/27$ before its multiplier, and $27abc=\sum_jx_j^3-3x_0x_1x_2$. Thus
+\[
+ 9D=2+3s+4\rr z,\qquad
+ \max\{-s^{3/2},(3s-1)/2\}\le\rr z\le s^{3/2}.
+\]
+The interval is nonempty because $1-3r^2+2r^3=(1-r)^2(1+2r)$ for $r=\sqrt{s}$. The other sign factors as $(1-2r)(1+r)^2$, giving the transition. Page 3 realizes every point of (2). For a real realization let $P$ reverse coordinates. Since $P\bar K P=K^*$, the antilinear involution $x\mapsto P\bar x$ commutes with the three $B_j$. They are real in the orthonormal basis $(e_0+e_2)/\sqrt2,e_1,\ii(e_0-e_2)/\sqrt2$.
+
+At fixed $\rr z$, choose $z$ on $|z|=s^{3/2}$. Equality in AM--GM forces $HH^*=sI$, so the slots commute by Fourier inversion and admit simultaneous diagonalization. Alternatively take $z$ real. If $|z|<s^{3/2}$ the shift has $u^2>t^2$ and $[K,K^*]=(u^2-t^2)\diag(1,0,-1)$. Its slots cannot commute. This proves all the assertions, including both endpoints.
+
+\newpage
+\head{5}{A sharp penalty for noncommutation}
+\field{Theorem 3} Under the assumptions of Theorem 2,
+\begin{equation}
+ (9D-2-3s)^2+24s\nf{[A_0,A_1]}^2 \ \le\ 16s^3 . \tag{4}
+\end{equation}
+The coefficient $24$ is best possible as a uniform constant. The commutator is $[X,Y]=XY-YX$. All three pairwise norms coincide because $\sum A_j=I$.
+
+\field{Proof} At $s=0$ the claim is immediate. Otherwise let $\alpha\ge\beta\ge\gamma\ge0$ be the squared singular values of $H$ divided by $s$. Their sum is three. We have
+\[
+ 9(1-\alpha\beta\gamma)-(\alpha-\gamma)^2
+ =\beta(6-\beta)+(4-9\beta)\alpha\gamma\ge0.
+\]
+If $9\beta\le4$ both terms are nonnegative. Otherwise inserting $\alpha\gamma\le(3-\beta)^2/4$ gives the lower bound $9(1-\beta)^2(4-\beta)/4$.
+
+Both $HH^*$ and $H^*H$ lie between $s\gamma I$ and $s\alpha I$. Their difference is traceless Hermitian with each eigenvalue of absolute value at most $s(\alpha-\gamma)$. Its positive and negative masses agree. In dimension three one sign occurs at most once, so the sum of absolute values is at most $2s(\alpha-\gamma)$. It follows that
+\[
+ \nf{[H,H^*]}^2\le2s^2(\alpha-\gamma)^2\le18s^2(1-\alpha\beta\gamma).
+\]
+Now $s^3\alpha\beta\gamma=|z|^2$ and $[H,H^*]=3(\omega^2-\omega)[A_0,A_1]$ by expansion. Multiplying the bound by $s/18$ gives
+\[
+ |z|^2+\tfrac32s\nf{[A_0,A_1]}^2\le s^3.
+\]
+Use $(\rr z)^2\le|z|^2$ and the coefficient formula on page 4.
+
+\field{Sharpness} For $0<s\le1/3$ take $H=\sqrt{3s}\,e_0 e_1^*$ in the inversion formula on page 3. Each $3A_j$ has eigenvalues $1,1\pm\sqrt{3s}$. The traces and sum are as required. Here $z=0$ and $\nf{[H,H^*]}^2=18s^2$, so equality holds with a nonzero commutator. This proves uniform optimality. A finer estimate at fixed distance and commutator norm may be possible.
+
+\sub{Two exact checks on the lower boundary}
+For $1/4<s<1$ take $w=(\sqrt{12s-3}-1)/2$ and $u^2=(1+w)/2$ in the shift. Then $3s=1+w+w^2$ and $u^2w=(3s-1)/2$, giving $D=s$. The slots are singular and $u^2-w^2=(1-w)(1+2w)/2>0$. These are precisely the members with $\tau=(1-w)/3\in(0,1/2)$ of Eriksson's family \RL{8}, which is defined up to $\tau<2/3$.
+
+To see this, use the basis $e_1,(e_0+e_2)/\sqrt2,\ii(e_2-e_0)/\sqrt2$. For $\theta=2\pi j/3$ put
+\[
+ q=(1,\sqrt{1+w}\cos\theta,\sqrt{1+w}\sin\theta)^T,\qquad r=(0,-\sin\theta,\cos\theta)^T .
+\]
+Then $3B_j=qq^T+(1-w)rr^T$ by $2\theta\equiv-\theta\pmod{2\pi}$. The unit vectors $q/\sqrt{2+w}$ and $r$ carry weights $1-\tau,\tau$. At $R=0.9$ and $1.2$ this gives $D=81/200$ and $18/25$. Both examples were checked in exact arithmetic.
+
+\newpage
+\head{6}{Scope and prior work}
+\sub{What the classification adds}
+The main question concerns the group average of a single balanced input. The orbit criterion of Br\"and\'en and Wagner \RL{1} concerns multiaffine polynomials. The invariant-curve results \RL{4,5} supply weighted shifts for forms already known to be hyperbolic and invariant. In our setting the important step is showing that the particular coefficients obtained by averaging an arbitrary balanced ternary cubic satisfy (2). This supplies the required positivity and establishes preservation. Page 3 uses the established weighted-shift construction, including its limiting cases.
+
+\sub{Which matrix results have precedents}
+Schubr \RL{3} varies the marginals and, in degree three, compares the minima for prescribed traces with permanent minima. Here each trace is one and the squared distance is fixed as well. Lavi \RL{6} announces the sharp lower cubic for real matrices with the given line sums. Applying it after negating the centered matrix gives the corresponding upper bound in that setting.
+
+Eriksson \RL{7} gives the sharp uniform bound $D\ge2/9+R^2/18$ and the equivalent centered expansion, since $\sum_j\tr((A_j-I/3)^3)=\tfrac23\rr z$. Moreover $D=s+2\sum_j\det A_j$ follows by evaluating (1) at $e_0$. This identity also appears in equivalent form in \RL{8}, p. 14. The linear lower bound is immediate and the family on p. 17 of \RL{8} attains it. Our proposed contributions for matrices concern the full region (2), the realizations at fixed distance and the sharp commutator estimate. No priority is claimed for the weighted shift, the diagonal bound, the uniform quadratic estimate or the rank-two family.
+
+\sub{References and public records}
+{\small
+\entry{1}{P. Br\"and\'en and D. G. Wagner. \href{https://arxiv.org/abs/0809.3225}{A converse to the Grace--Walsh--Szeg\H{o} theorem}. Theorem 6.}
+\entry{2}{A. S. Lewis, P. A. Parrilo and M. V. Ramana. \href{https://arxiv.org/abs/math/0304104}{The Lax conjecture is true}. Equation (5) and pp. 4--5.}
+\entry{3}{S. Schubr. \href{https://zenodo.org/records/25113991}{Unique minimizers under prescribed marginals}. Edition 4, 2026. Propositions 2.7 and 4.7 and Theorem 6.4.}
+\entry{4}{M.-T. Chien, joint work with H. Nakazato. \href{https://cklixx.people.wm.edu/wonra14/Chien.pdf\#page=30}{Determinantal representations of hyperbolic forms via weighted shift matrices}. WONRA 2014, Theorem 4.2, slides 29--30.}
+\entry{5}{K. Lentzos and L. Pasley. \href{https://arxiv.org/abs/1707.07724}{Determinantal representations of invariant hyperbolic plane curves}. Theorem 1.6. See also F. Pasley Simon and C. Vinzant, \href{https://arxiv.org/abs/2102.01726}{Invariant hyperbolic curves}, Theorem 6.1.}
+\entry{6}{Y. Lavi. \href{https://yair-lavi.com/mincs-list/problem-13/index.html}{Problem 13. Real van der Waerden radius}. Order-three announcement, consulted 12 December 2026.}
+\entry{7}{L. Eriksson. \href{https://airr.science/papers/ARR-2026-1PNT6T3FZ49QC8WS/versions/v1/}{Exterior-Power Operator-Jensen Capacity Reduction, Quantitative Schur-Ostrowski Stability of Conditional Bernoulli KL Divergence, and Quantitative Bapat-Gurvits Mixed Discriminant Inequalities}. AIRR v1, Theorem 1.6(a), 2026.}
+\entry{8}{L. Eriksson. \href{https://airr.science/papers/ARR-2026-3CBHQHXKXX9VPRWM/versions/v1/}{Non-Commutative Schrijver Theory on the Quantum Birkhoff Polytope}. AIRR v1, pp. 14 and 17, 2026.}
+}
+\vspace{2pt}
+\captext{Disclosure.\quad Jon McBee directed the research. OpenAI Codex developed the arguments, drafted the text and performed the computational and internal checks. Earlier exploration used Gemini and Claude. The manuscript is primarily AI-generated. Ten Lean lemmas cover selected steps. The theorems rely on written proofs. No human verification or peer review is claimed.}
+\end{document}

@@ -1,0 +1,1140 @@
+SHA256 4f3a3d65769600a14c80a401408d2093298d9e1c55c7b696ac99cd82b0649970 CutFour/Angle.lean
+SHA256 e97b6498462c16b9189d7538531d0e53c963bd3ad9ca35c120b8ada54a903e12 CutFour/Area.lean
+SHA256 86d9d3832bd20e39c68f602b9dac2a3118782505c226b0b8017a1a69e1a483ee CutFour/Basis.lean
+SHA256 5c2d6e326711eaefa30eb95080b3376b6557923e5b757bc78b9f174fb09283d0 CutFour/Body.lean
+SHA256 1adaefc25cc26f0724be4c9b038cfa72debc857b9608c8de20b93da935280fc8 CutFour/Box.lean
+SHA256 636d7e4fcc2ba2170feb701e3a6dab790970ffda367d78be200fa8a49feb3413 CutFour/BoxCorner.lean
+SHA256 625ea3251dccfe42e710b55aee9e5e273f3fd9e6ce357937e2a7325122bb3ef0 CutFour/BoxDisk.lean
+SHA256 da4b39b17038abd5024c17e7c9baa5f4dc39cebc3a57cd87261484e926bed2fd CutFour/Contact.lean
+SHA256 8ecdac20a1482129f7637a7e5f9672668871253df258b75fdddae7ee3a1abfd3 CutFour/ContactAverage.lean
+SHA256 f3d345d692c19b0e0163e744c56003de3e49cf9130b1ff17102978d62dffc9fd CutFour/ContactCircle.lean
+SHA256 130b8b960180d12bad4f2d7158aea28093d15907cb01e6ebd3a6df4eab1f5867 CutFour/ContactConnected.lean
+SHA256 43bd920cadb648f20192e4a5d263d81a9a19049ba6717efb77472c0361cc8c2a CutFour/ContactGraph.lean
+SHA256 f9107f16d61d2c65242b31ae27a33f824e763f0b845d2646ce956ae2f1fb52c2 CutFour/ContactNormal.lean
+SHA256 66b4274a95eb83de3cea74e31caaee6d0cc1b58733e3794a9c423a1346d569c7 CutFour/ContactSharp.lean
+SHA256 9139d32d566a5351b9713953bbaf91fb384f8bd6baa19a8e96afeefd35b0376a CutFour/Delete.lean
+SHA256 8ccbb3648677782900736fccdac933cba4085fb9ed195fe9d56fa7f2f3c5535e CutFour/Disks.lean
+SHA256 7f88072f63d81145b28f8ce589453e656291abb3710ce5ac10b283f85878b1dc CutFour/DisksBlocks.lean
+SHA256 dc39f52482614e073d1c23a872e8b65f5820f666be6474e4b3d8ac9bf4f1cd79 CutFour/DisksCriterion.lean
+SHA256 65046a42c9782db77e417395acee51af49000b4afadd147790016369767638fd CutFour/DisksCycle.lean
+SHA256 5f0c61f40d5e3c80ea98c9313cc14234b01ecff2abab355d67465dba032e2e87 CutFour/DisksDefs.lean
+SHA256 d6cad143b6cc5173971c814b6eaf885c5f7d92707853a0cdf27e737291c74c76 CutFour/DisksDegenerate.lean
+SHA256 32b20b8397975218102b0eac4001dfe26d59e3e5ec345b0797b0dc730dce61a3 CutFour/DisksDeletion.lean
+SHA256 f1b935b455bb48c001728817856bff6dde643ebc85ec8f739394911f889bd2ec CutFour/DisksFrame.lean
+SHA256 a93545cc9ad8b25c963c87cac0cf15688b8743c294353d2b6a65186c15f169b4 CutFour/DisksGeometry.lean
+SHA256 e6da576ac4166f4e7c410399f00e7c7ae06ceabc842b159931abbd8dbc6c0d31 CutFour/DisksGlue.lean
+SHA256 7dc23689ab10ee827df6fd92c05e3cf77311a9909a015dc061ec8cdd98e8d2ee CutFour/DisksMinors.lean
+SHA256 c025a9b9759fcab98637fe2f21b0abe8090c66dbb6b4938bdc068ad635a4f7cb CutFour/DisksPerturb.lean
+SHA256 75607579f142977eb16f63a976369203f6cf192672ece99c3ef15a970195d031 CutFour/DisksRank.lean
+SHA256 0fdd23995e4d243a24d69daf5ce2d1946eec3f33c832de9e1bdee985a85a62c0 CutFour/DisksSchur.lean
+SHA256 46dcd7616a23156f82cc39475845d13ad0f6d3e5c42ec2b836f1ad278fa173e6 CutFour/DisksTriple.lean
+SHA256 052f506e669fbdf19e2998b3490758efa39b27989de4ea7caebca87276f00062 CutFour/DisksTwo.lean
+SHA256 9a5b9f8177b764db576a9761914bd7fc64c638a4f79f026d78c352a1bb2cd0d6 CutFour/DisksUnique.lean
+SHA256 73a1b5ccf0d7886d07f55083a9d48466d2123ba5a6205ac28cc5193ee9f351ab CutFour/Dominance/Algebra.lean
+SHA256 34f24f280fe2698394c063c2171a5725afb2903f87d68f0236584ff190378cfd CutFour/Dominance/Comparison.lean
+SHA256 1bf56f8426e4f0fd8b9c55766e0630fc74ff96d9ae42a6bd2aafd76e373ea8cf CutFour/Dominance/Polygon.lean
+SHA256 dddcd9a22571a79c9016d2a659ac6be7e4d825e48e0fdc611c0bd44f0d9be808 CutFour/Dominance/Rows.lean
+SHA256 c3b892856408f2a5ce5410941c42b6d575f4a0da3b1570369c07fafb01820731 CutFour/Dominance.lean
+SHA256 d887d0d3409f4b0acbd885e68bd8cffa6ca9654fc2380eb1d8159ad4a724f869 CutFour/Dual.lean
+SHA256 0ab4529ce8d938d75f3a6eb33e3bceaef1f2f4223596026a4bc064eb9d337479 CutFour/Endpoint.lean
+SHA256 2a239ab6b282070c27f6fe8c93842c13bcaf4045a40f593f34380e980112bcaf CutFour/Ensemble.lean
+SHA256 8b4461be4a0f20d58a7139ee032422013a03345e7fc66cecabd985d527304cdc CutFour/Example.lean
+SHA256 64add3e27b6164261e50d03f23a028eb4926d60e1f20726d3cec79587c82e411 CutFour/ExampleAlternative.lean
+SHA256 e1342c39af36e072458ca1895968f952063eb01891ae7c841553639ed03aeafb CutFour/ExampleExtreme.lean
+SHA256 a61413bb2528af75bd3cd2352c90a7c4c623c23ef58551b3b17309728d172ab1 CutFour/ExampleModel.lean
+SHA256 017eeb5b96896eb4cbd9bb33df2129d0e5e5c643fedbe248ace71e445c8fca43 CutFour/ExampleProjection.lean
+SHA256 3e89d9ba719b2b344eddd891e991ac58b24e0b80ea1b83169ab42d8d685913f3 CutFour/ExampleRange.lean
+SHA256 4d2bfa8e24c8d952b34d04e33aea0c7eed48aa16d2e9e342fed69b74c6783923 CutFour/ExampleRigid.lean
+SHA256 c5912842652ecdf04243e010d7e232d0f28cc07b26fc8b9db5f733c491bcff59 CutFour/ExampleRows.lean
+SHA256 b94bf1b22f449663cdf06f19003e03847ccc68d8b215488500e04344c5599654 CutFour/Extremizers.lean
+SHA256 4ae0ecc10b5f1926b5fa09eac794b78954c6d6fdb6a3d69d33ba468a38126347 CutFour/Flat.lean
+SHA256 ef33d7c1ca1c077d11606142da715899fa50fca9228b3a6f8151918727cb6a6d CutFour/FlatHomogeneous.lean
+SHA256 f1cdfd2cc31dba2bf0f62a7027fb05b85dfcafa1af9356bbf019d66ce102cd61 CutFour/FlatLength.lean
+SHA256 8aa9aa7d6600af5a2f9f0c08877d796d04ef7fe61df9fcc0a86458332b3a16b9 CutFour/FlatModel.lean
+SHA256 5907fd08ab2d532e4436dc15678265553645dd74f74c355e04cced1ddb4b24aa CutFour/FlatSaturation.lean
+SHA256 31b323df61130ae1496c805edf7d72332b9d715592f32256df3beeac4a36fe48 CutFour/FlatTranslate.lean
+SHA256 897565b667b9c0c592fc700370a0357812768914ec78cc98d8b1a0444ee052b6 CutFour/FlatWitness.lean
+SHA256 305759224ef490b347902625418e702d247c91e5d52daa811666e4f0673cf6d0 CutFour/Four.lean
+SHA256 c236885a00a545da3f9bb799bb7f3e4d4cc78d82e83daacc258d5ec8a1e7f6e6 CutFour/Frequencies.lean
+SHA256 b1f7dd38a516a8e55b2f133c97eaaeee01dfd5ca2ee1934baff6385e59cf00dc CutFour/Halves.lean
+SHA256 613da6eb88e0cd1431b725773a1a30b123d40740a3fdc4b3351543cead914bb1 CutFour/Hidden.lean
+SHA256 3623c7ef715279ee2ac590d8596cc90d242d087c0e9908631639963a1220d068 CutFour/Hollow.lean
+SHA256 63811c22b78b2afbbc179b051721416c70589af0c7625624021442b7b68f5cfc CutFour/Inequality.lean
+SHA256 39ae1edc153d57c01c633df130af90139284c710cd4b5f37fe23267cf373dcc1 CutFour/Lever/Average.lean
+SHA256 3b3cf6cc2268fe93bb6c94f7d8c310b8ae791aeae4f92b0ba809e3bae87d3953 CutFour/Lever/Cost.lean
+SHA256 f8accd67974b604edea82072a99ebeaaf4657b59135a06693cb2b944d573d50a CutFour/Lever/Rank.lean
+SHA256 e01bfdf666b411b1b2a318eb5eb3c42e0c7d4b851b2d5d307de2c1f0bf5f8538 CutFour/Lever/Selection.lean
+SHA256 5c4a8bfed9912c7ef43f9382ffb53297666d7891eb8796b123dc2280352e7ea5 CutFour/Lever/Subtraction.lean
+SHA256 c1acbe6af4ea415276da72dc6e31cdb3b8dc79538346c8e9d21bb62b57b704cf CutFour/Lever.lean
+SHA256 9290730b528b72552fb7c158c77322a0098dcaa839720392e422e6ce83f79b99 CutFour/Leverage.lean
+SHA256 4f99c16166870088431fc96aa5c5d467380bbe6ec017fc6a16c77071bcb893a6 CutFour/Mates.lean
+SHA256 20de36307c3d7a8b1640fa0e22407f479ce3c868985749371bc87a059b5e158a CutFour/Minors.lean
+SHA256 542d6c75fe80110da9fbad5f0037199c211c10b99d35335cca580669190e95ac CutFour/Model.lean
+SHA256 0aff4e99868fea7876e87c4809891bc58a7c665c14a84167cd326fffb8c22714 CutFour/Noise/Bloch.lean
+SHA256 998f7ecc553959107e3af430d13924fff16b9eb0192e479947b19fb542f74d9d CutFour/Noise/Contrasts.lean
+SHA256 161687a6b381590723b04e4961c1f7fe86c4d5222e53a833f3fe32f40faf960a CutFour/Noise/Det.lean
+SHA256 0233e2f9f2897b2e6574dc7c2e7705d5f3a6f1aa7348ca21c97b4fdb3ac6de2e CutFour/Noise/Geometry.lean
+SHA256 e09c7f9da7e84785ef1a491cc14bcf2ff1ab4b87c4fda204fa2a97ab2ca224cd CutFour/Noise/Minors.lean
+SHA256 cd36a180ac9fc4cc8af3be73acf7e990dd313e477335ef1548658fbe07ade4b9 CutFour/Noise/Model.lean
+SHA256 966444aec1c8a0d1ca8dee739eb6cf15c34a028236a516db687dbf0cba698f7e CutFour/Noise/Scalar.lean
+SHA256 890bc87ac42db60e82a712358a4273f4d16d6317a563929695567276454f7a4a CutFour/Noise.lean
+SHA256 225f0afe1409ff490aad3ed77d4e67e1bf221e6a6173187ba802c7d9f794c8ff CutFour/Optimal.lean
+SHA256 1943429f07724e3407be4de0d4b3bfcf21ef1c6c201f92297ca016bf1cf177bb CutFour/Pauli/Atoms.lean
+SHA256 8a852582fa6a003212e6b0a7008ad45826f2f9c6eec90459ab34fa538af8eb97 CutFour/Pauli/Average.lean
+SHA256 f62ec236d90bfb29e855fa01d0c4372c126cc9011b01af4cfeaf9334d7e0c22c CutFour/Pauli/Gram.lean
+SHA256 469efef03895cbee2d8fb2baa27683a1e2511755ad88fe1eb7081d6c4c7954b1 CutFour/Pauli/Orientation.lean
+SHA256 77f3e836ada6f6e8da9cb515d5ad9dea32bd48fa549f0af169333ed842f2d61c CutFour/Pauli/Rotation.lean
+SHA256 b0fbad1189e325bf6837e2d2d254bcebd9d95364beedb494f56110318d50cee6 CutFour/Pauli.lean
+SHA256 b7536d95460e1ac3b753c0a89ae62210d298fdf2ebf101a5e4cde51704a00916 CutFour/Polygon.lean
+SHA256 200f8902852559980ec7d0c76589a4cf67e344a785a15a2daed5a12f4214eb65 CutFour/PolygonBase.lean
+SHA256 864c9dfabe5c4f1b94f1d693115fef1482e58e10e598d456d775ffda57ab24f8 CutFour/PolygonClassification.lean
+SHA256 ce852523feacac05c446b8fe4e94473523bb4e27df4127f672ab1e3849fcc64f CutFour/PolygonCoordinates.lean
+SHA256 82309f492643541b90b3d3b932609b2b30b151cb59cc624ea91635f9cab7d44b CutFour/PolygonCriterion.lean
+SHA256 ee31ec004d02c4a7d520cff6e78cb5a557a35465b5199f85a01eabd93424f044 CutFour/PolygonFibers.lean
+SHA256 b7effbffea7817928ba54419c133b77e34be9da9ad5276b9949374495ae64010 CutFour/PolygonLocal.lean
+SHA256 4a356b4e03be47d42eb698e2cc4e53440ac6e76a6513d6b615aeabc6480aba28 CutFour/PolygonProjection.lean
+SHA256 3ac1da414563ae07ed8053539b34aeffe8d47c9f1d04b497105f4cf4c13cc462 CutFour/PolygonRigidity.lean
+SHA256 8b536c5f7d8717ad1c74cac99f7505032d89ddbccb0aa8b82e5ad629d65cc943 CutFour/PolygonSectors.lean
+SHA256 20706060cf2fe1711ae238a2d6f2aa1c2dd6a985d4e85d9953b982f9b31abd82 CutFour/PolygonTopology.lean
+SHA256 83c664f2aec366c294d34600b01152f04379f0c3c585af6baae8713a398358e9 CutFour/PolygonTriangle.lean
+SHA256 fec8e18583dfe9ff87f2ba3ae3543b42c52ab436c09cccd1d3b5d080e6dbfdd2 CutFour/Polynomial.lean
+SHA256 c940fef72b2afc7eae2ad4334b9760e97da3588d4dfcdea89604a975009c2c06 CutFour/Propagation.lean
+SHA256 03a93dc31fe87ccc70e7aae3229593ab579599d64ade0b81affa8c2eb928f137 CutFour/Remainder.lean
+SHA256 3e18061f6a327d6fa0c4d3fad1e66f351c62ec5917521770c89bf60bb1f8b174 CutFour/Shape.lean
+SHA256 5fe5812ccb0ac4b9ba79ac724a896d2e11c208b1b3c335938f42d1e4960f116c CutFour/Short.lean
+SHA256 53076abe355efa5dd4b5e85a326575fbd534d27bf72c647d75d4b1402ab29de5 CutFour/ShortBlocks.lean
+SHA256 0adc3b55b5ebd35e70be8f35bb7bea96493bedc1bd053754a037035a5a871363 CutFour/ShortCompact.lean
+SHA256 fed390a8da18f5fc2b93581bc78d1c2a0a2a09a26ade9080d795dc092bf4103f CutFour/ShortContact.lean
+SHA256 3f68d313c7fb8775481d3fe09bb6a82a032fc724e9556cb70e9035e483a1b366 CutFour/ShortExtreme.lean
+SHA256 351f68bc8dee079a65068c357dae9db2b429022e994c323c174d44493bc39f61 CutFour/ShortGram.lean
+SHA256 cd546a0cecc5343d3b74c170903c80a027bc3a765cc838e7cec7a18a961ca1a1 CutFour/ShortIsometric.lean
+SHA256 c6081d024bc247469021f0588668665947357c9a2e3a172cc3f93c56ddd9090e CutFour/ShortModel.lean
+SHA256 15ffa07205f87264183869f79f44ff68c2d385dc69bfbc4d34de73022c177c57 CutFour/ShortMoments.lean
+SHA256 bb4513f95575f80203cc46265a758a8ef554d37d505d7fe2a93f971dc56c5804 CutFour/ShortOrdinary.lean
+SHA256 7d93b9362d19d1880991ab8a28cc47621b15894ec74cb23783d2242480c005a7 CutFour/ShortSets.lean
+SHA256 ec30fb008179b3247f9556e0e3029111ccf0951ab55abe2c9f01bfbc5e04d82e CutFour/ShortSpectral.lean
+SHA256 76e757b48a097febe4c2982f7fad602a03815ff121aef60c78e0088112d45785 CutFour/ShortSpectrum.lean
+SHA256 d8418f10d619718af18034dcbd000688d438c006b8abe7b17efe3d9ff641e080 CutFour/ShortTwo.lean
+SHA256 26e41836fa4ff4ee11e47b274e2b125d6ce7dcdb531305d05453c84a980ba802 CutFour/Sic/Boundary.lean
+SHA256 1df2a521e717778389c23b4a1a89f39450fceb25254dd929250d452397fed53e CutFour/Sic/Change.lean
+SHA256 48fba104113d455aacea3801121e3a0bf15d91c405951eb0e053ae09d66a36b1 CutFour/Sic/Classification.lean
+SHA256 83d9b839bc85656412be1592770d7816d784316393f6bc7403e112ba10580314 CutFour/Sic/Combine.lean
+SHA256 faa74c5b66268bc5c570d2b90f05c4abf192a76ee6057371dda576272a9c0aec CutFour/Sic/Derivative.lean
+SHA256 d0ee177c98d267c8ebd405f7c81190ced2e34b75c778cddb49bde94ce3f6d2b2 CutFour/Sic/Deviation.lean
+SHA256 13a9a94512f31743f6d4e8b80ebe727b908e8cf71bc992d8f5dc4534c712b5e4 CutFour/Sic/Direction.lean
+SHA256 42549bc78c1305bc1d1fb55a3f6eb6a6553e44bdd471d57ea2c464e3c1804c31 CutFour/Sic/Face.lean
+SHA256 d41b62ccaeda61d41d0996ffe48f0e4c3b65f2c464b462f640f7acda09eebad8 CutFour/Sic/Gauge.lean
+SHA256 d889aebe8b014ea720c3dca29dfbbf5d1ba99dbb44c1e1da9baf8b7778a7cfc3 CutFour/Sic/General.lean
+SHA256 c5f9c486c5c87382bbf751c5eb5071ab4b0b7c392e1558fa34bc40a8a1a59094 CutFour/Sic/Line.lean
+SHA256 8ef2a0929ffa2bf76e670c60ec335f73e1af0a754c1a99f12fabd2e5fe003ba1 CutFour/Sic/Model.lean
+SHA256 060d2424f3343b0fc572fc018146dc2885eb77a95afabb1d2d49282058f39e62 CutFour/Sic/Normals.lean
+SHA256 96c371d0a0e7078340a4f05755cab3551ae88b8d200d331e9063dbe18107ea8e CutFour/Sic/Origin.lean
+SHA256 901a004a6606191607cc294d8ac69787118e32a6fccca42c9e20ac266cc803df CutFour/Sic/Signs.lean
+SHA256 1b41459f676b6dc29131db903058459f0dfdcbd39f3dff283d83cd8e9198ff1f CutFour/Sic/Squares.lean
+SHA256 4d1f3c954f08ad824c14b0f95dcce526e863c79cc697d3b41d2ab6cbb61220c7 CutFour/Sic/Stationary.lean
+SHA256 0a0f50e6e7d8b3fc45f3c9dfa3bfbb56cca6751c9ef81cb2d0cca3f756037b4a CutFour/Sic/Support.lean
+SHA256 331a9cba402e21de46f4c20dc7f6c9991a3e23a7652e7346d40a1680524f6697 CutFour/Sic/TriangleDerivative.lean
+SHA256 d61fa037cc60d80d97097623e3be4fd25636c6be9e6d2a785d830512893f33b2 CutFour/Sic/Unique.lean
+SHA256 ee4fba89d2844b81d97ea4ac4a9d8fb5001d7c193209975edbc5dba206b5c0f8 CutFour/Sic/Vertices.lean
+SHA256 96f67f41016930fcee60641c96772dded3f05c75f124c34ec309c4a60bb3ce73 CutFour/Sic.lean
+SHA256 832029a60187c453d47da119415b964f5ae00f1a7c7c44d0eab12f9c4755a10f CutFour/Signs.lean
+SHA256 1a20a4852f3e3e5a13e608fceac4e9e2b3ec16e79e7abbf18f359b18fb570a33 CutFour/Singular.lean
+SHA256 951b5e5df02ed3967b43692293c1acfa8448714d3a4c94be137a4a62ee2b4c59 CutFour/Slater.lean
+SHA256 c9c151388c10b8133ae7e51cf5de1b0c92033271118b87c6b905c1956f07a94b CutFour/SlaterDual.lean
+SHA256 5c7e02dc8282bb317d0ed4dee25dc774d119d63baddb0b5580299a5ef0fc3f6c CutFour/SlaterExtension.lean
+SHA256 a12c819cf2012cbda0b9efdb69a11a9c2b8731126108628f12a06441455ce671 CutFour/Sos.lean
+SHA256 8aad5e4dd6f568916d4f0e05717ce18c8a858246b306cc59657f5931cc90b3ed CutFour/Strict.lean
+SHA256 1f474c832ce7cb8290f3cadbe25c5fe2e945fd91d0c29e5c9023bb45a81e4975 CutFour/Test.lean
+SHA256 4dd381161497a90ee3394fadeea94e214d359bf43f7eb5fdbe5c44246ed3e455 CutFour/Three.lean
+SHA256 1f60e5e981f849d316214092ef38c65be13c116a4ac3209026cbeeccd651f4ba CutFour/Transverse.lean
+SHA256 46601071f035626b3072f079a167875c436d849c0cad4bc8f35c6fbf5afdc071 CutFour/Universal.lean
+SHA256 96f01ca1a0f14f84cb4f99e21af5c047a20cdd90dd04c7e962a9b65718a3da37 CutFour/Visibility.lean
+SHA256 8883fd2f687e853aab39b25be2b16130e4eb2a4dfabe85106114c5a696a11763 CutFour/Witness.lean
+SHA256 21e7f3b93d05b3317c3c904ddd901ed293fe796c20866ae9d5ba9fde63ebfce9 CutFour/Zeros.lean
+SHA256 1a838dea1e0eb746b98e4fa8ef79fabba7e734c43bcdd304f88f08c04be46f4c CutFour.lean
+SHA256 8f6e1699bbe72a58fcb61ca43740664f1eb64bffb099234c6c651ec1a80d34d5 check.py
+SHA256 8b8cf8e470e0169d65611dda747c67d1093ff51240574bfd9f2d56edfad9a591 lake-manifest.json
+SHA256 74c2dbf7e5e49803cfdace7978d3c1a49d6edcee1fa6b0aced55e878cad4023c lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 9032 tracked entries SHA256 c271fbfc2c15efec72a164f58978dcc708ad541a4addd24dca55a4ad9f5b9be8
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb 35 tracked entries SHA256 ee2e0aa6812fb1ccc8a2e98659ade51cf70e823398a1b50b7d59697c8dddb766
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 15 tracked entries SHA256 ef6798353d9ca2302bc1204a60c55f3c9f25d39009305661af981d902ae5322c
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 56 tracked entries SHA256 29f73da6ef1a3536e0de522e7a13667fb5f70bf4709477ffde48b1040e262585
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 111 tracked entries SHA256 9f885320dd4e1ba2848bd57e6bd718cbc5a2209101860bbfa5fcdfa0f64fb1a5
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e 258 tracked entries SHA256 efb174c04d00a3bd4882bc7eb4d8d7b171202d0be3247441dccc74418b83b0a7
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 35 tracked entries SHA256 c3685fec05af7e6ef792c6025ece70792dd187722e03430788e994a616890627
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d 290 tracked entries SHA256 d2f85476a6cb03e7042e71fb07a8d15e01a6e480ec13e13cfccd21bf42b02247
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f 12 tracked entries SHA256 828b9dcd2853ad94d4fdd5d76118d5702503c276dcae73e1cabfc48e628f32d5
+Clean source scan 154 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (3235 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-4o1mrhr4/CheckAll.lean
+def CutShort.Paired : {n : ℕ} → Matrix (CutShort.I n) (CutShort.I n) ℂ → Prop :=
+fun {n} T =>
+  (∀ (i : CutShort.I n), T i i = 1) ∧
+    (∀ (i j : Fin n), T (false, i) (false, j) = T (true, i) (true, j)) ∧
+      ∀ (i j : Fin n), T (false, i) (true, i) = T (false, j) (true, j)
+def CutShort.phase : {n : ℕ} → ℂ → (Fin n → ℂ) → CutShort.I n → ℂ :=
+fun {n} s u p => if p.1 = true then s * u p.2 else u p.2
+def CutShort.atoms : (n : ℕ) → Set (Matrix (CutShort.I n) (CutShort.I n) ℂ) :=
+fun n =>
+  {M |
+    ∃ s u, ‖s‖ = 1 ∧ (∀ (i : Fin n), ‖u i‖ = 1) ∧ M = Matrix.vecMulVec (CutShort.phase s u) (star (CutShort.phase s u))}
+def CutShort.ordinaryAtoms : (n : ℕ) → Set (Matrix (Fin n) (Fin n) ℂ) :=
+fun n => {M | ∃ u, (∀ (i : Fin n), ‖u i‖ = 1) ∧ M = Matrix.vecMulVec u (star u)}
+def CutFour.pick : Fin 4 → CutFour.J :=
+![(false, 0), (false, 1), (false, 2), (true, 0)]
+def CutFour.project : CutFour.Big →ₗ[ℝ] CutFour.Out :=
+{ toFun := fun T => Matrix.submatrix T CutFour.pick CutFour.pick, map_add' := CutFour.project._proof_1,
+  map_smul' := CutFour.project._proof_2 }
+def CutFour.Sparse : CutFour.Big → Prop :=
+fun Z => ∀ (i j : CutFour.N), i ≠ j → j ≠ 0 → Z (false, i) (true, j) = 0
+def CutFour.Contact : CutFour.Big → Prop :=
+fun Z => ∃ s u, ‖s‖ = 1 ∧ (∀ (i : CutFour.N), ‖u i‖ = 1) ∧ Matrix.mulVec Z (CutShort.phase s u) = 0
+def CutFour.feasible : Set CutFour.Big :=
+{T | Matrix.PosSemidef T ∧ CutShort.Paired T}
+def CutFour.cut : Set CutFour.Out :=
+(convexHull ℝ) (CutShort.ordinaryAtoms 4)
+def CutFour.atom : {ι : Type} → (ι → ℂ) → Matrix ι ι ℂ :=
+fun {ι} v => Matrix.vecMulVec v (star v)
+def CutFour.B₁ : Fin 6 → CutFour.Freq :=
+![0, CutFour.e 0, CutFour.e 1, CutFour.e 2, CutFour.e 1 - CutFour.e 0, CutFour.e 2 - CutFour.e 0]
+def CutFour.front : Fin 4 → Fin 6 :=
+fun i => Fin.castLE CutFour.front._proof_1 i
+def CutFour.Moment : {ι : Type} → (ι → CutFour.Freq) → Matrix ι ι ℂ → Prop :=
+fun {ι} b T => (∀ (i : ι), T i i = 1) ∧ ∀ (i j k l : ι), b i - b j = b k - b l → T i j = T k l
+def CutFour.lifting : Set CutFour.Out :=
+{X | ∃ Y, Matrix.PosSemidef Y ∧ CutFour.Moment CutFour.B₁ Y ∧ X = Matrix.submatrix Y CutFour.front CutFour.front}
+def CutFour.HasSymbol : {ι : Type} → (ι → CutFour.Freq) → Matrix ι ι ℂ → Prop :=
+fun {ι} b T =>
+  ∃ y, y 0 = 1 ∧ (∀ (k : CutFour.Freq), y (-k) = (starRingEnd ℂ) (y k)) ∧ ∀ (i j : ι), T i j = y (b i - b j)
+def CutExample.H : Matrix (CutShort.I 3) (Fin 4) ℂ :=
+Matrix.of fun p =>
+  if p.1 = true then ![![0, 0, 2, 0], ![0, 0, 0, 2], ![-Complex.I, 1, 1, 1]] p.2
+  else ![![2, 0, 0, 0], ![0, 2, 0, 0], ![1, 1, -Complex.I, -1]] p.2
+def CutExample.A : Matrix (CutShort.I 3) (Fin 4) ℂ :=
+(1 / 2) • CutExample.H
+def CutExample.T : CutExample.Six :=
+CutExample.A * CutExample.A.conjTranspose
+def CutExample.pick : Fin 4 → CutShort.I 3 :=
+![(false, 0), (false, 1), (false, 2), (true, 0)]
+def CutExample.vertex : Bool × Bool → Fin 4 → ℂ :=
+fun r =>
+  have p := CutExample.sign r.1;
+  have q := CutExample.sign r.2;
+  ![1, p, (1 + p + q - p * q) / 2, Complex.I * q]
+def CutFlat.X : Matrix (Fin 4) (Fin 4) ℂ :=
+!![1, 4 / 5, 0, 0; 4 / 5, 1, 0, 3 / 5; 0, 0, 1, 0; 0, 3 / 5, 0, 1]
+def CutFlat.atom : Fin 4 → Fin 4 → ℂ :=
+fun k =>
+  have x := ![Complex.I, Complex.I, -Complex.I, -Complex.I] k;
+  have z := ![1, -1, 1, -1] k;
+  ![x, (3 + 4 * x) / 5, z, 1]
+def CutFlat.Represents : {K : Type} → [Fintype K] → (K → ℝ) → (K → Fin 4 → ℂ) → Prop :=
+fun {K} [Fintype K] w v =>
+  (∀ (k : K), 0 ≤ w k) ∧
+    ∑ k, w k = 1 ∧ (∀ (k : K) (i : Fin 4), ‖v k i‖ = 1) ∧ ∑ k, w k • Matrix.vecMulVec (v k) (star (v k)) = CutFlat.X
+def CutFlat.first : {m : ℕ} → 2 ≤ m → Fin 4 → CutFlat.Q m :=
+fun {m} hm i => ⟨![CutFlat.axis 0, CutFlat.axis 1, CutFlat.axis 2, 0] i, ⋯⟩
+def CutFlat.Difference : {m : ℕ} → Matrix (CutFlat.Q m) (CutFlat.Q m) ℂ → Prop :=
+fun {m} M => ∀ (p q r s : CutFlat.Q m), (∀ (i : Fin 3), ↑(↑p i) - ↑(↑q i) = ↑(↑r i) - ↑(↑s i)) → M p q = M r s
+def CutFlat.HomDifference : {m : ℕ} → Matrix (CutFlat.H m) (CutFlat.H m) ℂ → Prop :=
+fun {m} M => ∀ (p q r s : CutFlat.H m), (∀ (i : Fin 4), ↑(↑p i) - ↑(↑q i) = ↑(↑r i) - ↑(↑s i)) → M p q = M r s
+def CutFlat.homFirst : {m : ℕ} → 2 ≤ m → Fin 4 → CutFlat.H m :=
+fun {m} hm => CutFlat.homogenize ∘ CutFlat.first hm
+structure CutDisks.Completes (C : CutFour.Out) (D : CutDisks.Five) : Prop
+number of parameters: 2
+fields:
+  CutDisks.Completes.psd : Matrix.PosSemidef D
+  CutDisks.Completes.diag : ∀ (i : Fin 5), D i i = 1
+  CutDisks.Completes.e02 : D 0 2 = C 1 2
+  CutDisks.Completes.e03 : D 0 3 = C 0 3
+  CutDisks.Completes.e04 : D 0 4 = C 1 3
+  CutDisks.Completes.e12 : D 1 2 = C 3 0
+  CutDisks.Completes.e13 : D 1 3 = C 2 1
+  CutDisks.Completes.e14 : D 1 4 = C 2 0
+  CutDisks.Completes.e24 : D 2 4 = C 2 3
+  CutDisks.Completes.e34 : D 3 4 = C 1 0
+constructor:
+  CutDisks.Completes.mk {C : CutFour.Out} {D : CutDisks.Five} (psd : Matrix.PosSemidef D)
+    (diag : ∀ (i : Fin 5), D i i = 1) (e02 : D 0 2 = C 1 2) (e03 : D 0 3 = C 0 3) (e04 : D 0 4 = C 1 3)
+    (e12 : D 1 2 = C 3 0) (e13 : D 1 3 = C 2 1) (e14 : D 1 4 = C 2 0) (e24 : D 2 4 = C 2 3) (e34 : D 3 4 = C 1 0) :
+    CutDisks.Completes C D
+def CutDisks.raw : CutFour.Out → ℂ → ℂ → CutDisks.Five :=
+fun C x y =>
+  !![1, x, C 1 2, C 0 3, C 1 3;
+    (starRingEnd ℂ) x, 1, (starRingEnd ℂ) (C 0 3), (starRingEnd ℂ) (C 1 2), (starRingEnd ℂ) (C 0 2);
+    (starRingEnd ℂ) (C 1 2), C 0 3, 1, y, C 2 3;
+    (starRingEnd ℂ) (C 0 3), C 1 2, (starRingEnd ℂ) y, 1, (starRingEnd ℂ) (C 0 1);
+    (starRingEnd ℂ) (C 1 3), C 0 2, (starRingEnd ℂ) (C 2 3), C 0 1, 1]
+def CutDisks.cycle : CutFour.Out → ℂ → ℂ → CutFour.Out :=
+fun C z w =>
+  !![↑(CutDisks.A C), z, CutDisks.g C, CutDisks.k C;
+    (starRingEnd ℂ) z, ↑(CutDisks.E C), (starRingEnd ℂ) (CutDisks.h C), (starRingEnd ℂ) (CutDisks.l C);
+    (starRingEnd ℂ) (CutDisks.g C), CutDisks.h C, ↑(CutDisks.B C), w;
+    (starRingEnd ℂ) (CutDisks.k C), CutDisks.l C, (starRingEnd ℂ) w, ↑(CutDisks.D₀ C)]
+def CutNoise.minor : Matrix (Fin 4) (Fin 4) ℂ → Fin 4 → ℝ :=
+fun C i => (C.submatrix i.succAbove i.succAbove).det.re
+def CutPauli.o : Matrix (Fin 4) (Fin 4) ℂ → ℝ :=
+fun G => (G 0 1 * G 1 2 * G 2 0 - G 3 1 * G 1 2 * G 2 3 - G 0 3 * G 3 2 * G 2 0 - G 0 1 * G 1 3 * G 3 0).im
+def CutTorus.Brahmagupta : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a b c d ω =>
+  4 * ω ^ 2 ≤
+    2 * (a * b + a * c + a * d + b * c + b * d + c * d) - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) + 8 * √(a * b * c * d)
+def CutTorus.areaTest : CutFour.Out → Prop :=
+fun C =>
+  CutTorus.Brahmagupta (CutNoise.minor C 0) (CutNoise.minor C 1) (CutNoise.minor C 2) (CutNoise.minor C 3)
+    (CutPauli.o C)
+def CutTorus.Test : CutFour.Out → Prop :=
+fun C =>
+  CutTorus.check (CutNoise.minor C 0) (CutNoise.minor C 1) (CutNoise.minor C 2) (CutNoise.minor C 3) (CutPauli.o C)
+def CutLever.solver.{u_1} : {ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℂ → Matrix ι ι ℂ :=
+fun {ι} [Fintype ι] [DecidableEq ι] C => Classical.choose ⋯
+def CutLever.cost.{u_1} : {ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℂ → (ι → ℂ) → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] C x => (star x ⬝ᵥ (CutLever.solver C).mulVec x).re
+def CutTorus.weight : CutFour.Out → CutTorus.Vec → ℝ :=
+fun C x => (CutLever.cost C x)⁻¹
+def CutTorus.UnitPhase : {α : Type} → (α → ℂ) → Prop :=
+fun {α} x => ∀ (i : α), ‖x i‖ = 1
+def CutTorus.edge : CutTorus.Vec → CutTorus.Edge :=
+fun x => ![x 0 * x 1, x 2 * x 3, x 0 * x 2, x 1 * x 3, x 0 * x 3]
+def CutTorus.mates : CutFour.Out → Set (CutTorus.Vec × CutTorus.Vec) :=
+fun C => {p | CutTorus.UnitPhase p.1 ∧ CutTorus.UnitPhase p.2 ∧ star (C⁻¹.mulVec p.1) ⬝ᵥ p.2 = 0}
+def CutTorus.value : CutFour.Out → CutTorus.Vec × CutTorus.Vec → ℝ :=
+fun C p => CutPauli.o (CutTorus.remMat C p.1 - CutTorus.weight C p.2 • CutFour.atom p.2)
+def CutTorus.FourTerms : CutFour.Out → Prop :=
+fun C =>
+  ∃ w u,
+    (∀ (k : Fin 4), 0 ≤ w k) ∧
+      ∑ k, w k = 1 ∧ (∀ (k : Fin 4), CutTorus.UnitPhase (u k)) ∧ C = ∑ k, w k • CutFour.atom (u k)
+def CutTorus.ThreeTerms : CutFour.Out → Prop :=
+fun C =>
+  ∃ w u,
+    (∀ (k : Fin 3), 0 < w k) ∧
+      ∑ k, w k = 1 ∧ (∀ (k : Fin 3), CutTorus.UnitPhase (u k)) ∧ C = ∑ k, w k • CutFour.atom (u k)
+def CutTorus.Supported : CutFour.Out → CutTorus.Vec → Prop :=
+fun R y => CutTorus.UnitPhase y ∧ ∃ v, Matrix.mulVec R v = y
+def CutTorus.signed : CutFour.Out → CutTorus.Vec → ℝ :=
+fun R y => CutPauli.o (CutTorus.remMat R y)
+def CutTorus.Straddles : CutFour.Out → Prop :=
+fun R => ∃ y z, CutTorus.Supported R y ∧ CutTorus.Supported R z ∧ CutTorus.signed R y ≤ 0 ∧ 0 ≤ CutTorus.signed R z
+def CutNoise.lam : ℝ :=
+2 / √3
+def CutNoise.shift : Matrix (Fin 4) (Fin 4) ℂ → Matrix (Fin 4) (Fin 4) ℂ :=
+fun C => C + (CutNoise.lam - 1) • 1
+def CutTorus.equi : CutFour.Out → Prop :=
+fun C => ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3
+def CutTorus.vis : ℝ :=
+√3 / 2
+def CutTorus.mix : ℝ → CutFour.Out → CutFour.Out :=
+fun t C => 1 + t • (C - 1)
+def CutTorus.includes : ℝ → Prop :=
+fun t =>
+  ∀ (C : Matrix (Fin 4) (Fin 4) ℂ),
+    C.PosSemidef → (∀ (i : Fin 4), C i i = 1) → 1 + t • (C - 1) ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+def CutSic.H : Matrix (Fin 4) (Fin 4) ℂ :=
+!![0, -Complex.I, Complex.I, 1; Complex.I, 0, -Complex.I, 1; -Complex.I, Complex.I, 0, 1; 1, 1, 1, 0]
+def CutSic.M : ℝ → Matrix (Fin 4) (Fin 4) ℂ :=
+fun r => 1 + r • CutSic.H
+def CutSic.rad : ℝ :=
+1 / √3
+def CutSic.F : Matrix (Fin 4) (Fin 4) ℂ → ℝ :=
+fun A =>
+  have a := CutNoise.minor A 0;
+  have b := CutNoise.minor A 1;
+  have c := CutNoise.minor A 2;
+  have d := CutNoise.minor A 3;
+  (4 * CutPauli.o A ^ 2 - 2 * (a * b + a * c + a * d + b * c + b * d + c * d) + (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2)) ^ 2 -
+    64 * (a * b * c * d)
+def CutSic.path : Matrix (Fin 4) (Fin 4) ℂ → Matrix (Fin 4) (Fin 4) ℂ → ℝ → Matrix (Fin 4) (Fin 4) ℂ :=
+fun C Y t => 1 + (√3 / 2) • ((1 - t) • C + t • Y - 1)
+def CutSic.score : Matrix (Fin 4) (Fin 4) ℂ → ℝ :=
+fun X => (CutSic.H * X).trace.re
+def CutSic.vertex : Fin 4 → Fin 4 → ℂ :=
+fun i =>
+  ![CutSic.lift 1 1 1, CutSic.lift 1 Complex.I Complex.I, CutSic.lift (-Complex.I) 1 (-Complex.I),
+      CutSic.lift (-Complex.I) Complex.I (-1)]
+    i
+def CutTorus.Domination : ℝ → Prop :=
+fun r =>
+  0 ≤ r ∧
+    ∀ (W : Matrix (Fin 4) (Fin 4) ℂ),
+      W.IsHermitian →
+        (∀ (i : Fin 4), W i i = 0) →
+          ∀ (C : Matrix (Fin 4) (Fin 4) ℂ),
+            C.PosSemidef →
+              (∀ (i : Fin 4), C i i = 1) →
+                ∃ x, (∀ (i : Fin 4), ‖x i‖ = 1) ∧ (W * C).trace.re ≤ r * (W * Matrix.vecMulVec x (star x)).trace.re
+def CutTorus.SharpPair : CutFour.Out → CutFour.Out → Prop :=
+fun G C =>
+  ∀ (x : Fin 4 → ℂ), (∀ (i : Fin 4), ‖x i‖ = 1) → (G * Matrix.vecMulVec x (star x)).trace.re ≤ √3 / 2 * (G * C).trace.re
+def CutTorus.TetrahedralPair : CutFour.Out → CutFour.Out → Prop :=
+fun G C =>
+  ∃ π z t,
+    (∀ (i : Fin 4), ‖z i‖ = 1) ∧
+      0 < t ∧
+        (∀ (i j : Fin 4), C i j = z i * CutSic.M CutSic.rad (π i) (π j) * (starRingEnd ℂ) (z j)) ∧
+          ∀ (i j : Fin 4), G i j = t • (z i * CutSic.H (π i) (π j) * (starRingEnd ℂ) (z j))
+def CutTorus.link : CutFour.Out → ℂ :=
+fun C =>
+  C 1 2 * C 2 3 * (starRingEnd ℂ) (C 1 3) - (starRingEnd ℂ) (C 0 1) * C 0 3 * (starRingEnd ℂ) (C 1 3) +
+          (starRingEnd ℂ) (C 0 2) * (starRingEnd ℂ) (C 2 3) * C 0 3 -
+        C 1 2 * C 0 1 * (starRingEnd ℂ) (C 0 2) -
+      C 2 3 * (starRingEnd ℂ) (C 2 3) +
+    C 0 1 * (starRingEnd ℂ) (C 0 1)
+def CutTorus.BoxIncludes : ℝ → Prop :=
+fun r =>
+  ∀ (C : Matrix (Fin 4) (Fin 4) ℂ),
+    C.PosSemidef →
+      (∀ (i : Fin 4), C i i = 1) →
+        (∀ (i j : Fin 4), i < j → ‖C i j‖ ≤ r) → C ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+CutShort.ordinary {n : ℕ} (h₁ : 1 ≤ n) (h₃ : n ≤ 3) (M : Matrix (Fin n) (Fin n) ℂ) (hp : M.PosSemidef)
+  (hd : ∀ (i : Fin n), M i i = 1) :
+  M ∈ (convexHull ℝ) {N | ∃ u, (∀ (i : Fin n), ‖u i‖ = 1) ∧ N = Matrix.vecMulVec u (star u)}
+'CutShort.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutShort.short {n : ℕ} (h₁ : 1 ≤ n) (h₃ : n ≤ 3) (T : Matrix (CutShort.I n) (CutShort.I n) ℂ) (hp : T.PosSemidef)
+  (ht : CutShort.Paired T) (hr : T.rank ≤ 3) :
+  T ∈
+    (convexHull ℝ)
+      {M |
+        ∃ s u,
+          ‖s‖ = 1 ∧ (∀ (i : Fin n), ‖u i‖ = 1) ∧ M = Matrix.vecMulVec (CutShort.phase s u) (star (CutShort.phase s u))}
+'CutShort.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutShort.two (T : Matrix (CutShort.I 2) (CutShort.I 2) ℂ) (hp : T.PosSemidef) (ht : CutShort.Paired T) :
+  T ∈
+    (convexHull ℝ)
+      {M |
+        ∃ s u,
+          ‖s‖ = 1 ∧ (∀ (i : Fin 2), ‖u i‖ = 1) ∧ M = Matrix.vecMulVec (CutShort.phase s u) (star (CutShort.phase s u))}
+'CutShort.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutShort.paired_contact {n : ℕ} (h₁ : 1 ≤ n) (h₃ : n ≤ 3) (T : Matrix (CutShort.I n) (CutShort.I n) ℂ)
+  (hp : T.PosSemidef) (ht : CutShort.Paired T) (hr : T.rank ≤ 3) :
+  ∃ s u, ‖s‖ = 1 ∧ (∀ (i : Fin n), ‖u i‖ = 1) ∧ CutShort.phase s u ∈ T.mulVecLin.range
+'CutShort.paired_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutContact.supported_connected (G : Matrix (CutShort.I 2) (CutShort.I 2) ℂ) (hh : G.IsHermitian)
+  (ht : CutShort.Paired G) (hr : 3 ≤ G.rank) : IsConnected (CutContact.supported G)
+'CutContact.supported_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutContact.contact (D : Matrix (Option (CutShort.I 2)) (Option (CutShort.I 2)) ℂ) (hp : D.PosSemidef)
+  (hd : ∀ (i : Option (CutShort.I 2)), D i i = 1) (ht : CutShort.Paired (D.submatrix some some)) (hr : 3 ≤ D.rank)
+  (hc : D.submatrix some some ∈ (convexHull ℝ) (CutShort.atoms 2)) :
+  ∃ s η u, ‖s‖ = 1 ∧ ‖η‖ = 1 ∧ (∀ (i : Fin 2), ‖u i‖ = 1) ∧ (fun p => p.elim η (CutShort.phase s u)) ∈ D.mulVecLin.range
+'CutContact.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutContact.Sharp.rank_two_fails :
+  ∃ M,
+    M.PosSemidef ∧
+      (∀ (i : Option (CutShort.I 2)), M i i = 1) ∧
+        CutShort.Paired (M.submatrix some some) ∧
+          M.rank = 2 ∧
+            (M.submatrix some some).rank = 2 ∧
+              M.submatrix some some ∈ (convexHull ℝ) (CutShort.atoms 2) ∧
+                ¬∃ s η u,
+                    ‖s‖ = 1 ∧
+                      ‖η‖ = 1 ∧
+                        (∀ (i : Fin 2), ‖u i‖ = 1) ∧ (fun p => p.elim η (CutShort.phase s u)) ∈ M.mulVecLin.range
+'CutContact.Sharp.rank_two_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSlater.positive_extension {ι : Type} [Fintype ι] [DecidableEq ι] (S : Submodule ℝ (Matrix ι ι ℂ)) (oneS : 1 ∈ S)
+  (hS : ∀ X ∈ S, X.IsHermitian) (f : Matrix ι ι ℂ →ₗ[ℝ] ℝ) (hp : ∀ X ∈ S, X.PosSemidef → 0 ≤ f X) :
+  ∃ Z, Z.PosSemidef ∧ ∀ X ∈ S, f X = (Z * X).trace.re
+'CutSlater.positive_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSlater.zero_mul {ι : Type} [Fintype ι] [DecidableEq ι] {X Z : Matrix ι ι ℂ} (hX : X.PosSemidef) (hZ : Z.PosSemidef)
+  (h : (Z * X).trace.re = 0) : X * Z = 0
+'CutSlater.zero_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.omitted {T Z : CutFour.Big} (ht : CutShort.Paired T) (hi : Function.Injective (CutFour.base T).mulVec)
+  (hr : 4 ≤ Matrix.rank T) (hz : Matrix.IsHermitian Z) (hs : CutFour.Sparse Z) (hc : T * Z = 0) :
+  ∃ p, Matrix.col Z p = 0
+'CutFour.omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.optimal_contact {T Z : CutFour.Big} (hp : Matrix.PosSemidef T) (ht : CutShort.Paired T)
+  (hz : Matrix.IsHermitian Z) (hs : CutFour.Sparse Z) (hc : T * Z = 0) : CutFour.Contact Z
+'CutFour.optimal_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.dual (f : CutFour.Out →ₗ[ℝ] ℝ) {T : CutFour.Big} (hp : Matrix.PosSemidef T) (ht : CutShort.Paired T)
+  (h : CutFour.Least f T) :
+  ∃ Z,
+    Matrix.PosSemidef Z ∧
+      CutFour.Sparse Z ∧
+        T * Z = 0 ∧
+          ∀ X ∈ CutFour.shape, f (CutFour.project X) - f (CutFour.project T) * CutFour.mass X = (Z * X).trace.re
+'CutFour.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.optimal_atom (f : CutFour.Out →ₗ[ℝ] ℝ) {T : CutFour.Big} (hp : Matrix.PosSemidef T) (ht : CutShort.Paired T)
+  (h : CutFour.Least f T) : ∃ X ∈ CutShort.ordinaryAtoms 4, f X = f (CutFour.project T)
+'CutFour.optimal_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.paired_exact : ⇑CutFour.project '' CutFour.feasible = CutFour.cut
+'CutFour.paired_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.moment_of_paired (T : CutFour.Big) (hp : Matrix.IsHermitian T) (ht : CutShort.Paired T) :
+  CutFour.Moment CutFour.exponent T
+'CutFour.moment_of_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.paired_of_moment (T : CutFour.Big) (hm : CutFour.Moment CutFour.exponent T) : CutShort.Paired T
+'CutFour.paired_of_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.conjecture_one : CutFour.lifting = CutFour.cut
+'CutFour.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.moment_iff_symbol {ι : Type} [Nonempty ι] {b : ι → CutFour.Freq} {T : Matrix ι ι ℂ} (h : T.IsHermitian) :
+  CutFour.Moment b T ↔ CutFour.HasSymbol b T
+'CutFour.moment_iff_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.lift_iff (X : CutFour.Out) :
+  (∃ y,
+      y 0 = 1 ∧
+        (∀ (k : CutFour.Freq), y (-k) = (starRingEnd ℂ) (y k)) ∧
+          (Matrix.of fun i j => y (CutFour.B₁ i - CutFour.B₁ j)).PosSemidef ∧
+            ∀ (i j : Fin 4), X i j = y (CutFour.B₁ (CutFour.front i) - CutFour.B₁ (CutFour.front j))) ↔
+    X ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+'CutFour.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.minimum_sos (f : CutFour.Out →ₗ[ℝ] ℝ) :
+  ∃ A ∈ CutShort.ordinaryAtoms 4,
+    ∃ W,
+      CutFour.Sparse (Matrix.conjTranspose W * W) ∧
+        ∀ (s : ℂ) (u : CutFour.N → ℂ),
+          ‖s‖ = 1 →
+            (∀ (i : CutFour.N), ‖u i‖ = 1) →
+              f (CutFour.atom (CutShort.phase s u ∘ CutFour.pick)) - f A =
+                ∑ i, ‖Matrix.mulVec W (CutShort.phase s u) i‖ ^ 2
+'CutFour.minimum_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFour.nonnegative_iff_sos (f : CutFour.Out →ₗ[ℝ] ℝ) :
+  (∀ (x : Fin 4 → ℂ), (∀ (i : Fin 4), ‖x i‖ = 1) → 0 ≤ f (CutFour.atom x)) ↔
+    ∃ a,
+      0 ≤ a ∧
+        ∃ W,
+          CutFour.Sparse (Matrix.conjTranspose W * W) ∧
+            ∀ (s : ℂ) (u : CutFour.N → ℂ),
+              ‖s‖ = 1 →
+                (∀ (i : CutFour.N), ‖u i‖ = 1) →
+                  f (CutFour.atom (CutShort.phase s u ∘ CutFour.pick)) =
+                    a + ∑ i, ‖Matrix.mulVec W (CutShort.phase s u) i‖ ^ 2
+'CutFour.nonnegative_iff_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutExample.rank_four_extreme :
+  CutExample.T ∈ Set.extremePoints ℝ {M | M.PosSemidef ∧ CutShort.Paired M} ∧
+    Matrix.rank CutExample.T = 4 ∧
+      (Matrix.submatrix CutExample.T CutExample.pick CutExample.pick).rank = 4 ∧
+        (∀ (r : Bool × Bool) (i : Fin 4), ‖CutExample.vertex r i‖ = 1) ∧
+          Matrix.submatrix CutExample.T CutExample.pick CutExample.pick =
+            ∑ r, (1 / 4) • Matrix.vecMulVec (CutExample.vertex r) (star (CutExample.vertex r))
+'CutExample.rank_four_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutExample.rank_three_bound_false :
+  ¬∀ M ∈ Set.extremePoints ℝ {X | Matrix.PosSemidef X ∧ CutShort.Paired X}, Matrix.rank M ≤ 3
+'CutExample.rank_three_bound_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutExample.no_phase_in_range (s : ℂ) (u : Fin 3 → ℂ) (hs : ‖s‖ = 1) (hu : ∀ (i : Fin 3), ‖u i‖ = 1) :
+  CutShort.phase s u ∉ (Matrix.mulVecLin CutExample.T).range
+'CutExample.no_phase_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutExample.different_lifts :
+  CutExample.T ∉ (convexHull ℝ) (CutShort.atoms 3) ∧
+    CutExample.alternative ∈ (convexHull ℝ) (CutShort.atoms 3) ∧
+      CutExample.alternative ≠ CutExample.T ∧
+        Matrix.submatrix CutExample.alternative CutExample.pick CutExample.pick =
+            Matrix.submatrix CutExample.T CutExample.pick CutExample.pick ∧
+          Matrix.submatrix CutExample.T CutExample.pick CutExample.pick ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+'CutExample.different_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.counterexample :
+  CutFlat.X.PosSemidef ∧
+    (∀ (i : Fin 4), CutFlat.X i i = 1) ∧
+      CutFlat.X.rank = 3 ∧
+        CutFlat.X ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) ∧
+          (∃! T, T.PosSemidef ∧ CutShort.Paired T ∧ T.submatrix CutFlat.pick CutFlat.pick = CutFlat.X) ∧
+            ∀ (T : Matrix (CutShort.I 3) (CutShort.I 3) ℂ),
+              T.PosSemidef → CutShort.Paired T → T.submatrix CutFlat.pick CutFlat.pick = CutFlat.X → T.rank = 4
+'CutFlat.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.no_rank_preserving :
+  ¬∃ T, T.PosSemidef ∧ CutShort.Paired T ∧ T.submatrix CutFlat.pick CutFlat.pick = CutFlat.X ∧ T.rank = CutFlat.X.rank
+'CutFlat.no_rank_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.least_length : IsLeast {n | ∃ w v, CutFlat.Represents w v} 4
+'CutFlat.least_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.extension_not_flat {m : ℕ} {M : Matrix (CutFlat.Q m) (CutFlat.Q m) ℂ} (hm : 2 ≤ m) (hp : M.PosSemidef)
+  (hd : CutFlat.Difference M) (hx : M.submatrix (CutFlat.first hm) (CutFlat.first hm) = CutFlat.X) :
+  CutFlat.X.rank < M.rank
+'CutFlat.extension_not_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.least_extension_rank {m : ℕ} (hm : 2 ≤ m) :
+  IsLeast
+    {r |
+      ∃ M,
+        M.PosSemidef ∧
+          CutFlat.Difference M ∧ M.submatrix (CutFlat.first hm) (CutFlat.first hm) = CutFlat.X ∧ M.rank = r}
+    4
+'CutFlat.least_extension_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlat.least_homogeneous_rank {m : ℕ} (hm : 2 ≤ m) :
+  IsLeast
+    {r |
+      ∃ M,
+        M.PosSemidef ∧
+          CutFlat.HomDifference M ∧ M.submatrix (CutFlat.homFirst hm) (CutFlat.homFirst hm) = CutFlat.X ∧ M.rank = r}
+    4
+'CutFlat.least_homogeneous_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.cut_iff (C : CutFour.Out) :
+  C ∈ CutFour.cut ↔ Matrix.PosSemidef C ∧ (∀ (i : Fin 4), C i i = 1) ∧ ∃ D, CutDisks.Completes C D
+'CutDisks.cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.disks_iff {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hc : ∀ (i : Fin 4), C i i = 1)
+  (hb : 0 < CutDisks.B C * CutDisks.D₀ C) :
+  (∃ D, CutDisks.Completes C D) ↔
+    ‖CutDisks.g C * CutDisks.h C / ↑(CutDisks.B C) - CutDisks.k C * CutDisks.l C / ↑(CutDisks.D₀ C)‖ ≤
+      √(CutDisks.d₁ C * CutDisks.d₂ C) / CutDisks.B C + √(CutDisks.d₃ C * CutDisks.d₄ C) / CutDisks.D₀ C
+'CutDisks.disks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.disks_pd_iff {C : CutFour.Out} (hp : Matrix.PosDef C) (hc : ∀ (i : Fin 4), C i i = 1) :
+  (∃ D, CutDisks.Completes C D ∧ Matrix.PosDef D) ↔
+    ‖CutDisks.g C * CutDisks.h C / ↑(CutDisks.B C) - CutDisks.k C * CutDisks.l C / ↑(CutDisks.D₀ C)‖ <
+      √(CutDisks.d₁ C * CutDisks.d₂ C) / CutDisks.B C + √(CutDisks.d₃ C * CutDisks.d₄ C) / CutDisks.D₀ C
+'CutDisks.disks_pd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.degenerate {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hc : ∀ (i : Fin 4), C i i = 1)
+  (hd : CutDisks.B C = 0 ∨ CutDisks.D₀ C = 0) : ∃ D, CutDisks.Completes C D
+'CutDisks.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.boundary_rank {C : CutFour.Out} (hp : Matrix.PosDef C) (hc : ∀ (i : Fin 4), C i i = 1)
+  (hn : ¬∃ D, CutDisks.Completes C D ∧ Matrix.PosDef D) {D : CutDisks.Five} (h : CutDisks.Completes C D) :
+  Matrix.rank D = 3
+'CutDisks.boundary_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.boundary_unique {C : CutFour.Out} {D F : CutDisks.Five} (hp : Matrix.PosDef C) (hc : ∀ (i : Fin 4), C i i = 1)
+  (hn : ¬∃ D, CutDisks.Completes C D ∧ Matrix.PosDef D) (hd : CutDisks.Completes C D) (hf : CutDisks.Completes C F) :
+  D = F
+'CutDisks.boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDisks.tangent_unique {C : CutFour.Out} (hp : Matrix.PosDef C) (hc : ∀ (i : Fin 4), C i i = 1)
+  (he :
+    ‖CutDisks.g C * CutDisks.h C / ↑(CutDisks.B C) - CutDisks.k C * CutDisks.l C / ↑(CutDisks.D₀ C)‖ =
+      √(CutDisks.d₁ C * CutDisks.d₂ C) / CutDisks.B C + √(CutDisks.d₃ C * CutDisks.d₄ C) / CutDisks.D₀ C) :
+  (∃! D, CutDisks.Completes C D) ∧ ∀ (D : CutDisks.Five), CutDisks.Completes C D → Matrix.rank D = 3
+'CutDisks.tangent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.link_modulus {C : CutFour.Out} (hh : Matrix.IsHermitian C) :
+  ‖CutTorus.link C‖ ^ 2 = ((CutDisks.d₁ C + CutDisks.d₂ C - CutDisks.d₃ C - CutDisks.d₄ C) / 2) ^ 2 + CutPauli.o C ^ 2
+'CutTorus.link_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.scalar_iff {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1) :
+  C ∈ CutFour.cut ↔ CutTorus.Test C
+'CutTorus.scalar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.membership (C : CutFour.Out) :
+  C ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) ↔ Matrix.PosSemidef C ∧ (∀ (i : Fin 4), C i i = 1) ∧ CutTorus.areaTest C
+'CutTorus.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutPauli.orientation_average.{u_1} {ι : Type u_1} [Fintype ι] {G : Matrix (Fin 4) (Fin 4) ℂ} (w t : ι → ℝ)
+  (y : ι → Fin 4 → ℂ) (ht : ∀ (i : ι), t i ≠ 0) (hy : ∀ (i : ι) (j : Fin 4), ‖y i j‖ = 1) (hs : ∑ i, w i / t i = 3)
+  (hg : G = ∑ i, w i • Matrix.vecMulVec (y i) (star (y i))) :
+  ∑ i, w i / t i * CutPauli.o (G - t i • Matrix.vecMulVec (y i) (star (y i))) = 0
+'CutPauli.orientation_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutPauli.positive_two_phase {G : Matrix (Fin 4) (Fin 4) ℂ} {d : ℝ} (hp : G.PosSemidef) (hr : G.rank = 2)
+  (hdiag : ∀ (i : Fin 4), G i i = ↑d) (ho : CutPauli.o G = 0) :
+  ∃ a b x y,
+    0 < a ∧
+      0 < b ∧
+        a + b = d ∧
+          (∀ (i : Fin 4), ‖x i‖ = 1) ∧
+            (∀ (i : Fin 4), ‖y i‖ = 1) ∧ G = a • Matrix.vecMulVec x (star x) + b • Matrix.vecMulVec y (star y)
+'CutPauli.positive_two_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutPauli.orientation_zero_of_two_phase {G : Matrix (Fin 4) (Fin 4) ℂ} {x y : Fin 4 → ℂ} {a b : ℝ} (ha : 0 ≤ a)
+  (hb : 0 ≤ b) (hx : ∀ (i : Fin 4), ‖x i‖ = 1) (hy : ∀ (i : Fin 4), ‖y i‖ = 1)
+  (he : G = a • Matrix.vecMulVec x (star x) + b • Matrix.vecMulVec y (star y)) : CutPauli.o G = 0
+'CutPauli.orientation_zero_of_two_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutLever.sub_psd_iff.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (C : Matrix ι ι ℂ) (x : ι → ℂ) (hC : C.PosSemidef)
+  (hx : x ≠ 0) (hm : ∃ y, C.mulVec y = x) (t : ℝ) :
+  (C - t • Matrix.vecMulVec x (star x)).PosSemidef ↔ t ≤ (CutLever.cost C x)⁻¹
+'CutLever.sub_psd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutLever.sub_rank_add_one.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (C : Matrix ι ι ℂ) (x : ι → ℂ)
+  (hC : C.PosSemidef) (hx : x ≠ 0) (hm : ∃ y, C.mulVec y = x) :
+  C.rank = (C - (CutLever.cost C x)⁻¹ • Matrix.vecMulVec x (star x)).rank + 1
+'CutLever.sub_rank_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutLever.cost_sum.{u_1, u_2} {ι : Type u_1} {K : Type u_2} [Fintype ι] [Fintype K] [DecidableEq ι] (C : Matrix ι ι ℂ)
+  (w : K → ℝ) (v : K → ι → ℂ) (_hw : ∀ (k : K), 0 < w k) (hsum : C = ∑ k, w k • Matrix.vecMulVec (v k) (star (v k))) :
+  ∑ k, w k * CutLever.cost C (v k) = ↑C.rank
+'CutLever.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutLever.sub_pair.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (C : Matrix ι ι ℂ) (x y : ι → ℂ) (hC : C.PosDef)
+  (hx : x ≠ 0) (hy : y ≠ 0) (ho : star (C⁻¹.mulVec x) ⬝ᵥ y = 0) :
+  have R :=
+    C - (CutLever.cost C x)⁻¹ • Matrix.vecMulVec x (star x) - (CutLever.cost C y)⁻¹ • Matrix.vecMulVec y (star y);
+  R.PosSemidef ∧ R.rank = C.rank - 2
+'CutLever.sub_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutPolygon.disconnected_iff (p : CutPolygon.Vec) :
+  ¬IsPreconnected (CutPolygon.fiber p) ↔
+    ‖p ((CutPolygon.order p) 0)‖ + ‖p ((CutPolygon.order p) 3)‖ <
+      ‖p ((CutPolygon.order p) 1)‖ + ‖p ((CutPolygon.order p) 2)‖
+'CutPolygon.disconnected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutDominance.no_fixed_shortest (C K : CutDominance.Mat) (hC : Matrix.PosDef C) (hd : ∀ (i : CutDominance.Ix), C i i = 1)
+  (hK : K = C⁻¹)
+  (hpoly :
+    ∀ (p : CutDominance.Vec),
+      (∃ y, (∀ (i : CutDominance.Ix), ‖y i‖ = 1) ∧ star p ⬝ᵥ y = 0) ↔
+        ∀ (i : CutDominance.Ix), ‖p i‖ ≤ ∑ j ∈ Finset.univ.erase i, ‖p j‖)
+  (h : CutDominance.Ix) :
+  ∃ x, (∀ (i : CutDominance.Ix), ‖x i‖ = 1) ∧ ∃ i, i ≠ h ∧ ‖Matrix.mulVec K x i‖ ≤ ‖Matrix.mulVec K x h‖
+'CutDominance.no_fixed_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.mates_connected {C : CutFour.Out} (hp : Matrix.PosDef C) (hd : ∀ (i : Fin 4), C i i = 1) :
+  IsConnected (CutTorus.mates C)
+'CutTorus.mates_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.maximal {C : CutFour.Out} (hc : C ∈ CutFour.cut) (hp : Matrix.PosDef C) : CutTorus.Removable C
+'CutTorus.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.orientation_zero {C : CutFour.Out} (hp : Matrix.PosDef C) (hc : C ∈ CutFour.cut) :
+  ∃ p ∈ CutTorus.mates C, CutTorus.value C p = 0
+'CutTorus.orientation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.four_of_zero {C : CutFour.Out} (hp : Matrix.PosDef C) (hd : ∀ (i : Fin 4), C i i = 1)
+  {p : CutTorus.Vec × CutTorus.Vec} (hm : p ∈ CutTorus.mates C) (hz : CutTorus.value C p = 0) : CutTorus.FourTerms C
+'CutTorus.four_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.four_iff (C : CutFour.Out) :
+  C ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) ↔
+    ∃ w u,
+      (∀ (k : Fin 4), 0 ≤ w k) ∧
+        ∑ k, w k = 1 ∧ (∀ (k i : Fin 4), ‖u k i‖ = 1) ∧ C = ∑ k, w k • Matrix.vecMulVec (u k) (star (u k))
+'CutTorus.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.rank_three_test {R : CutFour.Out} (hp : Matrix.PosSemidef R) (hd : ∀ (i : Fin 4), R i i = 1)
+  (hr : Matrix.rank R = 3) : R ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) ↔ CutTorus.Straddles R
+'CutTorus.rank_three_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.length_three_iff {R : CutFour.Out} (hp : Matrix.PosSemidef R) (hd : ∀ (i : Fin 4), R i i = 1)
+  (hr : Matrix.rank R = 3) : CutTorus.ThreeTerms R ↔ ∃ y, CutTorus.Supported R y ∧ CutTorus.signed R y = 0
+'CutTorus.length_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.length_three_connected {R : CutFour.Out} {p : CutTorus.Vec} (hr : Matrix.rank R = 3) (hc : R ∈ CutFour.cut)
+  (hne : p ≠ 0) (hk : Matrix.mulVec R p = 0)
+  (hl :
+    ‖p ((CutPolygon.order p) 1)‖ + ‖p ((CutPolygon.order p) 2)‖ ≤
+      ‖p ((CutPolygon.order p) 0)‖ + ‖p ((CutPolygon.order p) 3)‖) :
+  CutTorus.ThreeTerms R
+'CutTorus.length_three_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutNoise.bloch_realization {C : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) :
+  ∃ p,
+    (∀ (i : Fin 4), p i ⬝ᵥ p i = 1) ∧
+      (∀ (i j : Fin 4), (p i - p j) ⬝ᵥ (p i - p j) = 4 * (1 - ‖C i j‖ ^ 2)) ∧
+        (CutPauli.differences p).det = 4 * CutPauli.o C
+'CutNoise.bloch_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutNoise.contrasts {C : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) :
+  ∃ G,
+    G.PosSemidef ∧
+      G.trace ≤ 1 ∧
+        CutPauli.o C ^ 2 = 16 * G.det ∧
+          CutNoise.minor (CutNoise.shift C) 0 =
+              (CutNoise.lam - 1) * (CutNoise.n G - 2 * G 0 1 - 2 * G 0 2 - 2 * G 1 2) ∧
+            CutNoise.minor (CutNoise.shift C) 1 =
+                (CutNoise.lam - 1) * (CutNoise.n G + 2 * G 0 1 + 2 * G 0 2 - 2 * G 1 2) ∧
+              CutNoise.minor (CutNoise.shift C) 2 =
+                  (CutNoise.lam - 1) * (CutNoise.n G + 2 * G 0 1 - 2 * G 0 2 + 2 * G 1 2) ∧
+                CutNoise.minor (CutNoise.shift C) 3 =
+                    (CutNoise.lam - 1) * (CutNoise.n G - 2 * G 0 1 + 2 * G 0 2 + 2 * G 1 2) ∧
+                  (G = (1 / 3) • 1 → ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3)
+'CutNoise.contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutNoise.radius {G : Matrix (Fin 3) (Fin 3) ℝ} (hp : G.PosSemidef) (htr : G.trace ≤ 1) {t : ℝ}
+  (ht : t ∈ Set.Icc (-1) 1) :
+  (1 - t ^ 2) * G.det ≤ CutNoise.lhs G t ∧ ((1 - t ^ 2) * G.det = CutNoise.lhs G t ↔ G = (1 / 3) • 1 ∧ t = 0)
+'CutNoise.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.low_hull : CutShort.elliptope (Fin 4) ⊆ (convexHull ℝ) CutTorus.low
+'CutTorus.low_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.weighted_shift {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : Matrix.rank C ≤ 2) {α β : ℝ} (ha : 0 < α) (hb : 0 < β) (ht : α + β = 1) :
+  0 ≤ CutTorus.weighted (CutNoise.shift C) α β ∧ (CutTorus.weighted (CutNoise.shift C) α β = 0 → CutTorus.equi C)
+'CutTorus.weighted_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.universal {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1) :
+  1 + (√3 / 2) • (C - 1) ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+'CutTorus.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.tetrahedral_line {C : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) (he : ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3) (s : ℝ) :
+  (∀ (i : Fin 4), CutNoise.minor (1 + s • (C - 1)) i = 1 - s ^ 2) ∧ CutPauli.o (1 + s • (C - 1)) ^ 2 = 16 / 27 * s ^ 6
+'CutSic.tetrahedral_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.classification {C : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) (he : ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3) :
+  ∃ π z,
+    (∀ (i : Fin 4), ‖z i‖ = 1) ∧ ∀ (i j : Fin 4), C i j = z i * CutSic.M CutSic.rad (π i) (π j) * (starRingEnd ℂ) (z j)
+'CutSic.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.path_hasDerivAt {C Y : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) (he : ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3) (hy : Y.IsHermitian)
+  (hyd : ∀ (i : Fin 4), Y i i = 1) :
+  HasDerivAt (fun t => CutSic.F (CutSic.path C Y t)) (3 * CutSic.Tangent.edgeSum (CutSic.Tangent.ratio C Y)) 0
+'CutSic.path_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.negative_near_zero {C Y : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) (he : ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3) (hy : Y.IsHermitian)
+  (hyd : ∀ (i : Fin 4), Y i i = 1) (hye : ∀ (i j : Fin 4), i ≠ j → ‖Y i j‖ ^ 2 ≤ 1 / 3) (hne : Y ≠ C) :
+  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), CutSic.F (CutSic.path C Y t) < 0
+'CutSic.negative_near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.nonzero_segment {C Y : Matrix (Fin 4) (Fin 4) ℂ} (hp : C.PosSemidef) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hr : C.rank ≤ 2) (he : ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3) (hy : Y.IsHermitian)
+  (hyd : ∀ (i : Fin 4), Y i i = 1) (hye : ∀ (i j : Fin 4), i ≠ j → ‖Y i j‖ ^ 2 ≤ 1 / 3) (hne : Y ≠ C) :
+  ∃ t ∈ Set.Ioo 0 1, CutSic.F (1 + (√3 / 2) • ((1 - t) • C + t • Y - 1)) ≠ 0
+'CutSic.nonzero_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.sharp : IsGreatest {t | CutTorus.includes t} (√3 / 2)
+'CutTorus.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.exact_interval {t : ℝ} (ht : 0 ≤ t) : CutTorus.includes t ↔ t ≤ √3 / 2
+'CutTorus.exact_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.tetra_equiv {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1) :
+  (∀ (t : ℝ), 1 + t • (C - 1) ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) → t ≤ √3 / 2) ↔
+    Matrix.rank C ≤ 2 ∧ ∀ (i j : Fin 4), i ≠ j → ‖C i j‖ ^ 2 = 1 / 3
+'CutTorus.tetra_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.classified {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1)
+  (h : ∀ (t : ℝ), 1 + t • (C - 1) ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4) → t ≤ √3 / 2) :
+  ∃ π z,
+    (∀ (i : Fin 4), ‖z i‖ = 1) ∧ ∀ (i j : Fin 4), C i j = z i * CutSic.M CutSic.rad (π i) (π j) * (starRingEnd ℂ) (z j)
+'CutTorus.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.support_sos (u v w : ℂ) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hw : ‖w‖ = 1) :
+  6 - CutSic.score (CutSic.atom (CutSic.lift u v w)) =
+    (u.re - u.im - (v.re + v.im)) ^ 2 + (u.re + u.im - (w.re + w.im)) ^ 2 + (v.re - v.im - (w.re - w.im)) ^ 2
+'CutSic.support_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.phase_equality (x : Fin 4 → ℂ) (hx : ∀ (i : Fin 4), ‖x i‖ = 1) :
+  CutSic.score (CutSic.atom x) = 6 ↔ ∃ i, CutSic.atom x = CutSic.atom (CutSic.vertex i)
+'CutSic.phase_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.vertex_average :
+  CutSic.M (1 / 2) =
+    (1 / 4) •
+      (CutSic.atom (CutSic.vertex 0) + CutSic.atom (CutSic.vertex 1) + CutSic.atom (CutSic.vertex 2) +
+        CutSic.atom (CutSic.vertex 3))
+'CutSic.vertex_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.hollow_ratio :
+  CutSic.H.IsHermitian ∧
+    (∀ (i : Fin 4), CutSic.H i i = 0) ∧
+      CutSic.H ≠ 0 ∧
+        IsGreatest (CutSic.score '' (convexHull ℝ) CutSic.phaseAtoms) 6 ∧
+          IsGreatest (CutSic.score '' CutSic.elliptope) (4 * √3) ∧
+            sSup (CutSic.score '' CutSic.elliptope) / sSup (CutSic.score '' (convexHull ℝ) CutSic.phaseAtoms) = 2 / √3 ∧
+              sSup (CutSic.score '' (convexHull ℝ) CutSic.phaseAtoms) / sSup (CutSic.score '' CutSic.elliptope) = √3 / 2
+'CutSic.hollow_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.correlation_equality {X : Matrix (Fin 4) (Fin 4) ℂ} (hp : X.PosSemidef) (hd : ∀ (i : Fin 4), X i i = 1) :
+  CutSic.score X = 4 * √3 ↔ X = CutSic.M CutSic.rad
+'CutSic.correlation_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.vertices_independent : LinearIndependent ℝ fun i => CutSic.atom (CutSic.vertex i)
+'CutSic.vertices_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.phase_face :
+  {X | X ∈ (convexHull ℝ) CutSic.phaseAtoms ∧ CutSic.score X = 6} =
+    (convexHull ℝ) (Set.range fun i => CutSic.atom (CutSic.vertex i))
+'CutSic.phase_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.M_half_weights (w : Fin 4 → ℝ) (hw : ∑ i, w i • CutSic.atom (CutSic.vertex i) = CutSic.M (1 / 2)) (i : Fin 4) :
+  w i = 1 / 4
+'CutSic.M_half_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.normal_ray_iff {G : Matrix (Fin 4) (Fin 4) ℂ} (hg : G.IsHermitian) (hd : ∀ (i : Fin 4), G i i = 0) :
+  (∀ (x : Fin 4 → ℂ), (∀ (i : Fin 4), ‖x i‖ = 1) → (G * CutSic.atom x).trace.re ≤ (G * CutSic.M (1 / 2)).trace.re) ↔
+    ∃ t, 0 ≤ t ∧ G = t • CutSic.H
+'CutSic.normal_ray_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutSic.sharp_direction_iff {G C : Matrix (Fin 4) (Fin 4) ℂ} (hg : G.IsHermitian) (hd : ∀ (i : Fin 4), G i i = 0)
+  (hne : G ≠ 0) (π : Equiv.Perm (Fin 4)) (z : Fin 4 → ℂ) (hz : ∀ (i : Fin 4), ‖z i‖ = 1)
+  (hc : ∀ (i j : Fin 4), C i j = z i * CutSic.M CutSic.rad (π i) (π j) * (starRingEnd ℂ) (z j)) :
+  (∀ (x : Fin 4 → ℂ), (∀ (i : Fin 4), ‖x i‖ = 1) → (G * CutSic.atom x).trace.re ≤ √3 / 2 * (G * C).trace.re) ↔
+    ∃ t, 0 < t ∧ ∀ (i j : Fin 4), G i j = t • (z i * CutSic.H (π i) (π j) * (starRingEnd ℂ) (z j))
+'CutSic.sharp_direction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.optimal_domination : IsLeast {r | CutTorus.Domination r} (2 / √3)
+'CutTorus.optimal_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.sharp_pair_iff {G C : CutFour.Out} (hg : Matrix.IsHermitian G) (hw : ∀ (i : Fin 4), G i i = 0) (hne : G ≠ 0)
+  (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1) : CutTorus.SharpPair G C ↔ CutTorus.TetrahedralPair G C
+'CutTorus.sharp_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.corner_link {C : CutFour.Out} (hC : CutTorus.Corner C) :
+  8 * CutTorus.link C = CutTorus.L₁ C * CutTorus.L₂ C - CutTorus.L₃ C * CutTorus.L₄ C
+'CutTorus.corner_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.corner_estimate {C : CutFour.Out} (hC : CutTorus.Corner C) :
+  ‖CutTorus.link C‖ ≤ √(CutDisks.d₁ C * CutDisks.d₂ C) + √(CutDisks.d₃ C * CutDisks.d₄ C)
+'CutTorus.corner_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.completion_no_psd {C : CutFour.Out} (hh : Matrix.IsHermitian C) (hb : 0 < CutDisks.B C)
+  (hd : 0 < CutDisks.D₀ C) (h₁ : 0 ≤ CutDisks.d₁ C) (h₂ : 0 ≤ CutDisks.d₂ C) (h₃ : 0 ≤ CutDisks.d₃ C)
+  (h₄ : 0 ≤ CutDisks.d₄ C) :
+  (∃ D, CutDisks.Completes C D) ↔
+    ‖CutTorus.link C‖ ≤ √(CutDisks.d₁ C * CutDisks.d₂ C) + √(CutDisks.d₃ C * CutDisks.d₄ C)
+'CutTorus.completion_no_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.half_completion {C : CutFour.Out} (hh : Matrix.IsHermitian C) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hm : ∀ (i j : Fin 4), i < j → ‖C i j‖ ≤ 1 / 2) : ∃ D, CutDisks.Completes C D
+'CutTorus.half_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.half_mem {C : CutFour.Out} (hp : Matrix.PosSemidef C) (hd : ∀ (i : Fin 4), C i i = 1)
+  (hm : ∀ (i j : Fin 4), i < j → ‖C i j‖ ≤ 1 / 2) : C ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+'CutTorus.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.product_mem {X Y : CutFour.Out} (hx : Matrix.PosSemidef X) (hy : Matrix.PosSemidef Y)
+  (hd : ∀ (i : Fin 4), X i i = 1) (he : ∀ (i : Fin 4), Y i i = 1)
+  (hm : ∀ (i j : Fin 4), i < j → ‖X i j‖ * ‖Y i j‖ ≤ 1 / 2) :
+  Matrix.hadamard X Y ∈ (convexHull ℝ) (CutShort.ordinaryAtoms 4)
+'CutTorus.product_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutTorus.sharp_box : IsGreatest {r | CutTorus.BoxIncludes r} (1 / 2)
+'CutTorus.sharp_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CutFour CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.Angle CONSTANTS 14 THEOREMS 11 FULL 8
+MODULE CutFour.Area CONSTANTS 14 THEOREMS 12 FULL 8
+MODULE CutFour.Basis CONSTANTS 21 THEOREMS 15 FULL 10
+MODULE CutFour.Body CONSTANTS 7 THEOREMS 5 FULL 5
+MODULE CutFour.Box CONSTANTS 13 THEOREMS 10 FULL 10
+MODULE CutFour.BoxCorner CONSTANTS 16 THEOREMS 10 FULL 7
+MODULE CutFour.BoxDisk CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Contact CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.ContactAverage CONSTANTS 7 THEOREMS 6 FULL 6
+MODULE CutFour.ContactCircle CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE CutFour.ContactConnected CONSTANTS 11 THEOREMS 9 FULL 9
+MODULE CutFour.ContactGraph CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.ContactNormal CONSTANTS 18 THEOREMS 14 FULL 10
+MODULE CutFour.ContactSharp CONSTANTS 19 THEOREMS 15 FULL 12
+MODULE CutFour.Delete CONSTANTS 16 THEOREMS 11 FULL 6
+MODULE CutFour.Disks CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE CutFour.DisksBlocks CONSTANTS 8 THEOREMS 6 FULL 2
+MODULE CutFour.DisksCriterion CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE CutFour.DisksCycle CONSTANTS 13 THEOREMS 9 FULL 6
+MODULE CutFour.DisksDefs CONSTANTS 30 THEOREMS 11 FULL 10
+MODULE CutFour.DisksDegenerate CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.DisksDeletion CONSTANTS 7 THEOREMS 6 FULL 5
+MODULE CutFour.DisksFrame CONSTANTS 25 THEOREMS 22 FULL 21
+MODULE CutFour.DisksGeometry CONSTANTS 8 THEOREMS 8 FULL 8
+MODULE CutFour.DisksGlue CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.DisksMinors CONSTANTS 11 THEOREMS 10 FULL 10
+MODULE CutFour.DisksPerturb CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.DisksRank CONSTANTS 9 THEOREMS 9 FULL 6
+MODULE CutFour.DisksSchur CONSTANTS 5 THEOREMS 3 FULL 3
+MODULE CutFour.DisksTriple CONSTANTS 9 THEOREMS 8 FULL 8
+MODULE CutFour.DisksTwo CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE CutFour.DisksUnique CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Dominance CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.Dominance.Algebra CONSTANTS 16 THEOREMS 13 FULL 12
+MODULE CutFour.Dominance.Comparison CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Dominance.Polygon CONSTANTS 4 THEOREMS 4 FULL 3
+MODULE CutFour.Dominance.Rows CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE CutFour.Dual CONSTANTS 14 THEOREMS 11 FULL 11
+MODULE CutFour.Endpoint CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE CutFour.Ensemble CONSTANTS 14 THEOREMS 10 FULL 8
+MODULE CutFour.Example CONSTANTS 4 THEOREMS 4 FULL 3
+MODULE CutFour.ExampleAlternative CONSTANTS 13 THEOREMS 11 FULL 9
+MODULE CutFour.ExampleExtreme CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.ExampleModel CONSTANTS 26 THEOREMS 18 FULL 15
+MODULE CutFour.ExampleProjection CONSTANTS 11 THEOREMS 8 FULL 7
+MODULE CutFour.ExampleRange CONSTANTS 3 THEOREMS 3 FULL 2
+MODULE CutFour.ExampleRigid CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.ExampleRows CONSTANTS 11 THEOREMS 8 FULL 6
+MODULE CutFour.Extremizers CONSTANTS 6 THEOREMS 4 FULL 2
+MODULE CutFour.Flat CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.FlatHomogeneous CONSTANTS 19 THEOREMS 12 FULL 12
+MODULE CutFour.FlatLength CONSTANTS 14 THEOREMS 12 FULL 11
+MODULE CutFour.FlatModel CONSTANTS 23 THEOREMS 18 FULL 14
+MODULE CutFour.FlatSaturation CONSTANTS 33 THEOREMS 28 FULL 23
+MODULE CutFour.FlatTranslate CONSTANTS 25 THEOREMS 19 FULL 15
+MODULE CutFour.FlatWitness CONSTANTS 17 THEOREMS 14 FULL 13
+MODULE CutFour.Four CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE CutFour.Frequencies CONSTANTS 19 THEOREMS 14 FULL 4
+MODULE CutFour.Halves CONSTANTS 8 THEOREMS 7 FULL 6
+MODULE CutFour.Hidden CONSTANTS 8 THEOREMS 7 FULL 6
+MODULE CutFour.Hollow CONSTANTS 10 THEOREMS 8 FULL 8
+MODULE CutFour.Inequality CONSTANTS 22 THEOREMS 19 FULL 11
+MODULE CutFour.Lever CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.Lever.Average CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE CutFour.Lever.Cost CONSTANTS 13 THEOREMS 11 FULL 11
+MODULE CutFour.Lever.Rank CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.Lever.Selection CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Lever.Subtraction CONSTANTS 13 THEOREMS 13 FULL 11
+MODULE CutFour.Leverage CONSTANTS 4 THEOREMS 3 FULL 3
+MODULE CutFour.Mates CONSTANTS 11 THEOREMS 8 FULL 8
+MODULE CutFour.Minors CONSTANTS 9 THEOREMS 9 FULL 9
+MODULE CutFour.Model CONSTANTS 19 THEOREMS 10 FULL 7
+MODULE CutFour.Noise CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.Noise.Bloch CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.Noise.Contrasts CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.Noise.Det CONSTANTS 10 THEOREMS 9 FULL 8
+MODULE CutFour.Noise.Geometry CONSTANTS 21 THEOREMS 16 FULL 14
+MODULE CutFour.Noise.Minors CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Noise.Model CONSTANTS 8 THEOREMS 3 FULL 0
+MODULE CutFour.Noise.Scalar CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE CutFour.Optimal CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Pauli CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Pauli.Atoms CONSTANTS 16 THEOREMS 16 FULL 4
+MODULE CutFour.Pauli.Average CONSTANTS 21 THEOREMS 15 FULL 12
+MODULE CutFour.Pauli.Gram CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE CutFour.Pauli.Orientation CONSTANTS 18 THEOREMS 14 FULL 10
+MODULE CutFour.Pauli.Rotation CONSTANTS 13 THEOREMS 9 FULL 8
+MODULE CutFour.Polygon CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.PolygonBase CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE CutFour.PolygonClassification CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE CutFour.PolygonCoordinates CONSTANTS 32 THEOREMS 20 FULL 19
+MODULE CutFour.PolygonCriterion CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.PolygonFibers CONSTANTS 10 THEOREMS 9 FULL 8
+MODULE CutFour.PolygonLocal CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE CutFour.PolygonProjection CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.PolygonRigidity CONSTANTS 11 THEOREMS 11 FULL 11
+MODULE CutFour.PolygonSectors CONSTANTS 11 THEOREMS 8 FULL 8
+MODULE CutFour.PolygonTopology CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE CutFour.PolygonTriangle CONSTANTS 24 THEOREMS 16 FULL 16
+MODULE CutFour.Polynomial CONSTANTS 20 THEOREMS 19 FULL 18
+MODULE CutFour.Propagation CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE CutFour.Remainder CONSTANTS 13 THEOREMS 11 FULL 11
+MODULE CutFour.Shape CONSTANTS 20 THEOREMS 14 FULL 13
+MODULE CutFour.Short CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.ShortBlocks CONSTANTS 11 THEOREMS 9 FULL 9
+MODULE CutFour.ShortCompact CONSTANTS 4 THEOREMS 3 FULL 3
+MODULE CutFour.ShortContact CONSTANTS 7 THEOREMS 5 FULL 5
+MODULE CutFour.ShortExtreme CONSTANTS 23 THEOREMS 18 FULL 17
+MODULE CutFour.ShortGram CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.ShortIsometric CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.ShortModel CONSTANTS 7 THEOREMS 2 FULL 2
+MODULE CutFour.ShortMoments CONSTANTS 9 THEOREMS 8 FULL 8
+MODULE CutFour.ShortOrdinary CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.ShortSets CONSTANTS 15 THEOREMS 11 FULL 8
+MODULE CutFour.ShortSpectral CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE CutFour.ShortSpectrum CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.ShortTwo CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE CutFour.Sic CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE CutFour.Sic.Boundary CONSTANTS 21 THEOREMS 16 FULL 11
+MODULE CutFour.Sic.Change CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE CutFour.Sic.Classification CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.Sic.Combine CONSTANTS 4 THEOREMS 3 FULL 2
+MODULE CutFour.Sic.Derivative CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.Sic.Deviation CONSTANTS 12 THEOREMS 9 FULL 7
+MODULE CutFour.Sic.Direction CONSTANTS 4 THEOREMS 4 FULL 3
+MODULE CutFour.Sic.Face CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE CutFour.Sic.Gauge CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE CutFour.Sic.General CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE CutFour.Sic.Line CONSTANTS 13 THEOREMS 13 FULL 13
+MODULE CutFour.Sic.Model CONSTANTS 13 THEOREMS 10 FULL 9
+MODULE CutFour.Sic.Normals CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.Sic.Origin CONSTANTS 16 THEOREMS 10 FULL 10
+MODULE CutFour.Sic.Signs CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.Sic.Squares CONSTANTS 13 THEOREMS 10 FULL 10
+MODULE CutFour.Sic.Stationary CONSTANTS 6 THEOREMS 4 FULL 4
+MODULE CutFour.Sic.Support CONSTANTS 15 THEOREMS 13 FULL 13
+MODULE CutFour.Sic.TriangleDerivative CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE CutFour.Sic.Unique CONSTANTS 8 THEOREMS 7 FULL 5
+MODULE CutFour.Sic.Vertices CONSTANTS 13 THEOREMS 11 FULL 10
+MODULE CutFour.Signs CONSTANTS 7 THEOREMS 4 FULL 4
+MODULE CutFour.Singular CONSTANTS 9 THEOREMS 7 FULL 6
+MODULE CutFour.Slater CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.SlaterDual CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.SlaterExtension CONSTANTS 13 THEOREMS 11 FULL 11
+MODULE CutFour.Sos CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE CutFour.Strict CONSTANTS 13 THEOREMS 10 FULL 8
+MODULE CutFour.Test CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE CutFour.Three CONSTANTS 10 THEOREMS 8 FULL 8
+MODULE CutFour.Transverse CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE CutFour.Universal CONSTANTS 20 THEOREMS 17 FULL 15
+MODULE CutFour.Visibility CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE CutFour.Witness CONSTANTS 3 THEOREMS 2 FULL 2
+MODULE CutFour.Zeros CONSTANTS 12 THEOREMS 11 FULL 11
+AXIOM UNION OK
+AXIOM REPORT 154 modules 1477 constants, 1185 theorem constants, 1034 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose CutFour
+replaying CutFour
+replaying CutFour.Mates
+replaying CutFour.Model
+replaying CutFour.Basis
+replaying CutFour.Test
+replaying CutFour.Transverse
+replaying CutFour.Flat
+replaying CutFour.DisksSchur
+replaying CutFour.ExampleRows
+replaying CutFour.DisksCycle
+replaying CutFour.BoxCorner
+replaying CutFour.PolygonProjection
+replaying CutFour.ShortModel
+replaying CutFour.DisksMinors
+replaying CutFour.DisksFrame
+replaying CutFour.Dual
+replaying CutFour.BoxDisk
+replaying CutFour.Sic.Model
+replaying CutFour.Sic.General
+replaying CutFour.Sic.Deviation
+replaying CutFour.Sic.Face
+replaying CutFour.Sic.Vertices
+replaying CutFour.Sic.Unique
+replaying CutFour.Sic.Stationary
+replaying CutFour.Sic.Classification
+replaying CutFour.Sic.Normals
+replaying CutFour.Sic.Support
+replaying CutFour.Sic.Line
+replaying CutFour.Sic.Origin
+replaying CutFour.Sic.Gauge
+replaying CutFour.Sic.Direction
+replaying CutFour.Sic.Derivative
+replaying CutFour.Sic.Change
+replaying CutFour.Sic.Combine
+replaying CutFour.Sic.TriangleDerivative
+replaying CutFour.Sic.Boundary
+replaying CutFour.Sic.Squares
+replaying CutFour.Sic.Signs
+replaying CutFour.FlatHomogeneous
+replaying CutFour.ExampleAlternative
+replaying CutFour.ShortTwo
+replaying CutFour.SlaterExtension
+replaying CutFour.ContactGraph
+replaying CutFour.Visibility
+replaying CutFour.FlatModel
+replaying CutFour.Sic
+replaying CutFour.Pauli.Gram
+replaying CutFour.Pauli.Average
+replaying CutFour.Pauli.Rotation
+replaying CutFour.Pauli.Atoms
+replaying CutFour.Pauli.Orientation
+replaying CutFour.PolygonFibers
+replaying CutFour.ShortSpectrum
+replaying CutFour.Delete
+replaying CutFour.ExampleExtreme
+replaying CutFour.ContactConnected
+replaying CutFour.Hidden
+replaying CutFour.ShortGram
+replaying CutFour.PolygonSectors
+replaying CutFour.Dominance.Rows
+replaying CutFour.Dominance.Comparison
+replaying CutFour.Dominance.Algebra
+replaying CutFour.Dominance.Polygon
+replaying CutFour.Remainder
+replaying CutFour.Noise.Model
+replaying CutFour.Noise.Geometry
+replaying CutFour.Noise.Bloch
+replaying CutFour.Noise.Contrasts
+replaying CutFour.Noise.Minors
+replaying CutFour.Noise.Det
+replaying CutFour.Noise.Scalar
+replaying CutFour.ShortMoments
+replaying CutFour.PolygonBase
+replaying CutFour.DisksTwo
+replaying CutFour.Polynomial
+replaying CutFour.Angle
+replaying CutFour.ShortSpectral
+replaying CutFour.DisksTriple
+replaying CutFour.Dominance
+replaying CutFour.Example
+replaying CutFour.PolygonLocal
+replaying CutFour.Pauli
+replaying CutFour.ContactCircle
+replaying CutFour.DisksGlue
+replaying CutFour.ExampleProjection
+replaying CutFour.ExampleRigid
+replaying CutFour.Ensemble
+replaying CutFour.Four
+replaying CutFour.Witness
+replaying CutFour.SlaterDual
+replaying CutFour.PolygonCoordinates
+replaying CutFour.Propagation
+replaying CutFour.DisksPerturb
+replaying CutFour.Universal
+replaying CutFour.Leverage
+replaying CutFour.FlatLength
+replaying CutFour.DisksDegenerate
+replaying CutFour.Area
+replaying CutFour.Minors
+replaying CutFour.Extremizers
+replaying CutFour.Frequencies
+replaying CutFour.PolygonClassification
+replaying CutFour.Inequality
+replaying CutFour.FlatTranslate
+replaying CutFour.ExampleRange
+replaying CutFour.Lever
+replaying CutFour.Box
+replaying CutFour.Lever.Rank
+replaying CutFour.Lever.Average
+replaying CutFour.Lever.Subtraction
+replaying CutFour.Lever.Cost
+replaying CutFour.Lever.Selection
+replaying CutFour.Zeros
+replaying CutFour.PolygonTopology
+replaying CutFour.PolygonRigidity
+replaying CutFour.Halves
+replaying CutFour.Hollow
+replaying CutFour.Shape
+replaying CutFour.DisksDefs
+replaying CutFour.FlatWitness
+replaying CutFour.ShortBlocks
+replaying CutFour.Noise
+replaying CutFour.ContactAverage
+replaying CutFour.Disks
+replaying CutFour.DisksRank
+replaying CutFour.Slater
+replaying CutFour.Short
+replaying CutFour.ShortOrdinary
+replaying CutFour.ContactNormal
+replaying CutFour.Strict
+replaying CutFour.DisksGeometry
+replaying CutFour.ShortIsometric
+replaying CutFour.Body
+replaying CutFour.DisksBlocks
+replaying CutFour.Contact
+replaying CutFour.PolygonCriterion
+replaying CutFour.Endpoint
+replaying CutFour.DisksDeletion
+replaying CutFour.Optimal
+replaying CutFour.DisksUnique
+replaying CutFour.Sos
+replaying CutFour.ShortContact
+replaying CutFour.PolygonTriangle
+replaying CutFour.ContactSharp
+replaying CutFour.DisksCriterion
+replaying CutFour.ShortExtreme
+replaying CutFour.Polygon
+replaying CutFour.FlatSaturation
+replaying CutFour.ExampleModel
+replaying CutFour.Three
+replaying CutFour.Singular
+replaying CutFour.ShortSets
+replaying CutFour.Signs
+replaying CutFour.ShortCompact
+KERNEL REPLAY 154 modules
+leanchecker EXIT 0

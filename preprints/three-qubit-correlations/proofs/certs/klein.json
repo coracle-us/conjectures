@@ -1,0 +1,283 @@
+{
+  "asymmetric": {
+    "all_UPBs_separable": false,
+    "case": "triangle",
+    "costs": [
+      "9/8",
+      "9/8",
+      "11/16"
+    ],
+    "retentions": [
+      "3/4",
+      "1",
+      "1"
+    ],
+    "score": "45/44",
+    "separable": false,
+    "squared_sines": [
+      "1/2",
+      "2/11",
+      "2/11"
+    ],
+    "supremum": "45/44"
+  },
+  "examples": [
+    {
+      "components": [
+        "0",
+        "0",
+        "0",
+        "3/5",
+        "3/5"
+      ],
+      "determinants": [
+        "-11/25",
+        "1"
+      ],
+      "rank": 8,
+      "verdict": "PPT entangled"
+    },
+    {
+      "components": [
+        "0",
+        "0",
+        "0",
+        "3/5",
+        "-3/5"
+      ],
+      "determinants": [
+        "1",
+        "-11/25"
+      ],
+      "rank": 8,
+      "verdict": "PPT entangled"
+    },
+    {
+      "chord": {
+        "case": "edge",
+        "direction": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ],
+        "quadratic_descending": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "4/3",
+            "0"
+          ],
+          [
+            "-1/18",
+            "0"
+          ]
+        ],
+        "square_root": "0"
+      },
+      "components": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/3",
+        "1/3"
+      ],
+      "determinants": [
+        "1/18",
+        "0"
+      ],
+      "length": 8,
+      "orbits": 2,
+      "rank": 8,
+      "verdict": "fully separable"
+    },
+    {
+      "chord": {
+        "case": "hyperboloid",
+        "direction": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "533758807830/2046771508387",
+            "4449483720000/2046771508387"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2266487448387/4093543016774",
+            "-600765238800/2046771508387"
+          ],
+          [
+            "-1827055568387/4093543016774",
+            "-600765238800/2046771508387"
+          ]
+        ],
+        "quadratic_descending": [
+          [
+            "24268174234959820317273169/4189273607544795211341769",
+            "4749902251692387055200000/4189273607544795211341769"
+          ],
+          [
+            "8416989360197/36841887150966",
+            "2002267674000/2046771508387"
+          ],
+          [
+            "-115511/129600",
+            "0"
+          ]
+        ],
+        "square_root": "7616014314164951/7617516128640000"
+      },
+      "components": [
+        "1/8",
+        "1/4",
+        "-1/5",
+        "1/6",
+        "1/9"
+      ],
+      "determinants": [
+        "102671/129600",
+        "115511/129600"
+      ],
+      "length": 8,
+      "orbits": 2,
+      "rank": 8,
+      "verdict": "fully separable"
+    },
+    {
+      "chord": {
+        "case": "equal",
+        "direction": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "quadratic_descending": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0"
+          ]
+        ],
+        "square_root": "0"
+      },
+      "components": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "determinants": [
+        "1",
+        "1"
+      ],
+      "length": 8,
+      "orbits": 2,
+      "rank": 8,
+      "verdict": "fully separable"
+    },
+    {
+      "components": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "determinants": [
+        "0",
+        "0"
+      ],
+      "length": 4,
+      "orbits": 1,
+      "rank": 4,
+      "verdict": "fully separable"
+    }
+  ],
+  "instance_count": 21952,
+  "profile_counts": {
+    "triangle": 15,
+    "vertex": 328
+  },
+  "shifts": {
+    "all_UPBs_separable": false,
+    "case": "triangle",
+    "costs": [
+      "9/8",
+      "9/8",
+      "11/16"
+    ],
+    "retentions": [
+      "3/4",
+      "1",
+      "1"
+    ],
+    "score": "61/64",
+    "separable": true,
+    "squared_sines": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "supremum": "45/44"
+  },
+  "shifts_root_squared": [
+    "513278606654048630304081/604462909807314587353088",
+    "1026557213308097260608163/1208925819614629174706176"
+  ],
+  "state_lattice": {
+    "PPT entangled": 356,
+    "edge": 104,
+    "equal": 357,
+    "fully separable": 987,
+    "hyperboloid": 372,
+    "outside state space": 15464
+  }
+}

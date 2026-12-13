@@ -1,0 +1,900 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The complex cut body on four labels},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[The complex cut body on four labels]{The complex cut body on four labels}
+\author{Jon McBee}
+\thanks{Independent Researcher, Coracle. ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{complex cut polytope, toroidal rank, Hermitian sums of squares, trigonometric moments, Schur channels}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\HHh}{\mathcal A}
+\newcommand{\ov}{\overline}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\begin{document}
+
+
+\begin{abstract}
+We prove the four-label second lifting conjecture of Sinjorgo,
+Sotirov and Anjos. The lifted spectrahedron has rank-four extreme
+points whose ranges contain no phase vector of the prescribed form.
+A sparse optimal dual slack nevertheless permits deletion of one
+coordinate, after which a phase contact can be constructed and the
+coordinate restored. This gives a six-monomial Hermitian sum of squares
+at the exact minimum. Eliminating the lift gives one scalar inequality
+in the principal three-minors and the oriented triangle products.
+Every proper exposed face meeting the positive definite cone is a
+tetrahedron. Every point of the body is a mixture of at most four
+phase projectors, including singular points. The last assertion uses
+the connectedness of a space of pairs of phases orthogonal in an
+inverse correlation metric. Individual fibres can be disconnected.
+\end{abstract}
+\maketitle
+
+\section{The four-label problem}
+
+Write $\T=\{z\in\CC:|z|=1\}$, $[x]=xx^*$ and
+\[
+ \Ell_n=\{C=C^*\succeq0:C_{ii}=1\},\qquad
+ \K_n=\co\{[x]:x\in\T^n\}.
+\]
+We drop the subscript when $n=4$. A point of $\K_n$ is called
+\emph{toroidal}. Its toroidal rank is the least number of atoms in a
+convex representation. Compactness follows from compactness of the
+torus and finite dimension. Interiors and boundaries below are
+relative to the real affine space of Hermitian matrices with diagonal
+one. This is the affine hull of $\K_n$, since the nonconstant
+characters $x_i\overline{x_j}$, $i\ne j$, are distinct. The identity
+is interior, as any supporting affine form vanishing there has zero
+mean on the torus and hence vanishes identically.
+
+The first semidefinite relaxation replaces $\K_n$ by $\Ell_n$.
+They agree for $n\le3$ and differ at four \cite{LT,JLLL,SSA}.
+Jarre, Lieder, Liu and Lu studied the next lifting \cite{JLLL}.
+Sinjorgo, Sotirov and Anjos \cite[Sec.~6]{SSA} proved the equivalence
+of several projected liftings. Their smallest uses
+\begin{equation}\label{eq:basis}
+ m=(1,x,y,z,y/x,z/x)^t,\qquad x,y,z\in\T.
+\end{equation}
+Allow any PSD matrix with unit diagonal and the equalities between
+entries in $[m]$ that result from identical Laurent monomials.
+Denote its principal projection onto the first four positions by
+$L(\mathcal B_1)$. No representing measure is required in this
+definition.
+
+\begin{theorem}[The second lifting]\label{thm:lift}
+$L(\mathcal B_1)=\K$. For every real affine form $f$ on Hermitian
+matrices, with minimum $\mu$ on $\K$, there is a PSD matrix $Z$ such
+that on $\T^3$
+\[
+ f([(1,x,y,z)^t])-\mu=m^*Zm.
+\]
+In particular the right side is a sum of squared moduli of linear
+combinations of the six monomials in \eqref{eq:basis}.
+\end{theorem}
+
+This resolves \cite[Conjecture~1]{SSA} and
+\cite[Conjecture~3.36]{Thesis}. The proof uses a dual contact and
+applies to projections of any rank. It gives strict distinctions
+between exactness after projection, representability of an individual
+lift, and preservation of rank in an extension.
+
+For a Hermitian matrix $C$ set
+\[
+ d_i(C)=\det C_{-i,-i},\qquad
+ T_{ijk}(C)=\Im(C_{ij}C_{jk}C_{ki}),\qquad
+ \oo(C)=T_{234}-T_{134}+T_{124}-T_{123}.
+\]
+Suppressing $C$ in the entries on the right will be convenient.
+The sign of $\oo$ depends on the order of the labels.
+
+\begin{theorem}[Membership and faces]\label{thm:area}
+For $C\in\Ell$,
+\begin{equation}\label{eq:area}
+ C\in\K\quad\Longleftrightarrow\quad
+ 4\oo^2\le 2\sum_{i<j} d_i d_j-\sum_i d_i^2+
+                    8\sqrt{d_1d_2d_3d_4}.
+\end{equation}
+The formula includes all zero minors. At a positive definite point
+of $\K$, equality is equivalent to being on the boundary. Each proper
+exposed face containing a positive definite point is a tetrahedron,
+and every such point on the boundary has a unique representing
+probability measure on phase projectors.
+\end{theorem}
+
+The right side of \eqref{eq:area} is the polynomial-with-radical
+expression for sixteen times the squared area of a cyclic
+quadrilateral with side lengths $\sqrt{d_i}$ whenever such a
+quadrilateral exists. No existence assumption is needed to use
+the test. For Gaussian rational entries, testing the sign before
+squaring the radical comparison suffices for exact arithmetic.
+
+\begin{theorem}[Four atoms]\label{thm:four}
+Every $C\in\K$ has toroidal rank at most four. All positive definite
+members have toroidal rank four. Four can also be needed in rank three.
+\end{theorem}
+
+For the Schur multiplier $X\mapsto C\circ X$, membership in $\K$
+is equivalent to being mixed unitary and the two minimal lengths agree
+\cite[Proposition~12]{GL}. Indeed, the map fixes each coordinate
+projector, so every unitary with positive weight in such a mixture
+must be diagonal. Thus Theorems~\ref{thm:area} and \ref{thm:four}
+give a scalar decision procedure and the sharp worst-case number of
+unitaries for these channels on four levels. The rank-three lower
+bound already occurs in \cite[Example~16]{GL}. We give a rational
+variant that forces a rank increase in every moment extension
+containing the translated six labels.
+
+\subsection*{Proof structure}
+Section~\ref{sec:projection} establishes Theorem~\ref{thm:lift}.
+Section~\ref{sec:disks} derives the scalar inequality and the rank of
+the boundary completion. Section~\ref{sec:faces} uses that rank to
+identify the contact set. Sections~\ref{sec:subtract}--\ref{sec:length}
+prove Theorem~\ref{thm:four}, needing the rank estimate but independent
+of the face classification. Section~\ref{sec:examples} supplies the
+rank counterexamples.
+
+\section{Phase contact by deletion}\label{sec:projection}
+
+\subsection{The paired model}
+Put $q=3$ and order the six labels as
+$(x,y,z,1,y/x,z/x)$. In this order the feasible matrices are
+\begin{equation}\label{eq:paired}
+ \F_q=\left\{
+ \begin{pmatrix}A&B\\B^*&A\end{pmatrix}\succeq0:
+ A_{ii}=1,\quad B_{ii}=B_{11}\right\}.
+\end{equation}
+Indeed the exponents in the two halves are $e_i$ and $e_i-e_1$.
+Difference vectors have coordinate sum zero within a half, and
+$1$ or $-1$ across the halves. Among the upper-to-lower differences
+$e_1+e_i-e_j$ only the diagonal ones repeat. These are all the
+conditions. The projection $\pi$ keeps the upper half and the first
+lower position, a fixed permutation of the original four labels.
+
+Write $w=(u,su)$ with $u\in\T^q$ and $s\in\T$. We call $w$ paired.
+At $q=3$ division by $su_1$ recovers the reordered list. Every
+phase four-vector occurs in the projection by taking $s$ to be its
+last coordinate divided by its first. Hence $\K\subseteq\pi\F_3$.
+
+\begin{lemma}[Short paired lists]\label{lem:short}
+For $q\le3$ every member of $\F_q$ of rank at most three is a convex
+combination of paired projectors. For $q=2$ this holds in all ranks.
+\end{lemma}
+\begin{proof}
+First, any rank-$r$ member of $\Ell_q$ has a Gram factorization
+$UU^*$ with $U$ of full column rank $r$. A supported Hermitian
+perturbation $UXU^*$ has $r^2$ real parameters. If $r^2>q$ there is
+a nonzero one preserving the diagonal. Both signs are feasible for
+sufficiently small magnitude, so extreme points satisfy $r^2\le q$.
+For $q\le3$ compact convexity gives $\Ell_q=\K_q$.
+
+For the paired matrix take a full-column Gram factor with halves
+$U,V$. The equality $UU^*=VV^*$ gives an isometry between the spans
+of the two row lists, extending to a unitary on the whole Gram space.
+Thus $V=UW$. The spectral projections $E_s$ of $W$ give
+\[
+ T=\sum_s [(1,s)^t]\otimes A_s,\qquad A_s=UE_sU^*\succeq0.
+\]
+For every $i$, both $\sum_s(A_s)_{ii}$ and
+$\sum_s s(A_s)_{ii}$ are independent of $i$. At most three distinct
+points of the circle are affinely independent over $\RR$. Thus, when
+the rank is at most three, each $A_s$ has constant diagonal. A zero
+diagonal means a zero matrix, and each nonzero $A_s$ becomes an
+ordinary $q$-label correlation upon normalization. Apply the preceding
+paragraph.
+
+For $q=2$ and rank four, subtract the largest possible multiple of
+any paired projector that leaves a PSD remainder. Its rank drops
+and its diagonal is constant. Normalization and the first part give
+the assertion. Every atom with positive coefficient in a PSD
+decomposition belongs to the range.
+\end{proof}
+
+
+\begin{lemma}[One extra coordinate]\label{lem:contact}
+Let $D$ be a five-by-five correlation of rank at least three whose
+leading block $G$ belongs to $\F_2$. Then $\ran D$ contains
+$(a,b,sa,sb,\eta)^t$ with $a,b,s,\eta\in\T$.
+\end{lemma}
+\begin{proof}
+Projection of $\ran D$ onto the first four coordinates gives $\ran G$,
+as seen by taking a Gram factor. If the last axis lies in $\ran D$,
+use Lemma~\ref{lem:short} and adjust the last coordinate freely.
+Otherwise the range is the graph of a functional $L$ on $\ran G$.
+In this case $\rank G\ge3$, and, extending $L$ linearly,
+\[
+ D=\binom I L G\binom I L^{\!*}.
+\]
+For a paired decomposition $G=\sum_j p_j[w_j]$ the last diagonal
+gives $\sum_j p_j |Lw_j|^2=1$.
+
+It suffices that the paired vectors of $\ran G$ be connected. In
+rank four this is immediate. In rank three $G$ commutes with the
+conjugate reversal
+\[
+ J(t_1,t_2,t_3,t_4)=(\bar t_4,\bar t_3,\bar t_2,\bar t_1),
+\]
+by \eqref{eq:paired}. Its one-dimensional kernel has a $J$-fixed
+unit generator, obtained by changing phase. Writing
+$w=a(1,x,s,sx)^t$, its range equation is therefore
+\[
+ A+Bx+s(\bar B+\bar A x)=0 .
+\]
+On the unit circle the second coefficient is
+$x\overline{A+Bx}$. For $|A|\ne|B|$ we have a continuous graph over
+$x$. For $|A|=|B|$ both are nonzero and the left side factors as
+$\bar A(x+A/B)(s+B/\bar A)$. Two intersecting circles are connected.
+The free phase $a$ preserves connectedness. Thus the range of
+$|Lw|^2$ on these vectors is an interval containing the average one.
+\end{proof}
+
+The rank hypothesis is necessary. Let $f=(1,1,1,1)$ and
+$g=(1,-1,-1,1)$. The matrix
+$[(f,2)^t]/4+3[(g,0)^t]/4$ has rank two and the required block.
+Its range vectors are $(a,b,b,a,a+b)^t$. Paired unit entries force
+$a^2=b^2$, so the last modulus is zero or two.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift}]
+Minimize a real linear objective of the projection over $\F_3$.
+Constants can be restored at the end. Take an optimizer $T$, which
+exists by compactness. There is an optimal PSD slack $Z$ with
+$ZT=0$ and
+\begin{equation}\label{eq:slack}
+ f(\pi X)-\mu=\tr(ZX)\quad(X\in\F_3),\qquad
+ Z_{\rm upper,lower}=
+ \begin{pmatrix} *&0&0\\ *&*&0\\ *&0&*\end{pmatrix},
+\end{equation}
+where for now $\mu$ is the lifted minimum.
+
+For completeness, write the independent real affine equations as
+$\HHh X=b$, using the six diagonal equations first, and the lifted
+objective as $\tr(FX)$. The cone
+\[
+ \{(\HHh X,\tr(FX)+t):X\succeq0,\ t\ge0\}
+\]
+is closed since along a converging sequence its first six coordinates
+bound the trace, hence $X$ and then $t$. A nonzero supporting normal
+$(y,\lambda)$ at $(b,\mu)$ can be chosen nonnegative on the cone.
+It annihilates $(b,\mu)$ and $\lambda\ge0$. Since $b=\HHh I$ is
+interior to the first projection by surjectivity, $\lambda=0$ is
+impossible. Scale to $\lambda=1$. Then $Z=F+\HHh^*y\succeq0$ gives
+the equality in \eqref{eq:slack}. At $T$ the trace is zero, which
+for PSD matrices implies $ZT=0$. Only the first lower coordinate
+is observed, and the cross-block constraints involve only diagonal
+positions. This gives the displayed zeros.
+
+If $Z=0$, any paired point is optimal. If $\rank T\le3$,
+Lemma~\ref{lem:short} gives an optimal paired point. Suppose then
+that $\rank T\ge4$ and $Z\ne0$. If the common diagonal block $A$
+is singular, $\ker A\oplus\ker A\subseteq\ker T$ by positivity.
+Ranks force $\rank A=2$ and
+$\ran T=\ran A\oplus\ran A$. An ordinary phase decomposition of $A$
+supplies a unit phase vector in its range, and we can take the same
+vector twice.
+
+Assume now $A\succ0$. Factor $Z=RR^*$ with $r\le2$ independent
+columns and write $R=(P^t,Q^t)^t$ in halves. Each of $P,Q$ is
+injective because $\ran R\subseteq\ker T$ and no nonzero vector
+of that kernel is supported on just one half. The cross-block
+$PQ^*$ is singular. By triangularity one diagonal entry vanishes.
+If it is the first, the entire first row vanishes and $Q^*$ is
+onto, so row one of $P$ vanishes. If it is the second or third,
+that whole column vanishes and injectivity of $P$ forces the
+corresponding row of $Q$ to vanish. In all cases $Z$ has a zero
+row and column.
+
+Delete this coordinate in $T$ and $Z$. The remaining principal
+matrices $D,S$ obey $SD=0$. Deleting a Gram row loses at most one
+rank, so $\rank D\ge3$. Two complete pairs and a singleton remain.
+By Lemma~\ref{lem:contact} we obtain a phase vector in $\ran D$
+with a common ratio $s$ on the two pairs. Restore the missing
+partner using that ratio. The resulting paired vector $w$ obeys
+$Zw=0$. Its projector attains the minimum by \eqref{eq:slack}.
+The construction requires no lift of the contact into $\ran T$.
+
+Thus every objective on the projection attains its minimum on a
+phase projector. Separation of compact convex sets proves equality
+with $\K$. Evaluating \eqref{eq:slack} on paired projectors,
+undoing the permutation and factoring the PSD slack proves the
+sum of squares assertion.
+\end{proof}
+
+\section{Eliminating the lift}\label{sec:disks}
+
+\begin{lemma}[Five rows]\label{lem:five}
+Order five squarefree products as $12,34,13,24,14$, where $ij$
+represents $x_i x_j$. Put $D_{ee}=1$ and prescribe
+$D_{ij,ik}=C_{jk}$ for distinct indices, using unordered edge labels.
+The two disjoint edge pairs are free. For $C\in\Ell$, membership in
+$\K$ is equivalent to a PSD completion of $D$.
+\end{lemma}
+\begin{proof}
+For a phase representation take the same mixture of
+$[v(x)]$ with $v(x)_{ij}=x_i x_j$. Conversely glue $C$ on
+$(11,12,13,14)$ to a completion on the five stated labels.
+The shared block on $(12,13,14)$ is $C_{\{2,3,4\}}$.
+Identify the two spans of the shared Gram vectors isometrically
+and place the two orthogonal complements in mutually orthogonal
+summands. This also works for singular overlaps. In the order
+$(11,12,13,14,24,34)$ the diagonal blocks are equal and every
+cross-diagonal entry is $C_{14}$. The two entries from $11$ to
+$24,34$ are free. Apply Theorem~\ref{thm:lift} with the projection
+onto the first four coordinates.
+\end{proof}
+
+\subsection{Two circular disks}
+Write $(a,b,c,d,e,f)$ for
+$(C_{12},C_{13},C_{14},C_{23},C_{24},C_{34})$. After taking the
+Schur complement at $14$ the remaining partial matrix is
+\[
+ \begin{pmatrix}
+ A&*&g&k\\ *&E&\bar h&\bar l\\
+ \bar g&h&B&*\\ \bar k&l&*&D_0
+ \end{pmatrix},\quad
+ \begin{aligned}
+ A&=1-|e|^2,& E&=1-|b|^2,\\
+ B&=1-|f|^2,& D_0&=1-|a|^2,\\
+ g&=d-e\bar f,& h&=c-fb,\\
+ k&=c-ea,& l&=d-\bar a b .
+ \end{aligned}
+\]
+In particular
+\[
+ (d_1,d_2,d_3,d_4)=(AB-|g|^2,BE-|h|^2,AD_0-|k|^2,D_0E-|l|^2).
+\]
+Suppose $BD_0>0$. The unknown in position $(1,2)$ of this
+four-by-four matrix must lie in two closed disks
+\begin{equation}\label{eq:disks}
+ |z-gh/B|\le\sqrt{d_1d_2}/B,\qquad
+ |z-kl/D_0|\le\sqrt{d_3d_4}/D_0 .
+\end{equation}
+Indeed these are the PSD conditions after taking Schur complements
+at the third and fourth coordinates in the two triples. Diagonal
+nonnegativity follows from the four minors. The conditions suffice
+by gluing the two triples on their first two vectors.
+
+\begin{proof}[Proof of the membership assertion of Theorem~\ref{thm:area}]
+Set
+\begin{align*}
+ P&=(d_1+d_2-d_3-d_4)/2+i\oo\\
+  &=df\bar e-\bar a c\bar e+\bar b\bar f c-da\bar b-|f|^2+|a|^2 .
+\end{align*}
+The cancellation that removes the two denominators is
+\begin{align}
+ &|D_0 gh-Bkl|^2-D_0^2 d_1 d_2-B^2 d_3 d_4 \notag\\
+ &\hspace{35mm}=BD_0(|P|^2-d_1d_2-d_3d_4).\label{eq:cancel}
+\end{align}
+For one direct check, substitute the four formulas for the minors,
+cancel $B D_0$ and collect the mixed terms. The remaining identity is
+\[
+ |P|^2=|gh-kl|^2+(B-D_0)
+ \bigl(AE(B-D_0)-A(|h|^2-|l|^2)-E(|g|^2-|k|^2)\bigr).
+\]
+Expansion using the entries above proves it with no PSD hypothesis.
+Thus the comparison of the center distance with the sum of radii
+in \eqref{eq:disks} becomes
+\begin{equation}\label{eq:link}
+ |P|\le\sqrt{d_1d_2}+\sqrt{d_3d_4}.
+\end{equation}
+Squaring gives \eqref{eq:area}. If $BD_0=0$ a pair of unit Gram
+vectors is proportional. Delete one, represent the remaining
+three-label correlation by phases, and restore the deleted vector
+by its fixed phase. This proves membership in every such case.
+Approximation within $\K$ by mixing with the identity gives
+\eqref{eq:area} there too.
+\end{proof}
+
+
+\begin{lemma}[Boundary completion]\label{lem:boundary}
+Let $C\succ0$ belong to $\K$. It is on the boundary exactly when
+\eqref{eq:area} is tight. In that event the completion in
+Lemma~\ref{lem:five} is unique and has rank three.
+\end{lemma}
+\begin{proof}
+Strict inequality persists in a neighborhood, so it gives interior.
+All four radii factors $d_i$ and both denominators in
+\eqref{eq:disks} are positive. Equality means external tangency.
+It precludes a positive definite completion, as both triple
+inequalities would then be strict. An interior point could be
+written as a proper mixture of $I$ and another point of $\K$,
+yielding such a completion by mixing with $I_5$.
+
+At tangency the common value $z$ satisfies $|z|<\sqrt{AE}$. Each
+disk lies inside $|z|\le\sqrt{AE}$ by its defining triple. If
+$z$ were on that outer circle, both positive-radius disks would have
+the same outward normal there, contrary to external tangency. Thus
+the leading pair is independent. Both triples are singular, which
+uniquely determines the last two vectors in the span of that pair.
+The cycle has rank two and the reinstated pivot gives rank three.
+\end{proof}
+
+\section{Positive definite exposed contacts}\label{sec:faces}
+
+\begin{proof}[Proof of the face assertion of Theorem~\ref{thm:area}]
+Let a proper supporting hyperplane meet $\K$ in a face containing
+$C\succ0$. Call a phase projector on this hyperplane a contact.
+A finite representation of $C$ uses only contacts, among which
+we can choose four independent phase vectors. Adjoin any other
+finite list of contacts by mixing $C$ with their average, keeping
+a positive weight on $C$. This stays on the same hyperplane and is
+positive definite.
+
+For this enlarged list form the six rows of all squarefree products
+$x_i x_j$ across the columns. Any five rows have rank at most three
+by Lemma~\ref{lem:boundary}, applied after a permutation. Positive
+weights do not change the row rank. The full array therefore has rank
+at most three, since any four independent rows would occur in a
+five-row subarray.
+
+For each column choose $\tau^2=x_1x_2x_3x_4$ and put
+\[
+ z=(x_1x_2,x_1x_3,x_1x_4)/\tau .
+\]
+Dividing the six entries by $\tau$ pairs $z_i$ with $\bar z_i$.
+Taking real and imaginary parts in each pair is an invertible
+complex row transformation and yields a real array. Thus the real
+span $V\subseteq(\RR^2)^3$ of all contact triples has dimension at
+most three. The sign choice of $\tau$ disappears in projective space.
+We can reconstruct the observed phase projector from
+\begin{equation}\label{eq:real}
+ (z_1z_2z_3,z_1,z_2,z_3)^t=(x_1/\tau)x.
+\end{equation}
+In particular distinct contacts give distinct projective points.
+
+Let $Q_i$ be squared norm on the $i$th planar block restricted to
+$V$. Their sum is positive definite, and $Q_1=Q_2=Q_3$ on contact
+lines. No three of the four selected projective points can be
+collinear. Indeed the differences would vanish identically on their
+two-dimensional span, since a binary quadratic with three projective
+roots is zero. There the common form is positive definite. Taking
+the first block as an isometric coordinate $z$ for that form, the
+three blocks on the unit circle become $\lambda_j z^{\epsilon_j}$
+with $|\lambda_j|=1$, $\epsilon_j=\pm1$. In \eqref{eq:real} only
+two powers occur among the three exponents and their sum, whether
+the signs agree or are mixed. Those observed columns span at most
+two complex dimensions, a contradiction. Thus $\dim V=3$.
+
+No two $Q_i$ agree identically on $V$. Otherwise the associated
+block maps differ by an isometry of their images extending to an
+orthogonal map of the planes. At contacts two coordinates would be
+proportional or conjugate-proportional. In the latter case their
+product is constant, making the first row of \eqref{eq:real}
+proportional to the remaining row. Either case contradicts the
+four independent columns. The three $Q_i$ are also affinely
+independent. Otherwise one is a strict convex combination of the
+other two. Its kernel is the intersection of their kernels, zero
+since the sum is positive definite. A planar block on a three-space
+cannot have zero kernel.
+
+Choose projective coordinates on $V$ carrying the four selected
+points to $e_1,e_2,e_3,(1,1,1)^t$, possible by noncollinearity.
+Quadratics vanishing on these points are spanned by $uv-uw$ and
+$uv-vw$ in coordinates $(u,v,w)$. Two independent differences of
+the $Q_i$ form a basis of that space. The common projective zeros
+are exactly the four selected points. Thus all contacts have been
+found. Their projectors are linearly independent by conjugation
+with the inverse of the observed column matrix. The face is their
+simplex, and any representing probability measure on projectors
+is supported on these contacts, with unique weights.
+\end{proof}
+
+\section{A maximal subtraction in the phase cone}\label{sec:subtract}
+
+For a PSD matrix $G$ and nonzero $x\in\ran G$, set
+\[
+ \ell_G(x)=x^*G^+x,\qquad t_G(x)=1/\ell_G(x),
+\]
+where $G^+$ is the inverse on its range and zero on the kernel.
+Whitening on the range shows that $t_G(x)$ is the largest scalar
+$t$ with $G-t[x]\succeq0$. At this weight the rank drops by one.
+For a positive decomposition $G=\sum_j w_j[x_j]$,
+\begin{equation}\label{eq:cost}
+ \sum_j w_j\ell_G(x_j)=\tr(G^+G)=\rank G.
+\end{equation}
+Write $\widehat{\K}$ for the cone of nonnegative multiples of elements
+of $\K$. A PSD matrix with constant positive diagonal can be normalized
+by dividing by that diagonal. All the product-entry specifications of
+Lemma~\ref{lem:five} scale linearly under this operation.
+
+\begin{lemma}\label{lem:leverage}
+If $C\succ0$ belongs to $\K$, there is an $x\in\T^4$ such that
+$C-t_C(x)[x]\in\widehat{\K}$.
+\end{lemma}
+\begin{proof}
+Fix a phase vector $y$. The interval of $s\ge0$ such that
+$C-s[y]\in\widehat{\K}$ is compact and contains zero. Its upper
+endpoint is at most $t_C(y)<1$, since at the PSD endpoint the
+residual has rank three, and zero diagonal would force rank zero.
+If the endpoints agree we are done. Otherwise at the phase endpoint
+the normalized remainder is positive definite and on the boundary,
+since interior would permit further subtraction.
+
+Represent that remainder by finitely many phase vectors and restore
+the removed atom if its weight is positive. This gives simultaneously
+\[
+ C=\sum_j w_j[x_j],\qquad D=\sum_j w_j[v(x_j)] ,
+\]
+where $v$ is as in Lemma~\ref{lem:five}. The completion of the
+remainder has rank three by Lemma~\ref{lem:boundary}, so $\rank D\le4$.
+By \eqref{eq:cost} some common index satisfies
+$\ell_D(v(x_j))\le\ell_C(x_j)$. Put $x=x_j$.
+We can subtract $t_C(x)[v(x)]$ from $D$ while maintaining positivity.
+The result completes the normalized residual after the common scaling.
+Lemma~\ref{lem:five} gives the claim.
+\end{proof}
+
+The use of a common representing list in \eqref{eq:cost} matters.
+An unrelated low-rank completion does not give this comparison.
+
+\section{Pairs of phases in the inverse metric}\label{sec:pairs}
+
+For $C\in\Ell$, $C\succ0$, let $K=C^{-1}$ and put
+\[
+ \mathcal P_C=\{(x,y)\in\T^4\times\T^4:x^*Ky=0\}.
+\]
+Neither the next lemma nor the connectedness theorem requires that
+$C$ belong to $\K$.
+
+\begin{lemma}[Quadrilateral fibres]\label{lem:quadrilateral}
+For $0\le a\le b\le c\le d$ and $d>0$ the phase solutions of
+\[
+ au+bv+cw+dt=0
+\]
+exist exactly when $d\le a+b+c$. When nonempty the solution set is
+disconnected exactly when $a+d<b+c$. In that case the two real
+equations have independent differentials at every solution.
+\end{lemma}
+\begin{proof}
+The resultant lengths of the two pairs fill $[b-a,b+a]$ and
+$[d-c,d+c]$. Intersection is equivalent to the asserted polygon
+inequality. If $a+d<b+c$, then $a<b$ and the entire shorter
+interval lies strictly inside $(d-c,d+c)$. The two longer edges
+are never collinear, so their two angles give independent
+differentials. The sign of their oriented area separates the
+solutions, and conjugation reverses it.
+
+Otherwise the common lengths fill $[d-c,a+b]$. For $a>0$ and
+$d>c$, rotate the resultant to a fixed ray. The two triangle
+solutions for each pair vary continuously with length, with two
+reflection choices. The choices for the longer pair merge at the
+left endpoint and those for the shorter pair at the right. These
+four branches therefore have connected union, including a singleton
+interval where both triangles are flat. Restoring the overall phase
+keeps it connected. For $a=0$, the conditions give $d=b+c$ and
+the nonzero edges are aligned, with arbitrary phases on zero edges.
+For $d=c$ we must have $a=b$. At resultant zero the two pairs
+separately cancel, a connected family meeting the closure of every
+positive-length branch. This covers all tied and zero cases.
+\end{proof}
+
+
+\begin{theorem}[Connectedness]\label{thm:connected}
+The space $\mathcal P_C$ is connected and projects onto both tori.
+\end{theorem}
+\begin{proof}
+Fix $x$ and write $p=Kx$. The PSD matrix
+$R=C-t_C(x)[x]$ has rank three and positive constant diagonal.
+Its kernel is spanned by $p$. In a Gram representation by equal-norm
+vectors the kernel relation implies the polygon inequality on
+$|p_i|$. Hence $F_x=\{y\in\T^4:p^*y=0\}$ is nonempty by
+Lemma~\ref{lem:quadrilateral}, allowing permutation and phase changes.
+
+\smallskip\noindent
+\emph{At least one fibre is connected.}
+Otherwise the shortest $|p_h|$ is unique by the strict inequality
+of Lemma~\ref{lem:quadrilateral}. Its index is fixed by continuity
+on $\T^4$. For every $i\ne h$, row $i$ of $K$ never annihilates
+a phase vector. The polygon criterion forces a strictly dominant
+entry. It must be the diagonal, because for $j\ne i$,
+\[
+ |K_{ij}|=\left|\sum_{k\ne j}K_{ik}C_{kj}\right|
+       \le\sum_{k\ne j}|K_{ik}|
+\]
+by $KC=I$ and $|C_{kj}|\le1$. Let
+$g_i=K_{ii}-\sum_{j\ne i,h}|K_{ij}|>|K_{ih}|$.
+Set $x_i=1$ and take the phases at $j\ne i,h$ so that
+$K_{ij}x_j$ is nonpositive real. Vary $x_h=z$. For some fixed
+complex $u$ we have for every $z\in\T$
+\[
+ |u+K_{hh}z|<|g_i+K_{ih}z|.
+\]
+Aligning $K_{hh}z$ with $u$ gives $|u|+K_{hh}<g_i+|K_{ih}|$.
+Minimizing the right side gives
+$K_{hh}-|u|<g_i-|K_{ih}|$. Thus $K_{hh}<g_i$ for all $i\ne h$.
+
+Choose any $j\ne h$ and put $y=C_{\bullet j}-C_{hj}C_{\bullet h}$.
+Then $y_h=0$, $y_j=1-|C_{hj}|^2>0$ and
+$Ky=e_j-C_{hj}e_h$. Choose $i$ maximizing $|y_i|$.
+Diagonal dominance and the preceding inequality imply
+\[
+ 1\ge |(Ky)_i|\ge g_i |y_i|>K_{hh}(1-|C_{hj}|^2)\ge1 .
+\]
+The last inequality follows from the two-coordinate principal
+inverse bound, or Cauchy--Schwarz applied to $C^{-1/2}e_h$ and
+$C^{1/2}(e_h-C_{jh}e_j)$. This contradiction proves the claim.
+
+\smallskip\noindent
+\emph{A separation is impossible.}
+If the pair space splits into two nonempty relatively open and
+closed parts, their first projections are closed by compactness
+and cover the torus. A point lying in only one projection is
+interior to it. At a point in both projections the fibre is
+disconnected. The last assertion of Lemma~\ref{lem:quadrilateral}
+permits solving for two angles of $y$ locally by the real implicit
+function theorem near a point of each part. In particular both
+projections contain a neighborhood. Thus both projections are open
+as well as closed and equal the whole torus, contradicting the
+connected fibre just constructed. Symmetry gives surjectivity for
+the other projection.
+\end{proof}
+
+\section{Vanishing of a signed cubic}\label{sec:length}
+
+\begin{lemma}[Rank two]\label{lem:two}
+Let $R\succeq0$ have rank two and constant diagonal. It is a positive
+sum of two phase projectors precisely when $\oo(R)=0$.
+\end{lemma}
+\begin{proof}
+Divide by the positive diagonal and write $R_{ij}=v_i^*v_j$ for unit
+vectors in $\CC^2$. With $\sigma$ the three Pauli matrices define unit
+Bloch vectors $p_i\in\RR^3$ by $[v_i]=(I+p_i\cdot\sigma)/2$.
+The trace of the product of three such projectors gives
+$T_{ijk}=\det(p_i,p_j,p_k)/4$. Therefore
+\[
+ 4\oo(R)=\det(p_2-p_1,p_3-p_1,p_4-p_1)
+\]
+in this normalization. Vanishing is equivalent to a unit direction
+$n$ with the four $n\cdot p_i$ equal. In the eigenbasis of
+$n\cdot\sigma$ each spinor has the same two squared coordinate
+moduli $(1\pm n\cdot p_i)/2$. The two Gram summands are then phase
+projectors with these weights. Conversely a two-atom representation
+gives exactly such a Gram realization and hence zero determinant.
+\end{proof}
+
+\begin{lemma}[Cubic cancellation]\label{lem:cubic}
+Let $R$ be Hermitian, $R=\sum_j w_j[y_j]$ with $y_j\in\T^4$ and
+$w_j>0$. If $s_j>0$ and $\sum_j w_j/s_j=3$, then
+\[
+ \sum_j \frac{w_j}{s_j}\,\oo(R-s_j[y_j])=0 .
+\]
+\end{lemma}
+\begin{proof}
+For each phase vector $y$ the cubic $\oo(R-s[y])$ is affine in $s$.
+Indeed conjugate by $\diag(\bar y)$ to make $y$ all ones.
+The cubic coefficient is real before taking the imaginary part.
+For each triangle the quadratic coefficient is the imaginary part
+of the sum of its three directed edge entries. Each edge occurs with
+opposite orientations in the alternating sum, cancelling these
+coefficients. Thus
+$\oo(R-s[y])=\oo(R)-s\,D\oo_R([y])$.
+Summing with the indicated weights gives
+$3\oo(R)-D\oo_R(R)=0$ by homogeneity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+First take $C\succ0$ in $\K$. For $(x,y)\in\mathcal P_C$, define
+\[
+ B(x,y)=C-t_C(x)[x]-t_C(y)[y],\qquad
+ b(x,y)=\oo(B(x,y)).
+\]
+Whitening by $C^{-1/2}$ subtracts orthogonal rank-one projections.
+Consequently $B$ is PSD of rank two with constant diagonal.
+The function $b$ is continuous. Any zero completes a four-term
+representation by Lemma~\ref{lem:two}.
+
+Take $x$ from Lemma~\ref{lem:leverage} and represent
+$R=C-t_C(x)[x]=\sum_j w_j[y_j]$ with positive weights.
+Each $y_j$ lies in the range of $R$, so $x^*Ky_j=0$.
+Whitening as above shows that $t_R(y_j)=t_C(y_j)$.
+Equation~\eqref{eq:cost} gives $\sum_j w_j/t_C(y_j)=3$.
+By Lemma~\ref{lem:cubic} the values $b(x,y_j)$ have a positive
+weighted sum equal to zero. Hence the continuous image of the
+\emph{whole} connected pair space contains zero by
+Theorem~\ref{thm:connected}. Using just the fibre at the selected
+$x$ would be unjustified.
+
+Every singular member is a limit of positive definite members by
+mixing with $I$. The four-atom parameter space, allowing zero weights,
+is compact. This proves the upper bound. Matrix rank gives the
+positive definite lower bound, and Example~\ref{ex:flat} below gives
+rank-three sharpness.
+\end{proof}
+
+The proof yields a second test specific to rank three.
+It also identifies the parameter that controls the least length.
+
+\begin{corollary}\label{cor:rankthree}
+Suppose $R\in\Ell$ has rank three. For $y\in\ran R\cap\T^4$ let
+$\phi(y)=\oo(R-t_R(y)[y])$. Then
+\[
+ R\in\K\quad\Longleftrightarrow\quad
+ \min\phi\le0\le\max\phi .
+\]
+The toroidal rank is three exactly when $\phi$ has a zero. In
+particular, if the sorted kernel moduli $a\le b\le c\le d$ satisfy
+$a+d\ge b+c$, every toroidal such $R$ has length three.
+\end{corollary}
+\begin{proof}
+The domain is compact and nonempty by the Gram polygon argument.
+Necessity follows from \eqref{eq:cost} and Lemma~\ref{lem:cubic}.
+For sufficiency choose a phase vector $x$ outside $\ran R$,
+possible since the torus spans. For $0<\epsilon<1$ set
+$C=(1-\epsilon)R+\epsilon[x]$. Then $C\succ0$,
+$t_C(x)=\epsilon$ by the rank drop, and each $y$ in the displayed
+domain is a mate of $x$. Whence $b(x,y)=(1-\epsilon)^3\phi(y)$.
+By connectedness there exists a zero somewhere on $\mathcal P_C$,
+and hence a four-atom representation of $C$. Let $\epsilon\to0$.
+If $\phi$ vanishes, Lemma~\ref{lem:two} gives three atoms for $R$.
+Conversely, in a representation by exactly three atoms the columns
+must be independent. Deleting any one lowers the rank to two,
+so its assigned weight is maximal and the residual uses two atoms. The final statement follows from
+Lemma~\ref{lem:quadrilateral}.
+\end{proof}
+
+
+\section{Two rank obstructions}\label{sec:examples}
+
+\subsection{Rank in the lift}
+There are sixteen independent real constraints in \eqref{eq:paired}
+at $q=3$. Six fix the diagonal, three complex equations identify the
+within-block off-diagonals, and two complex equations identify the
+cross-diagonal entries. The count eleven used in the argument of
+\cite[Appendix~A.1]{SSA} is consistent with counting each complex
+equation once. The real dimension bound on the rank of an extreme
+point is four. The following example attains it. This concerns a
+step in the proof of the rank reduction, without contradicting the
+projected equivalence of \cite[Lemma~11]{SSA}.
+
+\begin{example}\label{ex:extreme}
+Let $H$ have the six rows
+\[
+ 2e_1^t,\quad 2e_2^t,\quad a=(1,1,-i,-1),\quad
+ 2e_3^t,\quad 2e_4^t,\quad b=(-i,1,1,1).
+\]
+Then $T=HH^*/4$ belongs to $\F_3$ and both $T$ and $\pi T$ have rank
+four. If $T$ were the midpoint of two feasible matrices, positivity
+would force their difference to be $HXH^*$ with $X$ Hermitian and
+satisfying the homogeneous equations. The coordinate rows give
+zero diagonal in $X$. Set $X_{12}=X_{34}=x$, $X_{13}=X_{24}=y$,
+$X_{14}=z$, $X_{23}=w$, using the block equalities. The remaining
+within-block comparisons give
+\[
+ i(y-\bar y)-z-\bar w=0,\qquad i(w-\bar z)-y-\bar y=0 .
+\]
+Thus $z=w=-i\bar y$. Comparing the last cross diagonal with the first
+gives $0=aXb^*-4y=(1-i)(x-\bar x)-2i\bar y$, so
+$y=(1+i)\Im x$ and $z=w=-y$. The equations $aXa^*=bXb^*=0$
+reduce to $\Re((1+i)x)=\Re((1-i)x)=0$. Hence $X=0$. This proves
+extremality. The same injectivity precludes any distinct feasible
+matrix supported on $\ran T$, in particular a paired projector.
+Yet $\pi T$ is the uniform mixture of
+\[
+ \left[\left(1,p,(1+p+q-pq)/2,iq\right)^t\right],\qquad
+                   p,q\in\{-1,1\},
+\]
+by orthogonality of $1,p,q,pq$. Their paired completions give a
+different lift.
+\end{example}
+
+\subsection{Flatness and length}
+Sinjorgo \cite[Sec.~1.5, p.~16]{Thesis} explicitly identified errors
+in the proofs of Theorem~4 and Lemma~11 of \cite{SSA} and replaced
+them with weaker results in Lemma~3.33, Theorem~3.34 and Lemma~3.35.
+The unrestricted rank-length identity in \cite[Theorem~4]{SSA}
+fails by \cite[Example~16]{GL}. A PSD subtraction at the maximal
+weight can leave the phase cone.
+The following example also tests the stronger flat-extension
+description in \cite[Remark~6]{SSA} and \cite[Remark~3.37]{Thesis}.
+
+\begin{example}\label{ex:flat}
+In the original order of \eqref{eq:basis} let $X$ be the uniform
+mixture of
+\[
+ [(1,ip,(3+4ip)/5,q)^t],\qquad p,q\in\{-1,1\}.
+\]
+It has rank three by the orthogonality of the first, second and
+fourth coordinates. In any representing ensemble set the first
+phase to one. The range relation forces $y=(3+4x)/5$ on every
+atom, so $|y|=1$ forces $x=\pm i$. Each sign has weight one half.
+Orthogonality of $z$ to $1,x$ gives zero conditional mean of $z$
+on each sign, requiring at least two atoms per sign.
+
+In any six-row Gram realization use the labels to denote the Gram
+vectors, with inner product linear in the first argument.
+The vectors $1,x,z$ are orthonormal and $y=(3+4x)/5$.
+Repeated differences give
+$\langle1,y/x\rangle=4/5$ and
+$\langle y,y/x\rangle=\langle x,1\rangle=0$. Thus
+$\langle x,y/x\rangle=-3/5$, and saturation of the norm gives
+$y/x=(4-3x)/5$. The vector $z/x$ is orthogonal to $1,y/x,z$
+by the same identities and therefore also to $x$. This determines
+the lift uniquely and forces rank four.
+
+Translating the six exponents by the exponent of $x$ gives
+$(x,x^2,xy,xz,y,z)$, preserving all differences. Any moment
+extension on all monomials of total degree at most $k\ge2$ in
+the three free phases contains this block. None is flat over $X$.
+The four-atom representation gives extensions of rank four in every
+such degree. In particular exactness of the projection in
+Theorem~\ref{thm:lift} holds alongside failure of this rank-preserving
+extension property.
+\end{example}
+
+\section*{Verification and scope}
+The accompanying Lean 4.33.1 project verifies the projection,
+the sum of squares formula for real linear objectives, both rank
+examples, the membership inequality, the four-atom bound and
+Corollary~\ref{cor:rankthree}. An affine constant cancels on subtracting
+the minimum. The alternating cubic in Lean has the opposite overall
+sign, which preserves zeros, weak sign straddling and squares.
+The classification of proper exposed faces meeting the positive
+definite cone and the associated uniqueness assertion have written
+proofs only. The arguments are independent of numerical optimization.
+
+OpenAI Codex contributed extensively to the mathematics, formalization,
+checking and writing. The manuscript is primarily AI-generated and
+has not undergone human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GL}
+M.~Girard, D.~Leung, J.~Levick, C.-K.~Li, V.~Paulsen, Y.-T.~Poon
+and J.~Watrous,
+\emph{On the mixed-unitary rank of quantum channels},
+\arx{2003.14405}.
+\bibitem{JLLL}
+F.~Jarre, F.~Lieder, Y.-F.~Liu and C.~Lu,
+\emph{Set-completely-positive representations and cuts for the
+max-cut polytope and the unit modulus lifting},
+\href{https://doi.org/10.1007/s10898-019-00813-x}{J. Global Optim. 76 (2020), 913--932}.
+\bibitem{LT}
+C.-K.~Li and B.-S.~Tam, \emph{A note on extreme correlation matrices},
+\href{https://cklixx.people.wm.edu/corr.pdf}{SIAM J. Matrix Anal. Appl.
+15 (1994), 903--908}.
+\bibitem{Thesis}
+L.~Sinjorgo,
+\emph{Semidefinite programming approaches for stable set and max-cut
+problems}, Tilburg University,
+\href{https://doi.org/10.26116/tisem.63859127}{CentER Dissertation Series}.
+\bibitem{SSA}
+L.~Sinjorgo, R.~Sotirov and M.~F.~Anjos,
+\emph{Cuts and semidefinite liftings for the complex cut polytope},
+\href{https://doi.org/10.1007/s10107-024-02147-3}{Math. Program.
+218 (2026), 119--168}, \arx{2402.04731}.
+\end{thebibliography}
+\end{document}
+

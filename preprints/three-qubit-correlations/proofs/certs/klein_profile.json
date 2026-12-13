@@ -1,0 +1,22 @@
+{
+  "all_UPBs_separable": false,
+  "case": "triangle",
+  "costs": [
+    "9/8",
+    "9/8",
+    "11/16"
+  ],
+  "retentions": [
+    "3/4",
+    "1",
+    "1"
+  ],
+  "score": "45/44",
+  "separable": false,
+  "squared_sines": [
+    "1/2",
+    "2/11",
+    "2/11"
+  ],
+  "supremum": "45/44"
+}

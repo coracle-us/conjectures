@@ -1,0 +1,10 @@
+paper/main.tex sha256 49d763563508486eb952e0ff17ff7c34e766dc11ad3d6fb0df0b3f80a19a8a95
+PASS symbolic | norm, 5 inverse identities, 2 Hermitian determinants, degree 6, Gram and noise identities
+PASS Pauli | 10 anticommutators, 40 partial transposes, 27 strings, 64 sign assignments, 64 product orbits, 10 signed axes, 69 rank-8 mixtures, GHZ expansion
+PASS scaled lattice | 19932 evaluations, PPT entangled 460, R=1,centered 352, R=1,offset 100, R>1,ordinary 260, R>1,singular 112, corner 164, edge 116, outside 18368
+PASS controls | either determinant alone fails, cubic sign matters, fixing all three pair coordinates can fail
+PASS pencil lower bound | boundary pool 2640 points, ranks mod 1009 [108, 58, 58, 28], total 252/252
+PASS channels | 56 direct 8x8 complement/depolarization/reconstruction checks
+PASS unequal profile | 1000 squared-retention triples, degenerate 6, long 180, negative 460, triangle 157, zero 197, 64000 direct UPB comparisons
+PASS thresholds | 5/6 < Shifts squared critical retention < 6/7, rates (3/4,1,1) give Shifts 61/64 vs optimum 45/44, radial t^2=1/2
+All independent exact checks passed.

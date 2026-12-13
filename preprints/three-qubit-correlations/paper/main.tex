@@ -1,0 +1,496 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Two correlation matrices decide separability in a three-qubit family},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Two correlation tests for three qubits]{Two correlation matrices decide separability in a three-qubit family}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{unextendible product bases, local depolarization, correlation matrices, full separability, length, Clifford algebras}
+\begin{document}
+
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ot}{\otimes}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\K}{\mathcal K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\LH}{\mathcal L}
+\newcommand{\iprod}{\mathcal D}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\g}{\gamma}
+
+\begin{abstract}
+We describe the full separability region of a five-dimensional
+ball of three-qubit states containing all the unextendible
+product basis states up to local bases. Two $3\times3$ complex
+correlation matrices give an exact test. Their direct sum has
+the smallest size possible for a Hermitian linear matrix
+inequality in the given coordinates. Every separable state in
+the ball is a convex combination of at most two orbits of four
+product states each. The number of terms can always equal the
+rank. This gives the threshold under independent local
+depolarization, including the exact set of triples of noise
+levels which destroy the entanglement of every three-qubit
+unextendible product basis state.
+\end{abstract}
+\maketitle
+
+\section{The ball and the result}
+Use the real Pauli matrices $Z=\diag(1,-1)$ and
+$X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+in a local frame at each qubit. Juxtaposition denotes tensor
+product. In order, set
+\[
+        P=(XXI,\,ZIX,\,IZZ,\,ZXZ,\,XZX),
+        \qquad x=(A,B,C,U,V)\in\RR^5,\qquad
+        \rho(x)=\frac{I+x\cdot P}{8}.
+\]
+Write $\|x\|$ for the Euclidean norm. The five strings
+anticommute in pairs, so $(x\cdot P)^2=\|x\|^2 I$. Since
+each is traceless, $\rho(x)$ has eigenvalues
+$(1\pm\|x\|)/8$, four of each counting multiplicities.
+The physical region is the unit ball, and all these states
+are invariant under every partial transpose in these bases.
+We consider full separability, meaning a convex combination
+of projectors on pure three-site products. The least number
+of such terms is the length.
+
+\begin{theorem}\label{thm:body}
+For each physical $x$ the following are equivalent.
+\begin{enumerate}
+\item $\rho(x)$ is fully separable.
+\item Both of the following complex correlation matrices are
+positive semidefinite for $\sigma=\pm1$
+\begin{equation}\label{eq:L}
+ L_\sigma(x)=\begin{pmatrix}
+ 1&A&B\\
+ A&1&\sigma C+\ii(U+\sigma V)\\
+ B&\sigma C-\ii(U+\sigma V)&1
+ \end{pmatrix}.
+\end{equation}
+\item $\|x\|^2+2|UV-ABC|\le1$.
+\end{enumerate}
+Each separable state in this family has length equal to its
+rank, four on the sphere and eight in the interior of the ball.
+\end{theorem}
+
+The proof also gives two product orbits for each interior
+separable state. The distinction between the sphere and
+the interior refers throughout to the physical ball.
+
+\subsection*{Relation to previous results}
+Bennett and coauthors introduced unextendible product bases
+(UPBs) and their bound entangled states \cite{BB}.
+Bravyi classified the three-qubit UPBs \cite{Br}.
+Qian and Zhang \cite[Section 4]{QZ} reduced the white-noise
+problem for this class to the convex hull of an orbit image,
+characterized the image and found the threshold by a
+determinant inequality. They also gave an eight-term
+decomposition at that threshold. Their second discussion
+question \cite[Section 6, item 2]{QZ} concerns local depolarization. For an earlier
+sufficient range for a UPB under equal local depolarization
+see Filippov, Melnikov and Ziman \cite[Table I and note 86]{FMZ}.
+Their note does not specify the angles. Wan and Guo
+\cite{WG} study the canonical Shifts witness. We use the five coordinates of
+Qian and Zhang in real Pauli frames. The two tests
+in \eqref{eq:L} describe the entire hull, and a common chord
+of two quadrics gives the length. We derive individual and
+worst-case local noise laws below. The white-noise value
+$1-1/\sqrt2$ occurs already for known GHZ-diagonal examples
+\cite{Gu,HK,QZ}. Our optimization is limited to the ball above.
+
+\section{Product orbits}
+Take the three nontrivial characters of $\K=(\mathbb Z/2)^2$,
+denoted $a,b,c$ with $abc=1$. Act on the Pauli directions
+$X,Z$ by the respective signs
+\[
+                 (a,b),\qquad (a,c),\qquad (b,c)
+\]
+at sites one, two and three. Every pair of signs is realized
+by a local unitary conjugation, using the two Pauli matrices
+and their product. The strings in $I,X,Z$ fixed by the group
+are the identity and precisely the five strings above. Indeed
+a fixed pair has the same character twice, and a fixed triple
+has all three characters.
+
+Every fully separable state in this real section is a
+mixture of real products. Average each product over all
+partial transposes. On each site this replaces a projector
+by its real part, a positive real symmetric matrix.
+Diagonalize locally. Averaging the resulting real products
+over $\K$ preserves $\rho(x)$. For unit real qubit vectors
+with $(X,Z)$ expectations $(s_j,c_j)$, $s_j^2+c_j^2=1$,
+the orbit average is $\rho(m)$ with
+\begin{equation}\label{eq:image}
+    m=(s_1s_2,c_1s_3,c_2c_3,c_1s_2c_3,s_1c_2s_3).
+\end{equation}
+Thus the separable region is the convex hull of this image.
+
+\begin{lemma}[Qian and Zhang \cite{QZ}]\label{lem:image}
+The image in \eqref{eq:image} is
+$\mathcal M=\{x:\|x\|=1,\ UV=ABC\}$.
+\end{lemma}
+\begin{proof}
+We recall their inverse for use in the construction. Both
+equations follow by multiplication. Conversely, if
+$|A|,|B|,|C|<1$, set
+\[
+ c_1^2=\frac{B^2+U^2}{1-C^2},\qquad
+ c_2^2=\frac{C^2+V^2}{1-B^2},\qquad
+ c_3^2=\frac{C^2+U^2}{1-A^2}.
+\]
+The values lie in $[0,1]$. Substitution using
+$U^2V^2=A^2B^2C^2$ and the norm equation gives the five
+squared coordinates in \eqref{eq:image}. For instance
+$(A^2+V^2)(A^2+U^2)=A^2(1-C^2)(1-B^2)$.
+For the signs, each of the six variables occurs in exactly
+two products, encoded by an edge between their two labels.
+The graph on the five products is the connected complete
+bipartite graph with sides of sizes three and two. Edge
+signs realize every sign list of even parity, by working
+from the leaves of a spanning tree. The relation $UV=ABC$
+gives that parity when no product is zero. Otherwise complete
+the signs at zero products arbitrarily to have even parity.
+If one of $|A|,|B|,|C|$ equals one, choose the two corresponding
+factors of absolute value one and the other two components
+at those sites zero. This realizes the required point.
+\end{proof}
+
+\section{Two inequalities and one chord}
+The determinants in \eqref{eq:L} are
+\begin{equation}\label{eq:det}
+ F_\sigma(x)=1-A^2-B^2-C^2+2\sigma ABC-(U+\sigma V)^2
+            =1-\|x\|^2-2\sigma(UV-ABC).
+\end{equation}
+For $x$ in the physical ball, nonnegativity of these
+determinants suffices for the two matrices to be PSD.
+Indeed $|A|,|B|,|C|\le1$, and
+\[
+      (\sigma C-AB)^2+(U+\sigma V)^2
+          \le(1-A^2)(1-B^2)
+\]
+also implies $C^2+(U+\sigma V)^2\le1$ by
+$2\sigma ABC\le A^2+B^2$. Conversely the two PSD conditions
+imply the norm bound by adding their determinants.
+
+Both determinants vanish on $\mathcal M$. The two matrix
+inequalities hold there and thus on the whole convex hull.
+For sufficiency fix $A,B,C$. In coordinates
+$P'=U+V$, $Q'=U-V$ the determinant inequalities form a
+rectangle. At each corner both determinants vanish, so the
+corner belongs to $\mathcal M$. This proves all equivalences
+in Theorem~\ref{thm:body}.
+
+\begin{lemma}\label{lem:chord}
+Every point of this hull lies on a segment between two points
+of $\mathcal M$. One may prescribe any two of $A,B,C$
+to be unchanged at both endpoints.
+\end{lemma}
+\begin{proof}
+By symmetry choose $A,C$. Put $t=B$, $a=AC$,
+$s=(1-A^2)(1-C^2)$, $u=U+V$ and $v=U-V$. Then
+\[
+          F_+=s-(t-a)^2-u^2,\qquad F_-=s-(t+a)^2-v^2 .
+\]
+If one determinant is zero, a rectangle edge suffices.
+Otherwise arrange $R=F_+/F_-\ge1$, interchanging $u,v$ and
+negating the auxiliary $a$ if needed.
+
+We exhibit a line through the point with $F_+=RF_-$ along
+its entire length. For $R=1$ the equation is
+$4at=u^2-v^2$. If $a\ne0$ take the direction
+$((u-v)/(2a),1,1)$ in $(t,u,v)$, and if $a=0$ take $(1,0,0)$.
+For $R>1$ put
+\[
+     \xi=\sqrt{R-1}\left(t+\frac{R+1}{R-1}a\right),
+                   \qquad \eta=\sqrt R\,v .
+\]
+The equation becomes
+\[
+           \xi^2+\eta^2-u^2=(R-1)s+\frac{4Ra^2}{R-1}>0.
+\]
+Choose a planar unit vector $n$ with $(\xi,\eta)\cdot n=u$.
+The line of direction $(n,1)$ in $(\xi,\eta,u)$ remains
+on the indicated level, by expanding the squares.
+
+In each case $F_+$ along the line is a strictly concave
+quadratic positive at the given point. Its two roots give
+the simultaneous boundary points. If those parameters are
+$t_-<0<t_+$ with the given point at parameter zero, the
+weight of the first is $t_+/(t_+-t_-)$. Undo any interchange.
+\end{proof}
+
+Each endpoint is an average of four product states by
+Lemma~\ref{lem:image}. Since a sum of $k$ pure projectors
+has rank at most $k$, this proves the length assertion.
+
+\begin{proposition}
+In the original five variables, every single Hermitian affine
+pencil describing this region without auxiliary variables
+has size at least six. This is attained by $L_+\oplus L_-$.
+\end{proposition}
+\begin{proof}
+Compress off any common kernel. The constant term at the
+origin must then be positive definite. Indeed, for any
+kernel vector, positivity at small opposite perturbations
+forces zero quadratic form at both points, hence both
+matrices kill that vector. Varying the direction shows
+it lies in the common kernel. The determinant polynomial is
+therefore nonzero and vanishes on the boundary of the region.
+
+Each $F_\sigma$ divides this polynomial. In the independent
+variables $P',Q'$ used above, divide by $F_+$ as a monic
+quadratic up to sign in $P'$. For an open set of small
+$A,B,C,Q'$ both distinct roots are boundary points, since
+$F_->0$ there. The affine remainder vanishes at two distinct
+values, so both coefficients vanish on an open set and
+are identically zero. For $F_-$ use $Q'$ instead. The two
+factors are relatively prime, since any common divisor is
+independent of both $P',Q'$ and divides the constant leading
+coefficient. The determinant thus has degree at least six.
+\end{proof}
+
+
+\section{Independent depolarization of UPB states}
+Write $|t\rangle=(\cos t,\sin t)^T$. In Bravyi's form
+\cite{Br} the four orthogonal products of a three-qubit UPB
+are
+\[
+ |0,0,0\rangle,\quad |\tfrac\pi2,\theta_2,\theta_3\rangle,\quad
+ |\theta_1,\tfrac\pi2,\theta_3+\tfrac\pi2\rangle,\quad
+ |\theta_1+\tfrac\pi2,\theta_2+\tfrac\pi2,\tfrac\pi2\rangle,
+\]
+using angle labels in all three positions, with
+$0<\theta_j<\pi/2$. If $\Pi$ is the sum of the four projectors,
+the associated state is $(I-\Pi)/4$. Choose the Pauli frames
+so the expectations at angle $t_j$ are
+$(\sin(2t_j-\theta_j),\cos(2t_j-\theta_j))$. The four products
+form one orbit of the sign action. Put
+\begin{align*}
+ a&=\sin\theta_1\sin\theta_2,&
+ b&=\cos\theta_1\sin\theta_3,&
+ c&=\cos\theta_2\cos\theta_3,\\
+ e&=\cos\theta_1\sin\theta_2\cos\theta_3,&
+ f&=\sin\theta_1\cos\theta_2\sin\theta_3,&
+ s&=\prod_j\sin(2\theta_j).
+\end{align*}
+The orbit average $\Pi/4$ has vector $(a,-b,c,-e,f)$.
+The state has its negative. Here
+$abc=ef=s/8$ and $a^2+b^2+c^2+e^2+f^2=1$.
+
+At site $j$ apply the channel
+$H\mapsto r_j H+(1-r_j)\tr(H)I/2$ with $0\le r_j\le1$.
+Write $x_j=r_j^2$ and
+\[
+             \alpha=x_1x_2,\quad \beta=x_1x_3,\quad
+             \g=x_2x_3,\quad D=x_1x_2x_3 .
+\]
+\begin{theorem}\label{thm:noise}
+After these channels, full separability is equivalent to
+\begin{equation}\label{eq:law}
+        \Phi=\alpha a^2+\beta b^2+\g c^2+D(e^2+f^2+4ef)\le1 .
+\end{equation}
+For equal retentions $r$, put $x=r^2$, $S=a^2+b^2+c^2$.
+The largest separable retention is the square root of the
+unique root in $(0,1)$ of
+\begin{equation}\label{eq:root}
+                  Sx^2+(1-S+s/2)x^3=1.
+\end{equation}
+The smallest such root over all UPBs solves $3x^2(1+x)=4$.
+It occurs only at $\theta_1=\theta_2=\theta_3=\pi/4$,
+the Shifts basis up to local choices.
+\end{theorem}
+\begin{proof}
+Each Pauli coefficient acquires the product of the retentions
+on its support. The two cubic and quadratic monomials $ABC$
+and $UV$ in the test both acquire the factor $D$. Their
+original values are $ef$ and $-ef$. This proves
+\eqref{eq:law}. The common-retention expression increases
+strictly from zero to $1+s/2>1$. Also $S\le1-s/4$ by
+$e^2+f^2\ge2ef$. Hence for $x\in[1/3,1]$,
+\[
+       \Phi\le x^2\left(1+\tfrac{s}{4}(3x-1)\right)
+          \le\tfrac34x^2(1+x).
+\]
+The latter increases through one in $(1/3,1)$. Equality at
+that point requires $s=1$, attained by the indicated basis.
+\end{proof}
+
+For comparison, global white noise multiplies all five
+coordinates by the same retention $t$. The test becomes
+$t^2+(s/4)t^2(1+t)\le1$, equivalent to
+$s t^2+4t\le4$. This recovers the result of \cite{QZ}.
+
+\subsection{When does a given channel work for every UPB?}
+
+\begin{theorem}\label{thm:profile}
+Put $p=3D-\alpha$, $q=3D-\beta$, $h=3D-\g$.
+If $p,q,h>0$ and $1/p,1/q,1/h$ are the side lengths of
+a nondegenerate triangle, the supremum of $\Phi$ over UPBs is
+\begin{equation}\label{eq:opt}
+       3D-\frac{p+q+h}{2}+
+              \frac14\left(\frac{pq}{h}+\frac{ph}{q}
+                                      +\frac{qh}{p}\right).
+\end{equation}
+In all other cases the supremum is
+$\max(\alpha,\beta,\g)$. All UPB outputs are fully separable
+if and only if this supremum is at most one.
+\end{theorem}
+\begin{proof}
+Allow limiting angles, since the open cube is dense.
+By Lemma~\ref{lem:image} the triples of nonnegative magnitudes
+$a,b,c$ obtained are precisely
+\[
+                    a^2+b^2+c^2+2abc\le1 .
+\]
+Indeed the missing nonnegative $e,f$ are determined up to
+order by their sum of squares and product. Apply the lemma
+to $(a,-b,c,-e,f)$ and take absolute values of the local
+sines and cosines to recover angles in the closed cube.
+Now
+\[
+       \Phi=D+(\alpha-D)a^2+(\beta-D)b^2+(\g-D)c^2+4Dabc.
+\]
+All coefficients are nonnegative, so the maximum occurs
+somewhere on $a^2+b^2+c^2+2abc=1$. There $e=f$ and the
+expression is $3D-pa^2-qb^2-hc^2$. If the least of $p,q,h$
+is nonpositive, the minimum of the weighted sum is that
+least value, since $a^2+b^2+c^2\le1$ and a coordinate
+vertex attains the bound.
+
+Assume now $p,q,h>0$. For any boundary point take planar unit
+vectors $z_1,z_2,z_3$ with pairwise inner products
+\[
+        z_2\cdot z_3=2a^2-1,\qquad z_1\cdot z_3=2b^2-1,
+        \qquad z_1\cdot z_2=2c^2-1.
+\]
+The two-by-two principal minors of the proposed Gram matrix
+are nonnegative and its determinant is
+$4(4a^2b^2c^2-(1-a^2-b^2-c^2)^2)=0$, proving existence.
+Expansion gives a certificate
+\begin{align*}
+  pa^2+qb^2+hc^2
+  &=H+\tfrac{pqh}{4}\|z_1/p+z_2/q+z_3/h\|^2,\\
+  H&=\tfrac12(p+q+h)-\tfrac14(pq/h+ph/q+qh/p).
+\end{align*}
+If the reciprocal lengths form a strict triangle, choose
+$z_1,z_2,z_3$ along its oriented sides in cyclic order.
+The sum in the norm is then zero. Indeed if $L,M,N$ are
+the opposite angles, take
+$a=\sin(L/2)$, $b=\sin(M/2)$, $c=\sin(N/2)$.
+These give the required inner products and the boundary
+equation since $c=\sqrt{(1-a^2)(1-b^2)}-ab$.
+All five magnitudes are positive, giving an actual UPB.
+Otherwise the triangle inequality gives a lower bound for
+the norm equal to the longest reciprocal minus the sum of
+the other two. Attain it by taking the vector corresponding
+to the longest reciprocal opposite to the other two.
+The matching vertex has one of $a,b,c$ equal to one and the
+other two zero, with cost $\min(p,q,h)$. This proves the
+formula, including degenerate profiles by the preceding
+cases.
+\end{proof}
+
+\begin{example}
+For $(r_1,r_2,r_3)=(3/4,1,1)$ the Shifts score is $61/64$.
+The choice $\theta_1=\pi/4$ and
+$\sin^2\theta_2=\sin^2\theta_3=2/11$ gives
+$a^2=b^2=1/11$, $c=9/11$ and $e=f=3/11$.
+Its score is $45/44$, attaining \eqref{eq:opt}. Thus a
+channel can disentangle Shifts while preserving entanglement
+of a less symmetric UPB.
+\end{example}
+
+\section{Scope of the robustness result}
+For a unit vector $y\in\RR^5$ consider $\rho(ty)$ with
+$0\le t\le1$. Write $x=ty$. Then
+\[
+     2|UV-ABC|\le U^2+V^2+2|ABC|\le\|x\|^2.
+\]
+Indeed $2|ABC|\le 2(A^2+B^2+C^2)^{3/2}/(3\sqrt3)$.
+Thus $t\le1/\sqrt2$ guarantees full separability in the
+entire ball. Equality in the bound for nonzero $x$ requires
+$A=B=C=0$ and $|U|=|V|$. For a unit direction of this
+form the separable radial interval ends exactly at
+$1/\sqrt2$. All other directions are still separable
+slightly beyond this value by continuity. This identifies
+all maximizers in this family. It does not optimize over
+rank-four PPT entangled states outside it.
+
+These four directions are locally unitarily equivalent to
+a known GHZ-diagonal example. For $D_\pm=(X\pm Y)/\sqrt2$
+with $Y$ the third Pauli matrix,
+\[
+ \frac{D_-D_+D_++D_+D_-D_-}{\sqrt2}
+     =\frac{XXX+XYY-YXY-YYX}{2}.
+\]
+Any ordered pair of orthogonal Pauli directions can be
+rotated to another such pair at each site. Sign choices
+are included by orienting the third axis accordingly.
+
+The determinant tests concern the five-dimensional section.
+They do not give a semidefinite representation of the full
+three-qubit moment cone. The size bound concerns one complex
+Hermitian pencil in these variables, with no projection
+from a higher-dimensional feasible set.
+
+\section*{Verification and disclosure}
+The accompanying Python programs check the determinant and
+channel identities, chord constructions and finite examples
+using exact arithmetic. The general results rely on the
+written proofs. OpenAI Codex contributed extensively to the
+mathematical arguments, computations and writing. This preprint
+is primarily AI-generated and has not undergone human review.
+
+\begin{thebibliography}{99}
+\bibitem{BB} C. H. Bennett, D. P. DiVincenzo, T. Mor,
+P. W. Shor, J. A. Smolin and B. M. Terhal,
+\emph{Unextendible product bases and bound entanglement},
+\arx{quant-ph/9808030}.
+\bibitem{Br} S. Bravyi, \emph{Unextendible product bases
+and locally unconvertible bound entangled states},
+\arx{quant-ph/0310172}.
+\bibitem{FMZ} S. N. Filippov, A. A. Melnikov and M. Ziman,
+\emph{Dissociation and annihilation of multipartite entanglement
+structure in dissipative quantum dynamics}, \arx{1310.4790}.
+\bibitem{Gu} O. G\"uhne, \emph{Entanglement criteria and
+full separability of multi-qubit quantum states},
+\arx{1009.3782}.
+\bibitem{HK} K. H. Han and S.-H. Kye, \emph{Separability of
+three qubit Greenberger--Horne--Zeilinger diagonal states},
+\arx{1608.01908}.
+\bibitem{QZ} L. Qian and T. Zhang, \emph{Bound entanglement
+as a trigonometric moment problem}, \arx{2611.24473v1}.
+\bibitem{WG} B.-D. Wan and Y.-C. Guo, \emph{Complete product-state
+contact set and optimality of the canonical three-qubit Shifts
+witness}, \arx{2609.39332}.
+\end{thebibliography}
+\end{document}

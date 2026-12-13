@@ -1,0 +1,1181 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.85in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The sharp multiplicity at one for polynomials with unimodular coefficients},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Multiplicity at one]{The sharp multiplicity at one for polynomials with unimodular coefficients}
+\author{Jon McBee}
+\thanks{Independent Researcher, Coracle. ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{unimodular polynomials, discrete orthogonal polynomials, order of vanishing, Laguerre functions, singular inner functions, phase constraints}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\HHh}{\mathcal A}
+\newcommand{\ov}{\overline}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\D}{\mathcal D}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\length}{\mathcal M}
+\newcommand{\area}{a_{\rm c}}
+\newcommand{\ii}{\mathrm i}
+\begin{document}
+
+
+\begin{abstract}
+For $N$ coefficients of modulus one, the maximum order of vanishing at
+$1$ is $(\pi/2+o(1))\sqrt N$. The constant is unchanged if only the
+constant term has to have modulus one and the other coefficients may
+lie in the closed unit disk. Near the maximum the normalized coefficients
+at each end of a unimodular polynomial converge to the signs that
+change at the positive squares. Below the threshold we can prescribe
+a nonreal geometric progression of phases and keep the total squared
+change bounded as $N$ grows. We identify its optimal limiting cost by
+a one-sided problem with a singular inner divisor. The main step converts
+a real sign sequence with a gap in a cosine series into exact finite
+complex phases with many vanishing moments.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+
+For $N\ge1$ let $\length(N)$ be the largest order of vanishing at $1$
+among polynomials
+\[
+             F(X)=\sum_{j=0}^{N-1}u_jX^j,\qquad |u_j|=1 .
+\]
+Let $\length_*(N)$ be the corresponding maximum with $|u_0|=1$ and
+$|u_j|\le1$ for $1\le j<N$. In the second problem leading zeros are
+allowed. Both maxima exist since the possible orders are integers
+between $0$ and $N-1$.
+
+\begin{theorem}\label{main}
+With $N$ denoting length, one has
+\[
+  \lim_{N\to\infty}\frac{\length(N)}{\sqrt N}
+   =\lim_{N\to\infty}\frac{\length_*(N)}{\sqrt N}=\frac{\pi}{2}.
+\]
+In fact $\length_*(N)<(\pi/2)\sqrt N$ for all sufficiently large $N$.
+If a sequence in the disk class has orders $m$ with
+$m/\sqrt N\to\pi/2$, then for each fixed $j\ge0$,
+\[
+          u_j/u_0 \longrightarrow y_j:=(-1)^{\lfloor\sqrt j\rfloor}.
+\]
+If $|u_{N-1}|=1$ as well, then
+$u_{N-1-j}/u_{N-1}\to y_j$ too.
+\end{theorem}
+
+Erd\'elyi \cite[Problem 2.4 in the manuscript, Problem 3 in print]{E}
+asked about the unimodular maximum, mentioning logarithmic growth
+as a possibility. His degree is $N-1$. For the larger class, Borwein,
+Erd\'elyi and K\'os \cite[Theorems 2.4 and 2.5]{BEK} already established
+the square-root scale. Krasikov \cite[Theorem 3, (14)]{K} gives an
+upper coefficient $2\sqrt{\log 2}$. See also \cite{E2} for norm
+constraints. Theorem~\ref{main} determines the leading constant and
+achieves it with all moduli one. We do not establish a matching
+finite lower bound with all coefficients in $\{1,-1\}$.
+
+There is a finer question. Let $\xi\in\T=\{w:|w|=1\}$ satisfy
+$\xi^2\ne1$, and write $z_j=\xi^j$. Among unimodular arrays giving
+order at least $m$, minimize
+\[
+     C_{N,m}(\xi)=\min\sum_{j<N}|u_j-z_j|^2 ,
+\]
+with value $+\infty$ if none exist. Rotation by a common phase shows
+that, in the feasible case, this is $2(N-\max |F(\bar\xi)|)$.
+For $a\ge0$ let
+\[
+ S_a(w)=\exp\!\left(-\frac{a(1+w)}{2(1-w)}\right),\qquad |w|<1,
+\]
+and let $H^2$ denote the space of analytic functions in the disk with
+square summable Taylor coefficients. Define
+\begin{equation}\label{eq:C}
+ \cost_a(\xi)=\inf\left\{
+ \sum_{j\ge0}|U_j-z_j|^2:
+ |U_j|=1,\quad (1-\xi w)\sum_{j\ge0}U_jw^j\in S_a H^2
+ \right\}.
+\end{equation}
+
+\begin{theorem}\label{costth}
+If $N\to\infty$ and $m=m_N\ge0$ is integral with $m^2/N\to a<\infty$,
+then
+\[
+                       C_{N,m}(\xi)\longrightarrow 2\cost_a(\xi).
+\]
+The one-sided cost is continuous and nondecreasing in $a$ in the
+extended sense. It is finite exactly for $0\le a<\area:=\pi^2/4$.
+Whenever finite, the infimum is attained. Moreover, for each fixed
+$\xi$ as above, near the endpoint from below,
+\begin{equation}\label{eq:costlower}
+                      \cost_a(\xi)\gg (\pi-2\sqrt a)^{-2}.
+\end{equation}
+For every pair $U^+,U^-$ of finite-cost solutions of the one-sided
+constraints, there are unimodular arrays $U^{(N)}$ for all sufficiently
+large $N$ giving order at least $m$ at $1$ and satisfying
+\[
+ J_N(U^{(N)}-z^{(N)}) \longrightarrow
+       (U^+-z,U^--z)\quad\text{in }\ell^2\oplus\ell^2 .
+\]
+Here $z^{(N)}=(\xi^j)_{j<N}$ and $J_N$ is the two-end isometry
+of Section~\ref{sec:projections}.
+\end{theorem}
+
+Thus for every $0<c<\pi/2$, every sufficiently large $N$ admits
+multiplicity at least $\lfloor c\sqrt N\rfloor$ with bounded total
+squared change. This conclusion is uniform in $N$ for fixed $c,\xi$.
+Conversely, at the limiting ratio $\pi/2$ the cost diverges. It can
+diverge arbitrarily slowly in the following sense. For any given
+$B_N\to\infty$ choose $c_i\uparrow\pi/2$ and successive length
+thresholds beyond which each fixed $c_i$ is achievable within budget
+$B_N$. Between thresholds use the last admitted $c_i$.
+
+\subsection*{Outline}
+There are three distinct issues.
+\begin{enumerate}
+\item Sampling even bandlimited functions at $\sqrt j$ gives exact
+cancellations for the square signs. A test of total absolute mass
+two, half at zero, forces these signs at the critical frequency.
+Elementary polynomial approximation gives the limiting upper bound.
+The strict finite upper estimate is proved in the appendix.
+\item The polynomial moment projections have a limit at each end in
+a Laguerre basis. The single-end spectral limit is classical
+\cite[Theorem 6.5]{BO}. We control the geometric phases, which are
+outside $\ell^2$, and the real differential in the required stronger
+norms. This gives the exact limit of the costs, allowing infinity.
+\item Real signs alone have a degenerate phase differential.
+An alternating imaginary perturbation, vanishing to high order near
+the initial indices, creates a lower bound for that differential.
+Its error in the moments is small enough for exact correction.
+We then join this solution to geometric phases while preserving both
+the moment and differential estimates.
+\end{enumerate}
+
+\section{Square signs and the upper bound}\label{sec:dual}
+
+Call a function a test of bandwidth $\sigma$ if it is even and entire
+and for each $L\ge0$ it satisfies
+\begin{equation}\label{eq:pw}
+ |h(v)|\le C_L(1+|v|)^{-L}e^{\sigma|\Im v|}\qquad(v\in\CC).
+\end{equation}
+Equivalently it is the Fourier transform of an even smooth density
+supported on $[-\sigma,\sigma]$, with angular frequencies. We only
+need the elementary implications by contour shift and integration
+by parts.
+
+\begin{lemma}\label{lem:dual}
+For every test of bandwidth below $\pi$,
+\begin{equation}\label{eq:square}
+                      \sum_{j\ge0}y_j h(\sqrt j)=0 .
+\end{equation}
+If a sequence with $v_0=1$, $|v_j|\le1$ satisfies these identities
+in place of $y$, then $v=y$.
+\end{lemma}
+\begin{proof}
+Form $G(w)=\sum_{j\ge0}h(\sqrt{w^2+j})$. Each term is entire by
+evenness. For $v^2=w^2+j$ one has $|\Im v|\le|\Im w|$ and
+$|\Re v|\ge|\Re w|$, by the triangle and reverse triangle inequalities.
+For $j>2|w|^2$ also $|v|\ge\sqrt{j/2}$. These estimates prove local
+uniform convergence. Splitting at $2|w|^2$ gives for every $L$
+\[
+ |G(w)|\le C'_L (1+|w|)^2(1+|\Re w|)^{-L} e^{\sigma|\Im w|}.
+\]
+On each horizontal strip $G$ decreases rapidly and so do its real-axis
+derivatives by Cauchy's formula. Shifting contours gives Fourier support
+in $[-\sigma,\sigma]$. Poisson summation at the odd multiples of $\pi$
+therefore gives
+\[
+ 0=\sum_{k\in\mathbb Z}(-1)^kG(k)
+   =\sum_{j\ge0}\left(1+2\sum_{1\le k\le\sqrt j}(-1)^k\right)h(\sqrt j).
+\]
+The rearrangement is absolute since the multiplicities are
+$O(1+\sqrt j)$. This proves \eqref{eq:square}.
+
+For $l\ge1$ integral define
+\begin{equation}\label{eq:test}
+ H_l(v)=\frac{\sinc(\pi v)}{1-v^2/l^2}
+       =\frac1{2\pi}\int_{-\pi}^{\pi}(1-(-1)^l\cos(lt)) e^{itv}\,dt ,
+             \qquad \sinc x=\frac{\sin x}{x}.
+\end{equation}
+All removable values are taken by continuity, in particular $H_l(0)=1$
+and $H_l(l)=(-1)^{l+1}/2$. The formula follows by expanding the
+cosine. Both $v$ and $y$ annihilate these samples. Indeed use
+$H_l((1-\epsilon)w)\psi(\epsilon w)$ with $\psi$ the Fourier transform
+of a smooth even probability density supported in $(-1,1)$.
+Convolution gives a smooth density of bandwidth strictly below $\pi$,
+and the real samples are dominated by $C_l(1+j)^{-3/2}$ for
+$0<\epsilon<1/2$. Let $\epsilon\downarrow0$.
+
+For $j\ge1$ we have $y_jH_1(\sqrt j)=-|H_1(\sqrt j)|$. Hence
+\begin{equation}\label{eq:mass}
+ \sum_{j\ge1}|H_1(\sqrt j)|=1,\qquad
+ \sum_{j\ge1}|H_1(\sqrt j)|(1-y_j\Re v_j)=0 .
+\end{equation}
+Every summand on the right is nonnegative. The disk constraint
+forces $v_j=y_j$ except possibly at $j=l^2$, $l\ge2$. Subtract the
+identities for $H_l$. Its nonzero value at $l$ isolates the remaining
+coefficient $v_{l^2}$, proving uniqueness.
+\end{proof}
+
+\begin{lemma}\label{lem:approx}
+Let $h$ be even entire with $|h(v)|\le C e^{\sigma|\Im v|}$,
+and $m\ge1$. For every $s>0$ there is a polynomial $q$ of degree
+less than $m$ such that
+\[
+ \max_{0\le j<N}|h(\sqrt j)-q(j)|
+     \le\frac{2C}{1-e^{-s}}\exp\{\sigma\sqrt N\sinh s-2ms\}.
+\]
+\end{lemma}
+\begin{proof}
+Take the Laurent series of $h(\sqrt N(w+w^{-1})/2)$.
+On $|w|=e^s$, Cauchy's estimate for index $k\ge0$ is
+$C\exp(\sigma\sqrt N\sinh s-ks)$. Opposite coefficients agree and
+odd coefficients vanish. Keep indices $|k|<2m$. On $w=e^{i\theta}$
+this is a polynomial in $\cos^2\theta$ of degree below $m$.
+Put $\cos\theta=\sqrt{j/N}$ and sum the two geometric tails.
+\end{proof}
+
+By the falling factorial basis, order at least $m$ is equivalent to
+$\sum_{j<N}u_j q(j)=0$ for every polynomial $q$ of degree less than
+$m$. If $\liminf m/\sqrt N\ge\pi/2$, Lemma~\ref{lem:approx} with
+small fixed $s>0$ gives exponentially small error in $\sqrt N$ for
+each test of bandwidth below $\pi$. Thus every coordinatewise limit
+after normalizing the constant term annihilates the tests by absolute
+summability. Compactness and Lemma~\ref{lem:dual} prove the profile
+claim, also after reversing when the last coefficient has modulus one.
+Reversal preserves multiplicity since $X\mapsto1/X$ is locally
+invertible at $1$.
+
+If $m/\sqrt N$ exceeded $\pi/2$ by a fixed positive amount along a
+subsequence, the same approximation would apply to
+$H_1(v)\sinc^2(\eta v/2)$ for a sufficiently small fixed $\eta>0$.
+This function has exponential bound with $\sigma=\pi+\eta$ and
+$C=1$. By \eqref{eq:mass} the absolute sample sum after zero is
+strictly below one, already by the strict loss at $j=1$. This
+contradicts the normalized moment equations. We have proved the
+upper limit in Theorem~\ref{main}.
+
+
+\section{A projection at each end}\label{sec:projections}
+
+We use the coefficient model $\ell^2=\ell^2(\N,\CC)$ of $H^2$,
+with $\N=\{0,1,\ldots\}$. The real Hilbert structure always uses
+the real part of the complex inner product.
+
+\subsection{The Laguerre model}
+Let $e_j$ denote the coordinate vectors. The map
+$e_j\mapsto\phi_j$ is unitary from $\ell^2$ to $L^2(0,\infty)$, where
+\begin{equation}\label{eq:gen}
+ \phi_j(t)=e^{-t/2}\sum_{l=0}^j\binom jl\frac{(-t)^l}{l!},
+ \qquad
+ \sum_{j\ge0}w^j\phi_j(t)=\frac{S_t(w)}{1-w},\qquad |w|<1 .
+\end{equation}
+Indeed the series follows by binomial summation. Integrating the
+product of two generating functions with variables $w,v$ gives
+$1/(1-wv)$, proving orthonormality by comparison near the origin
+where exponential domination applies. The series now converges in
+$L^2$ throughout the disk to its pointwise sum. Orthogonality to all
+$\phi_j$ forces the Laplace transform to vanish on the right half-plane
+by \eqref{eq:gen}. Fourier uniqueness after exponential damping
+proves completeness.
+
+In these coordinates let $P_a$ be multiplication by $\id_{[0,a]}$ and
+write $K_a=\ran P_a$. Translation to the right by $a$ with zero fill
+corresponds to multiplication by $S_a$ on $H^2$, by integrating
+\eqref{eq:gen} against the translated function. Thus
+$K_a=H^2\ominus S_aH^2$ in Taylor coordinates. The matrix of $P_a$
+is real. The Abel limit
+\begin{equation}\label{eq:abel}
+ k_a(\xi)=\lim_{\tau\uparrow1}P_a\big((\tau\xi)^j\big)_{j\ge0}
+ \quad\longleftrightarrow\quad
+ \id_{[0,a]}(t)\frac{S_t(\xi)}{1-\xi}
+\end{equation}
+exists in norm by uniform convergence of the generating functions on
+the bounded interval for $\xi\in\T\setminus\{1\}$. Write $k_a=k_a(\xi)$
+where the argument is understood. Its Taylor representative is
+\[
+              k_a(w)=\frac{1-S_a(\xi)S_a(w)}{1-\xi w}
+\]
+by integration on $[0,a]$. Consequently, when $u=U-z\in\ell^2$,
+the constraint of \eqref{eq:C} is equivalent to
+\begin{equation}\label{eq:limit}
+                              P_au=-k_a .
+\end{equation}
+Indeed it says $(1-\xi w)(u+k_a)\in S_aH^2$. Divide by
+$1-\tau\xi w$ first, preserving the subspace for $0<\tau<1$.
+The ratios $(1-\xi w)/(1-\tau\xi w)$ are bounded by two on the
+circle and converge to one almost everywhere. Norm convergence and
+closedness give $u+k_a\in S_aH^2$. The converse is immediate.
+
+\subsection{The finite projection}
+Let $Q_N$ project orthogonally onto the space $V_N$ of polynomial
+sequences of degree below $m=m_N$ on the grid $0,\ldots,N-1$.
+Its matrix is real and the finite constraint is $Q_N u=0$ for the
+array of coefficients $u$. In this and the next sections
+$m^2/N\to a<\infty$ and $m\le N$, as holds eventually.
+Let $I_N$ embed the array into $\ell^2\oplus\ell^2$ by reading its
+first $\lceil N/2\rceil$ entries from the left and the remaining
+entries from the right, padding both by zeros.
+
+\begin{lemma}\label{lem:strong}
+One has $I_NQ_NI_N^*\to P_a\oplus P_a$ strongly.
+\end{lemma}
+\begin{proof}
+We give the argument including the cross terms. Set
+\[
+ b_j=\frac{(j+1)(N-1-j)}N,\quad
+ (\Delta p)_j=p_{j+1}-p_j,\quad
+ L_N=\Delta^*\diag(b_j)_{0\le j<N-1}\Delta .
+\]
+With missing edge weights taken as zero, the action is
+$b_{j-1}(p_j-p_{j-1})+b_j(p_j-p_{j+1})$. Substitution of $j^k$
+gives leading term $k(k+1)j^k/N$ and only lower powers besides it.
+By self-adjointness the orthogonal polynomial of degree $k$ is an
+eigenvector with this eigenvalue. Thus $Q_N$ is the spectral projection
+on $[0,m^2/N)$.
+
+At each end, diagonal entries of $L_N$ converge to $2j+1$ and
+entries connecting $j$ to $j+1$ to $-(j+1)$. These are the entries
+of multiplication by $t$ by the Laguerre recurrence, also obtained
+by differentiating \eqref{eq:gen} in $w$. For any fixed vector with
+finite support at the two ends the moments of its spectral measures
+therefore converge to those for the two copies of multiplication
+by $t$. A tridiagonal path of bounded length cannot cross between the
+supports for large $N$.
+
+The measures have eventually constant mass, bounded first moment
+and uniformly bounded moments of every fixed order. Hence they are
+tight, and every weak limit has the prescribed moments by uniform
+integrability. The candidate limit has density a polynomial times
+$e^{-t}$ on the positive half-line. Its moments determine it, since
+any positive measure with those moments also has an exponential
+moment at each rate below one by monotone convergence and hence the
+same Laplace transform. There is no atom at $a$, including when $a=0$.
+It follows that the moving interval gives convergence of quadratic
+forms. Polarization and density give weak operator convergence.
+The operators and their limit are projections, so the norms of their
+values converge as well, proving strong convergence.
+\end{proof}
+
+From now on $J_N$ denotes $I_N$ followed on the second copy by
+conjugation times $\xi^{N-1}$. This real isometry sends the geometric
+phases to initial segments of the same sequence $z$ on both copies.
+With adjoints taken over the reals,
+\begin{equation}\label{eq:strong}
+          \Pi_N=J_NQ_NJ_N^* \longrightarrow \Pi=P_a\oplus P_a
+                   \qquad\text{strongly}.
+\end{equation}
+Indeed the changes of convention commute with $\Pi$, and the orbit
+of a fixed vector under all such changes is compact. Strong convergence
+of uniformly bounded operators is uniform on a compact set.
+
+\subsection{Interior estimates}
+Fix $B>0$ with $m^2/N\le B$. Take $p\in V_N$ of norm at most one.
+Then $\|L_Np\|\le B$ and $\sum b_j|\Delta p_j|^2\le B$.
+On any interval $I$ at distance at least $R\ge4$ from the two ends,
+\begin{equation}\label{eq:interior}
+ \sup_I|p_j|\ll_B R^{-1/4},\qquad
+ \|\Delta p\|_{2,I}\ll_B R^{-1/2},\qquad
+ \sum_I|\Delta^2p_j|\ll_B R^{-1/2},
+\end{equation}
+where only differences fully inside $I$ are counted. Indeed $b_j$
+is comparable with distance to the nearer end plus one on such
+edges. Each index lies on a block of $\lfloor\sqrt R\rfloor$ points
+at distance at least $R/2$ from both ends. Some value on that block
+has modulus at most $\lfloor\sqrt R\rfloor^{-1/2}$. Cauchy--Schwarz
+on the differences proves the first bound and the energy the second.
+For triples use
+\[
+ b_j(\Delta p_j-\Delta p_{j-1})
+       =-(L_Np)_j+(b_{j-1}-b_j)\Delta p_{j-1}.
+\]
+Since $|b_j-b_{j-1}|\le1$ and $\sum_I b_j^{-2}\ll1/R$ on the
+relevant edges, Cauchy--Schwarz gives the third bound.
+
+The same estimates hold for unit vectors of $K_a$ on any interval
+in $[R,\infty)$, with $\sum(j+1)|\Delta p_j|^2\le a$ on all edges.
+To see this, approximate $(p,0)$ by its projections in
+Lemma~\ref{lem:strong} and pass first to fixed finite subintervals,
+then to their union. In particular on any of the finite or infinite
+tails under discussion, for $p,q$ in the corresponding unit ball and
+$\zeta\in\T\setminus\{1\}$,
+\begin{equation}\label{eq:osc}
+ \left|\sum_I\zeta^j p_j\right|\ll_{B,\zeta}R^{-1/4},
+ \qquad
+ \left|\sum_I\zeta^j p_j q_j\right|\ll_{B,\zeta}R^{-1/2}.
+\end{equation}
+Apply summation by parts twice for the first bound, using the endpoint
+values of $p,\Delta p$ and the second differences. For the second
+bound use it once, applying Cauchy--Schwarz to the first differences
+of the product. The bounds on arbitrary intervals justify the infinite
+sums by the Cauchy criterion.
+
+\begin{lemma}\label{lem:norm}
+For phases $U$ write $T_U p=(U_j^2\overline{p_j})_j$.
+In the following expressions $z$ is truncated on the finite grid
+when necessary. One has
+\begin{align}
+       J_NQ_N z&\longrightarrow (k_a,k_a) \quad\text{in norm}, \label{eq:vector}\\
+ J_NQ_N T_z Q_NJ_N^*&\longrightarrow
+           \Pi(T_z\oplus T_z)\Pi\quad\text{in operator norm}. \label{eq:oper}
+\end{align}
+The limiting operator is compact. The second assertion holds with
+any fixed phases $U^\pm$ with $U_j^\pm-z_j\to0$ in the two copies
+and their truncations under $J_N^*$ on the finite grid.
+\end{lemma}
+\begin{proof}
+The first estimate in \eqref{eq:osc} with $\zeta=\xi$ proves by
+duality that the series $\sum_{j\ge0}\xi^jP_a e_j$ converges in norm.
+Its Abel sum is \eqref{eq:abel}. The same estimate on the finite
+interior bounds the cost of keeping only the first $R$ terms at
+either end by $O_{B,\xi}(R^{-1/4})$. For fixed $R$ apply
+\eqref{eq:strong} and then let $R\to\infty$. This proves
+\eqref{eq:vector}. The linear assertion uses only $\xi\ne1$.
+
+The involution $T_z$ is transformed on the image of $J_N$ to the
+two indicated involutions. In their compressions, discarding the
+interior has operator norm cost $O_{B,\xi}(R^{-1/2})$ by the second
+estimate of \eqref{eq:osc} with $\zeta=\xi^2$ and real duality.
+For fixed $R$ the middle factor now has finite rank, so strong
+convergence on both sides gives norm convergence. This proves
+\eqref{eq:oper} and compactness. The changed involutions differ
+by a compact diagonal operator followed by conjugation, so the
+last assertion follows by the same finite-rank approximation.
+\end{proof}
+
+
+\section{Correction of the phases and exact recovery}\label{sec:rec}
+
+\subsection{A real differential}
+Let $P$ be a complex orthogonal projection on a finite or countable
+coordinate space and let $U$ be phases. Define, using real Hilbert
+spaces for this calculation,
+\[
+     Ls=P(iUs),\qquad
+     L^*p=\Im(\bar U p),\qquad
+     LL^*=\tfrac12(I-PT_UP)\quad\text{on }\ran P .
+\]
+The domain of $L$ consists of real square summable sequences, and
+products of sequences are coordinatewise. The last identity uses
+the projection $(I-T_U)/2$ onto the tangent lines. We say that $U$
+is regular for $P$ with margin $\eta>0$ if
+\begin{equation}\label{eq:reg}
+                    \|\Im(\bar U p)\|\ge\eta\|p\| \quad(p\in\ran P).
+\end{equation}
+
+\begin{lemma}\label{lem:correct}
+Under \eqref{eq:reg}, if $v\in\ran P$ and $2\|v\|<\eta^2$, there are
+phases $U'$ with $\|U'-U\|\le2\|v\|/\eta$ and
+$v+P(U'-U)=0$.
+\end{lemma}
+\begin{proof}
+The real right inverse $R=L^*(LL^*)^{-1}$ has norm at most $1/\eta$.
+Write
+\[
+ h(s)_j=U_j\left(\frac{1+i s_j/2}{1-i s_j/2}-1\right)
+                  =iU_js_j+r(s)_j .
+\]
+Subtracting the fractions gives $|h(s)_j|\le |s_j|$ and
+$|r(s)_j-r(t)_j|\le (|s_j|+|t_j|)|s_j-t_j|/2$.
+By Cauchy--Schwarz and $\|\cdot\|_2\le\|\cdot\|_1$ the map
+$s\mapsto-R(v+Pr(s))$ sends the closed ball of radius $2\|v\|/\eta$
+into itself with Lipschitz constant at most $2\|v\|/\eta^2<1$.
+Take its fixed point and put $U'=U+h(s)$.
+\end{proof}
+
+\subsection{Interpolation in the index}
+For $s\in\CC$ let
+\[
+                 \phi_s(t)=e^{-t/2}\sum_{l\ge0}\binom{s}{l}\frac{(-t)^l}{l!}.
+\]
+If $f\in L^2(0,b)$, $b>0$, set
+\begin{equation}\label{eq:interpolate}
+                 p(s)=\int_0^b f(t)\phi_s(t)\,dt .
+\end{equation}
+This entire function interpolates the associated vector $p\in K_b$
+and satisfies
+\begin{equation}\label{eq:type}
+               |p(s)|\le C_b\|f\|_2 e^{2\sqrt{b|s|}} .
+\end{equation}
+Indeed, writing $R=\sqrt{|s|}\ge1$, the absolute series without the
+Gaussian is majorized by
+$\sum_{l\ge0} b^l\prod_{v=0}^{l-1}(R^2+v)/(l!)^2$.
+For $l\le MR+1$ the product is at most $C_M R^{2l}$ by
+$1+x\le e^x$. The sum of these terms is bounded by
+$C_M e^{2R\sqrt b}$ by comparison with the square of an exponential
+series. Past $MR$ consecutive majorants have ratio
+$b(R^2+l)/(l+1)^2\le1/2$ for $M$ sufficiently large depending on $b$.
+The same majorization gives local uniform convergence.
+
+\begin{lemma}\label{lem:regular}
+If $U_j-z_j\to0$ and $\xi^2\ne1$, then $\|P_aT_UP_a\|<1$.
+In particular $U$ is regular for $P_a$.
+\end{lemma}
+\begin{proof}
+For $a=0$ this is immediate. Otherwise the compression is compact
+by Lemma~\ref{lem:norm}. If its norm were one, norm attainment would
+give a unit $p\in K_a$ with $T_Up\in K_a$. By taking $p+T_Up$ or
+$i(p-T_Up)$ there would be a nonzero fixed vector in $K_a$. For
+that vector $p_j^2=U_j^2|p_j|^2$. Interpolate by
+\eqref{eq:interpolate} and form
+\[
+               g(s)=\tfrac12\big(p(s)^2+\overline{p(\bar s)}^{\,2}\big).
+\]
+Every sufficiently long block of consecutive large indices contains
+both a uniformly positive and a uniformly negative value of
+$\Re U_j^2$. For $\xi^2$ of finite order this follows from periodicity
+of $\xi^{2j}$ and zero mean. Otherwise a sufficiently long initial
+segment is a fine net of the circle, as is each of its rotations.
+The perturbation tends to zero.
+
+If $g$ is nonzero, each such block gives a real zero of $g$ by
+continuity, allowing a zero at either selected index. If $g$ vanishes
+identically, the positive indices force a zero of $p$ in each block.
+Both alternatives are impossible. By \eqref{eq:type} and Jensen's
+formula at radius $2R$, each nonzero function here has only
+$O(1+\sqrt R)$ zeros in $|s|\le R$, removing any zero at the origin
+first. Disjoint blocks would give a linear number.
+\end{proof}
+
+\subsection{The variational limit}
+A finite infimum in \eqref{eq:C} is attained. Indeed take a weakly
+convergent subsequence of the bounded perturbations $U-z$ of a
+minimizing sequence in $\ell^2$. Coordinatewise convergence preserves
+the moduli. The affine condition \eqref{eq:limit} is weakly closed
+and the norm is weakly lower semicontinuous.
+
+Now consider any subsequence with bounded finite costs and take finite
+minimizers $U^{(N)}$. The perturbations $J_N(U^{(N)}-z)$ have a
+weakly convergent further subsequence with limit $(u^+,u^-)$.
+Both $z+u^\pm$ have modulus one coordinatewise. By
+\eqref{eq:strong}, \eqref{eq:vector} and the finite constraints,
+\[
+                      \Pi(u^+,u^-)=-(k_a,k_a).
+\]
+For example, pair the embedded equations against a fixed vector and
+move the projection to that vector before passing to the limit.
+Weak lower semicontinuity gives the lower bound $2\cost_a(\xi)$
+for the lower limit of the costs.
+
+Conversely, take any two finite-cost solutions $U^\pm=z+u^\pm$ of
+\eqref{eq:limit}. Fill the finite array with their truncations using
+$J_N^*$. Thus the right-end entry at $N-1-j$ before correction
+is $\xi^{N-1}\overline{U^-_j}$. The perturbation of this array
+converges after applying $J_N$ in norm to
+$(u^+,u^-)$. Its residual under $Q_N$ goes to zero in norm by
+\eqref{eq:strong} and \eqref{eq:vector}. By Lemmas~\ref{lem:norm}
+and \ref{lem:regular} the norms of the finite compressed involutions
+are bounded by a constant strictly below one for all large $N$.
+Thus the finite margins are uniformly positive. Lemma~\ref{lem:correct}
+corrects the moments exactly with norm change $o(1)$. Taking two
+minimizers proves
+\begin{equation}\label{eq:convergence}
+                     C_{N,m}(\xi)\longrightarrow 2\cost_a(\xi)
+\end{equation}
+including the infinite case by the lower bound. In particular the
+weakly converging subsequence of finite minimizers above converges
+strongly when the limit cost is finite, since the squared norms then
+converge to the norm squared of the limit.
+
+The projections $P_a$ are nested and vary strongly with $a$.
+The vectors $k_a$ are consistent under restriction and vary in norm.
+This gives monotonicity, and the same weak subsequence argument gives
+lower semicontinuity in $a$. If $\cost_a(\xi)<\infty$, fix a minimizer
+$U=z+u$. The residual $P_bu+k_b$ tends to zero as $b\to a$.
+The compressions $P_bT_UP_b$ are continuous in operator norm on
+bounded intervals of $b$, by compressing the compact operator at
+the common upper endpoint with the strongly continuous projections.
+Lemmas~\ref{lem:regular} and \ref{lem:correct} give solutions at $b$
+converging to $U$ in perturbation norm. This proves continuity.
+
+\section{From sampling to the Laguerre subspaces}\label{sec:space}
+
+For $b>0$ let $\D_b$ be the coefficient sequences in \eqref{eq:interpolate}
+for smooth functions on $[0,\infty)$ supported in $[0,b)$, allowing
+arbitrary values at zero. They are dense in $K_b$. We shall pair
+bounded sequences with rapidly decreasing sequences, writing
+$\ip{p}{U}=\sum\overline{p_j}U_j$ when it converges absolutely.
+
+\begin{lemma}\label{lem:band}
+The space $\D_b$ consists exactly of the samples $h(\sqrt j)$ of
+tests \eqref{eq:pw} with bandwidth strictly below $2\sqrt b$.
+If $W$ is even entire with $|W(v)|\le C e^{\tau|\Im v|}$, its
+samples act by multiplication from $\D_b$ to $\D_c$, and from
+$K_b$ to $K_c$, for $2\sqrt b+\tau<2\sqrt c$.
+\end{lemma}
+\begin{proof}
+For $p\in\D_b$ let $f$ have support in $[0,T]$ with $T<b$.
+Take $h(v)=p(v^2)$ in \eqref{eq:interpolate} with upper endpoint
+$T$. The series gives the equation
+\[
+        (t\phi_s')'+(s+1/2-t/4)\phi_s=0 .
+\]
+For real $s>T+1$ we have
+\[
+ \frac{d}{dt}\left(t(\phi_s')^2+(s+1/2-t/4)\phi_s^2\right)
+                              =-(\phi_s')^2-\phi_s^2/4 .
+\]
+The initial energy is $s+1/2$. Hence $|\phi_s|\le2$ on $[0,T]$.
+Repeated integration by parts with
+$\mathcal L=-\partial_t(t\partial_t)+t/4-1/2$ gives
+$s^k p(s)=\int_0^T(\mathcal L^k f)\phi_s\,dt$.
+Boundary terms at zero vanish because of the factor $t$.
+Thus $h$ decreases rapidly on the real axis. Choose
+$2\sqrt T<\sigma<2\sqrt b$. By \eqref{eq:type} the functions
+$v^L h(v)e^{\pm i\sigma v}$, with the sign giving decay on the
+imaginary ray in question, are bounded on the bounding rays of each
+quadrant. They have growth at most exponential, so the
+Phragm\'en--Lindel\"of principle in the quadrant applies. Taking
+$L=0$ as well proves \eqref{eq:pw}.
+
+Conversely, for a test $h$ with $\sigma<2\sqrt T<2\sqrt b$ the
+sequence of samples is in $K_T$. Indeed take $m^2/N\to T$.
+Lemma~\ref{lem:approx} for small fixed $s>0$ gives an exponentially
+small projection error for the first $N$ samples, even in norm.
+Under $I_N$ the samples converge in norm to the whole sequence in
+the first copy and zero in the second. Lemma~\ref{lem:strong}
+therefore fixes that sequence under $P_T$. Its Laguerre synthesis
+is smooth up to zero. For each fixed derivative order $k$ the
+generating formula \eqref{eq:gen} on $|w|=1-1/(j+2)$ gives
+$\sup_{t\ge0}|\phi_j^{(k)}(t)|\ll_k (j+2)^{k+1}$ by Cauchy's
+estimate, using $|S_t(w)|\le1$. Thus the rapidly decreasing
+coefficients allow termwise differentiation, and the resulting
+smooth function vanishes past $T$. This proves the converse.
+Multiplication preserves the bounds with the sum of the bandwidths.
+For $K_b$ conclude by density and boundedness of the sampled multiplier.
+\end{proof}
+
+A phase sequence $U$ will be said to have gap $b$ if
+\begin{equation}\label{eq:gap}
+                   \ip{p}{U}=0 \qquad (p\in\D_b).
+\end{equation}
+The square signs have gap $\area$ by Lemmas~\ref{lem:dual} and
+\ref{lem:band}. A finite-cost solution at $b$ has gap $b$ by
+\eqref{eq:limit} and the norm convergent series in Lemma~\ref{lem:norm}.
+At $b=\area$ normalization then forces a constant phase times $y$
+by Lemma~\ref{lem:dual} and conjugation of the tests. Its ratios
+are real, whereas $U_j-z_j\to0$ forces $U_{j+1}/U_j\to\xi$. Thus
+$\cost_a(\xi)=\infty$ for $a\ge\area$.
+
+\subsection{A cost lower bound}
+For $a<\area$ near the endpoint put $\delta=\pi-2\sqrt a$. In
+\eqref{eq:test} for $H_1$ multiply the density by a smooth even
+cutoff equal to one for $|t|\le\pi-3\delta$, zero for
+$|t|\ge\pi-2\delta$, with derivatives of order $k$ bounded by
+$C_k\delta^{-k}$. The new transform is a test of bandwidth below
+$2\sqrt a$. The removed density has integral norm $O(\delta^3)$
+and its distributional third derivative has bounded total variation.
+Indeed the density vanishes quadratically at $\pm\pi$ and the
+one-sided second derivatives there are bounded. On the two strips
+the product rule bounds the ordinary third derivative by $O(1/\delta)$.
+Thus the Fourier transform of the difference is
+$O(\min(\delta^3,|v|^{-3}))$ and the sum of its absolute samples at
+$\sqrt j$ is $O(\delta)$ by splitting at $j=\delta^{-2}$.
+
+For any finite-cost solution $U$ at $a$ put $v=U/U_0$. The
+trimmed test vanishes against $v$. Taking real parts as in
+\eqref{eq:mass} gives
+\[
+             \sum_{j\ge1}|H_1(\sqrt j)|\,|v_j-y_j|^2\ll\delta .
+\]
+Let $L=\kappa/\delta$, with $\kappa>0$ a small absolute constant.
+Consider the indices in $E$ with $\sqrt j\in[l+1/4,l+3/4]$ for
+integers $L\le l\le2L$. There are $\gg L^2$ of them and on them
+$|H_1(\sqrt j)|\gg L^{-3}$. Consequently
+$\|U-U_0y\|_{2,E}^2\ll L^3\delta$. On each interval the signs are
+constant, so $|\sum_E y_j\bar\xi^j|\ll_\xi L$ and
+$\|U_0y-z\|_{2,E}^2\gg L^2$ for all sufficiently large $L$ depending
+on $\xi$. Choosing $\kappa$ small and applying the reverse triangle
+inequality proves \eqref{eq:costlower}.
+
+
+\section{A regular sequence below the critical bandwidth}\label{sec:smooth}
+
+The square signs are real. For every positive $b$ the real vectors
+in $K_b$ therefore give zero in the left side of \eqref{eq:reg}
+at $U=y$. We need a perturbation whose differential is bounded
+below on these directions while its residual is smaller than the
+square of that bound.
+
+\begin{proposition}\label{prop:regular}
+For every $0<b<\area$ there exist phases with gap $b$ which are
+regular for $P_b$.
+\end{proposition}
+\begin{proof}
+Choose $\rho>0$ with $2\sqrt b+4\rho<\pi$ and fix $c>b$ such that
+$2\sqrt b+2\rho<2\sqrt c$. For integers $k\ge2$ put
+\[
+           W(v)=(1-\sinc^2(\rho v/k))^k,\qquad w_j=W(\sqrt j).
+\]
+The Fourier representation of sinc as the transform of a uniform
+probability measure shows that $W$ is the transform of a signed
+measure supported on $[-2\rho,2\rho]$ with variation at most $2^k$.
+Its Taylor series starts at degree $2k$. We have $0\le w_j\le1$ and
+\[
+          1-w_j\le \min(1,k^3/(\rho^2j))\quad(j>0),
+          \qquad \|1-w\|_2\ll_\rho k^{3/2}.
+\]
+By Lemma~\ref{lem:band}, $wK_b\subset K_c$. Both $y$ and $w^2 y$
+annihilate $\D_b$ by \eqref{eq:square}, since multiplying tests by
+$W^2$ leaves their bandwidth below $\pi$.
+
+\smallskip
+\noindent\emph{A lower bound for the multiplier.}
+For a fixed $D>0$ independent of $k$ one has
+\begin{equation}\label{eq:mult}
+                         \|wp\|\ge e^{-Dk}\|p\| \qquad(p\in K_b).
+\end{equation}
+Indeed for $j\ge J=\lceil4k^2/\rho^2\rceil$ one has $w_j\ge(3/4)^k$.
+Consider the first $J$ columns of the isometry of multiplication by
+$S_b$ in Taylor coordinates. Their top $J$ rows form a lower triangular
+matrix $A$ whose inverse is truncated multiplication by $1/S_b$.
+The bottom block has norm at most one. By $p\perp S_bH^2$,
+\[
+       \|A^*p_{<J}\|\le\|p_{\ge J}\|,\qquad
+       \|p\|\le (1+\|A^{-1}\|)\|p_{\ge J}\| .
+\]
+On $|v|=1-1/\sqrt J$ for $J\ge4$, Cauchy's estimate bounds the
+first $J$ coefficients of $1/S_b$ by $\exp((b+2)\sqrt J)$.
+Hence $\|A^{-1}\|\le J\exp((b+2)\sqrt J)$, giving \eqref{eq:mult}.
+
+\smallskip
+\noindent\emph{The alternating residual.}
+Put $\epsilon_j=(-1)^j$. The projected series $P_b\epsilon$ converges
+in norm by the linear estimate in \eqref{eq:osc}. Its transform on
+$[0,b]$ is $1/2$ by \eqref{eq:abel}. The projected series for
+$w\epsilon$ also converges since $w-1\in\ell^2$. We claim
+\begin{equation}\label{eq:super}
+                         \|P_b(w\epsilon)\|\le (C/k)^k.
+\end{equation}
+For $s>0$, $0\le t\le b$, the generating function is
+\[
+ G(s,t)=\sum_{j\ge0}(-1)^j e^{-sj}\phi_j(t)
+       =\frac{1}{1+e^{-s}}
+          \exp\left(-\frac{t(1-e^{-s})}{2(1+e^{-s})}\right).
+\]
+The right hand side extends analytically to $|s|<\pi$.
+On circles of radius one about $0<s\le1$ it is uniformly bounded
+by $C_b$. Thus the damped sums with the additional factor $j^l$
+have modulus bounded by $C_b l!$, by differentiation in $s$.
+Write $W(v)=\sum_{l\ge k}d_l v^{2l}$. Its Fourier representation
+gives $|d_l|\le2^k(2\rho)^{2l}/(2l)!$.
+Expand $W$ first in the damped sum. The interchange is absolute
+for fixed $s>0$ by the summability of $e^{-sj+2\rho\sqrt j}$ and
+the boundedness of $\phi_j$ on $[0,b]$ from the energy estimate
+in Lemma~\ref{lem:band}. It follows that
+\[
+ \left|\sum_{j\ge0}(-1)^j e^{-sj}w_j\phi_j(t)\right|
+       \le C_b 2^k\sum_{l\ge k}\frac{(2\rho)^{2l}l!}{(2l)!}
+       \le(C'/k)^k ,
+\]
+using $l!/(2l)!\le l^{-l}$. The norm Abel limit proves
+\eqref{eq:super} after changing the constant.
+
+\smallskip
+\noindent\emph{Separation of the two tangent directions.}
+The operator $P_b\diag(\epsilon y)P_c$ is compact.
+For unit vectors $p\in K_c$, $q\in K_b$ sum
+$\epsilon_j y_j p_j\overline{q_j}$ by parts over $j\ge R$.
+The boundary and differences of $p_j\overline{q_j}$ cost
+$O_{b,c}(R^{-1/2})$ as in \eqref{eq:osc}. Taking product values at
+the new index in the differences involving $y$, only the positive
+squares contribute. On disjoint intervals starting at those squares,
+\[
+ |p_{l^2}|^2\le \frac2l\sum_{j=l^2}^{l^2+l-1}|p_j|^2
+                  +2l\sum_{j=l^2}^{l^2+l-2}|\Delta p_j|^2 .
+\]
+This follows by comparing the first value to each value on the
+interval and averaging. The energy bound after \eqref{eq:interior}
+gives $\sum_{l^2\ge R}|p_{l^2}|^2\ll_c R^{-1/2}$ since
+$l/(j+1)\le1/l$ there. The same holds for $q$, and Cauchy--Schwarz
+proves the tail bound, hence compactness by truncation.
+
+The unit vectors $wp/\|wp\|$ for $0\ne p\in K_b$ belong to $K_c$
+and tend weakly to zero uniformly over the choices of $p$ as $k\to\infty$.
+Indeed each fixed coordinate is bounded by
+$e^{Dk}(C_j/k^2)^k$ by \eqref{eq:mult} and the Taylor expansion at
+zero. Approximation by finite coordinate vectors gives the assertion.
+By compactness we obtain
+\begin{equation}\label{eq:trans}
+       |\ip{q}{\epsilon y w p}|\le o(1)\|q\|\|wp\|
+                                      \qquad(p,q\in K_b).
+\end{equation}
+
+\smallskip
+\noindent\emph{Correction.}
+Fix $M>4D+4$ and set $\lambda=e^{-Mk}$. Use the phases
+\[
+     X_j=y_j(1-\lambda w_j^2/2)
+             +i\epsilon_j\sqrt\lambda\,w_j\sqrt{1-\lambda w_j^2/4}.
+\]
+They have modulus one by squaring the real and imaginary parts.
+The real part annihilates $\D_b$. The pairing $\ip{p}{X}$ on $\D_b$
+is represented by a vector $v_k\in K_b$ with
+\begin{equation}\label{eq:res}
+       \|v_k\|\le\sqrt\lambda(C/k)^k+C'\lambda^{3/2}(1+k^{3/2}).
+\end{equation}
+For the leading imaginary term use \eqref{eq:super}. For the remainder,
+$R(x)=x(\sqrt{1-\lambda x^2/4}-1)$ has both value and derivative
+$O(\lambda)$ on $[0,1]$. Thus $R(w)-R(1)$ has norm
+$O_\rho(\lambda k^{3/2})$ and the constant term pairs through
+$P_b\epsilon$. This proves the representation on summable tests
+without applying a Hilbert projection to an unrestricted bounded
+sequence.
+
+For $p=u+iv\in K_b$ with $u,v$ real, both parts belong to $K_b$ and
+\[
+       \Im(\bar X p)
+        =y(1-\lambda w^2/2)v
+              -\epsilon\sqrt\lambda\, w\sqrt{1-\lambda w^2/4}\,u .
+\]
+By \eqref{eq:trans} the squared norm after replacing the two factors
+$1+O(\lambda)$ by one is at least
+$(1-o(1))(\|v\|^2+\lambda\|wu\|^2)$.
+The replacement changes the vector by at most
+$O(\lambda)(\|v\|+\sqrt\lambda\|wu\|)$.
+By \eqref{eq:mult}, for large $k$ the regularity margin is at least
+$\eta_k=\sqrt\lambda e^{-Dk}/2$. Equation \eqref{eq:res} gives
+$\|v_k\|=o(\eta_k^2)$ by the choice of $M$.
+Lemma~\ref{lem:correct} with projection $P_b$ now produces phases
+$Y$ satisfying \eqref{eq:gap} since $P_b(Y-X)=-v_k$. The change
+in supremum norm is at most its $\ell^2$ norm, which is $o(\eta_k)$.
+Thus the new margin is at least $\eta_k/2$. Fixing one sufficiently
+large $k$ completes the proof.
+\end{proof}
+
+
+\section{Joining the regular phases to the geometric sequence}\label{sec:splice}
+
+\begin{proposition}\label{prop:splice}
+If phases $Y$ have gap $a>0$ and are regular for $P_a$, then
+$\cost_b(\xi)<\infty$ for $0<b<a$ and every $\xi\in\T$ with
+$\xi^2\ne1$.
+\end{proposition}
+\begin{proof}
+Choose $0<\sigma<2(\sqrt a-\sqrt b)$ and a nonnegative even Schwartz
+function $K$ of integral one and bandwidth at most $\sigma$, obtained
+by squaring a nonzero real even test of half the bandwidth and
+normalizing. Let $g_T=K*\id_{[-T,T]}$. It is a test with this
+bandwidth for each fixed $T$, and takes values in $[0,1]$ on the
+real axis. By Lemma~\ref{lem:band}, multiplication by $g_T(\sqrt j)$
+takes $\D_b$ to $\D_a$. Consequently
+\[
+                        P_b\big((g_T(\sqrt j)Y_j)_j\big)=0
+\]
+by density, since the sequence being projected is square summable.
+
+Put $R=T^2$ and $I=[(T-\sqrt T)^2,(T+\sqrt T)^2]\cap\N$ for large $T$.
+Retain the samples of $g_T$ on $I$, replacing them by one below and
+zero above it, and call the resulting weights $g_j$.
+The change has $\ell^2$ norm decreasing faster than any fixed inverse
+power of $T$. Indeed the pointwise loss is bounded by the Schwartz
+tail beyond $|\sqrt j-T|$ and there are $O(1+x)$ indices per strip
+$x\le\sqrt j<x+1$. The weights have total variation at most four
+since $\int |g_T'|\le2$. By summation by parts against the
+norm-convergent series $\sum z_j P_b e_j$,
+$P_b(gz)=k_b+o(1)$. Thus
+\begin{equation}\label{eq:taper}
+                         P_b(g(Y-z))+k_b=o(1).
+\end{equation}
+
+We use an elementary rounding fact. Given ordered vectors $v_j$
+in the Euclidean ball of radius $D$ in $\RR^d$ and weights
+$0\le g_j\le1$, one can choose $e_j\in\{0,1\}$ so every prefix sum
+of $(e_j-g_j)v_j$ has norm at most $dD$. Process the vectors in
+order. Freeze integral weights. Whenever more than $d$ fractional
+weights remain, move along a real linear dependence preserving the
+vector sum until a weight reaches an endpoint. At the end round
+the remaining fractional weights arbitrarily. Each prefix total
+was exact when processed, and only its at most $d$ then-fractional
+weights can subsequently change.
+
+On $I$ apply this in four real dimensions to
+$(Y_j-z_j,Y_j^2-z_j^2)$. Outside $I$ put $e_j=g_j$. The phases
+$Z=eY+(1-e)z$ differ from $z$ on a finite set. For unit $p\in K_b$,
+summation by parts against the first component gives
+\begin{align*}
+ \left|\sum_I\bar p_j(e_j-g_j)(Y_j-z_j)\right|
+      &\ll\sup_I |p_j|+\sqrt{|I|}\,\|\Delta p\|_{2,I}
+        \ll_b R^{-1/8},
+\end{align*}
+since $|I|=O(R^{3/4})$ and \eqref{eq:interior} applies with a
+constant multiple of $R$. Thus $P_b(Z-z)+k_b=o(1)$ by
+\eqref{eq:taper}. With $\bar p_j^2$ and the second component the
+bound is $O_b(R^{-1/2})$ by Cauchy--Schwarz on differences of squares.
+Since $2(\Im(\bar Z_jp_j))^2=|p_j|^2-\Re(Z_j^2\bar p_j^2)$,
+the tangent quadratic form for $Z$ therefore differs by $o(1)$
+from the weighted sum of those for $Y,z$, uniformly in $p$.
+
+Let $\omega=\sum_j(1-g_j)|p_j|^2$. The geometric contribution is
+$\omega/2+O_{b,\xi}(R^{-1/2})$ by \eqref{eq:osc} with $\zeta=\xi^2$
+and the bounded variation of $g$. If $\eta$ is the margin for $Y$,
+its weighted contribution is at least $\max(0,\eta^2-\omega)$
+since $K_b\subset K_a$. The sum is at least $\eta^2/2-o(1)$.
+For all sufficiently large $T$, Lemma~\ref{lem:correct} thus corrects
+the residual exactly by a change in $\ell^2$. Taking a single such
+$T$ gives the finite-cost solution by \eqref{eq:limit}.
+\end{proof}
+
+\begin{proof}[Completion of the limiting results]
+For $0<b<\area$ take $b<a<\area$. Proposition~\ref{prop:regular}
+at $a$ and Proposition~\ref{prop:splice} give $\cost_b(\xi)<\infty$.
+At $b=0$ the cost is zero. The converse and \eqref{eq:costlower}
+were proved in Section~\ref{sec:space}. Together with
+Section~\ref{sec:rec} this proves Theorem~\ref{costth}.
+Now take $m=\lfloor\sqrt{bN}\rfloor$ in \eqref{eq:convergence}.
+For every fixed $b<\area$ all sufficiently large lengths give
+finite costs. Sending $b\uparrow\area$ after the lower limit in $N$
+proves the lower half of Theorem~\ref{main}. The limiting upper
+bound and the two profiles were proved in Section~\ref{sec:dual}.
+\end{proof}
+
+\appendix
+
+
+\section{Strict inequality at all sufficiently large lengths}\label{sec:strict}
+
+This appendix proves the remaining assertion of Theorem~\ref{main}.
+It uses only the identities of Section~\ref{sec:dual}. Write $H=H_1$,
+$M=(\pi/2)\sqrt N$, $m=\lceil M\rceil$, $r=m/M=1+h$, so
+$0\le h\le1/M$. For $m\ge2$ set
+\[
+ \theta(x)=2\arcsin\sqrt{x/N},\qquad
+ a_m=N\sin^2(\pi/(2m)),\qquad
+ P_m(x)=\frac{U_{m-1}(1-2x/N)}{m(1-x/a_m)},
+\]
+where $U_{m-1}(\cos\theta)=\sin(m\theta)/\sin\theta$.
+The zero at $a_m$ cancels, so this is a real polynomial of degree
+$m-2$ with $P_m(0)=1$. We prove
+\begin{equation}\label{eq:strict}
+               \sum_{j=1}^{N-1}|P_m(j)|=1-2h+o(N^{-1/2}).
+\end{equation}
+The error is uniform in the rounding of $M$. One additional degree
+will give strictness even when $h$ is very small.
+
+\subsection{An endpoint derivative}
+In ordinary integer order one has
+\begin{equation}\label{eq:der}
+                        \sum_{j\ge1}y_j\sqrt j\, H'(\sqrt j)=2 .
+\end{equation}
+For $3/4<s<1$, $\sum_{j\ge0} y_j H(s\sqrt j)=0$ by
+Lemma~\ref{lem:dual} and a smoothing factor tending to one inside
+the available bandwidth. The endpoint in \eqref{eq:der} requires
+a separate argument. Put
+\[
+ \mathcal B_n(s)=\sum_{n^2\le j<(n+1)^2}y_j\sqrt j\,H'(s\sqrt j),\qquad
+                \alpha=\pi(s-1).
+\]
+Uniformly for $3/4\le s\le1$ the leading term of
+$\sqrt j\,H'(s\sqrt j)$ is $-\cos(\pi s\sqrt j)/(s^3 j)$ with
+error $O(j^{-3/2})$ for large $j$. Replacing the sum of
+$\cos(\pi s\sqrt j)/j$ on a square interval by its integral costs
+$O(n^{-2})$, by integrating the absolute first derivative and
+including the endpoint. Substitute $\sqrt x=n+u$ and replace
+$1/(n+u)$ by $1/n$. This gives
+\begin{equation}\label{eq:jump}
+ \mathcal B_n(s)=-\frac{2}{\pi s^4 n}
+       \big(\sin(n\alpha+\pi s)-\sin(n\alpha)\big)+E_n(s),
+              \qquad |E_n(s)|\le C/n^2 .
+\end{equation}
+Increase $C$ on the finitely many initial intervals, where the
+removable values ensure continuity.
+
+The derivative series over whole intervals converges locally uniformly
+for $3/4<s<1$ by Dirichlet's test. The cost of a partial interval is
+$O(1/n)$ uniformly. Thus the sum of $\mathcal B_n(s)$ is the derivative zero
+there. As $\alpha\uparrow0$,
+\[
+ \sum_{n\ge1}\frac{\sin(n\alpha)}n\longrightarrow-\pi/2,\qquad
+ \sum_{n\ge1}\frac{\cos(n\alpha)}n
+                       =-\log(2|\sin(\alpha/2)|)
+\]
+by radial limits of $-\log(1-w)$. Thus the sum of the explicit
+terms in \eqref{eq:jump} tends to $-2$, using
+$\cos(\pi s)-1\to-2$ and $\sin(\pi s)\log|\alpha|\to0$.
+At $s=1$ those explicit terms vanish individually, while the $E_n$
+are uniformly summable and continuous. This proves \eqref{eq:der}.
+
+\subsection{Expansion at the first end}
+Let $J=\lceil N^{11/20}\rceil$. We claim
+\begin{equation}\label{eq:head}
+ \sum_{1\le j<J}|P_m(j)|=
+ \sum_{1\le j<J}|H(\sqrt j)|
+       -h\sum_{1\le j<J}y_j\sqrt j\,H'(\sqrt j)+o(N^{-1/2}).
+\end{equation}
+At $j=1$, $P_m(1)=H(r)+O(1/N)$. Indeed, with
+$v=m\theta(1)/\pi=r+O(1/N)$ one has
+\[
+ P_m(1)= H(v)\,\frac{\theta(1)}{\sin\theta(1)}
+   \frac{1-v^2}{1-\sin^2(v\pi/(2m))/\sin^2(\pi/(2m))}.
+\]
+The last quotient is $1+O(1/N)$ even across $v=1$ by differentiating
+the sine series in $v^2$ on a fixed neighborhood. Positivity near
+one gives the claimed expansion there.
+
+For $2\le j<J$ write
+\[
+ B_j=2m\big(\arcsin\sqrt{j/N}-\sqrt{j/N}\big),\quad
+ d_j=\pi h\sqrt j+B_j,\quad
+ A_j(s)=\frac{1}{\pi s\sqrt j(s^2j-1)} .
+\]
+Uniformly,
+$0\le d_j\ll\sqrt{j/N}+j^{3/2}/N=o(1)$.
+Since $a_m=r^{-2}(1+O(1/N))$ and
+$\sin\theta(j)=2\sqrt{j/N}\sqrt{1-j/N}$,
+\[
+                P_m(j)=-A_j(r)\sin(\pi\sqrt j+d_j)(1+O(j/N)).
+\]
+The total amplitude error is $O(\sqrt J/N)$.
+The first two derivatives of $A_j(s)$ on $1\le s\le 1+1/M$ are
+$O(j^{-3/2})$, giving
+\begin{align*}
+ P_m(j)&=H(\sqrt j)+h\sqrt j\,H'(\sqrt j)-A_j(1)B_j\cos(\pi\sqrt j)+e_j,\\
+ \sum_{2\le j<J}|e_j|&\ll\sqrt J/N+J^{5/2}/N^2=o(N^{-1/2}).
+\end{align*}
+The error follows by summing $O(j^{-3/2}(h^2+d_j^2))$ in addition
+to the amplitude error.
+
+Use the sign $-y_j$ in taking absolute values, with the right-hand
+convention at squares. A mismatch is possible only when the
+increment crosses the next square in phase. On
+$n^2\le j<(n+1)^2$ the increment is at most
+$D_n=C(n/\sqrt N+n^3/N)$ for an absolute $C$. Each crossed index
+has $1\le(n+1)^2-j\ll nD_n$ and costs $O(n^{-3}D_n)$ since the
+sine is then small. The total change is at most
+\[
+          C'\sum_{n\le\sqrt J} n^{-2}D_n^2
+                  \ll \sqrt J/N+J^{5/2}/N^2=o(N^{-1/2}).
+\]
+Finally $A_j(1)B_j=r/(6N)+O(1/(jN)+j/N^2)$ by the arcsine series.
+The sum of $y_j\cos(\pi\sqrt j)$ up to $J$ is $O(\sqrt J)$.
+On each complete square interval the corresponding integral is
+$\int_0^1 2(n+u)\cos(\pi u)\,du=-4/\pi^2$ with bounded variation
+error $O(1)$, and the last partial interval has $O(\sqrt J)$ terms.
+The summed curvature contribution is therefore
+$O(\sqrt J/N+\log(J)/N+J^2/N^2)=o(N^{-1/2})$.
+This proves \eqref{eq:head}.
+
+\subsection{The tail and the final test}
+For $J\le j<N$ put
+$g(x)=x^{-3/2}(1-x/N)^{-1/2}$ and $f(x)=m\theta(x)$. We have
+\[
+             |P_m(j)|=\pi^{-1}g(j)|\sin f(j)|
+                         (1+O(N^{-1/2}+1/j)).
+\]
+The sum of $g(j)$ is $O(1/\sqrt J)$ by splitting at $N/2$, so
+the relative errors contribute $o(N^{-1/2})$. The sum of
+$g(j)|\sin f(j)|$ differs from the integral on $[J,N-1]$ by
+$O(1/J+\log(N)/N)$. Indeed $g$ has a single minimum, so its
+variation is $O(J^{-3/2}+1/N)$, and $g|f'|$ is $O(x^{-2})$
+up to $N/2$ and $O(1/(N(N-x)))$ thereafter, using
+$f'=m/\sqrt{x(N-x)}$. Both endpoint values fit the estimate.
+Integrating against a bounded primitive of $|\sin t|-2/\pi$
+shows that the oscillatory integral differs from its mean by
+$O(1/J)$ since $g/f'=\sqrt N/(mx)$ is decreasing. The missing
+mean integral over $[N-1,N]$ is $O(1/N)$. Now
+\[
+       \int_J^N g(x)\,dx
+           =\frac{2\sqrt{1-J/N}}{\sqrt J}
+           =\frac2{\sqrt J}+O(\sqrt J/N).
+\]
+Hence $\sum_{J\le j<N}|P_m(j)|=4/(\pi^2\sqrt J)+o(N^{-1/2})$.
+The same mean argument on $[J,\infty)$ for $g(x)=x^{-3/2}$,
+$f(x)=\pi\sqrt x$, using $1/(j-1)=j^{-1}(1+O(1/j))$,
+gives $\sum_{j\ge J}|H(\sqrt j)|=4/(\pi^2\sqrt J)+O(1/J)$.
+Since $J/\sqrt N\to\infty$, combining the two tails with
+\eqref{eq:head}, \eqref{eq:der} and \eqref{eq:mass} proves
+\eqref{eq:strict}.
+
+On $[N/4,N/2]$ the same integration gives absolute $P_m$ mass
+$4(\sqrt3-1)/(\pi^2\sqrt N)+O(1/N)$. The linear factor
+$1-2x/N$ has absolute value at most $1/2$ there and at most one
+on the whole grid. By \eqref{eq:strict} and $h\ge0$, the polynomial
+$Q(x)=(1-2x/N)P_m(x)$ of degree $m-1$ thus satisfies
+\[
+                     \sum_{j=1}^{N-1}|Q(j)|<1=Q(0)
+\]
+for all sufficiently large $N$. Its moment equation is impossible
+for the disk class. This gives $\length_*(N)\le m-1<M$, completing
+Theorem~\ref{main}. \hfill$\square$
+
+\section*{Scope and research provenance}
+The asymptotic constructions here give no effective starting length.
+The separate elementary construction in \cite{M} gives multiplicity
+at least $m$ whenever $N\ge32m^2$ and includes a Lean verification
+of that bound. The sharp results in the present paper have written
+proofs only. The same square signs occur in the extremal radial
+problem for power series \cite{R}, related to \cite{G}.
+
+OpenAI Codex contributed extensively to the mathematical exploration,
+proofs, checking and writing. The manuscript is primarily AI-generated
+and has not undergone human review. No numerical experiments are
+required for the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BO}
+A. Borodin and G. Olshanski, The ASEP and determinantal point processes,
+\arx{1608.01564}.
+\bibitem{BEK}
+P. Borwein, T. Erd\'elyi and G. K\'os,
+\href{https://people.tamu.edu/~terdelyi/papers-online/PLMS.pdf}{Littlewood-type
+problems on $[0,1]$}, Proc. London Math. Soc. (3) \textbf{79} (1999), 22--46.
+\bibitem{E}
+T. Erd\'elyi,
+\href{https://people.tamu.edu/~terdelyi/papers-online/ATAI.pdf}{On the multiplicity
+of the zeros of polynomials with constrained coefficients},
+author manuscript dated November 29, 2019, pp.~5--7.
+\href{https://doi.org/10.1007/978-3-030-60622-0_9}{Published chapter},
+\emph{Approximation Theory and Analytic Inequalities}, pp.~165--177,
+Problem~3 on p.~170.
+\bibitem{K}
+I. Krasikov, Multiplicity of zeros and discrete orthogonal polynomials,
+Results Math. \textbf{45} (2004), 59--66, preprint \arx{math/0204317}.
+\bibitem{E2}
+T. Erd\'elyi, Coppersmith--Rivlin type inequalities and the order of
+vanishing of polynomials at $1$, \arx{1406.2560}.
+\bibitem{G}
+C.~S. G\"unt\"urk, Approximation by power series with $\pm1$ coefficients,
+Int. Math. Res. Not. \textbf{2005}, no.~26, \arx{math/0503373}.
+\bibitem{M}
+J. McBee, \emph{A zero of high multiplicity for polynomials with
+unimodular coefficients}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25157580}{doi:10.5281/zenodo.25157580}.
+\bibitem{R}
+J. McBee, \emph{Sharp radial decay of power series with bounded
+coefficients}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25157714}{doi:10.5281/zenodo.25157714}.
+\end{thebibliography}
+\end{document}

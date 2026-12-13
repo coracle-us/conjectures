@@ -1,0 +1,267 @@
+{
+  "census": {
+    "addition_orbits": 2341,
+    "conjugacy_classes": 96,
+    "representative_element_pairs": 483840,
+    "subgroups": 11300,
+    "sum_internal_classes": 679,
+    "transitive_classes": 7
+  },
+  "characters": {
+    "bar_chi": 83,
+    "chi": 79,
+    "permanent": 119,
+    "scaled_seven_rotation_products": [
+      "2187",
+      "i",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-i"
+    ]
+  },
+  "december": {
+    "archives": 8,
+    "audit": {
+      "separability-classes": {
+        "distinct_paths": 89,
+        "log_hash_rows_and_modules": [
+          [
+            16,
+            12
+          ],
+          [
+            41,
+            21
+          ],
+          [
+            51,
+            6
+          ],
+          [
+            67,
+            12
+          ],
+          [
+            89,
+            18
+          ]
+        ]
+      },
+      "werner-pairs": {
+        "distinct_paths": 71,
+        "log_hash_rows_and_modules": [
+          [
+            71,
+            67
+          ]
+        ]
+      }
+    },
+    "manifests": 562,
+    "members": 546,
+    "named_matroid_logs": [
+      [
+        [
+          20,
+          12
+        ],
+        [
+          24,
+          23
+        ]
+      ],
+      26
+    ],
+    "roots": {
+      "alon-tarsi-p-plus-four": {
+        "reachable": 96,
+        "sheets": 1
+      },
+      "schaper-layers": {
+        "reachable": 58,
+        "sheets": 2
+      },
+      "stable-divisor": {
+        "reachable": 40,
+        "sheets": 1
+      }
+    },
+    "screen": {
+      "five": [
+        [
+          51,
+          940
+        ],
+        [
+          57,
+          2332
+        ],
+        [
+          65,
+          732
+        ],
+        [
+          77,
+          3723
+        ],
+        [
+          93,
+          1780
+        ]
+      ],
+      "nonzero": 82020,
+      "outside": 57500,
+      "rows": 82023,
+      "zero_rows": [
+        7,
+        317,
+        795103
+      ]
+    },
+    "shared_by_module_prefix": {
+      "AlonTarsiConstants": 8,
+      "Rect": 18
+    }
+  },
+  "deliveries": {
+    "changed": [
+      "p14"
+    ],
+    "distinct_digests": 87,
+    "legacy_nim_changed": [
+      "p13",
+      "p14"
+    ],
+    "pdf_pairs": 20,
+    "sources": 109
+  },
+  "greedy": {
+    "adjusted": {
+      "3": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 646,
+        "quadratic": 178
+      },
+      "4": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 438,
+        "quadratic": 119
+      },
+      "5": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 315,
+        "quadratic": 84
+      },
+      "6": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 235,
+        "quadratic": 63
+      }
+    },
+    "changed_early_five": 55,
+    "changed_eligible_before_after": [
+      0,
+      34
+    ],
+    "changed_series": 153,
+    "class_d": {
+      "five_f_minus_one": 24,
+      "four_f_plus_eight": 407,
+      "rows": 407
+    },
+    "early_five": 758,
+    "full_five": 1631,
+    "series": 1656,
+    "terminal_length_sensitivity": {
+      "3": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 612,
+        "quadratic": 144
+      },
+      "4": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 417,
+        "quadratic": 98
+      },
+      "5": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 300,
+        "quadratic": 69
+      },
+      "6": {
+        "any_new_violation": 0,
+        "breaks_after_250": 0,
+        "eligible": 225,
+        "quadratic": 53
+      }
+    },
+    "worked_second_difference": {
+      "as_coded": 43,
+      "observed": 42,
+      "repaired": 42
+    }
+  },
+  "orientation": {
+    "2,1": [
+      57600,
+      55200
+    ],
+    "2,2": [
+      14400,
+      13920
+    ],
+    "3,1": [
+      20736,
+      19584
+    ],
+    "3,2": [
+      5184,
+      5040
+    ],
+    "3,3": [
+      576,
+      552
+    ]
+  },
+  "pairs": {
+    "S7": 506024,
+    "S7_table": [
+      13128,
+      13128,
+      36120,
+      28956,
+      38375,
+      47692,
+      34671,
+      56735,
+      38270,
+      32921,
+      32586,
+      42212,
+      65332,
+      25898
+    ],
+    "S7_vector_count": 162,
+    "all": 4153314,
+    "counted_files": 28
+  },
+  "rank": {
+    "conditional_failure_at_most_Q": {
+      "1": false,
+      "10": true
+    },
+    "squared_z": [
+      "17198486449/6400000",
+      "241081/7840"
+    ]
+  }
+}

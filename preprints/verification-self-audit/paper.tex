@@ -1,0 +1,162 @@
+\input{layout.tex}
+\newcommand{\seriesname}{METASCIENCE\quad / \quad MATHEMATICAL VERIFICATION}
+\newcommand{\footname}{What Did We Actually Verify?}
+\hypersetup{pdftitle={What Did We Actually Verify? A Self-Audit of AI-Assisted Mathematical Releases}}
+\begin{document}
+\pdfbookmark[0]{What Did We Actually Verify?}{cover}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont\color{ink}What Did We Actually Verify?\par}
+{\sffamily\bfseries\fontsize{16}{21}\selectfont\color{sea}A Self-Audit of AI-Assisted Mathematical Releases\par}
+\vspace{6pt}
+\byauthor
+\vspace{8pt}
+
+\kicker{ABSTRACT}\quad A program deposited with a paper on the symmetric group $S_7$ rejects either of two edits to its subgroup catalogue. Make both edits and the entire program passes. The second change restores the expected group order while replacing one conjugacy class with a second representative of another. An equivalent choice of generators makes the same omission a single edit. We give the four exact inputs and a separate exhaustive check that accepts the original catalogue of 11,300 subgroups in 96 classes and rejects the omission.
+
+The distinction also matters in print. Pairing inverse permutations proves that a generalized matrix function is real. The paper also equates it with the value obtained by conjugating only the character. On one positive definite matrix the values are 79 and 83. Transposing the matrix repairs the transfer of bounds. Both values obey the proposed inequality. This selected retrospective self-audit measures the reach of specific checks. It gives no estimate of error frequency, AI impact or review effectiveness.
+
+\sub{One row, four files}
+The deposit [1] supplies a catalogue with one row per proposed conjugacy class. In row 24 we change two possible pairs of digits, leaving the claimed order at eight. Each bit below says whether we changed one generator. The program receives one complete file per run.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+Input & Bytes changed & Actual order & Deposited program & Census check\\
+\midrule
+\file{00} & 0 & 8  & \yes & \yes\\
+\file{01} & 2 & 16 & \nope & \nope\\
+\file{10} & 2 & 16 & \nope & \nope\\
+\file{11} & 4 & 8  & \yes & \nope\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionline{\textbf{Table 1.} Each deposited verdict is a fresh run of the full archived verifier. Both middle runs stop at the order assertion. The last run reaches its final success message. The separate census check finds a duplicate when it reaches row 61.}
+
+\notice{\textbf{The original catalogue is complete.} The omission occurs only in a deliberately altered input. The contrast in the last row identifies a gap between the statement attributed to a checker and what a successful run can establish.}
+
+\newpage
+\head{1}{How two failures turn into a pass}
+Use the labels $0,\ldots,6$ of the deposited JSON. Let $s=(1\,2)$ and write the three generators of row 24 as
+\[
+ a=s^u(5\,6),\qquad b=s^v(3\,4),\qquad c=(1\,2)(3\,5)(4\,6),
+ \qquad u,v\in\{0,1\}.
+\]
+The original has $u=v=0$. A bit flip interchanges the images of 1 and 2 in one list. The zero-based byte offsets in the original file are $(18029,18040)$ for $u$ and $(18122,18133)$ for $v$. No metadata changes. Conjugating $a$ by $c$ exchanges the two end pairs, so
+\[
+                     cacb=s^{u+v}.
+\]
+If the bits differ, the group contains $s$. Removing the $s$ factors then gives the independent transposition on $\{1,2\}$ and the order-eight dihedral action on the last four points. Indeed the two end swaps generate a four-group and $(3\,5)(4\,6)$ interchanges the swaps. The order is 16. If the bits agree, $a,b$ generate a four-group, and $c$ exchanges them and lies outside it. This gives order eight in both cases.
+
+\sub{A different class of the right size}
+The original group contains two transpositions, $(3\,4)$ and $(5\,6)$. With both changes, $a,b,ab$ each move four points and the other coset exchanges the two end pairs. It contains no transposition. Since conjugation preserves cycle type, the two groups cannot be conjugate.
+
+Conjugating the generators of row 61 by the relabeling $(0,3,4,5,6,1,2)$ gives the generators of the changed row in order. Both classes have size 315. The changed catalogue now represents the class of row 61 twice, with different labels, and omits the class of row 24. Comparing literal generator lists would miss the duplication.
+
+\sub{What is one edit?}
+Replace the generating list $(a,b,c)$ by $(a,ab,c)$. We can recover $b$ as $a^{-1}(ab)$, so this transformation preserves every subgroup in the experiment. In the new representation
+\[
+           ab=s^{u+v}(5\,6)(3\,4),\qquad (u,w)=(u,u+v\bmod 2).
+\]
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Original coordinates $(u,v)$ & 00 & 01 & 10 & 11\\
+Recoded coordinates $(u,w)$ & 00 & 01 & 11 & 10\\
+Recoded census stage & \yes & \nope & \nope & \yes\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The same omission now costs one generator edit, or two digits, relative to the recoded baseline. The last two generators alone generate a group of order four. Thus the first generator matters even though changing $u$ alone never changes the verdict at fixed $w$. These recoded runs exercised the intransitive stage only.
+
+\newpage
+\head{2}{Checking completeness directly}
+The article [1, pp.~3, 7--8] credits the supplied Python programs with exhaustive enumeration. In the archive, \file{verify\_lieb7\_all.py} delegates the intransitive step to \file{verify\_lieb7\_intransitive.py}. Lines 125--159 of the latter sum stored fields and check direct products. For each direct row the program generates the group, checks its order at line 145, and verifies the claimed decomposition by projection. These are useful tests of a row. A catalogue of correct rows can still omit an entire orbit of subgroups.
+
+\sub{An exhaustive criterion}
+Let $\mathcal C$ contain every conjugate of every subgroup generated by a listed row. Require distinct rows to give disjoint conjugacy orbits. Require the trivial group in $\mathcal C$. Finally require
+\[
+            \langle H,g\rangle\in\mathcal C
+            \qquad(H\text{ a listed representative},\ g\in S_7).
+\]
+These tests suffice. If $K=xHx^{-1}$, then $\langle K,g\rangle$ is conjugate by $x$ to $\langle H,x^{-1}gx\rangle$. The extension condition therefore holds for every member of $\mathcal C$. Starting from the trivial group, adjoin the elements of any desired subgroup one at a time. Each intermediate group belongs to $\mathcal C$, including the desired one. Disjointness gives uniqueness up to conjugacy. The proof uses no trusted subgroup total.
+
+\sub{Finite implementation}
+The new checker represents permutations by their images and subgroups by sets of permutation indices. Closure under positive products suffices in a finite group. Conjugation by $(0\,1)$ and the forward seven-cycle generates the whole conjugacy action, since its conjugates of the transposition include all adjacent swaps.
+
+For fixed $H$, replacing $g$ by $g^{-1}$ or $gh$ with $h\in H$ does not change the extension. Conjugating $g$ by a normalizer element conjugates the extension. The program finds the normalizer by checking that every conjugated generator lies in $H$ and verifies that its selected generators give the entire normalizer. It partitions possible additions by these operations. One extension per part suffices.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Representative--element pairs before reduction & $96\cdot5{,}040=483{,}840$\\
+Extension tests after reduction & 2,341\\
+Distinct subgroups / conjugacy classes / transitive classes & 11,300 / 96 / 7\\
+Sum of internal class counts across representatives & 679\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionline{\textbf{Table 2.} Counts returned on the original catalogue. Internal conjugacy uses the subgroup's own generators. Its class count equals its number of complex irreducible characters. The sum 679 counts one subgroup per class.}
+
+The known subgroup totals [2] provide a cross-check. The new program also checks sizes and selected metadata. It does not certify the remaining inequality proofs.
+
+\newpage
+\head{3}{Which object was conjugated?}
+For a subgroup $H\le S_7$ and an irreducible complex character $\chi$, put
+\[
+ P_g(A)=\prod_{j=0}^{6} A_{j,g(j)},\qquad
+ d_\chi^H(A)=\frac{1}{\chi(1)}\sum_{g\in H}\chi(g)P_g(A).
+\]
+The question in [1] is whether $d_\chi^H(A)\le\per(A)$ for every Hermitian positive semidefinite $A$. Lemma 2.1(2), page 3, prints
+\[
+       \overline{d_\chi^H(A)}= d_\chi^H(A) = d_{\bar\chi}^H(A).
+\]
+For Hermitian $A$, $P_{g^{-1}}(A)=\overline{P_g(A)}$. Also $\chi(g^{-1})=\overline{\chi(g)}$. Pairing inverses conjugates \emph{both} factors. This proves the first equality. In the last expression only the character is conjugated.
+
+\sub{A positive definite witness}
+Take $H$ generated by the forward cycle $r=(0\,1\,2\,3)$, fixing the remaining indices. Put $\chi(r)=\ii=\sqrt{-1}$ and
+\[
+ A=\Smat .
+\]
+The matrix is Hermitian and strictly diagonally dominant with positive diagonal, hence positive definite. The only nonzero off-diagonal contributions from $H$ come from the two orientations of the cycle.
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & $1$ & $r$ & $r^2$ & $r^3$ & Sum\\
+\midrule
+$P_g(A)$ & 81 & $\ii$ & 0 & $-\ii$ & 81\\
+$\chi(g)P_g(A)$ & 81 & $-1$ & 0 & $-1$ & 79\\
+$\overline{\chi(g)}P_g(A)$ & 81 & 1 & 0 & 1 & 83\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The permanent is $81+4\cdot9+2=119$ from the identity, four edge swaps and two perfect matchings. The two oriented cycles cancel. Both 79 and 83 satisfy the inequality. Dividing the leading block by three gives unit diagonal and divides all three values by 81.
+
+\sub{Transfer a bound across the domain}
+Reindexing by inversion and using $P_g(A^{\mathsf T})=P_{g^{-1}}(A)$ gives the exact repair
+\[
+                    d_{\bar\chi}^H(A)=d_\chi^H(A^{\mathsf T}).
+\]
+For Hermitian $A$, transposition is complex conjugation and preserves positive semidefiniteness. It also preserves the permanent. Applying a bound for $\chi$ at $A^{\mathsf T}$ thus gives the desired bound for $\bar\chi$ at $A$. The accompanying erratum treats the dependent proof steps.
+
+\newpage
+\head{4}{What the evidence supports}
+\sub{Selection and scope}
+This is a retrospective study of selected claims from my own AI-assisted research program. The case was selected after inspecting discrepancies. Broader substitution tests preceded the four files. The interaction motivated the recoding. The changes are artificial controls. No evidence suggests that the deposited catalogue ever contained the planted omission. We have no complete roster of attempts or randomized comparison.
+
+The example combines familiar ideas from certifying algorithms [3], higher-order mutation testing [4] and failure minimization [5]. Here the software stays fixed and the deliberately changed object is its proposed witness. The contribution is a reproducible separation in one public release. A program detects each component of a defect, accepts their combination, and responds differently to a one-generator intervention after a reversible recoding. The mathematical classification is unchanged.
+
+\sub{A record readers can check}
+For each assertion, specify the version, the obligation, the procedure, and an input on which a weaker procedure would give a different answer. In this case, restoring the group order leaves the ownership of a conjugacy class unresolved. At the level of the proof, the same distinction requires tracking the argument of a function when its character changes. The separate erratum gives version-specific corrections. The supplement collects other selected examples and release comparisons.
+
+\sub{Reproduction and disclosure}
+The package separates stored outcomes from fresh execution. An OpenAI Codex reviewer received the pinned sources, inputs and matrix specification without expected results. It reproduced Table 1 and both character sums. Its own enumeration started from the trivial group before comparing with the catalogue. The two census methods share a one-element extension argument. Another Codex reader saw the proposed corrections. These AI reviews share a model family, sources and host. Program replays share the archived code.
+
+Jon McBee directed the project. OpenAI Codex drafted the text and code, performed computations and assisted with mathematical argument and review. The author is responsible for this version. The cited Lean files were inspected as source only. No kernel replay or complete verification of the headline theorem is claimed. This is an unrefereed preprint.
+
+\sub{References}
+{\small\setlength{\parskip}{2.3pt}\linespread{1.0}\selectfont
+\entry{1}{J. McBee. \emph{Lieb's General Subgroup Permanental Dominance Conjecture for All Subgroups of $S_7$}. \ordseven, v1.0 (2026). Compare \gitnew\ and \hexid.}
+\entry{2}{D. F. Holt. \href{https://oeis.org/A000019/a000019_1.pdf}{Enumerating subgroups of the symmetric group}. Contemp. Math. 511 (2010), 33--37.}
+\entry{3}{R. M. McConnell, K. Mehlhorn, S. N\"aher and P. Schweitzer. \href{https://doi.org/10.1016/j.cosrev.2010.09.009}{Certifying algorithms}. Comput. Sci. Rev. 5 (2011), 119--161.}
+\entry{4}{Y. Jia and M. Harman. \href{https://doi.org/10.1016/j.infsof.2009.04.016}{Higher order mutation testing}. Inf. Softw. Technol. 51 (2009), 1379--1393.}
+\entry{5}{A. Zeller and R. Hildebrandt. \href{https://doi.org/10.1109/TSE.2002.1006504}{Simplifying and isolating failure-inducing input}. IEEE Trans. Softw. Eng. 28 (2002), 183--200.}}
+\end{document}

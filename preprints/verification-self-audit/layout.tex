@@ -1,0 +1,40 @@
+% Shared layout for the three independently buildable documents.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=75bp,right=75bp,top=71bp,bottom=70bp,headheight=16pt,headsep=19pt,footskip=33pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{142F41}
+\definecolor{sea}{HTML}{006764}
+\definecolor{rust}{HTML}{9C3827}
+\definecolor{slate}{HTML}{41596B}
+\definecolor{mist}{HTML}{EDF5F4}
+\hypersetup{pdfauthor={Jon McBee},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\footnotesize\seriesname\hfil
+\color{slate}\normalfont\sffamily\footnotesize V1\quad / \quad 13 DECEMBER 2026}\vspace{5pt}\color{sea}\hrule height .65pt}}
+\def\@oddfoot{\vbox{\color{slate}\hrule height .35pt\vspace{5pt}\hbox to\textwidth{\sffamily\footnotesize Jon McBee\hspace{10pt}\textperiodcentered\hspace{10pt}\footname\hfil\bfseries\thepage}}}
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\linespread{1.08}
+\raggedbottom
+\newcommand{\head}[2]{\pdfbookmark[1]{#1. #2}{s#1}{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{ink}#1}\par\nobreak}
+\newcommand{\kicker}[1]{{\color{sea}\sffamily\bfseries\small #1}}
+\newcommand{\captionline}[1]{{\color{slate}\small #1\par}}
+\newcommand{\yes}{{\sffamily\bfseries\color{sea}Accept}}
+\newcommand{\nope}{{\sffamily\bfseries\color{rust}Reject}}
+\newcommand{\file}[1]{{\small\ttfamily #1}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ordseven}{\href{https://doi.org/10.5281/zenodo.25070492}{Zenodo 25070492}}
+\newcommand{\hexid}{\href{https://hexagonmath.org/pdf/2612.01250v1}{Hexagon 2612.01250v1}}
+\newcommand{\gitold}{\href{https://github.com/coracle-us/conjectures/tree/09d03b9166ec3e972801859ce1be6bd549fa67f4/preprints/14-lieb-permanental-dominance-order-7}{Git 09d03b9}}
+\newcommand{\gitnew}{\href{https://github.com/coracle-us/conjectures/tree/1520c6ee6e3ac34c42355c6ee07957c5f3cb6759/preprints/14-lieb-permanental-dominance-order-7}{Git 1520c6e}}
+\newcommand{\byauthor}{\textbf{Jon McBee}\quad Independent Researcher, Coracle\quad
+\href{https://orcid.org/0009-0000-7524-4470}{\small 0009-0000-7524-4470}\par}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{\color{ink}#1}}\par\endgroup}
+\newcommand{\entry}[2]{\par\hangindent=20pt\hangafter=1\makebox[20pt][l]{\sffamily\color{sea}\bfseries #1}#2\par}
+\newcommand{\Smat}{\begin{pmatrix}3&1&0&-\ii\\1&3&1&0\\0&1&3&1\\ \ii&0&1&3\end{pmatrix}\oplus I_3}

@@ -1,0 +1,739 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Exponential fibers of hypertree cross-ratios and restricted singlet measurements},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}}
+\title[Exponential fibers of hypertree cross-ratios]{Exponential fibers of hypertree cross-ratios and restricted singlet measurements}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 12, 2026}
+\keywords{graphical scattering equations, hypertree, Pluecker coordinates, rank two, singlet measurements}
+\begin{document}
+
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\U}{\operatorname{U}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\kine}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\PF}{\operatorname{Pf}}
+\begin{abstract}
+Graphical cross-ratios recover a generic configuration of
+labeled points on the line for every hypertree of triples.
+Global reconstruction fails. An irreducible hypertree on
+17 labels has a fiber of two rational configurations, disproving
+Conjecture 8.6 in version 3 of the paper by Betti, Borovik,
+Finkel, Sturmfels and Zacovic.
+An irreducible hypertree on $18k+4$ labels has a fiber of
+exactly $2^k$ points. The ambiguity comes from two projections
+of a configuration of isotropic lines in symplectic four-space.
+For qubit spinors with pairwise distinct projective classes,
+we show that coherent singlet pairings on
+the graph at two copies already give every balanced edge ratio.
+All $2^k$ choices can agree even on the unnormalized
+restricted singlet data at every multiplicity. After collective
+twirling they are separable states with the same edge marginals.
+Disjoint three-site observables read the $k$ choices with
+uniformly positive bias.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $G$ be a simple graph on $n$ labels with edge set $E$.
+Write $B$ for its unsigned vertex by edge incidence matrix,
+and $\kine=\ker_{\ZZ}B$. Represent a point of $\M_{0,n}$ by
+nonzero columns $v_i\in\CC^2$, no two proportional, up to a
+common linear change of basis and separate column scalings.
+Write $p_{ij}=\br{v_i}{v_j}=\det(v_i,v_j)$ and give each
+edge the orientation $i<j$ in products. The recorded data are
+\begin{equation}\label{cr}
+ \phi_G(v)=\left(\prod_{ij\in E}p_{ij}^{u_{ij}}\right)_{u\in\kine}.
+\end{equation}
+A lattice basis suffices. This is the graphical cross-ratio
+map of \cite[(32), Definition 5.2]{GSE}. The condition of
+\emph{topological copiousness} asks that this be an embedding,
+i.e. an isomorphism onto a locally closed subvariety.
+
+A hypertree here means $n-2$ triples covering every label at
+least twice with
+\[
+  \delta(S)=\left|\bigcup_{t\in S}t\right|-|S|\ge 2
+                      \qquad(S\ne\varnothing).
+\]
+It is irreducible when $\delta(S)\ge3$ for $2\le |S|\le n-3$.
+We use the graph consisting of all pairs of the triples.
+See Castravet and Tevelev \cite{CT}, Early, Pfister and
+Sturmfels \cite[\S5]{EPS}, and \cite[\S8]{GSE}.
+The graph is connected and even remains connected on deletion
+of any one vertex. Indeed if it split into two nonempty parts
+after a deletion, the triples could be partitioned between
+the two parts with at most one common label. This would give
+total slack at least $2+2-1=3$. The graph contains triangles.
+
+\begin{theorem}\label{main}
+For every hypertree of triples, $\phi_G$ is generically
+one-to-one. The following failures occur for irreducible
+hypertrees.
+\begin{enumerate}
+\item There is a fiber consisting of exactly two rational
+      points at $n=17$.
+\item For every $k\ge1$ there is a fiber of exactly $2^k$
+      points at $n=18k+4$. The points can all be taken over
+      $\QQ(\ii)$. These fibers are reduced.
+\end{enumerate}
+\end{theorem}
+
+Thus \cite[v3, Conjecture 8.6]{GSE} fails. The generic computations
+for $n\le 10$ reported there are consistent with the first
+sentence. We make no minimality claim for $17$. The arithmetic
+and statistical statements here concern the cross-ratio
+map itself. Counting critical points of a logarithmic
+function on its image is a different question.
+
+\begin{theorem}\label{quantum}
+On every hypertree, let the qubit spinors have pairwise
+distinct projective classes. Projective coherent graph
+singlet data on two copies of their product recover
+precisely \eqref{cr}. In the second family of Theorem~\ref{main},
+one can choose representatives for which all unnormalized
+graph singlet compressions agree, for arbitrary nonnegative
+multiplicities at the vertices. The $2^k$ single-copy
+collective unitary averages are pairwise distinct, fully
+separable and have identical two-qubit marginals on every
+edge. There are $k$ disjoint triples, one per bit, with a
+norm-one or smaller invariant observable having expectation
+of the indicated sign and magnitude greater than $1/20$.
+\end{theorem}
+
+We define the data and the common-rotation model precisely
+in Section~\ref{measure}. In particular the indistinguishability
+statement has a specified family of tests.
+
+\section{The fixed-bracket fiber}
+
+Two edge arrays in $(\CC^*)^E$ have the same data in
+\eqref{cr} exactly when one can be obtained from the other by
+vertex scalings $p_{ij}\mapsto d_i d_jp_{ij}$. This follows
+by integer diagonalization of $B$, since power maps on
+$\CC^*$ are surjective. In the connected nonbipartite case the
+remaining scalings fixing the edge array are the constant
+signs. Consequently a fiber can be computed by fixing
+\emph{all} the edge minors and taking solutions modulo
+$\SL_2$. A common $\GL_2$ determinant can be absorbed in
+the vertex scalings. The two signs already act by $\SL_2$.
+
+This description also works locally for infinitesimal
+solutions. In the ratio of a deformed array to the fixed
+one the character equations solve for vertex scalings, as
+above, now taking power roots near one. They are unique
+there. Fixing the actual vectors on one edge with specified
+nonzero determinant then fixes the $\SL_2$ freedom. These
+local choices also follow by taking logarithms of the ratios.
+
+For a triple $(i,j,l)$ the two scalar rows of any realizing
+matrix belong to the kernel $K$ of the relations
+\begin{equation}\label{rel}
+           p_{jl}x_i+p_{li}x_j+p_{ij}x_l=0 .
+\end{equation}
+Castravet and Tevelev \cite[Definition 1.2 and Proposition 8.1]{CT}
+give the hypertree inequalities and a determinantal description
+of the hypertree divisor. Early, Pfister and Sturmfels
+\cite[\S5]{EPS} identify the rows in \eqref{rel} as spanning
+the kernel of the two-row configuration matrix for a generic
+configuration. We give a direct proof of this generic rank
+statement below and use the same rows at exceptional fibers.
+Choose a basis of $K$, write it as the rows of a matrix
+with columns $s_i\in\CC^r$, and let $r=\dim K$.
+A solution up to $\SL_2$ is exactly a decomposable
+alternating form $h$ on $\CC^r$ with
+\begin{equation}\label{lift}
+    h(s_i,s_j)=p_{ij}\quad(ij\in E),\qquad
+    h(s_i,s_j)\ne0\quad(i\ne j).
+\end{equation}
+Indeed the two rows give linear forms on $\CC^r$ and we
+take their exterior product. Conversely any two factorizations
+of a nonzero decomposable form differ by $\SL_2$. The
+charts given by a nonzero minor provide regular local
+inverses for this construction. This is a rank-two
+skew matrix completion with extra linear equations from the
+triangles. For the generic completion matroid see \cite{Bern}.
+
+\begin{lemma}\label{generic}
+For every hypertree $r=2$ generically. Moreover every fiber
+for which $r\le 3$ is a single reduced point if nonempty.
+\end{lemma}
+\begin{proof}
+For a triple $t$ let $L_t$ be the two-plane of vectors supported
+there with coordinate sum zero. The span for a collection of
+triples has dimension equal to the number of its incident
+vertices minus the number of connected components on those
+vertices. It is the span of the edge differences. The slack
+condition applied to each component therefore gives dimension
+at least the number of triples plus one, for every nonempty
+collection.
+
+One can select independent representatives of the $L_t$
+even after duplicating any one of the planes. Here is the
+linear selection argument. For a finite list of spaces the
+condition that each sublist spans at least its size suffices.
+Induct on the list size. If a proper nonempty sublist attains
+equality, solve first on it and then modulo its span.
+Otherwise select any nonzero vector in one space and pass to
+the quotient by it. Both steps preserve the inequalities
+on the remaining list. This proves the assertion including
+repetitions.
+
+Thus general representatives are independent and their span
+contains none of the individual planes. These are finitely
+many simultaneous nonempty open conditions on a product of
+vector spaces, by the duplication argument. In the sum-zero
+space their span is a hyperplane. Its intersections with all
+$L_t$ are independent lines. This remains true for a general
+hyperplane, say $\sum z_i x_i=0$ with all $z_i$ distinct.
+The lines are spanned by the rows in \eqref{rel} for columns
+$(1,z_i)^T$. Thus the rank is $n-2$.
+
+When $r=2$ a single edge fixes the form. For $r=3$ a nonzero
+difference of forms would have a radical line. At most one
+$s_i$ lies on it since all pairs project to independent
+columns. Modulo the radical all the other columns would
+represent the same projective point by connectivity, since
+each edge pairs to zero under the difference. This contradicts
+spanning. The linear equations already give uniqueness.
+\end{proof}
+
+
+\section{A symplectic criterion}
+
+An isotropic representation here is a list of distinct
+projective points $s_i\in\PP^3$ spanning $\PP^3$ with
+$J(s_i,s_j)=0$ on each edge, for a nondegenerate alternating
+form $J$. Further incidences are allowed. Every triangle then
+lies on an isotropic projective line, since a totally isotropic
+vector space has dimension at most two.
+
+\begin{proposition}\label{criterion}
+Let $G$ be connected, have an odd cycle, and stay connected
+on removal of any one vertex. The following are equivalent
+over $\CC$.
+\begin{enumerate}
+\item $\phi_G$ is noninjective.
+\item $\phi_G$ has a noninjective differential somewhere.
+\item $G$ admits an isotropic representation.
+\end{enumerate}
+The configurations in the first two assertions can differ.
+\end{proposition}
+\begin{proof}
+For the first assertion fix equal edge brackets for two
+inequivalent solutions $v,w$. Stack $s_i=(v_i,w_i)$.
+The difference of the two area forms on the two summands
+is symplectic and kills every edge. The stack cannot have
+rank two, since then $w$ is a common linear transformation
+of $v$. At rank three the restricted form has a radical
+line and the connectivity argument in Lemma~\ref{generic}
+applies verbatim. This gives the third assertion. For the
+second assertion fix the edge brackets to first order and
+stack $s_i=(v_i,\dot v_i)$. Now use the form
+\[
+     J((a,b),(c,d))=\br a d+\br b c .
+\]
+Rank two would mean an infinitesimal common change of basis.
+Rank three is again impossible.
+
+Conversely suppose we have the representation. A symplectic
+splitting into two planes writes $J$ as a difference of
+area forms. For a general splitting the projections onto
+both planes send every prescribed pair of columns to
+independent vectors. Indeed a general two-plane is
+nondegenerate and complementary to each prescribed
+two-plane, and taking the symplectic orthogonal is an
+automorphism of the space of nondegenerate planes. The
+two bracket arrays agree on the edges. If the resulting
+configurations were equivalent, their fixed edge arrays
+would give equivalence by $\SL_2$, impossible by rank four.
+
+For the tangent assertion use instead a splitting into
+complementary Lagrangian planes, putting $J$ in the displayed
+cross form. A general Lagrangian plane is complementary to
+every prescribed plane. For one prescribed plane the
+Lagrangians meeting it are parametrized by the lines in that
+plane and the Lagrangians containing such a line, of dimensions
+one and one. The Lagrangian Grassmannian is irreducible of
+dimension three, as is also seen from its description as
+the smooth hyperplane section of the Klein quadric. Thus we
+may project the $s_i$ to the first plane along the second,
+obtaining a valid configuration. Their second coordinates
+give a nontrivial infinitesimal deformation.
+\end{proof}
+
+The splitting proof identifies a geometric source of the
+failure. A rank-four certificate of this kind gives
+both a secant and a tangent obstruction, with no hypothesis
+on the generic degree.
+
+\section{Two finite blocks}\label{blocks}
+
+We give all the input. Use consecutive labels from $0$.
+Each character of a matrix row denotes $-1$, $0$ or $1$.
+Use coordinates $12,13,14,23,24,34$ on alternating forms,
+and take $J=(1,0,0,0,0,1)$.
+
+\subsection{Seventeen labels}
+The columns $s_i$ and triples are
+\begin{verbatim}
+00000000+++++++++
+000+++++-0000++++
+0++-00++000++00++
++0+--0-0+0+0+-00+
+
+(0,4,5)   (0,9,10)  (0,13,14)  (1,5,7)    (1,9,11)
+(1,14,15) (2,3,5)   (2,9,12)   (2,14,16)  (3,11,13)
+(4,12,15) (6,8,11)  (6,10,15)  (7,10,16)  (7,8,12)
+\end{verbatim}
+Take
+\[
+ h=(3,-2,-4,-4,-2,-4),\qquad
+ h'=(4,-2,-4,-4,-2,-3).
+\]
+Both Pfaffians $h_{12}h_{34}-h_{13}h_{24}+h_{14}h_{23}$
+vanish and $h'-h=J$. The two projections can be written over
+$\QQ$ using the rows
+$(0,h_{12},h_{13},h_{14})$ and
+$(-h_{12},0,h_{23},h_{24})/h_{12}$, and likewise for $h'$.
+All two-column minors are nonzero. On labels $0,1,2,3$ their
+six values in order are
+\[
+        (4,4,-2,-4,8,6)\quad\text{and}\quad(3,3,-1,-3,7,6).
+\]
+Thus even the ratio $p_{01}p_{23}/(p_{02}p_{13})$
+differs. The edge brackets agree.
+
+\subsection{Twenty-two labels}
+For the larger block use
+\begin{verbatim}
+000000000+++++++++++++
+0000+++++----00000++++
+0+++--00000++-00++--00
++-0+-0-0+-0-0--0-0-0-0
+
+(6,7,8)   (0,9,10)  (0,14,15) (0,20,21) (1,10,11)
+(1,15,16) (2,5,7)   (2,10,12) (2,15,17) (2,19,21)
+(3,4,7)   (3,13,15) (3,18,21) (4,12,14) (4,17,20)
+(5,9,13)  (11,14,18) (5,16,20) (6,12,16) (8,13,19)
+\end{verbatim}
+The ordered quadruples
+\[
+                  L=(0,7,6,8),\qquad R=(5,14,11,18)
+\]
+lie on disjoint isotropic lines. The last three entries
+in each make a marked triple. No other triple uses two
+of the four labels in either quadruple.
+
+\subsection{Finite checks and their implications}
+The following data are sufficient to check the geometry.
+In the relation and wedge columns for $22$ we have already
+discarded \emph{both} marked triples.
+\[
+\begin{array}{rrrrr}
+\toprule
+ n&\min_{2\le |S|\le n-3}\delta(S)&
+ \text{least valency in triples}&
+ \rank\text{ of relations}&\dim\langle s_i\wedge s_j:ij\in E\rangle\\
+\midrule
+17&3&2&13&5\\
+22&3&2&18&5\\
+\bottomrule
+\end{array}
+\]
+Here are reproduction instructions, also implemented in
+\texttt{proofs/verify/hypertree.py} with integer operations only.
+Compute the union of each nonempty subcollection by a bitwise
+OR of the triple masks, and subtract the subcollection size
+from the number of set bits. The minima at consecutive sizes
+starting at one are
+\[
+  (2,3,\underbrace{4,\ldots,4}_{9},3,3,3,2)
+   \quad\text{and}\quad
+  (2,3,\underbrace{4,\ldots,4}_{13},3,3,3,3,2).
+\]
+Check that each four-row matrix has rank four and no
+two columns are proportional. On each edge take the six
+two-row determinants. Their first and last sum to zero.
+For each retained triple take any pair of rows with a
+nonzero minor and use the three signed minors as coefficients
+of a relation on the triple. Check that it annihilates all
+four rows. This is the row in \eqref{rel} up to a nonzero
+scalar for \emph{every} projection retaining distinct
+labels, since the triple spans a plane. Eliminate the
+relation rows and the six-entry edge rows separately to
+get the last two columns of the table. For $17$ one further
+checks the values of $h,h'$ on all $\binom{17}2$ wedges.
+
+Fix an edge array obtained by projecting the displayed
+four-row matrix to two rows, with no two projected columns
+proportional. A common nonzero multiplier of all edge
+brackets can be absorbed into one projection row.
+For these arrays the kernel in \eqref{rel} is exactly
+the displayed row space. The edge conditions on the form cut out the
+affine line $h+\CC J$ for any given solution $h$.
+Since $\PF(J)=1$, this line cuts the cone of decomposable
+forms in a scheme of length two. Two distinct solutions
+therefore exhaust it and are reduced. This proves the claim
+for $17$. For $22$ the same reasoning holds after either,
+both or neither of the marked triples have been deleted.
+In particular the values on the deleted edges are recovered
+since $J$ kills them too. With both deletions the remaining
+graph is connected and contains triangles, as can be checked
+from the list. Connectivity can also be checked by following
+the triples from $(0,9,10)$.
+
+
+\section{Joining the blocks}
+
+\begin{lemma}\label{join}
+Take two irreducible hypertrees, each with an ordered
+quadruple whose last three entries form a marked triple.
+Suppose every other triple on that side meets the quadruple
+in at most one label. Identify the quadruples in order and
+remove both marked triples. The result is an irreducible
+hypertree.
+\end{lemma}
+\begin{proof}
+There are $n_1+n_2-4$ labels and $n_1+n_2-6$ triples.
+Every affected label still occurs at least twice by
+counting on both sides. A nonempty collection on one side
+alone is proper there. For a mixed collection let $c$ be
+the number of labels in both unions. Its slack is the sum
+of the two slacks minus $c$. If one side is a single triple
+then $c\le1$ and the total slack is at least three. Otherwise
+both slacks are at least three, so only $c=4$ needs attention.
+Then each deleted triple could be restored without adding
+a label. Slack three on a side before restoration is possible
+only if restoration gives the entire side. Thus total slack
+two occurs only for the whole collection.
+\end{proof}
+
+Join $R$ of each copy of the second block to $L$ of the
+next, deleting both marked triples there. The two
+quadruples within a block are disjoint, so Lemma~\ref{join}
+applies at each step. Fix an edge array whose restriction
+to each block comes from a projection of its displayed
+columns, with no two projected columns proportional. We
+construct such arrays in \eqref{actual}. For this fixed array
+each block has at most two choices up to $\SL_2$.
+On a shared quadruple
+all pair brackets are forced, including those on deleted
+edges, since $J$ vanishes on the whole line. When compatible,
+the columns can be identified uniquely by a change of basis
+of determinant one. Indeed the first two are independent,
+and brackets against them determine the other two. This
+bounds the size of this fiber by $2^k$ for $k$ blocks. The same argument
+for infinitesimal deformations gives reduced fibers whenever
+the local choices are simple.
+
+\subsection{Explicit spinors}
+For $s=(x,y,z,w)^T$ put
+\[
+        a=(w+x,y+z)^T,\qquad b=(x,-z)^T.
+\]
+In these coordinates $J((a,b),(c,d))=\br a d+\br b c$.
+Write $S=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+With $f$ running through $e_1,e_2,e_2-e_1,e_2+e_1$ in order,
+the quadruples $L,R$ have respective coordinates $(f,0)$
+and $(0,Sf)$. There are no other columns with $b=0$.
+
+Fix
+\[
+ A_1=\begin{pmatrix}1&5\\3&2\end{pmatrix},\qquad
+ A_{j+1}=A_j S,\qquad
+ U_\epsilon=\begin{pmatrix}
+       u+\epsilon\ii t&v\\ v&-u+\epsilon\ii t
+      \end{pmatrix},\qquad u^2+v^2+t^2=1 .
+\]
+Choose a real unit vector $(u_j,v_j,t_j)$ and a sign
+$\epsilon_j=\pm1$ in block $j$, writing $U_j$ for the resulting
+unitary of determinant $-1$. The actual column there is
+\begin{equation}\label{actual}
+              U_1\cdots U_{j-1}(A_j a+U_j A_j b).
+\end{equation}
+The right quadruple agrees literally with the next left one.
+For local columns the imaginary part of their bracket before
+preceding unitaries is
+\[
+       \epsilon_j t_j\det(A_j)(\br a d+\br b c).
+\]
+Thus all edges have real brackets independent of the current
+sign, and the previous unitaries contribute only $(-1)^{j-1}$.
+All norms are also independent of all signs, since the
+local choices are conjugate.
+
+At $(u,v,t)=(2,3,6)/7$, for both $A=A_1,A_1 S$ the local
+choices have all $231$ brackets nonzero, by substituting
+$7Aa+\left(\begin{smallmatrix}2+6\ii&3\\3&-2+6\ii\end{smallmatrix}\right)Ab$
+in the column list. For $t\ne0$ the two bracket forms differ
+by a nonzero multiple of $J$ and therefore differ on the
+list, which spans four-space. Distinctness within a block
+persists on an open patch of the sphere.
+
+New labels can be kept distinct from all previous ones.
+At every new label $b\ne0$. As the parameters vary on this
+patch the column $Aa+U_\epsilon Ab$ is not confined to any
+complex line. Indeed applying a linear functional gives an
+affine function of $u,v,t$. If identically zero on a patch,
+all coefficients vanish. The coefficients of $u,v$ alone
+require annihilating two independent real vectors
+$(h_1,-h_2)^T,(h_2,h_1)^T$ with $h=Ab\ne0$. For finitely
+many past histories we therefore need only avoid finitely
+many closed sets with empty interior. Choose a rational
+point in the remaining open patch by stereographic
+coordinates. The parameter is chosen \emph{once} for all
+histories at each step. Thus \eqref{actual} gives all
+$2^k$ solutions over $\QQ(\ii)$ at $18k+4$ labels.
+This completes Theorem~\ref{main}.
+
+For a concrete four-block check use successive triples
+\[
+ (2,3,6)/7,\qquad(4,4,7)/9,\qquad
+ (2,-6,9)/11,\qquad(3,4,12)/13 .
+\]
+The script checks all sixteen solutions with common
+denominator $9009$. All $222$ edge values and $76$ squared
+norms agree. All sixteen full bracket lists differ.
+The fixed numerical choices illustrate distinctness.
+For the uniform bias below use the nearby-parameter
+construction around the first triple.
+
+
+\section{Coherent singlet data}\label{measure}
+
+At vertex $i$ take $m_i$ copies of a qubit with unit spinor
+$w_i=v_i/\norm{v_i}$. Write $\Psi_{\bf m}$ for the product
+of these kets. Pair all factors along allowed edges of
+$G$. Associate to each pairing the product of corresponding
+unit singlets $(\ket{01}-\ket{10})/\sqrt2$ in the indicated
+orientations. Write $\D_{\bf m}$ for their span and
+$P_{\bf m}$ for its orthogonal projection. If no pairing
+exists take the zero space. The measured operator is
+\begin{equation}\label{test}
+       P_{\bf m}\proj{\Psi_{\bf m}}P_{\bf m}.
+\end{equation}
+It records coherences, including relative phases of the
+overlaps with the tests. Its trace is the success probability.
+Dropping the trace when it is nonzero gives projective data.
+The pairing vectors need not be independent.
+
+Equivalently one may first average by the \emph{same}
+unitary $U\in\U(2)$ on every qubit, since the pairing vectors
+all transform by the same power of $\det U$. Independent
+rotations on separately prepared copies of a mixed state
+would be a different experiment. Our single-copy Werner
+states use one spinor per site and a collective Haar average.
+They are fully separable by compactness of the separable set.
+
+Each amplitude against a pairing is a known power of
+$1/\sqrt2$ times
+\[
+              \frac{\prod_{ij\in E} p_{ij}^{b_{ij}}}
+                   {\prod_i\norm{v_i}^{m_i}},\qquad
+          b\in\ZZ_{\ge0}^E,\qquad Bb={\bf m}.
+\]
+Conversely every such $b$ is a pairing up to the assignment
+of copies. This is the bracket construction of classical
+invariant theory with a restricted set of edges. Compare
+\cite{HMSV,HMSV2} for the complete graph. Ratios of amplitudes
+give the characters for differences of such $b$ at the same
+degrees. They determine the projected ray because the tests
+span its space. The converse follows by taking overlaps.
+The following integral statement explains why two copies
+already suffice.
+
+\begin{lemma}\label{two}
+For every hypertree graph the lattice $\kine$ is generated
+over $\ZZ$ by differences $b-b'$ with
+$Bb=Bb'=2\mathbf 1$ and $b,b'\ge0$ integral.
+\end{lemma}
+\begin{proof}
+For a nonempty independent vertex set $I$ each incident
+triple contains just one of its members. There are at least
+$2|I|$ such triples. By the slack inequality their union
+has size at least $2|I|+2$, so $|N(I)|\ge |I|+2$.
+In fact $|N(X)|>|X|$ for every proper nonempty vertex
+set $X$, where neighbors are taken in the entire graph.
+If $I=X\setminus N(X)$ is nonempty, use the disjoint
+subsets $X\setminus I$ and $N(I)$ of $N(X)$, the second
+outside $X$. Otherwise use connectivity.
+
+In the bipartite double cover put an allowed arc $i\to j$
+for every edge in each direction. Every arc lies in a
+permutation supported on the allowed arcs, by Hall's theorem
+on deleting its row and column. Sum one such permutation
+matrix per arc to obtain an integer matrix $D$ positive
+on the support, with all row and column sums equal.
+
+Given $u\in\kine$, take $|u_e|$ copies of each edge with the
+indicated sign. At every vertex pair the positive half-edges
+with the negative ones. This decomposes the multiset into
+alternating closed walks. Orient each walk and record its
+signed arcs in a matrix $Z$ by directing every positive
+edge as traversed and every negative edge \emph{opposite}
+to traversal. At each vertex the signed row and column sums
+vanish. Adding the two directions on each edge gives $u$.
+
+For an adequately large integer $a$, both $aD$ and $aD+Z$
+are nonnegative with the same regular margins. Repeated
+Hall matching decomposes them into equally many supported
+permutation matrices. Each permutation projects onto an
+edge list of degree two at every vertex, with doubled edges
+allowed. Subtraction gives the required integer expression.
+\end{proof}
+
+In particular the coherent two-copy data give all the
+ratios in \eqref{cr}, without any choice of roots. For the
+specific states in \eqref{actual} the columns have the same
+norms and the same edge brackets across the entire family,
+so even \eqref{test} is identical at every multiplicity.
+The two-site swap expectation on an edge is
+\[
+        1-|p_{ij}|^2/(\norm{v_i}^2\norm{v_j}^2).
+\]
+It determines a twirled two-site marginal by the symmetric
+and antisymmetric decomposition.
+
+\subsection{Reading the bits}
+Take labels $(0,9,10)$ in each block, which form one of the
+retained triples. The selected triples are disjoint even
+after joining. Let $C$ cyclically shift three tensor factors
+to the left. The Hermitian operator $(C-C^*)/(2\ii)$ commutes
+with the collective unitary and has norm at most one. Its
+mean on a product of three unit kets $a,b,c$ is
+\[
+                 \Im(\ip a b\ip b c\ip c a),
+\]
+with the inner product linear on the right. This is the
+imaginary part of a Bargmann invariant, measured by a
+cycle test as in Oszmaniec, Brod and Galv\~ao \cite{OBG}.
+Earlier unitaries
+cancel and conjugation reverses the sign. At the center
+$(2,3,6)/7$ and positive sign the two possible values are
+\[
+                   \frac{726}{4655},\qquad
+                   \frac{6936}{131075}.
+\]
+They follow by direct evaluation of \eqref{actual} and
+division by the three squared norms. Both exceed $1/20$.
+Restrict the parameter neighborhood to keep this strict
+inequality for both matrices. This proves Theorem~\ref{quantum}.
+
+\begin{corollary}
+A subfamily of exponential size has pairwise trace distance
+at least $1-\exp(-k/3200)$ even though all the restricted
+data agree.
+\end{corollary}
+\begin{proof}
+Select binary words greedily, deleting Hamming balls of
+radius $\lfloor k/4\rfloor$ at each step. Such a ball has
+size at most $(4/3)^k 3^{k/4}$ by the binomial theorem.
+For a pair of words measure the indicated observables on
+the $l>k/4$ differing triples. Their outcomes are independent
+even after the common average, since their conditional
+distributions are invariant under the rotation. Multiply
+the outcomes by the corresponding signs of the first word.
+Under the two states the means are greater than $1/20$
+or less than $-1/20$, respectively. For distributions $p,q$
+of one such measurement the total variation distance is at
+least $1/20$. By Cauchy--Schwarz on the sum of
+$|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)$ the coefficient
+$\sum\sqrt{pq}$ is at most $\sqrt{1-1/400}$.
+These coefficients multiply and dominate the sum of the
+pointwise minima. Thus the total variation distance on the
+whole list is at least $1-\exp(-l/800)$. Trace distance
+dominates any measurement distance.
+\end{proof}
+
+\section{Evidence and scope}
+
+The finite blocks were found by searching the rational
+projective points with representatives in $\{-1,0,1\}^4$
+for triples on isotropic lines. A numerical integer optimizer
+suggested lists only. All claims about the lists use the
+small integer checks above. From the source package root,
+run \texttt{python3 -B proofs/check\_evidence.py} to reproduce
+the finite calculations and check the archived proof records.
+We claim neither the least
+possible collision size nor an upper bound on fibers of all
+hypertrees. The singlet result concerns specified subspaces
+of measurements. It places no restriction on general
+collective unitary invariant measurements.
+
+\subsection*{Verification and disclosure}
+The accompanying Lean~4 proofs verify irreducibility of
+both incidence tables. For the specified 17-label example
+they establish that the fiber has exactly two complex
+points, each with a rational representative. Generic
+injectivity, reducedness, the family with $2^k$ points
+and the quantum results rely on the written proofs.
+
+OpenAI Codex contributed extensively to the mathematical
+arguments, formalization, computation and writing. This
+preprint is primarily AI-generated and has not undergone
+human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GSE} B. Betti, V. Borovik, B. Finkel,
+B. Sturmfels and B. Zacovic, \emph{Graphical scattering
+equations}, \arx{2511.07316v3}.
+\bibitem{CT} A.-M. Castravet and J. Tevelev,
+\emph{Hypertrees, projections, and moduli of stable rational
+curves}, \arx{1004.2553}.
+\bibitem{EPS} N. Early, A. Pfister and B. Sturmfels,
+\emph{Minimal kinematics on $\mathcal M_{0,n}$}, \arx{2402.03065}.
+\bibitem{Bern} D. I. Bernstein, \emph{Completion of tree
+metrics and rank 2 matrices}, \arx{1612.06797}.
+\bibitem{HMSV} B. Howard, J. Millson, A. Snowden and R. Vakil,
+\emph{The projective invariants of ordered points on the line},
+\arx{math/0505096}.
+\bibitem{HMSV2} B. Howard, J. Millson, A. Snowden and R. Vakil,
+\emph{The relations among invariants of points on the
+projective line}, \arx{0906.2437}.
+\bibitem{OBG} M. Oszmaniec, D. J. Brod and E. F. Galv\~ao,
+\emph{Measuring relational information between quantum
+states, and applications}, \arx{2109.10006}.
+\end{thebibliography}
+\end{document}
+

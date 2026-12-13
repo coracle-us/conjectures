@@ -1,0 +1,389 @@
+FROZEN PARENT .. 957ebd644d36601b8af3be58438e725940178fa6f319464e96067155f31029b9 14 inputs unchanged
+SHA256 8983bbe680fc5a6e8b57d126405d3cc289bfe6f0a9449e942e2e949721a37222 TwoPoint/Additive.lean
+SHA256 4de2e7de95c545e57ed27c6a55fe2ae59133b49f2e93eb724329f4f32f952d7f TwoPoint/Anchors.lean
+SHA256 e5a3b9a9fce868a733150483b73187a4a025ff478205050597ee2f804e2fa9cf TwoPoint/Gauge.lean
+SHA256 e01a2458082315112c7a92067da0ef1f049ebf1688189721fad8566763aaffd3 TwoPoint/Lattice.lean
+SHA256 4b3762d8ac268f1547454703abc2a81b5ca66426a209ec7b85d07450a6e8d342 TwoPoint/Normalize.lean
+SHA256 846bdc0175405ce5fbda972adab4f810319edc9af3041fff4e8a1f8e071e8aec TwoPoint/Quadratic.lean
+SHA256 d77a0b6935c4b482362869c5e8d9979070c90fde11c985b4f711585208c6e546 TwoPoint/Tree.lean
+SHA256 52ff74aa0934361d6cc1a9e2eeed122bc89fdfd917f3a769ab57f266230e00aa TwoPoint.lean
+SHA256 212828a83174e82884ccc2ac47b5a3bea9b1980a254f6ad49ca313467c405296 check.py
+SHA256 c75688425ccc7e96825defff30cbaed86c19a89f843b546e4870fd8ad8ccf3b7 lake-manifest.json
+SHA256 b5a41f0759aff1c9daaf0ad65008a1cbde1b98adad434caa32d3a1fc77ff6086 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean tracked files
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean tracked files
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean tracked files
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean tracked files
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean tracked files
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean tracked files
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean tracked files
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean tracked files
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean tracked files
+Clean source scan 8 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (1607 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-sd6rcpa7/CheckAll.lean
+structure Hypertree.Triple (I : Type) : Type
+number of parameters: 1
+fields:
+  Hypertree.Triple.a : I
+  Hypertree.Triple.b : I
+  Hypertree.Triple.c : I
+constructor:
+  Hypertree.Triple.mk {I : Type} (a b c : I) : Hypertree.Triple I
+def Hypertree.Triple.vertices : {I : Type} → [DecidableEq I] → Hypertree.Triple I → Finset I :=
+fun {I} [DecidableEq I] t => {t.a, t.b, t.c}
+def Hypertree.covered : {I T : Type} → [DecidableEq I] → (T → Hypertree.Triple I) → Finset T → Finset I :=
+fun {I T} [DecidableEq I] f S => S.biUnion fun t => (f t).vertices
+def Hypertree.Twice : {I T : Type} → [DecidableEq I] → (T → Hypertree.Triple I) → Prop :=
+fun {I T} [DecidableEq I] f => ∀ (i : I), ∃ t u, t ≠ u ∧ i ∈ (f t).vertices ∧ i ∈ (f u).vertices
+structure Hypertree.Irreducible {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] (f : T → Hypertree.Triple I) : Prop
+number of parameters: 6
+fields:
+  Hypertree.Irreducible.count : Fintype.card I = Fintype.card T + 2
+  Hypertree.Irreducible.triples : ∀ (t : T), (f t).vertices.card = 3
+  Hypertree.Irreducible.twice : Hypertree.Twice f
+  Hypertree.Irreducible.expand : ∀ (S : Finset T), S.Nonempty → S.card + 2 ≤ (Hypertree.covered f S).card
+  Hypertree.Irreducible.proper : ∀ (S : Finset T),
+      2 ≤ S.card → S.card ≤ Fintype.card I - 3 → S.card + 3 ≤ (Hypertree.covered f S).card
+constructor:
+  Hypertree.Irreducible.mk {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] {f : T → Hypertree.Triple I}
+    (count : Fintype.card I = Fintype.card T + 2) (triples : ∀ (t : T), (f t).vertices.card = 3)
+    (twice : Hypertree.Twice f) (expand : ∀ (S : Finset T), S.Nonempty → S.card + 2 ≤ (Hypertree.covered f S).card)
+    (proper : ∀ (S : Finset T), 2 ≤ S.card → S.card ≤ Fintype.card I - 3 → S.card + 3 ≤ (Hypertree.covered f S).card) :
+    Hypertree.Irreducible f
+structure Hypertree.Edge {I T : Type} [LinearOrder I] (f : T → Hypertree.Triple I) : Type
+number of parameters: 4
+fields:
+  Hypertree.Edge.left : I
+  Hypertree.Edge.right : I
+  Hypertree.Edge.lt : self.left < self.right
+  Hypertree.Edge.together : ∃ t, self.left ∈ (f t).vertices ∧ self.right ∈ (f t).vertices
+constructor:
+  Hypertree.Edge.mk {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} (left right : I) (lt : left < right)
+    (together : ∃ t, left ∈ (f t).vertices ∧ right ∈ (f t).vertices) : Hypertree.Edge f
+def Hypertree.incidence : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → [Fintype I] → (Hypertree.Edge f → ℤ) →+ I → ℤ :=
+fun {I T} [LinearOrder I] {f} [Fintype I] =>
+  { toFun := fun u i => ∑ e, e.incident i (u e), map_zero' := ⋯, map_add' := ⋯ }
+def Hypertree.Balanced : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → [Fintype I] → (Hypertree.Edge f → ℤ) → Prop :=
+fun {I T} [LinearOrder I] {f} [Fintype I] u => Hypertree.incidence u = 0
+@[reducible] def Hypertree.Lattice : {I T : Type} → [LinearOrder I] → [Fintype I] → (T → Hypertree.Triple I) → Type :=
+fun {I T} [LinearOrder I] [Fintype I] f => { u // Hypertree.Balanced u }
+def Hypertree.monomial : {I T : Type} →
+  [inst : LinearOrder I] →
+    {f : T → Hypertree.Triple I} → [Fintype I] → Hypertree.Configuration I → (Hypertree.Edge f → ℤ) → ℂ :=
+fun {I T} [LinearOrder I] {f} [Fintype I] V u => ∏ e, Hypertree.br V e.left e.right ^ u e
+def Hypertree.phi : {I T : Type} →
+  [inst : LinearOrder I] →
+    [inst_1 : Fintype I] → (f : T → Hypertree.Triple I) → Hypertree.Moduli I → Hypertree.Lattice f → ℂ :=
+fun {I T} [LinearOrder I] [Fintype I] f => Quotient.lift (fun V u => Hypertree.monomial V ↑u) ⋯
+def Hypertree.SameEdges : {I T : Type} →
+  [LinearOrder I] → (T → Hypertree.Triple I) → Hypertree.Configuration I → Hypertree.Configuration I → Prop :=
+fun {I T} [LinearOrder I] f V W =>
+  ∀ (e : Hypertree.Edge f), Hypertree.br V e.left e.right = Hypertree.br W e.left e.right
+def Hypertree.wedge : ℂ × ℂ → ℂ × ℂ → ℂ :=
+fun v w => v.1 * w.2 - v.2 * w.1
+structure Hypertree.Configuration (I : Type) : Type
+number of parameters: 1
+fields:
+  Hypertree.Configuration.col : I → ℂ × ℂ
+  Hypertree.Configuration.nonzero : ∀ (i : I), self.col i ≠ 0
+  Hypertree.Configuration.separate : ∀ (i j : I), i ≠ j → Hypertree.wedge (self.col i) (self.col j) ≠ 0
+constructor:
+  Hypertree.Configuration.mk {I : Type} (col : I → ℂ × ℂ) (nonzero : ∀ (i : I), col i ≠ 0)
+    (separate : ∀ (i j : I), i ≠ j → Hypertree.wedge (col i) (col j) ≠ 0) : Hypertree.Configuration I
+def Hypertree.Configuration.rational : {I : Type} → Hypertree.Configuration I → Prop :=
+fun {I} V => ∀ (i : I), ∃ x y, V.col i = (↑x, ↑y)
+def Hypertree.br : {I : Type} → Hypertree.Configuration I → I → I → ℂ :=
+fun {I} V i j => Hypertree.wedge (V.col i) (V.col j)
+def Hypertree.cross : {I : Type} → Hypertree.Configuration I → I → I → I → I → ℂ :=
+fun {I} V i j k l => Hypertree.br V i j * Hypertree.br V k l / (Hypertree.br V i k * Hypertree.br V j l)
+def Hypertree.Equivalent : {I : Type} → Hypertree.Configuration I → Hypertree.Configuration I → Prop :=
+fun {I} V W =>
+  ∃ a b c d s,
+    a * d - b * c ≠ 0 ∧
+      (∀ (i : I), s i ≠ 0) ∧
+        ∀ (i : I), W.col i = (s i * (a * (V.col i).1 + b * (V.col i).2), s i * (c * (V.col i).1 + d * (V.col i).2))
+def Hypertree.projective : (I : Type) → Setoid (Hypertree.Configuration I) :=
+fun I => { r := Hypertree.Equivalent, iseqv := ⋯ }
+@[reducible] def Hypertree.Moduli : Type → Type :=
+fun I => Quotient (Hypertree.projective I)
+def Hypertree.point : {I : Type} → Hypertree.Configuration I → Hypertree.Moduli I :=
+fun {I} V => ⟦V⟧
+def Hypertree.Block17.triples : Fin 15 → Hypertree.Triple (Fin 17) :=
+![{ a := 0, b := 4, c := 5 }, { a := 0, b := 9, c := 10 }, { a := 0, b := 13, c := 14 }, { a := 1, b := 5, c := 7 },
+  { a := 1, b := 9, c := 11 }, { a := 1, b := 14, c := 15 }, { a := 2, b := 3, c := 5 }, { a := 2, b := 9, c := 12 },
+  { a := 2, b := 14, c := 16 }, { a := 3, b := 11, c := 13 }, { a := 4, b := 12, c := 15 }, { a := 6, b := 8, c := 11 },
+  { a := 6, b := 10, c := 15 }, { a := 7, b := 10, c := 16 }, { a := 7, b := 8, c := 12 }]
+def Hypertree.Block17.X : Fin 17 → ℤ :=
+![0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+def Hypertree.Block17.Y : Fin 17 → ℤ :=
+![0, 0, 0, 1, 1, 1, 1, 1, -1, 0, 0, 0, 0, 1, 1, 1, 1]
+def Hypertree.Block17.Z : Fin 17 → ℤ :=
+![0, 1, 1, -1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1]
+def Hypertree.Block17.W : Fin 17 → ℤ :=
+![1, 0, 1, -1, -1, 0, -1, 0, 1, 0, 1, 0, 1, -1, 0, 0, 1]
+def Hypertree.Block17.raw : ℤ → Fin 17 → ℤ × ℤ :=
+fun h i =>
+  (h * Hypertree.Block17.Y i - 2 * Hypertree.Block17.Z i - 4 * Hypertree.Block17.W i,
+    -12 * Hypertree.Block17.X i - 12 / h * (4 * Hypertree.Block17.Z i + 2 * Hypertree.Block17.W i))
+def Hypertree.Block17.candidate : (h : ℤ) → h = 3 ∨ h = 4 → Hypertree.Configuration (Fin 17) :=
+fun h hh => { col := Hypertree.Block17.projection h, nonzero := ⋯, separate := ⋯ }
+def Hypertree.Block17.P : Hypertree.Configuration (Fin 17) :=
+Hypertree.Block17.candidate 3 Hypertree.Block17.P._proof_1
+def Hypertree.Block17.Q : Hypertree.Configuration (Fin 17) :=
+Hypertree.Block17.candidate 4 Hypertree.Block17.Q._proof_1
+def TwoPoint.Adds : (Fin 17 → ℂ) → Prop :=
+fun u =>
+  ∀ (t : Fin 15),
+    u (Hypertree.Block17.triples t).c = u (Hypertree.Block17.triples t).a + u (Hypertree.Block17.triples t).b
+def TwoPoint.ratio : {I T : Type} →
+  [inst : LinearOrder I] →
+    {f : T → Hypertree.Triple I} →
+      [Fintype I] → Hypertree.Configuration I → Hypertree.Configuration I → (Hypertree.Edge f → ℤ) → ℂ :=
+fun {I T} [LinearOrder I] {f} [Fintype I] V W u => Hypertree.monomial W u / Hypertree.monomial V u
+def TwoPoint.atom : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → Hypertree.Edge f → Hypertree.Edge f → ℤ :=
+fun {I T} [LinearOrder I] {f} e => Pi.single e 1
+def TwoPoint.unit : {I : Type} → [LinearOrder I] → I → I → ℤ :=
+fun {I} [LinearOrder I] i => Pi.single i 1
+def TwoPoint.Liftable : {I T : Type} → [LinearOrder I] → [Fintype I] → (T → Hypertree.Triple I) → (I → ℤ) → Prop :=
+fun {I T} [LinearOrder I] [Fintype I] f z => ∃ u, Hypertree.incidence u = z
+structure TwoPoint.Gauge {I T : Type} [LinearOrder I] [Fintype I] (f : T → Hypertree.Triple I) (o : I) : Prop
+number of parameters: 6
+fields:
+  TwoPoint.Gauge.center : TwoPoint.Liftable f (TwoPoint.unit o + TwoPoint.unit o)
+  TwoPoint.Gauge.paths : ∀ (i : I), TwoPoint.Liftable f (TwoPoint.unit i - TwoPoint.unit o)
+constructor:
+  TwoPoint.Gauge.mk {I T : Type} [LinearOrder I] [Fintype I] {f : T → Hypertree.Triple I} {o : I}
+    (center : TwoPoint.Liftable f (TwoPoint.unit o + TwoPoint.unit o))
+    (paths : ∀ (i : I), TwoPoint.Liftable f (TwoPoint.unit i - TwoPoint.unit o)) : TwoPoint.Gauge f o
+def TwoPoint.scale : {I : Type} → Hypertree.Configuration I → ℂ → (I → ℂ) → I → ℂ × ℂ :=
+fun {I} W δ s i => ((s i)⁻¹ * (δ⁻¹ * (W.col i).1), (s i)⁻¹ * (W.col i).2)
+def TwoPoint.normalize : {I : Type} →
+  Hypertree.Configuration I → {δ : ℂ} → {s : I → ℂ} → δ ≠ 0 → (∀ (i : I), s i ≠ 0) → Hypertree.Configuration I :=
+fun {I} W {δ} {s} hδ hs => { col := TwoPoint.scale W δ s, nonzero := ⋯, separate := ⋯ }
+def TwoPoint.fiber : Set (Hypertree.Moduli (Fin 17)) :=
+{z |
+  Hypertree.phi Hypertree.Block17.triples z =
+    Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P)}
+TwoPoint.add_test (t : Fin 15) :
+  (Hypertree.Block17.triples t).a ≠ (Hypertree.Block17.triples t).b ∧
+    Hypertree.Block17.minor 3 (Hypertree.Block17.triples t).a (Hypertree.Block17.triples t).c =
+        Hypertree.Block17.minor 3 (Hypertree.Block17.triples t).a (Hypertree.Block17.triples t).b ∧
+      Hypertree.Block17.minor 3 (Hypertree.Block17.triples t).b (Hypertree.Block17.triples t).c =
+        -Hypertree.Block17.minor 3 (Hypertree.Block17.triples t).a (Hypertree.Block17.triples t).b
+TwoPoint.adds {V : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V) (i : Fin 17) :
+  TwoPoint.Adds (Hypertree.br V i)
+TwoPoint.Adds.two {u : Fin 17 → ℂ} (h : TwoPoint.Adds u) : u 2 = u 1 + u 0
+TwoPoint.Adds.four {u : Fin 17 → ℂ} (h : TwoPoint.Adds u) : u 4 = u 5 - u 0
+TwoPoint.Adds.twelve {u : Fin 17 → ℂ} (h : TwoPoint.Adds u) : u 12 = u 9 + u 1 + u 0
+TwoPoint.Adds.zero {u : Fin 17 → ℂ} (h : TwoPoint.Adds u) (h0 : u 0 = 0) (h1 : u 1 = 0) (h5 : u 5 = 0) (h9 : u 9 = 0) :
+  u = 0
+TwoPoint.Adds.determined {u v : Fin 17 → ℂ} (h : TwoPoint.Adds u) (g : TwoPoint.Adds v) (h0 : u 0 = v 0)
+  (h1 : u 1 = v 1) (h5 : u 5 = v 5) (h9 : u 9 = v 9) : u = v
+TwoPoint.in_triple {I : Type} [LinearOrder I] {T : Type} {f : T → Hypertree.Triple I} {U V : Hypertree.Configuration I}
+  (h : Hypertree.SameEdges f U V) (t : T) (i j : I) (hi : i ∈ (f t).vertices) (hj : j ∈ (f t).vertices) :
+  Hypertree.br V i j = Hypertree.br U i j
+TwoPoint.plucker {I : Type} (V : Hypertree.Configuration I) (i j k l : I) :
+  Hypertree.br V i j * Hypertree.br V k l - Hypertree.br V i k * Hypertree.br V j l +
+      Hypertree.br V i l * Hypertree.br V j k =
+    0
+TwoPoint.add_of_edges {I : Type} {V : Hypertree.Configuration I} {a b c : I} (hab : a ≠ b)
+  (hac : Hypertree.br V a c = Hypertree.br V a b) (hbc : Hypertree.br V b c = -Hypertree.br V a b) (i : I) :
+  Hypertree.br V i c = Hypertree.br V i a + Hypertree.br V i b
+TwoPoint.reconstruct {I : Type} {U V : Hypertree.Configuration I} {a b : I} (hab : a ≠ b)
+  (ha : Hypertree.br U a = Hypertree.br V a) (hb : Hypertree.br U b = Hypertree.br V b) :
+  Hypertree.point U = Hypertree.point V
+TwoPoint.monomial_nonzero {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V : Hypertree.Configuration I) (u : Hypertree.Edge f → ℤ) : Hypertree.monomial V u ≠ 0
+TwoPoint.monomial_atom {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V : Hypertree.Configuration I) (e : Hypertree.Edge f) :
+  Hypertree.monomial V (TwoPoint.atom e) = Hypertree.br V e.left e.right
+TwoPoint.monomial_add {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V : Hypertree.Configuration I) (u v : Hypertree.Edge f → ℤ) :
+  Hypertree.monomial V (u + v) = Hypertree.monomial V u * Hypertree.monomial V v
+TwoPoint.monomial_sub {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V : Hypertree.Configuration I) (u v : Hypertree.Edge f → ℤ) :
+  Hypertree.monomial V (u - v) = Hypertree.monomial V u / Hypertree.monomial V v
+TwoPoint.ratio_ne {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V W : Hypertree.Configuration I) (u : Hypertree.Edge f → ℤ) : TwoPoint.ratio V W u ≠ 0
+TwoPoint.ratio_add {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V W : Hypertree.Configuration I) (u v : Hypertree.Edge f → ℤ) :
+  TwoPoint.ratio V W (u + v) = TwoPoint.ratio V W u * TwoPoint.ratio V W v
+TwoPoint.ratio_eq {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {V W : Hypertree.Configuration I} (h : Hypertree.phi f (Hypertree.point V) = Hypertree.phi f (Hypertree.point W))
+  {u v : Hypertree.Edge f → ℤ} (hinc : Hypertree.incidence u = Hypertree.incidence v) :
+  TwoPoint.ratio V W u = TwoPoint.ratio V W v
+TwoPoint.Gauge.scalings {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] {o : I}
+  (g : TwoPoint.Gauge f o) {V W : Hypertree.Configuration I}
+  (h : Hypertree.phi f (Hypertree.point V) = Hypertree.phi f (Hypertree.point W)) :
+  ∃ δ s,
+    δ ≠ 0 ∧
+      (∀ (i : I), s i ≠ 0) ∧
+        ∀ (e : Hypertree.Edge f),
+          Hypertree.br W e.left e.right = δ * (s e.left * s e.right) * Hypertree.br V e.left e.right
+TwoPoint.atom_incidence {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] (e : Hypertree.Edge f) :
+  Hypertree.incidence (TwoPoint.atom e) = TwoPoint.unit e.left + TwoPoint.unit e.right
+TwoPoint.Liftable.adjacent {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] {i j : I} (h : i ≠ j)
+  (t : T) (hi : i ∈ (f t).vertices) (hj : j ∈ (f t).vertices) : TwoPoint.Liftable f (TwoPoint.unit i + TwoPoint.unit j)
+TwoPoint.Liftable.triangle {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] {i j k : I}
+  (p : TwoPoint.Liftable f (TwoPoint.unit i + TwoPoint.unit j))
+  (q : TwoPoint.Liftable f (TwoPoint.unit i + TwoPoint.unit k))
+  (r : TwoPoint.Liftable f (TwoPoint.unit j + TwoPoint.unit k)) :
+  TwoPoint.Liftable f (TwoPoint.unit i + TwoPoint.unit i)
+TwoPoint.Liftable.self {I T : Type} [LinearOrder I] [Fintype I] (f : T → Hypertree.Triple I) (o : I) :
+  TwoPoint.Liftable f (TwoPoint.unit o - TwoPoint.unit o)
+TwoPoint.Liftable.step {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] {o i j : I}
+  (center : TwoPoint.Liftable f (TwoPoint.unit o + TwoPoint.unit o))
+  (path : TwoPoint.Liftable f (TwoPoint.unit i - TwoPoint.unit o))
+  (edge : TwoPoint.Liftable f (TwoPoint.unit i + TwoPoint.unit j)) :
+  TwoPoint.Liftable f (TwoPoint.unit j - TwoPoint.unit o)
+TwoPoint.Gauge.weights {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I] {o : I}
+  (h : TwoPoint.Gauge f o) :
+  ∃ u v,
+    ∀ (e : Hypertree.Edge f), Hypertree.incidence (TwoPoint.atom e) = Hypertree.incidence (u + (v e.left + v e.right))
+TwoPoint.scale_wedge {I : Type} (W : Hypertree.Configuration I) (δ : ℂ) (s : I → ℂ) (i j : I) :
+  Hypertree.wedge (TwoPoint.scale W δ s i) (TwoPoint.scale W δ s j) = (δ * (s i * s j))⁻¹ * Hypertree.br W i j
+TwoPoint.point_normalize {I : Type} (W : Hypertree.Configuration I) {δ : ℂ} {s : I → ℂ} (hδ : δ ≠ 0)
+  (hs : ∀ (i : I), s i ≠ 0) : Hypertree.point (TwoPoint.normalize W hδ hs) = Hypertree.point W
+TwoPoint.Gauge.representative {I T : Type} [LinearOrder I] [Fintype I] {f : T → Hypertree.Triple I} {o : I}
+  (g : TwoPoint.Gauge f o) (V : Hypertree.Configuration I) (z : Hypertree.Moduli I) :
+  Hypertree.phi f z = Hypertree.phi f (Hypertree.point V) ↔ ∃ W, Hypertree.point W = z ∧ Hypertree.SameEdges f V W
+TwoPoint.edge_values {V : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V) :
+  Hypertree.br V 0 5 = 2 ∧
+    Hypertree.br V 0 9 = 4 ∧ Hypertree.br V 1 5 = 4 ∧ Hypertree.br V 1 9 = 2 ∧ Hypertree.br V 4 12 = -17
+TwoPoint.line {V : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V) :
+  Hypertree.br V 5 9 = Hypertree.br V 0 1 - 7
+TwoPoint.quadratic {V : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V) :
+  (Hypertree.br V 0 1 - 4) * (Hypertree.br V 0 1 - 3) = 0
+TwoPoint.determined {V U : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V)
+  (g : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P U)
+  (he : Hypertree.br V 0 1 = Hypertree.br U 0 1) : Hypertree.point V = Hypertree.point U
+TwoPoint.bracket_P : Hypertree.br Hypertree.Block17.P 0 1 = 4
+TwoPoint.bracket_Q : Hypertree.br Hypertree.Block17.Q 0 1 = 3
+TwoPoint.fixed_edges {V : Hypertree.Configuration (Fin 17)}
+  (h : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P V) :
+  Hypertree.point V = Hypertree.point Hypertree.Block17.P ∨ Hypertree.point V = Hypertree.point Hypertree.Block17.Q
+TwoPoint.edge17 (i j : Fin 17) (t : Fin 15)
+  (h : i ≠ j ∧ i ∈ (Hypertree.Block17.triples t).vertices ∧ j ∈ (Hypertree.Block17.triples t).vertices) :
+  TwoPoint.Liftable Hypertree.Block17.triples (TwoPoint.unit i + TwoPoint.unit j)
+TwoPoint.gauge17 : TwoPoint.Gauge Hypertree.Block17.triples 0
+TwoPoint.membership (z : Hypertree.Moduli (Fin 17)) :
+  Hypertree.phi Hypertree.Block17.triples z =
+      Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P) ↔
+    z = Hypertree.point Hypertree.Block17.P ∨ z = Hypertree.point Hypertree.Block17.Q
+TwoPoint.fiber_eq : TwoPoint.fiber = {Hypertree.point Hypertree.Block17.P, Hypertree.point Hypertree.Block17.Q}
+TwoPoint.count : TwoPoint.fiber.ncard = 2
+TwoPoint.rational_points {z : Hypertree.Moduli (Fin 17)} (hz : z ∈ TwoPoint.fiber) :
+  ∃ V, V.rational ∧ z = Hypertree.point V
+TwoPoint.nonzero_values (z : Hypertree.Moduli (Fin 17)) (u : Hypertree.Lattice Hypertree.Block17.triples) :
+  Hypertree.phi Hypertree.Block17.triples z u ≠ 0
+TwoPoint.exact_fiber :
+  Hypertree.Irreducible Hypertree.Block17.triples ∧
+    Hypertree.Block17.P.rational ∧
+      Hypertree.Block17.Q.rational ∧
+        Hypertree.point Hypertree.Block17.P ≠ Hypertree.point Hypertree.Block17.Q ∧
+          {z |
+                Hypertree.phi Hypertree.Block17.triples z =
+                  Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P)} =
+              {Hypertree.point Hypertree.Block17.P, Hypertree.point Hypertree.Block17.Q} ∧
+            {z |
+                    Hypertree.phi Hypertree.Block17.triples z =
+                      Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P)}.ncard =
+                2 ∧
+              ¬Function.Injective (Hypertree.phi Hypertree.Block17.triples)
+'TwoPoint.add_test' depends on axioms: [propext]
+'TwoPoint.adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Adds.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Adds.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Adds.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Adds.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Adds.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.in_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.plucker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.add_of_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.monomial_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.monomial_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.monomial_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.monomial_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.ratio_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.ratio_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Gauge.scalings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.atom_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Liftable.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Liftable.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Liftable.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Liftable.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Gauge.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.scale_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.point_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.Gauge.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.edge_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.bracket_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.bracket_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.fixed_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.edge17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.gauge17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.nonzero_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPoint.exact_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TwoPoint CONSTANTS 11 THEOREMS 10 FULL 8
+MODULE TwoPoint.Additive CONSTANTS 9 THEOREMS 8 FULL 6
+MODULE TwoPoint.Anchors CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE TwoPoint.Gauge CONSTANTS 10 THEOREMS 9 FULL 9
+MODULE TwoPoint.Lattice CONSTANTS 19 THEOREMS 10 FULL 9
+MODULE TwoPoint.Normalize CONSTANTS 9 THEOREMS 7 FULL 7
+MODULE TwoPoint.Quadratic CONSTANTS 10 THEOREMS 10 FULL 7
+MODULE TwoPoint.Tree CONSTANTS 2 THEOREMS 2 FULL 2
+AXIOM UNION OK
+AXIOM REPORT 8 modules 74 constants, 60 theorem constants, 52 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose TwoPoint
+replaying TwoPoint.Lattice
+replaying TwoPoint.Additive
+replaying TwoPoint.Anchors
+replaying TwoPoint.Normalize
+replaying TwoPoint.Tree
+replaying TwoPoint.Quadratic
+replaying TwoPoint.Gauge
+replaying TwoPoint
+KERNEL REPLAY 8 modules
+FROZEN PARENT .. 957ebd644d36601b8af3be58438e725940178fa6f319464e96067155f31029b9 14 inputs unchanged
+leanchecker EXIT 0

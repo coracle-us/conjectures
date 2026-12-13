@@ -1,0 +1,518 @@
+Fresh source copy with shared dependency cache and no project build outputs.
+SHA256 435cbacdf76373a198f368099a230dc45e74b42d098165d0128dbfc9dddf3f1c Hypertree/Block17.lean
+SHA256 01bc4d6a730b4a906907a2ca9cc4185cd95471fca7d737122279f8bd76c5f4e4 Hypertree/Block22.lean
+SHA256 7941caa74ec10e467f145a705a7bf0c079e0c3c881d5e5b94cea5661e97d144e Hypertree/Core.lean
+SHA256 673d01e8f79ab6ba4fdcba6cdda16a557a71f7fc10cd521158b777c2e939de89 Hypertree/Dimension.lean
+SHA256 03bb95e80416cf92ed428aabe94ad99bf7045a2b8806dd40df7696cbc12c34db Hypertree/Expansion.lean
+SHA256 fb7d7dc18465d2dbc72f490850a8f9c660ea9773e69a59720b15728a7472629d Hypertree/Monomial.lean
+SHA256 80b06de9e4188cca4f271f23882ff116cc1718296326524f0ab9893fa80c10ed Hypertree/Projective.lean
+SHA256 dd61571547311976254b9977e05c1d15f10e6ab7d090571a8dc0767afc1a866b Hypertree/Witness.lean
+SHA256 94b012e0c3cd92e7a2bba31d5f63093f6c417f0eb8ebd3ebf580007b7fea6513 Hypertree.lean
+SHA256 6d33c94c2848b14b24b68ffc17dda1884d923eeee39b8cae895efe0868f2c7bc certificates.py
+SHA256 8306cb6676214c72961f672c8c046222fc6b1515f91e398a755311669987e669 check.py
+SHA256 ebe14a9614acf1d7ebc772ac85b49a6c147e1d811f5e96b5d19f667ffb86d3ce lake-manifest.json
+SHA256 11edb1aa5c2b626f4b9ec13d24a4bceb1002637a95f0aa03dc168ab2976cbe88 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean tracked files
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean tracked files
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean tracked files
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean tracked files
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean tracked files
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean tracked files
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean tracked files
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean tracked files
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean tracked files
+Clean source scan 9 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ /Library/Developer/CommandLineTools/usr/bin/python3 -B certificates.py
+BLOCK n=17 det=4165344000 common denominator=8677800 distinct slopes per omitted triple=14
+BLOCK n=22 det=-277714666886400 common denominator=964287037800 distinct slopes per omitted triple=19
++ lake build
+lake build EXIT 0 Build completed successfully (1598 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-21ax2d13/CheckAll.lean
+def Hypertree.Block17.triples : Fin 15 → Hypertree.Triple (Fin 17) :=
+![{ a := 0, b := 4, c := 5 }, { a := 0, b := 9, c := 10 }, { a := 0, b := 13, c := 14 }, { a := 1, b := 5, c := 7 },
+  { a := 1, b := 9, c := 11 }, { a := 1, b := 14, c := 15 }, { a := 2, b := 3, c := 5 }, { a := 2, b := 9, c := 12 },
+  { a := 2, b := 14, c := 16 }, { a := 3, b := 11, c := 13 }, { a := 4, b := 12, c := 15 }, { a := 6, b := 8, c := 11 },
+  { a := 6, b := 10, c := 15 }, { a := 7, b := 10, c := 16 }, { a := 7, b := 8, c := 12 }]
+def Hypertree.Block17.coordinate : Fin 17 → ℤ :=
+fun i => ↑↑i
+def Hypertree.Block17.columns : Fin 15 → Fin 17 → ℤ :=
+![![0, 0, 984960, 3708990, 9061200, 9157050, 11359440, 13735575, 16355196, 19079064, 21198960, 23848830, 26833680,
+    28883790, 31105620, 33498360, 36125730],
+  ![0, 0, -6669000, -13587750, -21940200, -27425250, -34608600, -41137875, -47770020, -54009720, -60975000, -67512150,
+    -74298600, -80993250, -87223500, -93933000, -100649250],
+  ![0, 0, -2993760, -7476840, -13154400, -16443000, -20139840, -24664500, -29329776, -34491744, -38324160, -43114680,
+    -47990880, -52024140, -56693520, -61054560, -65643480],
+  ![0, 0, 74520, 1500930, 3483000, 4353750, 3656880, 4361175, 5200452, 6012648, 6680720, 7515810, 8557560, 9019530,
+    9713340, 10460520, 11319810],
+  ![0, 0, 18273600, 30846150, 44793000, 55991250, 70075800, 83986875, 97638660, 112054140, 124504600, 138982950,
+    152245800, 166017150, 178787700, 192540600, 205540050],
+  ![0, 0, -19340640, -38660760, -61840800, -77301000, -95398560, -115951500, -136255824, -158033376, -175592640,
+    -197541720, -217473120, -237261960, -255512880, -275835240, -294874920],
+  ![0, 0, -3492720, -5830380, -15346800, -19183500, -23496480, -28775250, -34218072, -40240368, -44711520, -50300460,
+    -55989360, -61417980, -66142440, -71230320, -76584060],
+  ![0, 0, -11604600, -17258400, -22852800, -28566000, -35467200, -42849000, -49868640, -57176640, -63529600, -71470800,
+    -77947200, -85023900, -91564200, -98607600, -104890800],
+  ![0, 0, 16560720, 31717980, 49626000, 62032500, 76697280, 93048750, 109021032, 126005328, 140005920, 157506660,
+    172910160, 188953830, 203488740, 219141720, 233920260],
+  ![0, 0, -5239080, -13084470, -23020200, -28775250, -35244720, -43162875, -51327108, -60360552, -67067280, -75450690,
+    -83984040, -92126970, -99213660, -106845480, -114876090],
+  ![0, 0, 1641600, 6181650, 12209400, 15261750, 18932400, 22892625, 27258660, 31798440, 35331600, 39748050, 44722800,
+    48139650, 51842700, 55830600, 60209550],
+  ![0, 0, -99289800, -188806950, -294273000, -367841250, -456526800, -551761875, -647190180, -750019320, -833354800,
+    -937524150, -1028903400, -1124703450, -1211219100, -1304389800, -1396540650],
+  ![0, 0, 59573880, 113284170, 176563800, 220704750, 272180520, 331057125, 388314108, 450011592, 500012880, 562514490,
+    617342040, 674822070, 726731460, 782633880, 837924390],
+  ![0, 0, -66242880, -126871920, -198504000, -248130000, -306789120, -372195000, -436084128, -504021312, -560023680,
+    -630026640, -691640640, -755815320, -813954960, -876566880, -938573640],
+  ![0, 0, 99289800, 188806950, 294273000, 367841250, 456526800, 551761875, 648925740, 750019320, 833354800, 937524150,
+    1028903400, 1124703450, 1211219100, 1304389800, 1396540650]]
+def Hypertree.Block22.triples : Fin 20 → Hypertree.Triple (Fin 22) :=
+![{ a := 6, b := 7, c := 8 }, { a := 0, b := 9, c := 10 }, { a := 0, b := 14, c := 15 }, { a := 0, b := 20, c := 21 },
+  { a := 1, b := 10, c := 11 }, { a := 1, b := 15, c := 16 }, { a := 2, b := 5, c := 7 }, { a := 2, b := 10, c := 12 },
+  { a := 2, b := 15, c := 17 }, { a := 2, b := 19, c := 21 }, { a := 3, b := 4, c := 7 }, { a := 3, b := 13, c := 15 },
+  { a := 3, b := 18, c := 21 }, { a := 4, b := 12, c := 14 }, { a := 4, b := 17, c := 20 }, { a := 5, b := 9, c := 13 },
+  { a := 11, b := 14, c := 18 }, { a := 5, b := 16, c := 20 }, { a := 6, b := 12, c := 16 },
+  { a := 8, b := 13, c := 19 }]
+def Hypertree.Block22.coordinate : Fin 22 → ℤ :=
+fun i => ↑↑i
+def Hypertree.Block22.columns : Fin 20 → Fin 22 → ℤ :=
+![![0, 0, 3008106212400, 5011125259680, 7193897112960, 9448570088640, 11246388192000, 13742212672800, 15273750115800,
+    17423089239960, 19358988044400, 21509986716000, 23446708502400, 25397608391280, 27509911349760, 29474905017600,
+    31580255376000, 33546720218400, 35509810861440, 37546238321856, 39628140935040, 41609547981792],
+  ![0, 0, -2451846897000, -1235952439200, -2193296246400, -4019935359600, -4213134180000, -5065327668000,
+    -5917521156000, -7116496376400, -8014361200200, -8904845778000, -9404989776000, -10213057393200, -11207913158400,
+    -12008478384000, -12866226840000, -13478729382000, -14278669665600, -15367700877840, -16083060105600,
+    -16887213110880],
+  ![0, 0, 779747814000, -545831272800, -630501249600, -218807582400, -704898522000, -884511180000, -1064123838000,
+    -986893518600, -1096548354000, -1218387060000, -1565622396000, -1754979454800, -1799402682600, -1996809091200,
+    -2139438312000, -2423971692000, -2574090179400, -2584006194960, -2837849486400, -2979741960720],
+  ![0, 0, 707812045200, -146790363600, -69063617400, 381594790800, 96597513000, 164116621200, 231635729400,
+    389093592600, 432326214000, 480362460000, 363454756200, 396592394400, 471584349600, 505268946000, 541359585000,
+    474108469200, 459880202400, 594540392400, 599455873800, 581214315600],
+  ![0, 0, 2117929723200, -1186164017280, -1199136533760, 104339439360, -1147291488000, -1238054083200, -1328816678400,
+    -926049425760, -1028943806400, -1250413900200, -1815662188800, -1956438290880, -1969793602560, -2110493145600,
+    -2261242656000, -2761019740800, -2928966539040, -2709584225856, -3121454327040, -3277527043392],
+  ![0, 0, -189355647600, 4079025130680, 5056284684960, 4717095749640, 6933013714800, 7988063347800, 9043112980800,
+    9604632765960, 10671814184400, 11857571316000, 13387106642400, 14492169782280, 15469812131760, 16574798712600,
+    17689835260800, 19153899383400, 20286133219440, 21031037944056, 22407195083040, 23527554837192],
+  ![0, 0, 2069812849800, 3880734516000, 5393143708800, 6979005319800, 8412930402000, 9930371287200, 11447812172400,
+    12990537072900, 14433930081000, 16037700090000, 17524959388800, 19002068826000, 20557913308800, 22026335688000,
+    23599645380000, 25096569970800, 26584864267200, 28067176810320, 29643514492800, 31125690217440],
+  ![0, 0, -4324591930500, 73806822000, -774830088000, -3722281263000, -2644529274000, -3320740818000, -3996952362000,
+    -5478797313000, -6087552570000, -6763947300000, -6648828609600, -7235313363000, -8117328240000, -8697137400000,
+    -9318361500000, -9369836703000, -9921836160000, -11121346564200, -11353299768000, -11920964756400],
+  ![0, 0, 1904570044800, -3734755142400, -4302791817600, -2842313088000, -5275138488000, -6006901843200, -6738665198400,
+    -6747569179200, -7497299088000, -8330332320000, -9847766371200, -10652825270400, -11234010009600, -12036439296000,
+    -12896184960000, -14255385889800, -15105580262400, -15349817356800, -16552138368000, -17379745286400],
+  ![0, 0, -131934483000, -219786195600, -315521803200, -414410968800, -493262640000, -602728626000, -712194612000,
+    -764170580700, -849078423000, -943420470000, -1028364408000, -1113930192600, -1206575059200, -1292758992000,
+    -1385098920000, -1471347378000, -1557447844800, -1596012889320, -1738076356800, -1824980174640],
+  ![0, 0, -193226124600, -1619953028640, -1791636900480, -2039875782120, -2746014822000, -3270975553800, -3795936285600,
+    -4125432738780, -4583814154200, -5093126838000, -5681461161600, -6210989695440, -6653917226880, -7129197028800,
+    -7638425388000, -8196269475600, -8734971078720, -9109053787248, -9674261608320, -10157974688736],
+  ![0, 0, 1481174656200, 1280568764340, 2012941050480, 3118504607820, 3473670771000, 4210057908900, 4946445046800,
+    5667246306180, 6296940340200, 6996600378000, 7500881761200, 8215988004540, 8872866938880, 9506643148800,
+    10185689088000, 10741330609200, 11374555686720, 12139439553828, 12755574353520, 13393353071196],
+  ![0, 0, -794223646200, 444811506480, 449676200160, -39127289760, 430234308000, 464270281200, 498306254400,
+    347268534660, 385853927400, 428726586000, 680873320800, 733664359080, 738672600960, 791434929600, 847965996000,
+    1035382402800, 1151933954240, 1016094084696, 1170545372640, 1229072641272],
+  ![0, 0, -2707646991300, 1311826772520, 1178610207840, -615682488240, 937045388250, 778960513800, 620875639350,
+    -27265540410, -30295044900, -33661161000, 639042941700, 561151407420, 383615245440, 411016334400, 440374644000,
+    890810692200, 939983787360, 489482329104, 824395419360, 865615190328],
+  ![0, 0, 1547463161400, -3034488553200, -3496018351800, -2309379384000, -4286050021500, -4880607747600, -5475165473700,
+    -5482399958100, -6091555509000, -6768395010000, -8001310176600, -8655420532200, -9127633132800, -9779606928000,
+    -10478150280000, -11522233095600, -12273283963200, -12471726602400, -13448612424000, -14121043045200],
+  ![0, 0, 3064808621250, 1544940549000, 2741620308000, 5024919199500, 5266417725000, 6331659585000, 7396901445000,
+    9016156350225, 10017951500250, 11131057222500, 11756237220000, 12766321741500, 14009891448000, 15010597980000,
+    16082783550000, 16848411727500, 17848337082000, 19209626097300, 20103825132000, 21109016388600],
+  ![0, 0, -4765341877200, 2668869038880, 2698057200960, -234763738560, 2581405848000, 2785621687200, 2989837526400,
+    2083611207960, 2315123564400, 2572359516000, 4085239924800, 4401986154480, 4432035605760, 4748609577600,
+    5087795976000, 6212294416800, 6590174712840, 6096564508176, 7023272235840, 7374435847632],
+  ![0, 0, -477542559000, 3305977596000, 3999809328000, 3457765690800, 5249745277500, 6081304524000, 6912863770500,
+    7222014990900, 8024461101000, 8916067890000, 10149962016000, 10986264291000, 11687500188000, 12522321630000,
+    13416773175000, 14522300736000, 15382743252000, 15874344915600, 16950567984000, 17798096383200],
+  ![0, 0, -752026553100, -1252781314920, -1798474278240, -2362142522160, -3052668807450, -3435553168200, -3818437528950,
+    -4355772309990, -4839747011100, -5377496679000, -5861677125600, -6349402097820, -6877477837440, -7368726254400,
+    -7895063844000, -8386680054600, -8877452715360, -9386559580464, -9907035233760, -10402386995448],
+  ![0, 0, -501351035400, -835187543280, -1198982852160, -1574761681440, -1874398032000, -2290368778800, -2706339525600,
+    -2903848206660, -3226498007400, -3584997786000, -3907784750400, -4232934731880, -4584985224960, -4912484169600,
+    -5263375896000, -5591120036400, -5918301810240, -6257706386976, -6604690155840, -6934924663632]]
+structure Hypertree.Triple (I : Type) : Type
+number of parameters: 1
+fields:
+  Hypertree.Triple.a : I
+  Hypertree.Triple.b : I
+  Hypertree.Triple.c : I
+constructor:
+  Hypertree.Triple.mk {I : Type} (a b c : I) : Hypertree.Triple I
+def Hypertree.Triple.vertices : {I : Type} → [DecidableEq I] → Hypertree.Triple I → Finset I :=
+fun {I} [DecidableEq I] t => {t.a, t.b, t.c}
+def Hypertree.covered : {I T : Type} → [DecidableEq I] → (T → Hypertree.Triple I) → Finset T → Finset I :=
+fun {I T} [DecidableEq I] f S => S.biUnion fun t => (f t).vertices
+def Hypertree.Twice : {I T : Type} → [DecidableEq I] → (T → Hypertree.Triple I) → Prop :=
+fun {I T} [DecidableEq I] f => ∀ (i : I), ∃ t u, t ≠ u ∧ i ∈ (f t).vertices ∧ i ∈ (f u).vertices
+structure Hypertree.Irreducible {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] (f : T → Hypertree.Triple I) : Prop
+number of parameters: 6
+fields:
+  Hypertree.Irreducible.count : Fintype.card I = Fintype.card T + 2
+  Hypertree.Irreducible.triples : ∀ (t : T), (f t).vertices.card = 3
+  Hypertree.Irreducible.twice : Hypertree.Twice f
+  Hypertree.Irreducible.expand : ∀ (S : Finset T), S.Nonempty → S.card + 2 ≤ (Hypertree.covered f S).card
+  Hypertree.Irreducible.proper : ∀ (S : Finset T),
+      2 ≤ S.card → S.card ≤ Fintype.card I - 3 → S.card + 3 ≤ (Hypertree.covered f S).card
+constructor:
+  Hypertree.Irreducible.mk {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] {f : T → Hypertree.Triple I}
+    (count : Fintype.card I = Fintype.card T + 2) (triples : ∀ (t : T), (f t).vertices.card = 3)
+    (twice : Hypertree.Twice f) (expand : ∀ (S : Finset T), S.Nonempty → S.card + 2 ≤ (Hypertree.covered f S).card)
+    (proper : ∀ (S : Finset T), 2 ≤ S.card → S.card ≤ Fintype.card I - 3 → S.card + 3 ≤ (Hypertree.covered f S).card) :
+    Hypertree.Irreducible f
+def Hypertree.Triple.row : {I : Type} → Hypertree.Triple I → (I → ℤ) → (I → ℤ) → ℤ :=
+fun {I} t x v => (x t.b - x t.c) * v t.a + (x t.c - x t.a) * v t.b + (x t.a - x t.b) * v t.c
+def Hypertree.Triple.diff : {I : Type} → Hypertree.Triple I → (I → ℤ) → ℤ :=
+fun {I} t x => x t.b - x t.a
+structure Hypertree.ExpansionCertificate {I T : Type} [DecidableEq T] (f : T → Hypertree.Triple I) (x : I → ℤ)
+  (D : T → I → ℤ) (N : ℤ) : Prop
+number of parameters: 7
+fields:
+  Hypertree.ExpansionCertificate.nonzero : N ≠ 0
+  Hypertree.ExpansionCertificate.dual : ∀ (t k : T), (f t).row x (D k) = if t = k then N else 0
+  Hypertree.ExpansionCertificate.slopes : ∀ (k t u : T),
+      t ≠ k → u ≠ k → t ≠ u → (f t).diff (D k) * (f u).diff x ≠ (f u).diff (D k) * (f t).diff x
+constructor:
+  Hypertree.ExpansionCertificate.mk {I T : Type} [DecidableEq T] {f : T → Hypertree.Triple I} {x : I → ℤ}
+    {D : T → I → ℤ} {N : ℤ} (nonzero : N ≠ 0) (dual : ∀ (t k : T), (f t).row x (D k) = if t = k then N else 0)
+    (slopes :
+      ∀ (k t u : T), t ≠ k → u ≠ k → t ≠ u → (f t).diff (D k) * (f u).diff x ≠ (f u).diff (D k) * (f t).diff x) :
+    Hypertree.ExpansionCertificate f x D N
+def Hypertree.first : {I T : Type} →
+  [inst : DecidableEq I] → (f : T → Hypertree.Triple I) → (S : Finset T) → ↥S → ↥(Hypertree.covered f S) :=
+fun {I T} [DecidableEq I] f S t => ⟨(f ↑t).a, ⋯⟩
+def Hypertree.second : {I T : Type} →
+  [inst : DecidableEq I] → (f : T → Hypertree.Triple I) → (S : Finset T) → ↥S → ↥(Hypertree.covered f S) :=
+fun {I T} [DecidableEq I] f S t => ⟨(f ↑t).b, ⋯⟩
+def Hypertree.third : {I T : Type} →
+  [inst : DecidableEq I] → (f : T → Hypertree.Triple I) → (S : Finset T) → ↥S → ↥(Hypertree.covered f S) :=
+fun {I T} [DecidableEq I] f S t => ⟨(f ↑t).c, ⋯⟩
+def Hypertree.rows : {I T : Type} →
+  [inst : DecidableEq I] →
+    (f : T → Hypertree.Triple I) → (S : Finset T) → (I → ℤ) → (↥(Hypertree.covered f S) → ℚ) →ₗ[ℚ] ↥S → ℚ :=
+fun {I T} [DecidableEq I] f S x =>
+  {
+    toFun := fun v t =>
+      (↑(x (f ↑t).b) - ↑(x (f ↑t).c)) * v (Hypertree.first f S t) +
+          (↑(x (f ↑t).c) - ↑(x (f ↑t).a)) * v (Hypertree.second f S t) +
+        (↑(x (f ↑t).a) - ↑(x (f ↑t).b)) * v (Hypertree.third f S t),
+    map_add' := ⋯, map_smul' := ⋯ }
+def Hypertree.affine : {I T : Type} →
+  [inst : DecidableEq I] →
+    (f : T → Hypertree.Triple I) →
+      (S : Finset T) → (I → ℤ) → (I → ℤ) → (Fin 3 → ℚ) →ₗ[ℚ] ↥(Hypertree.covered f S) → ℚ :=
+fun {I T} [DecidableEq I] f S x d =>
+  { toFun := fun v i => v 0 + v 1 * ↑(x ↑i) + v 2 * ↑(d ↑i), map_add' := ⋯, map_smul' := ⋯ }
+structure Hypertree.Edge {I T : Type} [LinearOrder I] (f : T → Hypertree.Triple I) : Type
+number of parameters: 4
+fields:
+  Hypertree.Edge.left : I
+  Hypertree.Edge.right : I
+  Hypertree.Edge.lt : self.left < self.right
+  Hypertree.Edge.together : ∃ t, self.left ∈ (f t).vertices ∧ self.right ∈ (f t).vertices
+constructor:
+  Hypertree.Edge.mk {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} (left right : I) (lt : left < right)
+    (together : ∃ t, left ∈ (f t).vertices ∧ right ∈ (f t).vertices) : Hypertree.Edge f
+def Hypertree.Edge.incident : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → Hypertree.Edge f → I → ℤ → ℤ :=
+fun {I T} [LinearOrder I] {f} e i n => (if i = e.left then n else 0) + if i = e.right then n else 0
+def Hypertree.incidence : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → [Fintype I] → (Hypertree.Edge f → ℤ) →+ I → ℤ :=
+fun {I T} [LinearOrder I] {f} [Fintype I] =>
+  { toFun := fun u i => ∑ e, e.incident i (u e), map_zero' := ⋯, map_add' := ⋯ }
+def Hypertree.Balanced : {I T : Type} →
+  [inst : LinearOrder I] → {f : T → Hypertree.Triple I} → [Fintype I] → (Hypertree.Edge f → ℤ) → Prop :=
+fun {I T} [LinearOrder I] {f} [Fintype I] u => Hypertree.incidence u = 0
+@[reducible] def Hypertree.Lattice : {I T : Type} → [LinearOrder I] → [Fintype I] → (T → Hypertree.Triple I) → Type :=
+fun {I T} [LinearOrder I] [Fintype I] f => { u // Hypertree.Balanced u }
+def Hypertree.monomial : {I T : Type} →
+  [inst : LinearOrder I] →
+    {f : T → Hypertree.Triple I} → [Fintype I] → Hypertree.Configuration I → (Hypertree.Edge f → ℤ) → ℂ :=
+fun {I T} [LinearOrder I] {f} [Fintype I] V u => ∏ e, Hypertree.br V e.left e.right ^ u e
+def Hypertree.phi : {I T : Type} →
+  [inst : LinearOrder I] →
+    [inst_1 : Fintype I] → (f : T → Hypertree.Triple I) → Hypertree.Moduli I → Hypertree.Lattice f → ℂ :=
+fun {I T} [LinearOrder I] [Fintype I] f => Quotient.lift (fun V u => Hypertree.monomial V ↑u) ⋯
+def Hypertree.SameEdges : {I T : Type} →
+  [LinearOrder I] → (T → Hypertree.Triple I) → Hypertree.Configuration I → Hypertree.Configuration I → Prop :=
+fun {I T} [LinearOrder I] f V W =>
+  ∀ (e : Hypertree.Edge f), Hypertree.br V e.left e.right = Hypertree.br W e.left e.right
+def Hypertree.wedge : ℂ × ℂ → ℂ × ℂ → ℂ :=
+fun v w => v.1 * w.2 - v.2 * w.1
+structure Hypertree.Configuration (I : Type) : Type
+number of parameters: 1
+fields:
+  Hypertree.Configuration.col : I → ℂ × ℂ
+  Hypertree.Configuration.nonzero : ∀ (i : I), self.col i ≠ 0
+  Hypertree.Configuration.separate : ∀ (i j : I), i ≠ j → Hypertree.wedge (self.col i) (self.col j) ≠ 0
+constructor:
+  Hypertree.Configuration.mk {I : Type} (col : I → ℂ × ℂ) (nonzero : ∀ (i : I), col i ≠ 0)
+    (separate : ∀ (i j : I), i ≠ j → Hypertree.wedge (col i) (col j) ≠ 0) : Hypertree.Configuration I
+def Hypertree.Configuration.rational : {I : Type} → Hypertree.Configuration I → Prop :=
+fun {I} V => ∀ (i : I), ∃ x y, V.col i = (↑x, ↑y)
+def Hypertree.br : {I : Type} → Hypertree.Configuration I → I → I → ℂ :=
+fun {I} V i j => Hypertree.wedge (V.col i) (V.col j)
+def Hypertree.cross : {I : Type} → Hypertree.Configuration I → I → I → I → I → ℂ :=
+fun {I} V i j k l => Hypertree.br V i j * Hypertree.br V k l / (Hypertree.br V i k * Hypertree.br V j l)
+def Hypertree.Equivalent : {I : Type} → Hypertree.Configuration I → Hypertree.Configuration I → Prop :=
+fun {I} V W =>
+  ∃ a b c d s,
+    a * d - b * c ≠ 0 ∧
+      (∀ (i : I), s i ≠ 0) ∧
+        ∀ (i : I), W.col i = (s i * (a * (V.col i).1 + b * (V.col i).2), s i * (c * (V.col i).1 + d * (V.col i).2))
+def Hypertree.projective : (I : Type) → Setoid (Hypertree.Configuration I) :=
+fun I => { r := Hypertree.Equivalent, iseqv := ⋯ }
+@[reducible] def Hypertree.Moduli : Type → Type :=
+fun I => Quotient (Hypertree.projective I)
+def Hypertree.point : {I : Type} → Hypertree.Configuration I → Hypertree.Moduli I :=
+fun {I} V => ⟦V⟧
+def Hypertree.Block17.X : Fin 17 → ℤ :=
+![0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+def Hypertree.Block17.Y : Fin 17 → ℤ :=
+![0, 0, 0, 1, 1, 1, 1, 1, -1, 0, 0, 0, 0, 1, 1, 1, 1]
+def Hypertree.Block17.Z : Fin 17 → ℤ :=
+![0, 1, 1, -1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1]
+def Hypertree.Block17.W : Fin 17 → ℤ :=
+![1, 0, 1, -1, -1, 0, -1, 0, 1, 0, 1, 0, 1, -1, 0, 0, 1]
+def Hypertree.Block17.raw : ℤ → Fin 17 → ℤ × ℤ :=
+fun h i =>
+  (h * Hypertree.Block17.Y i - 2 * Hypertree.Block17.Z i - 4 * Hypertree.Block17.W i,
+    -12 * Hypertree.Block17.X i - 12 / h * (4 * Hypertree.Block17.Z i + 2 * Hypertree.Block17.W i))
+def Hypertree.Block17.projection : ℤ → Fin 17 → ℂ × ℂ :=
+fun h i => (↑(Hypertree.Block17.raw h i).1, ↑(Hypertree.Block17.raw h i).2 / 12)
+def Hypertree.Block17.minor : ℤ → Fin 17 → Fin 17 → ℤ :=
+fun h i j =>
+  (Hypertree.Block17.raw h i).1 * (Hypertree.Block17.raw h j).2 -
+    (Hypertree.Block17.raw h i).2 * (Hypertree.Block17.raw h j).1
+def Hypertree.Block17.candidate : (h : ℤ) → h = 3 ∨ h = 4 → Hypertree.Configuration (Fin 17) :=
+fun h hh => { col := Hypertree.Block17.projection h, nonzero := ⋯, separate := ⋯ }
+def Hypertree.Block17.P : Hypertree.Configuration (Fin 17) :=
+Hypertree.Block17.candidate 3 Hypertree.Block17.P._proof_1
+def Hypertree.Block17.Q : Hypertree.Configuration (Fin 17) :=
+Hypertree.Block17.candidate 4 Hypertree.Block17.Q._proof_1
+Hypertree.Block17.size_three (t : Fin 15) : (Hypertree.Block17.triples t).vertices.card = 3
+Hypertree.Block17.degree_two : Hypertree.Twice Hypertree.Block17.triples
+Hypertree.Block17.certificate :
+  Hypertree.ExpansionCertificate Hypertree.Block17.triples Hypertree.Block17.coordinate Hypertree.Block17.columns
+    8677800
+Hypertree.Block22.size_three (t : Fin 20) : (Hypertree.Block22.triples t).vertices.card = 3
+Hypertree.Block22.degree_two : Hypertree.Twice Hypertree.Block22.triples
+Hypertree.Block22.certificate :
+  Hypertree.ExpansionCertificate Hypertree.Block22.triples Hypertree.Block22.coordinate Hypertree.Block22.columns
+    964287037800
+Hypertree.covered_univ {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] {f : T → Hypertree.Triple I}
+  (h : Hypertree.Twice f) : Hypertree.covered f Finset.univ = Finset.univ
+Hypertree.Irreducible.distinct {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] [DecidableEq T]
+  {f : T → Hypertree.Triple I} (h : Hypertree.Irreducible f) : Function.Injective fun t => (f t).vertices
+Hypertree.Irreducible.of_proper {I T : Type} [DecidableEq I] [Fintype I] [Fintype T] {f : T → Hypertree.Triple I}
+  (hc : Fintype.card I = Fintype.card T + 2) (ht : ∀ (t : T), (f t).vertices.card = 3) (hw : Hypertree.Twice f)
+  (hs : ∀ (S : Finset T), 2 ≤ S.card → S.card < Fintype.card T → S.card + 3 ≤ (Hypertree.covered f S).card) :
+  Hypertree.Irreducible f
+Hypertree.rows_apply {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {S : Finset T} {x : I → ℤ} (v : I → ℤ)
+  (t : ↥S) : (Hypertree.rows f S x) (fun i => ↑(v ↑i)) t = ↑((f ↑t).row x v)
+Hypertree.rows_affine {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {S : Finset T} {x : I → ℤ}
+  (v : Fin 3 → ℚ) (d : I → ℤ) (t : ↥S) :
+  (Hypertree.rows f S x) ((Hypertree.affine f S x d) v) t = v 2 * ↑((f ↑t).row x d)
+Hypertree.affine_zero_diff {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {S : Finset T} {x d : I → ℤ}
+  {v : Fin 3 → ℚ} (hv : (Hypertree.affine f S x d) v = 0) (t : ↥S) : v 1 * ↑((f ↑t).diff x) + v 2 * ↑((f ↑t).diff d) = 0
+Hypertree.solve_two {a b c d y z : ℚ} (h : b * c ≠ d * a) (p : y * a + z * b = 0) (q : y * c + z * d = 0) :
+  y = 0 ∧ z = 0
+Hypertree.ExpansionCertificate.onto {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {x : I → ℤ}
+  {D : T → I → ℤ} {N : ℤ} [DecidableEq T] (h : Hypertree.ExpansionCertificate f x D N) (S : Finset T) :
+  Function.Surjective ⇑(Hypertree.rows f S x)
+Hypertree.ExpansionCertificate.ker {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {S : Finset T} {x : I → ℤ}
+  {D : T → I → ℤ} {N : ℤ} [DecidableEq T] (h : Hypertree.ExpansionCertificate f x D N) {k : T} (hk : k ∉ S) :
+  (Hypertree.affine f S x (D k)).range ≤ (Hypertree.rows f S x).ker
+Hypertree.ExpansionCertificate.independent {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {S : Finset T}
+  {x : I → ℤ} {D : T → I → ℤ} {N : ℤ} [DecidableEq T] (h : Hypertree.ExpansionCertificate f x D N) (hs : 2 ≤ S.card)
+  {k : T} (hk : k ∉ S) : Function.Injective ⇑(Hypertree.affine f S x (D k))
+Hypertree.ExpansionCertificate.expand {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {x : I → ℤ}
+  {D : T → I → ℤ} {N : ℤ} [DecidableEq T] [Fintype T] (h : Hypertree.ExpansionCertificate f x D N) (S : Finset T)
+  (hs : 2 ≤ S.card) (hsmall : S.card < Fintype.card T) : S.card + 3 ≤ (Hypertree.covered f S).card
+Hypertree.ExpansionCertificate.irreducible {I T : Type} [DecidableEq I] {f : T → Hypertree.Triple I} {x : I → ℤ}
+  {D : T → I → ℤ} {N : ℤ} [DecidableEq T] [Fintype T] [Fintype I] (h : Hypertree.ExpansionCertificate f x D N)
+  (hc : Fintype.card I = Fintype.card T + 2) (ht : ∀ (t : T), (f t).vertices.card = 3) (hw : Hypertree.Twice f) :
+  Hypertree.Irreducible f
+Hypertree.Block17.irreducible : Hypertree.Irreducible Hypertree.Block17.triples
+Hypertree.Block22.irreducible : Hypertree.Irreducible Hypertree.Block22.triples
+Hypertree.Block17.distinct : Function.Injective fun t => (Hypertree.Block17.triples t).vertices
+Hypertree.Block22.distinct : Function.Injective fun t => (Hypertree.Block22.triples t).vertices
+Hypertree.Balanced.at_label {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {u : Hypertree.Edge f → ℤ} (h : Hypertree.Balanced u) (i : I) : ∑ e, e.incident i (u e) = 0
+Hypertree.Balanced.total {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {u : Hypertree.Edge f → ℤ} (h : Hypertree.Balanced u) : ∑ e, u e = 0
+Hypertree.product_zpow {A : Type} (S : Finset A) (u : A → ℤ) {c : ℂ} (hc : c ≠ 0) : ∏ e ∈ S, c ^ u e = c ^ ∑ e ∈ S, u e
+Hypertree.Edge.prod_incident {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (e : Hypertree.Edge f) (s : I → ℂ) (hs : ∀ (i : I), s i ≠ 0) (n : ℤ) :
+  ∏ i, s i ^ e.incident i n = (s e.left * s e.right) ^ n
+Hypertree.Balanced.prod_scalings {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {u : Hypertree.Edge f → ℤ} (h : Hypertree.Balanced u) (s : I → ℂ) (hs : ∀ (i : I), s i ≠ 0) :
+  ∏ e, (s e.left * s e.right) ^ u e = 1
+Hypertree.Equivalent.monomial_eq {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {V W : Hypertree.Configuration I} (h : Hypertree.Equivalent V W) {u : Hypertree.Edge f → ℤ}
+  (hu : Hypertree.Balanced u) : Hypertree.monomial W u = Hypertree.monomial V u
+Hypertree.phi_point {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  (V : Hypertree.Configuration I) (u : Hypertree.Lattice f) :
+  Hypertree.phi f (Hypertree.point V) u = Hypertree.monomial V ↑u
+Hypertree.SameEdges.image {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {V W : Hypertree.Configuration I} (h : Hypertree.SameEdges f V W) :
+  Hypertree.phi f (Hypertree.point V) = Hypertree.phi f (Hypertree.point W)
+Hypertree.noninjective_of_cross {I T : Type} [LinearOrder I] {f : T → Hypertree.Triple I} [Fintype I]
+  {V W : Hypertree.Configuration I} (h : Hypertree.SameEdges f V W) {i j k l : I}
+  (hne : Hypertree.cross V i j k l ≠ Hypertree.cross W i j k l) : ¬Function.Injective (Hypertree.phi f)
+Hypertree.br_ne {I : Type} (V : Hypertree.Configuration I) {i j : I} (h : i ≠ j) : Hypertree.br V i j ≠ 0
+Hypertree.br_swap {I : Type} (V : Hypertree.Configuration I) (i j : I) : Hypertree.br V i j = -Hypertree.br V j i
+Hypertree.br_self {I : Type} (V : Hypertree.Configuration I) (i : I) : Hypertree.br V i i = 0
+Hypertree.Equivalent.refl {I : Type} (V : Hypertree.Configuration I) : Hypertree.Equivalent V V
+Hypertree.Equivalent.symm {I : Type} {V W : Hypertree.Configuration I} (h : Hypertree.Equivalent V W) :
+  Hypertree.Equivalent W V
+Hypertree.Equivalent.trans {I : Type} {U V W : Hypertree.Configuration I} (h₁ : Hypertree.Equivalent U V)
+  (h₂ : Hypertree.Equivalent V W) : Hypertree.Equivalent U W
+Hypertree.point_eq_iff {I : Type} {V W : Hypertree.Configuration I} :
+  Hypertree.point V = Hypertree.point W ↔ Hypertree.Equivalent V W
+Hypertree.Equivalent.brackets {I : Type} {V W : Hypertree.Configuration I} (h : Hypertree.Equivalent V W) :
+  ∃ δ s, δ ≠ 0 ∧ (∀ (i : I), s i ≠ 0) ∧ ∀ (i j : I), Hypertree.br W i j = δ * (s i * s j) * Hypertree.br V i j
+Hypertree.Equivalent.cross_eq {I : Type} {V W : Hypertree.Configuration I} (h : Hypertree.Equivalent V W)
+  (i j k l : I) : Hypertree.cross W i j k l = Hypertree.cross V i j k l
+Hypertree.point_ne_of_cross {I : Type} {V W : Hypertree.Configuration I} {i j k l : I}
+  (h : Hypertree.cross V i j k l ≠ Hypertree.cross W i j k l) : Hypertree.point V ≠ Hypertree.point W
+Hypertree.Block17.wedge_projection (h : ℤ) (i j : Fin 17) :
+  Hypertree.wedge (Hypertree.Block17.projection h i) (Hypertree.Block17.projection h j) =
+    ↑(Hypertree.Block17.minor h i j) / 12
+Hypertree.Block17.full (h : ℤ) (hh : h = 3 ∨ h = 4) (i j : Fin 17) : i ≠ j → Hypertree.Block17.minor h i j ≠ 0
+Hypertree.Block17.vertices_nonzero (h : ℤ) (hh : h = 3 ∨ h = 4) (i : Fin 17) : Hypertree.Block17.projection h i ≠ 0
+Hypertree.Block17.candidate_rational (h : ℤ) (hh : h = 3 ∨ h = 4) : (Hypertree.Block17.candidate h hh).rational
+Hypertree.Block17.br_P (i j : Fin 17) : Hypertree.br Hypertree.Block17.P i j = ↑(Hypertree.Block17.minor 3 i j) / 12
+Hypertree.Block17.br_Q (i j : Fin 17) : Hypertree.br Hypertree.Block17.Q i j = ↑(Hypertree.Block17.minor 4 i j) / 12
+Hypertree.Block17.edge_minors (t : Fin 15) (i j : Fin 17) :
+  i ∈ (Hypertree.Block17.triples t).vertices →
+    j ∈ (Hypertree.Block17.triples t).vertices → Hypertree.Block17.minor 3 i j = Hypertree.Block17.minor 4 i j
+Hypertree.Block17.same : Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P Hypertree.Block17.Q
+Hypertree.Block17.cross_P : Hypertree.cross Hypertree.Block17.P 0 1 2 3 = 3 / 4
+Hypertree.Block17.cross_Q : Hypertree.cross Hypertree.Block17.Q 0 1 2 3 = 6 / 7
+Hypertree.Block17.mismatch : Hypertree.cross Hypertree.Block17.P 0 1 2 3 ≠ Hypertree.cross Hypertree.Block17.Q 0 1 2 3
+Hypertree.Block17.distinct_points : Hypertree.point Hypertree.Block17.P ≠ Hypertree.point Hypertree.Block17.Q
+Hypertree.Block17.all_balanced :
+  Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P) =
+    Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.Q)
+Hypertree.Block17.noninjective : ¬Function.Injective (Hypertree.phi Hypertree.Block17.triples)
+Hypertree.Block17.counterexample :
+  Hypertree.Irreducible Hypertree.Block17.triples ∧
+    Hypertree.Block17.P.rational ∧
+      Hypertree.Block17.Q.rational ∧
+        (∀ (i j : Fin 17),
+            i ≠ j → Hypertree.br Hypertree.Block17.P i j ≠ 0 ∧ Hypertree.br Hypertree.Block17.Q i j ≠ 0) ∧
+          Hypertree.SameEdges Hypertree.Block17.triples Hypertree.Block17.P Hypertree.Block17.Q ∧
+            Hypertree.cross Hypertree.Block17.P 0 1 2 3 ≠ Hypertree.cross Hypertree.Block17.Q 0 1 2 3 ∧
+              Hypertree.point Hypertree.Block17.P ≠ Hypertree.point Hypertree.Block17.Q ∧
+                Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.P) =
+                    Hypertree.phi Hypertree.Block17.triples (Hypertree.point Hypertree.Block17.Q) ∧
+                  ¬Function.Injective (Hypertree.phi Hypertree.Block17.triples)
+'Hypertree.Block17.size_three' depends on axioms: [propext, Quot.sound]
+'Hypertree.Block17.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.certificate' depends on axioms: [propext]
+'Hypertree.Block22.size_three' depends on axioms: [propext, Quot.sound]
+'Hypertree.Block22.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block22.certificate' depends on axioms: [propext]
+'Hypertree.covered_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Irreducible.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Irreducible.of_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.rows_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.rows_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.affine_zero_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.solve_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.ExpansionCertificate.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.ExpansionCertificate.ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.ExpansionCertificate.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.ExpansionCertificate.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.ExpansionCertificate.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block22.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block22.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Balanced.at_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Balanced.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.product_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Edge.prod_incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Balanced.prod_scalings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.monomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.phi_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.SameEdges.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.noninjective_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.br_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.br_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.br_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.point_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Equivalent.cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.point_ne_of_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.wedge_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.full' depends on axioms: [propext]
+'Hypertree.Block17.vertices_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.candidate_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.br_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.br_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.edge_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.cross_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.cross_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.distinct_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.all_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.noninjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypertree.Block17.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Hypertree CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE Hypertree.Block17 CONSTANTS 11 THEOREMS 8 FULL 2
+MODULE Hypertree.Block22 CONSTANTS 11 THEOREMS 8 FULL 2
+MODULE Hypertree.Core CONSTANTS 57 THEOREMS 22 FULL 12
+MODULE Hypertree.Dimension CONSTANTS 30 THEOREMS 25 FULL 21
+MODULE Hypertree.Expansion CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Hypertree.Monomial CONSTANTS 43 THEOREMS 21 FULL 20
+MODULE Hypertree.Projective CONSTANTS 39 THEOREMS 18 FULL 18
+MODULE Hypertree.Witness CONSTANTS 39 THEOREMS 29 FULL 20
+AXIOM UNION OK
+AXIOM REPORT 9 modules 234 constants, 135 theorem constants, 99 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose Hypertree
+replaying Hypertree.Block17
+replaying Hypertree.Witness
+replaying Hypertree.Core
+replaying Hypertree.Dimension
+replaying Hypertree.Monomial
+replaying Hypertree.Expansion
+replaying Hypertree.Block22
+replaying Hypertree.Projective
+replaying Hypertree
+KERNEL REPLAY 9 modules
+leanchecker EXIT 0
+FRESH SOURCE CHECK EXIT 0

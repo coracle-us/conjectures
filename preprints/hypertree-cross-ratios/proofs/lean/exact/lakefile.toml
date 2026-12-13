@@ -1,0 +1,15 @@
+name = "twopoint"
+defaultTargets = ["TwoPoint"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+warningAsError = true
+relaxedAutoImplicit = false
+
+[[require]]
+name = "hypertree"
+path = ".."
+
+[[lean_lib]]
+name = "TwoPoint"

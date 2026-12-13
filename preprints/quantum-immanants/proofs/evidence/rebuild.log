@@ -1,0 +1,24 @@
+Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+source inventory matched 21
+Immanant.Statement OK
+Immanant.StatementX OK
+Immanant.Trace OK
+Immanant.Variables OK
+Immanant.Variants OK
+Immanant.Moves OK
+Immanant.Select OK
+Immanant.Literal OK
+Immanant.Braid OK
+Immanant.Lift OK
+Immanant.Descent OK
+Immanant.Functional OK
+Immanant.Base OK
+Immanant.Cycle OK
+Immanant.Fibre OK
+Immanant.Minors OK
+Immanant.Five OK
+Immanant.Result OK
+Immanant.Applied OK
+Immanant OK
+Check OK
+PASS 21

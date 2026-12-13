@@ -1,0 +1,1234 @@
+Fresh source copy with shared dependency cache and no project build outputs.
+SHA256 0f5db43c3eb47c2ae73e759fede76a6f4240914447c541b18f864c4001db3d40 Pencils/AtomGram.lean
+SHA256 2a0f28b866912eb357ac8c14eebf7c18ee52ab7c000847a01beaa00d2e2788ec Pencils/AtomModel.lean
+SHA256 ec6fd64917f1f225194dd66f720d355541bee17b4df40535946e80630874ed04 Pencils/Atoms.lean
+SHA256 dd791db928f91c6f171b1d6a453631b695e0050098143772b9b714eab20b4ebf Pencils/Borders.lean
+SHA256 c6f30ecea274c634429703edecedfa784948476340191560e79cd30441edfcfb Pencils/Ceiling.lean
+SHA256 d0a233443c4223384b34cb990de1bb7d7adbd8949b5db89a8740c167bc5b0aea Pencils/Chains.lean
+SHA256 bab4d096e3f3be4850d423fb060e4425bb47024b4770094c1107224d74368d14 Pencils/ChartRegular.lean
+SHA256 40e92227bb57affaab4f39137f5530bef94023f898267f935fd98ed3108b11aa Pencils/ChartShear.lean
+SHA256 5a9e580fd5048e07b791bd8fb14e444732bf5eb2e37d42195f6cf49cec9cf79c Pencils/Charts.lean
+SHA256 e1a31478b4f96c6d50d1593534aada15a4b484c496ab9abc4b0ab7eebf41ef5f Pencils/Choose.lean
+SHA256 ca18f5425b9445c9374d3ccc578f7b9f7c366186bc8a024cc95074be0d5da149 Pencils/Compression.lean
+SHA256 c7d9ca2f3b8b5261e148f024ff08b5808f4013b6811e7af86cff22dcd571e75b Pencils/Corners.lean
+SHA256 ff421102fbe6865def157e059c9ba7042154d07fd831f85b86d62f609f9dc156 Pencils/Endpoint.lean
+SHA256 d3c95b104a9e4b2bd22c6a18291afc001816493decc571e95fe50db7a973532a Pencils/Exact.lean
+SHA256 e2aba122d094227804c86b1f1144bccf877e12819fc92b81612cbffed35ad994 Pencils/Exposed.lean
+SHA256 24e88d261cbd406126c1e6de155d1f914fdad08c85821ec5c7e3e999453071a1 Pencils/ExposedCertificate.lean
+SHA256 db4bea0ef423728b0a879cbbc18f32d5fcec8fdf85de0c24b952cf95058cb42e Pencils/ExposedPairing.lean
+SHA256 f994f0be8a613b4ad63cb466bd0ad40229b18f6bb55e96845ad79ee92dddf82c Pencils/ExposedProjection.lean
+SHA256 14ad7aecf6c4a24de5a5dee14d8634bdb94edbc77c23d3e880d71615db2fa280 Pencils/ExposedSOS.lean
+SHA256 efe7781f75cf152900317cc5b0b5e1057c6a322d881badc2c65649163c44f6a5 Pencils/Extreme.lean
+SHA256 d89d5cc5ab8e2d553d2fb23fc9f81ce447e2bdee79a85846707659a7f650363f Pencils/ExtremeBox.lean
+SHA256 e18da6efd5b9cb3a54d367c284fe4a9b57341dd15c957e14f8cae2963ec12adc Pencils/ExtremeCriteria.lean
+SHA256 29221941e4037bbbc930aa5ed9d2dc326bd83bf4dde44a104294796e00e6dfe5 Pencils/ExtremeDescent.lean
+SHA256 85f97eff83652b37a4f0b5a11edf43ca75c7303e72238c3be178ebeb754defeb Pencils/ExtremeRay.lean
+SHA256 602040f275afcd9a8c9077ce164eed6326be791e47747fe799d63c0c28233050 Pencils/ExtremeSpectrum.lean
+SHA256 661ce5a4a92722999bdd918bee194ebbc4d4cd5f4d1f20c39047dd4c8f824b6f Pencils/ExtremeSupport.lean
+SHA256 0e63735df2deab498a0cf45e66936de4daf54195da7ce933414cf3cee241d926 Pencils/Factors.lean
+SHA256 b5269fe3fdb9f40b52812f6574e84cad782941203d1e689b72725a534957c58c Pencils/Interface.lean
+SHA256 05ea0c9017b03921da2261ce56d91dd1ac429363de19edfef0cfe7357f6a010c Pencils/Inverse.lean
+SHA256 2aae7f0d0db2726d6da063da65a181c8ea855d38239b39cc8287f8ea2ed994cb Pencils/InverseImage.lean
+SHA256 0bd0d9fd1e12c1e66c28c823c66a89efe56015b0ec67e7ffbe7c90a42d54b429 Pencils/InverseModel.lean
+SHA256 5ea689a5ce655b07b5fe5b79df06db04aaca4df39941c48aad883d83156a8601 Pencils/InverseSpan.lean
+SHA256 888d11807fce204ee4abb5a561d0f0258f534d990d2a9f3200a535b63b3701fc Pencils/InverseTerms.lean
+SHA256 1836f28d3f6c83e0a19497a0de7436140ae103983c146986020efd7d73a5c303 Pencils/Model.lean
+SHA256 0b461b83a2b517433805b7d48ee02f96c667bd5ff5a968c629cfe1de3428cad3 Pencils/Narrow.lean
+SHA256 97de8f126af092fcb6269a646fa991ef70b1927b12063689ece1349d13dfa836 Pencils/NarrowArray.lean
+SHA256 9ad7a23ea172a38164bc895bc12a0c4b9231dd95633ba941ec4eb1255e2aa5f5 Pencils/NarrowShift.lean
+SHA256 cab036141648932040bae62186c69d5f58477638959d8e0f7f5c956ca5a194bb Pencils/NonSOS.lean
+SHA256 de3de6184b3fd4f872c61b40d78d9dc18f385eb13eeef312e576bbfbcbf919e0 Pencils/NonSOSDual.lean
+SHA256 10b39e7694d72d2660469d7a10aba57936960097026a0666c32322d783c4c2d2 Pencils/NonSOSModel.lean
+SHA256 c52f5f8a05eeae7add549ef77961d1dded1251a9ef50cfdc50e32340de5ad1e8 Pencils/NonSOSShift.lean
+SHA256 4dcd5166c162fe7913bf8fd319bcd7aa71d7e415146d74aa020b4ef374d335f1 Pencils/Pieces.lean
+SHA256 a10b3308f79154f296c69396970a1d6f3f6eaef1d2c362c586ec956d422cd472 Pencils/Positivstellensatz.lean
+SHA256 e6309a4f47689c8b94bb05eadf48e45aa1b283ae12a62c71246740db7f9beea4 Pencils/Projection.lean
+SHA256 3543293b9f3775b9c9e3bf79aaeaad50d915e84abfbd313d4dc3a78c48076f7a Pencils/RangeTest.lean
+SHA256 b5ddcba46bbb1d25888694b51157b06685fa14bcabd17a9209039d7876ff2f6d Pencils/Rank.lean
+SHA256 1b7f73a7bbdd38dc08f8c5e66f4fc929451b781e60205ed4875fd65f0b81f70e Pencils/RealNonSOS.lean
+SHA256 efe15f0e75358e58dda19427a2b2153a7a4b13191014b78b0aa62fcacf4fdfa3 Pencils/RealNonSOSDual.lean
+SHA256 402b9f8e4edbe717105e37df3f43bbe695857d127d3012a8bc74f3b64a48b915 Pencils/RealNonSOSModel.lean
+SHA256 e0075b2aac50a48595e4c3230f07cec77ae0768dc28c52751c543b77abfdd7ee Pencils/RealNonSOSPolynomial.lean
+SHA256 684504b12bf329589947900a35427c8b8b02a33b9fb06cc833a8cac848f1152f Pencils/RealNonSOSPull.lean
+SHA256 bc8faee1d97abd37fda16ffdaa9fb3012c50e2f775b4cd5f27197d073122a707 Pencils/RealThreshold.lean
+SHA256 1ea289e90df46654e6094082da2d82556c6db79abcef3b73b043c6c4db30d801 Pencils/Rectangle.lean
+SHA256 20fd1ee140e53e14e18bbd4d53e71f8166a6896c9a786f57720a01fe34562f9c Pencils/Separation.lean
+SHA256 7522b0a428fbf0d449a2f30e8b56d3314fc509ec506d38aed8b9b872f2ede3ae Pencils/SharpCriterion.lean
+SHA256 06a002f6e050544b445f452e5769dad12843fc16cc3c0e24b458ee8a6198f54c Pencils/SharpGrid.lean
+SHA256 f3029adf38bcbc68e78830110181c055572a900022ec925144ec2f9841dcb571 Pencils/SharpGridModel.lean
+SHA256 30caf51e0eeed9c4d02fad1e1763c57714120156eff8b651becd81530378b930 Pencils/SharpInterpolation.lean
+SHA256 c6e7ef77405a48f1ecd81763d71871cb31d73f5422e708894f7c81dab4e1a7df Pencils/SharpLift.lean
+SHA256 b9430a07443b221f7eae3f5bd13a44222c4763284ec1221afb3fa93fc2628ef2 Pencils/SharpModel.lean
+SHA256 a757015e513d70fbed78ea053339111676d43d95eb479412aa0806f1b548b562 Pencils/SharpPair.lean
+SHA256 275ea5f3831c12c8d164dd9878c4fa2b693b4309d9a46a440e2dd53c6525576b Pencils/SharpSpectral.lean
+SHA256 86580b051bee35d1cefc94b1a860e04176bc2ac77b37e6b12fe643d6ee562c3b Pencils/SharpTriple.lean
+SHA256 81a503ffa4b611fad957d86314309cf535179ec67a88c141433722789ee0842d Pencils/Shifts.lean
+SHA256 bd1494805a8f557cb0de5f26e8a504d2152e32e8d8903785016e54effb5f104e Pencils/Skew.lean
+SHA256 95602034e7bafd44ba1c213603c1f780193cb87ee15178c2fc0fad36d624bf18 Pencils/Spaces.lean
+SHA256 1df273607ed986dc6f15402cc36e75acbc60e4c125868d0b7e4cca32c59146e1 Pencils/Subtract.lean
+SHA256 f3788c9b5cabe624e3abd5997bb908fc8e2fa84057edd9bd40daf713cc2b5d7f Pencils/SubtractCircle.lean
+SHA256 884e3e7ec7c8b7ad06ca946cae02a0c5383ea0fbc5f2f14baee6f4c5f62f93f7 Pencils/SubtractRange.lean
+SHA256 506cffcaac138baf1fc5931a4ab4c416988d1bd7646e728fbdcd66ef25827730 Pencils/SubtractRank.lean
+SHA256 477626f762c93aeaefe6eea60aaabf7750458682c2c6dd43322c2be03ffdfcf9 Pencils/SubtractReal.lean
+SHA256 e63cba477da077c85a06072655b5ecec9aa2b2ec1eb52af0f585761fd4936431 Pencils/SubtractThreshold.lean
+SHA256 d46111a12f0f978b5a2d7549fa64f9d406a1972335d2e6282f4ec9317221cf0d Pencils/SubtractTransfer.lean
+SHA256 50c4b591e0dcd2de241331e33c3822e60dc5a3198b634095831eefd4478f3d75 Pencils/Swap.lean
+SHA256 6501ad7e46dddd47c92d6469a63cb2e983cf22df2c73791611d60a07b984948f Pencils/Threshold.lean
+SHA256 a854fa9467f0e24c3e403d2213e184d064a2a4eff3732eab9efd0b09ce6784b9 Pencils/Toeplitz.lean
+SHA256 01cb30c29c7988693dbb2c124a376c6bd465096388677cee7af5f515ea7cff6d Pencils/ToeplitzAtoms.lean
+SHA256 5e4d8aa83f53496316505502db366baccef6b116ada21e50b2df2aab21966932 Pencils/ToeplitzBinary.lean
+SHA256 a6c2aa3cf0a0836b4f15495063207e9fdf675c4791167c5e0c508547f0ab16e4 Pencils/ToeplitzCongruence.lean
+SHA256 30ba46be4e6b38987704b6e704589a3921bcad7edf517f80f1ecf58b7fce573b Pencils/ToeplitzDistinct.lean
+SHA256 67d505da2191f5eed29171253e004f67368f79aff50047ee1e9e9b57b4a3711f Pencils/ToeplitzInterpolation.lean
+SHA256 d55d3ae0ef9b308bc32c41296c3a46dba640ad314b0be262b85ab91b0ea062c1 Pencils/ToeplitzModel.lean
+SHA256 849b32d8c3bef18d5454879052347795cf639de4ff598acd880eede05a7c3b5f Pencils/ToeplitzPullback.lean
+SHA256 186346baec55c03ae3f8f884d9beec45a97c7404e8ba78bd3ed58ea35ea6dca0 Pencils/ToeplitzReal.lean
+SHA256 e8df0cf6059f18d7c8a76a53ecab67abfe707c1d94e5d78032d0f8e5309e6429 Pencils/ToeplitzSpan.lean
+SHA256 239b1fd7f2311ee96a8e9cdb16e2f90ed1356c2b1c033ab2cc1eb42c273bbaaf Pencils/ToeplitzTransform.lean
+SHA256 c2378fd4ef0168386f9ba746b4e1e05520b3de06006a6f670362d95066373e01 Pencils/Transfer.lean
+SHA256 35137923a6561949a1d7b6ce4c8b16e78ad8e9da82083f3867ede1c35cb21d9c Pencils/Triangular.lean
+SHA256 665160917896c7ff6775ec763a7a0ed5cf40d1ba717c44208edf1b4536dd7c74 Pencils/Unrestricted.lean
+SHA256 f725836d81778d346e71863a5a37ad56c3f8b39b9991bccf3f3463d69eba55c7 Pencils/Weight.lean
+SHA256 d77a5232d3f88df77427475dbf148af8b0d760b45c7b7627647a4ccce243658a Pencils.lean
+SHA256 13bb96173fc8bedb63cb78e16b4fe3276e2d48abd2130199a84d568651bd2b14 check.py
+SHA256 49c484e77994d13f8e3c1fc43a62774ac3a65731a6c78d1c1c94b4b03cab6226 lake-manifest.json
+SHA256 d3c05395e8df4fa740ae2151f54a1f18f475145794160bc686b9bb459cccf5f6 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 9032 tracked entries SHA256 c271fbfc2c15efec72a164f58978dcc708ad541a4addd24dca55a4ad9f5b9be8
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb 35 tracked entries SHA256 ee2e0aa6812fb1ccc8a2e98659ade51cf70e823398a1b50b7d59697c8dddb766
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 15 tracked entries SHA256 ef6798353d9ca2302bc1204a60c55f3c9f25d39009305661af981d902ae5322c
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 56 tracked entries SHA256 29f73da6ef1a3536e0de522e7a13667fb5f70bf4709477ffde48b1040e262585
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 111 tracked entries SHA256 9f885320dd4e1ba2848bd57e6bd718cbc5a2209101860bbfa5fcdfa0f64fb1a5
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e 258 tracked entries SHA256 efb174c04d00a3bd4882bc7eb4d8d7b171202d0be3247441dccc74418b83b0a7
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 35 tracked entries SHA256 c3685fec05af7e6ef792c6025ece70792dd187722e03430788e994a616890627
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d 290 tracked entries SHA256 d2f85476a6cb03e7042e71fb07a8d15e01a6e480ec13e13cfccd21bf42b02247
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f 12 tracked entries SHA256 828b9dcd2853ad94d4fdd5d76118d5702503c276dcae73e1cabfc48e628f32d5
+Clean source scan 91 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2808 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-o_vs5sfi/CheckAll.lean
+def Pencils.box.{u_1, u_2} : {H : Type u_1} →
+  {J : Type u_2} → [inst : AddCommGroup H] → [inst_1 : Module ℝ H] → (ℕ → ℕ → J → H) → ℕ → ℕ → Submodule ℝ H :=
+fun {H} {J} [AddCommGroup H] [Module ℝ H] g a b => Submodule.span ℝ {v | ∃ p q h, p < a ∧ q < b ∧ g p q h = v}
+def Pencils.TwoShiftBound.{u_3, u_4} : (H : Type u_3) →
+  Type u_4 → [inst : AddCommGroup H] → [inst_1 : Module ℝ H] → [FiniteDimensional ℝ H] → Prop :=
+fun H J [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H] =>
+  ∀ {a b : ℕ},
+    2 ≤ a →
+      1 ≤ b →
+        ∀ (A B : Module.End ℝ H) (g : ℕ → ℕ → J → H),
+          (∀ (p q : ℕ) (h : J), p < a → q ≤ b → A (g p q h) = g (p + 1) q h) →
+            (∀ (p q : ℕ) (h : J), p ≤ a → q < b → B (g p q h) = g p (q + 1) h) →
+              Module.finrank ℝ ↥(Pencils.box g a b) + 2 ≤ Module.finrank ℝ ↥(Pencils.box g (a + 1) b) →
+                Module.finrank ℝ ↥(Pencils.box g a b) + 2 ≤ Module.finrank ℝ ↥(Pencils.box g a (b + 1)) →
+                  2 * (a + b) - 2 ≤ Module.finrank ℝ H
+def Pencils.minor.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] → [inst_1 : AddCommGroup H] → [inst_2 : Module K H] → (H →ₗ[K] K) → (H →ₗ[K] K) → H → H → K :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] F G x y => F x * G y - F y * G x
+def Pencils.picked.{u_1, u_2, u_3} : {K : Type u_1} →
+  {H : Type u_2} →
+    {J : Type u_3} →
+      [inst : Field K] → [inst_1 : AddCommGroup H] → [Module K H] → (ℕ → J → H) → ℕ → ℕ → K → ℕ → J → H :=
+fun {K} {H} {J} [Field K] [AddCommGroup H] [Module K H] y r s t p h => y (p + r) h + t • y (p + s) h
+def Pencils.Good.{u_1, u_2, u_3} : {K : Type u_1} →
+  {H : Type u_2} →
+    {J : Type u_3} →
+      [inst : Field K] →
+        [inst_1 : AddCommGroup H] → [inst_2 : Module K H] → ℕ → (H →ₗ[K] K) → (H →ₗ[K] K) → (ℕ → J → H) → Prop :=
+fun {K} {H} {J} [Field K] [AddCommGroup H] [Module K H] a F G y =>
+  ∃ r s t,
+    r + 2 ≤ a ∧
+      s + 2 ≤ a ∧
+        (t = 0 ∨ t = 1) ∧
+          ∃ p q h k, p ≤ 1 ∧ q ≤ 1 ∧ Pencils.minor F G (Pencils.picked y r s t p h) (Pencils.picked y r s t q k) ≠ 0
+def Pencils.rect.{u_2, u_3, u_4} : {H : Type u_2} →
+  {J : Type u_3} →
+    [inst : AddCommGroup H] →
+      (K : Type u_4) → [inst_1 : Field K] → [inst_2 : Module K H] → (ℕ → ℕ → J → H) → ℕ → ℕ → Submodule K H :=
+fun {H} {J} [AddCommGroup H] K [Field K] [Module K H] g a b =>
+  Submodule.span K {v | ∃ p q h, p < a ∧ q < b ∧ g p q h = v}
+def Pencils.east.{u_2, u_3} : {H : Type u_2} → {J : Type u_3} → (ℕ → ℕ → J → H) → ℕ → ℕ → Set H :=
+fun {H} {J} g a b => {v | ∃ q h, q < b ∧ g a q h = v}
+def Pencils.north.{u_2, u_3} : {H : Type u_2} → {J : Type u_3} → (ℕ → ℕ → J → H) → ℕ → ℕ → Set H :=
+fun {H} {J} g a b => {v | ∃ p h, p < a ∧ g p b h = v}
+def Pencils.Horizontal.{u_1, u_2, u_3} : {K : Type u_1} →
+  {H : Type u_2} →
+    {J : Type u_3} →
+      [inst : Field K] →
+        [inst_1 : AddCommGroup H] → [inst_2 : Module K H] → ℕ → ℕ → Module.End K H → (ℕ → ℕ → J → H) → Prop :=
+fun {K} {H} {J} [Field K] [AddCommGroup H] [Module K H] a b A g =>
+  ∀ (p q : ℕ) (h : J), p < a → q ≤ b → A (g p q h) = g (p + 1) q h
+def Pencils.Vertical.{u_1, u_2, u_3} : {K : Type u_1} →
+  {H : Type u_2} →
+    {J : Type u_3} →
+      [inst : Field K] →
+        [inst_1 : AddCommGroup H] → [inst_2 : Module K H] → ℕ → ℕ → Module.End K H → (ℕ → ℕ → J → H) → Prop :=
+fun {K} {H} {J} [Field K] [AddCommGroup H] [Module K H] a b B g =>
+  ∀ (p q : ℕ) (h : J), p ≤ a → q < b → B (g p q h) = g p (q + 1) h
+def Pencils.advance.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup H] →
+        [inst_2 : Module K H] → Module.End K H → Module.End K H → ℕ → ℕ → K → ℕ → Module.End K H :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] A B r s t j => B ^ j * (A ^ r + t • A ^ s)
+def Pencils.vanish.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup H] →
+        [inst_2 : Module K H] → Submodule K H → (ℕ → H →ₗ[K] K) → (ℕ → H →ₗ[K] K) → ℕ → Submodule K H :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] U F G m =>
+  { carrier := {x | x ∈ U ∧ ∀ i < m, (F i) x = 0 ∧ (G i) x = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def Pencils.first.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup H] → [inst_2 : Module K H] → Module.End K H → (H →ₗ[K] K) → ℕ → H →ₗ[K] K :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] A F i => F ∘ₗ A ^ i
+def Pencils.second.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup H] →
+        [inst_2 : Module K H] → Module.End K H → Module.End K H → ℕ → ℕ → K → (H →ₗ[K] K) → ℕ → H →ₗ[K] K :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] A B r s t F j => F ∘ₗ Pencils.advance A B r s t (j + 1)
+def Pencils.residual.{u_1, u_2} : {K : Type u_1} →
+  {H : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup H] →
+        [inst_2 : Module K H] → Module.End K H → (H →ₗ[K] K) → (H →ₗ[K] K) → ℕ → Submodule K H :=
+fun {K} {H} [Field K] [AddCommGroup H] [Module K H] A F G a =>
+  Pencils.vanish ⊤ (Pencils.first A F) (Pencils.first A G) (a - 1)
+Pencils.common_coordinate.{u_1, u_2} {K : Type u_1} {H : Type u_2} [Field K] [AddCommGroup H] [Module K H]
+  {W : Submodule K H} {x y : H} (hx : x ∉ W) (hy : y ∉ W) : ∃ F, W ≤ F.ker ∧ F x ≠ 0 ∧ F y ≠ 0
+'Pencils.common_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.double_coordinate.{u_1, u_2} {K : Type u_1} {H : Type u_2} [Field K] [AddCommGroup H] [Module K H]
+  {W : Submodule K H} {x y u v : H} (hx : x ∉ W) (hy : y ∉ W ⊔ K ∙ x) (hu : u ∉ W) (hv : v ∉ W ⊔ K ∙ u) :
+  ∃ F G, W ≤ F.ker ∧ W ≤ G.ker ∧ Pencils.minor F G x y ≠ 0 ∧ Pencils.minor F G u v ≠ 0
+'Pencils.double_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.project_lists.{u_1, u_2} {K : Type u_1} {H : Type u_2} [Field K] [AddCommGroup H] [Module K H]
+  [FiniteDimensional K H] {S T : Set H} {W : Submodule K H}
+  (hS : Module.finrank K ↥W + 2 ≤ Module.finrank K ↥(W ⊔ Submodule.span K S))
+  (hT : Module.finrank K ↥W + 2 ≤ Module.finrank K ↥(W ⊔ Submodule.span K T)) :
+  ∃ F G,
+    W ≤ F.ker ∧ W ≤ G.ker ∧ (∃ x ∈ S, ∃ y ∈ S, Pencils.minor F G x y ≠ 0) ∧ ∃ u ∈ T, ∃ v ∈ T, Pencils.minor F G u v ≠ 0
+'Pencils.project_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.border_coordinates.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] {a b : ℕ} {g : ℕ → ℕ → J → H} [FiniteDimensional K H]
+  (hx : Module.finrank K ↥(Pencils.rect K g a b) + 2 ≤ Module.finrank K ↥(Pencils.rect K g (a + 1) b))
+  (hy : Module.finrank K ↥(Pencils.rect K g a b) + 2 ≤ Module.finrank K ↥(Pencils.rect K g a (b + 1))) :
+  ∃ F G,
+    Pencils.rect K g a b ≤ F.ker ∧
+      Pencils.rect K g a b ≤ G.ker ∧
+        (∃ q r h k, q < b ∧ r < b ∧ Pencils.minor F G (g a q h) (g a r k) ≠ 0) ∧
+          ∃ p s h k, p < a ∧ s < a ∧ Pencils.minor F G (g p b h) (g s b k) ≠ 0
+'Pencils.border_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.middle.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H] [Module K H]
+  {a : ℕ} {F G : H →ₗ[K] K} {y : ℕ → J → H} (hn : ¬Pencils.Good a F G y) (r s : ℕ) (hr : r + 2 ≤ a) (hs : s + 2 ≤ a)
+  (h k : J) : Pencils.minor F G (y r h) (y (s + 1) k) = Pencils.minor F G (y (r + 1) k) (y s h)
+'Pencils.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.all_zero.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H] [Module K H]
+  {a : ℕ} {F G : H →ₗ[K] K} {y : ℕ → J → H} (ha : 2 ≤ a) (hn : ¬Pencils.Good a F G y) (p q : ℕ) (hpq : p ≤ q)
+  (hq : q < a) (h k : J) : Pencils.minor F G (y p h) (y q k) = 0
+'Pencils.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.two_monomials.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] {a : ℕ} {F G : H →ₗ[K] K} {y : ℕ → J → H} (ha : 2 ≤ a) {p q : ℕ} (hp : p < a) (hq : q < a) {h k : J}
+  (hd : Pencils.minor F G (y p h) (y q k) ≠ 0) : Pencils.Good a F G y
+'Pencils.two_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.advance_apply.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] {a b : ℕ} {g : ℕ → ℕ → J → H} {A B : Module.End K H} (ha : Pencils.Horizontal a b A g)
+  (hb : Pencils.Vertical a b B g) {p q r s j : ℕ} (hr : p + r ≤ a) (hs : p + s ≤ a) (hq : q + j ≤ b) (t : K) (h : J) :
+  (Pencils.advance A B r s t j) (g p q h) = Pencils.picked (fun p => g p (q + j)) r s t p h
+'Pencils.advance_apply' depends on axioms: [propext, Quot.sound]
+Pencils.advance_mem.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H] [Module K H]
+  {a b : ℕ} {g : ℕ → ℕ → J → H} {A B : Module.End K H} (ha : Pencils.Horizontal a b A g) (hb : Pencils.Vertical a b B g)
+  {p q r s j : ℕ} (hr : p + r < a) (hs : p + s < a) (hq : q + j < b) (t : K) (h : J) :
+  (Pencils.advance A B r s t j) (g p q h) ∈ Pencils.rect K g a b
+'Pencils.advance_mem' depends on axioms: [propext, Quot.sound]
+Pencils.lose_two.{u_1, u_2} {K : Type u_1} {H : Type u_2} [Field K] [AddCommGroup H] [Module K H] {U : Submodule K H}
+  [FiniteDimensional K H] {f g : H →ₗ[K] K} {x y : H} (hx : x ∈ U) (hy : y ∈ U) (h : Pencils.minor f g x y ≠ 0) :
+  Module.finrank K ↥(U ⊓ f.ker ⊓ g.ker) + 2 ≤ Module.finrank K ↥U
+'Pencils.lose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.triangular.{u_1, u_2} {K : Type u_1} {H : Type u_2} [Field K] [AddCommGroup H] [Module K H] {U : Submodule K H}
+  {F G : ℕ → H →ₗ[K] K} {m : ℕ} [FiniteDimensional K H]
+  (h : ∀ i < m, ∃ x ∈ Pencils.vanish U F G i, ∃ y ∈ Pencils.vanish U F G i, Pencils.minor (F i) (G i) x y ≠ 0) :
+  Module.finrank K ↥(Pencils.vanish U F G m) + 2 * m ≤ Module.finrank K ↥U
+'Pencils.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.lower_first.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H] [Module K H]
+  {a b : ℕ} {g : ℕ → ℕ → J → H} {A : Module.End K H} {F G : H →ₗ[K] K} (hA : Pencils.Horizontal a b A g)
+  (hF : Pencils.rect K g a b ≤ F.ker) (hG : Pencils.rect K g a b ≤ G.ker) {p q m : ℕ} (hp : p + m ≤ a) (hq : q < b)
+  (h : J) : g p q h ∈ Pencils.vanish ⊤ (Pencils.first A F) (Pencils.first A G) m
+'Pencils.lower_first' depends on axioms: [propext, Quot.sound]
+Pencils.first_bound.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H] [Module K H]
+  {a b : ℕ} {g : ℕ → ℕ → J → H} {A : Module.End K H} {F G : H →ₗ[K] K} [FiniteDimensional K H]
+  (hA : Pencils.Horizontal a b A g) (hF : Pencils.rect K g a b ≤ F.ker) (hG : Pencils.rect K g a b ≤ G.ker) {q u : ℕ}
+  (hq : q < b) (hu : u < b) {h k : J} (hd : Pencils.minor F G (g a q h) (g a u k) ≠ 0) :
+  Module.finrank K ↥(Pencils.residual A F G a) + 2 * (a - 1) ≤ Module.finrank K H
+'Pencils.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.lower_second.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] {a b : ℕ} {g : ℕ → ℕ → J → H} {A B : Module.End K H} {F G : H →ₗ[K] K} {r s : ℕ} {t : K}
+  (hA : Pencils.Horizontal a b A g) (hB : Pencils.Vertical a b B g) (hF : Pencils.rect K g a b ≤ F.ker)
+  (hG : Pencils.rect K g a b ≤ G.ker) (hr : r + 2 ≤ a) (hs : s + 2 ≤ a) {p q m : ℕ} (hp : p ≤ 1) (hq : q + m < b)
+  (h : J) :
+  g p q h ∈ Pencils.vanish (Pencils.residual A F G a) (Pencils.second A B r s t F) (Pencils.second A B r s t G) m
+'Pencils.lower_second' depends on axioms: [propext, Quot.sound]
+Pencils.second_bound.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] {a b : ℕ} {g : ℕ → ℕ → J → H} {A B : Module.End K H} {F G : H →ₗ[K] K} [FiniteDimensional K H]
+  (hA : Pencils.Horizontal a b A g) (hB : Pencils.Vertical a b B g) (hF : Pencils.rect K g a b ≤ F.ker)
+  (hG : Pencils.rect K g a b ≤ G.ker) (hd : Pencils.Good a F G fun p => g p b) :
+  2 * b ≤ Module.finrank K ↥(Pencils.residual A F G a)
+'Pencils.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.field_rank_bound.{u_1, u_2, u_3} {K : Type u_1} {H : Type u_2} {J : Type u_3} [Field K] [AddCommGroup H]
+  [Module K H] [FiniteDimensional K H] {a b : ℕ} (ha : 2 ≤ a) (A B : Module.End K H) (g : ℕ → ℕ → J → H)
+  (hA : Pencils.Horizontal a b A g) (hB : Pencils.Vertical a b B g)
+  (hx : Module.finrank K ↥(Pencils.rect K g a b) + 2 ≤ Module.finrank K ↥(Pencils.rect K g (a + 1) b))
+  (hy : Module.finrank K ↥(Pencils.rect K g a b) + 2 ≤ Module.finrank K ↥(Pencils.rect K g a (b + 1))) :
+  2 * (a + b) - 2 ≤ Module.finrank K H
+'Pencils.field_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.rank_bound.{u_2, u_3} {H : Type u_2} {J : Type u_3} [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
+  {a b : ℕ} (ha : 2 ≤ a) (A B : Module.End ℝ H) (g : ℕ → ℕ → J → H)
+  (hA : ∀ (p q : ℕ) (h : J), p < a → q ≤ b → A (g p q h) = g (p + 1) q h)
+  (hB : ∀ (p q : ℕ) (h : J), p ≤ a → q < b → B (g p q h) = g p (q + 1) h)
+  (hx : Module.finrank ℝ ↥(Pencils.box g a b) + 2 ≤ Module.finrank ℝ ↥(Pencils.box g (a + 1) b))
+  (hy : Module.finrank ℝ ↥(Pencils.box g a b) + 2 ≤ Module.finrank ℝ ↥(Pencils.box g a (b + 1))) :
+  2 * (a + b) - 2 ≤ Module.finrank ℝ H
+'Pencils.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.two_shift_bound.{u_4, u_5} (H : Type u_4) (J : Type u_5) [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H] :
+  Pencils.TwoShiftBound H J
+'Pencils.two_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Pencils.inc : {ι : Type} → [DecidableEq ι] → ι → (ι → ℕ) → ι → ℕ :=
+fun {ι} [DecidableEq ι] i x => Function.update x i (x i + 1)
+def Pencils.Short : {ι : Type} → (ι → ℕ) → ι → (ι → ℕ) → Prop :=
+fun {ι} m i x => x ≤ m ∧ x i < m i
+def Pencils.Along : {ι H : Type} →
+  [DecidableEq ι] →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → Module.End ℝ H → ι → Prop :=
+fun {ι H} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g T i =>
+  ∀ (x y : ι → ℕ),
+    Pencils.Short m i x →
+      Pencils.Short m i y → inner ℝ (T (g (Pencils.inc i x))) (g y) = inner ℝ (T (g x)) (g (Pencils.inc i y))
+def Pencils.Full : {ι H : Type} →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → Prop :=
+fun {ι H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g => Submodule.span ℝ (g '' Set.Iic m) = ⊤
+def Pencils.Hankel : {ι H : Type} →
+  [DecidableEq ι] →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → Module.End ℝ H → Prop :=
+fun {ι H} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g T => ∀ (i : ι), Pencils.Along m g T i
+def Pencils.Shifts : {ι H : Type} →
+  [DecidableEq ι] →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → (ι → Module.End ℝ H) → Prop :=
+fun {ι H} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g A =>
+  ∀ (i : ι), LinearMap.IsSymmetric (A i) ∧ ∀ (x : ι → ℕ), Pencils.Short m i x → (A i) (g x) = g (Pencils.inc i x)
+def Pencils.Below : {ι : Type} → (ι → ℕ) → ℕ → Prop :=
+fun {ι} m r =>
+  (∀ (i j : ι), i ≠ j → 2 ≤ m i → 2 ≤ m j → r + 2 < 2 * (m i + m j)) ∧
+    ∀ (i j k : ι), i ≠ j → j ≠ k → i ≠ k → r + 2 < 2 * (m i + m j + m k)
+def Pencils.Charts : (ι H : Type) →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → [FiniteDimensional ℝ H] → Prop :=
+fun ι H [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] =>
+  ∀ (m : ι → ℕ) (g : (ι → ℕ) → H),
+    (∀ (i : ι), 1 ≤ m i) →
+      Pencils.Full m g →
+        Pencils.Hankel m g 1 →
+          ∃ f A,
+            Pencils.Full m f ∧
+              Pencils.Shifts m f A ∧
+                ∀ (T : Module.End ℝ H), LinearMap.IsSymmetric T → Pencils.Hankel m f T → Pencils.Hankel m g T
+def Pencils.domain : {ι H : Type} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → ι → Submodule ℝ H :=
+fun {ι H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g i => Submodule.span ℝ (g '' {x | Pencils.Short m i x})
+def Pencils.corner : {ι H : Type} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → ι → ι → Submodule ℝ H :=
+fun {ι H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g i j =>
+  Submodule.span ℝ (g '' {x | Pencils.Short m i x ∧ Pencils.Short m j x})
+def Pencils.Narrow : {ι H : Type} →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → ι → ι → Prop :=
+fun {ι H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g i j =>
+  Module.finrank ℝ ↥(Pencils.domain m g j) ≤ Module.finrank ℝ ↥(Pencils.corner m g i j) + 1
+inductive Pencils.FilterOf : {H : Type} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → Module.End ℝ H → Module.End ℝ H → Prop
+number of parameters: 4
+constructors:
+Pencils.FilterOf.one : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {A : Module.End ℝ H},
+  Pencils.FilterOf A 1
+Pencils.FilterOf.suc : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {A T : Module.End ℝ H}, Pencils.FilterOf A T → Pencils.FilterOf A (T * A)
+Pencils.FilterOf.sub : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {A S T : Module.End ℝ H}, Pencils.FilterOf A S → Pencils.FilterOf A T → Pencils.FilterOf A (S - T)
+Pencils.FilterOf.scale : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {A : Module.End ℝ H} (c : ℝ) {T : Module.End ℝ H}, Pencils.FilterOf A T → Pencils.FilterOf A (c • T)
+def Pencils.Moving : {H : Type} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → Module.End ℝ H → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] A => ¬∃ c, A = c • 1
+def Pencils.Cuts : {ι H : Type} →
+  [DecidableEq ι] →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → Module.End ℝ H → Prop :=
+fun {ι H} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g T =>
+  LinearMap.IsSymmetric T ∧ T * T = T ∧ Pencils.Hankel m g T
+def Pencils.OneRow : {ι : Type} → [DecidableEq ι] → (ι → ℕ) → ((ι → ℕ) → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] m w =>
+  ∀ (i : ι) (x y : ι → ℕ),
+    Pencils.Short m i x → Pencils.Short m i y → w (Pencils.inc i x) * w y = w x * w (Pencils.inc i y)
+def Pencils.Factors : {ι H : Type} →
+  [DecidableEq ι] → [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → (ι → ℕ) → ((ι → ℕ) → H) → Prop :=
+fun {ι H} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] m g =>
+  ∃ w,
+    (∀ (t : Fin (Module.finrank ℝ H)), Pencils.OneRow m (w t)) ∧
+      ∀ (x y : ι → ℕ), x ≤ m → y ≤ m → inner ℝ (g x) (g y) = ∑ t, w t x * w t y
+def Pencils.GramThreshold : (ι : Type) → [Fintype ι] → [DecidableEq ι] → Prop :=
+fun ι [Fintype ι] [DecidableEq ι] =>
+  ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [FiniteDimensional ℝ H] (m : ι → ℕ)
+    (g : (ι → ℕ) → H),
+    (∀ (i : ι), 1 ≤ m i) →
+      Pencils.Full m g → Pencils.Hankel m g 1 → Pencils.Below m (Module.finrank ℝ H) → Pencils.Factors m g
+@[reducible] def Pencils.Grid : {ι : Type} → (ι → ℕ) → Type :=
+fun {ι} m => (i : ι) → Fin (m i + 1)
+def Pencils.evalReal : {ι : Type} → [Fintype ι] → (m : ι → ℕ) → (ι → ℝ) → (ι → ℝ) → Pencils.Grid m → ℝ :=
+fun {ι} [Fintype ι] m u v x => ∏ i, u i ^ (m i - ↑(x i)) * v i ^ ↑(x i)
+def Pencils.MatrixHankel : {ι : Type} → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → Prop :=
+fun {ι} m M => ∀ (x y z w : Pencils.Grid m), (∀ (i : ι), ↑(x i) + ↑(y i) = ↑(z i) + ↑(w i)) → M x y = M z w
+def Pencils.RealAtoms : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m M =>
+  ∃ a u v,
+    (∀ (t : Fin M.rank), 0 < a t) ∧
+      (∀ (t : Fin M.rank) (i : ι), u t i ≠ 0 ∨ v t i ≠ 0) ∧
+        ∀ (x y : Pencils.Grid m), M x y = ∑ t, a t * Pencils.evalReal m (u t) (v t) x * Pencils.evalReal m (u t) (v t) y
+Pencils.charts (ι H : Type) [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] : Pencils.Charts ι H
+'Pencils.charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.narrow_pair {ι H : Type} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] {m : ι → ℕ} {g : (ι → ℕ) → H} {A : ι → Module.End ℝ H} {i j : ι} (h : Pencils.Shifts m g A)
+  (hne : i ≠ j) (ha : 2 ≤ m i) (hb : 2 ≤ m j) (hr : Module.finrank ℝ H + 2 < 2 * (m i + m j))
+  (hd : Module.finrank ℝ ↥(Pencils.domain m g j) ≤ Module.finrank ℝ ↥(Pencils.domain m g i)) : Pencils.Narrow m g i j
+'Pencils.narrow_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.narrow_single {ι H : Type} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] {m : ι → ℕ} {g : (ι → ℕ) → H} {A : ι → Module.End ℝ H} {i j : ι} (h : Pencils.Shifts m g A)
+  (hne : i ≠ j) (ha : 1 ≤ m i) (hb : 1 ≤ m j) (hr : Module.finrank ℝ H < 2 * (m i + 1)) : Pencils.Narrow m g i j
+'Pencils.narrow_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.one_more {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {W D : Submodule ℝ H}
+  (hw : W ≤ D) (hr : Module.finrank ℝ ↥D ≤ Module.finrank ℝ ↥W + 1) (T B : Module.End ℝ H)
+  (hs : LinearMap.IsSymmetric T) (h0 : ∀ x ∈ W, ∀ y ∈ D, inner ℝ (T (B x)) y = inner ℝ (T x) (B y)) (x : H) :
+  x ∈ D → ∀ y ∈ D, inner ℝ (T (B x)) y = inner ℝ (T x) (B y)
+'Pencils.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.FilterOf.preserve {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  {A T : Module.End ℝ H} (h : Pencils.FilterOf A T) {W D : Submodule ℝ H} (B : Module.End ℝ H)
+  (ha : LinearMap.IsSymmetric A) (hb : LinearMap.IsSymmetric B) (hw : W ≤ D)
+  (hr : Module.finrank ℝ ↥D ≤ Module.finrank ℝ ↥W + 1) (hi : ∀ x ∈ W, A x ∈ D) (hc : ∀ x ∈ W, A (B x) = B (A x))
+  (x : H) : x ∈ D → ∀ y ∈ D, inner ℝ (T (B x)) y = inner ℝ (T x) (B y)
+'Pencils.FilterOf.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.FilterOf.transfer {ι H : Type} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] {m : ι → ℕ} {g : (ι → ℕ) → H} {A : ι → Module.End ℝ H} {i j : ι} {T : Module.End ℝ H}
+  (ht : Pencils.FilterOf (A i) T) (h : Pencils.Shifts m g A) (hne : i ≠ j) (hd : Pencils.Narrow m g i j) :
+  Pencils.Along m g T j
+'Pencils.FilterOf.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.last_along {ι H : Type} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] {m : ι → ℕ}
+  {g : (ι → ℕ) → H} {i : ι} {T : Module.End ℝ H} (ht : LinearMap.IsSymmetric T) (hi : m i = 1)
+  (hs : ∀ (j : ι), j ≠ i → Pencils.Along m g T j) : Pencils.Along m g T i
+'Pencils.last_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.choose_filter {ι H : Type} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] {m : ι → ℕ} {g : (ι → ℕ) → H} {A : ι → Module.End ℝ H} (h : Pencils.Shifts m g A)
+  (hf : Pencils.Full m g) (hm : ∀ (i : ι), 1 ≤ m i) (hb : Pencils.Below m (Module.finrank ℝ H))
+  (hr : 2 ≤ Module.finrank ℝ H) :
+  ∃ i, Pencils.Moving (A i) ∧ ∀ (T : Module.End ℝ H), Pencils.FilterOf (A i) T → Pencils.Hankel m g T
+'Pencils.choose_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.proper_projection {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  {A : Module.End ℝ H} (ha : LinearMap.IsSymmetric A) (hm : Pencils.Moving A) (hr : 2 ≤ Module.finrank ℝ H) :
+  ∃ T, Pencils.FilterOf A T ∧ T * T = T ∧ T ≠ 0 ∧ T ≠ 1
+'Pencils.proper_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.split_off {ι H : Type} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [FiniteDimensional ℝ H] (hc : Pencils.Charts ι H) {m : ι → ℕ} {g : (ι → ℕ) → H} (hm : ∀ (i : ι), 1 ≤ m i)
+  (hf : Pencils.Full m g) (hg : Pencils.Hankel m g 1) (hb : Pencils.Below m (Module.finrank ℝ H))
+  (hr : 2 ≤ Module.finrank ℝ H) : ∃ T, Pencils.Cuts m g T ∧ T ≠ 0 ∧ T ≠ 1
+'Pencils.split_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cuts.join {ι H : Type} [DecidableEq ι] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+  {m : ι → ℕ} {g : (ι → ℕ) → H} {T : Module.End ℝ H} (ht : Pencils.Cuts m g T) (hu : Pencils.Cuts m g (1 - T))
+  (f : Pencils.Factors m (⇑(LinearMap.rangeRestrict T) ∘ g))
+  (k : Pencils.Factors m (⇑(LinearMap.rangeRestrict (1 - T)) ∘ g)) : Pencils.Factors m g
+'Pencils.Cuts.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.gram_threshold (ι : Type) [Fintype ι] [DecidableEq ι] : Pencils.GramThreshold ι
+'Pencils.gram_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_atoms {ι : Type} [Fintype ι] [DecidableEq ι] (h : Pencils.GramThreshold ι) (m : ι → ℕ)
+  (M : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ) (hm : ∀ (i : ι), 1 ≤ m i) (hpsd : M.PosSemidef)
+  (hh : Pencils.MatrixHankel m M) (hb : Pencils.Below m M.rank) : Pencils.RealAtoms m M
+'Pencils.real_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ)
+  (M : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ) (hm : ∀ (i : ι), 1 ≤ m i) (hpsd : M.PosSemidef)
+  (hh : Pencils.MatrixHankel m M) (hb : Pencils.Below m M.rank) : Pencils.RealAtoms m M
+'Pencils.real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Pencils.evalPhase : {ι : Type} → [Fintype ι] → (m : ι → ℕ) → (ι → ℂ) → Pencils.Grid m → ℂ :=
+fun {ι} [Fintype ι] m ζ x => ∏ i, ζ i ^ ↑(x i)
+def Pencils.MatrixToeplitz : {ι : Type} → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → Prop :=
+fun {ι} m M => ∀ (x y z w : Pencils.Grid m), (∀ (i : ι), ↑(x i) + ↑(w i) = ↑(z i) + ↑(y i)) → M x y = M z w
+def Pencils.CircleAtoms : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m M =>
+  ∃ a ζ,
+    (∀ (t : Fin M.rank), 0 < a t) ∧
+      (∀ (t : Fin M.rank) (i : ι), ‖ζ t i‖ = 1) ∧
+        ∀ (x y : Pencils.Grid m),
+          M x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)
+Pencils.Cayley.pullback {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {T : Pencils.Cayley.Mat m}
+  (ht : Pencils.MatrixToeplitz m T) (hp : Matrix.PosSemidef T) :
+  ∃ R,
+    R.PosSemidef ∧
+      Pencils.MatrixHankel m R ∧
+        R.rank = Matrix.rank T ∧ (Pencils.Cayley.push (Pencils.Cayley.change m)) (Pencils.Cayley.extend R) = T
+'Pencils.Cayley.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.transfer_atoms {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {T : Pencils.Cayley.Mat m}
+  (he : (Pencils.Cayley.push (Pencils.Cayley.change m)) (Pencils.Cayley.extend R) = T) (hr : R.rank = Matrix.rank T)
+  (h : Pencils.RealAtoms m R) : Pencils.CircleAtoms m T
+'Pencils.Cayley.transfer_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.toeplitz_of_real {ι : Type} [Fintype ι] [DecidableEq ι]
+  (hreal :
+    ∀ (m : ι → ℕ) (M : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      (∀ (i : ι), 1 ≤ m i) → M.PosSemidef → Pencils.MatrixHankel m M → Pencils.Below m M.rank → Pencils.RealAtoms m M)
+  (m : ι → ℕ) (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ) (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m T.rank) : Pencils.CircleAtoms m T
+'Pencils.toeplitz_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.toeplitz_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ)
+  (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ) (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m T.rank) : Pencils.CircleAtoms m T
+'Pencils.toeplitz_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.minimum_length {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {T : Pencils.Cayley.Mat m} {N : ℕ}
+  {a : Fin N → ℝ} {ζ : Fin N → ι → ℂ}
+  (h :
+    ∀ (x y : Pencils.Grid m),
+      T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)) :
+  Matrix.rank T ≤ N
+'Pencils.minimum_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.phase_independent {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {T : Pencils.Cayley.Mat m}
+  {a : Fin (Matrix.rank T) → ℝ} {ζ : Fin (Matrix.rank T) → ι → ℂ}
+  (h :
+    ∀ (x y : Pencils.Grid m),
+      T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)) :
+  LinearIndependent ℂ fun t => Pencils.evalPhase m (ζ t)
+'Pencils.phase_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.CircleAtoms.distinct {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {T : Pencils.Cayley.Mat m}
+  (h : Pencils.CircleAtoms m T) :
+  ∃ a ζ,
+    (∀ (t : Fin (Matrix.rank T)), 0 < a t) ∧
+      (∀ (t : Fin (Matrix.rank T)) (i : ι), ‖ζ t i‖ = 1) ∧
+        Function.Injective ζ ∧
+          (LinearIndependent ℂ fun t => Pencils.evalPhase m (ζ t)) ∧
+            ∀ (x y : Pencils.Grid m),
+              T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)
+'Pencils.CircleAtoms.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.vandermonde_below_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ)
+  (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ) (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m T.rank) :
+  ∃ a ζ,
+    (∀ (t : Fin T.rank), 0 < a t) ∧
+      (∀ (t : Fin T.rank) (i : ι), ‖ζ t i‖ = 1) ∧
+        Function.Injective ζ ∧
+          (LinearIndependent ℂ fun t => Pencils.evalPhase m (ζ t)) ∧
+            ∀ (x y : Pencils.Grid m),
+              T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)
+'Pencils.vandermonde_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Pencils.RealTerms : {ι : Type} →
+  [Fintype ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → ℕ → Prop :=
+fun {ι} [Fintype ι] m M n =>
+  ∃ a u v,
+    (∀ (t : Fin n), 0 < a t) ∧
+      (∀ (t : Fin n) (i : ι), u t i ≠ 0 ∨ v t i ≠ 0) ∧
+        ∀ (x y : Pencils.Grid m), M x y = ∑ t, a t * Pencils.evalReal m (u t) (v t) x * Pencils.evalReal m (u t) (v t) y
+def Pencils.RealSum : {ι : Type} → [Fintype ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → Prop :=
+fun {ι} [Fintype ι] m M => ∃ n, Pencils.RealTerms m M n
+def Pencils.CircleTerms : {ι : Type} →
+  [Fintype ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → ℕ → Prop :=
+fun {ι} [Fintype ι] m T n =>
+  ∃ a ζ,
+    (∀ (t : Fin n), 0 < a t) ∧
+      (∀ (t : Fin n) (i : ι), ‖ζ t i‖ = 1) ∧
+        ∀ (x y : Pencils.Grid m),
+          T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * (starRingEnd ℂ) (Pencils.evalPhase m (ζ t) y)
+def Pencils.CircleSum : {ι : Type} → [Fintype ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → Prop :=
+fun {ι} [Fintype ι] m T => ∃ n, Pencils.CircleTerms m T n
+def Pencils.Cayley.equivalence : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      (m : ι → ℕ) →
+        { R // R.PosSemidef ∧ Pencils.MatrixHankel m R } ≃ { T // T.PosSemidef ∧ Pencils.MatrixToeplitz m T } :=
+fun {ι} [Fintype ι] [DecidableEq ι] m => Equiv.ofBijective (fun R => ⟨Pencils.Cayley.forward ↑R, ⋯⟩) ⋯
+def Pencils.Sharp.AtRank : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → ℕ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m r =>
+  ∃ M, M.PosSemidef ∧ Pencils.MatrixHankel m M ∧ M.rank = r ∧ ¬Pencils.RealSum m M
+Pencils.Cayley.forward_rank {ι : Type} [Fintype ι] {m : ι → ℕ} [DecidableEq ι]
+  (R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ) : (Pencils.Cayley.forward R).rank = R.rank
+'Pencils.Cayley.forward_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_pos_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} : (Pencils.Cayley.forward R).PosSemidef ↔ R.PosSemidef
+'Pencils.Cayley.forward_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_toeplitz_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} :
+  Pencils.MatrixToeplitz m (Pencils.Cayley.forward R) ↔ Pencils.MatrixHankel m R
+'Pencils.Cayley.forward_toeplitz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_terms_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {n : ℕ} :
+  Pencils.CircleTerms m (Pencils.Cayley.forward R) n ↔ Pencils.RealTerms m R n
+'Pencils.Cayley.forward_terms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_sum_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} :
+  Pencils.CircleSum m (Pencils.Cayley.forward R) ↔ Pencils.RealSum m R
+'Pencils.Cayley.forward_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_atoms_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} :
+  Pencils.CircleAtoms m (Pencils.Cayley.forward R) ↔ Pencils.RealAtoms m R
+'Pencils.Cayley.forward_atoms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.toeplitz_sharp {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hp : R.PosSemidef) (hh : Pencils.MatrixHankel m R)
+  (hn : ¬Pencils.RealSum m R) :
+  ∃ T, T.PosSemidef ∧ Pencils.MatrixToeplitz m T ∧ T.rank = R.rank ∧ ¬Pencils.CircleSum m T
+'Pencils.toeplitz_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.toeplitz_at_rank {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {r : ℕ}
+  (h : ∃ R, R.PosSemidef ∧ Pencils.MatrixHankel m R ∧ R.rank = r ∧ ¬Pencils.RealSum m R) :
+  ∃ T, T.PosSemidef ∧ Pencils.MatrixToeplitz m T ∧ T.rank = r ∧ ¬Pencils.CircleSum m T
+'Pencils.toeplitz_at_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Sharp.pair_grid (a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) : Pencils.Sharp.AtRank ![a, b] (2 * (a + b) - 2)
+'Pencils.Sharp.pair_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Sharp.triple_grid (a : ℕ) (ha : 1 ≤ a) : Pencils.Sharp.AtRank ![a, 1, 1] (2 * a + 2)
+'Pencils.Sharp.triple_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Sharp.lift_rank {κ ι : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (m : ι → ℕ) (e : κ ↪ ι)
+  {r : ℕ} (h : Pencils.Sharp.AtRank (m ∘ ⇑e) r) : Pencils.Sharp.AtRank m r
+'Pencils.Sharp.lift_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Sharp.pair_at {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (i j : ι) (hij : i ≠ j) (hi : 2 ≤ m i)
+  (hj : 2 ≤ m j) : Pencils.Sharp.AtRank m (2 * (m i + m j) - 2)
+'Pencils.Sharp.pair_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Sharp.triple_at {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (i j k : ι) (hij : i ≠ j) (hjk : j ≠ k)
+  (hik : i ≠ k) (hi : 1 ≤ m i) (hj : m j = 1) (hk : m k = 1) : Pencils.Sharp.AtRank m (2 * m i + 2)
+'Pencils.Sharp.triple_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.obstruction_in_box {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {r : ℕ} (hm : ∀ (i : ι), 1 ≤ m i)
+  (hp : ∀ (i j : ι), i ≠ j → 2 ≤ m i → 2 ≤ m j → Pencils.Sharp.AtRank m (2 * (m i + m j) - 2))
+  (ht : ∀ (i j k : ι), i ≠ j → j ≠ k → i ≠ k → 1 ≤ m i → m j = 1 → m k = 1 → Pencils.Sharp.AtRank m (2 * m i + 2))
+  (h : ¬Pencils.Below m r) : ∃ s ≤ r, Pencils.Sharp.AtRank m s
+'Pencils.obstruction_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.obstruction_not_below {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {r : ℕ} (hm : ∀ (i : ι), 1 ≤ m i)
+  (hr : Pencils.Sharp.AtRank m r) : ¬Pencils.Below m r
+'Pencils.obstruction_not_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_failure_le {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {r : ℕ} (hm : ∀ (i : ι), 1 ≤ m i)
+  (hn : ¬Pencils.Below m r) : ∃ s ≤ r, Pencils.Sharp.AtRank m s
+'Pencils.real_failure_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_first_failure {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i)
+  (hn : ¬Pencils.Below m r) (small : ∀ s < r, Pencils.Below m s) : Pencils.Sharp.AtRank m r
+'Pencils.real_first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.first_failure {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i)
+  (hn : ¬Pencils.Below m r) (small : ∀ s < r, Pencils.Below m s) :
+  ∃ T, T.PosSemidef ∧ Pencils.MatrixToeplitz m T ∧ T.rank = r ∧ ¬Pencils.CircleSum m T
+'Pencils.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.exact_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ),
+      T.PosSemidef → Pencils.MatrixToeplitz m T → T.rank ≤ r → Pencils.CircleSum m T
+'Pencils.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.exact_real_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (M : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      M.PosSemidef → Pencils.MatrixHankel m M → M.rank ≤ r → Pencils.RealSum m M
+'Pencils.exact_real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Pencils.RealInRange : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m M =>
+  ∃ u v, (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) ∧ Pencils.evalReal m u v ∈ M.mulVecLin.range
+def Pencils.CircleInRange : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m M => ∃ ζ, (∀ (i : ι), ‖ζ i‖ = 1) ∧ Pencils.evalPhase m ζ ∈ M.mulVecLin.range
+def Pencils.Extreme.DecompositionRay : {K J : Type} → [RCLike K] → (Matrix J J K → Prop) → Matrix J J K → Prop :=
+fun {K J} [RCLike K] S M =>
+  ∀ (P Q : Matrix J J K),
+    P.PosSemidef → Q.PosSemidef → S P → S Q → M = P + Q → ∃ c d, 0 ≤ c ∧ 0 ≤ d ∧ P = ↑c • M ∧ Q = ↑d • M
+Pencils.Reduction.subtract_rank {K J : Type} [RCLike K] [Fintype J] [DecidableEq J] {M : Matrix J J K}
+  (h : M.PosSemidef) {w : J → K} (hw : w ≠ 0) (hr : w ∈ M.mulVecLin.range) :
+  ∃ c,
+    0 < c ∧ (M - ↑c • Matrix.vecMulVec w (star w)).PosSemidef ∧ (M - ↑c • Matrix.vecMulVec w (star w)).rank + 1 = M.rank
+'Pencils.Reduction.subtract_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.CircleTerms.rank_le {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} {n : ℕ} (h : Pencils.CircleTerms m T n) : T.rank ≤ n
+'Pencils.CircleTerms.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealTerms.rank_le {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {n : ℕ} (h : Pencils.RealTerms m R n) : R.rank ≤ n
+'Pencils.RealTerms.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Cayley.forward_range_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} :
+  Pencils.CircleInRange m (Pencils.Cayley.forward R) ↔ Pencils.RealInRange m R
+'Pencils.Cayley.forward_range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.at_most_first {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) :
+  Pencils.CircleSum m T ↔ Pencils.CircleAtoms m T
+'Pencils.at_most_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_at_most_first {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : R.PosSemidef)
+  (hh : Pencils.MatrixHankel m R) (hr : Pencils.Below m (R.rank - 1)) : Pencils.RealSum m R ↔ Pencils.RealAtoms m R
+'Pencils.real_at_most_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.range_test {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ}
+  (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef) (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1))
+  (hne : T ≠ 0) : Pencils.CircleSum m T ↔ ∃ ζ, (∀ (i : ι), ‖ζ i‖ = 1) ∧ Pencils.evalPhase m ζ ∈ T.mulVecLin.range
+'Pencils.range_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_range_test {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : R.PosSemidef)
+  (hh : Pencils.MatrixHankel m R) (hr : Pencils.Below m (R.rank - 1)) (hne : R ≠ 0) :
+  Pencils.RealSum m R ↔ Pencils.RealInRange m R
+'Pencils.real_range_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.range_test_exact {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) (hne : T ≠ 0) :
+  Pencils.CircleInRange m T ↔
+    ∃ a ζ,
+      (∀ (t : Fin T.rank), 0 < a t) ∧
+        (∀ (t : Fin T.rank) (i : ι), ‖ζ t i‖ = 1) ∧
+          Function.Injective ζ ∧
+            (LinearIndependent ℂ fun t => Pencils.evalPhase m (ζ t)) ∧
+              ∀ (x y : Pencils.Grid m),
+                T x y = ∑ t, ↑(a t) * Pencils.evalPhase m (ζ t) x * star (Pencils.evalPhase m (ζ t) y)
+'Pencils.range_test_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Extreme.descent {K J : Type} [RCLike K] [Fintype J] [DecidableEq J] {M P : Matrix J J K} (hm : M.PosSemidef)
+  (hp : P.IsHermitian) (hr : P.mulVecLin.range ≤ M.mulVecLin.range) (hn : ¬∃ c, P = ↑c • M) :
+  ∃ t,
+    t ≠ 0 ∧
+      (M - ↑t • P).PosSemidef ∧
+        M - ↑t • P ≠ 0 ∧ (M - ↑t • P).rank < M.rank ∧ (M - ↑t • P).mulVecLin.range ≤ M.mulVecLin.range
+'Pencils.Extreme.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Extreme.positive_iff_hermitian {K J : Type} [RCLike K] [Fintype J] [DecidableEq J] {M : Matrix J J K}
+  {S : Matrix J J K → Prop} (hc : Pencils.Extreme.Closed S) (hm : M.PosSemidef) (hs : S M) :
+  Pencils.Extreme.PositiveRay S M ↔ Pencils.Extreme.HermitianRay S M
+'Pencils.Extreme.positive_iff_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.Extreme.positive_iff_decomposition {K J : Type} [RCLike K] [Fintype J] [DecidableEq J] {M : Matrix J J K}
+  {S : Matrix J J K → Prop} (hc : Pencils.Extreme.Closed S) (hm : M.PosSemidef) (hs : S M) :
+  Pencils.Extreme.PositiveRay S M ↔ Pencils.Extreme.DecompositionRay S M
+'Pencils.Extreme.positive_iff_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.supported_test {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) (hgt : 1 < T.rank) :
+  ¬Pencils.CircleSum m T ↔
+    ∀ (P : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ),
+      P.IsHermitian → Pencils.MatrixToeplitz m P → P.mulVecLin.range ≤ T.mulVecLin.range → ∃ c, P = ↑c • T
+'Pencils.supported_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_supported_test {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : R.PosSemidef)
+  (hh : Pencils.MatrixHankel m R) (hr : Pencils.Below m (R.rank - 1)) (hgt : 1 < R.rank) :
+  ¬Pencils.RealSum m R ↔
+    ∀ (P : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      P.IsHermitian → Pencils.MatrixHankel m P → P.mulVecLin.range ≤ R.mulVecLin.range → ∃ c, P = c • R
+'Pencils.real_supported_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.extreme_iff_failure {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) (hgt : 1 < T.rank) :
+  Pencils.Extreme.DecompositionRay (Pencils.MatrixToeplitz m) T ↔ ¬Pencils.CircleSum m T
+'Pencils.extreme_iff_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_extreme_iff_failure {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : R.PosSemidef)
+  (hh : Pencils.MatrixHankel m R) (hr : Pencils.Below m (R.rank - 1)) (hgt : 1 < R.rank) :
+  Pencils.Extreme.DecompositionRay (Pencils.MatrixHankel m) R ↔ ¬Pencils.RealSum m R
+'Pencils.real_extreme_iff_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.no_higher_extreme_iff {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ),
+      T.PosSemidef →
+        Pencils.MatrixToeplitz m T →
+          1 < T.rank → T.rank ≤ r → ¬Pencils.Extreme.DecompositionRay (Pencils.MatrixToeplitz m) T
+'Pencils.no_higher_extreme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.hankel_index {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      T.PosSemidef →
+        Pencils.MatrixHankel m T →
+          1 < T.rank → T.rank ≤ r → ¬Pencils.Extreme.DecompositionRay (Pencils.MatrixHankel m) T
+'Pencils.hankel_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Pencils.Exposure.Certificate {K J : Type} [RCLike K] [Fintype J] (S : Matrix J J K → Prop)
+  (M Q W : Matrix J J K) : Prop
+number of parameters: 8
+fields:
+  Pencils.Exposure.Certificate.gram : W = Q.conjTranspose * Q
+  Pencils.Exposure.Certificate.equal : W = Q
+  Pencils.Exposure.Certificate.hermitian : Q.conjTranspose = Q
+  Pencils.Exposure.Certificate.idempotent : Q * Q = Q
+  Pencils.Exposure.Certificate.kernel : Q.mulVecLin.ker = M.mulVecLin.range
+  Pencils.Exposure.Certificate.positive : W.PosSemidef
+  Pencils.Exposure.Certificate.rank : W.rank + M.rank = Fintype.card J
+  Pencils.Exposure.Certificate.annihilates : W * M = 0
+  Pencils.Exposure.Certificate.zero : (Pencils.Exposure.pairing W) M = 0
+  Pencils.Exposure.Certificate.nonnegative : ∀ (P : Matrix J J K), P.PosSemidef → 0 ≤ (Pencils.Exposure.pairing W) P
+  Pencils.Exposure.Certificate.support : ∀ (P : Matrix J J K),
+      P.PosSemidef → ((Pencils.Exposure.pairing W) P = 0 ↔ P.mulVecLin.range ≤ M.mulVecLin.range)
+  Pencils.Exposure.Certificate.ray : ∀ (P : Matrix J J K),
+      P.PosSemidef → S P → ((Pencils.Exposure.pairing W) P = 0 ↔ ∃ c, 0 ≤ c ∧ P = ↑c • M)
+constructor:
+  Pencils.Exposure.Certificate.mk {K J : Type} [RCLike K] [Fintype J] {S : Matrix J J K → Prop} {M Q W : Matrix J J K}
+    (gram : W = Q.conjTranspose * Q) (equal : W = Q) (hermitian : Q.conjTranspose = Q) (idempotent : Q * Q = Q)
+    (kernel : Q.mulVecLin.ker = M.mulVecLin.range) (positive : W.PosSemidef) (rank : W.rank + M.rank = Fintype.card J)
+    (annihilates : W * M = 0) (zero : (Pencils.Exposure.pairing W) M = 0)
+    (nonnegative : ∀ (P : Matrix J J K), P.PosSemidef → 0 ≤ (Pencils.Exposure.pairing W) P)
+    (support :
+      ∀ (P : Matrix J J K), P.PosSemidef → ((Pencils.Exposure.pairing W) P = 0 ↔ P.mulVecLin.range ≤ M.mulVecLin.range))
+    (ray : ∀ (P : Matrix J J K), P.PosSemidef → S P → ((Pencils.Exposure.pairing W) P = 0 ↔ ∃ c, 0 ≤ c ∧ P = ↑c • M)) :
+    Pencils.Exposure.Certificate S M Q W
+def Pencils.Exposure.pairing : {K J : Type} → [inst : RCLike K] → [Fintype J] → Matrix J J K → Matrix J J K →ₗ[ℝ] ℝ :=
+fun {K J} [RCLike K] [Fintype J] W => { toFun := fun P => RCLike.re (W * P).trace, map_add' := ⋯, map_smul' := ⋯ }
+def Pencils.Exposure.phaseSOS : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → (ι → ℂ) → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] m Q ζ => ∑ x, ‖∑ y, Q x y * ∏ i, ζ i ^ ↑(y i)‖ ^ 2
+structure Pencils.NonSOS.Certificate {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ)
+  (T Q : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ) (a : ℝ) : Prop
+number of parameters: 7
+fields:
+  Pencils.NonSOS.Certificate.hermitian : Q.conjTranspose = Q
+  Pencils.NonSOS.Certificate.idempotent : Q * Q = Q
+  Pencils.NonSOS.Certificate.annihilates : Q * T = 0
+  Pencils.NonSOS.Certificate.kernel : Q.mulVecLin.ker = T.mulVecLin.range
+  Pencils.NonSOS.Certificate.rank : Q.rank + T.rank = Fintype.card (Pencils.Grid m)
+  Pencils.NonSOS.Certificate.positive : 0 < a
+  Pencils.NonSOS.Certificate.margin : ∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → a ≤ Pencils.Exposure.phaseSOS m Q ζ - a
+  Pencils.NonSOS.Certificate.form : Pencils.PhaseGram m (fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a)
+      (Pencils.NonSOS.shifted Q a)
+  Pencils.NonSOS.Certificate.form_hermitian : (Pencils.NonSOS.shifted Q a).IsHermitian
+  Pencils.NonSOS.Certificate.separates : (Pencils.Exposure.pairing (Pencils.NonSOS.shifted Q a)) T < 0
+  Pencils.NonSOS.Certificate.no_gram : ¬Pencils.BoxGram m fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a
+  Pencils.NonSOS.Certificate.no_sos : ¬Pencils.BoxSOS m fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a
+constructor:
+  Pencils.NonSOS.Certificate.mk {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+    {T Q : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} {a : ℝ} (hermitian : Q.conjTranspose = Q)
+    (idempotent : Q * Q = Q) (annihilates : Q * T = 0) (kernel : Q.mulVecLin.ker = T.mulVecLin.range)
+    (rank : Q.rank + T.rank = Fintype.card (Pencils.Grid m)) (positive : 0 < a)
+    (margin : ∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → a ≤ Pencils.Exposure.phaseSOS m Q ζ - a)
+    (form : Pencils.PhaseGram m (fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a) (Pencils.NonSOS.shifted Q a))
+    (form_hermitian : (Pencils.NonSOS.shifted Q a).IsHermitian)
+    (separates : (Pencils.Exposure.pairing (Pencils.NonSOS.shifted Q a)) T < 0)
+    (no_gram : ¬Pencils.BoxGram m fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a)
+    (no_sos : ¬Pencils.BoxSOS m fun ζ => Pencils.Exposure.phaseSOS m Q ζ - a) : Pencils.NonSOS.Certificate m T Q a
+def Pencils.NonSOS.shifted : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {m : ι → ℕ} → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → ℝ → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ :=
+fun {ι} [Fintype ι] [DecidableEq ι] {m} Q a => Q.conjTranspose * Q - (a / ↑(Fintype.card (Pencils.Grid m))) • 1
+def Pencils.BoxGram : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → ((ι → ℂ) → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m f => ∃ H, H.PosSemidef ∧ Pencils.PhaseGram m f H
+def Pencils.BoxSOS : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → ((ι → ℂ) → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m f =>
+  ∃ n C, ∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → f ζ = ∑ t, ‖∑ y, C t y * ∏ i, ζ i ^ ↑(y i)‖ ^ 2
+def Pencils.PhaseGram : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → ((ι → ℂ) → ℝ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m f H =>
+  ∀ (ζ : ι → ℂ),
+    (∀ (i : ι), ‖ζ i‖ = 1) → f ζ = (Pencils.Exposure.pairing H) (Pencils.Cayley.outer (Pencils.evalPhase m ζ))
+Pencils.Exposure.Certificate.fixed_trace {K J : Type} [RCLike K] [Fintype J] {S : Matrix J J K → Prop}
+  {M Q W : Matrix J J K} (h : Pencils.Exposure.Certificate S M Q W) (hm : M.trace ≠ 0) {P : Matrix J J K}
+  (hp : P.PosSemidef) (hs : S P) (ht : P.trace = M.trace) : (Pencils.Exposure.pairing W) P = 0 ↔ P = M
+'Pencils.Exposure.Certificate.fixed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_exposed {ι : Type} [Fintype ι] [DecidableEq ι]
+  (hreal :
+    ∀ (m : ι → ℕ) (M : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      (∀ (i : ι), 1 ≤ m i) → M.PosSemidef → Pencils.MatrixHankel m M → Pencils.Below m M.rank → Pencils.RealAtoms m M)
+  {m : ι → ℕ} {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hp : R.PosSemidef) (hh : Pencils.MatrixHankel m R)
+  (hm : ∀ (i : ι), 1 ≤ m i) (hr : Pencils.Below m (R.rank - 1)) (hgt : 1 < R.rank) (hn : ¬Pencils.RealSum m R) :
+  ∃ Q W,
+    Pencils.Exposure.Certificate (Pencils.MatrixHankel m) R Q W ∧
+      (∀ (u v : ι → ℝ),
+          (Pencils.Exposure.pairing W) (Matrix.vecMulVec (Pencils.evalReal m u v) (Pencils.evalReal m u v)) =
+            Pencils.Exposure.realSOS m Q u v) ∧
+        ∀ (u v : ι → ℝ), (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → 0 < Pencils.Exposure.realSOS m Q u v
+'Pencils.real_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.first_exposed {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) (hgt : 1 < T.rank)
+  (hn : ¬Pencils.CircleSum m T) :
+  ∃ Q W,
+    Pencils.Exposure.Certificate (Pencils.MatrixToeplitz m) T Q W ∧
+      (∀ (ζ : ι → ℂ),
+          (Pencils.Exposure.pairing W) (Pencils.Cayley.outer (Pencils.evalPhase m ζ)) =
+            Pencils.Exposure.phaseSOS m Q ζ) ∧
+        ∃ δ, 0 < δ ∧ ∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → δ ≤ Pencils.Exposure.phaseSOS m Q ζ
+'Pencils.first_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.NonSOS.gram_iff_sos {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {f : (ι → ℂ) → ℝ} :
+  Pencils.BoxGram m f ↔ Pencils.BoxSOS m f
+'Pencils.NonSOS.gram_iff_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.NonSOS.obstruction {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ} {f : (ι → ℂ) → ℝ}
+  {T W : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hp : T.PosSemidef) (ht : Pencils.MatrixToeplitz m T)
+  (hw : W.IsHermitian) (he : Pencils.PhaseGram m f W) (hn : (Pencils.Exposure.pairing W) T < 0) :
+  ¬Pencils.BoxGram m f ∧ ¬Pencils.BoxSOS m f
+'Pencils.NonSOS.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.NonSOS.of_range {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hp : T.PosSemidef) (ht : Pencils.MatrixToeplitz m T) (hne : T ≠ 0)
+  (hn : ¬Pencils.CircleInRange m T) : ∃ Q a, Pencils.NonSOS.Certificate m T Q a
+'Pencils.NonSOS.of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.NonSOS.Certificate.strict {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {Q T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} {a : ℝ} (h : Pencils.NonSOS.Certificate m T Q a) (ζ : ι → ℂ) :
+  (∀ (i : ι), ‖ζ i‖ = 1) → 0 < Pencils.Exposure.phaseSOS m Q ζ - a
+'Pencils.NonSOS.Certificate.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.NonSOS.Certificate.non_sos {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {Q T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} {a : ℝ} (h : Pencils.NonSOS.Certificate m T Q a) :
+  ∃ f H,
+    H.IsHermitian ∧
+      Pencils.PhaseGram m f H ∧
+        (Pencils.Exposure.pairing H) T < 0 ∧
+          (∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → 0 < f ζ) ∧ ¬Pencils.BoxGram m f ∧ ¬Pencils.BoxSOS m f
+'Pencils.NonSOS.Certificate.non_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.strict_non_sos {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : T.PosSemidef)
+  (ht : Pencils.MatrixToeplitz m T) (hr : Pencils.Below m (T.rank - 1)) (hgt : 1 < T.rank)
+  (hn : ¬Pencils.CircleSum m T) : ∃ Q a, Pencils.NonSOS.Certificate m T Q a
+'Pencils.strict_non_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.first_separation {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i)
+  (hn : ¬Pencils.Below m r) (small : ∀ s < r, Pencils.Below m s) :
+  ∃ T W f,
+    T.PosSemidef ∧
+      Pencils.MatrixToeplitz m T ∧
+        T.rank = r ∧
+          Pencils.Extreme.DecompositionRay (Pencils.MatrixToeplitz m) T ∧
+            W.IsHermitian ∧
+              Pencils.PhaseGram m f W ∧
+                (Pencils.Exposure.pairing W) T < 0 ∧
+                  (∀ (ζ : ι → ℂ), (∀ (i : ι), ‖ζ i‖ = 1) → 0 < f ζ) ∧ ¬Pencils.BoxGram m f ∧ ¬Pencils.BoxSOS m f
+'Pencils.first_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.phase_test_of_sum {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {T W : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ} (ht : Pencils.CircleSum m T)
+  (hw :
+    ∀ (ζ : ι → ℂ),
+      (∀ (i : ι), ‖ζ i‖ = 1) → 0 ≤ (Pencils.Exposure.pairing W) (Pencils.Cayley.outer (Pencils.evalPhase m ζ))) :
+  0 ≤ (Pencils.Exposure.pairing W) T
+'Pencils.phase_test_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.exact_dual_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (T W : Matrix (Pencils.Grid m) (Pencils.Grid m) ℂ),
+      T.PosSemidef →
+        Pencils.MatrixToeplitz m T →
+          T.rank ≤ r →
+            W.IsHermitian →
+              (∀ (ζ : ι → ℂ),
+                  (∀ (i : ι), ‖ζ i‖ = 1) →
+                    0 < (Pencils.Exposure.pairing W) (Pencils.Cayley.outer (Pencils.evalPhase m ζ))) →
+                0 ≤ (Pencils.Exposure.pairing W) T
+'Pencils.exact_dual_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Pencils.binaryValue : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] [DecidableEq ι] m H u v =>
+  (Pencils.Exposure.pairing H) (Matrix.vecMulVec (Pencils.evalReal m u v) (Pencils.evalReal m u v))
+def Pencils.BinaryGram : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → ((ι → ℝ) → (ι → ℝ) → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m f =>
+  ∃ H, H.PosSemidef ∧ ∀ (u v : ι → ℝ), (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → f u v = Pencils.binaryValue m H u v
+def Pencils.BinarySOS : {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → ((ι → ℝ) → (ι → ℝ) → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m f =>
+  ∃ n C, ∀ (u v : ι → ℝ), (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → f u v = ∑ t, (∑ x, C t x * Pencils.evalReal m u v x) ^ 2
+def Pencils.RealNonSOS.polynomial : {ι : Type} →
+  [Fintype ι] →
+    [DecidableEq ι] → (m : ι → ℕ) → Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ → Pencils.RealNonSOS.PolynomialOn ι :=
+fun {ι} [Fintype ι] [DecidableEq ι] m H =>
+  ∑ x, ∑ y, MvPolynomial.C (H x y) * Pencils.RealNonSOS.powerPair m x * Pencils.RealNonSOS.powerPair m y
+def Pencils.RealNonSOS.SupportedSOS : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → (ι → ℕ) → Pencils.RealNonSOS.PolynomialOn ι → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] m p => ∃ n b, p = ∑ t, Pencils.RealNonSOS.factor m (b t) ^ 2
+structure Pencils.RealNonSOS.Certificate {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ)
+  (R H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ) (a : ℝ) : Prop
+number of parameters: 7
+fields:
+  Pencils.RealNonSOS.Certificate.hermitian : H.IsHermitian
+  Pencils.RealNonSOS.Certificate.positive : 0 < a
+  Pencils.RealNonSOS.Certificate.margin : ∀ (u v : ι → ℝ),
+      (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → a * ∏ i, (u i ^ 2 + v i ^ 2) ^ m i ≤ Pencils.binaryValue m H u v
+  Pencils.RealNonSOS.Certificate.separates : (Pencils.Exposure.pairing H) R < 0
+  Pencils.RealNonSOS.Certificate.no_gram : ¬Pencils.BinaryGram m (Pencils.binaryValue m H)
+  Pencils.RealNonSOS.Certificate.no_sos : ¬Pencils.BinarySOS m (Pencils.binaryValue m H)
+  Pencils.RealNonSOS.Certificate.no_symbolic_sos : ¬Pencils.RealNonSOS.SupportedSOS m
+        (Pencils.RealNonSOS.polynomial m H)
+constructor:
+  Pencils.RealNonSOS.Certificate.mk {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+    {R H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {a : ℝ} (hermitian : H.IsHermitian) (positive : 0 < a)
+    (margin :
+      ∀ (u v : ι → ℝ),
+        (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → a * ∏ i, (u i ^ 2 + v i ^ 2) ^ m i ≤ Pencils.binaryValue m H u v)
+    (separates : (Pencils.Exposure.pairing H) R < 0) (no_gram : ¬Pencils.BinaryGram m (Pencils.binaryValue m H))
+    (no_sos : ¬Pencils.BinarySOS m (Pencils.binaryValue m H))
+    (no_symbolic_sos : ¬Pencils.RealNonSOS.SupportedSOS m (Pencils.RealNonSOS.polynomial m H)) :
+    Pencils.RealNonSOS.Certificate m R H a
+Pencils.RealNonSOS.of_range {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hp : R.PosSemidef) (hh : Pencils.MatrixHankel m R) (hne : R ≠ 0)
+  (hn : ¬Pencils.RealInRange m R) : ∃ H a, Pencils.RealNonSOS.Certificate m R H a
+'Pencils.RealNonSOS.of_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.Certificate.strict {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {a : ℝ} (h : Pencils.RealNonSOS.Certificate m R H a) (u v : ι → ℝ)
+  (huv : ∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) : 0 < Pencils.binaryValue m H u v
+'Pencils.RealNonSOS.Certificate.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.Certificate.symbolic {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {a : ℝ} (h : Pencils.RealNonSOS.Certificate m R H a) :
+  ∃ p,
+    (∀ (u v : ι → ℝ), (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p = Pencils.binaryValue m H u v) ∧
+      (∀ (u v r : ι → ℝ),
+          (MvPolynomial.eval (Pencils.RealNonSOS.coords (r * u) (r * v))) p =
+            (∏ i, r i ^ (2 * m i)) * (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p) ∧
+        (∀ (u v : ι → ℝ), (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → 0 < (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p) ∧
+          ¬Pencils.RealNonSOS.SupportedSOS m p
+'Pencils.RealNonSOS.Certificate.symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.midpoint {J : Type} [Fintype J] {x y z : J →₀ ℕ} (he : x + y = z + z)
+  (hx : Pencils.RealNonSOS.energy x ≤ Pencils.RealNonSOS.energy z)
+  (hy : Pencils.RealNonSOS.energy y ≤ Pencils.RealNonSOS.energy z) : x = z ∧ y = z
+'Pencils.RealNonSOS.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.corner {J : Type} [Fintype J] (s : Finset (J →₀ ℕ)) (hs : s.Nonempty) (w : (J →₀ ℕ) → ℤ)
+  (ha : ∀ (x y : J →₀ ℕ), w (x + y) = w x + w y) :
+  ∃ z ∈ s, (∀ x ∈ s, w x ≤ w z) ∧ ∀ x ∈ s, ∀ y ∈ s, x + y = z + z → x = z ∧ y = z
+'Pencils.RealNonSOS.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.survives {J : Type} [DecidableEq J] {n : ℕ} (q : Fin n → MvPolynomial J ℝ) {z : J →₀ ℕ}
+  (hz : z ∈ Finset.univ.biUnion fun t => (q t).support)
+  (hb : ∀ (t : Fin n) (x y : J →₀ ℕ), x ∈ (q t).support → y ∈ (q t).support → x + y = z + z → x = z ∧ y = z) :
+  z + z ∈ (∑ t, q t ^ 2).support
+'Pencils.RealNonSOS.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.half_weight {J : Type} [Fintype J] [DecidableEq J] (w : (J →₀ ℕ) → ℤ)
+  (ha : ∀ (x y : J →₀ ℕ), w (x + y) = w x + w y) {n : ℕ} (q : Fin n → MvPolynomial J ℝ) (k : ℤ)
+  (hp : ∀ y ∈ (∑ t, q t ^ 2).support, w y = 2 * k) (t : Fin n) (x : J →₀ ℕ) : x ∈ (q t).support → w x = k
+'Pencils.RealNonSOS.half_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.support_polynomial {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  (H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ) (i : ι) (p : ι × Bool →₀ ℕ) :
+  p ∈ MvPolynomial.support (Pencils.RealNonSOS.polynomial m H) → Pencils.RealNonSOS.weight i p = 2 * ↑(m i)
+'Pencils.RealNonSOS.support_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.factor_of_weights {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {p : Pencils.RealNonSOS.PolynomialOn ι}
+  (h : ∀ (i : ι), ∀ e ∈ MvPolynomial.support p, Pencils.RealNonSOS.weight i e = ↑(m i)) :
+  ∃ b, p = Pencils.RealNonSOS.factor m b
+'Pencils.RealNonSOS.factor_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.unrestricted_iff {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {H : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} :
+  IsSumSq (Pencils.RealNonSOS.polynomial m H) ↔ Pencils.RealNonSOS.SupportedSOS m (Pencils.RealNonSOS.polynomial m H)
+'Pencils.RealNonSOS.unrestricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.RealNonSOS.Certificate.not_sum_sq {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {H R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} {a : ℝ} (h : Pencils.RealNonSOS.Certificate m R H a) :
+  ¬IsSumSq (Pencils.RealNonSOS.polynomial m H)
+'Pencils.RealNonSOS.Certificate.not_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.real_positive_non_sos {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (hm : ∀ (i : ι), 1 ≤ m i) (hp : R.PosSemidef)
+  (hh : Pencils.MatrixHankel m R) (hr : Pencils.Below m (R.rank - 1)) (hgt : 1 < R.rank) (hn : ¬Pencils.RealSum m R) :
+  ∃ W a, Pencils.RealNonSOS.Certificate m R W a ∧ ¬IsSumSq (Pencils.RealNonSOS.polynomial m W)
+'Pencils.real_positive_non_sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.positivstellensatz {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i)
+  (hn : ¬Pencils.Below m r) (small : ∀ s < r, Pencils.Below m s) :
+  ∃ R W p a,
+    R.PosSemidef ∧
+      Pencils.MatrixHankel m R ∧
+        R.rank = r ∧
+          Pencils.Extreme.DecompositionRay (Pencils.MatrixHankel m) R ∧
+            W.IsHermitian ∧
+              (Pencils.Exposure.pairing W) R < 0 ∧
+                p = Pencils.RealNonSOS.polynomial m W ∧
+                  0 < a ∧
+                    (∀ (u v c : ι → ℝ),
+                        (MvPolynomial.eval (Pencils.RealNonSOS.coords (c * u) (c * v))) p =
+                          (∏ i, c i ^ (2 * m i)) * (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p) ∧
+                      (∀ (u v : ι → ℝ),
+                          (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) →
+                            a * ∏ i, (u i ^ 2 + v i ^ 2) ^ m i ≤
+                              (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p) ∧
+                        (∀ (u v : ι → ℝ),
+                            (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) →
+                              0 < (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) p) ∧
+                          ¬IsSumSq p
+'Pencils.positivstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.binary_test_of_sum {ι : Type} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
+  {R H' : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ} (ht : Pencils.RealSum m R)
+  (hw : ∀ (u v : ι → ℝ), (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) → 0 ≤ Pencils.binaryValue m H' u v) :
+  0 ≤ (Pencils.Exposure.pairing H') R
+'Pencils.binary_test_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pencils.exact_real_dual_threshold {ι : Type} [Fintype ι] [DecidableEq ι] (m : ι → ℕ) (r : ℕ) (hm : ∀ (i : ι), 1 ≤ m i) :
+  Pencils.Below m r ↔
+    ∀ (R W : Matrix (Pencils.Grid m) (Pencils.Grid m) ℝ),
+      R.PosSemidef →
+        Pencils.MatrixHankel m R →
+          R.rank ≤ r →
+            W.IsHermitian →
+              (∀ (u v : ι → ℝ),
+                  (∀ (i : ι), u i ≠ 0 ∨ v i ≠ 0) →
+                    0 < (MvPolynomial.eval (Pencils.RealNonSOS.coords u v)) (Pencils.RealNonSOS.polynomial m W)) →
+                0 ≤ (Pencils.Exposure.pairing W) R
+'Pencils.exact_real_dual_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Pencils CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE Pencils.AtomGram CONSTANTS 14 THEOREMS 12 FULL 5
+MODULE Pencils.AtomModel CONSTANTS 4 THEOREMS 0 FULL 0
+MODULE Pencils.Atoms CONSTANTS 9 THEOREMS 9 FULL 6
+MODULE Pencils.Borders CONSTANTS 9 THEOREMS 8 FULL 7
+MODULE Pencils.Ceiling CONSTANTS 12 THEOREMS 12 FULL 5
+MODULE Pencils.Chains CONSTANTS 24 THEOREMS 21 FULL 2
+MODULE Pencils.ChartRegular CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Pencils.ChartShear CONSTANTS 34 THEOREMS 26 FULL 11
+MODULE Pencils.Charts CONSTANTS 9 THEOREMS 8 FULL 7
+MODULE Pencils.Choose CONSTANTS 11 THEOREMS 10 FULL 8
+MODULE Pencils.Compression CONSTANTS 17 THEOREMS 15 FULL 5
+MODULE Pencils.Corners CONSTANTS 15 THEOREMS 14 FULL 14
+MODULE Pencils.Endpoint CONSTANTS 15 THEOREMS 15 FULL 12
+MODULE Pencils.Exact CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Pencils.Exposed CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE Pencils.ExposedCertificate CONSTANTS 21 THEOREMS 15 FULL 15
+MODULE Pencils.ExposedPairing CONSTANTS 10 THEOREMS 9 FULL 8
+MODULE Pencils.ExposedProjection CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.ExposedSOS CONSTANTS 8 THEOREMS 6 FULL 6
+MODULE Pencils.Extreme CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE Pencils.ExtremeBox CONSTANTS 9 THEOREMS 9 FULL 5
+MODULE Pencils.ExtremeCriteria CONSTANTS 11 THEOREMS 7 FULL 7
+MODULE Pencils.ExtremeDescent CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE Pencils.ExtremeRay CONSTANTS 7 THEOREMS 6 FULL 6
+MODULE Pencils.ExtremeSpectrum CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE Pencils.ExtremeSupport CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.Factors CONSTANTS 3 THEOREMS 0 FULL 0
+MODULE Pencils.Interface CONSTANTS 2 THEOREMS 0 FULL 0
+MODULE Pencils.Inverse CONSTANTS 9 THEOREMS 8 FULL 8
+MODULE Pencils.InverseImage CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE Pencils.InverseModel CONSTANTS 2 THEOREMS 0 FULL 0
+MODULE Pencils.InverseSpan CONSTANTS 12 THEOREMS 9 FULL 8
+MODULE Pencils.InverseTerms CONSTANTS 8 THEOREMS 6 FULL 6
+MODULE Pencils.Model CONSTANTS 8 THEOREMS 0 FULL 0
+MODULE Pencils.Narrow CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE Pencils.NarrowArray CONSTANTS 24 THEOREMS 22 FULL 9
+MODULE Pencils.NarrowShift CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE Pencils.NonSOS CONSTANTS 23 THEOREMS 17 FULL 17
+MODULE Pencils.NonSOSDual CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.NonSOSModel CONSTANTS 5 THEOREMS 2 FULL 2
+MODULE Pencils.NonSOSShift CONSTANTS 10 THEOREMS 9 FULL 9
+MODULE Pencils.Pieces CONSTANTS 10 THEOREMS 10 FULL 9
+MODULE Pencils.Positivstellensatz CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE Pencils.Projection CONSTANTS 7 THEOREMS 6 FULL 4
+MODULE Pencils.RangeTest CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Pencils.Rank CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.RealNonSOS CONSTANTS 17 THEOREMS 11 FULL 11
+MODULE Pencils.RealNonSOSDual CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.RealNonSOSModel CONSTANTS 11 THEOREMS 8 FULL 6
+MODULE Pencils.RealNonSOSPolynomial CONSTANTS 16 THEOREMS 10 FULL 10
+MODULE Pencils.RealNonSOSPull CONSTANTS 8 THEOREMS 7 FULL 7
+MODULE Pencils.RealThreshold CONSTANTS 10 THEOREMS 10 FULL 9
+MODULE Pencils.Rectangle CONSTANTS 9 THEOREMS 6 FULL 3
+MODULE Pencils.Separation CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE Pencils.SharpCriterion CONSTANTS 20 THEOREMS 14 FULL 12
+MODULE Pencils.SharpGrid CONSTANTS 13 THEOREMS 11 FULL 7
+MODULE Pencils.SharpGridModel CONSTANTS 1 THEOREMS 0 FULL 0
+MODULE Pencils.SharpInterpolation CONSTANTS 21 THEOREMS 18 FULL 12
+MODULE Pencils.SharpLift CONSTANTS 14 THEOREMS 11 FULL 11
+MODULE Pencils.SharpModel CONSTANTS 11 THEOREMS 2 FULL 2
+MODULE Pencils.SharpPair CONSTANTS 42 THEOREMS 40 FULL 13
+MODULE Pencils.SharpSpectral CONSTANTS 6 THEOREMS 6 FULL 5
+MODULE Pencils.SharpTriple CONSTANTS 27 THEOREMS 26 FULL 10
+MODULE Pencils.Shifts CONSTANTS 14 THEOREMS 11 FULL 0
+MODULE Pencils.Skew CONSTANTS 20 THEOREMS 5 FULL 5
+MODULE Pencils.Spaces CONSTANTS 3 THEOREMS 0 FULL 0
+MODULE Pencils.Subtract CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE Pencils.SubtractCircle CONSTANTS 9 THEOREMS 8 FULL 7
+MODULE Pencils.SubtractRange CONSTANTS 4 THEOREMS 4 FULL 4
+MODULE Pencils.SubtractRank CONSTANTS 7 THEOREMS 7 FULL 7
+MODULE Pencils.SubtractReal CONSTANTS 9 THEOREMS 8 FULL 7
+MODULE Pencils.SubtractThreshold CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE Pencils.SubtractTransfer CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Pencils.Swap CONSTANTS 12 THEOREMS 12 FULL 4
+MODULE Pencils.Threshold CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE Pencils.Toeplitz CONSTANTS 1 THEOREMS 1 FULL 1
+MODULE Pencils.ToeplitzAtoms CONSTANTS 2 THEOREMS 2 FULL 2
+MODULE Pencils.ToeplitzBinary CONSTANTS 15 THEOREMS 11 FULL 7
+MODULE Pencils.ToeplitzCongruence CONSTANTS 15 THEOREMS 14 FULL 12
+MODULE Pencils.ToeplitzDistinct CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE Pencils.ToeplitzInterpolation CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE Pencils.ToeplitzModel CONSTANTS 3 THEOREMS 0 FULL 0
+MODULE Pencils.ToeplitzPullback CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Pencils.ToeplitzReal CONSTANTS 10 THEOREMS 8 FULL 8
+MODULE Pencils.ToeplitzSpan CONSTANTS 34 THEOREMS 25 FULL 20
+MODULE Pencils.ToeplitzTransform CONSTANTS 22 THEOREMS 16 FULL 15
+MODULE Pencils.Transfer CONSTANTS 10 THEOREMS 10 FULL 6
+MODULE Pencils.Triangular CONSTANTS 20 THEOREMS 19 FULL 5
+MODULE Pencils.Unrestricted CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE Pencils.Weight CONSTANTS 19 THEOREMS 16 FULL 15
+AXIOM UNION OK
+AXIOM REPORT 91 modules 931 constants, 760 theorem constants, 555 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose Pencils
+replaying Pencils.Factors
+replaying Pencils.RealThreshold
+replaying Pencils.SubtractCircle
+replaying Pencils.ChartRegular
+replaying Pencils.Model
+replaying Pencils.Toeplitz
+replaying Pencils.SharpSpectral
+replaying Pencils.InverseImage
+replaying Pencils.InverseTerms
+replaying Pencils.Choose
+replaying Pencils.RealNonSOSPull
+replaying Pencils.ExposedSOS
+replaying Pencils.Chains
+replaying Pencils.ExtremeRay
+replaying Pencils.ExposedProjection
+replaying Pencils.NonSOSShift
+replaying Pencils.Pieces
+replaying Pencils.RealNonSOSPolynomial
+replaying Pencils.SharpInterpolation
+replaying Pencils.SharpModel
+replaying Pencils.NonSOSModel
+replaying Pencils.ToeplitzCongruence
+replaying Pencils.ToeplitzTransform
+replaying Pencils.InverseSpan
+replaying Pencils.ToeplitzReal
+replaying Pencils.SharpLift
+replaying Pencils.Spaces
+replaying Pencils.Weight
+replaying Pencils.ToeplitzSpan
+replaying Pencils.ToeplitzAtoms
+replaying Pencils.InverseModel
+replaying Pencils.ChartShear
+replaying Pencils.Borders
+replaying Pencils.SubtractThreshold
+replaying Pencils.ExposedPairing
+replaying Pencils.SharpPair
+replaying Pencils.Rank
+replaying Pencils.SubtractReal
+replaying Pencils.ExtremeDescent
+replaying Pencils.RealNonSOS
+replaying Pencils.SubtractRank
+replaying Pencils.Unrestricted
+replaying Pencils.SharpGridModel
+replaying Pencils.ExtremeSupport
+replaying Pencils.Exact
+replaying Pencils.AtomGram
+replaying Pencils.SubtractRange
+replaying Pencils.NarrowArray
+replaying Pencils.AtomModel
+replaying Pencils.Exposed
+replaying Pencils.Charts
+replaying Pencils.Swap
+replaying Pencils.Atoms
+replaying Pencils.Separation
+replaying Pencils.Skew
+replaying Pencils.SharpCriterion
+replaying Pencils.Interface
+replaying Pencils.RealNonSOSModel
+replaying Pencils.RangeTest
+replaying Pencils.Triangular
+replaying Pencils.RealNonSOSDual
+replaying Pencils.Compression
+replaying Pencils.Positivstellensatz
+replaying Pencils.ToeplitzDistinct
+replaying Pencils.ToeplitzInterpolation
+replaying Pencils.Subtract
+replaying Pencils.Threshold
+replaying Pencils.ExtremeBox
+replaying Pencils.NonSOS
+replaying Pencils.ToeplitzPullback
+replaying Pencils.ToeplitzModel
+replaying Pencils.NonSOSDual
+replaying Pencils.Extreme
+replaying Pencils.ExposedCertificate
+replaying Pencils.SubtractTransfer
+replaying Pencils.Corners
+replaying Pencils.ExtremeSpectrum
+replaying Pencils.ExtremeCriteria
+replaying Pencils.Projection
+replaying Pencils.Rectangle
+replaying Pencils.Transfer
+replaying Pencils.Endpoint
+replaying Pencils.Inverse
+replaying Pencils.NarrowShift
+replaying Pencils.Narrow
+replaying Pencils.ToeplitzBinary
+replaying Pencils.Shifts
+replaying Pencils.SharpGrid
+replaying Pencils.SharpTriple
+replaying Pencils.Ceiling
+replaying Pencils
+KERNEL REPLAY 91 modules
+leanchecker EXIT 0
+FRESH SOURCE CHECK EXIT 0

@@ -1,0 +1,434 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A zero of high multiplicity for polynomials with unimodular coefficients},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Multiplicity at one]{A zero of high multiplicity for polynomials with unimodular coefficients}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Unimodular polynomial, multiple zero, discrete polynomial inequality, phase constraint}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\HHh}{\mathcal A}
+\newcommand{\ov}{\overline}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\begin{document}
+
+\begin{abstract}
+For every $N\ge 32m^2$ there is a polynomial $\sum_{j=0}^{N-1}y_jX^j$
+divisible by $(X-1)^m$ with $|y_j|=1$ and $|y_j-i^j|\le 1/3$ for every $j$.
+Together with the known upper bound, this gives square-root growth in
+Erd\'elyi's Problem 2.4 (Problem 3 in the published chapter). We prove a joint endpoint and difference estimate
+on a discrete polynomial space. It makes a rational correction of the
+sequence $i^j$ contractive. The proof also gives a regular family and a
+construction with algebraic coefficients. We give a short independent
+upper estimate to state the full order result proved in Lean.
+\end{abstract}
+\maketitle
+
+\section{The coefficient condition}
+
+Let $M(N)$ be the maximum order of vanishing at $1$ among the polynomials
+\[
+ F(X)=\sum_{j=0}^{N-1}y_j X^j,\qquad |y_j|=1\quad(0\le j<N).
+\]
+Throughout, $N\ge1$ counts coefficients, so the degree is $N-1$.
+The maximum exists since the possible orders form a nonempty subset
+of $\{0,\ldots,N-1\}$.
+
+In his survey \cite[Problem 2.4 in the manuscript, Problem 3 in print]{E},
+Erd\'elyi asks how many zeros at $1$
+a polynomial in this class can have, counted with multiplicity.
+He raises the possibility of logarithmic growth.
+An upper bound of order $\sqrt N$ is known even when the coefficients
+other than the constant may have arbitrary modulus at most one.
+See Borwein, Erd\'elyi and K\'os \cite[Theorem 2.4]{BEK} and
+Krasikov \cite[Theorem 3, (14)]{K}.
+The real construction of \cite[Theorem 2.5]{BEK} reaches the square-root
+scale with the moduli below one except at one end.
+The issue is whether every coordinate can simultaneously have modulus one.
+
+\begin{theorem}\label{main}
+For integers $m\ge0$ and $N\ge1$ satisfying $32m^2\le N$, there exist
+coefficients of modulus one such that
+\[
+ (X-1)^m\mid F(X),\qquad |y_j-i^j|\le \tfrac13\quad(0\le j<N).
+\]
+In particular
+\[
+ \left\lfloor\sqrt{N/32}\right\rfloor \le M(N)
+ < 2\sqrt{(N-1/2)\log 2}.
+\]
+\end{theorem}
+
+The upper inequality follows from Krasikov's factorial estimate \cite{K}
+and the strict logarithm comparison in Section~\ref{upper}.
+Section~\ref{upper} gives both a derivation and a shorter bound
+$M(N)^2<6N$. The new content is the lower construction at \emph{every} length.
+The coefficients range over the complex circle. The distinct questions
+for signs and the ternary alphabet in \cite[Problems 2.2--2.3]{E}
+remain outside this argument. Our focus is the effective lower bound at every length,
+including the coordinate constraint and its formal verification.
+We make no claim about an optimal leading constant.
+
+Let $V_m\subset\CC^N$ consist of the samples of all complex polynomials
+of degree less than $m$ at $0,1,\ldots,N-1$. Write $P$ for the orthogonal
+projection onto $V_m$, with the counting norm and the inner product
+conjugate linear in its first variable.
+Testing against $\binom jk$ for $0\le k<m$ gives the equivalence
+\begin{equation}\label{moments}
+ (X-1)^m\mid F \quad\Longleftrightarrow\quad Py=0.
+\end{equation}
+
+For $m\ge1$ and odd $N$, the first-order polynomial drift conditions
+of Su, Bruinsma and Campbell \cite[Eqs.~(20), (22), (36)]{SBC}
+include precisely these moment equations, with
+$y_j=\exp(i\phi'_{j+1})$ and drift degree $m-1$.
+Their triangular change of phases has diagonal entries $\pm1$ and
+preserves a common shift of all phases. Such a shift preserves the zero
+moments and, since $N$ is odd, can impose the alternating phase sum in
+their gate equation. Thus the minimum odd length for these first-order
+conditions has order $m^2$.
+
+The projection is real. We begin at $z_j=i^j$. A good starting point needs
+both a small error $Pz$ and a well-conditioned differential of $y\mapsto Py$
+on the product of circles. Squaring $z_j$ gives $(-1)^j$.
+This turns the second requirement into a bound on alternating sums.
+
+\section{A discrete energy estimate}
+
+We use $\Delta p_j=p_{j+1}-p_j$ on $0\le j<N-1$.
+The next estimate treats the two endpoints and the differences together.
+\begin{lemma}\label{energy}
+For $p\in V_m$,
+\begin{align}
+ N\big(|p_0|^2+|p_{N-1}|^2+\norm{\Delta p}^2\big)&\le 2m^2\norm{p}^2,
+ \label{joint}\\
+ \norm{p}_\infty&\le \sqrt{2/N}\,m\norm p.\label{max}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set
+\begin{align*}
+ Bp_j &= j(p_j-p_{j-1}), &
+ Cp_j &=(j-N+1)(p_{j+1}-p_j),\\
+ E_R(p)&=N|p_{N-1}|^2+\sum_{j=1}^{N-1}j|p_j-p_{j-1}|^2,\\
+ E_L(p)&=N|p_0|^2+\sum_{j=0}^{N-2}(N-1-j)|p_{j+1}-p_j|^2 .
+\end{align*}
+A zero prefactor removes any out-of-range term. Expanding gives
+\[
+ E_R(p)=\norm p^2+2\Re\ip p{Bp},\qquad
+ E_L(p)=\norm p^2+2\Re\ip p{Cp}.
+\]
+Both $B$ and $C$ act as multiplication by $k$ modulo $V_k$ on $V_{k+1}$,
+as seen from the leading coefficient of a monomial.
+Thus on $V_{k+1}\ominus V_k$ both energies equal $(2k+1)\norm p^2$.
+Write $p=\sum_{k<m}p^{(k)}$ in these orthogonal increments, allowing
+zero increments. For either energy $E$ we have
+\[
+ \sqrt{E(p)}\le \sum_{k<m}\sqrt{2k+1}\,\norm{p^{(k)}}
+ \le \left(\sum_{k<m}(2k+1)\right)^{1/2}\norm p =m\norm p.
+\]
+The first inequality uses the triangle inequality for a weighted Euclidean
+norm of linear data. Adding both estimates after squaring proves \eqref{joint}.
+Each endpoint alone has modulus at most $m\norm p/\sqrt N$.
+For any $j$, apply this endpoint bound to the longer of $[0,j]$ and
+$[j,N-1]$ on the integer grid. It contains at least $N/2$ points,
+and translation preserves the degree bound. This proves \eqref{max}.
+\end{proof}
+
+
+\section{Two cancellations}
+
+Assume $32m^2\le N$. Write $D=\diag((-1)^j)$ and recall $z_j=i^j$.
+\begin{lemma}\label{cancel}
+One has $\norm{Pz}\le 13/50$ and $\norm{PDP}_{\rm op}\le 1/4$.
+\end{lemma}
+\begin{proof}
+For $W_N(p,u)=\sum_{j<N}u^jp_j$ we have
+\begin{equation}\label{parts}
+ (1-u)W_N(p,u)=p_0-u^Np_{N-1}+uW_{N-1}(\Delta p,u).
+\end{equation}
+Let $a=13/50$. We show $|W_N(p,i)|\le a\norm p$ on $V_m$ by induction
+on $m$, with trivial base case $V_0=0$. Since $N-1\ge32(m-1)^2$ for $m\ge1$,
+the last term is bounded by $a\norm{\Delta p}$. Hence
+\[
+ 2|W_N(p,i)|^2\le (2+a^2)
+  (|p_0|^2+|p_{N-1}|^2+\norm{\Delta p}^2)
+ \le \frac{2+a^2}{16}\norm p^2\le2a^2\norm p^2.
+\]
+Use $\ov p$ in place of $p$ and take a supremum.
+
+For $p,q\in V_m$, apply \eqref{parts} with $u=-1$ to $\ov p_j q_j$.
+The product difference has the two terms
+$\ov{\Delta p_j}q_{j+1}$ and $\ov{p_j}\Delta q_j$. Grouping them with
+opposite endpoints gives
+\begin{align*}
+ 2|\ip p{Dq}|
+ &\le |p_0q_0|+\sum_{j<N-1}|\Delta p_j|\,|q_{j+1}|
+   +|p_{N-1}q_{N-1}|+\sum_{j<N-1}|p_j|\,|\Delta q_j|\\
+ &\le (|p_0|^2+\norm{\Delta p}^2)^{1/2}\norm q
+   +\norm p(|q_{N-1}|^2+\norm{\Delta q}^2)^{1/2}
+ \le \tfrac12\norm p\norm q .
+\end{align*}
+Here \eqref{joint} was used twice. Restricting both vectors to the range of
+$P$ yields the compression bound.
+\end{proof}
+
+\section{An exact correction on the circle}\label{correct}
+
+For $w\in V_m$ put
+\[
+ t_j=\Im(\ov{z_j}w_j),\qquad
+ y_j(w)=z_j\frac{1+it_j}{1-it_j}.
+\]
+These coefficients have modulus one. The identity $2iz_j t_j=w_j-z_j^2\ov{w_j}$
+gives
+\[
+ y(w)=z+w-D\ov w+R(w),\qquad R_j(w)=\frac{-2z_jt_j^2}{1-it_j}.
+\]
+For real $t,s$,
+\[
+ \left|\frac{t^2}{1-it}-\frac{s^2}{1-is}\right|
+ =|t-s|\left|\frac{t}{1-it}+\frac{s}{(1-it)(1-is)}\right|
+ \le |t-s|(|t|+|s|).
+\]
+Thus $\norm{R(w)}\le2\norm{w}_\infty\norm w$ and
+\[
+ \norm{R(w)-R(v)}\le 2(\norm{w}_\infty+\norm{v}_\infty)\norm{w-v}.
+\]
+Define the real map $T(w)=w-Py(w)=-Pz+PD\ov w-PR(w)$ on $V_m$.
+On the closed ball $\norm w\le2/3$, inequality \eqref{max} gives
+$\norm{w}_\infty\le1/6$. Since $\ov w\in V_m$, Lemma~\ref{cancel} gives
+\begin{equation}\label{numerical}
+ \norm{T(w)}\le \frac{13}{50}+\frac16+\frac29=\frac{146}{225}<\frac23,
+ \qquad \operatorname{Lip}(T)\le\frac14+\frac23=\frac{11}{12}.
+\end{equation}
+The fixed point $w_*$ satisfies $Py(w_*)=0$ and lies in the interior.
+Moreover $|y_j(w_*)-z_j|\le2|t_j|<1/3$. This proves the construction
+in Theorem~\ref{main} by \eqref{moments}.
+
+\begin{corollary}\label{regular}
+One can take algebraic coefficients. Near this solution the coefficient
+vectors satisfying \eqref{moments} in the product of circles form a smooth
+manifold of real dimension $N-2m$. For $m\ge1$, within this manifold almost every
+sufficiently close vector has multiplicity exactly $m$ at $1$ and no
+other unit-circle zero.
+\end{corollary}
+\begin{proof}
+The projector $P$ is rational by the Gram formula using the monomial vectors.
+The unique fixed point in the given ball is defined by polynomial equalities
+and inequalities over $\mathbb Q$ in real coordinates, after clearing the
+positive denominators. By quantifier elimination for real closed fields each
+coordinate is algebraic. At $w_*$ the real differential of $w\mapsto Py(w)$
+is invertible by \eqref{numerical}. Factoring it through the tangent space of
+the torus proves surjectivity there. The regular level set theorem gives the
+local manifold of dimension $b=N-2m$.
+
+Assume $m\ge1$. For $\beta\in\T\setminus\{1\}$ adjoin the equation
+$F(\beta)=0$. At $\beta=1$ adjoin $\sum_j j^m y_j=0$ instead.
+The augmented coefficient rows in either case are independent.
+Their span consists of sequences $p(j)+c\beta^j$, $\deg p<m$, in the
+first case, and polynomials of degree at most $m$ in the second.
+Indeed taking $m$ differences distinguishes the last row.
+Any nonzero vector of this span has at least
+$L=\lfloor N/(m+1)\rfloor>4m+2$ nonzero coordinates. It satisfies a
+recurrence with characteristic polynomial $(X-1)^m(X-\beta)$ and so
+cannot vanish at $m+1$ consecutive indices.
+
+At a failure of real surjectivity of the augmented differential in the phases,
+a nonzero vector $a$ in the row span satisfies $a_jy_j\in\RR$ for every
+$j$. This follows by applying a real functional to the columns multiplied
+by $iy_j$. Normalize its complex row coefficients to a unit vector.
+The parameter count is at most one for $\beta$ and $2m+1$ for that vector.
+On any chosen $L$ nonzero coordinates the phases are then fixed up to signs.
+The remaining $N-L$ phases are free. Such failures lie in countably many
+smooth images of dimension at most $N-L+2m+2<b$, using charts where the
+chosen entries do not vanish and treating $\beta=1$ separately.
+These images are $b$-null by local Lipschitz continuity.
+
+On the surjective locus the augmented zero sets, with $\beta$ varying
+off $1$ or fixed at $1$, have respective dimensions $b-1$ and $b-2$.
+Their projections to the torus are again $b$-null. These two arguments
+handle the whole circle at once.
+\end{proof}
+
+
+\begin{remark}
+The two existence clauses have different proofs. The distinguished algebraic
+fixed point can have unwanted zeros. For example, at $m=1$ and $4\mid N$
+the vector $z$ itself solves the moment equation. Also, even the zero-sum
+condition at odd length rules out using Gaussian rational coefficients.
+A rational point on the circle can be written $(a+ib)/c$ with $c$ odd
+and $a+b$ odd, by reducing the Pythagorean equation. Clearing denominators
+in the sum leaves the parity obstruction.
+\end{remark}
+
+\begin{proposition}\label{algo}
+At zero target the fixed point construction admits deterministic approximation in polynomial
+bit time in $N$ and the requested precision in bits. For every $h\in V_m$
+of norm at most $1/100$ it also produces a solution of $Py=h$ with
+the same coefficient restrictions, taking the target as additional input
+to the iteration.
+\end{proposition}
+\begin{proof}
+For the second statement use $T+h$. The margin $2/3-146/225=4/225$
+in \eqref{numerical} suffices. For approximation at $h=0$, start from zero,
+round the output of each step to a dyadic vector with Euclidean error at
+most $\eta\le 1/100$, then project back by $P$. The error after $k$ steps
+in the input to $y$ is at most
+\[
+ \tfrac23(11/12)^k+12\eta.
+\]
+The coordinate map to $y$ is $2$-Lipschitz since $t\mapsto (1+it)/(1-it)$
+has derivative of modulus at most two on the real line. Thus $O(b+1)$
+steps and dyadic precision $b+O(1+\log N)$ suffice for error $2^{-b}$.
+With the monomial basis, the entries of the Gram matrix and of its inverse
+have polynomial bit size by the determinant bound. Use rational elimination
+to form the projector. Every step starts with a projected dyadic vector.
+One application of the coordinate fractions, matrix multiplication and
+rounding uses only polynomially many bits, even taking products of all
+the denominators in one sum. This controls the intermediate sizes without
+an assumption on growth in the unrounded iteration.
+\end{proof}
+
+\section{Two upper tests}\label{upper}
+
+Suppose $F$ has order $m\ge1$ at $1$, and set $k=\lceil m/2\rceil$.
+Any real polynomial $g$ of degree below $k$ gives by \eqref{moments}
+\begin{equation}\label{test}
+ g(0)^2\le\sum_{j=1}^{N-1}g(j)^2,
+\end{equation}
+since $2k-2<m$.
+
+\subsection{A short Fej\'er test}
+Let $G_0=0$, $G_1=1$ and
+$G_{l+2}(x)=2+2xG_{l+1}(x)-G_l(x)$.
+Then $\deg G_k\le k-1$ and $G_k(1)=k^2$.
+The polynomials $H_l=1-(1-x)G_l$ satisfy the Chebyshev recurrence and
+\[
+ (H_{l+1}-xH_l)^2+(1-x^2)H_l^2=1-x^2
+\]
+by induction, starting from $H_0=1$, $H_1=x$.
+Thus $|H_l|\le1$ on $(-1,1)$.
+For $g(j)=G_k(1-2j/N)$ we get $0\le g(j)\le N/j$ at $1\le j<N$.
+Using \eqref{test} and $1/j^2\le 1/(j-1)-1/j$ for $j\ge2$ gives
+\[
+ k^4\le N^2\sum_{1\le j<N}j^{-2}<2N^2,\qquad
+ m^2\le4k^2<4\sqrt{2}\,N<6N .
+\]
+
+\subsection{The classical endpoint test}
+For completeness we recover the sharper bound of
+\cite[Theorem 3, (14)]{K}.
+Let $u$ be the projection of the first coordinate vector onto $V_k$,
+so $u$ is real and $u_0=\norm u^2=L$. Apply \eqref{test} to $u$ to get
+$L^2\le L-L^2$, hence $L\le1/2$. We compute $L$ directly.
+
+For $0\le l<k$ put
+$B_l(t)=\binom{t}{l}\binom{t-N}{l}$ and $q_l=\Delta^l B_l$.
+Expanding the difference, using the zeros of $B_l$ on
+$0,\ldots,l-1$ and $N,\ldots,N+l-1$, gives
+\[
+ \sum_{j=0}^{N-1} q_l(j)p(j)
+ =(-1)^l\sum_{j=l}^{N-1} B_l(j)\nabla^l p(j),
+ \qquad \nabla p(j)=p(j)-p(j-1).
+\]
+The $q_l$ are orthogonal with leading coefficients $(2l)!/(l!)^3$.
+Substituting $p=q_l$ gives
+\[
+ \norm{q_l}^2=\binom{2l}l\sum_{j=l}^{N-1}\binom jl\binom{N+l-j-1}l
+ =\binom{2l}l\binom{N+l}{2l+1}.
+\]
+The sum counts sets of $2l+1$ elements by their median.
+Since $q_l(0)=(-1)^l\binom{N-1}l$, the sum for $L$ telescopes,
+\[
+ L=\sum_{l<k}\frac{q_l(0)^2}{\norm{q_l}^2}
+   =\sum_{l<k}(T_l-T_{l+1})=1-T_k,\qquad
+ T_l=\prod_{j=1}^l\frac{N-j}{N+j-1}.
+\]
+Consequently $T_k\ge1/2$. Taking logarithms and applying
+$\log((1-t)/(1+t))<-2t$ for $t=(j-1/2)/(N-1/2)$ gives
+$-\log 2\le\log T_k<-k^2/(N-1/2)$.
+This proves the stated upper inequality, also trivial at order zero.
+
+\section{Verification and scope}
+A companion Lean 4.33.1 project with Mathlib proves
+\texttt{PhaseOne.multiplicity\_at\_one} for actual polynomials of degree
+$d=N-1$, including divisibility, the lower multiplicity and the coordinate
+bounds. It expresses polynomial sequences by vanishing forward differences.
+The upper theorem uses the Fej\'er test. The combined statement
+\texttt{PhaseOne.optimal\_order} proves attainment and
+\[
+ M(N)^2<6N,\qquad N<32(M(N)+1)^2,\qquad
+ N\ge32\ \Longrightarrow\ N<128M(N)^2 .
+\]
+Both the construction and the upper estimate include all positive lengths
+in their indicated ranges. The formal proofs end at these claims.
+The sharper classical bound, Corollary~\ref{regular},
+Proposition~\ref{algo} and the application to first-order drift
+conditions rely on the written arguments.
+
+\paragraph{Disclosure.}
+OpenAI Codex contributed extensively to the mathematical arguments,
+formalization, checking and writing. This preprint is primarily
+AI-generated and has not undergone human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BEK}
+P. Borwein, T. Erd\'elyi and G. K\'os,
+\href{https://people.tamu.edu/~terdelyi/papers-online/PLMS.pdf}{Littlewood-type
+problems on $[0,1]$}, Proc. London Math. Soc. (3) \textbf{79} (1999), 22--46.
+\bibitem{E}
+T. Erd\'elyi,
+\href{https://people.tamu.edu/~terdelyi/papers-online/ATAI.pdf}{On the multiplicity
+of the zeros of polynomials with constrained coefficients},
+author manuscript dated November 29, 2019, pp.~5--7.
+\href{https://doi.org/10.1007/978-3-030-60622-0_9}{Published chapter},
+\emph{Approximation Theory and Analytic Inequalities}, pp.~165--177,
+Problem~3 on p.~170.
+\bibitem{K}
+I. Krasikov, Multiplicity of zeros and discrete orthogonal polynomials,
+Results Math. \textbf{45} (2004), 59--66, preprint \arx{math/0204317}.
+\bibitem{SBC}
+Q. D. Su, R. Bruinsma and W. C. Campbell,
+Quantum gates robust to secular amplitude drifts, Phys. Rev. A
+\textbf{104} (2021), 052625, \arx{2108.04726}.
+\end{thebibliography}
+\end{document}
+

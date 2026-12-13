@@ -1,0 +1,130 @@
+def Immanant.Literal : Prop :=
+∀ (K : Type) [inst : Field K] (v : K),
+  v ≠ 0 → v ^ 2 ≠ 1 → (Immanant.jacobi v).det ∉ Submodule.span K (Immanant.admissible v (Immanant.jacobi v))
+def Immanant.OriginalX : Prop :=
+∀ (K : Type) [inst : Field K] (v : K),
+  v ≠ 0 →
+    v ≠ 1 →
+      ∀ (c : Immanant.Ix → Immanant.W 4 → K),
+        (∀ (w : Immanant.W 4), c 4 w = (-v⁻¹) ^ Immanant.invs w) →
+          Immanant.jtX v c ∉ Submodule.span K (Immanant.relX v ∪ Immanant.admissibleX v)
+def Immanant.BothConventions : Prop :=
+∀ (K : Type) [inst : Field K] (v : K),
+  v ≠ 0 →
+    v ≠ 1 →
+      Immanant.jtX v (Immanant.ambientWeight v) ∉ Submodule.span K (Immanant.relX v ∪ Immanant.admissibleX v) ∧
+        Immanant.jtX v (Immanant.minorWeight v) ∉ Submodule.span K (Immanant.relX v ∪ Immanant.admissibleX v)
+def Immanant.HeckeRule : {K : Type} → [Field K] → {n : ℕ} → K → {d : ℕ} → (Immanant.W n → Immanant.EndK K d) → Prop :=
+fun {K} [Field K] {n} v {d} R =>
+  ∀ (s t : Fin n),
+    ↑s + 1 = ↑t →
+      ∀ (w : Immanant.W n),
+        (R (Equiv.swap s t) * R w =
+            R (Equiv.swap s t * w) + if (Equiv.symm w) s > (Equiv.symm w) t then (v - v⁻¹) • R w else 0) ∧
+          R w * R (Equiv.swap s t) = R (w * Equiv.swap s t) + if w s > w t then (v - v⁻¹) • R w else 0
+'Immanant.fixed_here' depends on axioms: [propext, Quot.sound]
+'Immanant.fixed_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.fixed_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.fixed_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.leading_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.both_conventions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.b0_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.six_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.compatible_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.base_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.witness_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.witness_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.adjacent_indices' does not depend on any axioms
+'Immanant.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.four_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.unique_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.move_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flat_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.move_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.first_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.fibre_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.mono_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.annihilate_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.pad1_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.pad2_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.pad1_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.pad2_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.five_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.evaluate_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.eta_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.ev_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.ev_zero' depends on axioms: [propext, Quot.sound]
+'Immanant.ev_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.rise_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.extend_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.annihilate_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sorted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.distant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.distant_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.adjacent_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.classical_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.classical_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.span_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.relevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.ev_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.select_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.row_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sel_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.col_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.rate_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.rate_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.flip_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.op_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.originalX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.both_versions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sorted_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.sorted_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.prod_vars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.coord_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.select_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.select_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.cyclic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.inv_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.qdet_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.alphaN_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.alpha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.unique_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.substE_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.substE_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.substE_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.substE_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Immanant.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

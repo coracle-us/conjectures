@@ -1,0 +1,286 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A sharp covariance bound from a single matroid basis exchange},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\ww}{\operatorname{wt}}
+\title[Covariance and basis exchange]{A sharp covariance bound from a single\\ matroid basis exchange}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Matroids, basis exchange, covariance, Rayleigh difference, 2-sum}
+\begin{document}
+\begin{abstract}
+Choose a random basis of a finite matroid with probability proportional to the
+product of its element weights. For any two distinct elements, the absolute
+covariance of their inclusion indicators is at most one quarter of the
+probability that they can be exchanged in the sampled basis. The constant
+is sharp. A stronger bound uses the geometric mean of the two directed
+exchange probabilities. We prove a two-sided inequality for weighted basis
+counts by composing marked matroids in series. With a suitable rescaling,
+the difference of two geometric means and the mass of common completions
+both multiply under composition.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+A single basis exchange is a local operation. Its availability in a random
+basis controls how strongly the two elements can depend on one another,
+even when their correlation is positive.
+
+Let $M$ be a finite matroid with nonnegative element weights $\lambda_g$.
+Write $\ww(A)=\prod_{g\in A}\lambda_g$ and let $B$ be a random basis with
+$\prob(B=A)=\ww(A)/Z$ for each basis $A$, where the sum $Z$ of all basis
+weights is positive. For distinct $e,f$ put $X_e=\one_{\{e\in B\}}$ and
+define the directed exchange event
+\[
+ E_{ef}=\{e\in B,\ f\notin B,\ (B\setminus\{e\})\cup\{f\}
+           \text{ is a basis}\}.
+\]
+
+\begin{theorem}\label{main}
+For every such weighted matroid and pair of elements,
+\begin{equation}\label{cov}
+ \left|\cov(X_e,X_f)\right|
+ \le \frac12\sqrt{\prob(E_{ef})\prob(E_{fe})}
+ \le \frac14\prob(E_{ef}\cup E_{fe}).
+\end{equation}
+Both constants are best possible.
+\end{theorem}
+
+For the uniform rank-one matroid $U_{1,2}$ on $\{e,f\}$ with equal positive weights,
+the covariance is $-1/4$ and the two directed exchange probabilities
+are each $1/2$. Thus equality holds throughout. At the other extreme,
+if either directed probability vanishes, the theorem implies independence
+of the two indicators.
+
+The correlation constants studied by Huh, Schr\"oter and Wang \cite{HSW}
+compare products of the four marked basis counts. Here the additional
+quantity is the weight of the sets that admit either element as a
+completion. We use a one-sided consequence of the exchange inequality
+in \cite{M}. For the reverse direction we build on the multiplication of
+Rayleigh differences under 2-sums in the proof of \cite[Theorem 3.5]{CW}.
+The extra step is to arrange exact multiplication for a difference of
+square roots. A fixed example of positive correlation then converts
+any violation on the negative side into a violation on the positive side.
+
+\section{Stripped counts}
+Give the two marks $e,f$ weight one for now. Among subsets $A$ of the
+remaining ground set define
+\[
+ \PP=\{A:A\cup\{e\}\text{ is a basis}\},\qquad
+ \QQ=\{A:A\cup\{f\}\text{ is a basis}\}.
+\]
+Write $p,q,w$ for the total weights of $\PP,\QQ,\PP\cap\QQ$ respectively.
+Let $s$ be the total weight of bases avoiding both marks, and $i$ the
+sum of $\ww(A)$ over unmarked sets $A$ for which $A\cup\{e,f\}$ is a
+basis. Set
+\[
+ x=\sqrt{pq},\qquad t=\sqrt{is},\qquad \delta=x-t .
+\]
+
+\begin{theorem}\label{root}
+For every finite matroid with two distinct marks and arbitrary nonnegative
+weights on its unmarked elements,
+\begin{equation}\label{rootineq}
+ \boxed{\left|\sqrt{pq}-\sqrt{is}\right|\le w.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{root}]
+Restore the marked weights $a=\lambda_e$ and $b=\lambda_f$.
+Then $Z=s+ap+bq+abi$. Direct expansion gives
+\[
+ \cov(X_e,X_f)=\frac{ab(is-pq)}{Z^2},\qquad
+ \prob(E_{ef})=\frac{aw}{Z},\qquad
+ \prob(E_{fe})=\frac{bw}{Z}.
+\]
+Theorem~\ref{root} gives $|is-pq|\le (x+t)w$. Since
+$Z\ge 2\sqrt{ab}(x+t)$ by two applications of the arithmetic--geometric
+mean inequality, the first bound in \eqref{cov} follows. The second
+uses the same mean inequality and disjointness of the events.
+\end{proof}
+
+For positive $s,p,q,i$, the choice
+$a=\sqrt{sq/(ip)}$, $b=\sqrt{sp/(iq)}$ makes $ap=bq$ and $abi=s$.
+This gives equality in the estimate of $Z$, so the first bound in
+\eqref{cov} for all marked weights also implies \eqref{rootineq}.
+A consequence without radicals is
+\begin{equation}\label{exclusive}
+                 (p-w)(q-w)\le is.
+\end{equation}
+Indeed $x\ge w$ and $(x-w)^2-(p-w)(q-w)=w(p+q-2x)\ge0$.
+
+\section{The one-sided estimate}
+It suffices to prove Theorem~\ref{root} for positive unmarked weights,
+since all five counts are polynomials in them. We first dispose of zero
+cells. If $is>0$, exchanging either mark out of a basis containing both
+towards one avoiding both gives $pq>0$. If $is=pq=0$ the claim is
+immediate. If $is=0<pq$, then $\PP=\QQ$. Indeed, suppose
+$A\in\PP\setminus\QQ$ and $C\in\QQ$. Exchange $e$ out of $A\cup\{e\}$
+towards $C\cup\{f\}$. Its replacement cannot be $f$, so $s>0$.
+By the insertion form of basis exchange, insert $f$ into $A\cup\{e\}$
+while deleting an element outside $C\cup\{f\}$. This element cannot
+be $e$, so $i>0$, a contradiction. Interchanging the marks gives
+the other inclusion. Thus $p=q=w$ in this case.
+
+Assume henceforth that $s,p,q,i>0$. The overlap $w$ can still vanish.
+
+\begin{lemma}\label{one}
+We have $t-x\le w$.
+\end{lemma}
+\begin{proof}
+Set $u=q-w$ and $v=p-w$. The weighted form of
+\cite[Sections 3--4, equation (4)]{M} with $k=\infty$ says
+\[
+             \frac{u}{t+u}+\frac{v}{t+v}+\frac{w}{t}\ge1.
+\]
+Here $q$ is the quantity denoted $b$ in that paper. Parallel copies of unmarked
+elements realize integral weights with the same multiplicities on
+common completions. Homogeneity and continuity extend the inequality
+to all positive weights. Multiplying by
+$t(t+u)(t+v)$ gives
+\[
+             t^3\le uvt+w(t+u)(t+v).
+\]
+Suppose $t>x$, since otherwise the conclusion is immediate. Then
+$uv\le x^2<t^2$. Using $x^2=(u+w)(v+w)$ gives
+\[
+ t^2-x^2\le w(t-w+uv/t)\le w(2t-w).
+\]
+Thus $(t-w)^2\le x^2$, as required.
+\end{proof}
+
+\section{Composition with two surviving marks}
+Let $A$ and $B$ be two marked matroids on disjoint ground sets, each
+with positive entries in the matrix
+\[
+                  F=\begin{pmatrix}s&q\\p&i\end{pmatrix}.
+\]
+Rows indicate presence of the first mark and columns presence of the
+second. Join the second mark of $A$ to the first mark of $B$ by a
+matroid 2-sum, and call the result $C=A\circ B$. The joining marks
+are neither loops nor coloops. The other marks become the first and
+second marks of $C$ in order.
+
+\begin{lemma}\label{join}
+With weights inherited on the remaining elements,
+\begin{equation}\label{mat}
+ F_C=F_A\begin{pmatrix}0&1\\1&0\end{pmatrix}F_B,\qquad
+ w_C=w_Aw_B.
+\end{equation}
+One can rescale the unmarked weights in $B$ by a common positive factor
+so that, using the resulting counts,
+\begin{equation}\label{mul}
+                         \delta_C=\delta_A\delta_B.
+\end{equation}
+Under this rescaling $\delta_B$ and $w_B$ are multiplied by the same
+positive factor.
+\end{lemma}
+\begin{proof}
+A basis of $C$ is obtained from local bases using exactly one joining
+mark, with that mark then deleted. The sizes on the two sides determine
+which joining mark was used, so each resulting basis is counted once.
+This gives the matrix product. For a common completion in $C$, strip
+both surviving marks. On side $A$ the remaining number of elements is
+either $r_A-1$ or $r_A-2$ if the first mark was used, and either
+$r_A$ or $r_A-1$ if it was absent, where $r_A$ is the rank. Thus it
+must be $r_A-1$, and similarly $r_B-1$ on side $B$. On each side the
+stripped set must therefore admit either local mark. Conversely any
+two local common completions work together. This proves the second
+identity in \eqref{mat}.
+
+Put $U=i_As_Bq_Aq_B$ and $V=s_Ai_Bp_Ap_B$. Multiplication gives
+\begin{align*}
+ x_C^2&=x_A^2x_B^2+t_A^2t_B^2+U+V,\\
+ t_C^2&=x_A^2t_B^2+t_A^2x_B^2+U+V.
+\end{align*}
+Since $\sqrt{UV}=x_Ax_Bt_At_B$, equality $U=V$ yields
+$x_C=x_Ax_B+t_At_B$ and $t_C=x_At_B+t_Ax_B$. Subtraction gives
+\eqref{mul}. Scaling all unmarked weights of $B$ by $\lambda>0$
+multiplies $s_B,p_B,q_B,i_B,w_B$ by powers of $\lambda$ with exponents
+$r_B,r_B-1,r_B-1,r_B-2,r_B-1$, respectively. Hence $U/V$ is multiplied
+by $\lambda^2$, while $\delta_B$ and $w_B$ both scale by
+$\lambda^{r_B-1}$. Taking $\lambda=\sqrt{V/U}$ using the original
+values enforces $U=V$.
+\end{proof}
+
+\section{Amplification}
+\begin{proof}[Proof of Theorem~\ref{root}]
+By Lemma~\ref{one} it remains to exclude a marked matroid $A$ with
+$\delta_A>w_A$. We need one fixed marked matroid $D$ with all four
+cells positive and $\delta_D<0$. For concreteness use the Divoux--Wang
+construction \cite{DW} as counted in \cite[Section 5]{M}. Start from
+two disjoint copies of the uniform matroid $U_{4,8}$, freely extend
+their direct sum by $e$ and then freely coextend by $f$. With unit
+weights, $H=\binom84$ and $J=\binom83$ give
+\[
+ (s_D,p_D,q_D,i_D)=(2HJ,H^2+2J^2,H^2,2HJ),\qquad
+                    \frac{i_Ds_D}{p_Dq_D}=\frac{64}{57}>1.
+\]
+In particular $w_D>0$ by Lemma~\ref{one}.
+
+If $w_A=0$, use Lemma~\ref{join} to join $A$ to a rescaled $D$.
+The result has zero overlap and strictly negative $\delta$, contradicting
+Lemma~\ref{one}. Otherwise write $\phi=\delta/w$ for objects with
+positive overlap. This quantity is unchanged by the rescaling in
+Lemma~\ref{join}. Compose $n$ copies of $A$ and then $D$, rescaling
+each new factor at the time it is appended. All four entries stay
+positive by \eqref{mat}. The resulting ratio is
+\[
+                        \phi_A^n\phi_D.
+\]
+Since $\phi_A>1$ and $\phi_D<0$, this is eventually less than $-1$,
+again contradicting Lemma~\ref{one}. This proves the result for
+positive weights. Continuity gives the full statement.
+\end{proof}
+
+\section*{Verification and scope}
+The accompanying Lean 4 development proves the square-root inequality
+for actual marked masses and both bounds in Theorem~\ref{main}.
+It derives the one-sided estimate from the signed exchange argument
+and constructs the 2-sum by basis exchange. In place of the rescaling
+argument, the formal proof joins a matroid to its reversal and repeatedly
+doubles the result before composing with the fixed positive example.
+The balancing formula in Lemma~\ref{join}, the consequence
+\eqref{exclusive}, and the two-element sharpness check are written
+arguments. The bound here leaves the optimal universal odds ratio open.
+
+We used the mathematical records of the NSF Institute for Computer-Aided
+Reasoning in Mathematics (ICARM), NSF DMS 2425401.
+
+OpenAI Codex contributed extensively to mathematical research,
+formalization, computation and writing. This preprint is primarily
+AI-generated and has not undergone human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CW} Y. Choe and D. G. Wagner,
+\href{https://doi.org/10.1017/S0963548306007541}{\emph{Rayleigh matroids}},
+Combin. Probab. Comput. 15 (2006), 765--781.
+\bibitem{DW} A. Divoux and S. Wang, Family 1 in the ICARM
+\href{https://matroid-correlation-constants.icarm.cloud/mathematics}{\emph{Matroid
+correlation constants}} catalogue, 2026.
+\bibitem{HSW} J. Huh, B. Schr\"oter and B. Wang,
+\href{https://doi.org/10.4171/JEMS/1119}{\emph{Correlation bounds for fields
+and matroids}}, J. Eur. Math. Soc. 24 (2022), 1335--1351.
+\bibitem{M} J. McBee, \emph{Exchange inequalities and the correlation
+constants of fields}, preprint, version 1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25132487}{doi:10.5281/zenodo.25132487}.
+\end{thebibliography}
+\end{document}
+

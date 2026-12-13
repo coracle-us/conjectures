@@ -1,0 +1,4 @@
+lake env leanchecker -v --fresh Immanant
+replaying Immanant with --fresh
+lake env leanchecker -v --fresh Immanant  869.09s user 15.80s system 98% cpu 15:02.10 total
+Exit code 0

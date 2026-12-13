@@ -1,0 +1,291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\setlength{\textwidth}{6.15in}
+\setlength{\textheight}{8.65in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Two trace obstructions for quantum immanants},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Imm}{\operatorname{Imm}}
+\newcommand{\tr}{\tau}
+\newcommand{\Span}{\mathcal S}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\dd}{\delta}
+\title{Two trace obstructions for quantum immanants}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Hecke algebra, quantum immanant, Jacobi--Trudi determinant, quantum matrix}
+\begin{document}
+\begin{abstract}
+We give two counterexamples to scalar trace expansions suggested by
+Problem~5.8 of Konvalinka and Skandera. We evaluate their immanant
+formula on generalized submatrices by repeating indices in order.
+For submatrices of the Jacobi--Trudi matrix itself, a diagonal
+specialization reduces the obstruction to a trace identity in degree
+three. For submatrices of the original quantum matrix, four
+coefficients in degree five separate the determinant from the span of
+all Hecke trace immanants. This obstruction holds for both principal
+minor sums and direct substitution in the quantum determinant.
+The positive quantum Goulden--Jackson identity of Jing, Liu and Zhang
+uses a different definition on repeated indices.
+\end{abstract}
+\maketitle
+
+\section{The two questions}
+
+Konvalinka and Skandera \cite[pp.~431--432]{KS} show that a proposed
+quantum analogue of the Goulden--Jackson identity, their (5.10),
+fails. Their Problem~5.8 asks for a linear combination of character
+immanants giving the determinant of a matrix $A$ of Jacobi--Trudi
+type. The problem names generalized submatrices of $A$.
+The preceding formula and example instead take generalized
+submatrices of the original quantum matrix $x$.
+We consider both choices, allowing arbitrary scalar coefficients
+and all Hecke traces. For each choice an explicit partition rules out
+every such expansion.
+
+Throughout, $K$ is a field, $v\in K^\times$, and $\dd=v-v^{-1}$.
+The generic case is $K=\mathbb C(v)$ with $v=q^{1/2}$ in \cite{KS}.
+Let $x$ be an $n\times n$ matrix of generators of the quantum
+polynomial algebra. For every two increasing rows and two increasing
+columns the corresponding block $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+satisfies \cite[(4.3)]{KS}
+\[
+ ba=vab,\quad ca=vac,\quad dc=vcd,\quad db=vbd,\quad
+ cb=bc,\quad da=ad+\dd bc .
+\]
+For a square matrix $B$ of size $r$ put
+\[
+ D(B)=\sum_{w\in S_r}(-v^{-1})^{\ell(w)}
+ B_{1,w(1)}\cdots B_{r,w(r)},
+\]
+where $\ell$ counts inversions. Write $D_I=D(x_{I,I})$ with the
+indices of $I$ listed increasingly. We distinguish two conventions
+for the coefficients in \cite[(5.8)--(5.9)]{KS}.
+\begin{equation}\label{eq:alpha}
+ \alpha_k^{\rm min}=\sum_{|I|=k}D_I,\qquad
+ \alpha_k^{\rm sub}=[t^k]D(I_n+tx).
+\end{equation}
+The first occurs in the example on p.~431 and the second makes
+entrywise substitution in the full permutation formula, with $t$
+central. The latter counts inversions involving fixed letters outside
+the selected set as well. Both give $\alpha_0=1$, and we set
+$\alpha_k=0$ outside $0\le k\le n$. For $\lambda\vdash n$ let
+\[
+ A=\bigl(\alpha_{\lambda'_i-i+j}\bigr)_{1\le i,j\le\lambda_1}.
+\]
+Use the ordinary determinant with products taken in row order.
+This specifies the expression even without any commutativity
+assumption on the directly substituted coefficients.
+
+\subsection*{Trace span}
+Let $H_r$ denote the type $A$ Hecke algebra with generators $t_i$
+satisfying the braid relations, distant commutation and
+$t_i^2=1+\dd t_i$. Write $t_w$ for the product along a reduced
+expression, in the modified basis of \cite[(4.1)]{KS}.
+For weakly increasing words $u,z$ of length $r$ selecting rows and
+columns of a matrix $B$, define
+\begin{equation}\label{eq:imm}
+ \Imm_f(B;u,z)=\sum_{w\in S_r} f(w)
+ B_{u_1,z_{w(1)}}\cdots B_{u_r,z_{w(r)}} .
+\end{equation}
+This is evaluation of the row-ordered formula of
+\cite[p.~416 and (4.5)]{KS}. Repeated rows or columns need not
+themselves form a quantum matrix. No permutation-dependent
+weight is inserted when two selected labels coincide.
+
+For a trace $\tau:H_r\to K$ put $f(w)=\tau(t_w)$. Multiplication
+by a simple generator on either side gives, for $s=s_i$,
+\begin{equation}\label{eq:trace}
+ f(sw)+[\ell(sw)<\ell(w)]\dd f(w)
+ =f(ws)+[\ell(ws)<\ell(w)]\dd f(w).
+\end{equation}
+Here brackets denote indicators. Conversely, these identities
+extend $f$ linearly on the basis to a trace since the generators
+can be moved around a product one at a time. We compose
+permutations as functions. The opposite multiplication on
+one-line labels in \cite[p.~414]{KS} interchanges the two sides of
+\eqref{eq:trace} and leaves the column word of \eqref{eq:imm} intact.
+
+Let $\Span(B)$ be the $K$-span of \eqref{eq:imm} over all sizes,
+all such pairs of words and all $f$ satisfying \eqref{eq:trace}.
+This includes every linear combination using irreducible characters.
+
+\begin{theorem}\label{thm:main}
+For either choice in \eqref{eq:alpha} the following statements hold.
+\begin{enumerate}
+\item If $v^2\ne1$, take $\lambda=(3,3,3,2,2,1,1)$ and specialize
+$x$ to a diagonal matrix of fifteen independent indeterminates.
+Then $\det A\notin\Span(A)$.
+\item If $v\ne1$, take $\lambda=(2,1,1,1)$ and let $x$ be the
+generic $5\times5$ quantum matrix. Then $\det A\notin\Span(x)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Relation to a positive identity}
+Jing, Liu and Zhang \cite[pp.~3--4, (3.3), Theorem~5.6]{JLZ}
+prove a quantum Goulden--Jackson identity using tensor-space
+matrix coefficients. The distinction matters on repeated labels.
+For instance, for $u=z=11$ the sign character in \eqref{eq:imm}
+gives $(1-v^{-1})x_{11}^2$. At generic parameter the antisymmetric
+projector kills the tensor with both indices equal, since the
+Hecke generator acts there by $v$. Our obstructions concern
+precisely \eqref{eq:imm} and are compatible with their identity.
+
+\section{Submatrices of the Jacobi--Trudi matrix}
+
+The diagonal specialization respects all the quantum matrix
+relations. The correction term $bc$ vanishes and the diagonal
+entries commute. Both sets of coefficients become elementary
+symmetric polynomials $e_k$ in the diagonal entries.
+As $\lambda'=(7,5,3)$, we obtain
+\[
+ A=\begin{pmatrix}e_7&e_8&e_9\\e_4&e_5&e_6\\e_1&e_2&e_3\end{pmatrix}.
+\]
+These nine entries are algebraically independent. Indeed the
+lexicographic leading monomial of $e_k$ is $x_{11}\cdots x_{kk}$,
+and products of the $e_k$ with distinct exponent vectors have
+distinct leading monomials.
+
+Project onto the six monomials using each row and column once,
+treating the nine entries as variables. Only $r=3$ and $u=z=123$
+can contribute. The six coefficients of every element of
+$\Span(A)$ therefore obey \eqref{eq:trace}. The determinant would
+require $f(w)=(-1)^{\ell(w)}$. With $w=s_2s_1$ and $s=s_1$,
+equation \eqref{eq:trace} gives
+\[
+ f(s_1s_2s_1)=f(s_2)+\dd f(s_2s_1),
+\]
+forcing $-1=-1+\dd$. This proves the first assertion. Any
+universal scalar identity before specialization would have
+survived this substitution.
+
+\section{Submatrices of the original quantum matrix}
+
+Now $\lambda'=(4,1)$, so $\det A=\alpha_4\alpha_1-\alpha_5$.
+Every quantum matrix relation preserves both the row and the column
+multiset. Keep only the component where each multiset is
+$\bb=11234$. The only possible four-set is $[4]$, and the singleton
+must be $1$. In direct substitution the unused fifth letter is
+fixed at the end and introduces no inversions. Thus the component is
+\begin{equation}\label{eq:target}
+ D_{[4]}x_{11}=x_{11}D_{[4]} .
+\end{equation}
+The equality follows from centrality of the full determinant in the
+leading $4\times4$ quantum matrix algebra
+\cite[(3-5), (3-21)]{Br}, with Brundan's parameter $v^{-1}$.
+The column-ordered and row-ordered determinants agree by commuting
+inverted pairs of entries in opposite corners.
+
+Use monomials with weakly increasing row indices and weakly
+increasing column indices within each row. These form
+a basis. Indeed, swapping a row descent by the defining relations
+reduces row inversions in every resulting term, and ties can then
+be sorted by scalar factors. This gives a spanning set of the same
+size in each degree as the monomial basis in
+\cite[(3-10)]{Br}, since both orders have one monomial per matrix
+of entry multiplicities. The integral basis there specializes to
+every $K$ and $v\ne0$.
+
+For an element with these margins, record the coefficients
+$a,b,c,d$ of four ordered monomials specified by their column words.
+Removing the first letter in \eqref{eq:target} gives the permutation
+in the leading determinant, hence
+\begin{equation}\label{eq:values}
+\begin{array}{c|rrrr}
+ & a & b & c & d\\
+ \text{column word}&11243&11342&12134&12143\\ \hline
+ x_{11}D_{[4]}&-v^{-1}&v^{-2}&-v^{-1}&v^{-2}.
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:relation}
+The component of each element of $\Span(x)$ satisfies
+\begin{equation}\label{eq:test}
+ c+d=(1+v)(a+vb).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The only contributing words are $u=z=\bb$. Fix a trace $\tau$
+on $H_5$ and put $C=1+t_1$ and $P=1+vt_1$. For the first two
+column words the two permutations of the labels of the repeated
+column give
+\[
+ a=\tau(t_4 C),\qquad b=\tau(t_3t_4 C).
+\]
+For the last two words the shortest representatives are $s_2$
+and $s_2s_4$. For either representative $w$ there are four
+possibilities $w,s_1w,ws_1,s_1ws_1$, with lengths
+$\ell(w),\ell(w)+1,\ell(w)+1,\ell(w)+2$. Left multiplication
+interchanges the two equal labels, and right multiplication
+reverses the first two positions. The latter contributes the
+factor $v$ when those columns are sorted in the first row. Thus
+\[
+ c=\tau(Ct_2 P)=(1+v)\tau(t_2P),\qquad
+ d=\tau(Ct_2t_4 P)=(1+v)\tau(t_2t_4P).
+\]
+The simplifications use cyclicity and $PC=(1+v)P$.
+
+It remains to compare four pairs of traces.
+\begin{align*}
+ \tau(t_4)&=\tau(t_2),&
+ \tau(t_1t_4)&=\tau(t_2t_4),\\
+ \tau(t_3t_4)&=\tau(t_1t_2),&
+ \tau(t_1t_3t_4)&=\tau(t_1t_2t_4).
+\end{align*}
+Each generator is invertible with inverse $t_i-\dd$.
+By the braid relations, conjugation by $t_1t_2t_3t_4$ sends $t_i$
+to $t_{i+1}$ for $i\le3$. Its square gives the first and third
+equalities. Conjugation by $t_1t_2$ sends $t_1$ to $t_2$ while
+fixing $t_4$. Finally let $w_0$ be the longest permutation in
+$S_5$. The generator rules give $t_i t_{w_0}=t_{w_0}t_{5-i}$,
+because $s_iw_0=w_0s_{5-i}$ and both products shorten length.
+This conjugation sends $t_1t_2t_4$ to $t_4t_3t_1$. Cyclicity
+and distant commutation give the last equality. Expanding $C$ and
+$P$ now yields \eqref{eq:test}.
+\end{proof}
+
+For the determinant, \eqref{eq:values} gives $a+vb=0$ but
+$c+d=(1-v)/v^2\ne0$. This proves the second assertion of
+Theorem~\ref{thm:main}. The argument uses no coefficients on the
+other four-sets and makes no assumption about minimal degree.
+
+\section*{Verification and disclosure}
+
+The accompanying Lean~4 project verifies both finite obstructions
+for the stated fields and parameters. For the five-letter test it
+constructs a linear functional on words that kills every defining
+relation in every left and right context. This checks the
+separation without invoking the basis and centrality results
+used in the written proof. It also verifies the trace condition
+for matrix families satisfying the two generator multiplication
+rules. The interpretation of the cited problem and comparison
+with other immanant definitions are part of the written argument.
+The source archive includes a separate Laurent polynomial check
+of \eqref{eq:values} and \eqref{eq:test}.
+
+OpenAI Codex contributed extensively to the mathematics, formal
+proofs, computations and writing. This unrefereed preprint is
+primarily AI-generated and has not undergone human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Br} J. Brundan,
+\emph{The $q$-Schur category and polynomial tilting modules for quantum
+$\mathrm{GL}_n$}, Pacific J. Math. \textbf{336} (2025), 63--112.
+\href{https://doi.org/10.2140/pjm.2025.336.63}{doi:10.2140/pjm.2025.336.63}.
+\bibitem{JLZ} N. Jing, Y. Liu and J. Zhang,
+\emph{Quantum Littlewood correspondences},
+\href{https://arxiv.org/abs/2505.00406v1}{arXiv:2505.00406v1} (2025).
+\bibitem{KS} M. Konvalinka and M. Skandera,
+\emph{Generating functions for Hecke algebra characters},
+Canad. J. Math. \textbf{63} (2011), 413--435.
+\href{https://doi.org/10.4153/CJM-2010-082-7}{doi:10.4153/CJM-2010-082-7}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,948 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp rank thresholds for multilevel Toeplitz matrices},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Sharp rank thresholds for Toeplitz matrices]{Sharp rank thresholds for multilevel Toeplitz matrices}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{moment problem, Vandermonde decomposition, low rank, bound entanglement, Hankel index, sums of squares}
+\begin{document}
+
+
+\newcommand{\ot}{\otimes}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\RRp}{\mathbb{RP}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Rk}{r_*}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rankone}[1]{[#1]}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\wk}{\widehat k}
+\newcommand{\sm}{\setminus}
+
+\begin{abstract}
+A positive semidefinite multilevel Toeplitz matrix need not
+have a positive representing measure. We determine the
+smallest rank at which this failure can occur, proving the
+rank conjecture of Qian and Zhang in their first preprint version. Below the threshold the
+matrix has a Vandermonde decomposition of length equal to
+its rank. At the threshold every failure is confined to two
+coordinates of degrees at least two or three coordinates of
+degrees $(a,1,1)$. The remaining coordinates are fixed atoms.
+
+The proof uses real symmetric shifts on a Gram space. We
+bound the dimension of that space from two sets of boundary
+columns. When the dimension is too small, one of the shifts
+has spectral projectors that preserve all the moment
+identities. We also give a normal form for the three-coordinate
+case and explicit rational examples at the threshold. The same
+rank is optimal for detecting strictly positive polynomials
+outside the associated sum-of-squares cone.
+\end{abstract}
+\maketitle
+
+\section{The threshold and the active coordinates}
+
+Let $m=(m_1,\ldots,m_k)$ be a list of positive integers.
+Index rows and columns by
+$\Lambda_m=\prod_{i=1}^k\{0,\ldots,m_i\}$. A Hermitian matrix
+$T$ is multilevel Toeplitz if $T_{p,q}$ depends only on $p-q$.
+For $\zeta\in\TT^k$ on the unit torus write
+\[
+       v_m(\zeta)_p=\prod_i\zeta_i^{p_i},\qquad [u]=uu^*.
+\]
+A positive representation means
+$T=\sum_l w_l[v_m(\zeta_l)]$ with $w_l>0$. This is equivalent
+to having a positive representing measure. Indeed after fixing
+the diagonal, the normalized matrices obtained by integration
+belong to the convex hull of a compact set in finite dimension.
+Allow the empty sum for zero.
+
+The following number uses positions in the list, so that
+equal degrees at different positions may be used together.
+Define
+\begin{align}
+ \Rk(m)=\min\big(&\{2(m_i+m_j)-2:
+           i<j,\ m_i,m_j\ge2\}\nonumber\\
+      &{}\cup \{2(m_i+m_j+m_l)-2:i<j<l\}\big),
+      \qquad \min\varnothing=\infty .
+ \label{eq:threshold}
+\end{align}
+For $k\ge2$ this is $r(m)$ of Qian and Zhang
+\cite[Section 5.4]{QZ}.
+
+\begin{theorem}[Sharp rank threshold]\label{thm:main}
+Let $T$ be a PSD multilevel Toeplitz matrix of rank $r$.
+If $r<\Rk(m)$ there is a positive representation using
+exactly $r$ atoms. If $\Rk(m)<\infty$ there are matrices of
+rank $\Rk(m)$ with no such representation of any length.
+\end{theorem}
+
+\begin{theorem}[Structure at first failure]\label{thm:boundary}
+Suppose $T$ is a PSD multilevel Toeplitz matrix of rank
+$\Rk(m)<\infty$ and has no positive
+representation. After permuting coordinates it is the tensor
+product of one matrix with no positive representation and a
+single atom on all the remaining coordinates. The first
+factor has one of the following lists of degrees.
+\begin{enumerate}
+\item $(a,b)$ with $a,b\ge2$ and $2a+2b-2=\Rk(m)$.
+\item $(a,1,1)$ with $a\ge1$ and $2a+2=\Rk(m)$.
+\end{enumerate}
+The converse holds for a nonrepresentable PSD multilevel Toeplitz factor of the
+indicated rank. In the real coordinates below all the shifts
+of a first failure are uniquely determined on a fixed Gram
+realization in a regular chart.
+\end{theorem}
+
+Qian and Zhang gave \eqref{eq:threshold}, the upper examples
+at equality and several exact cases, including the
+computer-assisted $(3,2,1)$ case. They proved decomposability
+through rank four for $(3,2,2)$ and asked specifically about
+rank five. Their general conjecture is item 4 on page 33 of
+the first version of \cite{QZ}. It is the lower bound in
+Theorem~\ref{thm:main}. For two coordinates of degrees at least two,
+the lower bound follows from Blekherman,
+Sinn and Velasco \cite[Examples 6.16 and 6.18]{BSV}.
+For sharpness see \cite[Theorems 31 and 33(a)]{QZ}.
+The earlier Vandermonde criterion of Yang, Xie and Stoica
+\cite{YXS} requires rank below the shortest side length and
+also gives uniqueness there. We make no general uniqueness
+claim for the measure. We distinguish the new localization
+in Theorem~\ref{thm:boundary} from the extremality and
+range criterion proved conditionally in \cite[Proposition 34]{QZ}.
+
+\begin{example}
+For degrees $(3,2,2)$ the threshold is six. Every matrix of
+rank at most five has a positive representation. At rank six
+a failure must be the tensor product of a $(2,2)$ failure and
+a fixed phase atom on the degree-three coordinate. For
+$(a,b,1)$ with $a,b\ge2$, a first failure has rank $2a+2b-2$
+and the singleton is always fixed. For $(a,1,1)$ the first
+failure uses all three coordinates.
+\end{example}
+
+\subsection*{Interpretations}
+By the moment dictionary of \cite{QZ}, the threshold is also
+the smallest rank of a Toeplitz state on grouped qubits that
+is not fully separable. Equivalently this determines the
+Hankel index of a product of projective lines in the embedding
+of multidegree $m$, using the convention of infinity when
+there is no higher-rank extreme ray. We explain the latter
+statement below. We do not deduce vanishing of the Koszul
+cohomology groups suggested in \cite{QZ}. Our proof works
+directly with finite-dimensional Gram spaces.
+
+\section{Real coordinates and symmetric shifts}
+
+Write $e_d(u,v)=(u^{d-p}v^p)_{p=0}^d$, and
+$e_d(x)=e_d(1,x)$. The real problem is to decompose a PSD
+matrix
+\begin{equation}\label{eq:real}
+             G_{p,q}=s_{p+q},\qquad p,q\in\Lambda_m
+\end{equation}
+into positive multiples of
+$[\bigotimes_i e_{m_i}(u_i,v_i)]$ with each real pair
+$(u_i,v_i)$ nonzero. We call \eqref{eq:real} the Hankel
+identities. In each coordinate they are equivalent to the
+identities that move one unit between the two indices while
+remaining in the box. In particular an exchange of just that
+coordinate between the two indices preserves each entry.
+
+\begin{lemma}[Real form]\label{lem:cayley}
+The real and torus problems correspond by an invertible
+congruence preserving rank, representability, lengths and
+tensor products over coordinates.
+\end{lemma}
+\begin{proof}
+We recall the change of basis in \cite[Lemma 36]{QZ}.
+In degree $d$ take the complex matrix sending $e_d(u,v)$ to
+the vector with entries
+$(u-\ii v)^{d-p}(u+\ii v)^p$. It is invertible as an
+invertible substitution on binary forms. A real nonzero pair
+gives the phase $(u+\ii v)/(u-\ii v)$, with a common nonzero
+factor, and every phase is obtained in this way. Thus the
+tensor product congruence identifies the atom projectors
+up to positive scale. Over the reals these projectors span
+the respective linear spaces. For the real space this follows
+by independence of the monomials in each degree $2m_i$, and
+for the Hermitian space by independence of the torus
+characters. The two PSD sections therefore correspond, as
+do their positive representations.
+\end{proof}
+
+\subsection{Choosing coordinates on the projective lines}
+Write $G_{p,q}=\langle g_p,g_q\rangle$ with the $g_p$
+spanning a real Euclidean space $H$ of dimension $r$.
+In direction $i$ let $D_i$ be the span of the columns
+$g_p$ with $p_i<m_i$. We can arrange that a symmetric
+operator $A_i$ on $H$ satisfies
+\begin{equation}\label{eq:shift}
+       A_i g_p=g_{p+e_i}\quad(p_i<m_i),
+\end{equation}
+where $e_i$ in a subscript denotes an index step.
+The operators need not commute on $H$.
+
+\begin{lemma}[Regular coordinates]\label{lem:regular}
+Real invertible binary changes in the individual coordinates
+give \eqref{eq:shift} simultaneously. These changes preserve
+the Hankel identities in both directions for any Gram
+weighting $\langle Tg_p,g_q\rangle$ with $T$ symmetric.
+\end{lemma}
+\begin{proof}
+View the column map as linear on multihomogeneous polynomials
+with the monomial basis, so that the Hankel identities make
+the bilinear form factor through multiplication. This property
+is preserved by each binary substitution and its inverse.
+Fix one direction, and let $M,N$ take the shorter coefficient
+space to $H$ by multiplication by its two variables followed
+by the column map. Then $M^TN=N^TM$. Except for finitely
+many real $t$,
+\[
+                     \ker(M+tN)\subseteq\ker N.
+\]
+In fact for each exceptional $t$ take $u_t$ with
+$Mu_t=-tNu_t$, $Nu_t\ne0$. For two different parameters
+the displayed symmetry makes $Nu_t$ orthogonal to $Nu_s$.
+
+Use the first variable plus $t$ times the second as new
+first variable, retaining the second. The new pair of maps
+is $M+tN,N$ up to the same invertible change on the shorter
+domain. Changes on other axes only precompose both maps
+by a common invertible map. Thus all shifts on the indicated
+spans are well defined simultaneously. The Gram identities
+make the partially defined maps symmetric on their domains.
+In an orthogonal splitting into domain and its complement,
+the missing off-diagonal block is fixed by transpose.
+Choose any symmetric block on the complement.
+\end{proof}
+
+For two distinct coordinates $i,j$ let $W=W_{ij}$ denote
+the span shortened by one in both. We have
+\begin{equation}\label{eq:rectangle}
+       A_i W\subset D_j,\qquad [A_i,A_j]W=0 ,
+\end{equation}
+where $[A,B]=AB-BA$. The statements are direct applications
+of \eqref{eq:shift}. We use $W$ even if it is smaller than
+$D_i\cap D_j$.
+
+
+\section{Counting two boundaries}
+
+Fix $i,j$, write $a=m_i$, $b=m_j$, $A=A_i$, $B=A_j$.
+Use $g(p,q,h)$ for the columns with these two exponents and
+remaining indices $h$. For a polynomial $f$ of degree at most
+$a$, write $g(f,q,h)$ for the linear combination obtained by
+using its coefficients in the first index. In particular
+the monomial $x^p$ selects exponent $p$.
+
+\begin{lemma}\label{lem:one}
+If $\dim D_j-\dim W\ge2$, then $\dim D_j\ge2(a+1)$.
+\end{lemma}
+\begin{proof}
+Choose a map $P:H\to\RR^2$ vanishing on $W$ with $P D_j=\RR^2$.
+Then the $P g(a,q,h)$, $q<b$, span $\RR^2$.
+Restrict the $a+1$ pairs of linear forms $PA^l$, $0\le l\le a$,
+to $D_j$. In any relation take the largest $l$ used.
+Testing on $g(a-l,q,h)$, $q<b$, kills all lower powers and
+forces both coefficients at $l$ to vanish. The claim follows.
+\end{proof}
+
+\begin{lemma}[Two boundaries]\label{lem:two}
+Suppose $a,b\ge2$ and
+\[
+       \dim D_i-\dim W\ge2,\qquad
+       \dim D_j-\dim W\ge2.
+\]
+Then
+\begin{equation}\label{eq:count}
+    r\ \ge\ \operatorname{codim}_H W+2(a+b-2)
+           \ \ge\ 2(a+b)-2 .
+\end{equation}
+At equality $r=2(a+b)-2$ both $D_i$ and $D_j$ equal $H$, and
+the columns $g(0,0,h)$ span a line.
+\end{lemma}
+\begin{proof}
+There is a single map $P:H\to\RR^2$ vanishing on $W$
+such that
+\begin{align*}
+         &P g(a,q,h),\quad q<b,\\
+         &P g(p,b,h),\quad p<a
+\end{align*}
+each span $\RR^2$. Indeed the determinant for a chosen
+independent pair modulo $W$ on each boundary is a nonzero
+polynomial in the entries of a map on $H/W$. Their product
+is nonzero.
+
+We first compress the second list. There is a polynomial $u$
+of degree at most $a-2$ such that the vectors
+\begin{equation}\label{eq:compress}
+             P g(u,b,h),\qquad P g(xu,b,h)
+\end{equation}
+jointly span $\RR^2$. Choose two independent members of
+the second list with smallest possible gap between their
+exponents $s\le t$. If $t-s\le1$, use $u=x^{\min(s,a-2)}$.
+Otherwise every projected vector at a strictly intermediate
+exponent is zero. Such a vector must lie on both of the two
+distinct lines. So $u=x^s+x^{t-1}$ works.
+
+Take a basis of the annihilator $W^\circ$ in $H^*$, and
+adjoin the following pairs of linear forms.
+\begin{equation}\label{eq:families}
+       PA^l\quad(1\le l\le a-2),\qquad
+       PB^d u(A)\quad(1\le d\le b).
+\end{equation}
+These are linearly independent. To see this, first take the
+largest $d$ present in a relation and test against
+$g(p,b-d,h)$ for $p=0,1$. These vectors lie in $W$. All the
+$A$ terms vanish on them since $p+l\le a-1$. After applying
+$u(A)$ the first degree is still at most $a-1$. All lower
+$B$ terms vanish, and the surviving pair has exactly the
+readings \eqref{eq:compress}. Both its coefficients are zero.
+Once the $B$ terms are gone, test the largest remaining
+power $l$ on $g(a-l,q,h)$ as in Lemma~\ref{lem:one}.
+This proves \eqref{eq:count}. This part of the proof only
+needs the shifts on the rectangular array. It does not use
+symmetry, positivity or global commutation.
+
+At equality $\operatorname{codim}_H W=2$, so both shortened
+spaces are full, and the displayed family together with the
+annihilator basis spans $H^*$. All its members except the
+last pair $PB^b u(A)$ vanish on $g(0,0,h)$ and $g(1,0,h)$.
+Thus with $H_0=\Span\{g(0,0,h)\}$,
+\[
+                \dim(H_0+AH_0)\le2,\qquad
+                \dim(H_0+BH_0)\le2,
+\]
+where the second bound follows by reversing the two roles.
+If $\dim H_0=2$ both operators preserve $H_0$. Since the
+whole array is obtained from $H_0$ by these operators,
+this contradicts $r\ge6$. The same generation property
+excludes dimension zero.
+\end{proof}
+
+\section{Spectral projections that preserve moments}
+
+For a symmetric operator $T$ the identity in coordinate $j$
+for the weighted Gram matrix
+$\langle Tg_p,g_q\rangle$ means precisely
+\begin{equation}\label{eq:inherited}
+       \langle TA_j u,v\rangle=\langle Tu,A_j v\rangle
+                         \qquad (u,v\in D_j).
+\end{equation}
+In particular, for a polynomial in $A_i$ the identity in
+coordinate $i$ holds automatically.
+
+\begin{lemma}\label{lem:skew}
+If $\dim D_j-\dim W_{ij}\le1$ then \eqref{eq:inherited}
+holds for every polynomial in $A_i$, in particular every
+spectral projection associated to one distinct eigenvalue.
+\end{lemma}
+\begin{proof}
+Write $A=A_i$, $B=A_j$, $D=D_j$ and $W=W_{ij}$.
+Let $C_l=[A^l,B]$. Each $C_l$ is real skew-symmetric.
+Induct on $l$ to show that its bilinear form vanishes on
+$D\times D$, starting with $C_0=0$. Since
+\[
+                    C_{l+1}=C_l A + A^l[A,B],
+\]
+equation~\eqref{eq:rectangle} and the induction hypothesis
+show that the new form vanishes on $W\times D$. By skew
+symmetry it descends on $D\times D$ to an alternating form
+on $D/W$. This space has dimension at most one, so the form
+vanishes. Interpolation on the distinct real eigenvalues
+gives the assertion about projections.
+\end{proof}
+
+\begin{lemma}[A direction for the split]\label{lem:choose}
+If $2\le r<\Rk(m)$, some nonscalar $A_i$ has the property
+that every polynomial in it preserves all the Hankel identities.
+\end{lemma}
+\begin{proof}
+If all $A_i$ were scalar, all columns would lie on the
+line through $g_0$ or be zero, impossible. Call a coordinate
+repeated if its degree is at least two. Among repeated
+directions with nonscalar operator choose $i$ of maximal
+$\dim D_i$. If there is no such direction, choose any
+nonscalar singleton.
+
+For any other nonscalar repeated direction $j$, the choice
+implies $m_i\ge2$ and $\dim D_j\le\dim D_i$. Were the
+increment of $D_j$ over $W_{ij}$ at least two,
+Lemma~\ref{lem:two} would contradict $r<\Rk(m)$.
+Thus Lemma~\ref{lem:skew} treats every such $j$. Scalar
+directions satisfy \eqref{eq:inherited} automatically.
+
+If at least two singleton directions $j,l$ remain other
+than $i$, then $r<2(m_i+1)$ by the triple $i,j,l$.
+Lemma~\ref{lem:one} gives an increment at most one for
+each remaining singleton, and Lemma~\ref{lem:skew} applies.
+If just one remains, the weighted Gram matrix is symmetric
+under total transpose and under exchanging each other
+coordinate separately. Thus it also has the last exchange
+symmetry, which in degree one is the entire Hankel condition.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Use induction on rank, keeping the box fixed. The zero case
+is immediate. In rank one the shifts in a regular chart
+are scalar, giving an atom. In higher rank take the operator
+of Lemma~\ref{lem:choose} and split $H$ into its distinct
+eigenspaces. Each orthogonal projection gives a PSD Hankel
+summand. The projected columns span the corresponding
+eigenspace, so the ranks add to $r$ and each is strictly
+smaller. Apply induction and undo the binary changes.
+The length is minimal by the rank of a sum of rank-one
+matrices.
+\end{proof}
+
+\begin{remark}
+For multiple eigenvalues, inheritance is guaranteed for
+projection onto the entire eigenspace. An arbitrary resolution into lines
+need not preserve the other identities. The proof allows
+a new regular chart at each subsequent split.
+\end{remark}
+
+
+\section{Localization at the threshold}
+
+Here we consider PSD multilevel Toeplitz matrices and their
+real Hankel counterparts at rank $r=\Rk(m)<\infty$. We call
+a matrix at this rank without a positive representation a
+first failure. The following consequence, in conditional
+form, is due to Qian and Zhang \cite[Proposition 34]{QZ}.
+
+\begin{proposition}\label{prop:range}
+At this rank a positive representation exists if and only
+if the range contains an atom vector. Equivalently, failure
+occurs if and only if the space of Hermitian Toeplitz matrices
+supported on the range has real dimension one. The same
+holds in real Hankel coordinates with real symmetric matrices.
+\end{proposition}
+\begin{proof}
+From an atom in the range one may subtract a positive multiple
+of its projector up to the first rank drop. To see this,
+restrict to the range and whiten the positive matrix there.
+The lower-rank result gives a decomposition of what remains.
+There is exactly one rank lost, since one rank-one projector
+was subtracted. Thus a representation at this rank, whenever
+one exists, can again be chosen with length equal to rank.
+Conversely any decomposition supplies an atom in the range.
+
+If the supported space has dimension larger than one, take
+a nonzero trace-zero matrix in it. This is indefinite. Moving
+in both directions to the first rank drop gives the original
+matrix as a convex combination of lower-rank positive matrices
+of the same type. Conversely a representation of rank greater
+than one gives at least two independent supported projectors.
+\end{proof}
+
+This also identifies the Hankel index. An extreme ray of the
+PSD Hankel section of rank greater than one cannot have a
+positive representation. A first failure is extreme by
+Proposition~\ref{prop:range}. The section is exactly the
+dual sum-of-squares cone on the indicated product of real
+projective lines, since multiplication of the indexed monomials
+gives their index sums.
+
+\subsection{Removing fixed factors}
+Fix a first failure and work in a regular real chart.
+If a rank-one evaluation
+projector factors off, remove it. This preserves rank and
+failure. A representation after removal could be tensored
+with the fixed factor. Conversely a positive representation
+before removal yields one after removal by taking a nonzero
+positive slice in the discarded coordinate. The threshold
+of the shorter list cannot decrease, and cannot increase
+strictly by the lower bound. Repeat until no single atom
+factors off. We call the remaining coordinates active.
+
+We may work anew in regular coordinates after removal. Every
+$A_i$ is now nonscalar, since a scalar shift makes the columns
+geometric in $i$. For every $i$ some spectral summand must
+violate the Hankel identities in another direction. Otherwise
+the spectral split would give a positive decomposition by
+the strict bound.
+
+We will also use two facts about that split.
+First, if a direction of degree $a$ has distinct eigenvalues
+$\lambda_1,\ldots,\lambda_s$ with spectral projections
+$P_1,\ldots,P_s$, then
+\begin{equation}\label{eq:slices}
+     G=\sum_{l=1}^s [e_a(\lambda_l)]\ot R_l,\qquad
+     R_l=\operatorname{Gram}\big(P_l g(0,h)\big)_h.
+\end{equation}
+For every $0\le p\le 2a$ the matrix $\sum_l\lambda_l^p R_l$
+obeys the residual Hankel identities. If $s\le 2a+1$,
+Vandermonde inversion recovers each $R_l$ as a linear
+combination of such matrices, impossible here.
+Second, if a rank-one projector on a real tensor is
+Hankel in a coordinate, the tensor factors out an evaluation
+vector in that coordinate. Indeed the exchange symmetry
+sets all two-by-two minors of the flattening to zero.
+The single-coordinate projector is then itself Hankel.
+In one direction the rank-one case of the shift argument
+gives the evaluation vector, allowing the point at infinity
+in the original coordinates.
+
+\subsection{Repeated coordinates}
+Suppose some active degree is at least two. Choose $i$ of
+maximal $\dim D_i$ among those directions. If for some
+other repeated $j$ we have $\dim D_j-\dim W_{ij}\ge2$,
+then the two boundary increments are both at least two.
+Hence for $a=m_i$, $b=m_j$,
+\[
+                 \Rk(m)=r\ge2(a+b)-2\ge\Rk(m).
+\]
+Lemma~\ref{lem:two} shows that $g(0,0,h)=z_h v$ for some
+nonzero $v$. Applying the shifts gives
+$g(p,q,h)=z_h A_i^p A_j^q v$. This factors off $[z]$
+on the other coordinates. Its Hankel identities follow
+by taking a nonzero diagonal block. It is therefore a single
+atom, so no other active coordinates remain.
+
+Otherwise Lemma~\ref{lem:skew} gives inheritance of every
+other repeated coordinate by the spectral summands in $i$.
+There must be at least two singletons since a last singleton
+is automatic. There cannot be three or more, since that would
+give $r=4\le2a+1$ in \eqref{eq:slices}. With exactly two,
+say $j,k$, the triple bound and \eqref{eq:slices} force
+\[
+                   2a+2\le s\le r\le2a+2 .
+\]
+The summands have rank one. By the second fact above,
+\[
+              R_l=[\operatorname{vec}(M_l)\ot z_l],
+\]
+where $M_l$ is a real two-by-two matrix on the singletons
+and $z_l$ is an evaluation product on the other repeated
+coordinates. The defect of the singleton exchange consists
+of signed copies of $(\det M_l)[z_l]$ and zero entries.
+The Vandermonde matrix on the $r$ eigenvalues with rows
+$0,\ldots,r-2$ has one-dimensional kernel, all of whose
+nonzero vectors have full support. Applying this to each
+entry of the defect shows that the matrices
+$(\det M_l)[z_l]$ are proportional and nonzero. Otherwise
+all identities would hold. Hence the $z_l$ are proportional,
+so there are no further active coordinates.
+
+\subsection{Only singletons}
+Here $r=4$. There must be at least three coordinates.
+We give the elementary argument, noting that the
+three-coordinate reduction also follows from the rank-four
+multipartite PPT theorem of Chen and {\DJ}okovi\'c \cite{CD}.
+For the latter application use the real state \eqref{eq:real},
+which is invariant under every partial transpose. A complex
+product decomposition can be averaged over the individual
+transposes to give one by real products, since the real
+part of each local projector is PSD.
+
+Choose any $i$ and apply \eqref{eq:slices}. There must be
+four distinct eigenvalues, for otherwise all identities are
+inherited by Vandermonde interpolation. Thus $R_l=[y_l]$.
+We show that every other direction $j$ fails inheritance.
+If the exchange in $j$ holds in all four terms then
+$y_l=u_l\ot z_l$ with $u_l$ on that position. Choose another
+direction $k$ whose exchange fails. Denote that exchange
+minus the identity by $\Delta_k$. Its defects have the form
+\[
+                 [u_l]\ot\Delta_k([z_l]).
+\]
+By the three-row Vandermonde relation these four tensors
+are all proportional and nonzero. Hence all $u_l$ are
+proportional, making $j$ a fixed factor, a contradiction.
+
+For each ordered pair $i,j$, Lemmas~\ref{lem:skew}
+and~\ref{lem:one} now give $\dim D_j=4$ and
+$\dim W_{ij}\le2$. Since $D_j=W_{ij}+A_iW_{ij}$,
+$\dim W_{ij}=2$. Take three distinct directions $i,j,k$
+and let $Z$ be the span of the columns whose exponents in
+all three positions are zero. If $\dim Z=2$, then
+$Z=W_{ij}=W_{ik}$. Consequently $A_kZ\subset W_{ij}=Z$
+and $A_jZ\subset W_{ik}=Z$. Generating all the columns
+shortened in $i$ would give $D_i=Z$, impossible.
+The same generation property excludes $Z=0$. Thus
+$\dim Z=1$. Applying the three shifts factors off a
+rank-one matrix on all remaining coordinates, necessarily
+an evaluation projector by the rank-one observation above.
+
+\subsection{Full shortened spans}
+For a surviving pair this follows from Lemma~\ref{lem:two}.
+For a triple $(a,1,1)$ order the directions as $i,j,k$.
+Splitting in $i$ must fail inheritance in $j$, since otherwise
+$k$ follows automatically. By Lemma~\ref{lem:skew},
+$\dim D_j-\dim W_{ij}\ge2$. Lemma~\ref{lem:one} gives
+$\dim D_j\ge2a+2=r$ and its proof gives $a$ independent
+pairs $PA_i^l$, $1\le l\le a$, restricted to $W_{ij}$. Thus $\dim W_{ij}=2a$.
+The same reasoning gives $D_k=H$. A split in $j$
+must fail inheritance in $i$, so
+$\dim D_i-\dim W_{ij}\ge2$ as well. This yields $D_i=H$.
+Fixed evaluation factors have finite affine parameters in a
+regular real chart, since an infinite parameter would give
+a zero column followed by a nonzero column. They have full
+shortened spans too. When removing them, regularity of the
+other directions is unchanged, as seen by restricting to
+their zeroth entries. This proves Theorem~\ref{thm:boundary}.
+
+
+\section{How to recognize and construct first failures}
+
+The following test will be useful on both kinds of active
+lists. In a real chart let $D_i=H$. The shift $A_i$ is then
+unique. If $G$ has a positive representation, each $R_l$
+in \eqref{eq:slices} has one as well. To prove this, realize
+the columns as vectors of monomial values at the putative
+atoms, with square roots of the weights attached. The column
+span in that realization is isometric to $H$. An atom at
+infinity in coordinate $i$ would have every shortened column
+zero on its row, yet some column would be nonzero there.
+Fullness excludes it. Thus the shift on the whole span
+is the restriction of diagonal multiplication by the finite
+values of that coordinate. The spectral projections on the
+span select the corresponding sets of atoms, by polynomial
+interpolation. Taking zeroth entries in $i$ proves the test.
+It applies to an arbitrary number of atoms.
+
+For an active pair in regular coordinates at the threshold,
+failure is equivalent to both shortened spans being full
+and the two shifts not commuting. Indeed commuting full
+shifts have a simultaneous orthonormal eigenbasis and yield
+a representation by applying powers to $g(0,0)$. Conversely,
+in any representation, full shifts are restrictions of
+commuting diagonal multiplications. Fullness for every
+failure was proved above.
+
+For $a=1$ the following is the known three-qubit construction
+and normal form of Garberg, Irgens and Myrheim
+\cite[Section 4.3.1]{GIM} and Qian and Zhang
+\cite[Theorem 16, its proof and Proposition 18]{QZ}.
+In their coordinates $x_l=(1,\lambda_l)$,
+$u_l=\operatorname{vec}(M_l)$, the quadratic form on
+$u_l$ is $2\det M_l$, and the span condition is simply
+independence of the four $u_l$. The formula extends to all
+$a\ge2$ by using a longer Vandermonde relation and a shortened
+column span.
+
+\begin{proposition}[Triple normal form]\label{prop:triple}
+Let $a\ge1$ and $r=2a+2$. In a regular chart every first
+failure on $(a,1,1)$ has the form
+\begin{equation}\label{eq:triple}
+ G=\sum_{l=1}^r [e_a(\lambda_l)\ot\operatorname{vec}(M_l)],
+ \qquad
+ \det M_l=\frac{\gamma}{\prod_{h\ne l}(\lambda_l-\lambda_h)}
+\end{equation}
+for distinct real $\lambda_l$, real two-by-two matrices $M_l$
+and a common nonzero real $\gamma$. The columns
+\[
+          \big(\lambda_l^p(M_l)_{uv}\big)_{l=1}^r ,
+      \quad 0\le p<a,\quad u,v\in\{0,1\},
+\]
+span $\RR^r$. Conversely any such data give a first failure,
+with no other chart hypothesis needed.
+\end{proposition}
+
+\begin{proof}
+A first failure cannot have a fixed factor, since all shorter
+lists here have infinite threshold. The spectral split on
+the first coordinate must have $r$ distinct eigenvalues,
+as in \eqref{eq:slices}. Fullness gives the span condition.
+The only additional relations for the two singletons are
+the vanishing of $\sum_l\lambda_l^p\det M_l$ for
+$0\le p\le2a$. By Lagrange interpolation the nullspace
+is precisely the displayed line. If the determinants all
+vanished we would have a representation.
+
+Conversely the identities give a PSD Hankel matrix. The
+span condition gives rank $r$ and the unique shift in the
+first direction acts by the diagonal entries $\lambda_l$.
+Each individual residual $[\operatorname{vec}(M_l)]$
+violates the singleton exchange condition, so the test
+at the start of this section rules out a representation.
+\end{proof}
+
+\begin{remark}
+The span condition matters. For instance the diagonal
+matrices $M_l=\diag(1,c_l)$ with the reciprocal derivatives
+$c_l$ below satisfy the determinant equations. Their cross
+blocks vanish by interpolation. The result is a sum of two
+univariate moment matrices on the fixed sectors $00$ and $11$
+and is representable.
+\end{remark}
+
+\subsection{Rational examples}
+For distinct rational nodes $\lambda_1,\ldots,\lambda_r$ put
+\[
+ c_l=\frac{1}{\prod_{h\ne l}(\lambda_l-\lambda_h)},\qquad
+ \sum_l c_l \lambda_l^p=
+ \begin{cases}
+   0&0\le p\le r-2,\\
+   1&p=r-1.
+ \end{cases}
+\]
+The identity is the leading-coefficient formula in Lagrange
+interpolation. It gives the following alternative to the
+upper constructions of \cite{QZ}.
+
+\smallskip\noindent
+\textit{Triple $(a,1,1)$.}
+Use $r=2a+2$ and take
+\[
+       M_l=
+       \begin{pmatrix}
+          1&\lambda_l^a\\
+          \lambda_l^{a+1}&\lambda_l^{2a+1}+c_l
+       \end{pmatrix}.
+\]
+The determinant is $c_l$. The first three entries times
+powers below $a$ include powers $0$ through $2a$. The last
+entry, with multiplier one, pairs with $c$ to give
+$1+\sum_l c_l^2$. This proves the span condition.
+
+\smallskip\noindent
+\textit{Pair $(a,b)$, $a,b\ge2$.}
+Put $r=2a+2b-2$ and
+\[
+ \kappa=1+\max_l\frac{|\lambda_l|^{2b}}{|c_l|},\qquad
+ y_l=(1,\lambda_l^2,\ldots,\lambda_l^{2(b-1)},
+                       \lambda_l^{2b}+\kappa c_l)^T .
+\]
+Set $G=\sum_l[e_a(\lambda_l)\ot y_l]$.
+For each individual $[y_l]$ the only Hankel discrepancies
+compare the last entry times entry $j$, $0\le j\le b-2$,
+with another product of the same index sum. Up to sign
+these differences are $\kappa c_l\lambda_l^{2j}$.
+The weighted sums vanish by interpolation since $2a+2b-4=r-2$.
+Thus $G$ is PSD Hankel.
+
+The shortened first-coordinate columns coming from the
+first $b$ entries include every power $0,\ldots,a+2b-3$
+since $a\ge2$. Choose one column for each distinct power.
+These $a+2b-2$ evaluation columns are independent.
+The $a$ linear functionals with rows
+$(c_l\lambda_l^u)_l$, $0\le u<a$, annihilate them.
+Pairing these functionals against the $a$ remaining columns
+gives the positive definite matrix
+\[
+  \left(\sum_l c_l(\lambda_l^{2b}+\kappa c_l)
+                              \lambda_l^{u+p}\right)_{0\le u,p<a}.
+\]
+Every weight is positive and the nodes are distinct.
+Consequently all $r$ dimensions are present already in
+the shortened span. The unique first shift is diagonal
+at the nodes, and none of the rank-one residuals is Hankel.
+This proves nonrepresentability.
+
+Every minimizing triple in \eqref{eq:threshold} has at least
+two singletons, since otherwise a pair in it gives a smaller
+value. Thus the two constructions cover all finite thresholds
+by tensoring with rational fixed atoms. Lemma~\ref{lem:cayley} gives
+the complex Toeplitz versions over $\mathbb Q(\ii)$.
+This finishes the upper bound in Theorem~\ref{thm:main}.
+
+\begin{remark}
+These examples require only the first shift in the displayed
+coordinates. For instance in the pair construction,
+$g(2,b-2)=g(0,b-1)$, but the two successors in the second
+direction differ by the nonzero vector $(\kappa c_l)_l$ up to
+sign. In the triple example $g(a,0,0)=g(0,0,1)$ with unequal
+successors in the second direction. One must first regularize
+to apply the full-shift conclusions simultaneously.
+\end{remark}
+
+\section{A strict separator with a rational margin}\label{sec:dual}
+
+For the two rational constructions just given, one can certify a strictly positive
+polynomial outside a specified sum-of-squares cone using
+only rational matrix operations. We give the constants since
+the mere absence of an atom in a range would otherwise give
+a margin only by compactness. Work first on an active list.
+Let $V$ be the real matrix whose $l$th column is
+$e_a(\lambda_l)\ot y_l$, with $y_l=\operatorname{vec}(M_l)$
+in the triple case. Let $V_0$ delete rows with first exponent $a$,
+and put $G=VV^T$. The previous section gives full column rank
+already in $V_0$.
+
+For a pair set $q(y)=y_0y_b-y_1y_{b-1}$, and for a triple
+set $q(\operatorname{vec}M)=\det M$. Define
+\begin{align*}
+ d&=\min_l\frac{|q(y_l)|}{\|y_l\|^2},&
+ L&=\max_l|\lambda_l|,&
+ s&=\min_{i\ne j}|\lambda_i-\lambda_j|,\\
+ K&=4(1+L)\max(1,1/s),&
+ B&=2+8K^2\,\tr(V^TV)\,\tr((V_0^TV_0)^{-1}),&
+ \eta&=\frac{d^2}{32B}.
+\end{align*}
+In particular $d,\eta>0$. Write
+\[
+         P=I-V(V^TV)^{-1}V^T,\qquad H=P-\eta I .
+\]
+
+\begin{proposition}\label{prop:margin}
+For every real evaluation product $x$ of these degrees,
+\[
+             x^T Hx\ \ge\ \eta\|x\|^2,\qquad
+             \tr(HG)=-\eta\tr(G)<0.
+\]
+Thus $x^THx$ is not a sum of squares of real polynomials,
+even with unrestricted degrees. If $F$ is the matrix of Lemma~\ref{lem:cayley},
+the polynomial $v_m(\zeta)^*F^{-*}HF^{-1}v_m(\zeta)$ is
+at least $\eta\,2^{-\sum_i m_i}$ on the unit torus and is
+not a sum of squared moduli of analytic polynomials supported
+on $\Lambda_m$.
+\end{proposition}
+\begin{proof}
+Normalize $x$ to length one and take unit first binary
+parameters $(u,v)$. Write $x=Vz+e$ by orthogonal projection,
+so $\|e\|=\epsilon=\|Px\|$. Denote by subscripts $0,1$
+the first-coordinate rows at consecutive exponents
+$0,\ldots,a-1$ and $1,\ldots,a$. Since $u x_1=v x_0$,
+\[
+    \|V_0\diag(u\lambda_l-v)z\|
+             =\|v e_0-u e_1\|\le2\epsilon.
+\]
+With at most one exception, $|u\lambda_l-v|\ge1/K$.
+Indeed if $|u|\le1/(2(1+L))$ then $|v|\ge\sqrt3/2$
+and $|u\lambda_l|\le1/2$. Otherwise distinct $u\lambda_l$
+are separated by at least $2/K$. Choose $j$ to be the
+possible exception or any index if none. Inverting on the
+column space gives
+\[
+     \sum_{l\ne j}|z_l|^2
+        \le4K^2\epsilon^2\tr((V_0^TV_0)^{-1}).
+\]
+Hence the squared distance of $x$ to the line through column
+$j$ is at most $B\epsilon^2$, using $\|V\|_{\rm op}^2\le
+\tr(V^TV)$ and $(a'+b')^2\le2(a'^2+b'^2)$.
+
+The same distance is at least the distance of the unit vector
+$y_j/\|y_j\|$ to the line through the residual factor of $x$.
+This follows by multiplying the absolute inner products of
+the two unit factors. The latter line consists of zeros of
+$q$. On the unit ball $q$ is $4$-Lipschitz by expanding its
+two products. Projecting the unit vector onto that line
+therefore gives a distance at least $d/4$. Thus
+$\epsilon^2\ge d^2/(16B)=2\eta$. This proves the lower
+bound, and $PV=0$ gives the trace.
+
+Any real polynomial squares summing to the given multiform
+would have factors of degree $m_i$ in each pair $i$.
+To see this, scale just that pair by an indeterminate.
+The highest powers among the factors contribute a nonzero
+sum of squares at twice the maximum exponent. Likewise
+for the lowest powers, after ignoring zero factors.
+The target has only exponent $2m_i$, forcing both extrema to
+equal $m_i$. This works independently for every pair.
+A sum of squares in the indicated degrees would give a
+PSD Gram matrix with identical polynomial, hence the same
+pairing with every Hankel matrix by collecting index sums.
+This contradicts the negative pairing. For the torus take
+unit real binary parameters in each coordinate. The image
+under $F$ differs from $v_m(\zeta)$ by a unit scalar, and
+the norm squared of the real product is at least
+$2^{-\sum_i m_i}$ by retaining a largest endpoint in each
+factor. A squared-modulus representation in the box would
+give a PSD Gram matrix with the same pairing against
+$FGF^*$ by collecting index differences, again a contradiction.
+\end{proof}
+
+To include the other coordinates in a larger list, use the
+same torus polynomial independent of them. Setting the
+extra phases to one would restrict any box representation
+to the active box. In the real version multiply by the
+squared norms of the extra evaluation factors and specialize
+their parameters to $(1,0)$ for the same conclusion.
+The separating test extends by tensoring with the
+corresponding atoms. Conversely every PSD Toeplitz matrix
+of rank below the threshold is nonnegative as a functional
+on every nonnegative polynomial in this frequency space,
+by Theorem~\ref{thm:main}. Thus the minimum rank of a test
+separating even a \emph{strictly} positive polynomial from
+the box sum-of-squares cone is exactly \eqref{eq:threshold}.
+The support restriction on analytic factors applies to the
+torus assertion. With unrestricted degrees, every strictly
+positive trigonometric polynomial is a finite sum of
+analytic squared moduli \cite[Theorem 5.1]{DR}. The real
+statement excludes polynomial squares of arbitrary degrees.
+
+\section{Limits and checks}
+
+The proofs determine the first rank and the coordinates that
+can support a first failure. Above that rank no such restriction
+is claimed. The proof of the lower bound needs an appropriate
+choice of shift. For example a larger degree by itself does
+not imply that its shortened span has maximal dimension.
+
+The strict bound and sharpness constructions in real and
+complex coordinates have been proved in Lean for a finite
+index type. In that formulation one splits
+off a single nontrivial spectral projector and its complement
+and inducts on the Gram dimension. The real coordinate change
+preserves the projected identities, so each branch may use
+its original indices. The dimension proof uses the two-monomial
+compression above. The proof of the real polynomial statement uses the full
+polynomial ring and also certifies that possible squares
+would have to have the specified multidegree.
+The active-coordinate classification at equality, the detailed
+three-coordinate normal form and the explicit rational margin
+rely on written proofs. The accompanying Lean~4.33.1 project
+uses compactness for the existence of strict separation.
+The supporting computations check examples of the sharpness
+constructions and their separation certificates.
+
+\paragraph{Disclosure.}
+OpenAI Codex contributed extensively to the mathematical arguments,
+formalization, computation and writing. This preprint is primarily
+AI-generated and has not undergone human review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BSV} G. Blekherman, R. Sinn and M. Velasco,
+\emph{Do sums of squares dream of free resolutions?},
+\arx{1607.03551}.
+\bibitem{CD} L. Chen and D. \v{Z}. {\DJ}okovi\'c,
+\emph{Separability problem for multipartite states of rank at
+most four}, \arx{1301.2372}.
+\bibitem{DR} M. A. Dritschel and J. Rovnyak,
+\emph{The operator Fej\'er--Riesz theorem}, \arx{0903.3639}.
+\bibitem{GIM} \O. S. Garberg, B. Irgens and J. Myrheim,
+\emph{Extremal states of positive partial transpose in a system
+of three qubits}, \arx{1212.5036}.
+\bibitem{QZ} L. Qian and T. Zhang, \emph{Bound entanglement as
+a trigonometric moment problem}, \arx{2611.24473v1}.
+\bibitem{YXS} Z. Yang, L. Xie and P. Stoica,
+\emph{Vandermonde decomposition of multilevel Toeplitz matrices
+with application to multidimensional super-resolution},
+\arx{1505.02510}.
+\end{thebibliography}
+\end{document}

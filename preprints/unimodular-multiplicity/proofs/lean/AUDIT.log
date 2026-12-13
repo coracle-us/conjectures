@@ -1,0 +1,136 @@
+Fresh source copy with shared dependency cache and no project build outputs.
+SHA256 9347dac01b1b196c277ecb8c5362a67dd482bb79c1340399461a5efc17d1f279 PhaseOne/Adjustment.lean
+SHA256 615ec3e4b0db232ddcf1d339644b21e3aa9fc8ae3e8e701497b2dee220730423 PhaseOne/Alternate.lean
+SHA256 e9a39498383cc0ce1106fb34a2995dc26d4985df5b5418890b0d9448c7f99311 PhaseOne/Carrier.lean
+SHA256 4a7b036effec61f8df915540ee57fdedb8800e34c2c86e7a3d78fc5f4fb9e3f0 PhaseOne/Cayley.lean
+SHA256 21ada40072adf1930f7d835d73f246dcfb8048d1ff8c0f8b8123d75ca060b41f PhaseOne/Differences.lean
+SHA256 a04dfa260bdca24df2d4a173a3347b22faefba6fdca94e796b02ef7610730245 PhaseOne/Energy.lean
+SHA256 ca066f18e234e687fe772b696308d59ba00394b3bf8f2c51f04b0b360fe35360 PhaseOne/Maximum.lean
+SHA256 beee1723bb6452182b28d51a445769de3051e19f22a96cb0da9d8423e0f820b4 PhaseOne/Pulse.lean
+SHA256 9352e8a1892fc4676027396e2c73137efba4b64f806a906328c43a83d86b6fde PhaseOne/Samples.lean
+SHA256 3309efa4e0895f0b6efc5a6819444f9314fd60502b3472f1ac409fed7f2005c8 PhaseOne/Small.lean
+SHA256 d3e20783333d2fb37ecfe4bfd6e4026dc49a2b0f62e3366ded2e0ccbb9694645 PhaseOne/Solve.lean
+SHA256 fe7b748bb943afdfc73b2c00b331a54074879f7c84a71301689452255f0ce625 PhaseOne/Test.lean
+SHA256 054f6bc60d871910d1c2ff4718295828ad5adeebdf38e6e2ede178983823dbd7 PhaseOne/Theorem.lean
+SHA256 5f69a63675b6b2f86273ab0caed7d99750d475e3ca8d9b7e902008db48b8f2e2 PhaseOne/Trace.lean
+SHA256 c8435fbdaa2e98e901cde5ad600db2ef77c1151d2d252b514f39101f6e40350f PhaseOne/Upper.lean
+SHA256 695eb055db91c35d01214b71578265adef40777e1e6c319c22a37d6577a042bc PhaseOne.lean
+SHA256 ebda80b272f12ee5bf9cc08b5bb69d92f9bf19b2670ee7c207bdb97fa93bc813 check.py
+SHA256 95144b367b9b2549c5eebf8feaa444b1c3301cef44c5d1e6100bdc8bfa61c15b lake-manifest.json
+SHA256 d3285211f9bea51bfcea20e87422ce4b95fedeee9d7f42cdf3e3b61767ae5a15 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 9032 tracked entries SHA256 c271fbfc2c15efec72a164f58978dcc708ad541a4addd24dca55a4ad9f5b9be8
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb 35 tracked entries SHA256 ee2e0aa6812fb1ccc8a2e98659ade51cf70e823398a1b50b7d59697c8dddb766
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 15 tracked entries SHA256 ef6798353d9ca2302bc1204a60c55f3c9f25d39009305661af981d902ae5322c
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 56 tracked entries SHA256 29f73da6ef1a3536e0de522e7a13667fb5f70bf4709477ffde48b1040e262585
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 111 tracked entries SHA256 9f885320dd4e1ba2848bd57e6bd718cbc5a2209101860bbfa5fcdfa0f64fb1a5
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e 258 tracked entries SHA256 efb174c04d00a3bd4882bc7eb4d8d7b171202d0be3247441dccc74418b83b0a7
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 35 tracked entries SHA256 c3685fec05af7e6ef792c6025ece70792dd187722e03430788e994a616890627
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d 290 tracked entries SHA256 d2f85476a6cb03e7042e71fb07a8d15e01a6e480ec13e13cfccd21bf42b02247
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f 12 tracked entries SHA256 828b9dcd2853ad94d4fdd5d76118d5702503c276dcae73e1cabfc48e628f32d5
+Clean source scan 16 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2404 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-5no1klsy/CheckAll.lean
+def PhaseOne.Low : ℕ → (ℕ → ℂ) → Prop :=
+fun x x_1 => Nat.brecOn (motive := fun x => (ℕ → ℂ) → Prop) x PhaseOne.Low._f x_1
+def PhaseOne.space : ℕ → (n : ℕ) → Submodule ℂ (PhaseOne.Vec n) :=
+fun m n =>
+  { carrier := {x | ∃ p, PhaseOne.Low m p ∧ x = PhaseOne.takeV n p}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def PhaseOne.Long : ℕ → ℕ → Prop :=
+fun m n => 32 * m ^ 2 ≤ n
+def PhaseOne.wave : ℕ → ℂ → (ℕ → ℂ) → ℂ :=
+fun n z p => ∑ j ∈ Finset.range n, z ^ j * p j
+def PhaseOne.turn : ℂ → ℂ → ℂ :=
+fun z w => z * ((1 + PhaseOne.tangent z w) / (1 - PhaseOne.tangent z w))
+def PhaseOne.step : {n : ℕ} → ℕ → PhaseOne.Vec n → PhaseOne.Vec n :=
+fun {n} m w => w - (PhaseOne.proj m n) (PhaseOne.phase w)
+def PhaseOne.build : {n : ℕ} → PhaseOne.Vec n → Polynomial ℂ :=
+fun {n} w => ∑ j, Polynomial.C (w.ofLp j) * Polynomial.X ^ ↑j
+def PhaseOne.pulse : ℕ → ℝ → ℝ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℝ → ℝ) x PhaseOne.pulse._f x_1
+def PhaseOne.Admissible : ℕ → Polynomial ℂ → Prop :=
+fun d F => F.natDegree = d ∧ ∀ j ≤ d, ‖F.coeff j‖ = 1
+PhaseOne.binomial_solution {m n : ℕ} (hn : PhaseOne.Long m n) :
+  ∃ w,
+    (∀ (j : Fin n), ‖w.ofLp j‖ = 1) ∧
+      (∀ (j : Fin n), ‖w.ofLp j - Complex.I ^ ↑j‖ ≤ 1 / 3) ∧ ∀ k < m, ∑ j, w.ofLp j * ↑((↑j).choose k) = 0
+PhaseOne.multiplicity_at_one (m d : ℕ) (h : 32 * m ^ 2 ≤ d + 1) :
+  ∃ F,
+    F ≠ 0 ∧
+      F.natDegree = d ∧
+        (∀ j ≤ d, ‖F.coeff j‖ = 1 ∧ ‖F.coeff j - Complex.I ^ j‖ ≤ 1 / 3) ∧
+          (Polynomial.X - 1) ^ m ∣ F ∧ m ≤ Polynomial.rootMultiplicity 1 F
+PhaseOne.pulse_obstruction (F : Polynomial ℂ) (hu : ∀ j ≤ F.natDegree, ‖F.coeff j‖ = 1) {k : ℕ}
+  (h : (Polynomial.X - 1) ^ (k + k + 1) ∣ F) : (↑k + 1) ^ 4 < 2 * (↑F.natDegree + 1) ^ 2
+PhaseOne.upper_bound {m : ℕ} (F : Polynomial ℂ) (hu : ∀ j ≤ F.natDegree, ‖F.coeff j‖ = 1)
+  (h : (Polynomial.X - 1) ^ m ∣ F) : m ^ 2 < 6 * (F.natDegree + 1)
+PhaseOne.multiplicity_upper (F : Polynomial ℂ) (hu : ∀ j ≤ F.natDegree, ‖F.coeff j‖ = 1) :
+  Polynomial.rootMultiplicity 1 F ^ 2 < 6 * (F.natDegree + 1)
+PhaseOne.optimal_order (d : ℕ) :
+  ∃ M,
+    (∃ F, PhaseOne.Admissible d F ∧ Polynomial.rootMultiplicity 1 F = M) ∧
+      (∀ (G : Polynomial ℂ), PhaseOne.Admissible d G → Polynomial.rootMultiplicity 1 G ≤ M) ∧
+        M ^ 2 < 6 * (d + 1) ∧ d + 1 < 32 * (M + 1) ^ 2 ∧ (32 ≤ d + 1 → d + 1 < 128 * M ^ 2)
+'PhaseOne.Low.front_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.Low.back_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.Low.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.joint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.all_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.point_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.mirror_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.err_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.step_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.moment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.binomial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.multiplicity_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.pulse_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.multiplicity_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseOne.optimal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhaseOne CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE PhaseOne.Adjustment CONSTANTS 16 THEOREMS 13 FULL 12
+MODULE PhaseOne.Alternate CONSTANTS 16 THEOREMS 12 FULL 9
+MODULE PhaseOne.Carrier CONSTANTS 10 THEOREMS 8 FULL 8
+MODULE PhaseOne.Cayley CONSTANTS 43 THEOREMS 40 FULL 21
+MODULE PhaseOne.Differences CONSTANTS 28 THEOREMS 19 FULL 19
+MODULE PhaseOne.Energy CONSTANTS 14 THEOREMS 12 FULL 12
+MODULE PhaseOne.Maximum CONSTANTS 4 THEOREMS 3 FULL 3
+MODULE PhaseOne.Pulse CONSTANTS 30 THEOREMS 21 FULL 18
+MODULE PhaseOne.Samples CONSTANTS 26 THEOREMS 21 FULL 20
+MODULE PhaseOne.Small CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE PhaseOne.Solve CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE PhaseOne.Test CONSTANTS 13 THEOREMS 12 FULL 8
+MODULE PhaseOne.Theorem CONSTANTS 6 THEOREMS 5 FULL 5
+MODULE PhaseOne.Trace CONSTANTS 11 THEOREMS 10 FULL 9
+MODULE PhaseOne.Upper CONSTANTS 8 THEOREMS 8 FULL 5
+AXIOM UNION OK
+AXIOM REPORT 16 modules 241 constants, 198 theorem constants, 162 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose PhaseOne
+replaying PhaseOne.Test
+replaying PhaseOne.Cayley
+replaying PhaseOne.Theorem
+replaying PhaseOne.Maximum
+replaying PhaseOne.Solve
+replaying PhaseOne.Adjustment
+replaying PhaseOne.Upper
+replaying PhaseOne.Small
+replaying PhaseOne.Samples
+replaying PhaseOne.Pulse
+replaying PhaseOne.Carrier
+replaying PhaseOne.Energy
+replaying PhaseOne.Differences
+replaying PhaseOne.Alternate
+replaying PhaseOne.Trace
+replaying PhaseOne
+KERNEL REPLAY 16 modules
+leanchecker EXIT 0
+FRESH SOURCE CHECK EXIT 0

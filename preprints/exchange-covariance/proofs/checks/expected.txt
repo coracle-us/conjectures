@@ -1,0 +1,7 @@
+2 5 10 positive overlap, all cells positive, ties 0
+3 16 106 positive overlap, all cells positive, ties 0
+4 68 922 positive overlap, all cells positive, ties 0
+5 406 9042 positive overlap, all cells positive, ties 0
+6 3807 123252 positive overlap, all cells positive, ties 0
+positive marked diagrams on <=5 labels (fixed pair) 117
+products checked 13689 total distinct bases counting each product separately 294912

@@ -1,0 +1,4 @@
+Degree 3 trace-space dimension 3 and sign excluded
+Degree 5 contextual relations 7128
+Degree 5 trace-space dimension 7 and trace test zero
+Degree 5 target -1/4

@@ -1,0 +1,1 @@
+degree 5 support 24 projection [{-1: -1}, {-2: 1}, {-1: -1}, {-2: 1}] trace terms 12 trace remainder 0 target {-1: -1, -2: 1}

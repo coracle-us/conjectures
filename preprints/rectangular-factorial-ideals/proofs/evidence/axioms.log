@@ -1,0 +1,154 @@
+def Rectangular.C : {A : Type} → [CommRing A] → A → ℕ → ℕ → (ℕ → ℕ) → A :=
+fun {A} [CommRing A] Q r m z =>
+  (∏ j ∈ Finset.range m, Rectangular.interval Q (∑ i ∈ Finset.range (j + 1), z i + j) (r + j)) *
+    ∏ j ∈ Finset.range m, Rectangular.interval Q 0 (z j) ^ (m - j)
+def Rectangular.J : {A : Type} → [inst : CommRing A] → A → ℕ → ℕ → Ideal A :=
+fun {A} [CommRing A] Q r m => Ideal.span {t | ∃ z, ∑ i ∈ Finset.range (m + 1), z i = r ∧ t = Rectangular.C Q r m z}
+def Rectangular.entryIdeal : {A : Type} → [inst : CommRing A] → {ι : Type} → Matrix ι ι A → Ideal A :=
+fun {A} [CommRing A] {ι} G => Ideal.span {t | ∃ i j, t = G i j}
+def Rectangular.hypotheses : {A : Type} →
+  [CommRing A] → {ι : Type} → [Fintype ι] → [DecidableEq ι] → A → ℕ → ℕ → Matrix ι ι A → Matrix ι ι A → Prop :=
+fun {A} [CommRing A] {ι} [Fintype ι] [DecidableEq ι] Q r m G H =>
+  Rectangular.entryIdeal G = Rectangular.J Q r m ∧
+    Rectangular.entryIdeal H ≤ Rectangular.J Q m r ∧
+      ∃ U V, G * ↑U * H * ↑V = (∏ i ∈ Finset.range r, Rectangular.interval Q i (m + i)) • 1
+def Rectangular.Formula : Prop :=
+∀ (p r m : ℕ) [Fact (Nat.Prime p)] [inst : (Rectangular.P p).IsPrime] (A : Type) [inst_1 : CommRing A]
+  [inst_2 : Algebra (Polynomial ℤ) A] [IsLocalization.AtPrime A (Rectangular.P p)],
+  p < r →
+    r < 2 * p →
+      r ≤ m →
+        have Q := -(algebraMap (Polynomial ℤ) A) Polynomial.X;
+        have Y := (algebraMap (Polynomial ℤ) A) (Polynomial.cyclotomic (if p = 2 then 4 else p) ℤ);
+        Rectangular.J Q r m =
+          Ideal.span {t | ∃ k ≤ r - p, t = (1 + Q) ^ (r * r / 4 + k * (m - r + k)) * Y ^ (r - p - k)}
+def Rectangular.Local : Prop :=
+∀ (p r m : ℕ) [Fact (Nat.Prime p)] [inst : (Rectangular.P p).IsPrime] (A : Type) [inst_1 : CommRing A]
+  [inst_2 : Algebra (Polynomial ℤ) A] [IsLocalization.AtPrime A (Rectangular.P p)] (ι : Type) [inst : Fintype ι]
+  [inst_3 : DecidableEq ι] (G H : Matrix ι ι A),
+  p < r →
+    r < 2 * p →
+      r ≤ m →
+        Rectangular.hypotheses (-(algebraMap (Polynomial ℤ) A) Polynomial.X) r m G H →
+          ¬Rectangular.diagonalizable G ∧ ¬Rectangular.diagonalizable H
+def Rectangular.Global : Prop :=
+∀ (r m : ℕ) (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι] (G H : Matrix ι ι (LaurentPolynomial ℤ)),
+  3 ≤ r →
+    r ≤ m →
+      Rectangular.hypotheses (LaurentPolynomial.T 1) r m G H →
+        ¬Rectangular.diagonalizable G ∧ ¬Rectangular.diagonalizable H
+'Quantum.inc_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.prefix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.test_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.test_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.test_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.small_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.many_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.floor_gap' depends on axioms: [propext, Quot.sound]
+'Quantum.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.test_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.sub_hooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.legendre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.cap_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.cap_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.pref_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.divide_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.lower_pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.two_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.bertrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.initial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.initial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.total_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.res_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.order_pos' depends on axioms: [propext, Quot.sound]
+'Quantum.root_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.not_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.res_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.denom_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.local_spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.lifted_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.local_associate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.local_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.mem_entries' depends on axioms: [propext, Quot.sound]
+'Quantum.left_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.right_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.entries_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.product_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.diag_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.matrix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.diag_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.diag_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Point.hook_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.both_obstructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.flag_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.prod_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.mul_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.hooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.per_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.chain_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.chain_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.cutoff' depends on axioms: [propext, Quot.sound]
+'Quantum.Spot.local_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.profile_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.init_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.idx_big' depends on axioms: [propext, Quot.sound]
+'Quantum.far_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.value_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.reduce_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.profile_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.map_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.num_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.num_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.num_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.num_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.num_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.num_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.flag_mul' depends on axioms: [propext]
+'Quantum.Spot.prime_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.chain_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.entries_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Diag.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.HookPair.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.laurent_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.triangular_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.sheet_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.square_over_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.switch_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.sheet_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.eval_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.transpose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.factor_hook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Point.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Point.hook_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.lose_prime' depends on axioms: [propext]
+'Quantum.Point.no_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.threshold_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.cap_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.square' depends on axioms: [propext, Quot.sound]
+'Quantum.Spot.next_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.parameter_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.minus_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.root_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.eval_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.odd_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantum.Spot.at_root' depends on axioms: [propext, Classical.choice, Quot.sound]

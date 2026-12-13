@@ -4,6 +4,8 @@ Jon McBee · [ORCID 0009-0000-7524-4470](https://orcid.org/0009-0000-7524-4470) 
 
 [Manuscript](https://github.com/coracle-us/conjectures/blob/main/preprints/permutation-averages/manuscript.pdf) · [LaTeX source](paper/main.tex) · [Exact examples](proofs/witnesses.py) · [Supporting Lean proofs](proofs/Pencil.lean) · [Licenses](LICENSES.md)
 
+[Version 1.0 DOI 10.5281/zenodo.25139435](https://doi.org/10.5281/zenodo.25139435) · [Zenodo record](https://zenodo.org/records/25139435) · [All versions](https://doi.org/10.5281/zenodo.25139434) · [Release checks](RELEASE.md)
+
 ## What survives averaging?
 
 Take a homogeneous real stable polynomial of degree d in m variables with nonnegative coefficients, value one at the all-ones vector and all first derivatives there equal to d/m. When does averaging the polynomial over a permutation group preserve stability for every such input?

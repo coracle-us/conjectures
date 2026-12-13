@@ -14,7 +14,11 @@ The [Lean file](proofs/Pencil.lean) contains ten supporting lemmas. They compile
 
 ## Archived files
 
-The Zenodo record contains the paper and its source ZIP. The expanded sources, PDF and this release note are covered by the [GitHub manifest](SHA256SUMS).
+The [Zenodo record](https://zenodo.org/records/25139435) contains the paper and source ZIP. For the exact files below, cite the version DOI above. The [all-versions DOI](https://doi.org/10.5281/zenodo.25139434) follows the latest edition.
+
+After publication we downloaded both files without signing in. All 11 files in the ZIP matched [the corresponding GitHub snapshot](https://github.com/coracle-us/conjectures/tree/aa6868cb64532ed56aff01d1a9d0c6c11873d9cc/preprints/permutation-averages). From a fresh extraction on the release machine we repeated the Python and Lean checks and rebuilt the six-page PDF byte for byte. The build reused the local TeX bundle and pinned Lean dependencies.
+
+The [current manifest](SHA256SUMS) covers the GitHub files. Alongside the sources, GitHub includes the PDF, this release note and the manifest. The GitHub README also links to the archive.
 
 | File | SHA-256 |
 | --- | --- |

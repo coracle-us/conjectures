@@ -1,0 +1,97 @@
+name = "latin-squares"
+version = "0.1.0"
+defaultTargets = ["Crest", "Crossing"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+# Unmodified libraries from the upstream alon-tarsi-26-v1 tag.
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "AlonTarsiOrders"
+
+[[lean_lib]]
+name = "Rotation"
+moreLeanArgs = ["-s", "131072"]
+
+[[lean_lib]]
+name = "Positive"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "AlonTarsiConstants"
+
+[[lean_lib]]
+name = "Rect"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "StableContent"
+
+[[lean_lib]]
+name = "Flags"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Socle"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Onset"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Ladder"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Carry"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Bridge"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Summit"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Insertion"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Passage"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Retain"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Universal"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Crest"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Trail"
+moreLeanArgs = ["-s", "131072"]
+
+[[lean_lib]]
+name = "Pivot"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Migrate"
+moreLeanArgs = ["-s","131072"]
+
+[[lean_lib]]
+name = "Crossing"
+moreLeanArgs = ["-s","131072"]

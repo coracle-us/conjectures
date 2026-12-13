@@ -1,0 +1,18 @@
+Prime-power congruences for circuit polynomials
+Jon McBee, 2026
+
+Original proof code and the restoration helper are provided under the MIT
+license in LICENSE. The exposition is licensed under CC BY 4.0.
+
+The Lean toolchain file and Lake dependency manifest are unchanged from
+Nils Juenemann's latin-squares-lean, tag alon-tarsi-26-v1, commit
+57f595ada67e2de391d15ea9907c8fd84fba9fd3.
+https://github.com/totallyunknown/latin-squares-lean/tree/alon-tarsi-26-v1
+
+The Lake configuration was adapted to build the libraries used in this
+project. The Common and AlonTarsiOrders libraries are obtained separately
+from the same upstream revision. They remain unchanged. The corresponding
+Apache License 2.0 is reproduced in lean/LICENSE.
+Copyright (c) 2026 Nils Juenemann.
+
+Other dependencies retain their respective licenses.

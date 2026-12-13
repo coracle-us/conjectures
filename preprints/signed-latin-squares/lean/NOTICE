@@ -1,0 +1,21 @@
+Latin squares and determinant content
+Coracle, 2026
+
+This directory includes work by Nils Juenemann, copyright (c) 2026
+Nils Juenemann, under the Apache License, Version 2.0 (LICENSE).
+
+1. The Common and AlonTarsiOrders libraries, their root modules,
+   lean-toolchain and lake-manifest.json are reproduced unchanged from
+   https://github.com/totallyunknown/latin-squares-lean/tree/alon-tarsi-26-v1
+   Trail/Split.lean adapts the cycle-set split in AlonTarsiOrders/Lucas.lean
+   to transition systems. The Lake configuration has been adapted to
+   include the proof libraries in this supplement.
+
+2. The eight modules in AlonTarsiConstants are reproduced unchanged from
+   https://github.com/totallyunknown/alon-tarsi-constants/tree/083e1c9ae009f85d022675a95b40faa7943cf66b/lean
+   Rect/Rows.lean adapts the substitution argument from Transport.lean.
+   Rect/Diagonal.lean and Rect/MinorTest.lean adapt the coefficient
+   expansion and adjointness arguments from Cayley.lean.
+
+The source headers and the Apache 2.0 license are preserved. This
+attribution implies no endorsement by the upstream authors.

@@ -1,0 +1,705 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Joint cancellation of polynomial amplitude drift with equal-duration pulses},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Polynomial amplitude drift]{Joint cancellation of polynomial amplitude drift with equal-duration pulses}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{composite pulses, polynomial drift, joint Taylor coefficients, power sums, quantum control}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\HHh}{\mathcal A}
+\newcommand{\ov}{\overline}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Pol}{\mathcal P}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+
+
+\begin{abstract}
+Consider consecutive equatorial $\pi$ pulses of equal duration whose
+only control variables are their phases. An unknown scalar amplitude
+error along the active axis is a polynomial in time of degree at most
+$n$. For every fixed $r\ge1$ we prove existence of phases cancelling
+every error coefficient of total degree one through $r$, including
+all mixed terms, at every count $N\ge\exp(C_r\log^2(n+2))$.
+One may prescribe any equatorial half-turn at odd counts and any
+vertical rotation at even counts, up to global phase. The independent
+error equations have full differential rank at a solution.
+We construct a sparse family of signed moment cancellations, rotate
+selected prefixes and fill the intervening sites with solutions for
+lower polynomial degree. At first order a separate sharp multiplicity
+theorem gives the asymptotic minimum odd count $4(n+1)^2/\pi^2$.
+\end{abstract}
+\maketitle
+
+\section{The error model and results}
+
+Let $X=-i\sigma_x$, $Y=-i\sigma_y$, $Z=-i\sigma_z$ for the Pauli
+matrices, so $[X,Y]=2Z$ and cyclically. Put
+$A_\theta=X\cos\theta+Y\sin\theta$. We consider a single qubit driven
+by $N$ consecutive rectangular $\pi$ pulses, of fixed ideal Rabi rate
+$\Omega>0$ and common duration $\Delta=\pi/\Omega$. During pulse
+$l$ the generator is
+\[
+                 \tfrac12(\Omega+\beta(t))A_{\phi_l}.
+\]
+Here $\beta$ is real. The angles $\phi_l$ are chosen once for the
+class of drifts. There are no gaps, detuning errors, other noise
+terms or costs for changing phases in this model. The error propagator
+is the inverse of the ideal propagator times the actual propagator.
+Throughout, a target gate is specified up to global phase.
+
+\begin{theorem}\label{main}
+Fix an integer $r\ge1$. For every integer $n\ge0$ and every integer
+\begin{equation}\label{count}
+                         N\ge\exp(C_r\log^2(n+2))
+\end{equation}
+there are phases such that for every polynomial $\beta$ of degree at
+most $n$ the error propagator is identity through total degree $r$
+in its $n+1$ coefficients at zero. All mixed terms are included.
+For odd $N$ the ideal gate may be any prescribed $A_\gamma$. For even
+$N$ it may be any prescribed $\exp(\gamma Z)$. The phases can be
+chosen so the derivative of the independent logarithmic error
+coefficients is onto, even with the ideal gate fixed. If the prescribed
+gate has algebraic matrix entries the phases can have algebraic sines
+and cosines.
+\end{theorem}
+
+The bound is a sufficient count for each fixed $r$. We make no claim
+that the constant or the sequences would be practical. In particular,
+vanishing of a Taylor polynomial gives no uniform performance at a
+fixed nonzero error amplitude as $N$ increases. Section~\ref{sec:remainder}
+gives a direct error bound at finite $N$.
+
+\subsection{Relation to earlier work}
+Su, Bruinsma and Campbell \cite{SBC} introduced the polynomial drift
+constraints of interest here and discussed the role of mixed terms
+beyond first order. Their equations (20), (22), (27) and (36) give
+the gate constraint, the phase change and the first-order moment
+system. They gave low-degree pulse designs. The mixed condition in
+Theorem~\ref{main} requires all Taylor coefficients to vanish as
+polynomials in the independent drift coefficients.
+
+Arbitrary-order correction for a common systematic error has a
+substantial history. Brown, Harrow and Chuang \cite{BHC} use
+commutator words, and Low, Yoder and Chuang \cite{LYC} treat
+equiangular gates, including broadband compensation with a common
+angle error. Dynamically corrected gates \cite{KLV} and time-dependent
+dynamical control \cite{WL} use other hypotheses on the available
+controls and the perturbations. In particular, Jiang and Imambekov
+\cite{JI} already prove cancellation of ordered mixed time powers
+in their nonidentity Pauli sectors for nested dynamical decoupling.
+Their condition $s+\sum p_i\le N_{\rm DD}$ covers $s\le r$,
+$p_i\le n$ at $N_{\rm DD}=r(n+1)$ in that model. It uses perfect
+instantaneous refocusing at selected nonuniform times acting on a
+system--bath interaction. In the present problem the perturbation
+multiplies each finite pulse along its own axis. The full sequence
+also has a prescribed gate and uses every time cell. Related
+waveform-selective constructions \cite{HB} treat leading-order
+errors for prescribed waveforms with flexible controls. We distinguish
+joint cancellation here from statements about individual ordered
+filter functions \cite{PV}.
+
+\subsection{Reduction to polynomial samples}\label{sec:model}
+Write
+\[
+ f(j)=\tfrac12\int_{j\Delta}^{(j+1)\Delta}\beta(t)\,dt,\qquad
+ g_l=\sum_{a=1}^l(-1)^a\phi_a,\qquad g_0=0.
+\]
+The ideal rotation and error commute within one pulse.
+The identity $A_\phi^{-1}A_\psi A_\phi=A_{2\phi-\psi}$ gives
+the interaction-frame error product, with earlier factors on the right,
+\begin{equation}\label{eq:product}
+ U(f)=\prod_{j=N-1}^{0} \exp\big(f(j) A_{\theta_{j+1}}\big),
+       \qquad \theta_l=-g_l-g_{l-1}.
+\end{equation}
+Indeed each preceding pulse reflects the angle, with the first
+pulse giving the outermost reflection. This gives precisely
+$\theta_l=-(-1)^l\phi_l-2\sum_{a<l}(-1)^a\phi_a$.
+The map is integer triangular with diagonal $\pm1$, hence is an
+automorphism of the phase torus. In particular one may prescribe the
+$\theta_l$ independently. The elementary product
+$A_{\phi_2}A_{\phi_1}=-\exp((\phi_2-\phi_1)Z)$ gives ideal gate
+$A_{-g_N}$ at odd $N$ and $\exp(g_NZ)$ at even $N$, up to sign.
+
+For $\beta(t)=t^p$, $f(j)$ is $\Delta^{p+1}$ times
+$((j+1)^{p+1}-j^{p+1})/(2(p+1))$ with leading coefficient
+$\Delta^{p+1}/2$. Thus passage to integrated cell polynomials
+is invertible. Any affine time change of nonzero slope and any
+nonzero common scaling of $f$ are also invertible linear changes
+of drift coordinates. They preserve vanishing of the joint coefficients
+and differential rank at each fixed length.
+
+\subsection{First order}
+Let $N_1(n)$ be the least odd count cancelling through first order
+for a prescribed equatorial half-turn. A common shift of all $\theta_l$
+conjugates the error and shifts $g_N$ by the negative of that angle
+for odd $N$. Thus the first-order equations reduce exactly to
+\begin{equation}\label{eq:first}
+                  \sum_{j=0}^{N-1} e^{i\theta_{j+1}} j^p=0
+                     \qquad (0\le p\le n).
+\end{equation}
+They ask that a length-$N$ polynomial with unimodular coefficients
+have a zero of multiplicity at least $n+1$ at one, by the falling
+factorial basis. The all-length estimate of \cite{E} gives a solution
+at every odd $N\ge32(n+1)^2$. The sharper asymptotic theorem in
+\cite{S} gives
+\begin{equation}\label{eq:firstcount}
+                         N_1(n)\sim\frac{4}{\pi^2}(n+1)^2 .
+\end{equation}
+Indeed, for each $0<\epsilon<\pi/2$ the maximal order is between
+$(\pi/2\pm\epsilon)\sqrt N$ at all sufficiently large lengths.
+Use the upper inequality to bound $N_1(n)$ below and round
+$((n+1)/(\pi/2-\epsilon))^2$ up to the next odd count for the
+upper bound. We use \cite{S} only for \eqref{eq:firstcount}.
+Theorem~\ref{main} is independent of both multiplicity results.
+
+\begin{example}\label{ex:F}
+For the five-pulse $F_1$ example in \cite[Eq.~(51)]{SBC}, the
+toggling angles are $(\alpha,-\alpha,0,-\alpha,\alpha)$ with
+$\cos\alpha=-1/4$ and $\sin\alpha=\sqrt{15}/4$.
+Take $f(j)=a+b(j-2)$. The linear equations hold by the reflection
+symmetry and $1+4\cos\alpha=0$. The quadratic log term along $Z$ is
+\[
+ \sum_{j>k} \sin(\theta_{k+1}-\theta_{j+1})
+              (a+b(j-2))(a+b(k-2))=\frac{\sqrt{15}}2\,ab .
+\]
+This follows by the ten pairwise brackets with coefficient $1/2$.
+Both pure quadratic terms vanish in these coordinates. The mixed
+term remains.
+\end{example}
+
+\section{Logarithmic coordinates and the starting degrees}\label{sec:base}
+
+Let $v(t)=(1,t,\ldots,t^n)$ and $F_u(t)=u\cdot v(t)$. Work over
+the real polynomial ring in $u_0,\ldots,u_n$ modulo monomials of
+total degree above $r$, taking complex entries for the matrices.
+Let $\Pol_k$ be the degree-$k$ real homogeneous component.
+The logarithm of \eqref{eq:product} for a linear choice of $f$ in
+$u$ lies in the nilpotent real Lie algebra
+\begin{equation}\label{eq:lie}
+ \Lie=\bigoplus_{k=1}^r\Pol_k\otimes V_k,\qquad
+ V_k=
+ \begin{cases}
+       \lin_\RR(X,Y)& k\text{ odd},\\
+       \RR Z & k\text{ even}.
+ \end{cases}
+\end{equation}
+Indeed brackets respect the displayed parity and the
+Baker--Campbell--Hausdorff series terminates. The logarithm and
+exponential are inverse finite polynomials at identity and zero
+in the augmentation ideal. Vanishing of the log in \eqref{eq:lie}
+is equivalent to identity through total degree $r$ in the error
+product. Regularity means surjectivity of its differential in the
+pulse angles onto \eqref{eq:lie}. In particular, its dimension
+\[
+         D=\sum_{k=1}^r(1+\id_{\{k\ {\rm odd}\}})\binom{n+k}k
+\]
+counts independent outputs. A common angle shift is in the kernel
+at a zero. Hence $N\ge D+1$ is necessary at a regular zero, with
+no such inference at singular zeros.
+
+Use the sum of operator norms of the matrix coefficients as the norm
+in the truncated algebra. It is submultiplicative. For maps on a
+parameter cube, add the supremum of the derivative norm in unit
+maximum-norm directions to the supremum of the value norm.
+This $C^1$ norm is also submultiplicative. On $\Lie$, changes between
+coefficient norms cost at most a polynomial in $n+1$ for fixed $r$.
+
+\begin{lemma}\label{lem:contraction}
+Suppose $G(0)=0$, $DG(0)$ has a right inverse $J$ of norm at most
+$K\ge1$, and $\|D^2G\|\le B$ with $B\ge1$ on the unit cube.
+Every $G_*$ with $\|G_*-G\|_{C^1}\le1/(8BK^2)$ there has a regular
+zero.
+\end{lemma}
+\begin{proof}
+On $\|y\|\le\rho=1/(4BK^2)$ use $y\mapsto y-G_*(Jy)$.
+Its derivative has norm at most $BK^2\rho+K/(8BK^2)\le1/2$,
+and at zero its norm is at most $\rho/2$. The contraction stays
+in the ball and at its fixed point $DG_*(Jy)J$ is invertible.
+\end{proof}
+
+
+For fixed $r$ let $T_r(n)$ be the least positive integer such that
+every count from that integer on admits a regular zero for polynomial
+degree at most $n$, ignoring the gate for now.
+
+\begin{lemma}\label{lem:base}
+For every fixed $n,r$, $T_r(n)$ is finite.
+\end{lemma}
+\begin{proof}
+First use abstract factors $\exp(bu_p A)$, with $A=X$ or $Y$ and
+$b$ a signed constant or a linear function of a parameter. For a
+monomial $u_{p_1}\cdots u_{p_k}$ and a requested basis axis of $V_k$
+make a word $W$ with $W(0)=I$ whose log derivative at zero starts
+in degree $k$ with just this monomial on that axis. Begin with
+$\exp(tu_{p_k}A)$. To add each preceding index replace the current
+word by
+\[
+          \exp(u_{p_l} B)\,W\,\exp(-u_{p_l} B)\,W^{-1}
+\]
+for a fixed perpendicular equatorial basis axis $B$. The derivative
+is multiplied by $\exp(\ad_{u_{p_l}B})-I$, whose leading term is
+the bracket with $u_{p_l}B$. The leading axis cycles between $A$
+and $Z$ with signed coefficient $\pm2^{k-1}$ after all $k-1$
+brackets. Choose $A$ for the required direction and scale the initial
+parameter by the reciprocal of that coefficient. Word inversion uses
+negative factors in reverse order. Repeated indices are allowed.
+
+Use one parameter per basis output and take the product of these
+words. The log derivative at the origin is triangular by degree
+with identity diagonal. Substitution of $\delta u$ for $u$ with
+any $\delta>0$ scales its rows by nonzero factors $\delta^k$.
+Schedule the resulting finite list of letters on equal subintervals
+of $[0,1]$, reading the product chronologically from right to left.
+On a letter interval $I$ assigned to $u_p$, the positive definite
+Gram matrix of $1,t,\ldots,t^n$ on $I$ gives a real polynomial $h$
+such that
+\[
+                       \int_I h(t)F_u(t)\,dt=u_p .
+\]
+All the finitely many such polynomials are bounded on their
+intervals. Take $\delta>0$ small enough that $g(t)=\delta b h(t)$
+has $|g|\le1/2$ throughout the parameter cube for every letter.
+The integral with the single axis $g(t)A$ realizes the scaled
+letter since all generators in that interval commute.
+
+To use actual phases, take $f(j)=F_u(j/N)/N$. Assign sites
+$j/N$ to the half-open intervals above. In each interval group
+successive sites in pairs. For a pair starting at $t=j/N$ use
+the axes
+\[
+          g(t)A+\sqrt{1-g(t)^2}\,B,\qquad
+          g(t)A-\sqrt{1-g(t)^2}\,B
+\]
+in this order with $B$ perpendicular to $A$. At most one leftover
+site per interval is assigned the fixed axis $X$.
+These are all smooth unit directions in the equatorial plane.
+
+For fixed $n,r$ the pair product differs from
+$\exp(2g(t)F_u(t)A/N)$ in the $C^1$ norm by $O(N^{-2})$.
+In degree one this follows from the change of $F_u$ over one
+grid step. In higher degrees there are at least two factors of
+$1/N$. Products of any consecutive pulses or replacements are
+bounded in $C^1$ since each factor is identity plus $O(1/N)$.
+Telescoping all replacements and omitting the bounded number
+of extra factors thus costs $O(1/N)$. On each interval the new
+exponents commute, and their sums and parameter derivatives are
+Riemann sums with error $O(1/N)$, including endpoint cells.
+The polynomial log preserves this $C^1$ convergence. The limiting
+log is the scaled abstract word log, with a regular zero at the
+origin. Apply Lemma~\ref{lem:contraction}. Surjectivity through
+the auxiliary parameters implies surjectivity in the full phase
+variables. This works for every sufficiently large integer length.
+\end{proof}
+
+Only $n=0,1$ of Lemma~\ref{lem:base} will be needed below. The same
+qualitative argument applies to a fixed finite family of real-valued
+drift modes linearly independent on $[0,1]$ and real analytic on a
+neighborhood of that interval. Use the Gram duals of their
+restrictions on each interval. These restrictions
+remain linearly independent by analyticity. For the actual integrated
+samples, replacing $F_u(j/N)/N$ by
+$\int_{j/N}^{(j+1)/N}F_u(t)\,dt$ costs $O(N^{-2})$ per cell
+for fixed modes. This observation concerns regular zeros without
+a specified gate, with constants depending on the modes.
+
+\section{A sparse system of exact moment cancellations}\label{sec:sparse}
+
+We now hold $r$ fixed and let $n\ge2$ vary.
+Throughout, polynomial bounds in $n+1$ may depend on $r$ in both
+degree and leading constant. Write
+\[
+ q=rn+1,\qquad T=2r+1,\qquad d=\binom{n+1+r}{r}-1 .
+\]
+Thus $d$ counts scalar monomials in the drift variables with degrees
+from $1$ to $r$.
+
+There exists a polynomial $Q$ with coefficients in $\{0,\pm1\}$,
+constant coefficient $1$, length $b=O((n+2)^3)$ and order at least
+$n+1$ at one. Indeed for every subset of $\{0,\ldots,B-1\}$ record
+its power sums of orders $0,\ldots,n$, taking $0^0=1$. At most
+$(2B^{n+1})^{n+1}$ tuples occur, fewer than $2^B$ for
+$B=C(n+2)^3$ with a sufficiently large absolute integer $C$.
+Subtract the indicator polynomials of a collision, divide out its
+lowest power and change sign if needed. This is the usual counting
+argument for equal power sums.
+
+Set
+\[
+           M=2^T b,\qquad W=M(1+3q(T+b-1)),\qquad L=2dW.
+\]
+On the grid of $L$ sites make $2d$ consecutive intervals of $W$
+sites each. An interval beginning at site $aL$ has anchor
+$a=iW/L$ for $0\le i<2d$. We will prescribe active sites in that
+interval. The other sites will be filled in Section~\ref{sec:fill}.
+Choose an integer $m\in\{r+1,\ldots,2r+1\}$, independently choose
+integers $q\le c_j<2q$ for $1\le j\le m$, and set $c_j=3q$ for
+$m<j\le T$. Use the nonzero coefficients of
+\begin{equation}\label{eq:sparse}
+               -Q(x^{2^T+3qM})\prod_{j=1}^T(1-x^{2^{j-1}+M c_j})
+\end{equation}
+as signs at their indicated offsets. Every digit choice has its own
+residue modulo $M$ by the $T$ binary digits followed by a digit in
+$\{0,\ldots,b-1\}$. Hence the coefficients are $0,\pm1$, and
+the degree is at most $M-1+3qM(T+b-1)=W-1$.
+The factor $Q$ makes all power sums through degree $n$ vanish,
+also after translation by the interval start.
+
+The only terms with offsets strictly below $2qM$ are the negative
+constant and the $m$ positive singletons from the chosen $c_j$.
+Consequently the signed sum of the vectors $v$ on this prefix at
+times normalized by $L$ is
+\begin{equation}\label{eq:prefix}
+           w=\sum_{j=1}^m v(t_j)-v(a),\qquad
+           t_j=a+(2^{j-1}+M c_j)/L.
+\end{equation}
+Let $\mathcal W_a$ denote all such choices. They have entries
+bounded in terms of $r$ alone.
+
+\begin{lemma}\label{lem:interp}
+For each half of the grid one can choose one $w$ from each of its
+$d$ anchor families so that the matrix with rows
+$(w^\alpha)_{1\le|\alpha|\le r}$ is invertible and every entry
+of its inverse is bounded in modulus by $\exp(C_r n\log(n+2))$.
+\end{lemma}
+\begin{proof}
+Fix one anchor. We first show that if a real polynomial $P$ of total
+degree at most $r$ has absolute value at most one on $\mathcal W_a$,
+then every coefficient satisfies the claimed bound. For each $m$,
+substitution of \eqref{eq:prefix} gives a polynomial of degree at
+most $rn=q-1$ in each $t_j$. The values are known to be bounded by
+one on the full $q$-node tensor grid. Each univariate Lagrange
+numerator has coefficient sum in absolute value at most $2^{q-1}$
+since the nodes lie in $[0,1]$. Each denominator has modulus at
+least $(M/L)^{q-1}$ by the spacing. Tensor interpolation thus
+bounds the coefficient sum after substitution by
+\[
+           [q(2L/M)^{q-1}]^m\le \exp(C_r n\log(n+2)).
+\]
+This bound is preserved on setting any subset of the variables equal
+to $a$.
+
+Define $H(z,y)=P(zv(a)+(0,y_1,\ldots,y_n))$ and
+$D(t)=(t^p-a^p)_{1\le p\le n}$. The preceding specialization bounds
+the coefficients of
+\[
+              H\left(m-1,\sum_{j=1}^k D(t_j)\right)
+                         \qquad(0\le k\le r)
+\]
+for each of the $r+1$ values $m-1=r,\ldots,2r$.
+Recover the coefficients in $y$ by descending degree $k$.
+Subtract the already recovered degrees above $k$. For
+$p_1,\ldots,p_k\in\{1,\ldots,n\}$ let $\alpha_p$ count the
+occurrences of $p$ in this list. The coefficient of
+$t_1^{p_1}\cdots t_k^{p_k}$ remaining is
+\[
+               \left(\prod_{p=1}^n\alpha_p!\right)
+                    [y^\alpha]H(m-1,y).
+\]
+Indeed every variable must appear and each of the at most $k$
+factors can supply only one of them. This accounts for repeated
+indices and excludes lower degrees. For $k=0$ take $H(m-1,0)$.
+Each subtraction costs a polynomial factor in $n+1$ because there
+are polynomially many coefficients and each substituted monomial
+has coefficient norm at most $(2r)^r$. There are only $r+1$ stages.
+Interpolate in $z$ at the fixed nodes and substitute $z=x_0$,
+$y_p=x_p-x_0a^p$. This proves the claim for $P$.
+
+In particular the available rows at each separate anchor span
+$\RR^d$, since a vanishing nonzero polynomial could be scaled
+arbitrarily. Hence one may choose independent rows successively.
+Among the finite choices with one row per anchor in the given half
+choose a matrix $A$ maximizing $|\det A|$. For its row $i$, the
+polynomial with coefficient vector equal to column $i$ of $A^{-1}$
+has modulus at most one on that row's own family. This is the
+determinant ratio on replacing row $i$ alone. Apply the local
+coefficient bound to every column.
+\end{proof}
+
+
+\section{Rotating selected prefixes}\label{sec:rank}
+
+Use the selections from Lemma~\ref{lem:interp}. In each interval of
+the first half assign the active signs to the axis $A=X$, and in
+the second half use $A=Y$. For each interval rotate only its active
+prefix axes by a common angle $\tau$ for that interval, preserving
+their signs. Let $B$ be the positive quarter turn of $A$ in the
+plane. With drift $F_u$ on the normalized grid, the signed sum on
+the full interval vanishes. The prefix contributes $w\cdot u$
+and the suffix its negative. Commutativity within each piece gives
+the exact interval product
+\begin{equation}\label{eq:block}
+                     e^{-\xi A}e^{\xi(A\cos\tau+B\sin\tau)},
+                     \qquad \xi=w\cdot u .
+\end{equation}
+The product starts at identity when $\tau=0$. Differentiating the
+second exponential by its series, the log derivative at zero in the
+truncated algebra is
+\begin{equation}\label{eq:der}
+ \int_0^1 e^{-t\xi\ad_A}\xi B\,dt
+                  =\sum_{k=1}^r\frac{\xi^k}{k!}(-\ad_A)^{k-1}B .
+\end{equation}
+The odd directions are along $B$ and the even ones along $Z$.
+For $|\alpha|=k$ the corresponding coefficient of $u^\alpha$
+is $\pm2^{k-1}w^\alpha/\prod_p\alpha_p!$.
+
+Let $G$ be the log of the product of the active pulses as a function
+of the $2d$ prefix parameters. At zero the derivatives simply add
+since all the unperturbed interval products are identity. Equation
+\eqref{eq:der} gives the transposed matrices of Lemma~\ref{lem:interp}
+up to bounded invertible row scalings at fixed $r$. Use the first
+half for the odd $Y$ and all even $Z$ output coordinates and the
+second half for the odd $X$ coordinates, setting that half's even
+coordinates to zero. Thus $DG(0)$ has a right inverse of norm at
+most $\exp(C_r n\log(n+2))$, absorbing polynomial factors for the
+coordinate norms.
+
+On the unit parameter cube $\|D^2G\|$ is bounded by a polynomial
+in $n+1$. In \eqref{eq:block} there are $4d$ exponentials in total
+and their exponents and first two derivatives have coefficient norm
+$O_r(n+1)$. Each surviving term of their product uses the nonconstant
+part of at most $r$ factors, with the same property after differentiation.
+The truncated log has fixed degree. This proves the bound.
+By Lemma~\ref{lem:contraction}, a sufficient condition for a
+perturbed map $G_*$ to have a regular zero is
+\begin{equation}\label{eq:epsilon}
+      \|G_*-G\|_{C^1}\le \epsilon_n:=\exp(-C_* n\log(n+2))
+\end{equation}
+for a sufficiently large $C_*$ depending only on $r$.
+
+\section{Filling every site}\label{sec:fill}
+
+The active system thus far has omitted the zero coefficients of
+\eqref{eq:sparse}. An empty site cannot be implemented by a pulse
+of zero strength. We now use the lower-degree construction to
+occupy all unused cells.
+
+\begin{proposition}\label{prop:recurrence}
+For $n\ge2$, $k=\lfloor n/2\rfloor$ and fixed $r\ge1$,
+\begin{equation}\label{eq:rec}
+       \log T_r(n)\le C'_r\log(n+2)+(1+r/k)\log T_r(k).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $S=T_r(k)$ and $D_0=\lfloor N/L\rfloor$, with $L$ the sparse
+grid length in Section~\ref{sec:sparse}. Assume first that
+$D_0\ge4(n+1)S$. Put an active pulse of coarse site $i$ at the
+actual site $iD_0$. Use the actual time parametrization
+$f(j)=F_u(j/(LD_0))$, preserving the active times exactly. The
+first active site is zero. Consecutive active sites leave gaps
+of at least $D_0-1$ cells, and the terminal gap has that many
+as well since the last active site is at most $(L-1)D_0$. Split each
+gap into pieces with lengths between $S$ and $2S$ by division with
+remainder, adding the remainder to the final full piece. Assign a
+degree-$k$ zero through order $r$ to each piece. These phases are
+fixed in the global interaction frame, independent of all active
+parameters.
+
+\smallskip
+\noindent\emph{Error of one piece.}
+For a piece beginning at $j_0$, put $t_0=j_0/(LD_0)$ and write
+$t=t_0+x$, $0\le x\le 2S/(LD_0)$. Substituting the degree-$k$
+Taylor polynomial of $F_u(t_0+x)$ at $x=0$ makes its product
+exactly identity in the truncated ring. Indeed that substitution
+is a polynomial in its local site index of degree at most $k$,
+with coefficients linear in $u$.
+All times are below $1+1/D_0$, so powers through $n$ are bounded by
+$e^{n/D_0}\le2$. By $\binom p l\le n^l$, both the true and the
+substituted exponents have coefficient norm at most $C(n+1)$ and
+their differences have norm at most
+\[
+                  C(n+1)\left(\frac{2nS}{LD_0}\right)^{k+1},
+\]
+using the geometric tail with ratio at most $1/2$. In degree
+$h\le r$ a piece of length at most $2S$ has $O_r(S^h)$ choices for
+the orders of its factors. Every contribution uses $h$ linear
+exponents, with denominators at least one. Telescoping the $h$
+factors in a difference uses the tail bound at least once. Thus the
+actual product of the piece differs from identity by at most
+\begin{equation}\label{eq:one}
+             C_r((n+1)S)^r\left(\frac{2nS}{LD_0}\right)^{k+1}.
+\end{equation}
+The derivative of this difference in the active angles is zero.
+
+\smallskip
+\noindent\emph{Interleaved products.}
+Put $H=D_0/S$. There are at most $N/S\le2LH$ pieces. Write the
+active factors as $1+a_i$ and the intervening products as $1+e_j$.
+Let $U=\sum_i\|a_i\|_{C^1}$ and $E=\sum_j\|e_j\|$. The first is
+polynomially bounded in $n+1$ since there are at most $L$ active
+sites. From \eqref{eq:one} the second satisfies
+\begin{equation}\label{eq:error}
+       E\le 2C_r(n+1)^r S^r(2n)^{k+1}L^{-k} H^{-k}.
+\end{equation}
+Denote the full and sparse products by $\Pi_*,\Pi$. The
+nonconstant parts have positive degree. Expansion in the prescribed
+chronological order therefore gives
+\[
+          \|\Pi_*-\Pi\|_{C^1}
+          \le \sum_{j=1}^r\sum_{l=0}^{r-j}
+                         \frac{E^jU^l}{j!\,l!}.
+\]
+Indeed choosing both subsets fixes the order, and the elementary
+symmetric sums of norms are bounded by the indicated powers divided
+by factorials. No commutation across pieces is required. If $E\le1$
+this is at most a polynomial in $n+1$ times $E$, and both products
+have polynomial norms. The truncated log preserves this form of
+bound by telescoping each power through degree $r$.
+
+\smallskip
+\noindent\emph{Choice of length.}
+It suffices to take
+\[
+                      H\ge(n+2)^A S^{r/k}
+\]
+for $A$ sufficiently large depending only on $r$. Indeed it ensures
+$D_0\ge4(n+1)S$. In \eqref{eq:error} drop $L^{-k}\le1$ and
+absorb the polynomial losses into $(n+2)^c$. Since
+$(2n)^{k+1}\le(n+2)^{4k}$, the resulting bound for $E$ and the
+log perturbation is at most $(n+2)^{c+4k-Ak}$, first ensuring
+$E\le1$ and then \eqref{eq:epsilon} since $k\ge n/3$.
+The regular zero in the prefix parameters is also regular in all
+phases. Every $N\ge\lceil2L(n+2)^A S^{1+r/k}\rceil$ meets this
+requirement by the floor bound for $D_0$. Since $L$ is polynomial
+in $n+1$, taking logarithms proves \eqref{eq:rec}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Iterate \eqref{eq:rec} by halving until reaching one. The positive
+successor indices at least double in reverse order, so the sum of
+their reciprocals is less than two. Thus every partial product of
+the multipliers $1+r/k$ is at most $e^{2r}$. The number of steps is
+$O(\log(n+2))$, each additive contribution before multiplication
+at most $O_r(\log(n+2))$. Lemma~\ref{lem:base} supplies the starting
+values. Hence $\log T_r(n)\ll_r\log^2(n+2)$.
+
+Solving $\theta_l=-g_l-g_{l-1}$ gives
+$g_N=\sum_{l=1}^N(-1)^{N-l+1}\theta_l$. At odd length a common
+shift conjugates the error and changes $g_N$ by the negative of the
+shift. At even length split into two odd blocks of length at least
+$T_r(n)$, possible for all even $N\ge 2(T_r(n)+1)$.
+Translation of a cell polynomial is an invertible linear change of
+the coefficients. Each block therefore gives a regular zero in the
+global time parametrization. At their product, varying the parameters
+of just one block already gives an onto differential since both
+truncated products are identity. Independent common shifts $c,d$
+in the two blocks conjugate the respective errors and change $g_N$
+by $c-d$. Thus one can prescribe the desired gate, enlarging $C_r$
+if necessary. In either parity there is a direction in the error
+kernel moving the gate with nonzero derivative. Subtracting a multiple
+of that direction from any variation shows that restricting to the
+gate leaves the error differential onto.
+
+Finally use the cell monomial parametrization $f(j)=\sum u_p j^p$.
+All error and gate equations are polynomial in the real and imaginary
+parts of unit phases and in the given gate entries. Derivatives in
+angles use the circle tangent field $(-y,x)$ in coordinates $(x,y)$.
+An appropriate full-rank minor is nonzero, another semialgebraic
+condition. With algebraic gate entries, transfer to the real closed
+field of real algebraic numbers gives algebraic phase coordinates.
+No arithmetic condition on angles in radians is implied.
+\end{proof}
+
+\section{A finite error bound}\label{sec:remainder}
+
+For actual real cell errors $f_j$ and any real polynomial proxy $p_j$ of
+degree at most $n$ in $j$, put $A=\sum_j|p_j|$ and
+$E=\sum_j|f_j-p_j|$. Under the cancellation of Theorem~\ref{main},
+for trace fidelity $\mathcal F=|\tr U(f)|^2/4$ one has
+\[
+              \sqrt{1-\mathcal F}\le\|U(f)-I\|_{\rm op}
+                      \le E+\frac{A^{r+1}}{(r+1)!}.
+\]
+Indeed for real $\lambda$ the order-$k$ derivative of a factor
+of $U(\lambda p)$ has operator norm $|p_j|^k$. The product rule and
+multinomial theorem bound the order-$k$ derivative of the product by
+$A^k$. Apply Taylor's integral remainder from zero to one, using the
+vanishing of the first $r$ derivatives. Telescoping the unitary
+factors bounds $\|U(f)-U(p)\|_{\rm op}$ by $E$. For the first
+inequality, the two eigenvalues of $U(f)$ are $e^{\pm i\gamma}$,
+so $\sqrt{1-\mathcal F}=|\sin\gamma|$.
+
+For a continuous drift on $[0,N\Delta]$ and real polynomial proxy $p(t)$
+use the integrated cells. Then $A\le\frac12\int|p|$ and
+$E\le\frac12\int|\beta-p|$ on that interval. These deterministic
+bounds can deteriorate at long durations. The count theorem asserts
+existence for a specified error model and finite Taylor order.
+It supplies neither a stochastic noise guarantee nor an experimental
+performance claim.
+
+\section*{Research provenance}
+OpenAI Codex contributed extensively to the mathematics,
+proof checks, numerical examples and writing. This preprint
+is primarily AI-generated and has not undergone human review.
+The proofs are analytic. There is no formal verification or
+experimental validation. The finite probes include independent
+checks of angle conventions, the mixed term of Example~\ref{ex:F},
+coefficient reconstruction, row selection, noncommuting products and
+integer lengths. The proof uses no numerical optimization.
+
+\begin{thebibliography}{99}
+\bibitem{BHC} K. R. Brown, A. W. Harrow and I. L. Chuang,
+Arbitrarily accurate composite pulse sequences, \arx{quant-ph/0407022}.
+\bibitem{HB} Y. Hao and M. Bukov, Designing robust quantum gates,
+\arx{2610.24039}.
+\bibitem{JI} L. Jiang and A. Imambekov, Universal dynamical decoupling
+of multiqubit states from environment, \arx{1104.5021}.
+\bibitem{KLV} K. Khodjasteh, D. A. Lidar and L. Viola, Arbitrarily
+accurate dynamical control in open quantum systems, \arx{0908.1526}.
+\bibitem{LYC} G. H. Low, T. J. Yoder and I. L. Chuang, The methodology
+of resonant equiangular composite quantum gates, \arx{1603.03996}.
+\bibitem{E} J. McBee,
+\href{https://doi.org/10.5281/zenodo.25157580}{A zero of high multiplicity
+for polynomials with unimodular coefficients}, preprint.
+\bibitem{S} J. McBee,
+\href{https://zenodo.org/records/25158038}{The sharp multiplicity at one for polynomials
+with unimodular coefficients}, preprint, Theorem~1.
+\bibitem{PV} G. A. Paz-Silva and L. Viola, A general transfer-function
+approach to noise filtering in open-loop quantum control,
+\arx{1408.3836}.
+\bibitem{SBC} Q. D. Su, R. Bruinsma and W. C. Campbell,
+Quantum gates robust to secular amplitude drifts, Phys. Rev. A
+\textbf{104} (2021), 052625, \arx{2108.04726}.
+\bibitem{WL} Z.-Y. Wang and R.-B. Liu, Extending quantum control of
+time-independent systems to time-dependent systems, \arx{1101.5286}.
+\end{thebibliography}
+\end{document}

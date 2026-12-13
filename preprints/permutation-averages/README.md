@@ -4,7 +4,7 @@ Jon McBee · [ORCID 0009-0000-7524-4470](https://orcid.org/0009-0000-7524-4470) 
 
 [Manuscript](https://github.com/coracle-us/conjectures/blob/main/preprints/permutation-averages/manuscript.pdf) · [LaTeX source](paper/main.tex) · [Exact examples](proofs/witnesses.py) · [Supporting Lean proofs](proofs/Pencil.lean) · [Licenses](LICENSES.md)
 
-[Version 1.0 DOI 10.5281/zenodo.25139435](https://doi.org/10.5281/zenodo.25139435) · [Zenodo record](https://zenodo.org/records/25139435) · [All versions](https://doi.org/10.5281/zenodo.25139434) · [Release checks](RELEASE.md)
+[Version 1.0 DOI 10.5281/zenodo.25139435](https://doi.org/10.5281/zenodo.25139435) · [Hexagon 2612.01530v1](https://hexagonmath.org/abs/2612.01530v1) · [Zenodo record](https://zenodo.org/records/25139435) · [All versions](https://doi.org/10.5281/zenodo.25139434) · [Release checks](RELEASE.md)
 
 ## What survives averaging?
 
@@ -49,6 +49,8 @@ The first setup can require network access and a substantial Mathlib download. W
 The stability classification, matrix representation, spectral reductions and sharpness argument rely on the written proofs.
 
 ## Rebuild the paper
+
+[Download the complete source ZIP](https://zenodo.org/records/25139435/files/mcbee-2026-permutation-averages-v1.0.zip) for the TeX, figure and verification files. If you started with the Hexagon source download, put [range.pdf](paper/range.pdf) next to main.tex before compiling. Figure 1 uses that file.
 
 The source includes the vector figure. A TeX engine with the packages imported in [main.tex](paper/main.tex) can typeset the body from the paper folder. For the complete PDF with running heads, page numbers and regenerated figure, run the following at the root of the source package in a Python environment with ReportLab 4.4.9, pypdf 6.21.4 and Tectonic 0.17.0 on the executable path.
 

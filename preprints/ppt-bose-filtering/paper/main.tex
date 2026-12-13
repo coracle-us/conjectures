@@ -1,0 +1,1309 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The probability of local filtering from PPT Bose extensions},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Local filtering from PPT Bose extensions]{The probability of local filtering from PPT Bose extensions}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{PPT extensions, local filtering, communication}
+\begin{document}
+
+
+\newcommand{\kk}{\mathbf k}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ww}{\omega}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ph}{\varphi}
+\newcommand{\Sos}{\mathrm{SOS}}
+\newcommand{\pzero}{p_{\mathrm{proj}}}
+\newcommand{\pchan}{p_{\mathrm{loc}}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\ot}{\otimes}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\rk}{r_{\kk}}
+\newcommand{\bP}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+
+\begin{abstract}
+How likely is it that conditioning on local successes
+destroys a test for separability? We start with one-copy
+marginals of states on symmetric powers that are positive
+under partial transposition of every subset of the individual
+registers. The target dimensions are fixed. Each site may use
+an arbitrary trace-nonincreasing completely positive map and
+the source dimensions may vary.
+
+For a generic strictly PPT target we determine the optimal
+probability up to factors independent of all the copy counts.
+The law uses a finite collection of convex sets. Each site
+that must remain quantum in a branch costs the inverse square
+of its copy count. One extra dimension per site suffices.
+At faces excluded by doubling any one site, adding white
+noise of weight $\delta$ gives a further factor of precisely
+order $\delta$.
+
+In particular, to prepare a fixed strictly PPT entangled
+bipartite state deterministically with $k$ copies at Bob,
+the least number of bits Bob must send is
+$2\log_2 k+O(1)$ even with unlimited feedback.
+Near an excluded face the extra cost is
+$\log_2(1/\delta)+O(1)$. The proofs use positive
+polynomial cutoffs and a completion of the partial
+transposes controlled by four local occupations.
+\end{abstract}
+\maketitle
+
+\section{Filtering and communication}
+
+Take a bipartite density matrix $\rho$ on $A\ot B$.
+In the test we study, $\rho$ is the one-copy marginal
+of a density matrix supported on $A\ot\sym^k B$
+and positive under partial transpose (PPT) on every
+subset of $A,B_1,\ldots,B_k$. We call this a PPT
+Bose extension. All spaces are finite dimensional and
+complex. The empty transpose is included. At $k=1$
+the input may be any PPT state.
+
+Suppose that Bob, who holds just one register, can
+announce success and the parties keep the output only
+in that case. How much can the state change? Here is
+one consequence of our results. The parties may
+optimize the original state and even the sizes of $A,B$.
+They receive the one-register marginal on each side.
+In the deterministic question they may use local
+operations and classical communication (LOCC) with
+a finite tree of public outcomes. Exact production
+means equality of the density after auxiliary records
+and the transcript are forgotten. Individual conditional
+outputs can differ. A bit is a binary branch of the
+public protocol, with the cost counted on a worst path
+uniformly over any independent shared seed.
+Timing conveys no extra information.
+
+\begin{theorem}\label{th:opening}
+Fix a bipartite entangled density $\tau$ with both
+$\tau$ and its partial transpose positive definite.
+\begin{enumerate}
+\item The supremal probability of producing $\tau$ by one
+product of local success operations from such an input
+is $\Theta_\tau(k^{-2})$. The lower bound needs only
+one extra dimension at Bob and a projection there.
+\item The minimum number of bits from Bob for exact
+deterministic production is $2\log_2 k+O_\tau(1)$.
+One message suffices for the upper bound. The lower
+bound allows unlimited messages from Alice.
+\end{enumerate}
+\end{theorem}
+
+The upper and lower constants in this statement stay
+fixed as $k$ grows. When the target changes with $k$,
+they can matter. Write $\omega=\id/D$ on a target of
+total dimension $D$.
+
+\begin{theorem}\label{th:edge}
+Suppose a fixed bipartite PPT state $\tau_0$ belongs
+to an exposed face of the PPT states disjoint from the
+one-copy marginals of PPT extensions to $B_1,B_2$
+invariant under their exchange. For
+$\tau_\delta=(1-\delta)\tau_0+\delta\omega$, the two
+answers of Theorem~\ref{th:opening} are
+\[
+    \Theta(\delta/k^2), \qquad
+    2\log_2 k+\log_2(1/\delta)+O(1),
+\]
+uniformly for $k\ge2$ and sufficiently small $\delta>0$.
+At $\delta=0$ exact production is impossible with
+positive probability even by finite LOCC.
+\end{theorem}
+
+For example every entangled extreme PPT state meets
+the face hypothesis. We prove this below. The
+three-by-three Tiles state gives a concrete instance.
+Unlimited source dimension in the communication
+question is significant. Our construction uses a tensor
+product of many independent trials.
+
+\subsection*{Relation to prior results}
+The failure of symmetric extension tests under stochastic
+local filtering already appears in Doherty, Parrilo and
+Spedalieri \cite[Sec.~VIII]{DPS}. They discuss reversible
+filtering and report a numerical change in the second
+test on a filtered Choi state. Their hierarchies \cite{DPS,MP}
+also supply the background for varying the number of
+copies. Navascu\'es, Owari and Plenio \cite{NOP} prove
+an inverse-square estimate on the distance to separable
+states for PPT Bose extensions, with dimension dependence
+on the repeated system. See also \cite{BC}.
+Zeiss \cite[Theorems~1 and 8, Lemma~9]{Z} gives the
+product of inverse squares for worst-case bipartite
+distance in fixed dimensions admitting PPT entanglement,
+a multipartite estimate using the two smallest counts,
+and a moment formulation. At fixed input dimensions
+a distance bound gives a probability bound for a fixed
+entangled target by applying the product map to a nearby
+separable state and testing against a separating witness.
+The estimate inherits the source-dimension constants.
+Here input dimensions can be unbounded. Our upper
+bounds depend on output data alone. Multiple repeated
+sites can contribute multiplicatively.
+
+Permutation invariance without Bose support gives a
+different answer. See Strelchuk and Oppenheim
+\cite[Sec.~II A]{SO} for an erasure construction with
+maximally mixed reductions and Zeiss
+\cite[Proposition~6]{Z} for the general case. Choose
+$j$ uniformly and place a PPT state $\tau$ on $AB_j$
+with orthogonal erasure flags on the other registers.
+Each $AB_i$ marginal is $\tau/k$ plus a flagged term
+with Alice marginal $(1-1/k)\tau_A$. The companion
+analysis \cite{Flags} gives a communication law for this
+weaker test. Applying the same Stinespring isometry
+in every slot preserves Bose support on enlarged slots
+because tensor powers intertwine permutations. Discarding
+the environments can destroy it. Two copies of a Bell
+vector leave $\id_4/4$ on the two retained qubits, with
+antisymmetric weight $1/4$. We allow arbitrary private
+Kraus counts and use the weaker test on the output side.
+
+\section{A finite set of rates}
+
+At $m$ sites take target spaces $H_i$ of dimensions $d_i$,
+$D=\prod_i d_i$, a positive integer profile
+$\kk=(k_1,\ldots,k_m)$, and variable input spaces $E_i$.
+Write $\PP$ for the fully PPT density matrices on
+$\bigotimes_i H_i$. This means $\rho^{\Gamma_J}\succeq0$
+for every subset $J$ of the sites, with transposes taken
+in fixed product bases. Strict PPT means positive
+definiteness in all these tests. A source $X$ is a
+density matrix supported on $\bigotimes_i\sym^{k_i} E_i$
+and PPT on \emph{every subset of the individual slots}.
+Write $X_{\bf 1}$ for its one-copy marginal. For
+completely positive trace-nonincreasing maps $\ff_i$
+from $E_i$ to $H_i$, the output equation is
+\begin{equation}\label{eq:out}
+              (\bigotimes_i\ff_i)(X_{\bf 1})=p\tau .
+\end{equation}
+These maps are fixed before success is tested.
+The supremum of $p$ is $\pchan(\tau)$, with the profile
+understood. No attainment in unbounded dimension is
+assumed. In $\pzero(\tau)$ use $E_i=\CC e_i\oplus H_i$
+and just project off the vacuum $e_i$ at each site.
+Thus $\pzero\le\pchan$. Every normalized output is fully
+PPT by conjugating the Kraus operators at transposed sites.
+
+For $S\subseteq[m]$ define $K_S$ as the convex hull
+of tensors of any fully PPT state on $S$ with a pure
+product on its complement. In particular $K_\varnothing$
+is the fully separable set and $K_{[m]}=\PP$.
+A nonempty family $\cA$ of subsets has associated body
+and weight
+\[
+ C_\cA=\conv\bigcup_{S\in\cA}K_S,\qquad
+ w_S=\prod_{i\in S}k_i^{-2},\qquad
+ w_\cA=\min_{S\in\cA}w_S .
+\]
+Every body is compact and contains $\omega$ as an
+interior point in the real affine space of trace-one
+Hermitian matrices. Indeed the local projectors onto
+basis vectors and the normalized two-term sums and
+differences with relative phases $1,i$ span the Hermitians
+and have the identity as a strictly positive combination.
+Take tensor products and normalize. Define
+\begin{equation}\label{eq:rates}
+ \rk(\tau)=\max_{\tau\in C_\cA}w_\cA,\qquad
+ \rk^\circ(\tau)=\max_{\tau\in\operatorname{int} C_\cA}w_\cA .
+\end{equation}
+Use zero for an empty maximum. The first maximum always
+exists for $\tau\in\PP$. Neither list of bodies depends
+on the profile.
+
+\begin{theorem}\label{th:rates}
+For each $\tau\in\PP$ there are positive constants $c,C$
+independent of $\kk$ with
+\begin{equation}\label{eq:main}
+      c\,\rk^\circ(\tau)\ \le\ \pzero(\tau)
+      \ \le\ \pchan(\tau)\ \le\ C\,\rk(\tau).
+\end{equation}
+The outer rates agree away from a finite union of convex
+body boundaries. With $p$ either of the two suprema and
+$B$ a closed trace-norm ball of sufficiently small fixed
+positive radius centered at $\tau$ in the trace-one space,
+\[
+ \sup_{\sigma\in B\cap\PP}p(\sigma)=\Theta(\rk(\tau)).
+\]
+If $\tau$ is strictly PPT and $B$ small enough, also
+\[
+ \inf_{\sigma\in B}p(\sigma)=\Theta(\rk^\circ(\tau)).
+\]
+Constants in these two estimates may depend on the ball.
+\end{theorem}
+
+For instance, outside the convex hull over all proper
+$S$, the two rates for a strictly PPT target are both
+$\prod_i k_i^{-2}$. On two sites every proper $K_S$
+consists of separable states. At the opposite end,
+separable states always allow probability one, by
+extending each product in their decomposition.
+
+A \emph{weak} extension here is fully PPT and invariant
+under permutations within each site, without a support
+restriction. The next result provides a law on some
+of the omitted boundaries as well as near them.
+
+
+\begin{theorem}\label{th:sharp}
+Write $\tau_\delta=(1-\delta)\tau_0+\delta\omega$
+with $\tau_0\in\PP$. Suppose a Hermitian $A$ is
+nonnegative on $\PP$, satisfies $\tr(A\tau_0)=0$ and
+obeys $\tr(A\sigma)\ge\gamma>0$ on every weak extension
+marginal doubling a site in a given nonempty list $I$.
+For profiles repeating a nonempty subset of $I$ and
+no other sites, both supremal probabilities at $\tau_\delta$
+are
+\begin{equation}\label{eq:sharp}
+         \Theta\left(\delta\prod_{i=1}^m k_i^{-2}\right)
+                        \qquad (0<\delta\le\delta_0).
+\end{equation}
+Here $\delta_0>0$ and the constants are independent of
+the profile. At $\delta=0$ neither operation can have
+positive success. More generally, for these same profiles
+a product operation with output $\sigma$ has probability at most
+$C\tr(A\sigma)\prod_i k_i^{-2}$ whenever
+$\tr(A\sigma)\le\gamma/(2m)$.
+\end{theorem}
+
+\subsection*{Proof dependencies}
+Sections~\ref{sec:mom} and \ref{sec:cut} give the
+dimension-free upper bounds. Section~\ref{sec:lift}
+constructs exact source matrices. It includes the
+dependence on the PPT margin needed for the common
+limit in \eqref{eq:sharp}. Section~\ref{sec:combine}
+proves the stated rates and gives examples. The final
+section passes from product maps to communication trees.
+
+\section{Positive weighted reductions}\label{sec:mom}
+
+Write $[x]=xx^*$. First represent $X$ as a finite
+\emph{signed real} combination of
+$\bigotimes_i[x_i]^{\ot k_i}$ with $\norm{x_i}=1$.
+These matrices span the Hermitians on the Bose space.
+Indeed the expectation of a Hermitian orthogonal to
+their span vanishes on unit powers, hence by homogeneity on
+all powers. Its coefficients in the monomial basis
+$x^\alpha\bar x^\beta$ are zero since the change from
+real and imaginary parts to $x,\bar x$ is invertible
+over $\CC$. Thus the original Hermitian is zero.
+Write $L$ for summation against the signed table.
+In particular $L(1)=1$. Put
+\[
+       Z_i=\ff_i([x_i]),\qquad
+       t_i=\tr Z_i,\qquad
+       Z=\bigotimes_i Z_i,\qquad T=\prod_i t_i .
+\]
+We have $0\le t_i\le1$, $L(Z)=p\tau$ and $L(T)=p$.
+The signed functional need not be positive on
+arbitrary pointwise nonnegative polynomials.
+
+\begin{lemma}\label{le:weight}
+Let $h_i$ be real polynomials nonnegative on $[0,1]$ of
+degree at most $a_i$. For $b_i\ge0$ and
+$a_i+b_i\le k_i$,
+\begin{equation}\label{eq:weight}
+ L\left(\prod_i h_i(t_i)\ \bigotimes_i Z_i^{\ot b_i}\right)
+\end{equation}
+is an unnormalized fully PPT weak extension on the
+indicated target slots. Before the completely positive
+maps the corresponding matrix on $[x_i]^{\ot b_i}$
+also has Bose support. Scalars are included.
+\end{lemma}
+
+\begin{proof}
+The homogeneous binary form
+\[
+ (X^2+Y^2)^a h\big(X^2/(X^2+Y^2)\big)
+\]
+is nonnegative and has degree $2a$. It is a sum of
+squares of real homogeneous polynomials of degree $a$.
+For a nonzero form factor over $\CC$, take half of
+each real root multiplicity and one member of each
+conjugate pair and use real and imaginary parts.
+Averaging over both sign flips separates the parity
+components of the squares. Each component has the form
+$X^\epsilon Y^\eta q(X^2,Y^2)$ with $\epsilon,\eta\in
+\{0,1\}$. Substitute
+\[
+ X^2=\ip{x}{F x},\quad Y^2=\ip{x}{(\id-F)x},
+              \qquad F=\ff^*(\id).
+\]
+Both are sums of squared linear coordinates. Each
+resulting parity square is a sum of $|f(x,\bar x)|^2$
+with $f$ of fixed ordinary and conjugate degrees summing
+to $a$. Indeed $q$ has matched degrees and the remaining
+factors can use ordinary linear forms. On unit vectors
+the resulting polynomial is $h(t)$.
+
+Use such a square at each site. Take the reduction of
+$X$ to $a_i+b_i$ slots, transpose the conjugate slots
+of the amplitude and any desired retained slots.
+Contract the $a_i$ slots against the coefficient
+vectors of the amplitudes. On each power of the signed
+table this gives precisely the required weight.
+Every such contraction is positive by the individual
+PPT conditions. The untransposed result has Bose support
+on the remaining slots. Now apply $\ff_i$ separately to
+each retained slot, conjugating Kraus operators on
+transposed slots. This preserves every PPT condition
+and permutation invariance.
+\end{proof}
+
+We also use Cauchy--Schwarz for polynomials in the
+$t_i$. If $u,v$ are real polynomials of individual
+degrees at most $d'_i$ with $a_i+2d'_i\le k_i$,
+then for $h=\prod h_i(t_i)$,
+\begin{equation}\label{eq:cs}
+              L(huv)^2\le L(hu^2)L(hv^2).
+\end{equation}
+Indeed homogenize $u,v$ to bidegree $(d'_i,d'_i)$
+using powers of $\norm{x_i}^2$. Apply the same
+contraction to the product of each weight amplitude
+and any linear combination of $u,v$, allowing the
+coefficient vector to couple different sites.
+
+Here is the only convergence fact needed. It concerns
+the \emph{fixed target spaces}. We give a proof to
+keep the PPT condition on the remaining sites explicit.
+
+\begin{lemma}\label{le:round}
+Fix $S$. If a Hermitian $W$ is strictly positive on
+$K_S$, then $\tr(W\sigma)\ge0$ for every one-copy
+marginal of a weak extension with $r+1$ copies at each
+site outside $S$ and one copy at sites in $S$, for
+some finite $r\ge1$. This holds for larger lengths too.
+\end{lemma}
+
+\begin{proof}
+Consider first just one site with $n$ copies and
+let $R$ denote one register of every other site.
+Keep the other copies of those sites in reserve.
+Choose a finite informationally complete measurement
+on the distinguished site with effects $M_a$ and
+Hermitian dual matrices $D_a$ for linear reconstruction.
+For example rescale the spanning projectors used after
+the definition of $C_\cA$ to sum to the identity,
+then take any left inverse. Measure the copies in
+order. The random conditional states $\rho_j$ on $R$
+after $j$ outcomes form a martingale in the real
+Hilbert space of Hermitians with Frobenius norm.
+Thus
+\[
+  \sum_{j=0}^{n-1}\mathbb E\norm{\rho_{j+1}-\rho_j}_2^2
+      =\mathbb E\tr(\rho_n^2)-\tr(\rho_0^2)\le1 .
+\]
+Fix a $j$ with summand at most $1/n$. Given a history
+of length $j$, the joint state of the next register
+and $R$ minus its product of marginals is
+\[
+              \sum_a D_a\ot p_a(\rho_{j+1,a}-\rho_j),
+\]
+where $p_a$ is the conditional probability of outcome
+$a$. The average trace norm is at most
+$\max_a\norm{D_a}_1\sqrt{\dim R/n}$ by
+Cauchy--Schwarz. Invariance and ignoring prior outcomes
+give the original one-copy marginal on averaging the
+joint states. Replace each joint state by the indicated
+product, using as extension of $\rho_j$ the full
+conditional state on the other sites. This is still
+weakly extendible with all its PPT tests, since conditioning
+on effects on the measured site preserves them.
+
+Iterate over the sites outside $S$. This gives a point
+of $K_S$ at trace-norm cost $O((r+1)^{-1/2})$ with
+only target dimensions in the constant. The fixed
+positive minimum of $W$ proves the lemma.
+This elementary conditioning argument is related to
+the local-measurement arguments in \cite{BH}.
+\end{proof}
+
+
+\section{A cutoff at the success boundary}\label{sec:cut}
+
+For integers $q\ge1$ use the polynomial
+\begin{equation}\label{eq:b}
+       b_q(t)=\frac{\sin^2(q\theta)}
+                     {q^2\sin^2\theta},\qquad
+                     t=\sin^2\theta .
+\end{equation}
+The value at zero is one. The sine recurrence, or
+the square of the Chebyshev polynomial of the second
+kind, gives degree at most $q-1$ in $t$. On $[0,1]$
+we have $0\le b_q\le1$ and $tb_q\le q^{-2}$.
+In particular $(1-b_q)/t$ is a nonnegative polynomial
+there.
+
+\begin{proposition}\label{pr:branch}
+Let $W$ be strictly positive on every $K_S$ for
+$S\in\cA$. For each single product operation with
+output $p\sigma$,
+\begin{equation}\label{eq:branch}
+       -p\tr(W\sigma)\ \le\
+          C_W\sum_{S\notin\cA}w_S .
+\end{equation}
+The constant may depend on the family and target
+spaces. The empty family is allowed.
+\end{proposition}
+
+\begin{proof}
+Take one $r\ge1$ working for all $S\in\cA$ in
+Lemma~\ref{le:round} and set
+\[
+ q_i=1+\lfloor(k_i-1)/r\rfloor,\qquad
+ g_i=1-(1-b_{q_i})^r .
+\]
+Both $g_i$ and $1-g_i$ are nonnegative with degrees
+at most $k_i-1$. The latter is divisible by $t_i^r$
+with nonnegative quotient, and $t_i g_i\le r/q_i^2
+\le r^3/k_i^2$. Expand $L(Z)$ into terms
+\[
+   Y_S=L\left(Z\prod_{i\in S} g_i(t_i)
+                    \prod_{i\notin S}(1-g_i(t_i))\right).
+\]
+Each is positive by Lemma~\ref{le:weight}. For
+$S\in\cA$, either the term is zero or at every
+$i\notin S$ the factors $t_i^r$ can be replaced by
+$r$ additional output slots followed by a trace.
+The quotient leaves enough degree for $r+1$ slots.
+Consequently $\tr(WY_S)\ge0$ by Lemma~\ref{le:round}.
+
+Every remaining term has trace at most
+$r^{3|S|} w_S$. To see this inside $L$, replace
+$t_i g_i$ for $i\in S$ by its constant bound and
+$t_i(1-g_i)$ elsewhere by one, one site at a time.
+Each increase is a product of nonnegative local
+polynomials within the degree budget, so has nonnegative
+$L$ by Lemma~\ref{le:weight}. Use $L(1)=1$.
+The claim follows with $C_W=r^{3m}\norm W_{\op}$.
+\end{proof}
+
+For a fixed $\tau$, take $\cA=\{S:w_S>\rk(\tau)\}$.
+If nonempty, its body excludes $\tau$ by definition of
+$\rk$. Strict separation in the trace-one affine space
+gives $W$ with $\tr(W\tau)=-1$ and a positive minimum
+on $C_\cA$. Use $W=-\id$ for the empty family.
+There are only finitely many choices of $\cA$.
+Proposition~\ref{pr:branch} gives the last inequality
+of \eqref{eq:main}, uniformly even in a sufficiently
+small neighborhood of $\tau$, since $\tr(W\sigma)$
+remains at most $-1/2$. The same argument applies to
+a sum of $M$ product branches at cost $M$ by linearity.
+The branches need not have the same normalized output.
+
+\subsection{A vanishing bound on a face}
+Suppose $A$ satisfies the hypotheses of
+Theorem~\ref{th:sharp}. Put $R=\{i:k_i\ge2\}$,
+$B=[m]\setminus R$, $T_J=\prod_{i\in J}t_i$ and
+$f=\tr(AZ)$. For a product weight $h$ of nonnegative
+polynomials we will use
+\begin{align}
+ L(hf)&\ge0 &&(\deg_j h\le k_j-1), \label{eq:a}\\
+ L(h t_i f)&\ge\gamma L(h t_i T)
+     &&(i\in R,\ \deg_j h\le k_j-1-\id_{j=i}).\label{eq:a2}
+\end{align}
+These are the one-copy and doubled-site conclusions
+of Lemma~\ref{le:weight} applied to the assumptions.
+Set $s=\tr(A\sigma)$, so $L(f)=sp$.
+Use $q_i=\lfloor k_i/2\rfloor$, $b_i=b_{q_i}(t_i)$
+for $i\in R$ and $H=\prod_{i\in R}b_i$.
+By \eqref{eq:a2} with $h=(1-b_i)/t_i$, and
+\eqref{eq:a} with weight $b_i$,
+\[
+  \gamma L((1-b_i)T)\le L((1-b_i)f)\le sp.
+\]
+When $q_i=1$ both left expressions vanish. Expanding
+$1-H$ by telescoping and using Lemma~\ref{le:weight}
+to discard the preceding $b_j$ factors gives
+\[
+    L(TH)\ \ge\ p(1-|R|s/\gamma)\ \ge\ p/2
+                \quad\text{if }s\le\gamma/(2m).
+\]
+Cauchy--Schwarz \eqref{eq:cs} with weight $T_B$
+and $L(T_B)\le1$ gives
+\[
+ p^2/4\le L(T_B)\,L(T_B T_R^2 H^2)
+             \le L(T_B T_R^2 H^2).
+\]
+Choose any $i\in R$. By \eqref{eq:a2} with
+$h=(T_R/t_i)H^2$ the last expression is at most
+$\gamma^{-1}L(T_R H^2 f)$. The degree at $i$ in $h$
+is at most $2q_i-2$ and at any other repeated $j$
+at most $2q_j-1$. Replacing each $t_j b_j^2$ by
+$q_j^{-2}$ in \eqref{eq:a} is allowed by the same
+telescoping argument. We conclude that
+\begin{equation}\label{eq:edges}
+             p^2/4\le \frac{sp}{\gamma}
+                        \prod_{j\in R}q_j^{-2}.
+\end{equation}
+Since $q_j\ge k_j/3$, this proves the claimed upper
+estimate, including zero probability at $s=0$.
+If $R$ is empty there is no last doubled-site inequality.
+
+
+\section{An explicit completion with a linear margin}\label{sec:lift}
+
+Let $p(z)=\bigotimes_i[z_i]$ for local unit directions.
+Fix a signed table
+\[
+ \tau=\sum_z c_z p(z),\qquad \rho=\sum_z |c_z|p(z),
+ \qquad L_0=\tr\rho .
+\]
+Here $\tau$ is a density and $L_0\ge1$. Suppose
+$\tau-\eta\rho$ is fully PPT as an unnormalized
+matrix for $\eta>0$, necessarily $\eta\le1/L_0$.
+
+\begin{theorem}\label{th:linear}
+At every profile the one-vacuum construction gives
+\[
+              \pzero(\tau)\ \ge\
+              c_m\frac{\eta}{L_0}\prod_i k_i^{-2},
+       \qquad
+       c_m=\left(4^m+1+6m4^{m-1}4^{m}\right)^{-1}.
+\]
+For strictly PPT $\tau$ let
+$\lambda=\min_J\lambda_{\min}(\tau^{\Gamma_J})$.
+Then one can replace $\eta/L_0$ by
+$\lambda/(4^mD^2)$. The lifted matrix is rational
+over $\mathbb Q(i)$ for rational input projectors,
+coefficients and margin in this field.
+\end{theorem}
+
+The main issue is to keep a transposed cross term
+between the vacuum and two occupied slots under
+control. An estimate on untransposed norms alone
+would miss this term.
+
+\subsection{A weighted Fourier identity}
+For a local copy count $k\ge1$ use
+\[
+     N=2k-1,\qquad u_j=(j+1/2)\pi/N,\quad 0\le j<N,
+     \qquad w_j=\frac{1}{N^2\sin^2 u_j}.
+\]
+The identities
+\begin{equation}\label{eq:sums}
+ \sum_j w_j=1,\qquad
+ \sum_j w_j/\sin^2 u_j=(N^2+2)/3
+\end{equation}
+follow by differentiating the logarithm of the sine
+product giving $\prod_j\sin(t+u_j)$ proportional to
+$\cos Nt$. Indeed $\sum_j\csc^2(t+u_j)=N^2\sec^2(Nt)$.
+Evaluate at zero and twice differentiate there, using
+$(\csc^2 t)''=6\csc^4 t-4\csc^2 t$.
+
+\begin{lemma}\label{le:interp}
+Set $d=k-1$. For every vector trigonometric polynomial
+$H$ supported on frequencies $-d,-d+2,\ldots,d$,
+\begin{equation}\label{eq:interp}
+      \sum_j w_j[H(u_j)]\succeq
+        (1-d/N)[H(0)]+\frac1{Nd}[H'(0)] .
+\end{equation}
+Omit the last term if $d=0$.
+\end{lemma}
+\begin{proof}
+Write $H(t)=\sum_{s=0}^d v_s\exp(i(2s-d)t)$.
+The coefficient of $v_s v_t^*$ in the left side
+of \eqref{eq:interp} is $1-2|s-t|/N$.
+Indeed the imaginary part vanishes under
+$u\mapsto\pi-u$. For $h=|s-t|$ the average of
+$\sin^2(hu_j)/\sin^2 u_j$ over the $N$ nodes is $h$,
+by squaring the modulus of the geometric sum of $h$
+exponentials with frequencies spaced by two.
+No nonconstant term survives since $h<N$.
+
+For $1\le r\le d$ put $V_r=\sum_{s\ge r}v_s-\sum_{s<r}v_s$.
+Exactly $|s-t|$ of these cuts give opposite signs to
+$s,t$. Consequently the left side equals
+\[
+       (1-d/N)[H(0)]+N^{-1}\sum_{r=1}^d[V_r].
+\]
+Use $\sum_r V_r=H'(0)/i$ and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{One separable operator for all cuts}
+Use $E=\CC e\oplus H_{\rm loc}$ with $e$ a real
+unit basis vector. For a unit $z\perp e$, write
+$x(t,\ph)=e\cos t+\exp(i\ph)z\sin t$ and set
+\begin{equation}\label{eq:B}
+ B_z=\beta[e]^{\ot k}+
+       \sum_j\frac{w_j}{\sin^2u_j}
+       \int_0^{2\pi}[x(u_j,\ph)]^{\ot k}
+                                      \frac{d\ph}{2\pi}.
+\end{equation}
+Here $\beta=k^2+(N^2+2)/3$. The trace is
+$k^2+2(N^2+2)/3\le4k^2$ by
+\eqref{eq:sums}. Its projected first marginal is
+exactly $[z]$.
+
+Fix $p$ untransposed and $q$ transposed slots,
+$p+q=k$. In the split symmetric space use the
+normalized directions $u_{ab}$ for $a,b\in\{0,1\}$.
+Take $a$ insertions of $z$ among the $p$ slots and
+$b$ insertions of $\bar z$ among the $q$ slots,
+all other entries $e$. Sum the distinct placements
+and normalize. Omit impossible occupations. Define
+\begin{equation}\label{eq:W}
+ W_z=2k^2[u_{00}]+p[u_{10}]+q[u_{01}]
+                                +(pq/(2k^2))[u_{11}].
+\end{equation}
+
+\begin{lemma}\label{le:four}
+At every cut $\Gamma$,
+$B_z^\Gamma\succeq W_z/2$.
+\end{lemma}
+\begin{proof}
+Put
+$v(t,\ph)=x(t,\ph)^{\ot p}\ot\cl{x(t,\ph)}^{\ot q}$
+and write $v=\sum_h\exp(ih\ph)v_h(t)$.
+Integration separates the projectors on the distinct
+charge spaces $h$, indexed by the difference of
+the two target occupation numbers.
+In charge $+1$, $v_1(t)/\sin t$ is homogeneous in
+sine and cosine of degree $k-1$, with value
+$\sqrt p\,u_{10}$ at zero. Apply
+Lemma~\ref{le:interp} to this vector. Since
+$1-d/N\ge1/2$, the charge block dominates
+$p[u_{10}]/2$. Charge $-1$ gives $q[u_{01}]/2$.
+
+In charge zero use
+\[
+           H(t)=\frac{v_0(t)-\cos^k(t)u_{00}}{\sin t}.
+\]
+Again this is homogeneous of degree $k-1$.
+Its derivative at zero is $\sqrt{pq}\,u_{11}$,
+since the only two-insertion term of charge zero
+uses one insertion on each side.
+Write $U_0$ for the charge-zero contribution of
+the sum in \eqref{eq:B}, after transposition.
+Using $[a-b]\preceq2[a]+2[b]$ and \eqref{eq:sums},
+\[
+     \sum_j w_j [H(u_j)]\preceq
+                          2U_0+2(N^2+2)[u_{00}]/3 .
+\]
+Apply \eqref{eq:interp} and add the vacuum term.
+This block dominates
+$k^2[u_{00}]+pq[u_{11}]/(2Nd)$, with the second
+term omitted if $d=0$. Since $Nd\le2k^2$ this
+completes the proof. All other charges give
+positive operators.
+\end{proof}
+
+\subsection{Rational evaluation}
+For $0\le h\le t\le k$ set
+\[
+   B_{t,h}=\sum_j\sin^{2h-4}u_j\cos^{2(t-h)}u_j.
+\]
+The phase integral requires equal numbers $h$ of
+occupied row and column slots. The coefficient per
+placement is $B_{k,h}/N^2$ plus the initial $\beta$
+for $h=0$, with $h$ copies of the entries of $[z]$
+after matching the occupied positions. Compute
+\begin{align*}
+  B_{0,0}&=(N^4+2N^2)/3,& B_{1,1}&=N^2,\\
+  B_{t,t}&=N\binom{2t-4}{t-2}/4^{t-2}\quad(t\ge2),
+        & B_{t,h}&=B_{t-1,h}-B_{t,h+1}\quad(h<t).
+\end{align*}
+The diagonal uses the Fourier constant of
+$\sin^{2t-4}$, since the other frequencies average
+to zero. These formulas avoid a choice of a number
+field for the nodes.
+
+
+\subsection{One excitation and its completion}
+
+\begin{proof}[Proof of Theorem~\ref{th:linear}]
+Let $R_i$ send a target vector to the unnormalized sum
+of its $k_i$ insertions among vacua, and $R=\bigotimes_i R_i$.
+The projected first marginal of $R_i[z]R_i^*$ is $[z]$.
+At a single site and cut as before, direct expansion gives
+\begin{equation}\label{eq:R}
+ (R_i[z]R_i^*)^\Gamma=p[u_{10}]+q[u_{01}]
+       +\sqrt{pq}\,(u_{11}u_{00}^*+u_{00}u_{11}^*) .
+\end{equation}
+The off-diagonal entry is the geometric mean of the
+two corresponding diagonal weights in $W_z$.
+Thus \eqref{eq:R} has the form $W_z^{1/2}JW_z^{1/2}$
+with $\norm J_{\op}\le1$. Impossible occupations always
+have coefficient zero.
+
+Put $Y=\tau-\eta\rho$, $N_0=RYR^*$, and at an arbitrary
+fixed cut put $W_*=\sum_z |c_z|\bigotimes_i W_{z_i}$.
+Taking tensor products of the contractions $J$ and
+using $|c_z-\eta |c_z||\le2|c_z|$ gives
+\begin{equation}\label{eq:signed}
+       |x^*N_0^\Gamma y|\le
+                    2\sqrt{x^*W_*x}\sqrt{y^*W_*y}
+\end{equation}
+by Cauchy--Schwarz over $z$.
+Let $P$ project onto the occupations with at least
+one target slot at every site, and $Q=\id-P$.
+Then $W_*$ commutes with $P$ and
+$PN_0^\Gamma P\succeq0$. Indeed every off-diagonal term
+in \eqref{eq:R} has a vacuum on one side. What
+survives consists of the single-occupation blocks.
+Each is a positive multiple of an isometric image of
+$Y^{\Gamma_J}$, with $J$ the sites having occupation
+$(0,1)$. This uses the full PPT assumption on $Y$.
+
+Take the separable matrices, with factors in site order,
+\[
+ U=\sum_z |c_z|\bigotimes_i B_{z_i},\qquad
+ F=\sum_z |c_z|\sum_i k_i^2[e_i]^{\ot k_i}
+                                   \ot\bigotimes_{j\ne i}B_{z_j}.
+\]
+With $a=2^{-m}$, Lemma~\ref{le:four} gives
+\[
+              U^\Gamma\succeq a W_*,\qquad
+              F^\Gamma\succeq a QW_*Q .
+\]
+For the second inequality, each occupation in $Q$
+charged by $W_*$ has at least one fully vacant site.
+The corresponding summand of $F$ uses half the
+vacuum weight of \eqref{eq:W} at that site.
+
+Set $t=(2+4/(\eta a))/a$ and
+$X_0=\eta U+N_0+t F$.
+For $s^2=(Px)^*W_*Px$ and $r^2=(Qx)^*W_*Qx$, the
+preceding inequalities and \eqref{eq:signed} give
+\[
+       x^*X_0^\Gamma x\ \ge\
+           \eta a s^2-4sr+(ta-2)r^2
+                =(\sqrt{\eta a}\,s-2r/\sqrt{\eta a})^2.
+\]
+This holds at every cut with the same $t$.
+The original matrix has Bose support. Its projected
+first marginal is $\eta\rho+Y+0=\tau$.
+Write $K=\prod_i k_i^2$. Then
+\[
+  \tr U\le4^m L_0 K,\quad
+  \tr F\le m4^{m-1} L_0 K,\quad
+  \tr N_0=(\prod_i k_i)\tr Y\le K.
+\]
+Since $t\le6/(\eta a^2)$, normalization gives the first
+bound. The rationality follows from the recurrence
+and the unnormalized insertions.
+
+For the second bound use the basis expansion of $\tau$.
+A diagonal matrix unit costs one projector, and every
+off-diagonal matrix unit costs at most two in absolute
+coefficient sum by the polarization identity with the
+four relative phases $1,-1,i,-i$. Tensor these
+expansions and take real parts of the coefficients by
+Hermiticity. The sum of absolute entries of $\tau$ is
+at most $D$ by Cauchy--Schwarz and $\tr(\tau^2)\le1$.
+Thus $L_0\le2^m D$. Each transpose of $\rho$ is positive
+of trace $L_0$, so $\eta=\lambda/L_0$ is admissible.
+\end{proof}
+
+The construction also covers singular $\tau$ if it
+has a signed table whose product terms after each
+partial transpose lie in the corresponding range of
+$\tau$. Indeed a small positive multiple of $\rho$
+can then be subtracted on the finitely many supports.
+For the converse for projection at sufficiently large
+profiles see the separate facial argument \cite{Face}.
+
+
+\section{Combining rates and approaching faces}\label{sec:combine}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:rates}]
+Suppose $\tau\in\operatorname{int} C_\cA$. Write
+$\tau=(1-\alpha)\xi+\alpha\omega$ with $\alpha>0$,
+$\xi\in C_\cA$ and $\alpha<1$. Use a finite decomposition
+of $\xi$ into products $\rho_S\ot p(z_{S^c})$ as in
+the definition of $K_S$. In each such branch, mix the
+PPT factor with enough white to make it strictly PPT.
+More precisely, with $D_{S^c}=\prod_{i\notin S}d_i$
+we can include an extra
+\[
+      \frac{\alpha}{D_{S^c}}\,
+                  \omega_S\ot p(z_{S^c})
+\]
+alongside $(1-\alpha)\rho_S\ot p(z_{S^c})$.
+The remainder of $\alpha\omega$ in the branch is
+separable by a local basis containing the $z_i$.
+The new normalized PPT factor has minimum eigenvalue
+at least $\alpha/D$ at every cut. For $S=\varnothing$
+the entire branch is already separable.
+
+Apply Theorem~\ref{th:linear} on the sites of each
+nonempty $S$ and prepare pure powers outside $S$.
+Use the same vacuum projections throughout. All
+branches of the resulting decomposition succeed with
+probability at least $c(\alpha)w_\cA$, with the
+constant uniform for the fixed dimensions. To obtain
+the prescribed branch weights $\pi_j$ after success,
+take initial weights proportional to $\pi_j/p_j$
+for branch probabilities $p_j>0$. The resulting
+harmonic mean is at least the smallest $p_j$.
+Maximize over the finitely many families. This proves
+the first inequality in \eqref{eq:main}, uniformly on
+a small ball preserving all the indicated interiors
+and a common $\alpha>0$. The upper bound and its
+local uniformity were proved after
+Proposition~\ref{pr:branch}.
+
+For the best nearby output move the center slightly
+toward $\omega$. This makes all memberships interior
+at once, proving the lower bound for the supremum.
+For the worst output, take a ball of strictly PPT
+states as above and consider
+$\cA=\{S:w_S>\rk^\circ(\tau)\}$. If nonempty,
+$\tau$ is outside the interior of $C_\cA$. Choose
+one point of the ball outside $C_\cA$ for each such
+possible family. Proposition~\ref{pr:branch} applied
+to a strict separator there gives the upper bound for
+the infimum, with the maximum of finitely many constants.
+For the empty family the bound one suffices.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:sharp}]
+At every transpose the white mixture has eigenvalues
+at least $\delta/D$. Theorem~\ref{th:linear} therefore
+gives the lower estimate. The upper follows from
+\eqref{eq:edges}, since $s=\delta\tr(A\omega)$.
+The functional cannot vanish at the interior point
+$\omega$ because it has a positive gap on the stated
+marginals, including $\omega$.
+\end{proof}
+
+\subsection{An invariant example and two order statistics}
+This example assumes the reflection theorem in the unpublished
+companion note~\cite{Star}. The five main theorems are independent
+of this example.
+Fix an anchor $a$ among $m\ge4$ parties of common
+dimension $d\ge3$. Let $k_{(1)},k_{(2)}$ be the two
+smallest copy counts \emph{excluding} the anchor,
+counting ties. There exist collectively unitary-invariant
+states for which both probabilities are
+\[
+                   \Theta((k_{(1)}k_{(2)})^{-2})
+\]
+for every choice of counts. This illustrates the role
+of alternative preparations in \eqref{eq:rates}.
+
+Indeed, the reflection construction in
+\cite[Copy profiles]{Star} gives a state interior to
+$K_{\{i,j\}}$ for every distinct $i,j\ne a$, outside
+the convex hull of all Bose tests keeping just $a,b$
+single and doubling the others, $b\ne a$. The interior
+claim follows there from the stronger preparation
+neighborhood with one Tiles resource on any such pair.
+For our example it suffices even to mix the stated
+state slightly toward white, since the excluded hull
+is compact. If $S$ contains at most one nonanchor,
+$K_S$ is contained in the excluded hull by copying
+the product factors. Thus every family covering this
+target must include a set containing at least two
+nonanchors. Its weight is at most the displayed rate.
+Conversely the cheapest such pair works by itself,
+with interior membership. Theorem~\ref{th:rates}
+proves the assertion. All partial transposes have
+the same rates, by invariance of these bodies under
+partial transpose.
+
+\subsection{Examples with an obstruction at every site}
+
+For a fully PPT state $\tau_0$ consider
+\begin{equation}\label{eq:face}
+       A=\sum_{J\subseteq[m]}
+               (\Pi_{\ker\tau_0^{\Gamma_J}})^{\Gamma_J}.
+\end{equation}
+Here $\Pi$ denotes orthogonal projection. The zero
+set on $\PP$ consists precisely of states whose
+transposed ranges are contained in the corresponding
+ranges of $\tau_0$. Each can be subtracted from $\tau_0$
+in a small positive multiple while preserving all
+PPT inequalities. Thus if $\tau_0$ is extreme, this
+zero set is a singleton.
+
+Suppose such an extreme state has a weak extension
+to two copies of site $i$. Conditioning on an
+arbitrary effect on the extra copy leaves a fully
+PPT operator on the original systems. The complementary
+effect and extremality force both operators to be
+multiples of $\tau_0$. By spanning the extra copy's
+Hermitians with effects, the extension is product
+between $\tau_0$ and the extra copy. Equality of the
+two marginals forces $\tau_0$ to be product across
+$i$ versus the rest. Consequently at each nonproduct
+site the weak two-copy set misses the zero set.
+Compactness gives a common positive gap over these
+finitely many sites. This proves the extreme-state
+claim after Theorem~\ref{th:edge}. For Tiles use the
+normalized projection off the five orthogonal product
+vectors in \cite{Tiles}. It is PPT entangled of rank
+four, hence extreme by \cite{CD}.
+
+\subsection*{A rational family from Tiles}
+Here is a small example of the explicit families sought
+in \cite[Sec.~VI]{Z}. For the full dimension range see
+\cite[Theorem~3]{Lift}. Write $P$ for the sum of the
+five normalized Tiles projectors and put
+\[
+ \delta=1/8192,\qquad
+ \tau=(1-\delta)(\id_9-P)/4+\delta\id_9/9 .
+\]
+The five local vectors on either side, up to order and
+normalization, are $e_0,e_0-e_1,e_2,e_1-e_2,e_0+e_1+e_2$.
+In lexicographic order of index triples their normalized
+Gram determinants are
+\[
+ 1/2,\ 1/4,\ 1/6,\ 1/2,\ 1/3,\ 2/3,\ 1/4,\ 2/3,\ 3/4,\ 1/6 .
+\]
+In particular each is at least $1/12$. The two largest
+eigenvalues have product at most $9/4$ by the trace,
+so the smallest is at least $1/27$. A unit vector has
+squared overlap strictly below $1/81$ with at most two
+members of the frame. For each pure product at least one
+of the five indices therefore has both overlaps squared
+at least $1/81$. Thus $W=P-\id_9/6561$ is nonnegative
+on separable states and has operator norm at most one.
+All partial transposes fix $\tau$, and
+$\tr(W\tau)=5\delta/9-1/6561<0$.
+
+Use the nine coordinate products with weights
+$(1-\delta)/4+\delta/9$ and the five Tiles products
+with weights $-(1-\delta)/4$. This gives
+$L_0=14(1-\delta)/4+\delta$. Each transpose of $\rho$
+has norm at most $L_0$, so $\eta=\delta/(9L_0)$ is
+admissible. For every $a,b\ge1$ the construction of
+Theorem~\ref{th:linear} now gives a rational source
+on $\sym^a\CC^4\ot\sym^b\CC^4$ with every individual
+cut PPT. Denote its one-copy marginal by $\xi_{a,b}$.
+The zero extension of $W$ onto the sectors containing
+a vacuum stays nonnegative on separable inputs by local
+projection. Testing against it and using $c_2=1/785$
+gives
+\[
+ \inf_{\sigma\ \mathrm{separable}}\|\xi_{a,b}-\sigma\|_1
+ \ \ge\
+ \left(\frac1{6561}-\frac{5\delta}9\right)
+ \frac{c_2\delta}{9L_0^2 a^2 b^2}
+ =\frac{18188}{152399110779941265\,a^2 b^2}.
+\]
+This construction uses a vacuum on both sides.
+
+\subsection*{Qubit examples}
+There are also elementary examples on every number of
+qubits $m\ge3$. Let $X,Y,Z$ now denote the Pauli
+matrices. Take the three words
+\[
+ (P_1,P_2,P_3)=
+ \begin{cases}
+       (X^m,Y^m,Z^m),&m\text{ odd},\\
+       (X^m,Y^{m-1}X,YZ^{m-3}XY),&m\text{ even},
+ \end{cases}
+\]
+with juxtaposition denoting a tensor product. Put
+$V=(P_1+P_2+P_3)/\sqrt3$, $\tau_0=2^{-m}(\id+V)$
+and $A=\id-V$. The words anticommute pairwise at
+an odd number of positions at least three. Partial
+transposes change only signs, so $V$ and its
+transposes square to $\id$. This proves full PPT,
+$A\succeq0$ and $\tr(A\tau_0)=0$. All proper
+marginals are maximally mixed.
+
+For clarity we include the single-copy obstruction
+from \cite{Graph}. Fix a site with two copies. For
+a word $P_j$ let $P_{j,a}$ use copy $a$ there.
+For real coefficients $c_j$ consider
+$F_a=\sum c_j P_{j,a}$. Let $\rho$ be the weak
+extension and write $x=\tr(\rho F_1)=\tr(\rho F_2)$.
+Partition the words into groups $G$ by their letter
+at this site. We claim
+\begin{equation}\label{eq:qubit}
+                       |x|\le\max_G \norm{c_G}_2 .
+\end{equation}
+
+
+For each nonempty group with common letter $\sigma_a$,
+write $P_j=\sigma_a\ot R_j$ and form
+$U_a=\sum_{j\in G_a}v_{aj} R_j$ with
+$v_a=c_{G_a}/\norm{c_{G_a}}_2$ or any real unit vector
+if the denominator is zero. For every subset $J$ of
+the remaining sites the $U_a^{\Gamma_J}$ are commuting
+involutions. Within a group the remaining words
+anticommute, and between groups they commute.
+
+Transpose $\rho$ on $J$ and condition the two copies
+on the simultaneous signs of these involutions,
+supplying independent fair signs for empty groups.
+Each conditional pair is PPT, using the additional
+cut transposing the second copy. Change both Bloch
+coordinate frames by these signs. This preserves
+PPT because any coordinate sign change comes from
+a Pauli conjugation, possibly composed with transpose,
+and both copies use the same change.
+Average over outcomes and uniformly over $J$.
+The corrected pair has identical single-copy means
+$m_a=\tr(\rho(\sigma_a^{(1)}\ot U_a))$, or zero
+for empty groups. Mixed two-copy correlations vanish.
+Indeed, for $a\ne b$ they use
+$U_a^{\Gamma_J}U_b^{\Gamma_J}$. Moving the transpose
+back to their product gives a minus sign at each
+transposed position with unequal letters in a pair
+of contributing words. At least one such remaining
+position exists, giving cancellation over $J$.
+The averaged pair is therefore
+\[
+ \xi=\tfrac14\left(\id+\sum_a m_a
+       (\sigma_a\ot\id+\id\ot\sigma_a)+
+                         \sum_a u_a\sigma_a\ot\sigma_a\right)
+\]
+for some real $u_a$. For arbitrary signs $s_a$, put
+$B_0=\id-\sum_a s_a\sigma_a$ and
+$\ket{B_0}=\sum_{ij}(B_0)_{ij}\ket{i}\ket{j}$.
+By the Pauli relations
+$\tr B_0^2=8$, $\tr(B_0^2\sigma_a)=-4s_a$ and
+$\tr(B_0\sigma_a B_0\sigma_a)=0$. Thus
+\[
+        0\le\bra{B_0}\xi^{\Gamma_2}\ket{B_0}
+                                    =2(1-\sum_a s_a m_a).
+\]
+It follows that $\sum_a|m_a|\le1$, proving
+\eqref{eq:qubit} by $x=\sum_a\norm{c_{G_a}}_2 m_a$.
+No site has three equal letters. At $c_j=1/\sqrt3$
+this proves the common gap $\gamma=1-\sqrt{2/3}$.
+Thus \eqref{eq:sharp} holds on qubits for every
+nontrivial profile and every $m\ge3$, with a single
+family per $m$.
+
+\section{The cost of sending the result back}
+
+Only Bob is repeated in this section. By a finite
+LOCC tree we mean a finite tree of public outcomes.
+All private systems, including classical records,
+may be retained and used locally. Sending an outcome
+means applying a local instrument, with the sum of
+the branches trace preserving. At each leaf the
+output is obtained by local channels. Allow any
+shared classical randomness independent of the input,
+by conditioning on it. For a tree define $M$ to be
+one at a leaf, the sum of the child values at a Bob
+message and the maximum at an Alice message. Thus
+$M\le 2^b$ if at most $b$ binary symbols are sent
+from Bob on any path.
+
+\begin{lemma}\label{le:strategy}
+All leaves can be partitioned into $M$ collections.
+In each collection a leaf has output
+$u_j p_j\sigma_j$ where $\sum_j u_j\le1$ and
+$p_j\sigma_j$ is an output of one product operation
+on a normalized PPT Bose source of the same profile.
+Zero terms may be discarded.
+\end{lemma}
+\begin{proof}
+Induct up the tree. At Bob take disjoint lists of
+collections. At Alice pad the lists with empty
+collections and unite corresponding entries.
+Each resulting collection uses at most one outgoing
+edge at every Bob node. Compose the entire Alice
+operation along each such path, treating these Bob
+outcomes as prescribed. These compositions form a
+subinstrument, since Alice's local instruments are
+complete and no branching occurs at Bob in the
+collection. They can be applied to the original
+source before the Bob operations, by commutation on
+each fixed path. Their probabilities are $u_j$ with
+sum at most one. Conditioning at Alice preserves
+Bose support at Bob and all PPT conditions. Now
+apply the composed trace-nonincreasing operation at
+Bob to his one available copy. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:opening}]
+The two-site rates of Theorem~\ref{th:rates} are
+both $k^{-2}$ for the stated target. For the lower
+construction project Alice's single register first,
+during preparation of the input. This succeeds with
+probability at least that of the joint event, and
+conditioning leaves a normalized source at which
+Bob's success alone has at least the old joint
+probability.
+
+Choose a Hermitian $W$ with $\tr(W\tau)=-1$ and strictly
+positive expectation on all separable states. In
+Proposition~\ref{pr:branch} use all proper subsets.
+Every leaf of Lemma~\ref{le:strategy} contributes at
+most $C_W u_j/k^2$ to the negative of this expectation.
+For each fixed seed sum this bound and use
+$M\le 2^b$. Averaging over the independent seed now
+gives $1\le C_W 2^b/k^2$.
+
+For the upper bound choose $\epsilon>0$ sufficiently
+small that $\tau'=(\tau-\epsilon\omega)/(1-\epsilon)$
+is strictly PPT. Use independent trials with this
+target, each requiring only a success outcome at Bob
+of probability at least $c/k^2$. Tensoring sources
+and regrouping the local factors preserves the PPT
+Bose extension. Indeed a simultaneous copy permutation
+fixes the support, and transposing any grouped slot
+transposes the corresponding slot of every trial.
+Bob announces the first successful index or failure
+of all trials. The output on success is exactly
+$\tau'$ and on failure both parties prepare white
+states. With $\lceil k^2\ln(1/\epsilon)/c\rceil$
+trials, failure has probability at most $\epsilon$.
+Bob may randomly discard some successes to make it
+exactly $\epsilon$, using the failure message.
+This prepares $\tau$ and proves both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:edge}]
+Use a supporting functional as in Theorem~\ref{th:sharp},
+with $s_*=\tr(A\omega)>0$. The positive gap follows
+from compactness. The probability assertion follows
+from that theorem, again preconditioning at Alice.
+For a deterministic protocol at $\tau_\delta$ at least
+half the output mass comes from leaves with
+$\tr(A\sigma_j)\le2\delta s_*$ by nonnegativity and
+the mean. This argument includes any independent
+random seed. For $\delta$ small these leaves have
+$p_j\le C\delta/k^2$ by \eqref{eq:edges}. Use
+$M\le2^b$ for each seed before averaging to obtain
+$1/2\le 2^b C\delta/k^2$. At zero noise almost every
+successful leaf would have to lie in the zero face,
+which is impossible.
+
+To reach the matching upper bound without a logarithmic
+loss in the number of trials, start with a bank of
+zero trials that returns white, with noise $e_0=1$.
+Given a bank returning $\tau_{e_n}$, prepend an
+independent trial for $\tau_{e_n/2}$ with Bob success
+probability $p\ge c e_n/(2k^2)$, by
+Theorem~\ref{th:linear}. On failure use the old bank.
+Thus
+\[
+       e_{n+1}=e_n(1-p/2)
+          \le e_n-\frac{c e_n^2}{4k^2},
+       \qquad e_n\le(1+cn/(4k^2))^{-1},
+\]
+the latter by taking reciprocals. All trials can be
+chosen in advance. For $n$ of order $k^2/\delta$
+one has $e_n\le\delta$. Restore the stated noise by
+mixing with white, using the same failure symbol.
+One message with at most $n+1$ values proves the
+upper bound.
+\end{proof}
+
+\subsection*{Scope and reproducibility}
+The estimates concern source optimization and exact
+normalized targets. They give no efficient preparation
+cost for the source. In the communication construction
+the local dimensions may grow exponentially in the
+number of trials. The multiparty bounds concern a
+single product of success maps. The optimal cost
+for several communicating repeated sites is a separate
+problem. On the boundary of the convex bodies the
+two rates in \eqref{eq:main} can differ. No general
+identity for the exact probability there is assumed.
+
+The arithmetic checks in \nolinkurl{verify/filtering.py}
+are supplemental to the proofs. They use the rational
+recurrences, occupation matrices and polynomial
+coefficients. The accompanying \nolinkurl{verify/check.py}
+checks the explicit example and finite slot transposes.
+OpenAI Codex contributed extensively to discovery, proof checks
+and writing. The text is primarily AI-generated. This preprint
+has not undergone human verification or peer review.
+
+
+\begin{thebibliography}{99}
+\bibitem{Tiles} C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor,
+P.~W.~Shor, J.~A.~Smolin and B.~M.~Terhal,
+Unextendible product bases and bound entanglement,
+\arx{quant-ph/9808030}.
+
+\bibitem{BC} F.~G.~S.~L.~Brand\~ao and M.~Christandl,
+Detection of multiparticle entanglement: Quantifying
+the search for symmetric extensions, \arx{1105.5720}.
+
+\bibitem{BH} F.~G.~S.~L.~Brand\~ao and A.~W.~Harrow,
+Quantum de Finetti theorems under local measurements
+with applications, \arx{1210.6367}.
+
+\bibitem{CD} L.~Chen and D.~Ž.~Đoković,
+Description of rank four PPT entangled states of
+two qutrits, \arx{1105.3142}.
+
+\bibitem{DPS} A.~C.~Doherty, P.~A.~Parrilo and
+F.~M.~Spedalieri, A complete family of separability
+criteria, \arx{quant-ph/0308032}.
+
+\bibitem{MP} A.~C.~Doherty, P.~A.~Parrilo and
+F.~M.~Spedalieri, Detecting multipartite entanglement,
+\arx{quant-ph/0407143}.
+
+\bibitem{Flags} J.~McBee, Classical communication and PPT
+symmetric extensions, companion research note,
+unpublished (2026).
+
+\bibitem{Graph} J.~McBee, Which sets of qubits admit
+simultaneous PPT extensions?, companion research note,
+unpublished (2026).
+
+\bibitem{Star} J.~McBee, Exposed reflection witnesses,
+sharp denominators and the choice of sites in PPT extensions,
+companion research note, unpublished (2026).
+
+\bibitem{Face} J.~McBee, Exact attainability eventually
+stabilizes in every fixed dimension, companion argument,
+unpublished (2026).
+
+\bibitem{Lift} J.~McBee, Explicit PPT Bose extensions
+and sharp multipartite convergence rates, companion
+research note, unpublished (2026).
+
+\bibitem{NOP} M.~Navascu\'es, M.~Owari and M.~B.~Plenio,
+The power of symmetric extensions for entanglement
+detection, \arx{0906.2731}.
+
+\bibitem{SO} S.~Strelchuk and J.~Oppenheim,
+Hybrid zero-capacity channels, \arx{1207.1084}.
+
+\bibitem{Z} J.~A.~Zeiss, The power of PPT in
+Bose-symmetric extensions,
+\href{https://hexagonmath.org/2612.00375v1}{Hexagon 2612.00375v1}.
+\end{thebibliography}
+\end{document}

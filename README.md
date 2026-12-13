@@ -8,7 +8,7 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 > **Important Notice:** These are unrefereed mathematical proofs, standalone preprints, Lean 4 formalizations, and reproducible verification packages, not peer-reviewed journal publications. Every claim carries an explicit, strictly honest scope label below, in [`formal/README.md`](formal/README.md), and in [`CONTENTS.md`](CONTENTS.md). Please cite original conjecture publications and prior-priority work separately.
 
-[**Five preprints from December 13, 2026**](preprints/2026-12-13.md) · Unimodular polynomials, matroid covariance, quantum immanants, multilevel Toeplitz matrices and hypertree cross-ratios. [Additional research results](preprints/2026-12-13-results.md)
+[**Six preprints from December 13, 2026**](preprints/2026-12-13.md) · Polynomials and power series, matroid covariance, quantum immanants, multilevel Toeplitz matrices and hypertree cross-ratios. [Additional research results](preprints/2026-12-13-results.md)
 
 [**Exponential fibers of hypertree cross-ratios and restricted singlet measurements**](preprints/hypertree-cross-ratios/) · December 13, 2026 · [PDF](preprints/hypertree-cross-ratios/manuscript.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25156862)
 

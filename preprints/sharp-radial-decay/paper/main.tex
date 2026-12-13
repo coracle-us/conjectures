@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.78in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp radial decay of power series with bounded coefficients},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Sharp radial decay]{Sharp radial decay of power series with bounded coefficients}
+\author{Jon McBee}
+\thanks{Independent Researcher, Coracle. ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{power series, bounded coefficients, spectral gap, one-bit quantization, theta function}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ell}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\HHh}{\mathcal A}
+\newcommand{\ov}{\overline}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\begin{document}
+
+
+\begin{abstract}
+Among series $F(z)=\sum_{j\ge0}u_jz^j$ with $u_0=1$ and $|u_j|\le1$,
+the largest value of $\liminf_{r\uparrow1}-(1-r)\log|F(r)|$
+is $\pi^2/4$. The only extremizer changes sign at the positive squares.
+Consequently the supremal exponential constant for the bias of a
+fixed sign sequence is $\pi^2/4$, and the endpoint requires a factor
+$\epsilon^{-1/2}$. We also obtain a quantitative estimate on the
+initial coefficients of near extremizers. The proof uses Gaussian
+moments to recover a gap in a cosine series from discrete radial
+data. A family of explicit Fourier tests then recovers the coefficients.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+
+Write $\mathcal U=\{u=(u_j)_{j\ge0}\in\CC^{\mathbb N_0}: u_0=1,\
+|u_j|\le1\}$. For any bounded complex sequence $u$ set
+\[
+ F_u(z)=\sum_{j\ge0}u_j z^j,\qquad
+ \beta(u)=\liminf_{r\uparrow1}-(1-r)\log|F_u(r)|.
+\]
+Here $0<r<1$ is real and $-\log0=+\infty$. The lower limit measures
+decay on a whole terminal interval. The same lower limit results
+after multiplication of $F_u$ by any fixed real power of $1-r$.
+
+\begin{theorem}\label{th:main}
+Put $A=\pi^2/4$ and $y_j=(-1)^{\lfloor\sqrt j\rfloor}$.
+Every $u\in\mathcal U$ satisfies $0\le\beta(u)\le A$, with
+$\beta(u)=A$ precisely when $u=y$. More quantitatively, if
+$2\sqrt{\beta(u)}\ge\pi-\delta$ for $0<\delta\le1/4$, then
+\begin{equation}\label{eq:stab}
+             |u_j-y_j|\le C j\sqrt\delta \qquad(j\ge1)
+\end{equation}
+with an absolute constant $C$. In particular a sign sequence satisfying
+this condition agrees with $y$ up to index $c/\sqrt\delta$ for an
+absolute $c>0$.
+\end{theorem}
+
+G\"unt\"urk \cite{G} studied approximation of a power series by a
+single series of signs, including approximation to zero on the radius.
+For that case the quantity of interest is the bias
+\[
+                B_u(\epsilon)=\epsilon F_u(1-\epsilon).
+\]
+The coefficients are fixed independently of $\epsilon$.
+The explicit choice in the remarks of \cite{G} gives
+$O(\sqrt\epsilon\,e^{-\pi^2/(24\epsilon)})$.
+For $u\in\mathcal U$, the terminal interval bound of Borwein,
+Erd\'elyi and K\'os \cite[Theorem~5.1]{BEK} gives an absolute upper
+bound on $\beta(u)$ without specifying the sharp constant.
+A 2008 seminar summary \cite{VT} recorded the question of the best
+exponential constant. The answer in the zero-input case distinguishes
+an optimal logarithmic rate from an endpoint estimate.
+
+\begin{corollary}\label{cor:bias}
+For fixed sign sequences, or complex coefficients with $|u_0|=1$ and
+$|u_j|\le1$, the supremum of the $a$ for which some such sequence
+satisfies $B_u(\epsilon)=O(e^{-a/\epsilon})$ as $\epsilon\downarrow0$
+is $A$. The supremum is unattained. More precisely,
+\begin{equation}\label{eq:bias}
+ B_y(\epsilon)\sim 2\sqrt\pi\,e^{\pi^2/8}\,
+                       \epsilon^{-1/2}e^{-A/\epsilon}.
+\end{equation}
+For every $u$ in this class other than a constant phase times $y$,
+$\limsup_{\epsilon\downarrow0} \sqrt\epsilon\, e^{A/\epsilon}
+ |B_u(\epsilon)|=\infty$.
+\end{corollary}
+
+Our argument concerns only the zero-input problem. It gives no
+pointwise obstruction at a selected radius and no corresponding
+optimum for an arbitrary target series.
+
+\section{Sampling the radial exponent}
+
+For an even smooth function $\eta$ with compact support on $\RR$ write
+$h_\eta(v)=\int_\RR \eta(s)e^{isv}\,ds$. For bounded $u$ let $\sigma(u)$
+be the supremum of the $\sigma\ge0$ such that
+\begin{equation}\label{eq:gap}
+                 \sum_{j\ge0}u_j h_\eta(\sqrt j)=0
+   \qquad(\eta\in C_c^\infty(-\sigma,\sigma)\text{ even}).
+\end{equation}
+The sums converge absolutely by integration by parts. This is the
+gap about zero in the distribution $\sum_j u_j\cos(s\sqrt j)$.
+
+\begin{theorem}\label{th:sampling}
+Let $u$ be any bounded complex sequence. For any $a,d>0$ put
+$r_n=\exp(-1/(4(a+dn)))$. Then
+\[
+       \beta(u)=\liminf_{n\to\infty}-(1-r_n)\log|F_u(r_n)|
+               =\sigma(u)^2/4
+\]
+with extended real values allowed.
+\end{theorem}
+
+\begin{proof}
+Define a complex linear functional on $C^3[0,1]$ by
+\begin{equation}\label{eq:moment}
+ D(g)=\sum_{j\ge0}u_j\int_{\RR}
+              e^{-a s^2}g(e^{-d s^2})\cos(s\sqrt j)\,ds.
+\end{equation}
+The $L^1$ norms of the amplitude and its first three derivatives
+are bounded by $C_{a,d}\|g\|_{C^3}$. Three integrations by parts bound
+the $j$th integral for $j\ge1$ by $C_{a,d}j^{-3/2}\|g\|_{C^3}$.
+Thus $D$ is continuous. Gaussian integration gives
+\[
+               m_n=D(x^n)=\sqrt{\pi/(a+dn)}\,F_u(r_n).
+\]
+Put $R=\limsup |m_n|^{1/n}\le1$. Since $n(1-r_n)\to1/(4d)$ and
+$|F_u(r)|\le\|u\|_\infty/(1-r)$, the discrete lower limit equals
+$-(4d)^{-1}\log R$ and is at least $\beta(u)\ge0$.
+
+\smallskip
+\noindent\emph{Support from the moments.}
+For $z\notin[0,1]$ consider $C(z)=D((z-x)^{-1})$. It is holomorphic
+by differentiation in $C^3$. On $|z|>1$ geometric expansion in $C^3$
+gives $\sum_{n\ge0}m_n z^{-n-1}$. This series is holomorphic on
+$|z|>R$ and agrees with $C$ there in either open half-plane.
+If $g\in C^3_c((R,\infty))$ is extended by zero, then for $v>0$,
+\[
+  \int_{\RR}g(t)\frac{C(t-iv)-C(t+iv)}{2\pi i}\,dt
+       =D\big((P_v*g)|_{[0,1]}\big),\qquad
+  P_v(x)=\frac{v}{\pi(x^2+v^2)}.
+\]
+Continuity permits passage through the integral. The common analytic
+continuation on a neighborhood of the support makes the left side
+tend to zero. The convolution converges in $C^3$ by the approximate
+identity property applied through three derivatives. Hence $D$ kills
+every such $g$, including tests with arbitrary first three derivatives
+and value at $1$ if $R<1$. The jump formula applies to complex
+coefficients without any positivity requirement.
+
+\smallskip
+\noindent\emph{The full lower limit.}
+For $R<q<1$ choose a smooth $\chi$ equal to $1$ near $[0,R]$ and zero
+on $[q,1]$. For real $\lambda>4$, the restriction of
+$(1-\chi)x^\lambda$ extends to a compactly supported $C^3$ function
+in $(R,\infty)$ by continuation across $1$ and cutoff. It follows that
+\[
+  \sqrt{\pi/(a+d\lambda)}\left|F_u\big(e^{-1/(4(a+d\lambda))}\big)\right|
+   = |D(\chi x^\lambda)| \le C_q(1+\lambda)^3 q^{\lambda-3}.
+\]
+These radii fill a terminal interval. Letting $q\downarrow R$ proves
+$\beta(u)\ge-(4d)^{-1}\log R$. For $R=1$ nonnegativity suffices.
+
+
+\smallskip
+\noindent\emph{Cosine tests.}
+Let $\eta$ be as in \eqref{eq:gap}, supported strictly inside
+$(-2\sqrt{\beta(u)},2\sqrt{\beta(u)})$. For $0<x\le1$ set
+\[
+            g(x)=x^{-a/d}\eta\left(\sqrt{-(\log x)/d}\right).
+\]
+This vanishes near $[0,R]$ and is $C^3$ at $1$. Indeed evenness
+leaves only even powers through degree seven at $s=0$, and the
+remainder with its first three derivatives is $O(|s|^{8-k})$ at
+derivative order $k$. Applying $(2s)^{-1}d/ds$ at most three times
+to the remainder still gives a function tending to zero. Continue
+$g$ past $1$ by a matching cubic with cutoff. Hence $D(g)=0$, which is
+\eqref{eq:gap}. Conversely, for $0<s_0<s_1<\sigma(u)$ choose an even
+smooth cutoff equal to one on $[-s_0,s_0]$ and supported in $(-s_1,s_1)$.
+By \eqref{eq:gap} we may subtract its product with $e^{-(a+dn)s^2}$
+from the amplitude defining $m_n$. The remaining amplitude and its
+first three derivatives have $L^1$ norms bounded by
+$C(1+n)^3e^{-dn s_0^2}$, by retaining the Gaussian $e^{-a s^2}$.
+The same integrations by parts as for \eqref{eq:moment} give
+$R\le e^{-d s_0^2}$. Let $s_0\uparrow\sigma(u)$.
+\end{proof}
+
+\section{The extremal series and its dual tests}
+
+By taking first differences we have
+\[
+     (1-z)F_y(z)=\sum_{k\in\mathbb Z}(-1)^k z^{k^2}.
+\]
+Poisson summation for the Gaussian at half-integer frequencies gives
+\begin{equation}\label{eq:theta}
+ (1-e^{-t})F_y(e^{-t})
+ =\sqrt{\pi/t}\sum_{k\in\mathbb Z}e^{-\pi^2(k-1/2)^2/t}
+ =2\sqrt{\pi/t}\,e^{-A/t}\big(1+O(e^{-2\pi^2/t})\big)
+\end{equation}
+as $t\downarrow0$. In particular $\beta(y)=A$ and
+$\sigma(y)=\pi$ by Theorem~\ref{th:sampling}.
+
+For integers $l\ge1$ consider the even entire functions
+\begin{equation}\label{eq:test}
+ H_l(v)=\frac{\sin(\pi v)}{\pi v(1-v^2/l^2)}
+       =\frac1{2\pi}\int_{-\pi}^{\pi}
+             (1-(-1)^l\cos(ls))e^{isv}\,ds .
+\end{equation}
+Writing the cosine as two exponentials proves the formula, with
+$H_l(0)=1$ and $H_l(l)=(-1)^{l+1}/2$. Their samples at $\sqrt j$
+are absolutely summable by the cubic denominator.
+
+\begin{lemma}\label{lem:trim}
+Suppose $\|u\|_\infty\le1$, $0<\delta\le1/4$ and
+$\sigma(u)\ge\pi-\delta$. For $l\ge1$, $l\delta\le1$, one has
+\[
+                 \left|\sum_{j\ge0}u_j H_l(\sqrt j)\right|
+                         \le C l^2\delta
+\]
+with $C$ absolute. If $\sigma(u)\ge\pi$, every such sum vanishes.
+\end{lemma}
+\begin{proof}
+Trim the density in \eqref{eq:test} by a smooth even cutoff equal to
+one for $|s|\le\pi-3\delta$ and zero for $|s|\ge\pi-2\delta$, with
+derivatives of order $k$ bounded by $C_k\delta^{-k}$. The resulting
+transform has zero pairing with $u$ by \eqref{eq:gap}. The removed
+density $D_l$, extended by zero past $\pm\pi$, has $L^1$ norm at most
+$C l^2\delta^3$ and its third distributional derivative is a measure
+of variation at most $C l^2$. Indeed the original density vanishes
+to second order at both ends. In each strip of width $3\delta$
+its derivatives of orders $0,1,2,3$ are bounded by
+$C l^2\delta^{2-k}$ for $k=0,1,2,3$, using $l\delta\le1$ at order
+three. The product rule gives the same estimates after multiplication
+by the discarded cutoff. The only atoms come from jumps in the
+second derivative at the two endpoints. Thus the transform of $D_l$
+at $v$ has absolute value at most
+$C l^2\min\{\delta^3,|v|^{-3}\}$. Summation at $v=\sqrt j$, split at
+$j=\delta^{-2}$ and including zero, proves the estimate. For the
+last assertion take $\delta\downarrow0$ with $l$ fixed.
+\end{proof}
+
+An inspection of the sign on $(l,l+1)$, together with $H_1(1)=1/2$,
+gives $y_j H_1(\sqrt j)=-|H_1(\sqrt j)|$ for $j\ge1$. Lemma~\ref{lem:trim}
+applied to $y$ therefore gives the exact normalization
+\begin{equation}\label{eq:mass}
+                   \sum_{j\ge1}|H_1(\sqrt j)|=1 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assume $u\in\mathcal U$ and $\sigma(u)\ge\pi-\delta$. Set
+$e_j=1-y_j\Re u_j\ge0$. By \eqref{eq:mass} and Lemma~\ref{lem:trim},
+\[
+ \sum_{j\ge1}|H_1(\sqrt j)|e_j
+            =\Re\sum_{j\ge0}u_j H_1(\sqrt j)\le C\delta .
+\]
+At every nonsquare $j\ge2$ the distance from $\sqrt j$ to the nearest
+integer is at least $1/(3\sqrt j)$ by the difference of squares.
+Thus $|H_1(\sqrt j)|\ge c j^{-2}$, giving $e_j\le C j^2\delta$ there
+and also at $j=1$.
+
+For $j=l^2$ with $l\ge2$ and $l\delta\le1$ take the real part of the
+test for $u-y$ with $H_l$. Every other positive square drops out.
+On nonsquares $i$,
+\[
+         \left|\frac{H_l(\sqrt i)}{H_1(\sqrt i)}\right|
+            = l^2\left|\frac{1-i}{l^2-i}\right|\le l^4 .
+\]
+Since $|\Re(u_i-y_i)|=e_i$, it follows that
+$e_{l^2}/2\le C l^2\delta+C l^4\delta$. For $l\delta>1$ the trivial
+bound $e_{l^2}\le2$ suffices. Now $|u_j-y_j|^2\le2e_j$ proves
+\eqref{eq:stab} by Theorem~\ref{th:sampling}. For signs any disagreement
+has distance two. Finally, if $\beta(u)\ge A$ the estimate holds for
+every $\delta$ under consideration, forcing $u=y$. This sequence has
+rate exactly $A$ by \eqref{eq:theta}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bias}]
+In \eqref{eq:theta} put $t=-\log(1-\epsilon)$.
+Then $1/t=1/\epsilon-1/2+O(\epsilon)$, proving \eqref{eq:bias}.
+A finite scaled limsup would imply $\beta(u)\ge A$, so normalization
+and Theorem~\ref{th:main} force a multiple of $y$. Its prefactor
+diverges after removing just the exponential.
+\end{proof}
+
+\section*{Provenance and verification}
+The square signs and the tests \eqref{eq:test} arose in a study of
+high multiplicity at one for finite polynomials. The proof above
+does not use an existence theorem for finite polynomials. The proofs are analytic and require no computations or
+proof assistant. OpenAI Codex contributed extensively to the mathematics,
+including the Gaussian argument, proof checking and writing. The manuscript
+is primarily AI-generated and has not undergone human review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BEK} P. Borwein, T. Erd\'elyi and G. K\'os,
+\href{https://people.tamu.edu/~terdelyi/papers-online/PLMS.pdf}{Littlewood-type
+problems on $[0,1]$}, Proc. London Math. Soc. (3) \textbf{79} (1999), 22--46.
+\bibitem{G} C.~S. G\"unt\"urk,
+\emph{Approximation by power series with $\pm1$ coefficients},
+Int. Math. Res. Not. \textbf{2005}, no.~26, 1601--1610,
+\href{https://doi.org/10.1155/IMRN.2005.1601}{doi:10.1155/IMRN.2005.1601},
+\arx{math/0503373}.
+\bibitem{VT} J.~J.~P. Veerman and F.~M. Tangerman,
+\emph{Rockefeller Mathematics Seminar, Spring 2008},
+\href{https://web.pdx.edu/~veerman/list08.pdf\#page=13}{seminar summaries},
+p.~13, June~5 talk by S. G\"unt\"urk.
+\end{thebibliography}
+\end{document}

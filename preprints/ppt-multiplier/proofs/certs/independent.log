@@ -1,0 +1,24 @@
+pair a=2 b=4  rank(J)=2  p*=1/10  kernel at p*=18
+pair a=2 b=6  rank(J)=3  p*=1/16  kernel at p*=45
+pair a=3 b=6  rank(J)=2  p*=1/21  kernel at p*=90
+pair a=3 b=9  rank(J)=3  p*=1/33  kernel at p*=216
+pair a=4 b=8  rank(J)=2  p*=1/36  kernel at p*=280
+complex contractions l=1 H=(2, 3) K=(3, 2)  scaled expectation=-31976
+complex contractions l=2 H=(3, 2) K=(2, 2)  scaled expectation=2618
+complex contractions l=3 H=(2, 4) K=(2, 3)  scaled expectation=-202676
+Bell protocol a=2  matched branches=4  good=1/4 each  bad=0
+Bell protocol a=3  matched branches=9  good=1/9 each  bad=0
+Bell protocol a=4  matched branches=16  good=1/16 each  bad=0
+Bell protocol a=6  matched branches=36  good=1/36 each  bad=0
+repeated l=2 a=2 s=2 n=3  output dimension=16  success=1/27000
+repeated l=4 a=2 s=3 n=2  output dimension=36  success=1/2304
+repeated l=3 a=3 s=2 n=2  output dimension=12  success=1/3969
+Werner d=h=3  minimal budget=2  rank-two unnormalized value=-3/80
+Werner d=h=4  minimal budget=2  rank-two unnormalized value=-1/30
+Werner d=h=5  minimal budget=3  rank-two unnormalized value=-5/384
+Werner d=h=6  minimal budget=3  rank-two unnormalized value=-1/80
+Werner d=h=7  minimal budget=4  rank-two unnormalized value=-7/1056
+Werner d=h=8  minimal budget=4  rank-two unnormalized value=-1/154
+approximate-target mass inequality  two-coordinate rays=11165
+overlap control  Tr(P4*seed)=1/2  root fidelity would fail
+PASS. Exact finite checks only. Universal statements require proof.

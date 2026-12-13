@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.97in,bottom=.96in,left=1.05in,right=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Consecutive powers of signed Kneser and word matrices},pdfauthor={Jon McBee}}
+\makeatletter
+\def\ps@paper{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\footnotesize\bfseries\color{ink}INTEGER MATRICES\hfil\color{teal}CONSECUTIVE POWERS}\vskip5pt\color{teal}\hrule height .45pt}}%
+\def\@oddfoot{\vbox{\color{teal}\hrule height .4pt\vskip6pt\hbox to\textwidth{\sffamily\footnotesize\color{ink}Jon McBee\hfil Unrefereed preprint\hfil\bfseries\thepage}}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\setlength{\headheight}{15pt}\pagestyle{paper}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom\linespread{1.075}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pagehead}[2]{\noindent{\color{teal}\sffamily\small\bfseries #1}\par\vspace{6pt}\noindent{\color{ink}\LARGE\bfseries #2}\par\vspace{9pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}\noindent{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\con}{\operatorname{cont}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\D}{\Delta_m}
+\begin{document}
+
+\pagehead{DISCRETE MATHEMATICS \quad / \quad 12 DECEMBER 2026}{Consecutive powers of signed Kneser\\and word matrices}
+\noindent\textbf{Jon McBee}\quad Independent Researcher, Coracle\hfill\href{https://orcid.org/0009-0000-7524-4470}{\small ORCID 0009-0000-7524-4470}\par
+\vspace{6pt}
+\noindent For a square integer matrix $M$ set $\D(M)=M^{m+1}-M^m$, with $m\ge0$ and $M^0=I$. Write $\con B$ for the nonnegative gcd of the entries of $B$. Which primes divide $\con\D(M)$, and how does their multiplicity change with $m$? For a signed disjointness matrix the answer takes a particularly simple form.
+
+\begin{theorem}[Disjoint sets]\label{th:k}
+Let $t\ge0$ and $u\ge1$ be integers. Index $K=K_{t,u}$ by the $u$-subsets of a set of size $t+2u$ and put $K_{XY}=(-1)^u [X\cap Y=\varnothing]$. Then
+\[
+ \con\D(K)=g(t,u)^m,\qquad
+ g(t,u)=\gcd_{1\le j\le u}\binom{t+j}{j}.
+\]
+\end{theorem}
+
+\noindent For example, $g(5,u)$ for $u=1,2,3$ takes the values $6,3,1$. Thus at these sizes the contents of the differences at $m=2$ are $36,9,1$, respectively.
+
+\sub{A transfer on words}
+For integers $a\ge1$ and $t\ge1$, index $T_a=T_{a,t}$ by the words on $t\binom{a+1}{2}$ labelled positions with $(a-i)t$ occurrences of each $i\in\{0,\ldots,a-1\}$. Set
+\[
+ (T_a)_{xy}=\ep_a\,[\text{for every }s\text{ with }x(s)>0,\ y(s)=x(s)-1],
+ \qquad \ep_a=(-1)^{t\binom a2}.
+\]
+Brackets denote indicators. We act on column functions. For $a=2$ each word specifies the $t$ positions of its ones, and $T_2=K_{t,t}$.
+
+\begin{theorem}[Words]\label{th:w}
+Let $a\ge2$ and $t\ge1$. For $g=g(t,t)$ and $c_m=\con\D(T_a)$,
+\[
+        g^{\max(0,m+2-a)}\mid c_m\mid g^m .
+\]
+Also $c_m=1$ for $m<a-1$. For every prime $p$ one has
+\[
+ T_a^{m+1}\equiv T_a^m\pmod p
+ \quad\Longleftrightarrow\quad m\ge a-1\ \text{ and }\ t+1=p^s\text{ for some }s\ge1.
+\]
+The powers converge entrywise over $\ZZ_p$ exactly when $t+1$ is a power of $p$.
+\end{theorem}
+
+\noindent The first theorem gives an exact content in rank two. The second gives divisibility bounds and an exact first index in all ranks. Both arguments use integral maps onto smaller matrices.
+
+\newpage
+\pagehead{01 \quad / \quad DISJOINT SETS}{Exact content by incidence and descent}
+\noindent Fix $t,u$ and abbreviate $B_j=\binom{t+j}{j}$ and $g=g(t,u)$. Write $E_R(X)=[R\subseteq X]$ for $|R|\le u$. If $|R|=u$ this is a coordinate vector $\delta_R$. Counting the extensions of $R$ disjoint from $X$ and using inclusion--exclusion gives
+\begin{equation}\label{inc}
+ K_{t,u}E_R=(-1)^u B_{u-|R|}
+             \sum_{Q\subseteq R}(-1)^{|Q|}E_Q .
+\end{equation}
+
+\sub{Universal divisibility}
+Let $L$ be the integer span of the $E_R$ with $|R|<u$. By \eqref{inc}, $K_{t,u}L\subseteq gL$. For $|Y|=u$ the $Q=Y$ term contributes precisely $\delta_Y$, so $(K_{t,u}-I)\delta_Y\in L$. Applying $K_{t,u}^m$ gives the factor $g^m$ in each column.
+
+\sub{Descent by two labels}
+For $u>1$ choose distinct labels $b,c$. On $(u-1)$-subsets $X$ of the remaining labels put
+\[
+ (Df)(X)=f(X\cup\{b\})-f(X\cup\{c\}).
+\]
+This map is onto over $\ZZ$, by supporting $f$ only on sets containing $b$ but omitting $c$. It satisfies $DK_{t,u}=K_{t,u-1}D$. Indeed the terms containing neither label cancel. Of the surviving terms the first sum contains $c$ and the second contains $b$, reversing the sign as required. Thus any common divisor of $\D(K_{t,u})$ divides every entry of $\D(K_{t,r})$ for $1\le r\le u$.
+
+\sub{No further prime factor}
+For $m=0$ a diagonal entry is $-1$. Suppose $m\ge1$. For any prime $\ell$ choose the least $r\in[1,u]$ with $\ell\nmid B_r/g$. Such an $r$ exists by the definition of the gcd. Work at size $r$, retaining the original $g$. Put $K'=K_{t,r}$ and let $L'$ be the corresponding lower incidence span. In $(K'-I)\delta_Y$, with $|Y|=r$, the empty set contributes $(-1)^r\one$. Every other term has $0<|Q|<r$, so its first image under $K'$ lies in $\ell g L'$ by minimality of $r$. Subsequent steps each give another factor of $g$. Since $K'\one=(-1)^rB_r\one$,
+\[
+ \D(K')\delta_Y\equiv (-1)^r\big((-1)^r B_r\big)^m\one
+                         \pmod{\ell g^m}.
+\]
+No entry of this column is divisible by $\ell g^m$. Descent excludes that divisor at size $u$ as well. As $\ell$ was arbitrary, this proves Theorem~\ref{th:k}.\hfill$\square$
+
+\newpage
+\pagehead{02 \quad / \quad WORDS}{Alternating columns reduce the rank}
+\noindent A step from $x$ shifts each positive letter down by one. The $at$ zero positions are free. For the output to have the required content, they must receive $t$ copies of each of the $a$ letters. The remaining positions, after the shift, form a valid word of rank $a-1$.
+
+\sub{An integral contraction}
+Take $a\ge2$ and choose $t$ disjoint ordered columns of $a$ positions each. On their complement take a rank-$(a-1)$ word $v$. For $\sigma\in S_a^t$ let $(\sigma,v)$ denote the rank-$a$ word placing the $a$ letters once in each column, according to the corresponding permutation of $0,\ldots,a-1$. Define
+\[
+ (C f)(v)=\sum_{\sigma\in S_a^t}\left(\prod_{j=1}^t\sg(\sigma_j)\right) f(\sigma,v).
+\]
+This contraction is onto over $\ZZ$ by supporting $f$ on the identity ordering in every column.
+
+\begin{lemma}\label{inter}
+For each such choice of columns, $C T_a=T_{a-1}C$.
+\end{lemma}
+\begin{proof}
+Fix an output word $y$ in the sum for $(C T_a f)(v)$. If a column of $y$ has two equal letters, swap the two corresponding input positions in that column. This preserves compatibility and reverses the sign. Otherwise each column of $y$ is a permutation. The only compatible input in that column is obtained by adding one cyclically to all its letters. Its relative sign is $(-1)^{a-1}$. On the complement the compatibility rule is precisely the rank-$(a-1)$ transition. Finally $\ep_a(-1)^{t(a-1)}=\ep_{a-1}$.
+\end{proof}
+
+\sub{The upper divisor and the earliest possible agreement}
+If $D$ divides every entry of a polynomial in $T_a$ with integer coefficients, then $D$ divides every entry of the same polynomial in $T_{a-1}$. This follows from the lemma by lifting coordinate vectors through $C$. Descending to rank two and applying Theorem~\ref{th:k} gives $c_m\mid g(t,t)^m$. Descending to $T_1=(1)$ shows that no prime divides every entry of $T_a^m$.
+
+If $m+1<a$, every input word has a position carrying the letter $m+1$. In any path of length $m$ that position ends at $1$, and after $m+1$ steps it ends at $0$. The two powers have disjoint supports in each row. A prime dividing their entire difference would divide every entry of $T_a^m$. Thus $c_m=1$ throughout this initial range.
+
+\newpage
+\pagehead{03 \quad / \quad A MODULAR EXPANSION}{Balanced words and the lower divisor}
+\noindent Vandermonde's identity gives
+\[
+ B_j=\sum_{i=1}^{j}\binom{t+1}{i}\binom{j-1}{j-i}.
+\]
+The triangular transformation has diagonal $1$. Hence $g(t,t)$ is the gcd of the interior binomial coefficients of $N=t+1$. This is $p$ if $N=p^s$ for a prime $p$ and $s\ge1$, and $1$ otherwise. Indeed, if a prime $p$ divides every interior coefficient, write $N=p^s b$ with $p\nmid b$. In $(1+X)^N\equiv(1+X^{p^s})^b\bmod p$ the coefficient at $p^s$ forces $b=1$. Conversely the same identity gives divisibility for a prime power. The coefficient $\binom{p^s}{p^{s-1}}=p\binom{p^s-1}{p^{s-1}-1}$ contains only one factor of $p$, as is seen by dividing $1+X^{p^s}$ by $1+X$ modulo $p$.
+
+\sub{A lift without division}
+Assume $N=p^s$. On a totally ordered set of $at$ positions, take all balanced words, with $t$ occurrences of each letter. Over $\FF_p$ their all-ones vector is a sum of scalar multiples of the signed column vectors used in $C$, as the column arrangements vary.
+
+To see this, consider the equations requiring a vector to sum to zero over completions of $t+1$ free positions by a fixed pair $i,i+1$, with the other letters prescribed off those positions. Only balanced completions are counted. The all-ones vector satisfies each equation by the interior binomial divisibility. Each signed column vector does too. Some column contains two free positions, and swapping those two cancels the supported completions in pairs.
+
+In any nonzero solution the lexicographically first supported word is ballot. Otherwise some prefix has more $i+1$'s than $i$'s. Choose $t+1$ positions among the $i+1$'s of that prefix and the $i$'s of its suffix. The word is the last possible completion in lexicographic order, contradicting the equation. For a ballot word the $j$th occurrences of the successive letters form an increasing column, for each $1\le j\le t$. The corresponding signed vector starts at this word with coefficient $1$. Subtract a multiple to eliminate it and continue. Finiteness proves the expansion.
+
+\sub{Integer consequence}
+Lift the scalars to $\ZZ$. The all-ones vector on the balanced words is now an integral combination of signed column vectors plus $p$ times an integral vector. The proof of the next step uses precisely the following implication, formalized as \code{lift} in Lean. If an integer function on balanced words has values divisible by $D$ and each of its signed column sums is divisible by $Dp$, then its total sum is divisible by $Dp$. Indeed, pair the lifted identity with this function.
+
+\newpage
+\pagehead{04 \quad / \quad STABILIZATION}{The first step and the rate}
+\noindent Write $e(a,m)=\max(0,m+2-a)$. Under the hypothesis $t+1=p^s$, we prove simultaneously in every rank that $p^{e(a,m)}$ divides every entry of $\D(T_a)$. Rank one is immediate since $T_1=(1)$. For $m=0$ the required exponent is zero in every other rank.
+
+Fix rank $a\ge2$ and assume the statement at time $m$ in all ranks. For any integer column function $f$ and valid input $x$, the value
+\[
+  (\Delta_{m+1}(T_a)f)(x)=(T_a\D(T_a)f)(x)
+\]
+is $\ep_a$ times the sum of $\D(T_a)f$ over balanced fillings of the zero positions of $x$. The complement carries the fixed shifted word $v$. Apply the integral expansion of the preceding page on just those zero positions.
+
+\begin{itemize}
+\item The residual vector has a factor $p$. Its contribution is divisible by $p^{1+e(a,m)}$ by the induction hypothesis at rank $a$.
+\item Each signed column vector contributes a multiple of
+\[
+   (C\D(T_a)f)(v)=(\D(T_{a-1}) C f)(v).
+\]
+By induction at rank $a-1$, this is divisible by $p^{e(a-1,m)}$.
+\end{itemize}
+Now $1+e(a,m)\ge e(a,m+1)=e(a-1,m)$. This proves the asserted bound by taking $f$ to be each coordinate vector in turn.
+
+\sub{Concluding the proof}
+If $t+1$ is no prime power, $g(t,t)=1$ and the upper divisor already forces $c_m=1$. Otherwise $g(t,t)=p$ and the lower bound just proved gives $p\mid c_m$ for $m\ge a-1$. Earlier agreement is impossible by the disjoint supports argument. Any prime dividing $c_m$ must divide $g(t,t)$ by descent. This proves the divisibility bounds and the equivalence in Theorem~\ref{th:w}.
+
+The arithmetic condition formalized in \code{limit\_exact} is that for each $d\ge0$ some $\D(T_a)$ vanishes modulo $p^d$. This follows from the bound when $t+1$ is a power of $p$. Left multiplication by $T_a$ preserves divisibility at every later time, so telescoping gives a Cauchy sequence in the complete matrix space over $\ZZ_p$. Conversely convergence implies the arithmetic condition. Even a single agreement modulo $p$ forces $t+1$ to be a power of $p$.\hfill$\square$
+
+\sub{Scope}
+The estimate controls every entry with both endpoint words specified. No exact formula for $c_m$ in higher ranks is asserted here. Passing to exterior quotients or graph-colouring counts requires additional arguments.
+\newpage
+\pagehead{05 \quad / \quad REVIEW}{Related work and verification}
+\noindent Ducey, Engelthaler, Gathje, Jones, Pfaff and Plute [1, Theorem 4.1 and \S4.4] study integral diagonal forms associated with subset intersections, including disjointness. In their range $t+2u\ge3u-1$, a Johnson scheme reduction is available. Theorem~\ref{th:k} gives a closed formula for the first Smith invariant of each power difference. For $u>t$, the triangular identity on page 4 includes the endpoint $\binom{t+1}{t+1}=1$, so here the result is primitivity. The ballot elimination is related to the kernel intersection description of Specht modules [2]. Its short proof here uses only the displayed binomial conditions.
+
+Ercan's exterior transfer [3, Appendix C] motivated the word model. Theorem~\ref{th:w} concerns individual entries in the labelled word model. The passage to a quotient, any spectral statements about that quotient and applications to Latin squares are outside these theorems. An independent comparison with the literature is still needed before claiming priority.
+
+\sub{Formal statements and evidence}
+In Lean, \code{rung} tests divisibility by each integer $D$, characterizing the nonnegative gcd. Testing arbitrary integer functions is equivalent to testing entries by linearity and the coordinate basis. A valid word forces $|I|=t\binom{a+1}{2}$, so other sizes are vacuous. Successors stay valid, and relabelling conjugates the matrices by a permutation.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\toprule
+Statement & Lean declaration in namespace \code{Tilt}\\
+\midrule
+Theorem~\ref{th:k} & \code{Kneser.exact\_content} in \code{Exact.lean}\\
+Contraction & \code{intertwine}, \code{onto} in \code{Inter.lean}, \code{Descent.lean}\\
+Lift and bound & \code{lift}, \code{transfer} in \code{Lift.lean}, \code{Bound.lean}\\
+Theorem~\ref{th:w} & \code{Kneser.sandwich}, \code{Kneser.any\_step} in \code{AllRanks.lean}\\
+Rate and arithmetic limit & \code{rate\_exact}, \code{limit\_exact} in \code{Converse.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The archived Lean 4.34.0 build and fresh kernel replay passed, with only standard axioms in 131 checks. The accompanying archive includes the proof sources and numerical tests. The tests compared one full column by symmetry for 15 subset matrices at $m=0,\ldots,6$ and checked 2,420 orbit cases at each $m=0,\ldots,18$.
+
+\sub{References}
+\begingroup\small\setlength{\parindent}{0pt}
+[1] J. E. Ducey, L. Engelthaler, J. Gathje, B. Jones, I. Pfaff and J. Plute.
+\href{https://arxiv.org/abs/2310.09227v2}{Integer diagonal forms for subset intersection relations}. arXiv:2310.09227v2 (2024).\par
+[2] G. D. James. \href{https://doi.org/10.1007/BFb0067708}{The Representation Theory of the Symmetric Groups}. Lecture Notes in Mathematics 682, Springer (1978).\par
+[3] E. Ercan. \href{https://arxiv.org/abs/2612.11180v1}{Linear saturation for Rota's basis conjecture in every rank, and two copies in almost every even rank}. arXiv:2612.11180v1 (2026).\par
+\vspace{5pt}
+{\color{teal}OpenAI Codex contributed substantially to the research, formalization, checks and writing. This preprint has not undergone independent human review.}
+\endgroup
+\end{document}

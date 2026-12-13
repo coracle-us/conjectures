@@ -1,0 +1,255 @@
+{
+  "a2_s2": [
+    {
+      "PT": [
+        [
+          "1/20",
+          6
+        ],
+        [
+          "1/100",
+          10
+        ],
+        [
+          "0",
+          18
+        ],
+        [
+          "1/50",
+          30
+        ]
+      ],
+      "p": "1/10",
+      "success": [
+        "1/10",
+        "1/100",
+        "1/1000",
+        "1/10000"
+      ],
+      "three_tests": [
+        "1/5",
+        "2/5",
+        "4/5"
+      ]
+    },
+    {
+      "PT": [
+        [
+          "11/240",
+          6
+        ],
+        [
+          "7/400",
+          10
+        ],
+        [
+          "1/144",
+          18
+        ],
+        [
+          "17/1200",
+          30
+        ]
+      ],
+      "p": "1/20",
+      "success": [
+        "1/20",
+        "1/400",
+        "1/8000",
+        "1/160000"
+      ],
+      "three_tests": [
+        "1/10",
+        "1/5",
+        "2/5"
+      ]
+    },
+    {
+      "PT": [
+        [
+          "209/5015",
+          6
+        ],
+        [
+          "1253/50150",
+          10
+        ],
+        [
+          "167/12036",
+          18
+        ],
+        [
+          "837/100300",
+          30
+        ]
+      ],
+      "p": "1/10030",
+      "success": [
+        "1/10030",
+        "1/100600900",
+        "1/1009027027000",
+        "1/10120541080810000"
+      ],
+      "three_tests": [
+        "1/5015",
+        "2/5015",
+        "4/5015"
+      ]
+    }
+  ],
+  "contraction": {
+    "cases": 20,
+    "wrong_transpose_disagrees": 20
+  },
+  "frames": 192,
+  "teleport": [
+    {
+      "a": 2,
+      "accepted": 4,
+      "all_branches": "1/10",
+      "one_branch": "1/40",
+      "s": 2
+    },
+    {
+      "a": 2,
+      "accepted": 4,
+      "all_branches": "1/16",
+      "one_branch": "1/64",
+      "s": 3
+    },
+    {
+      "a": 2,
+      "accepted": 4,
+      "all_branches": "1/28",
+      "one_branch": "1/112",
+      "s": 5
+    },
+    {
+      "a": 3,
+      "accepted": 9,
+      "all_branches": "1/21",
+      "one_branch": "1/189",
+      "s": 2
+    },
+    {
+      "a": 3,
+      "accepted": 9,
+      "all_branches": "1/33",
+      "one_branch": "1/297",
+      "s": 3
+    },
+    {
+      "a": 3,
+      "accepted": 9,
+      "all_branches": "1/57",
+      "one_branch": "1/513",
+      "s": 5
+    },
+    {
+      "a": 4,
+      "accepted": 16,
+      "all_branches": "1/36",
+      "one_branch": "1/576",
+      "s": 2
+    },
+    {
+      "a": 4,
+      "accepted": 16,
+      "all_branches": "1/56",
+      "one_branch": "1/896",
+      "s": 3
+    },
+    {
+      "a": 4,
+      "accepted": 16,
+      "all_branches": "1/96",
+      "one_branch": "1/1536",
+      "s": 5
+    },
+    {
+      "a": 5,
+      "accepted": 25,
+      "all_branches": "1/55",
+      "one_branch": "1/1375",
+      "s": 2
+    },
+    {
+      "a": 5,
+      "accepted": 25,
+      "all_branches": "1/85",
+      "one_branch": "1/2125",
+      "s": 3
+    },
+    {
+      "a": 5,
+      "accepted": 25,
+      "all_branches": "1/145",
+      "one_branch": "1/3625",
+      "s": 5
+    },
+    {
+      "a": 6,
+      "accepted": 36,
+      "all_branches": "1/78",
+      "one_branch": "1/2808",
+      "s": 2
+    },
+    {
+      "a": 6,
+      "accepted": 36,
+      "all_branches": "1/120",
+      "one_branch": "1/4320",
+      "s": 3
+    },
+    {
+      "a": 6,
+      "accepted": 36,
+      "all_branches": "1/204",
+      "one_branch": "1/7344",
+      "s": 5
+    },
+    {
+      "a": 7,
+      "accepted": 49,
+      "all_branches": "1/105",
+      "one_branch": "1/5145",
+      "s": 2
+    },
+    {
+      "a": 7,
+      "accepted": 49,
+      "all_branches": "1/161",
+      "one_branch": "1/7889",
+      "s": 3
+    },
+    {
+      "a": 7,
+      "accepted": 49,
+      "all_branches": "1/273",
+      "one_branch": "1/13377",
+      "s": 5
+    },
+    {
+      "a": 8,
+      "accepted": 64,
+      "all_branches": "1/136",
+      "one_branch": "1/8704",
+      "s": 2
+    },
+    {
+      "a": 8,
+      "accepted": 64,
+      "all_branches": "1/208",
+      "one_branch": "1/13312",
+      "s": 3
+    },
+    {
+      "a": 8,
+      "accepted": 64,
+      "all_branches": "1/352",
+      "one_branch": "1/22528",
+      "s": 5
+    }
+  ],
+  "werner_power_tests": 19796
+}

@@ -1,0 +1,4 @@
+replaying Tilt with --fresh
+replaying Tilt with --fresh
+lake env leanchecker -v --fresh Tilt  130.77s user 9.75s system 96% cpu 2:25.50 total
+Exit code 0

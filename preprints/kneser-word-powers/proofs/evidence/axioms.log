@@ -1,0 +1,292 @@
+@[reducible] def Tilt.Word : Type → ℕ → Type :=
+fun I a => I → Fin a
+def Tilt.fiber : {I : Type} → [Fintype I] → {a : ℕ} → Tilt.Word I a → Fin a → Finset I :=
+fun {I} [Fintype I] {a} x i => {s | x s = i}
+def Tilt.valid : {I : Type} → [Fintype I] → {a : ℕ} → ℕ → Tilt.Word I a → Prop :=
+fun {I} [Fintype I] {a} t x => ∀ (i : Fin a), (Tilt.fiber x i).card = (a - ↑i) * t
+def Tilt.align : {I : Type} → {a : ℕ} → Tilt.Word I a → Tilt.Word I a → Prop :=
+fun {I} {a} x y => ∀ (s : I), ↑(x s) = 0 ∨ ↑(x s) = ↑(y s) + 1
+def Tilt.follow : {I : Type} → [Fintype I] → {a : ℕ} → ℕ → Tilt.Word I a → Tilt.Word I a → Prop :=
+fun {I} [Fintype I] {a} t x y => Tilt.valid t y ∧ Tilt.align x y
+def Tilt.sign : ℕ → ℕ → ℤ :=
+fun a t => (-1) ^ (t * a.choose 2)
+def Tilt.trans : {I : Type} → [Fintype I] → [DecidableEq I] → {a : ℕ} → ℕ → (Tilt.Word I a → ℤ) → Tilt.Word I a → ℤ :=
+fun {I} [Fintype I] [DecidableEq I] {a} t F x => Tilt.sign a t * ∑ y, if Tilt.follow t x y then F y else 0
+def Tilt.run : {I : Type} → [Fintype I] → [DecidableEq I] → {a : ℕ} → ℕ → (Tilt.Word I a → ℤ) → ℕ → Tilt.Word I a → ℤ :=
+fun {I} [Fintype I] [DecidableEq I] {a} t F x => Nat.brecOn (motive := fun x => Tilt.Word I a → ℤ) x (Tilt.run._f t F)
+def Tilt.divides : ℤ → ℕ → ℕ → ℕ → Prop :=
+fun D a t m =>
+  ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (F : Tilt.Word I a → ℤ) (x : Tilt.Word I a),
+    Tilt.valid t x → D ∣ Tilt.run t F (m + 1) x - Tilt.run t F m x
+def Tilt.rate : ℕ → ℕ → ℕ → Prop :=
+fun p a t => ∀ (m : ℕ), Tilt.divides (↑p ^ (m + 2 - a)) a t m
+def Tilt.converges : ℕ → ℕ → ℕ → Prop :=
+fun p a t => ∀ (d : ℕ), ∃ m, Tilt.divides (↑p ^ d) a t m
+def Tilt.rateQuestion : Prop :=
+∀ (p a t : ℕ), Nat.Prime p → 2 ≤ a → 1 ≤ t → ((∃ s, t + 1 = p ^ s) ↔ Tilt.rate p a t)
+def Tilt.limitQuestion : Prop :=
+∀ (p a t : ℕ), Nat.Prime p → 2 ≤ a → 1 ≤ t → ((∃ s, t + 1 = p ^ s) ↔ Tilt.converges p a t)
+def Tilt.firstQuestion : Prop :=
+∀ (p a t m : ℕ), Nat.Prime p → 1 ≤ a → 1 ≤ t → (∃ s, t + 1 = p ^ s) → (Tilt.divides (↑p) a t m ↔ a ≤ m + 1)
+@[reducible] def Tilt.Kneser.Bin : Type → Type :=
+fun I => Tilt.Word I 2
+def Tilt.Kneser.any : {I : Type} → [Fintype I] → ℕ → Tilt.Kneser.Bin I → Tilt.Kneser.Bin I → Prop :=
+fun {I} [Fintype I] r x y => (Tilt.fiber y 1).card = r ∧ Tilt.align x y
+def Tilt.Kneser.move : {I : Type} →
+  [Fintype I] → [DecidableEq I] → ℕ → (Tilt.Kneser.Bin I → ℤ) → Tilt.Kneser.Bin I → ℤ :=
+fun {I} [Fintype I] [DecidableEq I] r F x => (-1) ^ r * ∑ y, if Tilt.Kneser.any r x y then F y else 0
+def Tilt.Kneser.walk : {I : Type} →
+  [Fintype I] → [DecidableEq I] → ℕ → (Tilt.Kneser.Bin I → ℤ) → ℕ → Tilt.Kneser.Bin I → ℤ :=
+fun {I} [Fintype I] [DecidableEq I] r F x =>
+  Nat.brecOn (motive := fun x => Tilt.Kneser.Bin I → ℤ) x (Tilt.Kneser.walk._f r F)
+def Tilt.Kneser.rung : ℤ → ℕ → ℕ → ℕ → Prop :=
+fun D t r m =>
+  ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I],
+    Fintype.card I = t + 2 * r →
+      ∀ (F : Tilt.Kneser.Bin I → ℤ) (x : Tilt.Kneser.Bin I),
+        (Tilt.fiber x 1).card = r → D ∣ Tilt.Kneser.walk r F (m + 1) x - Tilt.Kneser.walk r F m x
+def Tilt.Kneser.baseGcd : ℕ → ℕ → ℕ :=
+fun t r => (Finset.Icc 1 r).gcd fun j => (t + j).choose j
+def Tilt.Kneser.contentQuestion : Prop :=
+∀ (t r m : ℕ), 0 < r → ∀ (D : ℤ), Tilt.Kneser.rung D t r m ↔ D ∣ ↑(Tilt.Kneser.baseGcd t r) ^ m
+def Tilt.Kneser.sandwichQuestion : Prop :=
+∀ (a t m : ℕ),
+  2 ≤ a →
+    0 < t →
+      Tilt.divides (↑(Tilt.Kneser.baseGcd t t) ^ (m + 2 - a)) a t m ∧
+        ∀ (D : ℤ), Tilt.divides D a t m → D ∣ ↑(Tilt.Kneser.baseGcd t t) ^ m
+def Tilt.Kneser.anyStepQuestion : Prop :=
+∀ (p a t m : ℕ), Nat.Prime p → 2 ≤ a → 0 < t → (Tilt.divides (↑p) a t m ↔ a ≤ m + 1 ∧ ∃ s, t + 1 = p ^ s)
+theorem Tilt.Kneser.exact_content : Tilt.Kneser.contentQuestion :=
+fun t r m hr D =>
+  { mp := Tilt.Kneser.upper_content hr,
+    mpr := fun h I f dec n F x hx => dvd_trans h (Tilt.Kneser.lower_content Tilt.Kneser.gcd_good I n F x hx) }
+theorem Tilt.Kneser.sandwich : Tilt.Kneser.sandwichQuestion :=
+fun a t m ha ht =>
+  ⟨Tilt.Kneser.all_lower ha ht, fun x h => Tilt.Kneser.upper_content ht (Tilt.Kneser.word_to_pair ha h)⟩
+theorem Tilt.Kneser.any_step : Tilt.Kneser.anyStepQuestion :=
+fun p a t m hp ha ht =>
+  {
+    mp := fun h =>
+      have hd := (Tilt.Kneser.sandwich a t m ha ht).right (↑p) h;
+      have hn :=
+        cast (Eq.trans (congrArg (Dvd.dvd ↑p) (Nat.cast_pow._simp_1 (Tilt.Kneser.baseGcd t t) m)) Int.ofNat_dvd._simp_1)
+          hd;
+      have pw := Tilt.Kneser.base_prime_power hp (Nat.Prime.dvd_of_dvd_pow hp hn);
+      ⟨(Tilt.first_exact p a t m hp
+              (Decidable.byContradiction fun a_1 => Tilt.Kneser.any_step._proof_1_1 p a t m ha pw a_1) ht pw).mp
+          h,
+        pw⟩,
+    mpr := fun a_1 =>
+      And.casesOn a_1 fun hle pw =>
+        (Tilt.first_exact p a t m hp
+              (Decidable.byContradiction fun a_2 => Tilt.Kneser.any_step._proof_1_1 p a t m ha pw a_2) ht pw).mpr
+          hle }
+theorem Tilt.transfer : ∀ {I : Type} [inst : Fintype I] [inst_1 : LinearOrder I] {a t p : ℕ},
+  Nat.Prime p →
+    ∀ {s : ℕ},
+      t + 1 = p ^ s →
+        ∀ (m : ℕ) (F : Tilt.Word I (a + 1) → ℤ) {x : Tilt.Word I (a + 1)},
+          Tilt.valid t x → ↑p ^ (m + 2 - (a + 1)) ∣ Tilt.run t F (m + 1) x - Tilt.run t F m x :=
+fun {I} [Fintype I] [LinearOrder I] {a t p} hp {s} pow m F {x} hx =>
+  Eq.mpr (id (congrArg (fun _a => ↑p ^ (m + 2 - (a + 1)) ∣ _a) (Tilt.diff t F m x))) (Tilt.bound hp pow m F hx)
+theorem Tilt.first_exact : Tilt.firstQuestion :=
+fun p a t m hp ha ht a_1 =>
+  Exists.casesOn a_1 fun s pow =>
+    {
+      mp := fun h =>
+        Decidable.byContradiction fun h_1 =>
+          have nd :=
+            cast
+              (Eq.symm
+                (Eq.trans (congrArg Not (congrArg (Dvd.dvd ↑p) (Eq.symm Nat.cast_one)))
+                  (congrArg Not Int.ofNat_dvd._simp_1)))
+              (Nat.Prime.not_dvd_one hp);
+          Tilt.never_dies nd ha (Tilt.early ht (Eq.mp not_le._simp_1 h_1) h),
+      mpr := fun hm I [Fintype I] [DecidableEq I] F x hx =>
+        have h := Tilt.rate_of_power ha hp pow m I F x hx;
+        dvd_trans (dvd_pow_self ↑p fun a_2 => Tilt.first_exact._proof_1_1 p a t m s hm I F x a_2) h }
+theorem Tilt.Kneser.consequence : ∀ {t r m : ℕ} {D : ℤ},
+  Tilt.divides D 2 t m → r ≤ t → D ∣ Tilt.Kneser.eigen t r ^ m * (Tilt.Kneser.eigen t r - 1) :=
+fun {t r m} {D} h hr =>
+  let J := Fin r ⊕ Fin (t + r);
+  let x := Sum.elim (fun x => 1) fun x => 0;
+  have hx :=
+    id
+      (Eq.mpr (id (congrArg (fun _a => _a = r) (Finset.card_filter (fun s => x s = 1) Finset.univ)))
+        (Eq.mpr (id (congrArg (fun _a => _a = r) (Fintype.sum_sum_type fun i => if x i = 1 then 1 else 0)))
+          (of_eq_true
+            (Eq.trans
+              (congrFun'
+                (congrArg Eq
+                  (Eq.trans
+                    (congr
+                      (congrArg HAdd.hAdd
+                        (Eq.trans
+                          (Eq.trans
+                            (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a => ite_eq_left_of_eq_true 1 0 (eq_self 1))
+                            (Finset.sum_const 1))
+                          (Eq.trans (congrFun' (congrArg HSMul.hSMul (Fintype.card_fin r)) 1) (mul_one r))))
+                      (Eq.trans
+                        (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a =>
+                          ite_eq_right_of_eq_false 1 0 zero_ne_one._simp_1)
+                        Finset.sum_const_zero))
+                    (add_zero r)))
+                r)
+              (eq_self r)))));
+  have n :=
+    Eq.mpr
+      (id
+        (congrFun'
+          (congrArg Eq
+            (Eq.trans Fintype.card_sum (congr (congrArg HAdd.hAdd (Fintype.card_fin r)) (Fintype.card_fin (t + r)))))
+          (t + 2 * r)))
+      (Decidable.byContradiction fun a => Tilt.Kneser.consequence._proof_1_1 a);
+  have he := Tilt.Kneser.lower_to h hr J n (fun x => 1) x hx;
+  Eq.mp (congrArg (fun _a => D ∣ _a) (Eq.symm (mul_sub_one (Tilt.Kneser.eigen t r ^ m) (Tilt.Kneser.eigen t r))))
+    (Eq.mp (congrArg (fun _a => D ∣ _a - Tilt.Kneser.eigen t r ^ m) (pow_succ (Tilt.Kneser.eigen t r) m))
+      (Eq.mp (congrArg (fun _a => D ∣ Tilt.Kneser.eigen t r ^ (m + 1) - _a) (Tilt.Kneser.constant_walk n x hx))
+        (Eq.mp (congrArg (fun _a => D ∣ _a - Tilt.Kneser.walk r (fun x => 1) m x) (Tilt.Kneser.constant_walk n x hx))
+          he)))
+theorem Tilt.rate_exact : Tilt.rateQuestion :=
+fun p a t hp ha a_1 =>
+  {
+    mp := fun x =>
+      match x with
+      | Exists.intro w h =>
+        Tilt.rate_of_power (Decidable.byContradiction fun a_2 => Tilt.rate_exact._proof_1_3 p a t ha x w a_2) hp h,
+    mpr := fun h => Tilt.recover_power hp ha (Tilt.rate_limit h) }
+theorem Tilt.limit_exact : Tilt.limitQuestion :=
+fun p a t hp ha ht =>
+  { mp := fun h => Tilt.rate_limit ((Tilt.rate_exact p a t hp ha ht).mp h), mpr := Tilt.recover_power hp ha }
+'Tilt.Kneser.base_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.base_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.word_to_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.any_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.twist_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.paint_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.vol_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.occ_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.occ_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.layout_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.paint_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.slab_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.outside_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.count_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hit_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.bal_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hit_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.slab_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.uniform_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.first_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.extra_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.constant_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.start_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.gcd_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.gcd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.good.coeff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lower_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lower_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lower_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.converge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.large_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.recover_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.limit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.inter_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dies_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.never_dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.align_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.constant_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.consequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.no_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lcm_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.upper_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.exact_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.inc_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.inc_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.shifted' depends on axioms: [propext]
+'Tilt.shift_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_align' depends on axioms: [propext, Quot.sound]
+'Tilt.first_range' depends on axioms: [propext, Quot.sound]
+'Tilt.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pad_inj' depends on axioms: [propext, Quot.sound]
+'Tilt.align_split' depends on axioms: [propext, Quot.sound]
+'Tilt.pad_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pad_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.same_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.bit_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.inc_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.by_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.at_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.ones_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.count_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.bad_amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.good_amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.intertwine_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.reduce_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.delta_onto' depends on axioms: [propext, Quot.sound]
+'Tilt.Kneser.sum_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.pair_align' does not depend on any axioms
+'Tilt.Kneser.delta_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.delta_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.valid_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.base_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.Kneser.lower_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.run_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.rate_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.join_left' depends on axioms: [propext, Quot.sound]
+'Tilt.join_right' depends on axioms: [propext, Quot.sound]
+'Tilt.join_inj' depends on axioms: [propext, Quot.sound]
+'Tilt.fiber_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.step_count' depends on axioms: [propext, Quot.sound]
+'Tilt.join_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.join_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.turn_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.paint_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.turn_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.paint_inj' depends on axioms: [Quot.sound]
+'Tilt.vol_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.vol_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.paint_bal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.vol_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.swap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

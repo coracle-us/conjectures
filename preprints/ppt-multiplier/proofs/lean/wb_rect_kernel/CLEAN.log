@@ -1,0 +1,182 @@
+Fresh source copy with shared dependency cache and no project build outputs.
+SHA256 899db6e894eb2b260f6bdb31f36214c615daee2670ff926991ebcc43643e97f0 Rect/Arithmetic.lean
+SHA256 78532bb498d20afc49a64ee817fd3523eed4158883cb9a4e3d5f78f87e63b31b Rect/Bridge.lean
+SHA256 7b98c0a7e9911ddb7aa8c76276fc34cd6f02a254b91be67008cc074a7a955ea0 Rect/Criterion.lean
+SHA256 ec4ad484d6e3c7e486266f22908085028bb351604a5fac19cf4be09adfc6774b Rect/Factor.lean
+SHA256 fb82d045569c5d9378e5c3e88e0fab6abf67f16ba3bdf448174c3d2b23c717b0 Rect/Frame.lean
+SHA256 7bf6db0d037b393e725a3deb73c006f03cce773449e124f945102c0fa726f357 Rect/Intervals.lean
+SHA256 b08707bf20b5f1b15996773f9f10422870ddc900d3c413bc03eff1c82f2ea176 Rect/Matching.lean
+SHA256 3350b74e6f0c9b75950cb2938c89b2c5e97201d9deb549865b51b0c290689558 Rect/Reflection.lean
+SHA256 cfe23fe64102bf3040c8a5a0fdae4620e649f55d62e544aeaaf543626adc6a66 Rect/Swap.lean
+SHA256 d1e4110349e21ec1f207d32e18f8b067732e54be44f29e268fea5b2fc0aef77f Rect.lean
+SHA256 5225b8f9679ed894bc86acd50ea543277b0e305c34f33dc3fd589f0b1c7e779a check.py
+SHA256 cb8233c5596b1ec1bc2a26134efc4d050b00879b85b51d872a76ff8a4a42c33b lake-manifest.json
+SHA256 bcbc9cd55e7ac6461975a25caa7ed119f90f53209e2a24f85f2314ea399dff89 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean tracked files
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean tracked files
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean tracked files
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean tracked files
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean tracked files
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean tracked files
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean tracked files
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean tracked files
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean tracked files
+Clean source scan 10 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2655 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-dvkuj0r9/CheckAll.lean
+@[reducible] def Rect.Bip : ℕ → ℕ → Type :=
+fun a b => Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ
+def Rect.firstMarginal : {a b : ℕ} → Rect.Bip a b → Matrix (Fin a) (Fin a) ℂ :=
+fun {a b} M => Matrix.of fun i k => ∑ j, M (i, j) (k, j)
+def Rect.secondMarginal : {a b : ℕ} → Rect.Bip a b → Matrix (Fin b) (Fin b) ℂ :=
+fun {a b} M => Matrix.of fun j l => ∑ i, M (i, j) (i, l)
+def Rect.Uniform : {a b : ℕ} → Rect.Bip a b → Prop :=
+fun {a b} M => Rect.firstMarginal M = (↑a)⁻¹ • 1 ∧ Rect.secondMarginal M = (↑b)⁻¹ • 1
+structure Rect.Frame {a b r : ℕ} (C : Rect.Stack a b r) (D : Rect.Dual a b r) : Prop
+number of parameters: 5
+fields:
+  Rect.Frame.right : D * C = 1
+  Rect.Frame.left : Rect.secondMarginal (C * D) = (↑b / ↑a) • 1
+constructor:
+  Rect.Frame.mk {a b r : ℕ} {C : Rect.Stack a b r} {D : Rect.Dual a b r} (right : D * C = 1)
+    (left : Rect.secondMarginal (C * D) = (↑b / ↑a) • 1) : Rect.Frame C D
+def Rect.threshold : ℕ → ℕ → ℕ :=
+fun a b => (a ^ 2 + b ^ 2 - a.gcd b ^ 2) ⌈/⌉ (a * b)
+def Rect.Admissible : ℕ → ℕ → ℕ → Prop :=
+fun a b r => a ^ 2 + b ^ 2 ≤ r * a * b + a.gcd b ^ 2
+Rect.minimum_rank {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  (∀ (M : Rect.Bip a b), Rect.Uniform M → (a ^ 2 + b ^ 2 - a.gcd b ^ 2) ⌈/⌉ (a * b) ≤ Matrix.rank M) ∧
+    ∃ M,
+      Rect.Uniform M ∧
+        Matrix.PosSemidef M ∧ Matrix.trace M = 1 ∧ Matrix.rank M = (a ^ 2 + b ^ 2 - a.gcd b ^ 2) ⌈/⌉ (a * b)
+Rect.rank_lower {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (M : Rect.Bip a b) (h : Rect.Uniform M) :
+  Rect.threshold a b ≤ Matrix.rank M
+Rect.attained {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  ∃ M, Rect.Uniform M ∧ Matrix.PosSemidef M ∧ Matrix.trace M = 1 ∧ Matrix.rank M = Rect.threshold a b
+Rect.matrix_iff {a b r : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  (∃ M, Rect.Uniform M ∧ Matrix.rank M ≤ r) ↔ a ^ 2 + b ^ 2 ≤ r * a * b + a.gcd b ^ 2
+Rect.state_iff {a b r : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  (∃ M, Rect.Uniform M ∧ Matrix.PosSemidef M ∧ Matrix.trace M = 1 ∧ Matrix.rank M ≤ r) ↔
+    a ^ 2 + b ^ 2 ≤ r * a * b + a.gcd b ^ 2
+Rect.feasible_iff {a b r : ℕ} (ha : 0 < a) (hb : 0 < b) : Rect.Feasible a b r ↔ Rect.Admissible a b r
+Rect.isometric_iff {a b r : ℕ} (ha : 0 < a) (hb : 0 < b) : Rect.Isometric a b r ↔ Rect.Admissible a b r
+Rect.threshold_edge {a r : ℕ} (ha : 0 < a) (hr : 0 < r) : Rect.threshold a (r * a) = r
+Rect.threshold_square {a : ℕ} (ha : 0 < a) : Rect.threshold a a = 1
+Rect.threshold_one {b : ℕ} (hb : 0 < b) : Rect.threshold 1 b = b
+Rect.three_five :
+  5 ⌈/⌉ 3 = 2 ∧
+    (∀ (M : Rect.Bip 3 5), Rect.Uniform M → 3 ≤ Matrix.rank M) ∧
+      ∃ M, Rect.Uniform M ∧ Matrix.PosSemidef M ∧ Matrix.trace M = 1 ∧ Matrix.rank M = 3
+'Rect.threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.admissible_symm' depends on axioms: [propext, Quot.sound]
+'Rect.Admissible.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.admissible_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.admissible_edge' depends on axioms: [propext, Quot.sound]
+'Rect.gcd_shift' depends on axioms: [propext, Quot.sound]
+'Rect.admissible_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.threshold_three_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.width_three_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.flatten_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.flattenD_packD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.flatten_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.second_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Uniform.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Frame.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.build_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.build_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Isometric.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Criterion.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.criterion_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.isometric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.isometric_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.image_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.rank_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.split_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.trace_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.split_by_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.second_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.second_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.second_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.first_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Uniform.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Isometric.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Feasible.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.overlap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.overlap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.overlap_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.overlap_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.overlap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.match_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.match_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.tile_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.tile_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.tile_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.tile_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.tile_column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.coloring_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.isometric_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.complement_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Frame.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Feasible.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Isometric.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.isometric_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.root_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.star_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.turn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.turn_mul'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.turn_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Frame.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Feasible.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Isometric.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.Uniform.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.minimum_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.state_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.threshold_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.threshold_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.threshold_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.threshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.three_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Rect CONSTANTS 11 THEOREMS 11 FULL 11
+MODULE Rect.Arithmetic CONSTANTS 15 THEOREMS 13 FULL 8
+MODULE Rect.Bridge CONSTANTS 21 THEOREMS 13 FULL 13
+MODULE Rect.Criterion CONSTANTS 12 THEOREMS 11 FULL 7
+MODULE Rect.Factor CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Rect.Frame CONSTANTS 26 THEOREMS 12 FULL 12
+MODULE Rect.Intervals CONSTANTS 15 THEOREMS 14 FULL 13
+MODULE Rect.Matching CONSTANTS 12 THEOREMS 10 FULL 9
+MODULE Rect.Reflection CONSTANTS 5 THEOREMS 5 FULL 5
+MODULE Rect.Swap CONSTANTS 15 THEOREMS 12 FULL 12
+AXIOM UNION OK
+AXIOM REPORT 10 modules 137 constants, 106 theorem constants, 95 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
+FRESH SOURCE CHECK EXIT 0

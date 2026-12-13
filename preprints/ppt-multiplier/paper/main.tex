@@ -1,0 +1,737 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={PPT states that multiply every Schmidt number},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[PPT states that multiply every Schmidt number]{PPT states that multiply every Schmidt number}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 12, 2026}
+\keywords{Schmidt number, tensor products, block positivity, activation, zero-error entanglement cost}
+\begin{document}
+
+
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\BP}{\operatorname{BP}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Sc}{\mathcal S}
+
+\begin{abstract}
+For every integer $s\ge2$ we exhibit a PPT state
+$\tau$ of Schmidt number $s$ such that tensoring
+with $\tau$ multiplies the Schmidt number of
+\emph{every} finite bipartite state by $s$.
+The same state converts $2s$-block positivity
+of an arbitrary Hermitian operator into
+two-block positivity after tensoring, in both
+directions. The partial transpose of $\tau$
+has Schmidt number two and can be positive
+definite and arbitrarily close to separable.
+It is one fixed optimal auxiliary state for
+one-copy activation under a transposed
+Schmidt-number budget. The construction uses
+a known family of Ishizaka and Piani--Mora.
+We characterize the two-way positivity test
+by stochastic local conversion in the limit,
+and compute exact finite-copy success
+probabilities for the family.
+\end{abstract}
+\maketitle
+
+\section{A mixed state that acts exactly on rank}
+
+All spaces are finite-dimensional complex spaces.
+In tensor products of bipartite systems, Alice
+holds all first factors and Bob all second
+factors. For a pure ket $x$, write $\SR(x)$ for
+the rank of its coefficient matrix and
+$\SR(0)=0$. A positive operator has Schmidt number
+$\SN\le r$ when it can be written as a sum of
+$\proj{x}$ with $\SR(x)\le r$. Call this cone
+$\Sc_r$. It is closed since its trace-one section
+is the convex hull of a compact set of pure
+projectors. Write $\BP_r$ for the dual cone of
+Hermitian operators nonnegative on all such kets.
+The transpose of Bob's systems is denoted by
+$\Gamma$. A state is PPT if $\rho^\Gamma\ge0$.
+
+Schmidt numbers are submultiplicative, by taking
+product ensembles, and strict inequality is
+possible even on identical factors \cite{TH,YC}.
+We ask whether a mixed PPT entangled state can
+attain equality against every partner.
+
+For a positive integer $j$ put
+\[
+     \phi_j=j^{-1/2}\sum_{i=1}^j\ket{ii},
+       \qquad P_j=\proj{\phi_j},\qquad
+               Q_j=(I-P_j)/(j^2-1)\quad(j>1).
+\]
+Choose integers $a,s\ge2$, put $b=as$ and take
+\begin{equation}\label{eq:tau}
+  \tau=(1-p)Q_a\otimes Q_b+pP_a\otimes P_b,
+       \qquad 0<p\le p_*=\frac1{ab+b-a}.
+\end{equation}
+Each party holds an $a$-level and a $b$-level
+system. These states are a special case of
+\cite{Ish,PM,LH,HLLM}. The same $\tau$ works
+for all inputs and every tensor power below.
+
+\begin{theorem}\label{th:main}
+The state $\tau$ is PPT and
+$\SN(\tau)=s$, $\SN(\tau^\Gamma)=2$.
+For every bipartite state $\xi$ and every
+integer $n\ge1$,
+\begin{equation}\label{eq:mul}
+     \SN(\xi\otimes\tau^{\otimes n})
+                         =s^n\SN(\xi).
+\end{equation}
+For every bipartite Hermitian operator $W$,
+\begin{equation}\label{eq:dual}
+  W\otimes\tau^{\otimes n}\in\BP_l
+        \quad\Longleftrightarrow\quad
+                W\in\BP_{l s^n},
+            \qquad a\mid l,\quad l\ge1 .
+\end{equation}
+The tests on $W$ range over all input dimensions.
+For $p<p_*$ the physical auxiliary state
+$\tau^\Gamma$ in the activation application is
+positive definite. Both states approach separable
+states as $p$ decreases to zero.
+\end{theorem}
+
+Taking $a=2$ gives local dimension $4s$.
+Park \cite[Corollary 4.5 and its proof]{Park}
+already obtains the pair $(s,2)$ at local
+dimension $2s$ in a symplectic family.
+This construction need not maximize Schmidt
+number at a given dimension. Johnston and Lovitz
+\cite{JL} construct PPT states whose Schmidt
+number approaches the smaller local dimension
+in ratio. Here the target is multiplicativity
+against arbitrary partners and an exact converse
+for tensor tests. We specify why a rank defect
+matters in Section~\ref{sec:limit}.
+
+\begin{theorem}\label{th:prob}
+For integers $n,l\ge1$ with $a\mid l$ the optimal
+success probability of
+\begin{equation}\label{eq:success}
+            P_l\otimes\tau^{\otimes n}
+                       \longrightarrow P_{l s^n}
+\end{equation}
+is $p^n$, both for local operations with classical
+communication (LOCC) and for separable operations.
+Here the target is exact conditional on success
+and the auxiliary states may be consumed.
+\end{theorem}
+
+In both theorems divisibility by $a$ suffices
+regardless of $n$. The conversion uses a factor
+of the growing pure output at each step.
+
+\subsection*{Origins of the argument}
+
+Ishizaka \cite{Ish} gives a stochastic PPT
+transformation of maximally entangled states
+and implements it using a supplied entangled
+PPT operator. After normalization the operator
+there is \eqref{eq:tau} at $p_*$, up to ordering.
+That implementation chooses two specified Bell
+outcomes, with probability $p_*/a^2$ for the
+normalized auxiliary state. Teleportation keeping
+all correctable outcomes yields $p_*$ here.
+Vollbrecht and Wolf \cite{VW} already point
+out the square-dimension gain from matching
+Bell outcomes in their activation protocol.
+The larger success probability in \cite{Ish} for
+stochastic PPT maps refers to a different class
+of operations. We optimize with a specified
+finite supply and LOCC or separable operations.
+
+The forward tensor estimate from input order
+$ls$ to output order $l$ is Clarisse's
+lemma \cite{Cl}, also used in \cite{PM}.
+Vollbrecht and Wolf \cite{VW} give universal
+activators of arbitrarily small entanglement.
+Eggeling et al.\ \cite{EV} study PPT operations
+and raise the question of assistance by PPT
+states. Kraus, Lewenstein and Cirac \cite{KLC}
+treat assisted activation with tensor witnesses.
+For \eqref{eq:tau}, Huber, Lami, Lancien
+and M\"uller-Hermes \cite{HLLM} give the lower
+bound $s$ at $p_*$ and an upper bound of four
+after transposition. A wider calculation of the
+two Schmidt numbers appears in \cite{Rect}.
+We give short direct proofs for the divisible
+dimensions needed here. The crucial property is
+saturation of the elementary rank bound by a
+fixed PPT resource. This supplies the converse,
+the cost theorem and \eqref{eq:mul}.
+
+\section{A general conversion criterion}
+
+The cone identity below is a state formulation
+of generated mapping cone duality. Johnston,
+Skowronek and St{\o}rmer \cite[Section 3]{JSS}
+interpret the generated cone through separable
+outputs of a Choi matrix and distillation of the
+identity channel. See also Kye \cite[Theorem 3.2
+and Proposition 3.3]{Kye} for tensor positivity
+and generation by a single rank-bounded map.
+We include the rectangular calculation to track
+the transpose, normalized limit and reduction to
+one approximating filter.
+
+For bipartite kets, a product linear map cannot
+increase Schmidt rank. A successful separable
+operation is a trace-nonincreasing sum of product
+Kraus operations. It takes $\Sc_r$ into $\Sc_r$.
+Any one product filter can be implemented up to
+a scalar by local contractions with postselection.
+When we say a transformation to a pure state is
+possible in the limit, we allow a sequence of
+product filters with nonzero, possibly vanishing,
+success probabilities and normalized outputs
+converging in trace norm.
+
+\begin{proposition}\label{pr:general}
+Let $\eta$ be any state of Schmidt number at most
+$s$, and $l\ge1$. The following are equivalent.
+\begin{enumerate}
+\item For all Hermitian $W$ on all bipartite
+systems,
+\[
+       W\otimes\eta\in\BP_l
+                \quad\Longleftrightarrow\quad W\in\BP_{ls}.
+\]
+\item The equivalence holds for $W$ on
+$\CC^{ls}\otimes\CC^{ls}$ alone.
+\item $P_l\otimes\eta$ can be converted into
+$P_{ls}$ in the limit.
+\end{enumerate}
+Any of these implies $\SN(\xi\otimes\eta)=s\SN(\xi)$
+for every $\xi$.
+\end{proposition}
+
+\begin{proof}
+For target spaces $\HH_A,\HH_B$ and resource
+spaces $\KK_A,\KK_B$ consider the cone generated by
+\begin{equation}\label{eq:filter}
+  (C\otimes D)(P_l\otimes\eta^\TT)(C\otimes D)^* ,
+\end{equation}
+where $\TT$ is full transpose,
+$C:\CC^l\otimes\KK_A\to\HH_A$ and analogously
+for $D$. It lies in $\Sc_{ls}$. Its dual consists
+exactly of $W$ with $W\otimes\eta\in\BP_l$.
+Indeed for basis indices $i,\alpha$ of
+$\HH_A,\KK_A$ and $j,\beta$ of $\HH_B,\KK_B$,
+put
+\[
+  x_{i\alpha,j\beta}=l^{-1/2}
+                 \sum_{h=1}^l C_{i,h\alpha} D_{j,h\beta}.
+\]
+These are exactly the coefficient arrays of kets
+of rank at most $l$. Expanding indices gives the
+expectation of $W\otimes\eta$ on $x$ as the trace
+of $W$ against \eqref{eq:filter}. The full
+transpose in the formula follows from this order
+of contraction.
+
+Statement (1) gives (2). By closed-cone duality,
+(2) implies that in the indicated dimensions the
+closure of the filter cone is $\Sc_{ls}$. Thus
+$P_{ls}$ is a limit of normalized finite sums
+of the form \eqref{eq:filter}. Select one term
+from each sum with at least the average normalized
+overlap with $P_{ls}$. Its overlap tends to one,
+so the normalized term converges to $P_{ls}$ by
+compactness and uniqueness at overlap one.
+Conjugating both filters removes the transpose
+on $\eta$, since $P_l,P_{ls}$ are real. This
+proves (3).
+
+Conversely (3) gives the same limit with
+$\eta^\TT$ by conjugation. Any nonzero ket
+of rank at most $ls$ in any target dimensions
+is a product-linear image of $\phi_{ls}$. Thus
+the closed filter cone contains its projector.
+This gives equality with $\Sc_{ls}$ and proves (1).
+
+Finally
+\begin{equation}\label{eq:pure}
+           \SN(P_j\otimes\xi)=j\SN(\xi).
+\end{equation}
+Every ket in any positive ensemble lies in the
+support of its sum. Here that means it is of
+the form $\phi_j\otimes y$ and its rank is
+$j\SR(y)$. The ensemble induces one of $\xi$.
+This proves \eqref{eq:pure} including the lower
+bound. Apply the filters in (3) with $\xi$
+left alone. Closedness of the Schmidt cones
+on normalized outputs gives
+\[
+    l\SN(\xi\otimes\eta)
+       \ge ls\SN(\xi).
+\]
+The reverse inequality follows from product
+ensembles. This proves the last claim.
+\end{proof}
+
+This equivalence concerns a test on all
+Hermitian operators. No implication from
+multiplicativity alone to the existence of
+such filters is needed.
+
+
+\section{An explicit PPT resource}
+
+\begin{lemma}\label{le:cost}
+For \eqref{eq:tau} we have $\SN(\tau)=s$ and
+$\SN(\tau^\Gamma)=2$. The transpose is positive
+definite when $p<p_*$.
+\end{lemma}
+\begin{proof}
+For one pair write $F_j$ for swap. Since
+$P_j^\Gamma=F_j/j$, on the joint signs
+$\sigma,\epsilon=\pm1$ the eigenvalues of
+$\tau^\Gamma$ are
+\[
+     \frac1{ab}\left(
+       \frac{1-p}{(a+\sigma)(b+\epsilon)}
+                         +p\sigma\epsilon\right).
+\]
+The tight condition is the sign choice $+,-$,
+giving precisely $p\le p_*$.
+
+We use the local twirls under independent
+$U\otimes\bar U$ or, after transposition,
+$U\otimes U$ on the pairs. The former preserves
+the weight on $P_j$ and averages the complement
+to its normalized identity. This is the
+scalar/traceless splitting of unitary conjugation
+on matrices. Diagonal phases, permutations
+and two-dimensional rotations generate all
+traceless matrix units and diagonal differences
+from any nonzero traceless matrix. The latter
+twirl is determined instead by the swap
+expectation by transposing the former identity.
+On two pairs use the joint sector weights.
+Such averages are convex combinations of
+local unitaries by compactness. In particular
+$Q_j$ is the twirl of a product of orthogonal
+coordinate kets.
+
+Take $s$ orthogonal maximally entangled kets
+on $\CC^a\otimes\CC^b$, each matching the
+first factor to a disjoint group of $a$ levels
+of the second factor. Write $J$ for the sum
+of their projectors. Then
+\[
+         \tr_b J=(s/a)I_a,\qquad
+         \tr_a J=I_b/a .
+\]
+Use $J/\sqrt s$ as a coefficient matrix, with
+row indices on Alice and column indices on Bob.
+The ket has rank $s$ and norm one. Since $J$
+has scalar partial traces, the ket has only
+the two sectors in \eqref{eq:tau}: its component
+in each scalar times traceless sector vanishes.
+The all-scalar weight is
+$|\tr J|^2/(sab)=1/a^2$. Twirl and mix with
+the separable first term of \eqref{eq:tau}
+to obtain $\tau$, since $p_*\le1/a^2$.
+
+Conversely, contraction with $\bra{\phi_a}$
+on the first pair sends $\tau$ to the
+unnormalized $pP_b$. This is a sum of $a$
+product contractions at the ket level, so
+it increases rank by at most a factor $a$.
+Thus $a\SN(\tau)\ge b$, giving equality
+in the upper bound.
+
+The three swap expectations of $\tau^\Gamma$,
+on the first pair, second pair and their
+product, are $(pa,pb,pab)$. They can be
+prepared by a mixture of the following four
+Werner twirls with the weights shown:
+\[
+\begin{array}{lc}
+ (1,1,1)&pa\\
+ (0,1,0)&p(b-a)\\
+ (0,0,1)&p(ab-a)\\
+ (0,0,0)&1-p/p_* .
+\end{array}
+\]
+Three use only local coordinate products with
+equal or distinct letters on the indicated
+pairs. The third row uses the rank-two vector
+$(\ket{11}_A\ket{22}_B+\ket{22}_A\ket{11}_B)/\sqrt2$.
+Thus $\SN(\tau^\Gamma)\le2$. The state is
+entangled since its transpose is entangled,
+so equality holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:prob}]
+A resource $P_a$ teleports Alice's $a$-level
+share of $\tau$ to Bob. For example, measuring
+in the maximally entangled basis obtained from
+the cyclic shift and phase unitaries gives a
+known unitary correction on Bob's side for
+every outcome. After correction he has both
+members of the first pair and tests $P_a$.
+This succeeds with probability $p$ and leaves
+exactly $P_b$ across Alice and Bob.
+Split $P_l=P_a\otimes P_{l/a}$ by local
+relabelling before this step. It gives
+$P_{ls}$ on success. Since $a\mid ls$,
+the step repeats $n$ times with probability
+$p^n$. The entangled seed makes the first-pair
+test local. Directly projecting a shared pair
+onto $P_a$ without that seed is not the protocol.
+
+For the upper bound, distinguish each occurrence
+of the separable summand $Q_a\otimes Q_b$ in
+the expansion of $\tau^{\otimes n}$. Fix a
+position and replace its factor by that summand
+alone, leaving every other factor as $\tau$.
+The input including $P_l$ then has Schmidt
+number at most $ls^{n-1}$. This estimate
+applies to the entire submixture at that
+position. Refining the other positions first
+could increase their individual Schmidt numbers. Its positive
+contribution to an exact successful branch
+must be supported on the target line, which
+has rank $ls^n$. Hence that contribution
+is zero. This holds for every position.
+By positivity only the term with $n$ all-pure
+choices can contribute to success. Its input
+weight is $p^n$, giving the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{le:cost} gives the required single-copy
+numbers. Since $\SN(\tau^{\otimes n})\le s^n$,
+the conversion in Theorem~\ref{th:prob} and
+Proposition~\ref{pr:general} apply with
+$\eta=\tau^{\otimes n}$. To use one product
+filter, retain any successful Kraus branch of
+positive probability. The pure target forces
+every such output onto its line. This proves
+\eqref{eq:mul} and \eqref{eq:dual}. At $p=0$
+each pair on the first line of \eqref{eq:tau}
+is separable, also after transposition.
+\end{proof}
+
+There is also a direct proof of \eqref{eq:mul}.
+Contract all $n$ first pairs against $\phi_a$,
+keeping the partner $\xi$ unchanged. This costs
+a factor at most $a^n$ in Schmidt number and
+leaves $p^n P_{b^n}\otimes\xi$. Apply
+\eqref{eq:pure} and use product ensembles for
+the other direction.
+
+\begin{corollary}[Approximate targets]
+Under the same hypotheses as Theorem~\ref{th:prob},
+suppose a separable operation succeeds with
+probability $q>0$ and conditional output $\zeta$
+satisfying $\tr(P_{ls^n}\zeta)\ge1-\delta$.
+Then
+\[
+         q\left(1-\frac{s+n-1}{s-1}\delta\right)
+                               \le p^n .
+\]
+\end{corollary}
+\begin{proof}
+For each set $J$ of positions at which the
+separable summand is used, write $g_J,e_J$
+for the contributions of that exact pattern
+to the successful trace against the target
+projector and its orthogonal complement,
+including the input probabilities.
+They are nonnegative and $\sum_J e_J\le q\delta$.
+A state of Schmidt number at most $ls^{n-1}$
+has overlap at most $1/s$ with the target
+by the trace inequality on a rank-bounded matrix.
+Apply this to the entire submixture with a
+fixed position $i$ separable. Thus
+\[
+       (s-1)\sum_{J\ni i}g_J\le\sum_{J\ni i} e_J .
+\]
+Sum over $i$. Every nonempty $J$ is counted at
+least once and at most $n$ times, so
+\[
+    q\le p^n+\sum_{J\ne\varnothing}(g_J+e_J)
+        \le p^n+\left(1+\frac n{s-1}\right)q\delta.
+\]
+This bound does not assert an optimum for
+positive error.
+\end{proof}
+
+\section{One-copy activation with exact Schmidt costs}
+
+Let $\rho$ be an arbitrary bipartite state.
+Set
+\[
+     h(\rho)=\min\{\SR(x):\ip{x}{\rho^\Gamma x}<0\},
+\]
+using infinity for PPT states. The usual
+one-copy distillability test is $h(\rho)\le2$
+\cite{Cl,KLC}. We use this criterion as the
+definition here. For clarity, a negative probe
+of rank at most two is equivalent to a negative
+partial transpose after local filtering to two
+qubits, by factoring the probe into local images
+of $\phi_2$ and conjugating the filter on Bob's
+side. Product probes alone cannot have a negative
+expectation on a transposed state.
+
+\begin{theorem}\label{th:activation}
+For every positive integer $s$, the following
+are equivalent.
+\begin{enumerate}
+\item $h(\rho)\le2s$.
+\item There is a PPT auxiliary state $\sigma$
+with $\SN(\sigma^\Gamma)\le s$ for which
+$\rho\otimes\sigma$ is one-copy distillable.
+\item The tensor product is one-copy distillable
+with a particular fixed $\sigma_s$ independent
+of $\rho$ and its dimensions. Take a product
+state for $s=1$. For $s\ge2$ take $\sigma_s=\tau^\Gamma$
+from \eqref{eq:tau} with $a=2$.
+\end{enumerate}
+For any input with $2<h(\rho)<\infty$ the
+minimum possible Schmidt numbers of the
+auxiliary state and of its transpose among PPT auxiliaries are
+simultaneously $2$ and $\lceil h(\rho)/2\rceil$.
+One may require the auxiliary state to be
+positive definite and arbitrarily close to
+separable.
+\end{theorem}
+
+\begin{proof}
+For (2) to imply (1), a rank-two probe negative
+on $\rho^\Gamma\otimes\sigma^\Gamma$ is negative
+on at least one pure summand of the second
+factor from an ensemble of ranks at most $s$.
+Contracting that ket gives a negative probe
+on $\rho^\Gamma$ of rank at most $2s$. This
+is the tensor estimate in \cite{Cl}. The
+converse with the fixed state is
+\eqref{eq:dual}. A separable auxiliary state
+cannot help if $h(\rho)>2$, as one can take
+$s=1$ in the same contraction. The remaining
+claims follow from Lemma~\ref{le:cost}.
+\end{proof}
+
+\begin{corollary}
+Fix $s\ge2$ and a single state $\sigma_s$
+as in Theorem~\ref{th:activation}. For all
+$n\ge0$,
+\[
+     h(\rho\otimes\sigma_s^{\otimes n})\le2
+               \quad\Longleftrightarrow\quad
+                        h(\rho)\le2s^n .
+\]
+In particular on a system with smaller local
+dimension $d\ge3$, the least uniform transposed
+Schmidt number budget for all NPT inputs is
+$\lceil d/2\rceil$.
+\end{corollary}
+\begin{proof}
+At $n=0$ this is the identity. Otherwise use
+\eqref{eq:dual} with $l=2$. For the last
+claim the upper bound follows from $h(\rho)\le d$
+on NPT states. To see sharpness take a Werner
+state proportional to $I-(\alpha/d)F_d$ with
+$1<\alpha\le d/(d-1)$, embedding locally if
+necessary. Its partial transpose is proportional
+to $I-\alpha P_d$. The largest squared overlap
+of a unit rank-$j$ ket with $\phi_d$ is $j/d$
+for $j\le d$, so $h(\rho)=d$.
+\end{proof}
+
+The copies counted by $n$ are auxiliary states.
+The theorem neither tests distillability with
+unbounded copies of $\rho$ alone nor implies
+that an NPT bound entangled state exists.
+It applies separately with $\rho$ replaced
+by any fixed tensor power of an input.
+
+
+\section{Cost, limits and checks}\label{sec:limit}
+
+Chen, Yang and Tang \cite{CYT} give tensor
+lower bounds with restrictions on product kets
+in the ranges. The range here contains products.
+Sen and Lami \cite[Theorems 3--4 and Appendix D]{SL}
+give exact multiplication on identical copies
+for a family of mixed flower states. The statement
+here applies to a PPT factor against any partner.
+
+The zero-error entanglement cost measured by
+the logarithm of the required maximally
+entangled dimension is $\log_2\SN$, as in
+\cite{YC}. In one direction this follows from
+monotonicity under local operations. In the
+other, publicly sample a ket of an optimal
+ensemble and use a maximally entangled pair
+to teleport its Schmidt support. Hence
+\eqref{eq:mul} gives exact additivity with
+every partner, also after regularization.
+In particular the regularized zero-error cost
+of $\tau$ is $\log_2 s$. Its cost with vanishing
+error is at most $p\log_2(ab)$. To see this,
+independently coordinate the choices of the
+two summands in \eqref{eq:tau}. Prepare the
+separable choices for free and use dimension
+$ab$ for each pure choice. Cutting off the
+number of pure choices above $(p+\epsilon)n$
+changes the state by trace norm at most twice
+the tail probability, tending to zero.
+This bound can be made arbitrarily small at
+fixed $s$ by taking $p$ small. Consequently
+the exact multiplicativity assertion is highly
+sensitive to the error convention.
+
+\begin{proposition}\label{pr:defect}
+A positive definite entangled state $\eta$ cannot
+multiply every Schmidt number by $\SN(\eta)$.
+\end{proposition}
+\begin{proof}
+Write $s=\SN(\eta)>1$. A positive definite
+element of $\Sc_s$ is interior to $\Sc_{s+1}$.
+Indeed if a supporting functional vanished on
+it, it would vanish on each pure projector of
+a rank-bounded ensemble. For each such ket
+$x$ and each product ket $y$, the expectation
+on $x+t y$ is nonnegative for all complex $t$.
+Its first derivative in both real directions
+vanishes at zero. Thus the functional, written
+as a Hermitian matrix, annihilates $x$ since
+the product kets span. The ensemble kets span
+by positive definiteness, a contradiction.
+
+Choose a positive definite separable two-qubit
+state $\xi_0$ approached by entangled
+$\xi_j$. For instance take the twirls
+$(1-p)Q_2+pP_2$ at $p=1/2$ and from above.
+At equality one can twirl identical real
+coordinate kets to get $\xi_0$, and larger
+$p$ gives a negative partial transpose.
+Now $\eta\otimes\xi_0$ is positive definite
+in $\Sc_s$, so $\SN(\eta\otimes\xi_j)\le s+1<2s$
+for all sufficiently large $j$. This contradicts
+universal multiplication.
+\end{proof}
+
+The positive definite assertion for the auxiliary
+state in Theorem~\ref{th:activation} concerns
+$\tau^\Gamma$. The state multiplying Schmidt numbers
+is $\tau$ itself, of deficient rank. With rational
+$p$ all input matrices in \eqref{eq:tau} and their
+transposes have rational entries. The checks in
+\texttt{proofs/verify/multiplier.py} concern the sector
+identities, filter normalization, finite powers
+and elementary examples. The universal converses
+are proved by the cone and support arguments.
+
+\subsection*{Verification and disclosure}
+The accompanying Lean~4 proofs cover the exact multiplier,
+the two-way tensor test, the activation thresholds and the
+optimal success probability. For the last claim the formal
+proof constructs a finite one-way protocol and proves an
+upper bound for a larger class of maps. The general limit
+criterion, the approximate-target bound and the asymptotic
+arguments rely on the written proofs. The verification guide
+describes the definitions and the scope of the checks.
+
+OpenAI Codex contributed extensively to the mathematical
+arguments, formalization, computation and writing. This
+preprint is primarily AI-generated and has not undergone
+human review.
+
+\begin{thebibliography}{99}
+\bibitem{Cl} L.~Clarisse, \emph{The distillability
+problem revisited}, \arx{quant-ph/0510035}.
+\bibitem{CYT} L.~Chen, Y.~Yang and W.-S.~Tang,
+\emph{Schmidt number of bipartite and multipartite
+states under local projections}, \arx{1609.05100}.
+\bibitem{EV} T.~Eggeling et al., \emph{Distillability
+via protocols respecting the positivity of partial
+transpose}, \arx{quant-ph/0104095}.
+\bibitem{HLLM} M.~Huber, L.~Lami, C.~Lancien and
+A.~M\"uller-Hermes, \emph{High-dimensional entanglement
+in states with positive partial transposition},
+\arx{1802.04975}.
+\bibitem{Ish} S.~Ishizaka, \emph{Bound entanglement
+provides convertibility of pure entangled states},
+\arx{quant-ph/0403016}.
+\bibitem{JL} N.~Johnston and B.~Lovitz, \emph{PPT
+states of almost maximal Schmidt number}, \arx{2609.11849}.
+\bibitem{JSS} N.~Johnston, {\L}.~Skowronek and
+E.~St{\o}rmer, \emph{Generation of mapping cones
+from small sets}, \arx{1209.0437}.
+\bibitem{KLC} B.~Kraus, M.~Lewenstein and J.~I.~Cirac,
+\emph{Characterization of distillable and activable
+states using entanglement witnesses}, \arx{quant-ph/0110174}.
+\bibitem{Kye} S.-H.~Kye, \emph{Compositions and
+tensor products of linear maps between matrix
+algebras}, \arx{2204.02516}.
+\bibitem{LH} L.~Lami and M.~Huber, \emph{Bipartite
+depolarizing maps}, \arx{1603.02158}.
+\bibitem{Rect} J.~McBee, \emph{Schmidt numbers of
+bipartite depolarizing channels with positive
+partial transpose}, companion draft.
+\bibitem{Park} S.-J.~Park, \emph{$k$-Positivity
+and high-dimensional bound entanglement under
+symplectic group symmetries}, \arx{2602.09860}.
+\bibitem{PM} M.~Piani and C.~Mora, \emph{Class of
+PPT bound entangled states associated to almost
+any set of pure entangled states}, \arx{quant-ph/0607061}.
+\bibitem{SL} S.~Sen and L.~Lami, \emph{Entanglement
+of flower states}, \arx{2608.02587}.
+\bibitem{TH} B.~M.~Terhal and P.~Horodecki,
+\emph{A Schmidt number for density matrices},
+\arx{quant-ph/9911117}.
+\bibitem{VW} K.~G.~H.~Vollbrecht and M.~M.~Wolf,
+\emph{Activating NPPT distillation with an
+infinitesimal amount of bound entanglement},
+\arx{quant-ph/0201103}.
+\bibitem{YC} Q.~Yue and E.~Chitambar, \emph{The
+zero-error entanglement cost is highly non-additive},
+\arx{1808.10516}.
+\end{thebibliography}
+\end{document}
+

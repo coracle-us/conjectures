@@ -1,0 +1,526 @@
+FROZEN PARENT wb_rect_kernel 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+FROZEN PARENT wb_rect_kernel/schmidt 8dffb684306ff4a8ea0cd1fb28eb42a9374906180b015db0a0eb9292626aba87 24 inputs unchanged
+SHA256 0e7f5efebe8fbecb08bb44e75be9e368e6ebf241a0abd062177dc1b0cdfe965f Multiplier/Action.lean
+SHA256 0091af21ec9fef4a424b69847e046ffb4510c8b2af0a6d7d783c94a3b3d1d589 Multiplier/Activation.lean
+SHA256 9a280a3a6162177cfc820c04e176b623570aacca2d21cbf713ac5a5cd669a0e0 Multiplier/Bell.lean
+SHA256 8b46b161e8be7925b0b8234017abb1d9ab71e4b5bd6070541ce5abe16d765caa Multiplier/Compose.lean
+SHA256 dd5febc3c8a4cafeac041f3adf676f7f8ece409fef1f7a85d3ee7b0856478ae3 Multiplier/Cone.lean
+SHA256 68fca7ebfdb1f7a7cd92d20da4905b52dff262d2e8ad54422b7bb77d1bccd2d6 Multiplier/Criterion.lean
+SHA256 5165031444063a135b87347ef14a50e23f852f2cb9d08ad48f477ace25e3dc10 Multiplier/Interior.lean
+SHA256 af859be2611b6f9a30e20eff1ae8941a9d88e30aba50b0166af8c9a7cf9487e8 Multiplier/Labels.lean
+SHA256 0d1082b4e190cc02e89b45eed5d48642c8bd0504d78fc481f4fb1e91b2187a20 Multiplier/Measurement.lean
+SHA256 505588f4f7cea165090a7ad36b607ed98b497dd8b96764f0a602d94870459b2d Multiplier/Operations.lean
+SHA256 99c8827a09e41d83eb189f45c1daad21032f9fd9b78ae695171326b2c11617af Multiplier/Powers.lean
+SHA256 3c90d35c3147b9b75d8e481f9f85a991e8797fdf95129b65746cbcd2c1ff4155 Multiplier/Probe.lean
+SHA256 7d20ead8203539a5e48789c413fd14bf49e77ee3ce6ed6d7bb011007776a7292 Multiplier/Protocol.lean
+SHA256 ea7368309ab07b018bf8390cc3f05a0a934815a117c8d52fe82048a6062caf29 Multiplier/Rank.lean
+SHA256 a00d243d6247c8c83c8fbe813dc27cd7884a32c04d8ef341ecb5260482e6f4f9 Multiplier/Resource.lean
+SHA256 cc328c12cc7a6382cab4fec6986e8526043d8421c8383a4a2e667d67bb49bdb3 Multiplier/Seed.lean
+SHA256 4a58a22e6f383b76b79d33b40e315b0213c366fa37475c9df1875b76226bb35b Multiplier/Signs.lean
+SHA256 23bb1e890ddc59762bec0b5339d41d0a5885d9bba6ce68d64b5f44eb4eae17dc Multiplier/Success.lean
+SHA256 1c80111f766e180d3170947e1cb5ce2bc710ef9c25d802d77ec0238134368ef3 Multiplier/Tensor.lean
+SHA256 905d504e28e333c4bf1ff873e948fd8e381c745a2790a664908088dc0126d81a Multiplier/Upper.lean
+SHA256 1cfb8726af85bd8a48cd4ddfe294b0dd1510d32610c90e919038992842c4fd3f Multiplier/Vanish.lean
+SHA256 8e44819d6f886c92bb853ae97692563c8efe4f15865db51bce33636b266214a6 Multiplier.lean
+SHA256 57c94607927f4ef90352d96e306f027fc4bc928e789e5da8f80c2a955cbc2933 check.py
+SHA256 85fef4c58019fc1b3afba85b84c4001cbd24aba22714305f7a5d82e5ed377c26 lake-manifest.json
+SHA256 9172645130e56aa7edac7f7699c0a4d597345eea968a6bc6b4652a23496e9b1e lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean tracked files
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean tracked files
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean tracked files
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean tracked files
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean tracked files
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean tracked files
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean tracked files
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean tracked files
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean tracked files
+Clean source scan 22 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2768 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-gjudm0xs/CheckAll.lean
+@[reducible] def Multiplier.Ket : Type → Type → Type :=
+fun A B => Matrix A B ℂ
+@[reducible] def Multiplier.Op : Type → Type → Type :=
+fun A B => Matrix (A × B) (A × B) ℂ
+@[reducible] def Multiplier.Joint : Type → Type → Type → Type → Type :=
+fun A B C D => Matrix (C × D) (A × B) ℂ
+def Multiplier.vector : {A B : Type} → Multiplier.Ket A B → A × B → ℂ :=
+fun {A B} M => (Matrix.transpose M).vec
+def Multiplier.pureOp : {A B : Type} → Multiplier.Ket A B → Multiplier.Op A B :=
+fun {A B} M => Matrix.vecMulVec (Multiplier.vector M) (star (Multiplier.vector M))
+def Multiplier.pt : {A B : Type} → Multiplier.Op A B →ₗ[ℝ] Multiplier.Op A B :=
+fun {A B} => { toFun := fun X => Matrix.of fun ij kl => X (ij.1, kl.2) (kl.1, ij.2), map_add' := ⋯, map_smul' := ⋯ }
+inductive Multiplier.Bound : {A B : Type} → [Fintype B] → ℕ → Multiplier.Op A B → Prop
+number of parameters: 4
+constructors:
+Multiplier.Bound.ket : ∀ {A B : Type} [inst : Fintype B] {r : ℕ} (M : Multiplier.Ket A B),
+  Matrix.rank M ≤ r → Multiplier.Bound r (Multiplier.pureOp M)
+Multiplier.Bound.add : ∀ {A B : Type} [inst : Fintype B] {r : ℕ} {X Y : Multiplier.Op A B},
+  Multiplier.Bound r X → Multiplier.Bound r Y → Multiplier.Bound r (X + Y)
+Multiplier.Bound.scale : ∀ {A B : Type} [inst : Fintype B] {r : ℕ} {X : Multiplier.Op A B} {c : ℝ},
+  0 ≤ c → Multiplier.Bound r X → Multiplier.Bound r (c • X)
+def Multiplier.Exact : {A B : Type} → [Fintype B] → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype B] r X => Multiplier.Bound r X ∧ ∀ (k : ℕ), Multiplier.Bound k X → r ≤ k
+def Multiplier.number : {A B : Type} → [Fintype B] → Multiplier.Op A B → ℕ :=
+fun {A B} [Fintype B] X => sInf {r | Multiplier.Bound r X}
+def Multiplier.State : {A B : Type} → [Fintype A] → [Fintype B] → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] X => Matrix.PosSemidef X ∧ Matrix.trace X = 1
+def Multiplier.PPT : {A B : Type} → [Fintype A] → [Fintype B] → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] X => Multiplier.State X ∧ Matrix.PosSemidef (Multiplier.pt X)
+def Multiplier.par : {A B C D K L R S : Type} →
+  Multiplier.Joint A B C D → Multiplier.Joint K L R S → Multiplier.Joint (A × K) (B × L) (C × R) (D × S) :=
+fun {A B C D K L R S} X Y =>
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) X Y).submatrix ⇑(Equiv.prodProdProdComm C R D S)
+    ⇑(Equiv.prodProdProdComm A K B L)
+def Multiplier.expect : {A B : Type} → [Fintype A] → [Fintype B] → Multiplier.Op A B → Multiplier.Ket A B → ℝ :=
+fun {A B} [Fintype A] [Fintype B] X M => (X * Multiplier.pureOp M).trace.re
+def Multiplier.BP : {A B : Type} → [Fintype A] → [Fintype B] → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] r X => ∀ (M : Multiplier.Ket A B), Matrix.rank M ≤ r → 0 ≤ Multiplier.expect X M
+def Multiplier.Negative : {A B : Type} → [Fintype A] → [Fintype B] → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] r X => ∃ M, Matrix.rank M ≤ r ∧ Multiplier.expect X M < 0
+def Multiplier.Width : {A B C D : Type} → ℕ → Multiplier.Joint A B C D → Prop :=
+fun {A B C D} a F => ∃ U V, F = ∑ i, Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U i) (V i)
+def Multiplier.act : {A B C D : Type} →
+  [Fintype A] → [Fintype B] → Multiplier.Joint A B C D → Multiplier.Op A B →ₗ[ℝ] Multiplier.Op C D :=
+fun {A B C D} [Fintype A] [Fintype B] F =>
+  { toFun := fun X => F * X * Matrix.conjTranspose F, map_add' := ⋯, map_smul' := ⋯ }
+def Multiplier.bell : (d : ℕ) → Multiplier.Op (Fin d) (Fin d) :=
+fun d => Multiplier.pureOp 1
+def Multiplier.P : (d : ℕ) → Multiplier.Op (Fin d) (Fin d) :=
+fun d => (↑d)⁻¹ • Multiplier.bell d
+def Multiplier.Converts : {A B : Type} → [Fintype A] → [Fintype B] → ℕ → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] a b X =>
+  ∃ U V q,
+    0 < q ∧
+      (Multiplier.act (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) U V)) (Multiplier.par (Multiplier.P a) X) =
+        q • Multiplier.P b
+@[reducible] def Multiplier.Site : ℕ → ℕ → Type :=
+fun a s => Fin a × Fin (a * s)
+def Multiplier.tau : (a s : ℕ) → ℝ → Multiplier.Op (Multiplier.Site a s) (Multiplier.Site a s) :=
+fun a s p => Schmidt.line a (a * s) p
+def Multiplier.endpoint : ℕ → ℕ → ℝ :=
+fun a s => Schmidt.limitP a (a * s)
+structure Multiplier.Admissible (a s : ℕ) (p : ℝ) : Prop
+number of parameters: 3
+fields:
+  Multiplier.Admissible.a_ge : 2 ≤ a
+  Multiplier.Admissible.s_ge : 2 ≤ s
+  Multiplier.Admissible.pos : 0 < p
+  Multiplier.Admissible.le : p ≤ Multiplier.endpoint a s
+constructor:
+  Multiplier.Admissible.mk {a s : ℕ} {p : ℝ} (a_ge : 2 ≤ a) (s_ge : 2 ≤ s) (pos : 0 < p)
+    (le : p ≤ Multiplier.endpoint a s) : Multiplier.Admissible a s p
+def Multiplier.Levels : Type → Type → ℕ → Type :=
+fun A K n => Nat.rec A (fun x T => T × K) n
+def Multiplier.copies : {A B K L : Type} →
+  Multiplier.Op A B → Multiplier.Op K L → (n : ℕ) → Multiplier.Op (Multiplier.Levels A K n) (Multiplier.Levels B L n) :=
+fun {A B K L} X Y n => Nat.rec X (fun x Z => Multiplier.par Z Y) n
+def Multiplier.Distillable : {A B : Type} → [Fintype A] → [Fintype B] → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] X => Multiplier.Negative 2 (Multiplier.pt X)
+def Multiplier.Assisted : {A B : Type} → [Fintype A] → [Fintype B] → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] s X =>
+  ∃ K L x x_1 Y, Multiplier.PPT Y ∧ Multiplier.Bound s (Multiplier.pt Y) ∧ Multiplier.Distillable (Multiplier.par X Y)
+def Multiplier.FirstNegative : {A B : Type} → [Fintype A] → [Fintype B] → ℕ → Multiplier.Op A B → Prop :=
+fun {A B} [Fintype A] [Fintype B] h X =>
+  Multiplier.Negative h (Multiplier.pt X) ∧ ∀ (t : ℕ), Multiplier.Negative t (Multiplier.pt X) → h ≤ t
+def Multiplier.Gain : {A B K L : Type} →
+  [Fintype B] → [Fintype L] → ℕ → (Multiplier.Op A B →ₗ[ℝ] Multiplier.Op K L) → Prop :=
+fun {A B K L} [Fintype B] [Fintype L] c E =>
+  ∀ (r : ℕ) (X : Multiplier.Op A B), Multiplier.Bound r X → Multiplier.Bound (r * c) (E X)
+def Multiplier.TraceBound : {A B K L : Type} →
+  [Fintype A] → [Fintype B] → [Fintype K] → [Fintype L] → (Multiplier.Op A B →ₗ[ℝ] Multiplier.Op K L) → Prop :=
+fun {A B K L} [Fintype A] [Fintype B] [Fintype K] [Fintype L] E =>
+  ∀ (X : Multiplier.Op A B), Matrix.PosSemidef X → (Matrix.trace (E X)).re ≤ (Matrix.trace X).re
+def Multiplier.family : {A B C D I : Type} →
+  [Fintype A] →
+    [Fintype B] →
+      [Fintype I] → (I → Multiplier.Ket C A) → (I → Multiplier.Ket D B) → Multiplier.Op A B →ₗ[ℝ] Multiplier.Op C D :=
+fun {A B C D I} [Fintype A] [Fintype B] [Fintype I] U V =>
+  ∑ i, Multiplier.act (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (U i) (V i))
+def Multiplier.OneWay : {A B C D : Type} →
+  [Fintype A] →
+    [Fintype B] → [Fintype C] → [DecidableEq A] → [DecidableEq D] → Multiplier.Op A B → Multiplier.Op C D → Prop :=
+fun {A B C D} [Fintype A] [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq D] X Y =>
+  ∃ I x U V,
+    ∑ i, Matrix.conjTranspose (U i) * U i = 1 ∧
+      (∀ (i : I), V i * Matrix.conjTranspose (V i) = 1) ∧ (Multiplier.family U V) X = Y
+def Multiplier.Separable : {A B C D : Type} →
+  [Fintype A] → [Fintype B] → [Fintype C] → [Fintype D] → (Multiplier.Op A B →ₗ[ℝ] Multiplier.Op C D) → Prop :=
+fun {A B C D} [Fintype A] [Fintype B] [Fintype C] [Fintype D] E =>
+  Multiplier.TraceBound E ∧ ∃ I x U V, E = Multiplier.family U V
+def Multiplier.localWeights : {A B C D : Type} →
+  [Fintype A] →
+    [Fintype B] → [Fintype C] → [DecidableEq A] → [DecidableEq D] → Multiplier.Op A B → Multiplier.Op C D → Set ℝ :=
+fun {A B C D} [Fintype A] [Fintype B] [Fintype C] [DecidableEq A] [DecidableEq D] X Y =>
+  {q | 0 ≤ q ∧ Multiplier.OneWay X (q • Y)}
+def Multiplier.separableWeights : {A B C D : Type} →
+  [Fintype A] → [Fintype B] → [Fintype C] → [Fintype D] → Multiplier.Op A B → Multiplier.Op C D → Set ℝ :=
+fun {A B C D} [Fintype A] [Fintype B] [Fintype C] [Fintype D] X Y =>
+  {q | 0 ≤ q ∧ ∃ E, Multiplier.Separable E ∧ E X = q • Y}
+def Multiplier.coneWeights : {A B C D : Type} →
+  [Fintype A] → [Fintype B] → [Fintype C] → [Fintype D] → Multiplier.Op A B → Multiplier.Op C D → Set ℝ :=
+fun {A B C D} [Fintype A] [Fintype B] [Fintype C] [Fintype D] X Y =>
+  {q | 0 ≤ q ∧ ∃ E, Multiplier.Gain 1 E ∧ Multiplier.TraceBound E ∧ E X = q • Y}
+Multiplier.rank_kronecker {A B K L : Type} [Fintype A] [Fintype B] [Fintype K] [Fintype L] (M : Multiplier.Ket A B)
+  (N : Multiplier.Ket K L) : (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M N).rank = Matrix.rank M * Matrix.rank N
+Multiplier.bound_iff_ensemble {A B : Type} [Fintype A] [Fintype B] {r : ℕ} {X : Multiplier.Op A B} :
+  Multiplier.Bound r X ↔ ∃ n M, (∀ (i : Fin n), Matrix.rank (M i) ≤ r) ∧ ∑ i, Multiplier.pureOp (M i) = X
+Multiplier.exact_number {A B : Type} [Fintype A] [Fintype B] {X : Multiplier.Op A B} (hx : Matrix.PosSemidef X) :
+  Multiplier.Exact (Multiplier.number X) X
+Multiplier.bell_lower {A B : Type} {d r : ℕ} {X : Multiplier.Op A B} [Fintype A] [Fintype B] (hd : 0 < d)
+  (h : Multiplier.Bound r (Multiplier.par X (Multiplier.bell d))) : Multiplier.Bound (r / d) X
+Multiplier.P_multiplicative {A B : Type} {d : ℕ} {X : Multiplier.Op A B} [Fintype A] [Fintype B] (hd : 0 < d)
+  (hx : Matrix.PosSemidef X) : Multiplier.number (Multiplier.par X (Multiplier.P d)) = Multiplier.number X * d
+Multiplier.Width.rank {A B C D : Type} {a : ℕ} [Fintype A] [Fintype B] [Fintype D] {F : Multiplier.Joint A B C D}
+  (hf : Multiplier.Width a F) (M : Multiplier.Ket A B) : Matrix.rank (Multiplier.send F M) ≤ a * Matrix.rank M
+Multiplier.converts_iff {A B : Type} {a b : ℕ} [Fintype A] [Fintype B] {X : Multiplier.Op A B} (ha : 0 < a)
+  (hb : 0 < b) :
+  Multiplier.Converts a b X ↔ ∃ F, Multiplier.Width a F ∧ ∃ q, 0 < q ∧ (Multiplier.act F) X = q • Multiplier.bell b
+Multiplier.BP.par {A B K L : Type} {r s : ℕ} [Fintype A] [Fintype B] {X : Multiplier.Op A B} [Fintype K] [Fintype L]
+  {Y : Multiplier.Op K L} (hx : Multiplier.BP (r * s) X) (hy : Multiplier.Bound s Y) :
+  Multiplier.BP r (Multiplier.par X Y)
+Multiplier.bp_bell {A B : Type} {r d : ℕ} [Fintype A] [Fintype B] {X : Multiplier.Op A B} :
+  Multiplier.BP r (Multiplier.par X (Multiplier.bell d)) ↔ Multiplier.BP (r * d) X
+Multiplier.exact_output_criterion {A B K L : Type} [Fintype A] [Fintype B] [Fintype K] [Fintype L]
+  {X : Multiplier.Op A B} {Y : Multiplier.Op K L} {a s l : ℕ} (ha : 0 < a) (hs : 0 < s) (hy : Multiplier.Bound s Y)
+  (hc : Multiplier.Converts a (a * s) Y) (hx : Matrix.PosSemidef X) (W : Multiplier.Op A B) (hl : a ∣ l) :
+  Multiplier.number (Multiplier.par X Y) = Multiplier.number X * s ∧
+    (Multiplier.BP l (Multiplier.par W Y) ↔ Multiplier.BP (l * s) W)
+Multiplier.tau_costs {a s : ℕ} {p : ℝ} (h : Multiplier.Admissible a s p) :
+  Multiplier.PPT (Multiplier.tau a s p) ∧
+    Multiplier.Exact s (Multiplier.tau a s p) ∧ Multiplier.Exact 2 (Multiplier.pt (Multiplier.tau a s p))
+Multiplier.tau_converts {a s : ℕ} {p : ℝ} (ha : 2 ≤ a) (hs : 0 < s) (hp : 0 < p) :
+  Multiplier.Converts a (a * s) (Multiplier.tau a s p)
+Multiplier.multiplier_and_test {A B : Type} [Fintype A] [Fintype B] {X : Multiplier.Op A B} {a s l : ℕ} {p : ℝ}
+  (h : Multiplier.Admissible a s p) (hx : Multiplier.State X) (W : Multiplier.Op A B) (hl : a ∣ l) (n : ℕ) :
+  Multiplier.PPT (Multiplier.tau a s p) ∧
+    Multiplier.number (Multiplier.tau a s p) = s ∧
+      Multiplier.number (Multiplier.pt (Multiplier.tau a s p)) = 2 ∧
+        Multiplier.State (Multiplier.copies X (Multiplier.tau a s p) n) ∧
+          Multiplier.number (Multiplier.copies X (Multiplier.tau a s p) n) = s ^ n * Multiplier.number X ∧
+            (Multiplier.BP l (Multiplier.copies W (Multiplier.tau a s p) n) ↔ Multiplier.BP (l * s ^ n) W)
+Multiplier.universal_multiplier {A B : Type} [Fintype A] [Fintype B] {X : Multiplier.Op A B} {a s : ℕ} {p : ℝ}
+  (h : Multiplier.Admissible a s p) (hx : Matrix.PosSemidef X) (n : ℕ) :
+  Multiplier.number (Multiplier.copies X (Multiplier.tau a s p) n) = s ^ n * Multiplier.number X
+Multiplier.tensor_test {A B : Type} [Fintype A] [Fintype B] {a s l : ℕ} {p : ℝ} (h : Multiplier.Admissible a s p)
+  (hl : a ∣ l) (W : Multiplier.Op A B) (n : ℕ) :
+  Multiplier.BP l (Multiplier.copies W (Multiplier.tau a s p) n) ↔ Multiplier.BP (l * s ^ n) W
+Multiplier.tau_zero {a s : ℕ} (ha : 2 ≤ a) (hs : 2 ≤ s) :
+  Multiplier.Exact 1 (Multiplier.tau a s 0) ∧ Multiplier.Exact 1 (Multiplier.pt (Multiplier.tau a s 0))
+Multiplier.auxiliary_posDef {a s : ℕ} {p : ℝ} (ha : 2 ≤ a) (hs : 2 ≤ s) (hp : 0 ≤ p)
+  (hl : p < Multiplier.endpoint a s) : Matrix.PosDef (Multiplier.pt (Multiplier.tau a s p))
+Multiplier.separable_limit {a s : ℕ} (ha : 2 ≤ a) (hs : 2 ≤ s) :
+  Multiplier.Exact 1 (Multiplier.tau a s 0) ∧
+    Multiplier.Exact 1 (Multiplier.pt (Multiplier.tau a s 0)) ∧
+      Filter.Tendsto (Multiplier.tau a s) (nhdsWithin 0 (Set.Ioi 0)) (nhds (Multiplier.tau a s 0)) ∧
+        Filter.Tendsto (fun q => Multiplier.pt (Multiplier.tau a s q)) (nhdsWithin 0 (Set.Ioi 0))
+          (nhds (Multiplier.pt (Multiplier.tau a s 0)))
+Multiplier.activation {A B : Type} [Fintype A] [Fintype B] {s : ℕ} {p : ℝ} (h : Multiplier.Admissible 2 s p)
+  (X : Multiplier.Op A B) :
+  (Multiplier.Negative (2 * s) (Multiplier.pt X) ↔ Multiplier.Assisted s X) ∧
+    (Multiplier.Assisted s X ↔ Multiplier.Distillable (Multiplier.par X (Multiplier.pt (Multiplier.tau 2 s p))))
+Multiplier.universal_auxiliary {s : ℕ} (hs : 0 < s) :
+  ∃ K x Y,
+    Multiplier.PPT Y ∧
+      Multiplier.Exact (if s = 1 then 1 else 2) Y ∧
+        Multiplier.Exact s (Multiplier.pt Y) ∧
+          ∀ (A B : Type) [inst : Fintype A] [inst_1 : Fintype B] (X : Multiplier.Op A B),
+            (Multiplier.Negative (2 * s) (Multiplier.pt X) ↔ Multiplier.Assisted s X) ∧
+              (Multiplier.Assisted s X ↔ Multiplier.Distillable (Multiplier.par X Y))
+Multiplier.optimal_costs {A B : Type} [Fintype A] [Fintype B] {X : Multiplier.Op A B} {r : ℕ} (hr : 2 < r)
+  (hx : Multiplier.FirstNegative r X) :
+  (∀ (K L : Type) [inst : Fintype K] [inst_1 : Fintype L] (Y : Multiplier.Op K L),
+      Multiplier.PPT Y →
+        Multiplier.Distillable (Multiplier.par X Y) →
+          2 ≤ Multiplier.number Y ∧ (r + 1) / 2 ≤ Multiplier.number (Multiplier.pt Y)) ∧
+    ∃ K x Y,
+      Multiplier.PPT Y ∧
+        Multiplier.Distillable (Multiplier.par X Y) ∧
+          Multiplier.number Y = 2 ∧ Multiplier.number (Multiplier.pt Y) = (r + 1) / 2
+Multiplier.all_good_only {A B K L : Type} {p q : ℝ} {r s c d n : ℕ} [Fintype A] [Fintype B] [Fintype K] [Fintype L]
+  {X : Multiplier.Op A B} {Y Z : Multiplier.Op K L} (hp : 0 < p) (hu : p ≤ 1) (hs : 1 < s) (hx : Multiplier.Bound r X)
+  (hy : Matrix.PosSemidef Y) (hz : Multiplier.Bound 1 Z) (hm : Multiplier.Bound s (Multiplier.mix p Y Z))
+  (E : Multiplier.Op (Multiplier.Levels A K n) (Multiplier.Levels B L n) →ₗ[ℝ] Multiplier.Op (Fin d) (Fin d))
+  (hg : Multiplier.Gain c E) (hd : r * s ^ n * c ≤ d) (hd' : 0 < d)
+  (he : E (Multiplier.copies X (Multiplier.mix p Y Z) n) = q • Multiplier.P d) :
+  E (Multiplier.copies X (Multiplier.mix p Y Z) n) = p ^ n • E (Multiplier.copies X Y n)
+Multiplier.success_upper {A B K L : Type} {p q : ℝ} {r s d n : ℕ} [Fintype A] [Fintype B] [Fintype K] [Fintype L]
+  {X : Multiplier.Op A B} {Y Z : Multiplier.Op K L} (hp : 0 < p) (hu : p ≤ 1) (hs : 1 < s) (hx : Multiplier.State X)
+  (hr : Multiplier.Bound r X) (hy : Multiplier.State Y) (hz : Multiplier.Bound 1 Z)
+  (hm : Multiplier.Bound s (Multiplier.mix p Y Z)) (hd : 0 < d) (hd' : r * s ^ n ≤ d)
+  (E : Multiplier.Op (Multiplier.Levels A K n) (Multiplier.Levels B L n) →ₗ[ℝ] Multiplier.Op (Fin d) (Fin d))
+  (hg : Multiplier.Gain 1 E) (ht : Multiplier.TraceBound E)
+  (he : E (Multiplier.copies X (Multiplier.mix p Y Z) n) = q • Multiplier.P d) : q ≤ p ^ n
+Multiplier.OneWay.separable {A B C D : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype D] [DecidableEq A]
+  [DecidableEq D] {X : Multiplier.Op A B} {Y : Multiplier.Op C D} (h : Multiplier.OneWay X Y) :
+  ∃ E, Multiplier.Separable E ∧ E X = Y
+Multiplier.Separable.gain {A B C D : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
+  {E : Multiplier.Op A B →ₗ[ℝ] Multiplier.Op C D} (h : Multiplier.Separable E) : Multiplier.Gain 1 E
+Multiplier.alice_complete {a : ℕ} [NeZero a] (b : ℕ) :
+  ∑ t, Matrix.conjTranspose (Multiplier.alice b t) * Multiplier.alice b t = 1
+Multiplier.bob_complete {a : ℕ} [NeZero a] (b : ℕ) (t : Multiplier.Outcome a) :
+  Multiplier.bob b t * Matrix.conjTranspose (Multiplier.bob b t) = 1
+Multiplier.raw_branch {a : ℕ} [NeZero a] (ha : 2 ≤ a) (s : ℕ) (p : ℝ) (t : Multiplier.Outcome a) :
+  (Multiplier.act (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Multiplier.raw (a * s) t) (Multiplier.raw (a * s) t)))
+      (Multiplier.par (Multiplier.P a) (Multiplier.tau a s p)) =
+    p • Multiplier.P (a * s)
+Multiplier.protocol {a l : ℕ} (ha : 2 ≤ a) (s : ℕ) (p : ℝ) (hl : a ∣ l) (n : ℕ) :
+  Multiplier.OneWay (Multiplier.copies (Multiplier.P l) (Multiplier.tau a s p) n) (p ^ n • Multiplier.P (l * s ^ n))
+Multiplier.optimal_success {a s l : ℕ} {p : ℝ} (h : Multiplier.Admissible a s p) (hl : 0 < l) (hd : a ∣ l) (n : ℕ) :
+  IsGreatest
+      (Multiplier.localWeights (Multiplier.copies (Multiplier.P l) (Multiplier.tau a s p) n) (Multiplier.P (l * s ^ n)))
+      (p ^ n) ∧
+    IsGreatest
+        (Multiplier.separableWeights (Multiplier.copies (Multiplier.P l) (Multiplier.tau a s p) n)
+          (Multiplier.P (l * s ^ n)))
+        (p ^ n) ∧
+      IsGreatest
+        (Multiplier.coneWeights (Multiplier.copies (Multiplier.P l) (Multiplier.tau a s p) n)
+          (Multiplier.P (l * s ^ n)))
+        (p ^ n)
+'Multiplier.Width.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Width.adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Width.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.send_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.send_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Width.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.pt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.probe_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Assisted.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.separable_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.fixed_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.product_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.product_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.universal_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Negative.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.optimal_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_schmidt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bell_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bell_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bell_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.cancel_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Exact.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_par_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pt_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pt_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pure_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.rank_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pt_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bound_iff_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.at_least_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.exact_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Exact.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.square_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.bp_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.bp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.exact_output_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.pt_Q_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.auxiliary_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.separable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.P_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.enlarge_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.raw_bob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.raw_alice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.raw_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.alice_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bob_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.family_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.family_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Separable.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bob_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.branch_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.family_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.OneWay.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.copies_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.State.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.PPT.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.copies_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Converts.copies_bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.universal_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tensor_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.multiplier_and_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.BP.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.BP.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.BP.cancel_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.BP.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bra_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bra_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bra_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.lift_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.BP.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.bp_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.raw_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.single_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.arbitrary_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.rank_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.rank_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.factor_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Admissible.a_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Admissible.s_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.dim_lt' depends on axioms: [propext, Quot.sound]
+'Multiplier.endpoint_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Admissible.le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tau_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tau_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.insertBell_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.contract_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.contract_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tau_converts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.act_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.insertBell_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.inserted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.width_iff_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.converts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.signs_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.signs_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.star_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.shift_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.shift_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.local_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.separable_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tau_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.tau_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.optimal_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_scale_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_scale_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.par_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.State.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.PPT.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Bound.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.PPT.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.all_good_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.all_good_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.success_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.zero_of_positive_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Gain.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiplier.Gain.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Multiplier CONSTANTS 0 THEOREMS 0 FULL 0
+MODULE Multiplier.Action CONSTANTS 20 THEOREMS 17 FULL 17
+MODULE Multiplier.Activation CONSTANTS 21 THEOREMS 18 FULL 13
+MODULE Multiplier.Bell CONSTANTS 16 THEOREMS 14 FULL 14
+MODULE Multiplier.Compose CONSTANTS 13 THEOREMS 13 FULL 13
+MODULE Multiplier.Cone CONSTANTS 52 THEOREMS 31 FULL 29
+MODULE Multiplier.Criterion CONSTANTS 6 THEOREMS 6 FULL 6
+MODULE Multiplier.Interior CONSTANTS 3 THEOREMS 3 FULL 3
+MODULE Multiplier.Labels CONSTANTS 7 THEOREMS 7 FULL 6
+MODULE Multiplier.Measurement CONSTANTS 15 THEOREMS 12 FULL 10
+MODULE Multiplier.Operations CONSTANTS 12 THEOREMS 9 FULL 9
+MODULE Multiplier.Powers CONSTANTS 18 THEOREMS 10 FULL 10
+MODULE Multiplier.Probe CONSTANTS 19 THEOREMS 15 FULL 15
+MODULE Multiplier.Protocol CONSTANTS 7 THEOREMS 7 FULL 6
+MODULE Multiplier.Rank CONSTANTS 7 THEOREMS 6 FULL 5
+MODULE Multiplier.Resource CONSTANTS 28 THEOREMS 19 FULL 15
+MODULE Multiplier.Seed CONSTANTS 8 THEOREMS 6 FULL 6
+MODULE Multiplier.Signs CONSTANTS 15 THEOREMS 10 FULL 7
+MODULE Multiplier.Success CONSTANTS 8 THEOREMS 5 FULL 5
+MODULE Multiplier.Tensor CONSTANTS 20 THEOREMS 18 FULL 18
+MODULE Multiplier.Upper CONSTANTS 5 THEOREMS 4 FULL 4
+MODULE Multiplier.Vanish CONSTANTS 10 THEOREMS 6 FULL 4
+AXIOM UNION OK
+AXIOM REPORT 22 modules 310 constants, 236 theorem constants, 215 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
++ lake env leanchecker --verbose Multiplier
+replaying Multiplier
+replaying Multiplier.Tensor
+replaying Multiplier.Bell
+replaying Multiplier.Protocol
+replaying Multiplier.Interior
+replaying Multiplier.Powers
+replaying Multiplier.Success
+replaying Multiplier.Probe
+replaying Multiplier.Resource
+replaying Multiplier.Activation
+replaying Multiplier.Measurement
+replaying Multiplier.Rank
+replaying Multiplier.Vanish
+replaying Multiplier.Upper
+replaying Multiplier.Criterion
+replaying Multiplier.Labels
+replaying Multiplier.Operations
+replaying Multiplier.Action
+replaying Multiplier.Seed
+replaying Multiplier.Compose
+replaying Multiplier.Cone
+replaying Multiplier.Signs
+KERNEL REPLAY 22 modules
+FROZEN PARENT wb_rect_kernel 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+FROZEN PARENT wb_rect_kernel/schmidt 8dffb684306ff4a8ea0cd1fb28eb42a9374906180b015db0a0eb9292626aba87 24 inputs unchanged
+leanchecker EXIT 0

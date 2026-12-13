@@ -1,0 +1,408 @@
+FROZEN PARENT 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+FROZEN PARENT 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+Fresh source copy with shared dependency cache and no project build outputs.
+FROZEN PARENT 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+SHA256 830bb14838aa8484bfc5b1c9e5ee07a37cd2a18ef90fbed9334206c66617157a Schmidt/Box.lean
+SHA256 47c5096a21c4be01d59a4d4202832ac543e4f611b8e3e372cb1cfc8f5c9156d4 Schmidt/Commutant.lean
+SHA256 d014ec3ea1a76fae537836c12b61dee070e3571126fbaaa8e54511776a2bafe2 Schmidt/Cone.lean
+SHA256 3e5c867cbe45e5a909c2d482ded3f57fc2a63b800617688ee2af998208ad6dd8 Schmidt/Contractions.lean
+SHA256 aad843c8aec1bf2cce484db49d32ae69290e60ca7e413ed8fc73f5bf2962766a Schmidt/Covariance.lean
+SHA256 25a3f8b9cd0b29d39cf0565f034d78adcb3484501286198fd973b2131892243c Schmidt/Domain.lean
+SHA256 b2a9742a21ef95e2a4e8cbf078aa6c443cc127fd2f1f74fca08b48578f6898b1 Schmidt/Energy.lean
+SHA256 133d13d164b4a0b5689e708071746fc45e0463d9bf0d37a3849250d38a493725 Schmidt/Hull.lean
+SHA256 ba5ffe9f94aa8346c5e24bcdcece43f8818bc45cd694c550d011202f48331b0c Schmidt/Line.lean
+SHA256 a4a7bd8e4ca90631c51a5586e5315374483884fbe55439bdb9f5045b9df40c6b Schmidt/Moments.lean
+SHA256 44fca970287e6e58d460f7d6a8868d7609b0a60ee807621c0f3bf5f0182d7d4d Schmidt/Normalized.lean
+SHA256 e6bfe9718d302e4ac013c972ccb095b80765e5728fb38d7d9d89913647652c8e Schmidt/Permutations.lean
+SHA256 884681e7ca92c5d580f84a0bb38fa1e94fb0cf4ece6528a30d813f5916198f8d Schmidt/Positive.lean
+SHA256 0f34f9bf947b952fd865989f641a1e76cd654adf91daa1dbf02f27ebeaf0afb7 Schmidt/PureMoments.lean
+SHA256 770604f0b1b6b89f27f3ceca6f04eadbf7b3db9a1060f5e8f879138994bfb95b Schmidt/Support.lean
+SHA256 d3fe3b40d36f328ce63737d97850b5ec153f90cbd2c1d3551f9f33550696ac7f Schmidt/Twirl.lean
+SHA256 2f4fc674e75a19b6f10b0057691912519bb0e7c70403cc69050615e95817f945 Schmidt/Upper.lean
+SHA256 5a95871edf09ddcdcefd4984b4ef72a7421be158dc37062c3d5cef7982f5f9a0 Schmidt/Vertices.lean
+SHA256 6a0f1e940a2d871a180b561cbb0b818334404f7055faf50239b8ec2e75baaa97 Schmidt/Werner.lean
+SHA256 34132cb20f62b304a9f698ec69a4b88fc372bdb6468078e2ddd735813190b0e6 Schmidt.lean
+SHA256 44021b77427f6a804d4de6dc9e12e4e90e34164d06a30b5f7319546a77d1afc2 check.py
+SHA256 311821f2d15afddb236063ac7c32c8145965724eecac2bd2de09082d484c41f4 lake-manifest.json
+SHA256 5185b30dba7af281e42099cb0359a16d2744dcc098c88cca9033059379e61c39 lakefile.toml
+SHA256 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 lean-toolchain
++ git -C .lake/packages/mathlib rev-parse HEAD
++ git -C .lake/packages/mathlib status --porcelain --untracked-files=no
+DEPENDENCY mathlib 0df444a360eaa60ab8c11dca51a86af692955474 clean tracked files
++ git -C .lake/packages/plausible rev-parse HEAD
++ git -C .lake/packages/plausible status --porcelain --untracked-files=no
+DEPENDENCY plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb clean tracked files
++ git -C .lake/packages/LeanSearchClient rev-parse HEAD
++ git -C .lake/packages/LeanSearchClient status --porcelain --untracked-files=no
+DEPENDENCY LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 clean tracked files
++ git -C .lake/packages/importGraph rev-parse HEAD
++ git -C .lake/packages/importGraph status --porcelain --untracked-files=no
+DEPENDENCY importGraph 16f02aa7642864af59f1ff0e384a015994db9118 clean tracked files
++ git -C .lake/packages/proofwidgets rev-parse HEAD
++ git -C .lake/packages/proofwidgets status --porcelain --untracked-files=no
+DEPENDENCY proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 clean tracked files
++ git -C .lake/packages/aesop rev-parse HEAD
++ git -C .lake/packages/aesop status --porcelain --untracked-files=no
+DEPENDENCY aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e clean tracked files
++ git -C .lake/packages/Qq rev-parse HEAD
++ git -C .lake/packages/Qq status --porcelain --untracked-files=no
+DEPENDENCY Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 clean tracked files
++ git -C .lake/packages/batteries rev-parse HEAD
++ git -C .lake/packages/batteries status --porcelain --untracked-files=no
+DEPENDENCY batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d clean tracked files
++ git -C .lake/packages/Cli rev-parse HEAD
++ git -C .lake/packages/Cli status --porcelain --untracked-files=no
+DEPENDENCY Cli 6130a47896ce867c6a4a55373441e59e565bad0f clean tracked files
+Clean source scan 20 Lean modules
++ lake env lean --version
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake build
+lake build EXIT 0 Build completed successfully (2745 jobs).
++ lake env lean -DwarningAsError=true .lake/audit-_tnw628q/CheckAll.lean
+@[reducible] def Schmidt.Sq : Type → Type :=
+fun I => Matrix I I ℂ
+@[reducible] def Schmidt.Op : Type → Type :=
+fun I => Schmidt.Sq (I × I)
+@[reducible] def Schmidt.Site : ℕ → ℕ → Type :=
+fun a b => Fin a × Fin b
+def Schmidt.vector : {I : Type} → Schmidt.Sq I → I × I → ℂ :=
+fun {I} M => (Matrix.transpose M).vec
+def Schmidt.pureOp : {I : Type} → Schmidt.Sq I → Schmidt.Op I :=
+fun {I} M => Matrix.vecMulVec (Schmidt.vector M) (star (Schmidt.vector M))
+def Schmidt.pt : {I : Type} → Schmidt.Op I →ₗ[ℝ] Schmidt.Op I :=
+fun {I} => { toFun := fun X => Matrix.of fun ij kl => X (ij.1, kl.2) (kl.1, ij.2), map_add' := ⋯, map_smul' := ⋯ }
+inductive Schmidt.Bound : {I : Type} → [Fintype I] → ℕ → Schmidt.Op I → Prop
+number of parameters: 3
+constructors:
+Schmidt.Bound.ket : ∀ {I : Type} [inst : Fintype I] {r : ℕ} (M : Schmidt.Sq I),
+  Matrix.rank M ≤ r → Schmidt.Bound r (Schmidt.pureOp M)
+Schmidt.Bound.add : ∀ {I : Type} [inst : Fintype I] {r : ℕ} {X Y : Schmidt.Op I},
+  Schmidt.Bound r X → Schmidt.Bound r Y → Schmidt.Bound r (X + Y)
+Schmidt.Bound.scale : ∀ {I : Type} [inst : Fintype I] {r : ℕ} {X : Schmidt.Op I} {c : ℝ},
+  0 ≤ c → Schmidt.Bound r X → Schmidt.Bound r (c • X)
+def Schmidt.Exact : {I : Type} → [Fintype I] → ℕ → Schmidt.Op I → Prop :=
+fun {I} [Fintype I] r X => Schmidt.Bound r X ∧ ∀ (k : ℕ), Schmidt.Bound k X → r ≤ k
+def Schmidt.Ensemble : {I : Type} → [Fintype I] → ℕ → Schmidt.Op I → Prop :=
+fun {I} [Fintype I] r X =>
+  ∃ ι x w M,
+    (∀ (i : ι), 0 < w i) ∧
+      ∑ i, w i = 1 ∧ (∀ (i : ι), Schmidt.energy (M i) = 1 ∧ Matrix.rank (M i) ≤ r) ∧ ∑ i, w i • Schmidt.pureOp (M i) = X
+def Schmidt.number : {I : Type} → [Fintype I] → Schmidt.Op I → ℕ :=
+fun {I} [Fintype I] X => sInf {r | Schmidt.Ensemble r X}
+def Schmidt.Werner : {I J : Type} →
+  [Fintype I] → [Fintype J] → [DecidableEq I] → [DecidableEq J] → Schmidt.Op (I × J) → Prop :=
+fun {I J} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] X =>
+  ∀ (U : Schmidt.Sq I) (V : Schmidt.Sq J),
+    Schmidt.Unitary U → Schmidt.Unitary V → Schmidt.localW U V * X = X * Schmidt.localW U V
+structure Schmidt.Moments {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (X : Schmidt.Op (I × J))
+  (t u v w : ℝ) : Prop
+number of parameters: 11
+fields:
+  Schmidt.Moments.tr : Matrix.trace X = ↑t
+  Schmidt.Moments.first : (Schmidt.swapA I J * X).trace = ↑u
+  Schmidt.Moments.second : (Schmidt.swapB I J * X).trace = ↑v
+  Schmidt.Moments.both : (Schmidt.swapAB I J * X).trace = ↑w
+constructor:
+  Schmidt.Moments.mk {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {X : Schmidt.Op (I × J)}
+    {t u v w : ℝ} (tr : Matrix.trace X = ↑t) (first : (Schmidt.swapA I J * X).trace = ↑u)
+    (second : (Schmidt.swapB I J * X).trace = ↑v) (both : (Schmidt.swapAB I J * X).trace = ↑w) :
+    Schmidt.Moments X t u v w
+def Schmidt.P : (d : ℕ) → Schmidt.Op (Fin d) :=
+fun d => (↑d)⁻¹ • Schmidt.pureOp 1
+def Schmidt.Q : (d : ℕ) → Schmidt.Op (Fin d) :=
+fun d => (↑d ^ 2 - 1)⁻¹ • (1 - Schmidt.P d)
+def Schmidt.line : (a b : ℕ) → ℝ → Schmidt.Op (Schmidt.Site a b) :=
+fun a b p => (1 - p) • Schmidt.box (Schmidt.Q a) (Schmidt.Q b) + p • Schmidt.box (Schmidt.P a) (Schmidt.P b)
+def Schmidt.limitP : ℕ → ℕ → ℝ :=
+fun a b => (↑a * ↑b + ↑b - ↑a)⁻¹
+def Schmidt.PPT : {I : Type} → [Fintype I] → Schmidt.Op I → Prop :=
+fun {I} [Fintype I] X => Matrix.PosSemidef X ∧ Matrix.trace X = 1 ∧ Matrix.PosSemidef (Schmidt.pt X)
+Schmidt.finite_twirl {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (X : Schmidt.Op (I × J)) :
+  ∃ n w U V,
+    (∀ (i : Fin n), 0 < w i) ∧
+      ∑ i, w i = 1 ∧
+        (∀ (i : Fin n), Schmidt.Unitary (U i) ∧ Schmidt.Unitary (V i)) ∧
+          Schmidt.Werner (∑ i, w i • (Schmidt.conjugate (Schmidt.localW (U i) (V i))) X)
+Schmidt.bound_iff_ensemble {I : Type} [Fintype I] {r : ℕ} {X : Schmidt.Op I} :
+  Schmidt.Bound r X ↔ ∃ n M, (∀ (i : Fin n), Matrix.rank (M i) ≤ r) ∧ ∑ i, Schmidt.pureOp (M i) = X
+Schmidt.normalized_iff {I : Type} [Fintype I] {r : ℕ} {X : Schmidt.Op I} (ht : Matrix.trace X = 1) :
+  Schmidt.Bound r X ↔ Schmidt.Ensemble r X
+Schmidt.Moments.unique {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {X Y : Schmidt.Op (I × J)}
+  {t u v w : ℝ} [Nontrivial I] [Nontrivial J] (h : Schmidt.Moments X t u v w) (g : Schmidt.Moments Y t u v w)
+  (hx : Schmidt.Werner X) (hy : Schmidt.Werner Y) : X = Y
+Schmidt.ensemble_support {n a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (M : Fin n → Rect.Bip a b)
+  (he : ∑ i, Schmidt.pureOp (M i) = Schmidt.line a b p) (i : Fin n) : Schmidt.Supported (M i)
+Schmidt.ensemble_nonzero {n a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hp : 0 < p) (M : Fin n → Rect.Bip a b)
+  (he : ∑ i, Schmidt.pureOp (M i) = Schmidt.line a b p) : ∃ i, Matrix.trace (M i) ≠ 0
+Schmidt.line_lower {a b r : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hp : 0 < p)
+  (h : Schmidt.Bound r (Schmidt.line a b p)) : Rect.threshold a b ≤ r
+Schmidt.line_upper {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hp : 0 ≤ p) (hl : p * ↑a * ↑b ≤ 1) :
+  Schmidt.Bound (Rect.threshold a b) (Schmidt.line a b p)
+Schmidt.transpose_upper {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) (hp : 0 ≤ p) (hl : p ≤ Schmidt.limitP a b) :
+  Schmidt.Bound 2 (Schmidt.pt (Schmidt.line a b p))
+Schmidt.line_nonnegative {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (h : Matrix.PosSemidef (Schmidt.line a b p)) :
+  0 ≤ p
+Schmidt.line_limit {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a ≤ b)
+  (h : Matrix.PosSemidef (Schmidt.pt (Schmidt.line a b p))) : p ≤ Schmidt.limitP a b
+Schmidt.line_positive {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hp : 0 ≤ p) (hu : p ≤ 1) :
+  Matrix.PosSemidef (Schmidt.line a b p)
+Schmidt.ppt_iff {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) :
+  Schmidt.PPT (Schmidt.line a b p) ↔ 0 ≤ p ∧ p ≤ Schmidt.limitP a b
+Schmidt.line_exact {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hp : 0 < p) (hm : p * ↑a * ↑b ≤ 1) :
+  Schmidt.Exact (Rect.threshold a b) (Schmidt.line a b p)
+Schmidt.line_zero_exact {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
+  Schmidt.Exact 1 (Schmidt.line a b 0) ∧ Schmidt.Exact 1 (Schmidt.pt (Schmidt.line a b 0))
+Schmidt.transpose_exact_two {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a < b) (hp : 0 < p) (hl : p ≤ Schmidt.limitP a b) :
+  Schmidt.Exact 2 (Schmidt.pt (Schmidt.line a b p))
+Schmidt.equal_dimensions {a : ℕ} {p : ℝ} (ha : 2 ≤ a) (hp : 0 < p) (hl : p ≤ Schmidt.limitP a a) :
+  Schmidt.Exact 1 (Schmidt.line a a p) ∧ Schmidt.Exact 1 (Schmidt.pt (Schmidt.line a a p))
+Schmidt.positive_line_pair {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) (hp : 0 < p) (hl : p ≤ Schmidt.limitP a b) :
+  Schmidt.PPT (Schmidt.line a b p) ∧
+    Schmidt.Exact (Rect.threshold a b) (Schmidt.line a b p) ∧
+      Schmidt.Exact (if a = b then 1 else 2) (Schmidt.pt (Schmidt.line a b p))
+Schmidt.schmidt_numbers {a b : ℕ} {p : ℝ} (ha : 2 ≤ a) (hab : a ≤ b) (hp : 0 ≤ p) (hl : p ≤ Schmidt.limitP a b) :
+  (Schmidt.number (Schmidt.line a b p) = if p = 0 then 1 else Rect.threshold a b) ∧
+    Schmidt.number (Schmidt.pt (Schmidt.line a b p)) = if p = 0 ∨ a = b then 1 else 2
+Schmidt.three_five :
+  Schmidt.PPT (Schmidt.line 3 5 (1 / 17)) ∧
+    Schmidt.number (Schmidt.line 3 5 (1 / 17)) = 3 ∧ Schmidt.number (Schmidt.pt (Schmidt.line 3 5 (1 / 17))) = 2
+'Schmidt.box_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.join_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_left_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_right_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_left_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_right_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.localW_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.sum_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.box_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.flip_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.flip_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.flip_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pair_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.rank_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.bound_iff_ensemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.zero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.at_least_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.cap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.cap_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceA_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceB_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceA_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceB_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceA_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceB_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceA_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.reduceB_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.conjugate_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.conjugate_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.local_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.pt_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.factor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_pure_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.separable_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.orbit_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.threshold_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.threshold_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.limit_den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.limit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.le_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.mass_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.limit_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_zero_separable_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_zero_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.cap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.tr_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_para' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.energy_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.conjugate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.conjugate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Unitary.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Unitary.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Unitary.kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Unitary.preserves_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Unitary.preserves_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.compact_unitaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.finite_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.convexHull_mixtures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.compact_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.PairInv.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.moments_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.P_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Q_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_werner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.trace_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.P_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.P_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Q_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Q_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.moments_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.transfer_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitKet_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitKet_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitKet_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Bound.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Ensemble.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.normalized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Exact.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Exact.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.perm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.perm_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.perm_kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.move_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.phase_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.perm_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.perm_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitary_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitary_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitary_mixer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.mixer_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.flip_trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.antisym_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.sym_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.state_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.mixed_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.mixed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.mixed_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Moments.positive_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swap_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapA_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapB_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.moment_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.moment_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_pure_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.identity_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pt_uniform_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.squares_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.scalar_summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.second_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.ensemble_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.ensemble_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Supported.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.continuous_kron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.continuous_localW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.unitary_localW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.localW_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.localW_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.orbit_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.orbit_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.orbit_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.finite_twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.transpose_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.atom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.cross_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.cross_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pure_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.atom_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pair_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.atom_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pair_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.atom_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.pair_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.vertex00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.vertex11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.vertex01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.vertexPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.Werner.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapA_werner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapB_werner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapAB_werner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapA_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapB_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.swapAB_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.ppt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.line_zero_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.transpose_exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.equal_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.positive_line_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.schmidt_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.three_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Schmidt CONSTANTS 13 THEOREMS 12 FULL 10
+MODULE Schmidt.Box CONSTANTS 22 THEOREMS 17 FULL 16
+MODULE Schmidt.Commutant CONSTANTS 13 THEOREMS 11 FULL 11
+MODULE Schmidt.Cone CONSTANTS 40 THEOREMS 23 FULL 21
+MODULE Schmidt.Contractions CONSTANTS 21 THEOREMS 18 FULL 16
+MODULE Schmidt.Covariance CONSTANTS 13 THEOREMS 13 FULL 13
+MODULE Schmidt.Domain CONSTANTS 21 THEOREMS 21 FULL 18
+MODULE Schmidt.Energy CONSTANTS 26 THEOREMS 20 FULL 20
+MODULE Schmidt.Hull CONSTANTS 4 THEOREMS 3 FULL 3
+MODULE Schmidt.Line CONSTANTS 27 THEOREMS 23 FULL 19
+MODULE Schmidt.Moments CONSTANTS 24 THEOREMS 18 FULL 18
+MODULE Schmidt.Normalized CONSTANTS 13 THEOREMS 10 FULL 10
+MODULE Schmidt.Permutations CONSTANTS 25 THEOREMS 22 FULL 21
+MODULE Schmidt.Positive CONSTANTS 14 THEOREMS 13 FULL 13
+MODULE Schmidt.PureMoments CONSTANTS 8 THEOREMS 8 FULL 8
+MODULE Schmidt.Support CONSTANTS 17 THEOREMS 16 FULL 9
+MODULE Schmidt.Twirl CONSTANTS 15 THEOREMS 12 FULL 12
+MODULE Schmidt.Upper CONSTANTS 5 THEOREMS 5 FULL 2
+MODULE Schmidt.Vertices CONSTANTS 22 THEOREMS 20 FULL 19
+MODULE Schmidt.Werner CONSTANTS 21 THEOREMS 19 FULL 19
+AXIOM UNION OK
+AXIOM REPORT 20 modules 364 constants, 304 theorem constants, 278 using all three axioms.
+Exact union [propext, Classical.choice, Quot.sound].
+FROZEN PARENT 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+FROZEN PARENT 0b61f9889619d50c28ba7f8694a503eccb0800d023e36f9c2a42b89864d00e4b 14 inputs unchanged
+FRESH SOURCE CHECK EXIT 0

@@ -8,7 +8,7 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 > **Important Notice:** These are unrefereed mathematical proofs, standalone preprints, Lean 4 formalizations, and reproducible verification packages, not peer-reviewed journal publications. Every claim carries an explicit, strictly honest scope label below, in [`formal/README.md`](formal/README.md), and in [`CONTENTS.md`](CONTENTS.md). Please cite original conjecture publications and prior-priority work separately.
 
-[**Ten preprints from December 12, 2026**](preprints/2026-12-12.md) · Combinatorics, real stable polynomials, representation theory and quantum information, with proofs and supporting materials.
+[**Twelve preprints from December 12, 2026**](preprints/2026-12-12.md) · Combinatorics, real stable polynomials, representation theory and quantum information, with proofs and supporting materials.
 
 ---
 

@@ -1,0 +1,14 @@
+name = "multiplier"
+defaultTargets = ["Multiplier"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "schmidt"
+path = "../wb_rect_kernel/schmidt"
+
+[[lean_lib]]
+name = "Multiplier"

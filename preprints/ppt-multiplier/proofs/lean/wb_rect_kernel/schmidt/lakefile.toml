@@ -1,0 +1,14 @@
+name = "schmidt"
+defaultTargets = ["Schmidt"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "rect"
+path = ".."
+
+[[lean_lib]]
+name = "Schmidt"

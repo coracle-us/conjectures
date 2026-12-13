@@ -1,0 +1,756 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Exact reachability from PPT Bose extensions},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Exact reachability from PPT Bose extensions]{Exact reachability from PPT Bose extensions}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Bose symmetry, real Nullstellensatz, local filtering, LOCC}
+\begin{document}
+
+
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\kk}{\mathbf{k}}
+\newcommand{\nn}{\mathbf{n}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Bose}{\mathcal B}
+\newcommand{\PPt}{\mathcal F}
+\newcommand{\aff}{\operatorname{aff}_{\RR}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ten}{\otimes}
+
+\begin{abstract}
+Suppose the parties receive one register each from a state with
+a specified number of symmetric copies at each site, positive under
+every partial transpose of the individual copies. The input spaces
+and state can be chosen freely. We prove that exact deterministic
+preparation by local operations and classical communication has
+the same set of targets as a product of local projections with any
+positive success probability. One extra dimension per site suffices
+for projection. We give a finite semidefinite test on the target
+spaces and their powers. For sufficiently many copies, uniformly
+in the target, the answer is membership in the real affine span
+of the separable states in its minimal PPT face. The threshold
+follows from the effective real Nullstellensatz. We also classify
+the dimensions and copy counts for which the attainable set is closed.
+\end{abstract}
+\maketitle
+
+\section{A choice of source and a prescribed output}
+
+Suppose a local filtering experiment succeeds with probability
+$p>0$. Independent repetition makes its failure probability small.
+Even a tiny failure probability can matter for exact preparation.
+For the sources studied here the failure output can be chosen in
+the right face. A finite number of trials then suffices for exact
+preparation after forgetting the public record.
+
+All spaces are complex and finite dimensional. Fix target spaces
+$H_i$ of dimensions $d_i\ge1$ and counts $k_i\ge1$ for $i\in[m]$,
+$m\ge1$. Write $\Gamma_C$ for partial transpose on slots in $C$
+in fixed orthonormal bases, and $[v]=vv^*$. Let $\PP$ be the set
+of density matrices on $\bigotimes_i H_i$ that are positive under
+every partial transpose, abbreviated fully PPT. All families of
+cuts include the empty set.
+
+For input spaces $E=(E_i)$ let $\Bose_{\kk}(E)$ consist of
+density matrices $X$ supported on $\bigotimes_i\sym^{k_i}E_i$
+such that $X^{\Gamma_C}\succeq0$ for \emph{every subset of the
+individual slots}. This is Bose support. Permutations of the slots
+at a site separately fix the row and column indices. For
+$0\le n_i\le k_i$, $X_{\nn}$ denotes the reduction retaining the
+first $n_i$ slots at each site. The resource given to the parties
+is only $X_{\one}$.
+
+\begin{theorem}\label{th:reach}
+For a fixed density matrix $\tau$ and fixed counts the following
+conditions are equivalent. The input is optimized separately in
+each condition.
+\begin{enumerate}
+\item\label{it:proj} For $E_i=H_i\oplus\CC e_i$, local projection
+onto the $H_i$ yields $\tau$ with positive probability from
+$X_{\one}$ for some $X\in\Bose_{\kk}(E)$.
+\item\label{it:sep} Some such resource in arbitrary finite input
+dimensions yields $\tau$ with positive probability by a separable
+operation, a trace-nonincreasing completely positive map with
+product Kraus operators.
+\item\label{it:det} Some such resource in arbitrary finite input
+dimensions yields $\tau$ deterministically by local operations
+and classical communication with a finite tree of public outcomes.
+\end{enumerate}
+The density in \eqref{it:det} is the joint output after forgetting
+the transcript and auxiliary systems. The equivalent conditions
+are given by the finite test in Theorem~\ref{th:test}.
+\end{theorem}
+
+Write $\mathcal A_{\kk}$ for the common set. Every such target
+is fully PPT, since conjugating the corresponding local Kraus
+operators preserves positivity at each cut. For $\tau\in\PP$ put
+\[
+ \PPt(\tau)=\{\sigma\in\PP:
+   \ran\sigma^{\Gamma_J}\subseteq\ran\tau^{\Gamma_J}
+                 \text{ for every }J\subseteq[m]\}.
+\]
+This is the minimal face containing $\tau$. It is a face by the
+kernel rule for sums of positive semidefinite matrices, and one
+can subtract a small positive multiple of any of its members from
+$\tau$ while retaining all positivity constraints. Write
+$\mathcal S$ for the convex hull of the pure product states.
+
+\begin{theorem}\label{th:stab}
+There is a finite $K$ depending only on the target dimensions
+such that whenever every $k_i\ge K$,
+\begin{equation}\label{eq:stable}
+ \mathcal A_{\kk}=\bigcap_{\mathbf l\ge\one}\mathcal A_{\mathbf l}
+  =\{\tau\in\PP:\ \tau\in\aff(\mathcal S\cap\PPt(\tau))\}.
+\end{equation}
+The affine hull of the empty set is empty.
+\end{theorem}
+
+\begin{theorem}\label{th:closed}
+At every profile $\overline{\mathcal A_{\kk}}=\PP$.
+Discard indices of target dimension one. The attainable set fails
+to be closed precisely when both conditions hold below.
+\begin{enumerate}
+\item Some remaining count is at least two.
+\item At least three sites remain, or two remain with dimension
+product greater than six.
+\end{enumerate}
+The same classification holds for the unnormalized image of the
+cone of PPT Bose operators under the projection in \eqref{it:proj}.
+\end{theorem}
+
+In particular every strictly PPT state belongs to every attainable
+set. At an extreme PPT target the answer for a prescribed profile
+is ordinary unfiltered extendibility. A separable state always
+qualifies by copying each pure product in a decomposition.
+
+\subsection*{Context and proof order}
+The extension hierarchy of Doherty, Parrilo and Spedalieri
+\cite{DPS,MP} concerns a given marginal. Their discussion of
+stochastic local filtering \cite[Sec.~VIII]{DPS} already shows why
+one should distinguish the input from its conditional output.
+Navascu\'es, Owari and Plenio \cite{NOP} study approximation of
+unfiltered marginals. Zeiss \cite[Lemma~9]{Z} gives a polynomial
+moment formulation of the all-cuts test. We use the same positivity
+of squares, together with a uniform degree theorem \cite{LPR}, to
+decide eventual feasibility on singular faces. Success probabilities
+and the cost of communication are separate questions. None of the
+equivalences compares probabilities, source sizes or numbers of bits.
+The finite test and preparation argument occupy Sections~2--5.
+Section~6 proves stabilization. Only the classification in Section~7
+uses the four finite rank calculations.
+
+\section{A test on target powers}
+
+For a subset $D\subseteq\{i:k_i\ge2\}$ set
+$\nn=\one+\one_D$. For $J\subseteq[m]\setminus D$ let $G$ transpose
+the second copy at each site of $D$ and the only copy at each site
+of $J$. In the matrix of $\tau^{\Gamma_J}$ put the $D$ indices
+first and write
+\[
+ L_{D,J}(\tau)_{ij\alpha,\beta}=
+             (\tau^{\Gamma_J})_{i\alpha,j\beta}.
+\]
+Here $i,j$ are multi-indices on $D$ and $\alpha,\beta$ are on
+the remaining sites. Reorder the rows to place each doubled pair
+together. With $D=\varnothing$ this is $\tau^{\Gamma_J}$.
+
+\begin{theorem}\label{th:test}
+For $\tau\in\PP$, condition \eqref{it:proj} holds if and only if
+there is $T\in\Bose_{\kk}(H)$ satisfying both
+\begin{align}
+ \ran T_{\one}^{\Gamma_J}&\subseteq\ran\tau^{\Gamma_J}
+             &&(J\subseteq[m]),\tag{F}\label{eq:F}\\
+ \ran L_{D,J}(\tau)&\subseteq\ran T_{\nn}^{\Gamma_G}
+             &&(D,J\text{ as above}).\tag{L}\label{eq:L}
+\end{align}
+In particular the inclusions in \eqref{eq:F} are equalities.
+\end{theorem}
+
+For fixed $\tau$, \eqref{eq:F} is a system of linear support
+constraints. In \eqref{eq:L} use the inequalities
+\[
+ T_{\nn}^{\Gamma_G}\succeq
+          \epsilon L_{D,J}(\tau)L_{D,J}(\tau)^*.
+\]
+Maximize the common $\epsilon\ge0$ subject to these constraints.
+If \eqref{eq:F} is infeasible reject. Otherwise $\epsilon=0$
+is feasible and $\epsilon\tr(\tau^2)\le1$ by the empty pair of
+sets. Compactness gives a maximum. It is positive exactly in the
+stated range test by restriction to finitely many supports.
+The distinction between zero and strictly positive is exact.
+An approximate positive numerical optimum does not certify it.
+
+
+\section{Why support passes to all the copies}
+
+We prove necessity even for $E_i=H_i\oplus K_i$ with an arbitrary
+finite discarded space. Use bases adapted to this splitting.
+For $M\succeq0$ and a projection $P$,
+\begin{equation}\label{eq:range}
+ \ran(PMP)=P\ran M,\qquad
+ \ran(\tr_{\rm new} M)=\sum_q C_q\ran M ,
+\end{equation}
+where $C_q$ contracts the traced slot against the $q$th basis vector.
+Indeed $\ran(DD^*)=\ran D$, $\ran M^{1/2}=\ran M$, and the ranges
+add under positive sums. In particular equality of two positive
+ranges descends under partial trace.
+
+Scale a successful source so its compressed one-register marginal
+is $\tau$. Let $B_{\nn}$ be the compression of $X_{\nn}$ to the
+target spaces on all retained slots. We claim, whenever every
+$n_i\ge1$, that
+\begin{equation}\label{eq:prop}
+ \ran B_{\nn}^{\Gamma_C}
+       =\ran (B_{\kk})_{\nn}^{\Gamma_C}
+\end{equation}
+for every cut $C$ of the retained slots. Here and below the
+reduction on the right is taken without normalizing.
+
+\begin{lemma}\label{lem:step}
+For one additional slot at site $i$ the left range in
+\eqref{eq:prop} equals the range obtained by compressing that
+slot as well, taking the extended cut described below and tracing
+the new slot.
+\end{lemma}
+\begin{proof}
+Choose a retained slot at $i$ as anchor. Trace unwanted slots,
+compress all spectators to their targets, and transpose the
+spectators prescribed by $C$. Denote the resulting matrix by $Z$.
+Make the transpose choices on the anchor and new slot opposite,
+retaining the anchor's choice in $C$. This gives $Y\succeq0$.
+Let $A$ be its principal block with both slots in $H_i$.
+
+For a basis vector $e$ of $K_i$ let $S_e$ be the contribution to
+$B_{\nn}$ from fixing the new slot to $e$ before transposition.
+For target indices $p,q$ and spectator indices $\alpha,\beta$,
+\[
+    Y_{pq\alpha,ee\beta}=(S_e^{\Gamma_C})_{p\alpha,q\beta}.
+\]
+If the new slot is transposed, the entry is
+$Z_{pe\alpha,eq\beta}=Z_{pe\alpha,qe\beta}$. If the anchor is
+transposed it is $Z_{eq\alpha,pe\beta}=Z_{qe\alpha,pe\beta}$.
+These independent column and row swaps use Bose support.
+Each $S_e^{\Gamma_C}$ is positive by compression at the original
+cut with new slot untransposed. By \eqref{eq:range} the target
+parts of the columns of $Y$ belong to $\ran A$. Their contractions
+at $q$ belong to $\ran\tr_{\rm new} A$. Thus
+\[
+ B_{\nn}^{\Gamma_C}=\tr_{\rm new} A+\sum_e S_e^{\Gamma_C}
+\]
+has exactly the range of its first term.
+\end{proof}
+
+Iterate the lemma. A transpose of a slot vanishes upon tracing out
+that slot, and \eqref{eq:range} carries range equality back through
+each trace. This proves \eqref{eq:prop}. Since $B_{\one}=\tau$,
+$B_{\kk}$ is nonzero. Its normalization $T$ has Bose support and
+all PPT cuts by local compression. Equation~\eqref{eq:prop} proves
+\eqref{eq:F} with equality.
+
+For \eqref{eq:L}, take the reduction $X_{\nn}$ for $D$ and apply
+the cut $G$. Compress the rows to the target and use on the input
+at each doubled site the vector $\sum_l\ket{l,l}$ on the full
+enlarged pair. Use arbitrary target inputs elsewhere. At a doubled
+site this gives the contraction
+\[
+    \sum_l X'_{pl\alpha,lq\beta}
+            =\sum_l X'_{pl\alpha,ql\beta},
+\]
+with other transpose choices in $X'$. The right side traces the
+extra slot. These column swaps commute across sites, giving
+exactly $L_{D,J}(\tau)$. Positivity and \eqref{eq:range} put its
+range inside $\ran B_{\nn}^{\Gamma_G}$. Now use \eqref{eq:prop}.
+The same contraction without enlargement shows that
+$L_{D,J}(T_{\one})$ always has range in $\ran T_{\nn}^{\Gamma_G}$.
+
+\section{A one-dimensional enlargement}
+
+We next prove sufficiency of Theorem~\ref{th:test}. The following
+construction makes every reduced support available at the
+appropriate occupation in a larger space.
+
+\begin{lemma}\label{lem:fill}
+For $T\in\Bose_{\kk}(H)$ there is a positive, possibly unnormalized
+PPT Bose operator $U$ on $E_i=H_i\oplus\CC e_i$ whose successfully
+compressed marginal is $c T_{\one}$ for some $c>0$.
+For a cut splitting the $i$th group into $p_i$ untransposed and
+$q_i$ transposed slots, its transposed range is the direct sum
+over $0\le a_i\le p_i$, $0\le b_i\le q_i$ of
+\begin{equation}\label{eq:occ}
+     \ran R_{a,b},\qquad R_{a,b}=T_{a+b}^{\Gamma_b}.
+\end{equation}
+The summand consists of $a_i$ target slots in the first group
+and $b_i$ in the second, the others in the vacuum $e_i$.
+We use the isometric identifications by normalized symmetrization.
+\end{lemma}
+\begin{proof}
+Every Hermitian operator supported on the product of symmetric
+powers has a signed expansion
+\[
+       T=\sum_r s_r\bigotimes_i [v_{ri}]^{\ten k_i},
+      \qquad s_r\in\RR,\quad\|v_{ri}\|=1 .
+\]
+Indeed, a Hermitian form annihilating all such powers gives the
+zero polynomial, first on unit vectors and then by scaling on all
+vectors. In symmetric monomial coordinates distinct entries multiply
+distinct monomials in the variables and their conjugates. They
+are independent by the invertible linear change from real and
+imaginary coordinates. Real duality in finite dimensions gives
+the expansion.
+
+Use normalized area $\mu$ on the complex unit disk and replace each
+local power in the expansion by
+\[
+        \int [v_{ri}+w e_i]^{\ten k_i}\,d\mu(w),
+\]
+independently over sites. This defines $U$. Its compressed marginal
+has the desired constant $c=\prod_i\int(1+|w|^2)^{k_i-1}d\mu(w)$.
+
+Fix the cut. All transposed terms act on the product of
+$\sym^{p_i} E_i\ten\sym^{q_i} E_i$ and vanish on its orthogonal
+complement. Decompose by the occupations $u=(a,b)$ in the
+statement. Write
+\begin{align*}
+ z_u(v)&=\bigotimes_i(v_i^{\ten a_i}\ten\bar v_i^{\ten b_i}),
+ &d_u&=\prod_i\sqrt{\binom{p_i}{a_i}\binom{q_i}{b_i}},\\
+ m_u(w)&=\prod_i w_i^{p_i-a_i}\bar w_i^{q_i-b_i},
+ &R_u&=\sum_r s_r[z_u(v_r)]\succeq0 .
+\end{align*}
+Here $R_u$ equals \eqref{eq:occ} by tracing unit factors. Its
+positivity follows from the original PPT conditions. The vector
+in a transposed integrand has component $d_u m_u(w)z_u(v_r)$.
+Phase averaging kills entries between unequal differences $a-b$.
+
+Within a fixed difference $\Delta$, take
+$A_i=\min(p_i,q_i+\Delta_i)$ and $B_i=A_i-\Delta_i$.
+For every $u$ in this block there is a linear map $H_u$ from
+occupation $u$ to occupation $(A,B)$ satisfying
+\[
+  (H_u\xi)^*z_{A,B}(v)=
+             \xi^*z_u(v)\prod_i\|v_i\|^{2(A_i-a_i)} .
+\]
+This is multiplication to a common bidegree in the monomial
+bases, since $A_i-a_i=B_i-b_i$. On unit vectors the scalar factor
+is one, so $H_u^*R_{A,B}H_u=R_u$. The quadratic form of the whole
+difference block on a tuple of vectors $\xi_u$ is therefore
+\[
+  \int \left\|\sum_{u}d_u\overline{m_u(w)}
+                  R_{A,B}^{1/2}H_u\xi_u\right\|^2
+                                    \,d\mu^{\ten m}(w).
+\]
+This calculation handles the signs of the $s_r$. Vanishing of
+the integral forces the vector polynomial to vanish on an open
+polydisk. Its distinct monomials are independent. Thus every
+coefficient vanishes, equivalently $\xi_u\in\ker R_u$ for every
+$u$. The converse is immediate. Taking orthogonal complements
+proves the claimed range decomposition for every cut.
+\end{proof}
+
+
+\begin{proof}[Completion of Theorem~\ref{th:test}]
+Suppose $T$ satisfies \eqref{eq:F} and \eqref{eq:L}. By
+\eqref{eq:F} choose $\lambda>0$ small enough that
+$Y=\tau-\lambda c T_{\one}$ is positive at every cut, where $c$
+comes from Lemma~\ref{lem:fill}. Let $V_i:H_i\to\sym^{k_i}E_i$
+insert a vector into one slot with vacuum elsewhere, summed over
+the slots and divided by $\sqrt{k_i}$. Put $V=\bigotimes_i V_i$,
+and
+\[
+        X_0=\lambda U+Z,\qquad
+        Z=\Big(\prod_i k_i\Big)VYV^* .
+\]
+The successfully compressed marginal is $\tau$, since in $Z$ only
+the first position on each side of every site survives.
+
+Fix a cut as in Lemma~\ref{lem:fill}. In the split symmetric
+space let $P$ project onto occupations with $a_i+b_i\ge1$ for
+every $i$, and put $Q=I-P$ there. Denote the cut by $\Gamma$.
+Inspect an entry of $Z^\Gamma$. At each site one position on
+each side was occupied before the cut. If the positions were
+both in the untransposed group the occupation is $(1,0)$ on
+each side. If both were in the transposed group the occupation
+is $(0,1)$ and $Y$ is transposed there. Otherwise there is
+$(1,1)$ on one side and $(0,0)$ on the other. Thus $PZ^\Gamma P$
+is a direct sum of positive multiples of partial transposes
+of $Y$ and zero blocks.
+
+In $PZ^\Gamma Q$ a nonempty set $D$ has $(1,1)$ on the row
+side and $(0,0)$ on the column side. Elsewhere the occupations
+agree and give a cut $J$ on the $(0,1)$ sites. In the normalized
+coordinates these entries form a positive scalar multiple of
+$L_{D,J}(Y)$. Indeed, the transposed column position at each
+site of $D$ becomes the second row index and the untransposed row
+position gives the first. The symmetric sums contribute just
+the normalization factors. By \eqref{eq:L} and the contraction
+for $T_{\one}$ at the end of Section~3, linearity puts those
+columns in the reduced ranges \eqref{eq:occ} for the row
+occupations. Consequently
+\[
+   \ran(PZ^\Gamma Q)\ \subseteq\
+    P\ran U^\Gamma =\ran(PU^\Gamma P).
+\]
+The cross block $PU^\Gamma Q$ can be nonzero. Its range belongs
+to this same space by \eqref{eq:range}. Since $\lambda>0$, the
+positive block $P X_0^\Gamma P$ has range containing that of
+$P X_0^\Gamma Q$.
+
+Define a common filler
+\[
+  F=\sum_i [e_i]^{\ten k_i}\ten
+       \bigotimes_{j\ne i}\int [x_j]^{\ten k_j}\,d\nu_j(x_j),
+\]
+placing factors in site order and using uniform probability on
+the unit sphere of $E_j$. Its successful compression vanishes.
+At each cut $F^\Gamma$ is positive with range precisely $Q$'s
+space. For $j\ne i$, vectors $x_j^{\ten p_j}\ten
+\bar x_j^{\ten q_j}$ span the split power by the same monomial
+argument. The $i$th factor stays entirely in vacuum. Summing
+over $i$ gives all occupations in $Q$.
+
+It follows that $X_0+tF$ is positive after this cut for all
+sufficiently large $t$. Indeed, for blocks $A,B,C$ of $X_0^\Gamma$
+in order $PP,PQ,QQ$, the Schur condition on $\ran A$ reduces to
+$C+tQF^\Gamma Q\succeq B^*A^+B$, where $A^+$ inverts $A$ on
+its range and vanishes on its kernel. Use the largest threshold
+over the finitely many cuts including the empty one. Normalize
+by the trace. The unchanged successful compression before
+normalization gives positive success.
+\end{proof}
+
+\section{Eliminating the failure outcome}
+
+\begin{proof}[Proof of Theorem~\ref{th:reach}]
+A finite public tree gives a separable operation after refining
+the local maps on each fixed path into Kraus operators and then
+forgetting the path. Independent shared randomness does not change
+this implication for fixed spaces. Before imposing the trace bound, the
+Choi matrices of completely positive maps with product Kraus
+operators form a closed convex cone, since their trace-one section is
+the convex hull of a compact set of product projectors, with each
+party's input and output grouped. Thus \eqref{it:det} implies
+\eqref{it:sep}.
+
+Take a nonzero successful product Kraus branch in \eqref{it:sep}.
+Rescale its local operators to contractions $K_i:E_i\to H_i$,
+preserving the normalized output. Apply the isometry
+\[
+        x\longmapsto K_i x\oplus(I-K_i^*K_i)^{1/2}x
+                     \quad\text{into }H_i\oplus E_i
+\]
+to every copy at that site. It intertwines slot permutations
+and preserves each PPT condition by conjugating its matrix in the
+transposed slots. Projection onto the target now gives the branch.
+The necessity argument of Section~3 allowed arbitrary discarded
+spaces. Sufficiency in Section~4 therefore realizes this normalized
+branch with just one vacuum per site. Normalized outputs obtainable
+that way are convex. For branch weights $w_j$ and new success
+probabilities $p_j>0$, mix the new sources with weights proportional
+to $w_j/p_j$. Conditioning restores exactly the required weights.
+A finite Kraus list suffices by finite-dimensional convexity. This
+proves \eqref{it:proj}.
+
+Conversely let $T$ witness Theorem~\ref{th:test} and put
+$\theta=T_{\one}$. By equality of the ranges in \eqref{eq:F},
+for all sufficiently small $0<\epsilon<1$ the state
+\[
+             \tau'=\frac{\tau-\epsilon\theta}{1-\epsilon}
+\]
+is fully PPT and has the same ranges at every cut as $\tau$.
+The same $T$ satisfies \eqref{eq:L} for $\tau'$ by linearity
+and the last paragraph of Section~3. Thus a projection trial
+for $\tau'$ succeeds with some $p>0$.
+
+Prepare $N$ independent such trials and an independent reserve
+with marginal $\theta$ using $T$. This is a single allowed
+source after regrouping the local factors slot by slot. Each
+slot permutation acts simultaneously on the corresponding factors
+of all trials and the reserve, fixing the support pointwise.
+Each individual-slot transpose of the grouped state is a tensor
+product of admissible transposes. Its one-register marginal gives
+the parties the independent inputs required.
+
+Choose $N$ finite with $(1-p)^N\le\epsilon$. Test the trials,
+communicate their success flags and select the first joint
+success if one occurs. Its conditional density is $\tau'$.
+Keep that selection with conditional probability
+$(1-\epsilon)/(1-(1-p)^N)$, coordinated by one party. In every
+other case use the untouched reserve. Forgetting the records
+gives exactly $(1-\epsilon)\tau'+\epsilon\theta=\tau$.
+This proves \eqref{it:det}.
+\end{proof}
+
+For an extreme point of $\PP$, \eqref{eq:F} forces $\theta=\tau$.
+It follows that the maximum projection success probability is
+either zero or one, with one attained by embedding an ordinary
+extension. The argument with a reserve does not require the target
+to be extreme.
+
+
+\section{Stabilization via the real Nullstellensatz}
+
+For tuples of local vectors write $p(u)=\bigotimes_i[u_i]$ and
+$u^J$ for the product vector with precisely the factors in $J$
+conjugated. A tuple of unit vectors is \emph{compatible} with
+$\tau$ when $p(u)\in\PPt(\tau)$. Every separable member of this
+face is a convex combination of compatible projectors, by the
+face property.
+
+\begin{proof}[Proof of Theorem~\ref{th:stab}]
+Suppose first that $\tau=\sum_r b_r p(v_r)$ is a real affine
+combination of compatible projectors. For any profile take
+\[
+      T=\frac{\sum_r |b_r|\bigotimes_i[v_{ri}]^{\ten k_i}}
+                   {\sum_r|b_r|}.
+\]
+Compatibility proves \eqref{eq:F}. For each term with nonzero
+coefficient the columns of $L_{D,J}(p(v_r))$ are multiples of
+the product vector with doubled factors $v_{ri}\ten\bar v_{ri}$
+on $D$ and conjugation on $J$ elsewhere. This is a summand
+direction in $T_{\nn}^{\Gamma_G}$. The range of a positive sum
+contains each such direction. Thus \eqref{eq:L} follows by
+linearity, proving membership at every profile.
+
+For necessity use a successful projection with input state $X$.
+We recall the polynomial positivity argument. As in
+Lemma~\ref{lem:fill}, write $X$ as a signed sum of product powers
+of local unit vectors $x_i$. Average each tuple over independent
+local phases, which leave the powers unchanged. Let $\mathcal L$
+denote integration against this signed measure. It has mass one.
+For every polynomial $h$ of total degree at most $\min_i k_i$ in
+real and imaginary coordinates,
+\begin{equation}\label{eq:squares}
+                       \mathcal L(|h|^2)\ge0 .
+\end{equation}
+Indeed split $h$ according to differences of ordinary and conjugate
+degrees at each site. Independent phase averaging adds the squared
+moduli of the blocks. In each block take the maximum ordinary and
+conjugate degrees at each site. The two maxima there occur together
+because the difference is fixed. Their sum is at most $\min_i k_i$.
+Multiply lower terms by powers of $\|x_i\|^2$ to reach that
+bidegree. The resulting square is tested by a positive reduction
+of a partial transpose of $X$, as in Lemma~\ref{lem:fill}. This
+proves \eqref{eq:squares} and Cauchy--Schwarz within the degree
+budget.
+
+If the claimed affine condition fails, real linear algebra supplies
+a Hermitian $W$ annihilating every compatible product projector
+but with $\tr(W\tau)\ne0$. Indeed all these matrices have trace
+one, so linear membership of $\tau$ would imply affine membership.
+Define polynomials on unrestricted target vectors by
+\[
+ f(u)=\tr(Wp(u)),\qquad
+ g(u)=\sum_{J\subseteq[m]}\|\Pi_{\ker\tau^{\Gamma_J}}u^J\|^2 ,
+\]
+with orthogonal projections $\Pi$. They are real polynomials
+in $2\sum_i d_i$ variables of degree at most $2m$. The real
+zero set of $g$ is contained in that of $f$ by normalization,
+including the case of a zero factor. The polynomial $g$ is
+nonzero, since otherwise every pure product projector is
+compatible and these span the Hermitian operators.
+
+Apply the effective real Nullstellensatz of Lombardi, Perrucci
+and Roy \cite[Theorem~1.4.3 and Definitions~1.2.7--8]{LPR}.
+For one equation and the displayed numbers of variables and
+degrees there is a bound $B$, independent of the coefficients,
+with a real polynomial identity
+\begin{equation}\label{eq:null}
+             f^{2e}+\sum_\ell q_\ell^2=h g,\qquad e\ge0 ,
+\end{equation}
+where $e$ is integral and each displayed term has degree at most
+$B$. Take $K=\max(\lceil B\rceil,2m)$. No useful numerical scale
+for this bound is asserted.
+
+For all $k_i\ge K$, substitute $u_i$ equal to the projection of
+$x_i$ onto $H_i$. This linear substitution preserves the degree
+bounds. If the success probability is $t>0$ then
+$\mathcal L(p(u))=t\tau$ by the one-copy reduction. Hence
+$\mathcal L(g)=0$ while $\mathcal L(f)=t\tr(W\tau)\ne0$.
+Write $g=\sum r^2$ using real and imaginary coordinates of its
+projected vectors. Each nonzero $r$ is homogeneous of degree $m$
+before substitution. Positivity gives $\mathcal L(r^2)=0$.
+Since $g$ is homogeneous of degree $2m$ before substitution,
+$\deg(hr)\le B-m$ for nonzero terms. Cauchy--Schwarz between
+$r$ and $hr$ now yields $\mathcal L(hg)=0$.
+Equation~\eqref{eq:null} gives $\mathcal L(f^{2e})=0$.
+For $e=0$ this contradicts unit mass. For $e\ge2$ pair $f^e$
+with $f^{e-2}$ to descend to $\mathcal L(f^{2e-2})=0$.
+Iteration gives $\mathcal L(f^2)=0$, then $\mathcal L(f)=0$,
+a contradiction. This proves the claim.
+\end{proof}
+
+The affine condition also says that for some separable
+$\sigma\in\PPt(\tau)$ and some $b\ge0$, $\tau+b\sigma$ is
+separable as an unnormalized operator. Collect the negative terms
+of a signed table to see this, using $\sigma=\tau$ if there are
+none. Conversely, normalization of $\tau+b\sigma$ keeps it in
+the same face, giving the requisite affine decomposition.
+
+\section{When the image fails to be closed}
+
+\begin{proof}[Proof of Theorem~\ref{th:closed}]
+The full-rank PPT states with every transpose positive definite
+have the whole PPT set as their minimal face. They are attainable
+by Theorem~\ref{th:stab}, since product projectors span. Mixing
+any fully PPT target with white noise shows density. If every
+nontrivial target count equals one, use the target itself,
+appending pure powers for trivial sites. With at most one
+nontrivial site, or two of product dimension at most six, full
+PPT implies full separability \cite{HHH}. These cases give the
+whole PPT set.
+
+For the other cases, order a repeated site first. Use a subsystem
+of ordered dimensions $(2,2,2)$, $(2,4)$, $(4,2)$ or $(3,3)$,
+choosing the first possibility whenever there are at least three
+nontrivial sites. Embed in coordinate subspaces and append pure
+product states on unused sites. It suffices to exclude a witness
+$T$ satisfying \eqref{eq:F} with two copies of the first site
+and one each elsewhere in the selected subsystem. Indeed, trace
+all other slots, using \eqref{eq:range} to preserve the inclusions.
+The support at each selected slot is in the chosen coordinate
+space by positivity and permutation symmetry. Compression there
+is lossless. The targets below are real, so averaging $T$ with
+its entrywise conjugate permits a real symmetric matrix.
+
+For the three qubits use the normalized complementary projector
+to the orthogonal products
+\[
+       0\ten1\ten+,\quad 1\ten+\ten0,\quad
+       +\ten0\ten1,\quad -\ten-\ten- ,
+\]
+where the digits denote basis vectors and $\pm=e_0\pm e_1$.
+For $(3,3)$ use the normalized complementary projector to
+\[
+    e_0\ten u,\quad u\ten e_2,\quad
+    e_2\ten v,\quad v\ten e_0,\quad w\ten w,
+\]
+where $u=e_0-e_1,\ v=e_1-e_2,\ w=e_0+e_1+e_2$. These are
+the Shifts and Tiles examples of Bennett et al.\ \cite{UPB}.
+Both complementary projectors have trace four. Divide each by
+four to obtain the state. The projectors are fixed by all cuts
+and the displayed lists span their kernels.
+
+For $(2,4)$ use Horodecki's example \cite[Eq.~(33)]{H} at
+parameter $3/5$. In the lexicographic basis starting at zero,
+\[
+ 26\tau=3\sum_{i=0}^2[e_i+e_{i+5}]+3[e_3]+[2e_4+e_7].
+\]
+Its kernel is spanned by $e_0-e_5,e_1-e_6,2e_2+e_4-2e_7$.
+Transposing either site is conjugation of this matrix by reversal
+on the four-dimensional factor, as seen on the entries. Thus
+the state is PPT and the reversal gives the kernel for those
+cuts. Swap sites for $(4,2)$.
+
+Here are the full instructions for the integer rank check.
+For every cut $C$ on the base sites, leave the extra copy
+untransposed. For each displayed kernel vector $v$ at this cut,
+insert any basis vector $e_s$ in the second slot, obtaining
+$v_s$. Condition \eqref{eq:F} and positivity imply
+\[
+                      v_s^* T^{\Gamma_C}=0.
+\]
+Indeed the sum of the corresponding nonnegative diagonal forms
+over $s$ is zero by the marginal constraint.
+
+Index a basis string by its first two letters and the remaining
+letters. Let $b(x)$ sort the first two letters and leave the
+others fixed. Use one unknown for each unordered pair with
+repetition of sorted strings. These are entries of $T$ in the
+full product basis, constant under the two separate Bose swaps
+and under global exchange of row and column. No square roots
+enter. For every $C,v,s$ and column string $y$ start a zero row.
+For every string $x$ in $v_s$ swap the letters of $x,y$ on the
+cut, giving $x',y'$. Add $(v_s)_x$ to the coefficient of the
+unordered pair $\{b(x'),b(y')\}$. Reduce each completed row
+modulo 101 against the previous pivot rows in increasing column
+order. Normalize each new pivot to one. The ranks are
+\[
+\begin{array}{c|rrr}
+ \text{dimensions}&\#\text{sorted strings}&
+                   \#\text{unknowns}&\rank_{\mathbb F_{101}}\\\hline
+ (2,2,2)&12&78&78\\
+ (2,4)&12&78&78\\
+ (4,2)&20&210&210\\
+ (3,3)&18&171&171
+\end{array}
+\]
+A nonzero minor modulo 101 is nonzero over the reals. Thus $T$
+would vanish in each case, contradicting unit trace. Together
+with density this proves nonclosedness. For the cone, its trace-one
+section is exactly the normalized attainable set. The full PPT
+cone is closed in the positive cases, and in the other cases an
+excluded trace-one limit already suffices.
+\end{proof}
+
+\subsection*{Reproduction and scope}
+The scripts are in \nolinkurl{verify/}. The integer check is in \nolinkurl{obstruction_mod.py}.
+An independent rational reduction using
+\nolinkurl{check_minimal.py} and \nolinkurl{check_tiles.py}
+gives intermediate dimensions $4,6,8,3$ in table order, with no
+free coefficients left after the remaining cut equations.
+A separate implementation in \nolinkurl{check.py} reconstructs the
+matrices and verifies nonzero integer minors in both reductions.
+Only Theorem~\ref{th:closed} uses this finite calculation.
+The geometric test concerns existence of a source chosen for a
+target. It assumes no ability to transform a prescribed resource
+deterministically after a single successful filter.
+Jon McBee directed this investigation. OpenAI Codex contributed
+extensively to the mathematics, proof checks and writing. The text
+is primarily AI-generated. No human verification or peer review
+is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{UPB} C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor,
+P.~W.~Shor, J.~A.~Smolin and B.~M.~Terhal,
+Unextendible product bases and bound entanglement,
+\arx{quant-ph/9808030}.
+\bibitem{DPS} A.~C.~Doherty, P.~A.~Parrilo and F.~M.~Spedalieri,
+A complete family of separability criteria, \arx{quant-ph/0308032}.
+\bibitem{MP} A.~C.~Doherty, P.~A.~Parrilo and F.~M.~Spedalieri,
+Detecting multipartite entanglement, \arx{quant-ph/0407143}.
+\bibitem{HHH} M.~Horodecki, P.~Horodecki and R.~Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+\arx{quant-ph/9605038}.
+\bibitem{H} P.~Horodecki, Separability criterion and inseparable
+mixed states with positive partial transposition,
+\arx{quant-ph/9703004}.
+\bibitem{LPR} H.~Lombardi, D.~Perrucci and M.-F.~Roy,
+An elementary recursive bound for effective Positivstellensatz
+and Hilbert 17-th problem, \arx{1404.2338}.
+\bibitem{NOP} M.~Navascu\'es, M.~Owari and M.~B.~Plenio,
+The power of symmetric extensions for entanglement detection,
+\arx{0906.2731}.
+\bibitem{Z} J.~A.~Zeiss, The power of PPT in
+Bose-symmetric extensions,
+\href{https://hexagonmath.org/2612.00375v1}{Hexagon 2612.00375v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Prescribing the unit-circle zeros of a unimodular polynomial},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Prescribed unit-circle zeros]{Prescribing the unit-circle zeros of a unimodular polynomial}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Unimodular coefficients, phase constraints, multiple zeros, partial complex Hadamard matrices}
+\begin{document}
+
+\begin{abstract}
+Given any multiset of $m$ points on the unit circle, every integer $n\ge2^{30}m^2$ is the length of a polynomial with all coefficient moduli one and exactly those unit-circle zeros, counted with multiplicity. The quadratic order is necessary in the worst case even for distinct prescribed points when extra zeros are allowed. We give a criterion for a complex subspace to meet the torus regularly in terms of the diagonal of its orthogonal complement projector. The proof uses concentration of an equivariant correction. A second criterion implies that every inclusion-maximal family of orthogonal unimodular rows of length $n$ has size $\Omega(n/\log(2n))$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\mathbb T=\{z\in\CC:|z|=1\}$. A unimodular polynomial of length $n$ means
+\[
+ F(t)=\sum_{j=0}^{n-1} y_j t^j,\qquad y\in\mathbb T^n.
+\]
+It has degree $n-1$. The phases are complex and unrestricted. A finite alphabet of phases changes the question.
+
+\begin{theorem}\label{th:roots}
+Fix a multiset of $m\ge1$ points on $\mathbb T$, and let $B$ be its monic polynomial. At every integer length $n\ge2^{30}m^2$ the following hold.
+\begin{enumerate}
+\item There exists $F$ with unimodular coefficients divisible by $B$ such that $F/B$ has no zeros on $\mathbb T$.
+\item The regular locus of the $m$ complex divisibility equations on $\mathbb T^n$ is nonempty and smooth of real dimension $n-2m$. On every regular patch the solutions in part 1 form a relatively open dense subset of full relative measure.
+\end{enumerate}
+The worst-case length required is of order $m^2$, even for $m$ distinct prescribed zeros with no restriction on additional zeros.
+\end{theorem}
+
+Newman and Giroux \cite{NG} describe a construction of exponential dependence for a prescribed unit-circle set, excluding all other unit-circle zeros. They also discuss a peak-location requirement. We use their chapter abstract for this comparison and make no peak-location assertion. Interference nulling gives one application of zero prescription \cite[Lemma 1 and Theorem 1]{JY}. In that setting desired and suppressed directions need distinct evaluation points. Our estimate applies even when the prescribed points approach collision. The constant is conservative. Already for one repeated point, multiplicity obstructions were known for larger coefficient classes, for example \cite[Theorem 3, (14)]{Kra}. We include a short obstruction to make the worst-case order self-contained.
+
+The analytic input is a row estimate for confluent Fourier matrices. We include the required portion of the argument from \cite{Lev} in Section~\ref{sec:rows}. The geometric input is independent of the frequency structure.
+
+\begin{theorem}\label{th:phase}
+Let $P=P^*=P^2$ on $\CC^n$ have rank $r\ge1$, $E=\ran P$, $\ell_j=P_{jj}$, $p=\max_j\ell_j$ and $\tau_k=\sum_j\ell_j^k$. Suppose at least one of the following inequalities holds.
+\begin{align}
+ \tau_3&\le 2^{-37},\label{eq:cub}\\
+ 20000\tau_3+\frac{256}{63}\,18625\cdot24^{10}\tau_5&<1,\label{eq:tenth}\\
+ p&\le 2^{-19}/\log(25r).\label{eq:flat}
+\end{align}
+There exists $y\in\mathbb T^n$ with
+\begin{equation}\label{eq:exact}
+ Py=0,\qquad \norm{P D_y\bar P}\le1/2,\qquad D_y=\operatorname{diag}(y_j^2).
+\end{equation}
+The restriction of $P$ to the torus has surjective real differential onto $E$ at this point. The image $P\mathbb T^n$ contains the closed ball in $E$ of radius $1/(64\sqrt p)$ centered at zero.
+\end{theorem}
+
+We use natural logarithms. The norm of a vector is Euclidean unless indicated, and a matrix norm without subscript is the induced operator norm. A bar means entrywise conjugation. The zero projector has the trivial regularity assertion onto its zero-dimensional range. The criteria above are sufficient and need not decide feasibility for a given input.
+
+\begin{corollary}\label{cor:had}
+Any $r\ge1$ pairwise orthogonal unimodular rows of length $n$ admit another such row orthogonal to them if $n\ge2^{19} r\log(25r)$. Every inclusion-maximal family has more than $n/(2^{19}\log(25n))$ rows.
+\end{corollary}
+\begin{proof}
+Regard the rows as vectors. Their span projector has $\ell_j=r/n$ by normalization. Apply \eqref{eq:flat} and use $r\le n$.
+\end{proof}
+One can iterate while the inequality persists. Completion to a square complex Hadamard matrix is a further question \cite{BS}. For the relation between inability to add a row and a particular construction of unextendible maximally entangled systems, see \cite[Proposition 1 and Remark 1]{WLFZ}.
+
+\section{A projected correction and its concentration}\label{sec:correction}
+
+All projections onto convex sets use the real inner product $\Re(u^*v)$. Draw $z\in\mathbb T^n$ with independent uniform coordinates and set
+\[
+ v_j=Pe_j,\quad B_j=v_jv_j^T,\quad
+ D=P D_z\bar P=\sum_j z_j^2 B_j,\quad
+ S=\sum_jB_jB_j^*=P\operatorname{diag}(\ell)P .
+\]
+Then $\sum_j B_j^*B_j=\bar S$. The two index pairings in the fourth moment, with the all-equal case subtracted once, give
+\begin{align*}
+ \mathbb E\tr((DD^*)^2)
+ &=2\tr(S^2)-\sum_j\tr((B_jB_j^*)^2)\\
+ &\le 2\tr(P\operatorname{diag}(\ell)^2P)=2\tau_3 .
+\end{align*}
+Indeed for $\tr(B_iB_j^*B_kB_l^*)$ the pairings are $i=j,k=l$ and $i=l,j=k$. For the inequality use $P\preceq I$ between the diagonal factors. The good set $G=\{z:\norm D\le1/10\}$ therefore satisfies
+\begin{equation}\label{eq:bad}
+ \Pr(G^c)\le20000\tau_3.
+\end{equation}
+It is compact and invariant under common rotation of all coordinates. We will also bound this probability under \eqref{eq:flat}. In the construction below suppose $G$ is nonempty.
+
+\subsection{A Lipschitz function of the input phases}
+Let $\delta=1/10$ and $C=\{w\in E:\norm w_\infty\le\delta\}$. For every $z\in\mathbb T^n$ and $w\in E$ define
+\[
+ Y_j(z,w)=z_j\exp(\bar z_j w_j-z_j\bar w_j),\qquad f_z(w)=P Y(z,w).
+\]
+Each $Y_j$ has modulus one. On $E$ the real derivative of $f_z$ at zero sends $h$ to $h-D\bar h$. At $w$ the unprojected derivative multiplies the components $h_j-z_j^2\bar h_j$ by the displayed exponentials. Since $|e^{it}-1|\le |t|$, we obtain
+$\norm{I-df_z(w)}\le\norm{P D_z\bar P}+4\norm w_\infty$.
+In particular, for $z,z'\in G$ and $w\in C$,
+\begin{equation}\label{eq:der}
+ \norm{I-df_z(w)}\le\tfrac12,\qquad
+ \norm{f_z(w)-f_{z'}(w)}\le(1+2\delta)\norm{z-z'}.
+\end{equation}
+For the second estimate use the same scalar inequality on the difference of the exponents.
+
+Let $\Pi_C$ denote nearest point projection onto $C$. It is nonexpansive, by adding the two defining projection inequalities. Integrating \eqref{eq:der} along segments shows that $w\mapsto \Pi_C(w-f_z(w))$ is a contraction with factor $1/2$ on $C$. Denote its unique fixed point by $w(z)$. Comparing maps first at the same point and then using contraction gives
+\[
+ \norm{w(z)-w(z')}\le(12/5)\norm{z-z'},\qquad
+ w(\alpha z)=\alpha w(z)\quad(\alpha\in\mathbb T).
+\]
+The second identity follows from invariance of $C$, the formula for $f_z$ and uniqueness. Neither comparison requires $G$ to be connected.
+
+If $\norm{w(z)}_\infty<\delta$, then $f_z(w(z))=0$ by the projection inequality tested in both signs of each direction in $E$. Moreover $\norm{D_{Y(z,w(z))}-D_z}\le4\delta$. Thus this strict inactivity implies \eqref{eq:exact}. Its probability can be controlled by concentrating the fixed point itself.
+
+\subsection{Moments of the correction}
+For $z\in G$ the real and imaginary parts of $w_j(z)$ are odd under $z\mapsto-z$, and each is $L_j=(12/5)\sqrt{\ell_j}$-Lipschitz in ambient chord distance. Indeed $w(z)-w(z')\in E$ and $\norm{Pe_j}=\sqrt{\ell_j}$. Extend each part to the whole torus, preserving its Lipschitz constant, by taking the infimum over $a\in G$ of its value at $a$ plus $L_j\norm{z-a}$. Antisymmetrize the extension $g$ by $(g(z)-g(-z))/2$. Outside $G$ no joint range or constraint property is needed.
+
+For a real odd $L$-Lipschitz function $g$ on the torus,
+\begin{equation}\label{eq:mom}
+ \mathbb E g^{2k}\le a_k L^{2k},\qquad
+ a_1=1,\quad a_k=k^2 a_{k-1}+\id_{\{k\text{ even}\}} a_{k/2}^2\quad(k\ge2),
+\end{equation}
+where the last term is absent for odd $k$. To prove this, smooth by periodic convolution, preserving oddness and the chord Lipschitz constant. The angular gradient has norm at most $L$. The product circle inequality $\operatorname{Var}(h)\le\mathbb E|\nabla h|^2$ follows by Fourier series since every nonzero integer frequency has length at least one. Apply it to $g^k$, bounding the squared mean by zero for odd $k$ and by the earlier moment estimate squared for even $k$. Pass to the uniform limit. The values through $k=5$ are $1,5,45,745,18625$.
+
+On $G$ the common rotation identity gives
+\[
+ \mathbb E[\id_G(\Re w_j)^{2k}]
+ =4^{-k}\binom{2k}k\,\mathbb E[\id_G|w_j|^{2k}]
+\]
+by averaging a power of cosine. Apply \eqref{eq:mom} to just the extended real part. A union bound yields
+\begin{equation}\label{eq:prob}
+ \Pr\{z\in G:\norm{w(z)}_\infty\ge\delta\}
+ \le \frac{4^k}{\binom{2k}k}a_k\,24^{2k}\tau_k.
+\end{equation}
+Taking $k=5$ and using \eqref{eq:bad} proves existence under \eqref{eq:tenth}. At $k=3$ the combined failure coefficient of $\tau_3$ is $20000+(64/20)45\cdot24^6<2^{37}$, proving existence under \eqref{eq:cub}.
+
+\subsection{Regularity and a ball in the image}
+At any $y$ satisfying \eqref{eq:exact} and any $h\in E$, the vector $h-D_y\bar h$ is tangent to the torus at $y$. Its projection $h-PD_y\bar P\bar h$ depends real-linearly on $h$ and differs from identity by at most $1/2$ in operator norm. It is invertible on $E$. This proves surjectivity. On the Euclidean ball of radius $R=1/(16\sqrt p)$ in $E$, all coordinates have modulus at most $1/16$. The derivative of $f_y$ differs from the identity by at most $1/2+4/16=3/4$ there. Since $f_y(0)=0$, $w\mapsto w-f_y(w)+b$ is a contraction into this ball for every $b\in E$ of norm at most $R/4$. Its fixed point gives $P Y(y,w)=b$, proving the image assertion.
+
+
+\section{A largest-coordinate criterion}
+
+We prove \eqref{eq:flat} by replacing both probability bounds. Keep the construction and regularity argument of Section~\ref{sec:correction}.
+
+\begin{lemma}\label{lem:dilate}
+For each integer $k\ge1$,
+$\mathbb E\norm{PD_z\bar P}^{2k}\le 2r(\pi k p)^k$.
+\end{lemma}
+\begin{proof}
+On $E\oplus\bar E$ take the Hermitian dilation $M_j$ with upper off-diagonal block $z_j^2 B_j$, its adjoint below, and zero diagonal blocks. Thus $\sum M_j^2=S\oplus\bar S\preceq pI$. Conditional on $z$ put $Z=\sum g_jM_j$ for independent standard real Gaussians. Integration by parts gives
+\begin{align*}
+ \mathbb E_g\tr Z^{2k}
+ &=\sum_j\sum_{a=0}^{2k-2}\mathbb E_g
+ \tr(M_j Z^a M_j Z^{2k-2-a})\\
+ &\le (2k-1)p\,\mathbb E_g\tr Z^{2k-2}.
+\end{align*}
+For $k=1$ this is the second moment. Otherwise diagonalize $Z$ inside each trace. Bound the product of absolute eigenvalue powers by the weighted arithmetic mean of their $(2k-2)$nd powers, with weights $a/(2k-2)$ and $1-a/(2k-2)$. The squared entry moduli of $M_j$ in this basis are symmetric, giving $\tr(M_j^2 Z^{2k-2})$ as an upper bound. Sum over $j$ and iterate to get $2r(2kp)^k$.
+
+Let $\varepsilon_j$ be the signs of the $g_j$. Conditional expectation given the signs and convexity of the norm to power $2k$ give
+\[
+ (2/\pi)^k\mathbb E_\varepsilon\norm{\textstyle\sum_j\varepsilon_j M_j}^{2k}
+ \le\mathbb E_g\norm Z^{2k}\le\mathbb E_g\tr Z^{2k}.
+\]
+Averaging in $z$ absorbs the independent signs into the squared phases. The dilation norm equals its off-diagonal block norm, proving the lemma.
+\end{proof}
+
+Take $k=\lceil\log(8r)\rceil$, so $k\le\log(25r)$. Under \eqref{eq:flat}, Markov's inequality gives
+\[
+ \Pr(G^c)\le 2r(100\pi k p)^k<1/4
+\]
+since $100\pi/2^{19}<e^{-1}$. In particular the fixed points exist on a nonempty good set.
+
+\begin{lemma}\label{lem:gauss}
+For real odd $L$-Lipschitz $g$ on $\mathbb T^n$, $L>0$, and $b>0$,
+$\Pr(|g|\ge b)\le2\exp(-b^2/(32L^2))$.
+\end{lemma}
+\begin{proof}
+Smooth as in \eqref{eq:mom} and let $H(x)=g((\exp(2\pi i\Phi(x_j)))_j)$ with $\Phi$ the standard normal distribution function. The Lipschitz constant is at most $\sqrt{2\pi}L$. For independent standard Gaussian vectors $X,Y$, $H(X)$ has the desired law and mean zero. Let $U_t=Y\cos t+X\sin t$ on $[0,\pi/2]$. At each $t$, $U_t$ and $U_t'$ are independent standard Gaussians. Jensen's inequality first over $Y$ and then over uniform $t$ gives
+\begin{align*}
+ \mathbb E e^{aH(X)}
+ &\le\mathbb E e^{a(H(X)-H(Y))}\\
+ &\le\mathbb E_{X,Y,t}\exp((\pi/2)a\,\nabla H(U_t)\cdot U_t')
+ \le e^{\pi^3 a^2 L^2/4}\le e^{8a^2L^2}.
+\end{align*}
+Pass to the uniform limit in this estimate and use the exponential Markov bound with $a=\pm b/(16L^2)$.
+\end{proof}
+
+Use $b=\delta/\sqrt2$ in Lemma~\ref{lem:gauss} on both extended components for each $j$ with $\ell_j>0$. The others vanish on $G$. The probability of an active constraint on $G$ is at most
+\[
+ 4\sum_{\ell_j>0} e^{-1/(36864\ell_j)}
+ \le 4\cdot73728\,r\, e^{-1/(73728p)}<1/4.
+\]
+Here $e^{-u}\le 1/u$ on half the exponent and $\sum_j\ell_j=r$ give the middle bound. The last inequality uses $2^{19}/73728>7$ and \eqref{eq:flat}. This proves Theorem~\ref{th:phase}.
+
+\section{The row estimate for the prescribed system}\label{sec:rows}
+
+Let $\alpha$ run over the distinct prescribed points with multiplicities $m_\alpha$ totaling $m$. For each length $N\ge m$ take $P_N$ to project onto the columns
+\begin{equation}\label{eq:cols}
+ (u^k\bar\alpha^u)_{0\le u<N},\qquad 0\le k<m_\alpha,\qquad 0^0=1.
+\end{equation}
+Orthogonality is equivalent to vanishing of $(t\,d/dt)^k F(\alpha)$ in the indicated ranges. Each $\alpha\ne0$, so the triangular change to ordinary derivatives is invertible. The space of multiples of $B$ of degree below $N$ has dimension $N-m$. In particular the columns are independent.
+
+\begin{lemma}\label{lem:row}
+For $n\ge m$ and $d_j=1+\min(j,n-1-j)$, the diagonal of $P_n$ satisfies
+\[
+ \ell_j\le\min\left(\frac{10000m^2}n,\frac{192\sqrt2\,m}{\sqrt{nd_j}}\right).
+\]
+\end{lemma}
+\begin{proof}
+We give the one-sided argument of \cite{Lev} for completeness. The antiunitary conjugate reversal $(Jx)_u=\overline{x_{n-1-u}}$ preserves the span. It sends a column to $(\alpha^{n-1}(n-1-u)^k\bar\alpha^u)_u$, again in the span. Thus $\ell_j=\ell_{n-1-j}$. Reflect to $j\le(n-1)/2$, and set $N=n-j$. If $m\ge N/2$ the contraction bound suffices. Otherwise let $v(t)=(e^{-iut})_{0\le u<N}$, $\psi(t)=\norm{P_Nv(t)}^2/N$ and use probability measure $\mu=dt/(2\pi)$, so $\int\psi\,d\mu=m/N$ and $0\le\psi\le1$. By scalar Fej\'er--Riesz factorization there is a polynomial $A$ of degree below $N$ with no open-disk zeros and
+\[
+ |A(e^{it})|^2=1-\psi(t)=\norm{(I-P_N)v(t)}^2/N .
+\]
+Indeed select the outside roots from reciprocal-conjugate pairs and half the multiplicity of each unit root of the nonnegative trigonometric polynomial, and normalize at a positive point. If $e^{it_0}=\alpha$, the derivatives of $v$ through order $m_\alpha-1$ at $t_0$ lie in the projected space. Hence $B$ divides $A$.
+
+Writing $A(z)=\sum_k A_k z^k$ with missing coefficients zero, let $Q(z)=\sum_{k=0}^j\bar A_k z^{j-k}$. Then $AQ$ belongs to the kernel at length $n$, its $j$th coefficient is $\norm Q_2^2$, and $|A|\le1$ on the circle. By Parseval and distance to the kernel,
+\[
+ \ell_j\le\norm{z^j-AQ}_2^2\le1-\sum_{k\le j}|A_k|^2,\qquad
+ (1-\rho^{2j+2})\ell_j\le D(\rho):=\int(1-|A(\rho e^{it})|^2)\,d\mu .
+\]
+For the latter write $D(\rho)=1-\norm A_2^2+\sum_k(1-\rho^{2k})|A_k|^2$.
+
+Set $H=-\log(1-\psi)$, a nonnegative integrable function with at worst logarithmic singularities. For $0\le\rho<1$,
+$-\log|A(\rho e^{it})|^2=K_\rho*H$, with $K_\rho(t)=(1-\rho^2)/|1-\rho e^{it}|^2$. This follows by the Poisson formula on each logarithmic factor. For a boundary zero approximate by $1-re^{iu}$, $1/2\le r\uparrow1$, using $|1-re^{iu}|^2\ge |1-e^{iu}|^2/2$ for domination.
+
+Select components $I$ of $\{\psi>1/2\}$ meeting $\{\psi>3/4\}$. They are proper arcs of total length at most $4\pi m/N$, and $H\le4\psi$ off them. Each length $L_I\ge1/(8N)$ by $|\psi'|\le2\norm v\norm{v'}/N\le2N$. At an endpoint $t_0$ we have $|A(e^{it_0})|=1/\sqrt2$. The maximum principle applied also to the reversal gives $|A(z)|\le\max(1,|z|^{N-1})$. Cauchy's estimate on circles of radius $1/N$ gives $|A'|\le eN$ in the closed disk. Thus for $\eta=1/(16N)$,
+$|A((1-\eta)e^{it_0})|\ge1/\sqrt2-e/16>1/2$.
+On $I$, $K_{1-\eta}(t-t_0)\ge\eta/(\eta^2+L_I^2)\ge1/(20NL_I^2)$. Consequently
+\[
+ M_I:=\int_I H\,d\mu\le28NL_I^2,\qquad
+ D(0)\le\int H\,d\mu\le4m/N+28N(4\pi m/N)^2\le5000m^2/N .
+\]
+Take $h=1/(j+1)$ and $\rho=1-h$. Then $hN\ge1$ and $\rho=0$ or $\rho\ge1/2$. For circular distance $0<x\le\pi$ the sine bound gives $K_\rho(x)\le\pi^2 h/x^2$. Bounding by one on the arc and integrating in distance off it,
+\begin{align*}
+ \int\min(1,K_\rho*(H\id_I))\,d\mu
+ &\le L_I/(2\pi)+\pi^{-1}\int_0^\infty\min(1,\pi^2 h M_I/x^2)\,dx\\
+ &=L_I/(2\pi)+2\sqrt{h M_I}.
+\end{align*}
+By $1-e^{-u}\le\min(1,u)$ and subadditivity of the latter, summing and adding the off-arc cost $4m/N$ gives
+$D(\rho)\le(6+8\pi\sqrt{28})m\sqrt{h/N}\le140m\sqrt{h/N}$.
+Since $1-\rho^{2j+2}\ge1-e^{-2}$, $N\ge n/2$ and $d_j=j+1$, the two defect bounds prove the lemma.
+\end{proof}
+
+
+\section{Exact zeros and multiplicities}\label{sec:avoid}
+
+\begin{proof}[Proof of Theorem~\ref{th:roots}, upper bound]
+Take $P=P_n$ from \eqref{eq:cols}. For $k>2$ put $A=10000m^2/n$ and $B_0=192\sqrt2\,m/\sqrt n$. Each distance occurs at most twice. Lemma~\ref{lem:row} and monotone integration, splitting at $(B_0/A)^2$, give
+\begin{equation}\label{eq:momentrow}
+ \tau_k\le2\int_0^\infty\min(A,B_0x^{-1/2})^k\,dx
+ =\frac{2k}{k-2} A^{k-2}B_0^2 .
+\end{equation}
+For $n\ge2^{30}m^2$ substitute $A\le10000/2^{30}$ and $B_0^2\le 2\cdot192^2/2^{30}$. Exact arithmetic yields
+\[
+ 20000\tau_3+\frac{256}{63}\,18625\cdot24^{10}\tau_5
+ \le\frac{447543437424609375}{504403158265495552}<1 .
+\]
+Theorem~\ref{th:phase} gives a regular solution. By the real implicit function theorem the regular locus is smooth of dimension $d=n-2m$. Use $d$-dimensional Hausdorff measure, equivalently null sets in smooth local coordinates. We will exclude extra roots by bounding two incidence sets.
+
+\smallskip
+\noindent\emph{Singularities of enlarged systems.}
+Append one node $\beta\in\mathbb T$, increasing its multiplicity by one if already present. Write $E_\beta$ for the enlarged span. Each nonzero $a\in E_\beta$ has at least
+$L=\lfloor n/(m+1)\rfloor$ nonzero coordinates. Each block of $m+1$ consecutive rows has independent columns. For the first block use the divisibility argument at length $m+1$. A shift by an integer $h$ acts within each node by the invertible triangular change from $u^k$ to $\bar\alpha^h(h+u)^k$. Use disjoint blocks to obtain the bound.
+
+If projection of the torus onto $E_\beta$ lacks surjective differential at $y$, there is a nonzero $a\in E_\beta$ real-orthogonal to the torus tangent at $y$. Thus $\bar a_jy_j$ is real for every $j$, and $y_j=\pm a_j/|a_j|$ on its support. Choose $L$ such indices and their signs. Parametrize $a$ using coefficients on the unit sphere of $\CC^{m+1}$ in the given columns, since positive normalization does not affect these phases. For $\beta$ off the prescribed set the columns vary smoothly with one real parameter. At existing nodes use separate zero-dimensional strata, with the added higher derivative. Let the other $n-L$ phases vary freely. We cover the exceptional $y$ by smooth images from domains of dimension at most
+\[
+ 1+(2m+1)+n-L<d
+\]
+because $L>4m+2$, as follows from $(4m+3)(m+1)\le14m^2$. The selected coordinates need only be nonzero, an open condition. Countably many relatively compact charts suffice, and locally Lipschitz images from lower dimension have $d$-measure zero. This excludes the entire singular incidence, without taking a union of null sets over uncountably many $\beta$.
+
+\smallskip
+\noindent\emph{Regular incidence.}
+For a new $\beta$, the enlarged equations are the original ones together with $F(\beta)=0$. On the open stratum of $(y,\beta)$ where their derivative in $y$ alone has real rank $2(m+1)$, the simultaneous zero set is smooth of dimension $n+1-2(m+1)=d-1$. This rank agrees with that of the enlarged projection because the columns are independent. Projecting to $y$ gives a $d$-null set. At an existing node $\alpha$ the added equation is $(t\,d/dt)^{m_\alpha}F(\alpha)=0$, and the corresponding regular set has dimension $d-2$. The same null conclusion follows.
+
+These sets cover every additional unit root and excessive multiplicity. The remaining solutions have full measure on every regular patch, hence are dense there. Division by the fixed monic $B$ is continuous on the prescribed multiples. A quotient with no unit roots has strictly positive minimum modulus on the circle, giving relative openness. This proves both upper assertions.
+\end{proof}
+
+\begin{remark}
+Smoothness is restricted to the regular locus. For example, prescribing just $1$ at even length $n\ge4$, put half the phases equal to $1$ and half to $-1$. The differential of the sum at that point has real rank one. Rotating any opposite pair together preserves the sum, and the resulting tangent vectors span a real space of dimension $n-1$, since the complete bipartite graph on the two signs is connected. A smooth manifold of dimension $n-2$ cannot contain all these directions there.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{th:roots}, worst-case lower bound]
+If the order at $1$ is at least $m$, then $n\ge m+1$ and $\sum_{j=0}^{n-1}y_j p(j)=0$ for every polynomial $p$ of degree below $m$. Set $k=\lceil m/2\rceil$, $\cos\theta_j=1-2j/(n-1)$ with $\theta_j\in[0,\pi]$, and use
+\[
+ p(j)=\left|\frac1k\sum_{h=0}^{k-1}e^{ih\theta_j}\right|^4.
+\]
+The squared modulus before squaring again is a linear combination of $\cos(h\theta_j)$ for $0\le h<k$, so this is a polynomial of degree at most $2(k-1)<m$ in $j$. It has $p(0)=1$ and $0\le p(j)\le(n-1)^2/(k^4j^2)$ for $j\ge1$, by the geometric sum and $\sin^2(\theta_j/2)=j/(n-1)$. Thus
+\[
+ 1\le\sum_{j=1}^{n-1}p(j)<2(n-1)^2/k^4,\qquad n-1>m^2/(4\sqrt2).
+\]
+
+Now take configurations of $m$ distinct points converging to $1$. If lengths at most $N$ sufficed for all of them, a subsequence would have constant length and coefficients converging in the compact torus. The limit is unimodular and divisible by $(t-1)^m$ by continuity of polynomial remainder in the dividend and the monic divisor of fixed degree. Hence $N-1>m^2/(4\sqrt2)$. Additional roots were allowed throughout this lower argument.
+\end{proof}
+
+\section*{Scope and checks}
+The method is existential. It gives no bit-complexity estimate for finding an exact coefficient vector and no assertion on prescribed maxima. The one-step bound for partial complex Hadamard matrices leaves the optimal minimum size of an inclusion-maximal family open. OpenAI Codex contributed extensively to research, proof checking and writing. The text is primarily AI-generated. No human verification or peer review is claimed. The accompanying \nolinkurl{verify/check.py} checks numerical constants using exact arithmetic. The full analytic argument is a written proof. The row estimate is shared with \cite{Lev} and is included here solely to make the dependence explicit.
+
+\begin{thebibliography}{9}
+\bibitem{BS} T.~Banica and A.~Skalski, \emph{The quantum algebra of partial Hadamard matrices}, \arx{1310.3855}.
+\bibitem{JY} T.~Jiang and W.~Yu, \emph{Interference nulling using reconfigurable intelligent surface}, \arx{2112.13261}.
+\bibitem{Kra} I.~Krasikov, \emph{Multiplicity of zeros and discrete orthogonal polynomials}, \arx{math/0204317}.
+\bibitem{Lev} J.~McBee, \emph{Sharp leverage bounds for sparse Fourier sums}, companion research manuscript, 2026, Theorem~2.
+\bibitem{NG} D.~J.~Newman and A.~Giroux, \emph{Properties on the unit circle of polynomials with unimodular coefficients}, in Recent Advances in Fourier Analysis and Its Applications, NATO ASI Series 315, 1990. \href{https://doi.org/10.1007/978-94-009-0665-5_7}{Chapter abstract}.
+\bibitem{WLFZ} Y.-L.~Wang, M.-S.~Li, S.-M.~Fei and Z.-J.~Zheng, \emph{Connecting the UMEB in $\CC^d\otimes\CC^d$ with partial Hadamard matrices}, \arx{1604.08665}.
+\end{thebibliography}
+\end{document}
+

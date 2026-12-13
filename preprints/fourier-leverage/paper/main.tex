@@ -1,0 +1,458 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,xcolor,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.7in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+\definecolor{ink}{rgb}{0.03,0.21,0.32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sharp leverage bounds for sparse Fourier sums},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}
+\title[Leverage of sparse Fourier sums]{Sharp leverage bounds for sparse Fourier sums}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint.}
+\date{December 13, 2026}
+\keywords{Leverage scores, exponential sums, Vandermonde matrices, weighted approximation, super-Gaussian weights}
+\begin{document}
+
+\begin{abstract}
+For sums of at most $s$ exponentials with real frequencies, the integral of the pointwise leverage supremum is of order $s$ on a uniform interval and $s\log(2s)$ under $e^{-|x|^a}$ for every fixed $a>0$. With a minimum angular frequency gap $\gamma$ the latter order becomes $s\log(2+\min\{s^{1/a},\gamma^{-1}\})$. A list of arithmetic progressions of optimal cardinality attains this order. These estimates answer the integrated uniform, Gaussian and Laplace questions of Erd\'elyi, Musco and Musco. On a finite grid we obtain the leverage profile up to constants at every row, including repeated nodes. The same outer polynomial controls the discrete estimate and a local interpolation inequality for curved weights.
+\end{abstract}
+\maketitle
+
+\section{Results and context}
+
+Write $\mathcal T_s$ for the nonzero functions of the form
+\[
+ f(t)=\sum_{j=1}^s c_j e^{i\lambda_j t},
+ \qquad c_j\in\CC,\quad \lambda_j\in\RR.
+\]
+Here $s\ge1$ is an integer. Combine repeated frequencies and drop zero coefficients. In $\mathcal T_s(\gamma)$ require distinct surviving frequencies to be separated by at least $\gamma\ge0$. For a density $w$ put
+\[
+ \tau_{s,w,\gamma}(x)=\sup_{f\in\mathcal T_s(\gamma)}
+ \frac{w(x)|f(x)|^2}{\int_\RR w(t)|f(t)|^2\,dt}.
+\]
+We take the supremum \emph{before} integration. For our weights this is measurable, by lower semicontinuity on the interior of the support. In contrast, restricting to a single fixed list of $s$ distinct frequencies gives integral exactly $s$. Indeed the leverage on that space is $w$ times the sum of the squared moduli of a weighted orthonormal basis. Scaling the weight by a positive constant has no effect.
+
+\begin{theorem}\label{th:mass}
+For the indicator of a nondegenerate bounded interval, the integral of $\tau_{s,w,\gamma}$ lies between $s$ and $192\pi s$. For $w_a(t)=e^{-|t|^a}$ and each fixed $a>0$,
+\begin{equation}\label{eq:mass}
+ \int_\RR\tau_{s,w_a,\gamma}(x)\,dx
+ \asymp_a s\log\big(2+\min\{s^{1/a},\gamma^{-1}\}\big)
+\end{equation}
+with $1/0=+\infty$. The constants are uniform in $s,\gamma$. Under $e^{-|t/\sigma|^a}$ with $\sigma>0$ replace $\gamma$ by $\sigma\gamma$.
+For \eqref{eq:mass}, taking a maximum over a list of
+$O_a(\log(2+\min\{s^{1/a},\gamma^{-1}\}))$ fixed arithmetic progressions suffices. This count is optimal in order even among lists of arbitrary fixed spaces of dimension at most $s$.
+\end{theorem}
+
+Erd\'elyi, C.~Musco and C.~Musco \cite[\S2]{EMM} asked about tightening the integrated leverage bounds for the uniform, Gaussian and Laplace laws. For the unrestricted real-frequency class they gave Gaussian and Laplace upper bounds of orders $s^{3/2}$ and $s\log(2s)$ respectively, alongside a linear trace lower bound. They also gave a linear bound for a fixed positive gap in the normalized Gaussian problem \cite[Claim 19]{EMM}. Theorem~\ref{th:mass} removes the logarithm for a uniform interval, gives both Gaussian bounds in matching order, and shows the necessity of the logarithm for Laplace. It keeps the dependence on a variable gap, measured in angular frequency. The scaling follows from $t=\sigma u$. The larger class with complex frequencies behaves differently. For example the family $f(t)=e^{xt}$ already gives constant Gaussian leverage $1/\sqrt\pi$ at every $x$ for $w_2$, by completing the square. No sampling lower bound for a general learning procedure follows here.
+
+The finite estimate is useful separately. Let $\zeta$ run over distinct unit nodes with positive integer multiplicities $m_\zeta$ totaling $1\le m\le n$. Let $P_n$ be the orthogonal projector in $\CC^n$ onto the span of the columns
+\[
+ (u^k\zeta^u)_{0\le u<n},\qquad 0\le k<m_\zeta,\qquad 0^0=1.
+\]
+These columns are independent. Orthogonality of a coefficient vector to the columns is equivalent to its polynomial being divisible by $\prod_\zeta(z-\bar\zeta)^{m_\zeta}$, by applying the Euler derivatives $(z\,d/dz)^k$. The multiples of degree less than $n$ have dimension $n-m$.
+
+\begin{theorem}\label{th:finite}
+Set $\ell_j=(P_n)_{jj}$ and $d_j=1+\min(j,n-1-j)$. Then
+\begin{equation}\label{eq:diag}
+ \ell_j\le\min\left\{1,\frac{5000m^2}{n+1-d_j},
+ \frac{192m}{\sqrt{(j+1)(n-j)}}\right\}.
+\end{equation}
+For a single node of multiplicity $m$ the reverse bound holds up to an absolute factor simultaneously at all rows. In particular, writing suprema over all such multisets,
+\begin{align}
+ \sup\sum_j\ell_j^2&\asymp\frac{m^2}n\log(2\min\{m,n/m\}),\label{eq:p2}\\
+ \sup\sum_j\ell_j^p&\asymp_p\frac{m^2}n\min(1,m^2/n)^{p-2}\qquad(p>2).\label{eq:pp}
+\end{align}
+For use with quantitative phase constraints we record also
+\begin{equation}\label{eq:cube}
+ \sum_j\ell_j^3\le 6(192\sqrt2)^3 m^3 n^{-3/2}.
+\end{equation}
+\end{theorem}
+
+For earlier row and total bounds see Eldar, Li, Musco and Musco \cite[Appendix C]{ELMM}. Shift-invariant estimation also motivates one-sided filters with additional norm requirements \cite{HJNO,O}. The order $m^2/n$ at an endpoint already follows from the monic polynomial construction of Totik and Varj\'u \cite[p.~593]{TV}. For $N=n-1>2m$ reverse-conjugate the coefficients of their polynomial with the required unit roots. The new polynomial has constant coefficient one, the same boundary roots and circle norm at most $\exp(4m^2/N)$. Projection onto its line in the kernel gives $\ell_0\le1-\exp(-8m^2/N)$. Taking a subinterval with an evaluation index as endpoint gives a uniform bound of that order. The added content of \eqref{eq:diag} is control into the interior, where the square-root expression is essential for summability.
+
+\subsection*{Proof plan}
+We build a bounded annihilator by spectral factorization. A small average loss in squared modulus can conceal a large logarithmic loss. We localize the latter on arcs and estimate each arc at a nearby interior point. Integrating a truncated Poisson average gives the discrete bound and, by sampling, its continuous interval counterpart. For $a\le2$ a short independent Fourier argument is available. For general $a$, we reuse the arcs to interpolate at the frequency nodes by a short Laurent polynomial whose coefficients obey a tilted Gaussian estimate. A trigonometric power times a normalized Dirichlet kernel gives a matching lower bound on each dyadic scale. All implied constants without subscripts are absolute unless local parameters are specified.
+
+\section{An outer annihilator with controlled loss}
+Use radians, probability measure $d\mu(t)=dt/(2\pi)$ on the circle and Poisson kernel $P_\rho(t)=(1-\rho^2)/|1-\rho e^{it}|^2$. The projector $P_N$ always has an integer subscript $N\ge1$. Circle norms in this section use $\mu$.
+
+\begin{lemma}\label{lem:outer}
+Suppose $m<N/2$. There is a polynomial $A$ of degree below $N$, bounded by one on the closed disk, with no open-disk zeros and with zeros of order at least $m_\zeta$ at $\bar\zeta$. For $H(t)=-\log|A(e^{it})|^2$ there are disjoint arcs $I$ of lengths $L_I$ such that
+\begin{equation}\label{eq:arcs}
+ \sum_I L_I\le 4\pi m/N,\qquad
+ \int_{(\cup I)^c}H\,d\mu\le4m/N,\qquad
+ M_I:=\int_I H\,d\mu\le28N L_I^2 .
+\end{equation}
+With $D(\rho)=\int(1-|A(\rho e^{it})|^2)\,d\mu(t)$ we have
+\begin{align}
+ D(0)&\le5000m^2/N,\label{eq:r0}\\
+ D(\rho)&\le140m\sqrt{(1-\rho)/N}
+ \quad(\rho=0\ \text{or}\ 1/2\le\rho\le1-1/N).\label{eq:rad}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $v(t)=(e^{-iut})_{0\le u<N}$, $\psi(t)=\norm{P_Nv(t)}^2/N$ and
+$w(t)=1-\psi(t)=\norm{(I-P_N)v(t)}^2/N$. Both trigonometric polynomials are in $[0,1]$ and $\int\psi\,d\mu=m/N$. Factor $w=|A|^2$ on the circle by scalar Fej\'er--Riesz factorization with no roots in the open disk. Indeed, at exact trigonometric degree $b>0$, multiply the Laurent polynomial by $z^b$. Its $2b$ nonzero roots pair under reciprocal conjugation and the boundary multiplicities are even by nonnegativity. Select the outer roots and half each boundary multiplicity, and normalize at a positive point. For a constant take its positive square root. When $e^{it_0}=\bar\zeta$, the derivatives of $v$ through order $m_\zeta-1$ lie in the range at $t_0$. Thus $w(t_0+u)=O(|u|^{2m_\zeta})$, giving the required zeros.
+
+The function $H$ is nonnegative and integrable. Factorization into terms $1-cz$, $|c|\le1$, times a constant gives
+\begin{equation}\label{eq:log}
+ -\log|A(\rho e^{it})|^2=(P_\rho*H)(t)\qquad(0\le\rho<1).
+\end{equation}
+For a boundary root, approximate $c$ by $rc$, $1/2\le r\uparrow1$. The identity $|1-re^{iu}|^2=(1-r)^2+r|1-e^{iu}|^2$ supplies an integrable logarithmic majorant for passage to the limit.
+
+Select the components of $\{\psi>1/2\}$ containing a point with $\psi>3/4$. Their total length and the bound $H\le4\psi$ off them give the first two inequalities of \eqref{eq:arcs}. Each is a proper arc, and $|\psi'|\le2\norm{v'}\norm v/N\le2N$ gives $L_I\ge1/(8N)$. At an endpoint $t_0$ of $I$, $|A(e^{it_0})|=1/\sqrt2$. By the maximum principle on the polynomial and its reversal, $|A(z)|\le\max(1,|z|^{N-1})$. Cauchy's estimate on circles of radius $1/N$ gives $|A'|\le eN$ on the closed disk. Hence for $\eta=1/(16N)$ we have $|A((1-\eta)e^{it_0})|\ge1/\sqrt2-e/16>1/2$. For $t\in I$,
+\[
+ P_{1-\eta}(t-t_0)\ge\frac{\eta}{\eta^2+L_I^2}\ge\frac{1}{20NL_I^2}.
+\]
+By \eqref{eq:log}, $M_I\le20(\log 4)NL_I^2$. This proves \eqref{eq:arcs}, and gives $D(0)\le\int H\,d\mu\le4m/N+28N(4\pi m/N)^2$, proving \eqref{eq:r0}.
+
+Put $h=1-\rho$. For the radii in \eqref{eq:rad} and angular distance $0<x\le\pi$, $P_\rho(x)\le\pi^2 h/x^2$ by the sine bound on $[0,\pi/2]$, or directly at $\rho=0$. Outside $I$ use distance to $I$ and integrate on the two halves of its complementary arc. This gives
+\[
+ \int\min(1,P_\rho*(H\id_I))\,d\mu
+ \le\frac{L_I}{2\pi}+\frac1\pi\int_0^\infty
+ \min(1,\pi^2 h M_I/x^2)\,dx
+ =\frac{L_I}{2\pi}+2\sqrt{h M_I}.
+\]
+Here and below $\id_I$ denotes an indicator. The map $u\mapsto\min(1,u)$ is subadditive on $[0,\infty)$ and dominates $1-e^{-u}$. The rest of $H$ costs at most $4m/N$. Since $hN\ge1$, summing gives
+$D(\rho)\le (6+8\pi\sqrt{28})m\sqrt{h/N}\le140m\sqrt{h/N}$.
+\end{proof}
+
+
+\section{Evaluation on grids and intervals}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+It suffices to take $j\le(n-1)/2$ by conjugating and reversing coordinates. This antiunitary preserves the span since
+$\bar\zeta^{n-1-u}=\bar\zeta^{n-1}\zeta^u$ and $(n-1-u)^k$ is a polynomial in $u$ of degree $k$. Put $N=n-j$. If $m\ge N/2$ the contraction bound $1$ suffices. Otherwise write $A(z)=\sum_k A_k z^k$ for the polynomial of Lemma~\ref{lem:outer}, with absent coefficients zero, and put $Q(z)=\sum_{k=0}^j\bar A_k z^{j-k}$. The polynomial $AQ$ has degree below $n$ and belongs to the kernel of $P_n$ in coefficient space. Its $j$th coefficient equals $\norm Q_2^2$. The squared distance of $z^j$ from this kernel is $\ell_j$. Since $|A|\le1$ on the circle, Parseval gives
+\[
+ \ell_j\le\norm{z^j-AQ}_2^2\le1-\sum_{k\le j}|A_k|^2,\qquad
+ (1-\rho^{2j+2})\ell_j\le D(\rho).
+\]
+For the last inequality write $D(\rho)=1-\norm A_2^2+\sum_k(1-\rho^{2k})|A_k|^2$. Use $\rho=0$ in \eqref{eq:r0} and $\rho=1-1/(j+1)$ in \eqref{eq:rad}. The latter satisfies $1-\rho^{2j+2}\ge1-e^{-2}$ and $140/(1-e^{-2})<192$. This proves \eqref{eq:diag}. Each $d_j$ occurs at most twice and $n+1-d_j\ge n/2$, giving \eqref{eq:cube} by $\sum_{d\ge1}d^{-3/2}\le3$.
+
+\smallskip
+\noindent\emph{Matching lower estimate.}
+A modulation reduces one node to $1$. Take $n\ge2$, since $n=1$ is immediate. Write $x_u=1-2u/(n-1)=\cos\theta_u$ with $\theta_u\in[0,\pi]$. Let
+\[
+ D_m(t)=m^{-1}\sum_{h=0}^{m-1}e^{iht},\qquad K(t)=|D_m(t)|^2,\qquad
+ p(\cos\theta)=K(\theta-\theta_j)+K(\theta+\theta_j).
+\]
+This is a polynomial of degree below $m$ in $\cos\theta$ by evenness, with $0\le p\le2$ and $p(x_j)\ge1$. On $[-\pi,\pi]$,
+$K(t)^2\le\min(1,\pi^4/(m^4|t|^4))$. Hence its zeroth and first absolute moments on that period are $O(1/m)$ and $O(1/m^2)$. The Jacobian $\sin\theta$ on $[0,\pi]$ is bounded by $\sin\theta_j$ plus circular distance to either center. Consequently
+\[
+ \int_{-1}^1p(x)^2\,dx\ \lesssim\ \frac{\sin\theta_j}m+\frac1{m^2}.
+\]
+The variation of $K$ over a period is at most $2\norm{D_m}_{L^2(dt)}\norm{D_m'}_{L^2(dt)}=O(1)$ by Parseval. Thus $p^2$ has uniformly bounded variation on $[-1,1]$. On each grid cell the error between a cell average and one endpoint value is bounded by its variation. Adding the last endpoint gives
+\[
+ \sum_{u=0}^{n-1}|p(x_u)|^2\lesssim1+n\sin\theta_j/m+n/m^2
+ \lesssim 1+\sqrt{nd_j}/m+n/m^2.
+\]
+The sequence lies in the projected space. Dividing its squared value at $j$ by this bound gives the asserted lower order.
+
+\smallskip
+\noindent\emph{Power sums.}
+Set $B=m^2/n$, $a_0=\min(1,B)$ and $v=\max(B,1/B)\in[1,n]$. The right side of \eqref{eq:diag} is comparable to $a_0\min(1,\sqrt{v/d_j})$. Summing its powers over $d=1,\ldots,n$ changes the value by at most a factor of two, by monotonicity and the multiplicity bound. Splitting at $v$ gives order $a_0^2v(1+\log(n/v))$ at exponent two and order $a_0^pv$ for fixed $p>2$. Since $a_0^2v=B$ and $n/v=\min(m,n/m)^2$, the results follow.
+\end{proof}
+
+\begin{corollary}\label{cor:int}
+Let $f(t)=\sum_b p_b(t)e^{i\lambda_b t}$ be nonzero with $\lambda_b$ real, nonzero polynomials $p_b$ and $\sum_b(1+\deg p_b)\le s$. On $[-\sigma,\sigma]$, $\sigma>0$,
+\[
+ \frac{|f(x)|^2}{\int_{-\sigma}^{\sigma}|f(t)|^2\,dt}
+ \le\min\left(\frac{5000s^2}{\sigma},\frac{192s}{\sqrt{\sigma^2-x^2}}\right).
+\]
+At the endpoints the first numerator can be replaced by $2500s^2$.
+\end{corollary}
+\begin{proof}
+For each fixed $f$ sample at $x_u=-\sigma+2\sigma u/(n-1)$ and choose $j$ with $x_j\to x$. The samples belong to a space in Theorem~\ref{th:finite} of dimension at most $s$, combining aliases if necessary. Thus $|f(x_j)|^2\le\ell_j\sum_u|f(x_u)|^2$. Divide the sum by $n-1$ and use Riemann convergence, with
+$\sqrt{(j+1)(n-j)}/(n-1)\to\sqrt{\sigma^2-x^2}/(2\sigma)$.
+Take the supremum only after passing to the limit.
+\end{proof}
+
+Translation, integration of the second majorant, and the fixed-space trace prove the interval assertion of Theorem~\ref{th:mass}. No separation is needed for the upper bound.
+
+\section{Two elementary bounds and a short Gaussian proof}
+
+Here are two estimates used throughout. For $f\in\mathcal T_s$,
+\begin{align}
+ |f(x)|^2 &\le s\int_{x-1}^{x+1}|f(t)|^2\,dt,\label{eq:center}\\
+ |f(x)|^2 &\le\frac{6s^2\,256^s}{|x|}
+ \int_0^{2|x|/3}|f(\operatorname{sgn}(x)t)|^2\,dt\qquad(x\ne0).\label{eq:tail}
+\end{align}
+For \eqref{eq:center} let $K(u)$ be the leverage on $[0,1]$ of the fixed frequency span. Evaluate $t\mapsto f(t+x-u)$ at $u\in[0,1]$ and bound its squared norm by the displayed integral. Integrate in $u$ using $\int_0^1K\le s$.
+
+For \eqref{eq:tail} we use a Tur\'an recurrence, comparing \cite[Lemma 3.8 and Remark 3.9]{Z}. Reflect to $x>0$ and take $x/(3s)\le h\le x/(2s)$. The sequence $u_j=f(x-(2s-1-j)h)$ for $j\ge0$ has generating series with denominator $D(z)=\prod_{\ell=1}^s(1-e^{i\lambda_\ell h}z)$ and numerator of degree below $s$. Pad with zero terms as necessary. By the triangle inequality on shifts, the numerator has coefficient norm at most $2^s(\sum_{j<s}|u_j|^2)^{1/2}$. Through index $2s-1$ the coefficients of $1/D$ have modulus at most $\binom{3s-2}{s-1}\le8^s$. Cauchy--Schwarz at $2s-1$ gives
+\[
+ |f(x)|^2\le s\,256^s\sum_{l=s}^{2s-1}|f(x-lh)|^2.
+\]
+Average over $h$. All arguments are in $[0,2x/3]$ and $\sum_{l=s}^{2s-1}1/l\le1$.
+
+Thus on $|x|\le1$ the leverage for $w_a$ is at most $e^{2^a}s$. With $c_a=1-(2/3)^a$, \eqref{eq:tail} gives
+\begin{equation}\label{eq:decay}
+ \tau_{s,w_a,0}(x)\le (6s^2\,256^s/|x|) e^{-c_a|x|^a}
+ \le e^{-c_a|x|^a/2}\quad (|x|^a\ge B_a s),
+\end{equation}
+where $B_a>1$ is chosen with $c_a B_a/2\ge\log256+4$.
+
+\begin{proposition}\label{prop:gauss}
+For $0<a\le2$ and $x\ne0$ one has $\tau_{s,w_a,0}(x)\le27s/(\pi|x|)$.
+\end{proposition}
+\begin{proof}
+On any interval where a real integrable, square-integrable $u$ has one sign and is monotone,
+\[
+ \left|\int_I u(t)e^{ixt}\,dt\right|\le3|x|^{-1/2}\norm u_{L^2(I)}.
+\]
+Reflect and change sign to take $u$ nonnegative decreasing. Unless it vanishes, the left endpoint is finite. On the first segment of length at most $1/|x|$ use Cauchy--Schwarz. On the rest its initial height is at most $\sqrt{|x|}\norm u_2$ by monotonicity. Integrating over level sets, which are initial intervals, gives the other $2|x|^{-1/2}\norm u_2$.
+
+For $a=2$ write $g(t)=e^{-t^2/2}f(t)$. With unitary angular Fourier transform, $\widehat g(\xi)=\sum_j c_j e^{-(\xi-\lambda_j)^2/2}$. Each nonzero real or imaginary part has at most $s-1$ distinct real zeros and at most $2s-1$ critical points. Indeed, multiply that part or its derivative by $e^{\xi^2/2}$ to get a real exponential polynomial with polynomial coefficients of degree zero or at most one. A nonzero $\sum P_j(t)e^{\lambda_j t}$ with distinct real $\lambda_j$ and nonzero real $P_j$ has at most $\sum_j(1+\deg P_j)-1$ distinct real zeros. Divide by the first exponential and differentiate $1+\deg P_1$ times. This removes that term and preserves all other degrees. Induction and Rolle's theorem on finite intervals give the bound and the same elimination proves independence. Decay rules out a constant nonzero part.
+
+Split each part at zeros and critical points. Summing the oscillatory estimate on at most $3s$ intervals per part by Cauchy--Schwarz, then using inversion and Plancherel, gives $|g(x)|^2\le 54s\norm g_2^2/(2\pi |x|)$. For $0<a\le2$ take $b=(a/2)|x|^{a-2}$. Concavity of $u^{a/2}$ gives $w_a(t)/w_a(x)\ge e^{-b(t^2-x^2)}$. Scaling the Gaussian bound proves the result.
+\end{proof}
+
+Together with \eqref{eq:center} and \eqref{eq:decay} this proves the unrestricted upper order for both Gaussian and Laplace laws. The lower bounds in Section~\ref{sec:lower} can be read immediately after this section.
+
+
+\section{Interpolation for a tilted quadratic weight}\label{sec:local}
+
+The concavity argument ceases to apply for $a>2$. We first prove one local estimate with absolute constants. A change of variables will supply the other slopes and curvatures.
+
+\begin{lemma}\label{lem:local}
+Uniformly for $X\ge1$ and $f\in\mathcal T_s$,
+\begin{equation}\label{eq:local}
+ |f(0)|^2\le Cs\int_{-1/2}^{1/2}|f(u)|^2 e^{-Xu-Xu^2}\,du.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $f,X$ before taking an integer $N$ arbitrarily large. Put
+\[
+ q=X/N,\quad b=1/2,\quad d=1/8,\quad \beta=1/32,\quad
+ \epsilon=\beta d/16,\quad m=\lfloor\beta N\rfloor,\quad S=\sqrt{s/N}.
+\]
+Assume $q<1/2$ and $m>2s$. Our goal is a Laurent polynomial in $e^{iz}$,
+\[
+ F(z)=\sum_{k=-m}^{2m} h_k e^{ikz},\qquad
+ F(-\lambda_j/N)=1,\qquad
+ \sum_k |h_k|^2e^{-Xk/N+X(k/N)^2}\le C s/N.                 \tag{*}
+\]
+Indeed $f(0)=\sum_k h_k f(-k/N)$. By Cauchy--Schwarz the squared value is bounded by $Cs$ times
+\[
+ \frac1N\sum_{|k|\le N/2}|f(-k/N)|^2 e^{Xk/N-X(k/N)^2}.
+\]
+The Riemann limit gives \eqref{eq:local}. To obtain $(*)$ we preserve exact interpolation by writing $F=1-AB$, with $A$ vanishing at the required points. We approximate the reciprocal away from a small exceptional set at a positive height.
+
+\smallskip
+\noindent\emph{1. Control at height $bq$.}
+Use Lemma~\ref{lem:outer} with size $m$ and at most $s$ unit nodes $e^{i\lambda_j/N}$, combining coincidences. Write $A(z)=A_0(e^{iz})=\sum_{k<m}a_k e^{ikz}$, where $A_0$ is the resulting polynomial and $k\ge0$. It has $A(-\lambda_j/N)=0$ and $0<|A|\le1$ above the real axis. For $\rho=1-1/m$, \eqref{eq:rad} gives
+\[
+ \sum_k(1-\rho^{2k})|a_k|^2\le140s/m.
+\]
+By concavity $1-\rho^{2k}\ge(1-e^{-2})k/m$ for $0\le k\le m$. Thus $\sum k|a_k|^2\le Cs$ and
+\begin{equation}\label{eq:energy}
+ \norm{A'(\cdot+iv)}_2\le CNS\qquad(v\ge0)
+\end{equation}
+by Parseval. Norms of periodic functions still use $\mu$.
+
+Put $U(z)=-\log|A(z)|^2$ and write $H$ for its boundary values. For each fixed $c>0$,
+\begin{equation}\label{eq:exc}
+ \mu\{t:U(t+ibq)\ge cX\}\le C_c s/N .
+\end{equation}
+To see this, use the majorant $\min(1,U/(cX))$ and \eqref{eq:log}. The part off the selected arcs in \eqref{eq:arcs} costs at most $4s/(mcX)$. Each arc contributes at most
+\[
+ L_I/(2\pi)+C_c\sqrt{q M_I/X}\le C_c L_I.
+\]
+Indeed, outside the arc at distance $u$ use $\min(1,Cq M_I/(cXu^2))$, since $1-e^{-bq}\le bq$ and $e^{-bq}>1/2$. Now $M_I\le28mL_I^2$ and $q/X=1/N$. The threshold proportional to $X$ makes the estimate uniform.
+
+Let $E$ be the compact set of $t$ for which
+$\max_{|y|\le2dq}U(t+i(bq+y))\ge2\epsilon X$ and let $E_R$ be its closed circular $Rq$-neighborhood, empty if $E$ is empty. For every fixed $R>0$,
+\begin{equation}\label{eq:thick}
+ \mu(E_R)\le C_R S^2 .
+\end{equation}
+For $q/4\le v\le 3q/4$, $P_{e^{-v}}(u)$ is comparable to $q/(q^2+\operatorname{dist}(u,0)^2)$ by the explicit kernel formula. Translating the argument by at most $Rq$ changes the comparison by a bounded factor depending only on $R$. Nonnegativity in the Poisson formula therefore bounds $U(t+ibq)$ from below on $E_R$ by a fixed positive multiple of $2\epsilon X$. Apply \eqref{eq:exc}. Off $E$ we have $|1/A|\le e^{\epsilon X}$ on the whole indicated strip.
+
+\smallskip
+\noindent\emph{2. Approximating the reciprocal.}
+Fix $K=128$ and $L=32$, so $2d^2/K\le\epsilon$ and $(L-2)^2/(2K)\ge2\epsilon+\beta d+2$. Put $\sigma^2=KX/N^2$. With periodically extended data define
+\[
+ \chi(z)=\frac1{\sqrt{2\pi}\sigma}\int_\RR
+ e^{-(z-u)^2/(2\sigma^2)}\id_{E_L^c}(u)\,du .
+\]
+This is entire and periodic by domination on compact sets. Convolution of the constant one gives one by analytic continuation. On $|y|\le 2dq$ set $J_y=e^{y^2/(2\sigma^2)}\le e^{\epsilon X}$. The absolute value of the shifted kernel is $J_y$ times the real Gaussian. Thus
+\begin{equation}\label{eq:mask}
+ \norm{\chi(\cdot+iy)}_\infty\le J_y,\quad
+ \norm{1-\chi(\cdot+iy)}_2\le CSJ_y,\quad
+ \norm{\chi'(\cdot+iy)}_2\le CNSJ_y .
+\end{equation}
+For the last two use \eqref{eq:thick} on $\id_{E_L}$ and integrate translates. The derivative kernel has $L^1(\RR)$ norm at most $J_y(C/\sigma+|y|/\sigma^2)\le CNJ_y$. At $t\in E_2$ any contributing point has distance at least $(L-2)q$ from $t$. The two-sided Gaussian tail gives
+\begin{equation}\label{eq:masksmall}
+ |\chi(t+iy)|\le2 J_y e^{-(L-2)^2 X/(2K)}
+ \le 2 e^{-(\epsilon+\beta d+2)X}.
+\end{equation}
+
+Take $\theta(t)$ zero up to distance $q$ from $E$, one from distance $2q$ onward and linear in distance in between. Take $\theta=1$ if $E$ is empty. On $|y|\le2dq$ define
+\[
+ G(t,y)=\frac{\theta(t)\chi(t+iy)}{A(t+i(bq+y))},\qquad
+ R=G_y-iG_t=-i\theta'(t)\chi(t+iy)/A(t+i(bq+y)).
+\]
+The derivatives in $t$ are weak derivatives of Lipschitz functions, so periodic integration by parts applies. The denominator never vanishes at these heights. Where either $\theta$ or $\theta'$ contributes it is safe to use $|1/A|\le e^{\epsilon X}$. By \eqref{eq:energy} and \eqref{eq:thick}--\eqref{eq:masksmall},
+\begin{equation}\label{eq:CR}
+ \norm{G_t(\cdot,y)}_2\le CNS e^{3\epsilon X},\qquad
+ \norm{R(\cdot,y)}_2\le C q^{-1}S e^{-(\beta d+2)X}.
+\end{equation}
+In the first bound differentiating the reciprocal costs at most $e^{2\epsilon X}\norm{A'}_2$. For the second, $|\theta'|\le1/q\le N$ is supported in $E_2$ up to a null set.
+
+\smallskip
+\noindent\emph{3. Finite Laurent approximation.}
+Write $g_k(y)$ and $R_k(y)$ for the $k$th Fourier coefficients in $t$, using $e^{-ikt}$ in the integral. Then $g'_k+kg_k=R_k$. Define
+\[
+ B(z)=\sum_{|k|\le m} g_k(0)e^{ik(z-ibq)} .
+\]
+For $|y|\le dq$, use the integrating factor formula and Parseval to get
+\[
+ \left(\sum_{|k|\le m}|g_k(y)-e^{-ky}g_k(0)|^2\right)^{1/2}
+ \le |y| e^{m|y|}\sup_{|v|\le2dq}\norm{R(\cdot,v)}_2\le CS.
+\]
+Here $m|y|\le\beta dX$, so \eqref{eq:CR} absorbs the exponential.
+
+For $k>m$ start at $y_0=-2dq$ and integrate forward. For $k<-m$ start at $y_0=2dq$ and integrate backward. Each propagation factor has modulus at most one, and the endpoint factor is at most $e^{-\beta dX}$ since $|k|>\beta N$. The endpoint norm of either group is at most $\norm{G_t(\cdot,y_0)}_2/(\beta N)$ by Parseval. Accordingly the norm of each group at $y$ is at most
+\[
+ CS e^{(3\epsilon-\beta d)X}
+       +3dq\sup_{|v|\le2dq}\norm{R(\cdot,v)}_2\le CS.
+\]
+The derivative estimate retains the small factor $S$ as $N\to\infty$. Combining the three groups yields
+\[
+ \norm{B(\cdot+i(bq+y))-G(\cdot,y)}_2\le CS\qquad(|y|\le dq).
+\]
+
+\smallskip
+\noindent\emph{4. Gaussian integration.}
+Set $F=1-AB$. It has the required support and interpolates exactly. Since $|A|\le1$ on the strip, $AG=\theta\chi$ at the corresponding arguments, and $1-\theta\chi=(1-\theta)+\theta(1-\chi)$, the last estimate and \eqref{eq:thick}, \eqref{eq:mask} give
+\[
+ \sum_k |h_k|^2 e^{-2k(bq+y)}
+ =\norm{F(\cdot+i(bq+y))}_2^2
+ \le C(s/N)e^{y^2/\sigma^2}\qquad(|y|\le dq).
+\]
+Integrate against a centered Gaussian of variance $V=X/(2N^2)$ restricted to this interval, without renormalizing. On the right the extra factor costs at most $(1-1/K)^{-1/2}$. Completing the square on the left, the average of $e^{-2ky}$ on this interval is
+\[
+ e^{X k^2/N^2}\Pr\{|Z-2kV|\le dq\},\qquad Z\sim N(0,V).
+\]
+Since $|k|\le2m$, we have $|2kV|\le 2\beta q\le dq/2$. The probability is bounded below by $\Pr\{|N(0,1)|\le d/\sqrt2\}>0$ using $X\ge1$. This proves $(*)$ and the lemma.
+\end{proof}
+
+
+\begin{corollary}\label{cor:shape}
+For $r,M>0$, $b\in\RR$ and $X\ge0$, put
+\[
+ K(X)=\sup_{f\in\mathcal T_s}
+ \frac{|f(0)|^2}{\int_{-r}^r |f(u)|^2 e^{-2bXu-MXu^2}\,du}.
+\]
+With absolute comparison constants and $M/0=+\infty$,
+\begin{align*}
+ K(X)&\lesssim s\left[r^{-1}+\min\{\sqrt{MX},M/|b|\}\right],\\
+ \sup_{X\ge0}K(X)&\asymp s\max\{r^{-1},M/|b|\}.
+\end{align*}
+The first estimate is also two-sided when $b^2X\le M$.
+\end{corollary}
+\begin{proof}
+For $b^2X\le M$ restrict to $|u|\le\min(r,1/\sqrt{MX})$, using $r$ at $X=0$. The weight there is at least $e^{-3}$. Apply \eqref{eq:center} by scaling. Otherwise reflect to $b>0$, set $h=\min(2r,2b/M)$ and $Y=2bXh$. On $|v|\le1/2$,
+$e^{-2bXhv-MXh^2v^2}\ge e^{-Yv-Yv^2}$.
+For $Y\ge1$ use Lemma~\ref{lem:local} on $v\mapsto f(hv)$. For $Y<1$ the weight is at least $e^{-3/4}$, so \eqref{eq:center} suffices. The cost is $Cs/h$.
+
+For the reverse bound use $\sum_{j=0}^{s-1} e^{ijRu}$ and let $R\to\infty$ for fixed parameters. By Riemann--Lebesgue, $K(X)$ is at least $s$ divided by the mass of the weight on $[-r,r]$. For $X>0$ that mass is at most $e^{b^2X/M}\min(2r,\sqrt{\pi/(MX)})$. Take $X=0$ and $X=M/b^2$ when $b\ne0$, and send $X$ to infinity for $b=0$.
+\end{proof}
+
+For $|x|\ge1$ use $X=|x|^a$, $b=a/2$, $r=1/2$ and any $M>0$ with $2M\ge\sup_{1/2\le t\le3/2}a(a-1)t^{a-2}$. Taylor's theorem gives
+$(1+u)^a-1\le 2bu+Mu^2$ throughout $|u|\le1/2$. Apply Corollary~\ref{cor:shape} to $f(x(1+u))$ and change variables, obtaining
+\begin{equation}\label{eq:point}
+ \tau_{s,w_a,0}(x)\le C_a s/(1+|x|)\qquad(x\in\RR),
+\end{equation}
+where the bounded part uses \eqref{eq:center}. Integrate to $|x|^a=B_a s$ and use \eqref{eq:decay} beyond. This proves the unrestricted upper bound in \eqref{eq:mass}.
+
+\section{Attainment on dyadic scales and dependence on the gap}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+Fix $a>0$ and $0<\delta<2/a$. There exists $h_0>0$ depending only on these parameters such that the span with frequencies $0,h,\ldots,(s-1)h$, $h=2^{-j}h_0$, has $w_a$-leverage at least $c_{a,\delta}s/(1+|x|)$ whenever
+\[
+ 2^j\le|x|<2^{j+1},\qquad j\ge0,\qquad |x|^a\le\delta s .
+\]
+The space with $h=h_0$ also has leverage at least $c_{a,\delta}s$ throughout $|x|\le1$.
+\end{proposition}
+\begin{proof}
+Choose $0<\theta_0<\pi/4$ so small that $c_*=(2\theta_0)\cot(2\theta_0)>a\delta/2$ and set $\rho=a\delta/(2c_*)<1$, $h_0=2\theta_0$. For $\theta\in[\theta_0,2\theta_0]$ let $c_\theta=\theta\cot\theta$. For $v>0$,
+\[
+ \frac{|\sin(\theta v)|}{\sin\theta}\le v^{c_\theta},\qquad
+ c_*\le c_\theta\le1.
+\]
+Indeed $\log\sin(\theta e^u)$ has decreasing derivative $z\cot z$ for $z=\theta e^u$ up to $\pi/2$, since $\sin z\cos z\le z$. Use the tangent at zero. Beyond the first maximum of sine the right side continues increasing.
+
+For $X\ge1$ and $m=\lceil aX/(2c_\theta)\rceil$ we obtain
+\begin{equation}\label{eq:sine}
+ \left(\frac{|\sin(\theta v)|}{\sin\theta}\right)^{2m}
+ e^{X(1-v^a)}
+ \le \max(1,v^2)e^{X(1+a\log v-v^a)}
+ \le C_a e^{-v^a/2}.
+\end{equation}
+The rounding error is at most two in the exponent of $v$. Since $1+a\log v-v^a\le0$, replace $X$ by one and absorb $e\max(1,v^2)v^a$ into half the decay. The final bound extends to $v=0$.
+
+Take $x>0$ as in the assertion. Set $\theta=hx/2$, $X=x^a$, and use this $m$. If $s\ge2/(1-\rho)$, then $m\le\rho s+1$ and $l=s-m\ge(1-\rho)s/2$. With the normalized $D_l$ of Section~3 use
+\[
+ f(t)=\left(\frac{e^{iht}-1}{e^{ihx}-1}\right)^m D_l(h(t-x)).
+\]
+Its degree in $e^{iht}$ is at most $s-1$, and $f(x)=1$. Set $u=t/x$. By \eqref{eq:sine} the weighted squared modulus divided by $w_a(x)$ is bounded by $C_a e^{-|u|^a/2}|D_l(2\theta(u-1))|^2$. The last factor has integral $P/l$ on each period of length $P=\pi/\theta$. Splitting both half-lines into periods starting from zero yields
+\[
+ \frac{\int|f|^2w_a}{w_a(x)}
+ \le\frac{2C_a xP}{l}\sum_{k\ge0}e^{-(kP)^a/2}\le C_{a,\delta} x/s.
+\]
+For negative $x$ conjugate the reflection, preserving the frequencies. When $s<2/(1-\rho)$, $|x|^a\le\delta s$ bounds $x$, and the constant function suffices after decreasing $c_{a,\delta}$. Finally on $|x|\le1$ use $D_s(h_0(t-x))$ and the same period summation with $P=2\pi/h_0$, using $w_a(x)\ge e^{-1}$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:mass}]
+First suppose $\gamma>0$ and put $T=8\max(1,\gamma^{-1})$. The triangular window $(1-|t|/T)_+$ has Fourier integral at angular frequency $u$ equal to $T(\sin(Tu/2)/(Tu/2))^2$, by convolution of intervals. After division by $T$, the Gram matrix of a separated list has diagonal one and off-diagonal absolute row sums at most
+\[
+ \frac8{T^2\gamma^2}\sum_{l\ge1}l^{-2}\le\frac{16}{T^2\gamma^2}\le1/4.
+\]
+This uses the $l$th neighbor on each side. Consequently $\int |f|^2w_a\ge(3T/4)e^{-T^a}\sum|c_j|^2$. Since $|f(x)|^2\le s\sum|c_j|^2$ we get
+\[
+ \tau_{s,w_a,\gamma}(x)\le (4s/(3T)) e^{T^a-|x|^a}.
+\]
+On $|x|\ge2^{1/a}T$ integrate with cost $O_a(s)$. On the remainder use \eqref{eq:point}, giving $O_a(s\log(2+\gamma^{-1}))$ in all. Taking the smaller of this and the unrestricted estimate proves the upper bound.
+
+For the lower bound including zero gap, fix $\delta=1/a$ and take $h_0$ from Proposition~\ref{prop:lower}. On $1\le x\le R=\min((\delta s)^{1/a},h_0/\gamma)$ the dyadic spacing satisfies $h_0/2^j\ge h_0/x\ge\gamma$. Take one progression per intersected annulus and integrate the lower estimate over $[1,R]$ if nonempty. In addition use a progression of spacing $\max(1,\gamma)$, with trace $s$. Their maximum integrates to at least a constant times $s\log(2+R)$, the required order. Conversely, the maximum over $J$ fixed spaces of dimension at most $s$ integrates to at most $Js$. This proves optimality of the count.
+\end{proof}
+
+The threshold $2/a$ is the limiting slope for this sine-power construction. The argument leaves open the sharp transition range for pointwise leverage and the leading constants in \eqref{eq:mass}. All estimates use unbounded real frequencies unless a specific list or gap is stated. The lower lists in the unrestricted problem have bandwidth $O_a(s)$.
+
+\section*{Verification and scope}
+OpenAI Codex contributed extensively to mathematical exploration, proofs, checking and writing. The manuscript is primarily AI-generated and has not undergone human verification or peer review. The theorems have written analytic proofs. No formal certification is claimed. The literature comparisons concern the stated problems and normalizations. They do not establish exhaustive priority.
+
+\begin{thebibliography}{9}
+\bibitem{ELMM} Y.~C.~Eldar, J.~Li, C.~Musco and C.~Musco, \emph{Sample efficient Toeplitz covariance estimation}, \arx{1905.05643}.
+\bibitem{EMM} T.~Erd\'elyi, C.~Musco and C.~Musco, \emph{Fourier sparse leverage scores and approximate kernel learning}, NeurIPS 2020, \arx{2006.07340}.
+\bibitem{HJNO} Z.~Harchaoui, A.~Juditsky, A.~Nemirovski and D.~Ostrovskii, \emph{Adaptive denoising of signals with local shift-invariant structure}, \arx{1806.04028}.
+\bibitem{O} D.~M.~Ostrovskii, \emph{Near-optimal and tractable estimation under shift-invariance}, \arx{2411.03383}.
+\bibitem{TV} V.~Totik and P.~P.~Varj\'u, \emph{Polynomials with prescribed zeros and small norm}, Acta Sci.\ Math.\ (Szeged) \textbf{73} (2007), 593--611. \href{https://acta.hu/download.phtml?id=2957}{Journal PDF}.
+\bibitem{Z} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, \arx{2607.10501}, version 2.
+\end{thebibliography}
+\end{document}
+

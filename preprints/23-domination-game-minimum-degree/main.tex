@@ -1,0 +1,469 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={The domination game on graphs of minimum degree three and four},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\gD}{\gamma_g}
+\newcommand{\gS}{\gamma_g'}
+\newcommand{\pos}[1]{(#1)^{+}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title[The domination game and minimum degree]{The domination game on graphs of minimum degree three and four}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint, v1.0. CC BY 4.0.
+\href{https://doi.org/10.5281/zenodo.25633801}{doi:10.5281/zenodo.25633801}.}
+\date{December 25, 2026}
+\subjclass[2020]{05C57, 05C69, 91A43}
+\keywords{Domination game, game domination number, minimum degree, cubic graph, potential function}
+\begin{document}
+\begin{abstract}
+In the domination game, Dominator and Staller alternately choose
+vertices of a graph, each choice dominating at least one new vertex,
+until all vertices are dominated. Dominator wants a short game and
+Staller a long one. We prove that on $n$ vertices, with optimal play, the game lasts at most
+$n/2$ moves when Dominator starts and the minimum degree is at least
+four, and at most $7n/13$ moves when the minimum degree is at least
+three. For minimum degree exactly four and exactly three, the
+constants improve $37/72$ and $34/61$, both due to Bujt\'as. The first
+bound confirms, for minimum degree at least four, a conjecture of
+Bujt\'as, Ir\v{s}i\v{c} and Klav\v{z}ar about graphs of minimum degree at
+least two. That conjecture remains open for minimum degree two and
+three, including cubic graphs. We also give bounds for the game in which
+Staller starts. The proofs refine Bujt\'as's weight method and use no
+computation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite simple graph on $n\ge1$ vertices, not necessarily
+connected, with minimum degree $\delta(G)$. A vertex is \emph{dominated}
+once it or one of its neighbours has been chosen. In the domination game
+of Bre\v{s}ar, Klav\v{z}ar and Rall~\cite{BKR}, Dominator and Staller
+alternately choose a vertex $v$ whose closed neighbourhood $N[v]$ contains
+at least one undominated vertex. The game ends when every vertex is
+dominated. Dominator tries to minimize the number of moves and Staller to
+maximize it. With optimal play the number of moves is $\gD(G)$ if
+Dominator starts and $\gS(G)$ if Staller starts.
+
+Kinnersley, West and Zamani~\cite{KWZ} conjectured $\gD(G)\le 3n/5$ for
+graphs without isolated vertices. Henning and Kinnersley~\cite{HK} proved
+this for $\delta(G)\ge2$, and Versteegen~\cite{V} proved it in full. For
+$\delta(G)\ge2$ a smaller constant is expected.
+
+\begin{conjecture}[Bujt\'as, Ir\v{s}i\v{c}, Klav\v{z}ar~{\cite[Conjecture 1.2]{BIK}}]\label{conj}
+If $\delta(G)\ge2$, then $\gD(G)\le\lceil n/2\rceil$.
+\end{conjecture}
+
+Portier and Versteegen~\cite{PV} proved $\gD(G)\le(10n+1)/17$ under the
+same hypothesis. Conjecture~\ref{conj} holds for claw-free cubic
+graphs~\cite{BIK}. For larger minimum degree, Bujt\'as~\cite{B15} showed
+that
+\begin{equation}\label{eq:known}
+\gD(G)\le\frac{34n}{61}\ (\delta(G)=3),\qquad
+\gD(G)\le\frac{37n}{72}\ (\delta(G)=4),\qquad
+\gD(G)\le\frac{2102n}{4377}\ (\delta(G)\ge5).
+\end{equation}
+The three constants are below $0.5574$, $0.5139$ and $0.4803$. We improve
+the first two.
+
+\begin{theorem}\label{th:four}
+If $\delta(G)\ge4$, then $\gD(G)\le \dfrac n2$ and $\gS(G)\le\dfrac{4n-3}{8}$.
+\end{theorem}
+
+\begin{theorem}\label{th:three}
+If $\delta(G)\ge3$, then $\gD(G)\le\dfrac{7n}{13}$ and
+$\gS(G)\le\dfrac{7n-3}{13}$.
+\end{theorem}
+
+The scope of these statements is as follows.
+
+Theorem~\ref{th:four} gives Conjecture~\ref{conj} for $\delta(G)\ge4$. For
+$\delta(G)\ge5$ the stronger bound in~\eqref{eq:known} was already known,
+so the new case is $\delta(G)=4$. For odd $n$ the theorem gives
+$\lfloor n/2\rfloor$, one less than the conjecture asks. Since $\gD(G)$ is an integer, the bound
+$37n/72$ already implied the conjectured inequality in that case for even
+$n<72$ and odd $n<109$. The conjecture gains from Theorem~\ref{th:four}
+only at the remaining orders.
+
+Theorem~\ref{th:three} is new for $\delta(G)=3$ only, cubic graphs
+included. Its constant $7/13<0.5385$ is larger than $1/2$, and
+Conjecture~\ref{conj} remains open for $\delta(G)\in\{2,3\}$.
+
+When Staller starts, \cite{B15} gives $(34n-27)/61$ for $\delta(G)=3$,
+and the formula in its Section~5 gives $(37n-35)/72$ for $\delta(G)\ge4$.
+Theorem~\ref{th:three} is smaller than the first for $n\ge12$, and
+Theorem~\ref{th:four} is smaller than the second for $n\ge9$. For
+$\delta(G)\ge5$ the same formula is stronger than Theorem~\ref{th:four}, so
+here too the new case is $\delta(G)=4$.
+
+The method is that of~\cite{B15}. Vertices carry weights that depend on
+their state, Dominator plays greedily through a sequence of stages, and
+one bounds the average loss of weight per move. We use more stages. Each
+removes one kind of vertex, a white or a blue one, with a prescribed
+number of white neighbours. For Theorem~\ref{th:three} one stage also uses
+a blue weight that depends on the neighbours of the vertex.
+
+\section{Colours, weights and an accounting lemma}
+
+At any moment of the game a vertex is
+\begin{itemize}
+\item \emph{white} if it is not dominated,
+\item \emph{blue} if it is dominated and has a white neighbour,
+\item \emph{red} if it is dominated and has no white neighbour.
+\end{itemize}
+The legal moves are exactly the white and the blue vertices. Write
+$\omega(x)$ for the current number of white neighbours of $x$. We use three
+simple facts.
+
+\smallskip
+\noindent(F1) Dominated vertices stay dominated. Hence $\omega(x)$ never
+increases, and no vertex becomes white.
+
+\smallskip
+\noindent(F2) Let $p\le q\le\infty$. If at some moment $\omega\le p$ on all
+white vertices and $\omega\le q$ on all blue vertices, then this remains
+true for the rest of the game. A vertex that turns blue was white before,
+so it satisfies $\omega\le p\le q$.
+
+\smallskip
+\noindent(F3) A white vertex $u$ has no red neighbour. If $\delta(G)\ge d$,
+then $u$ has at least $\pos{d-\omega(u)}$ blue neighbours, where
+$\pos t=\max(t,0)$.
+
+\smallskip
+A white vertex has weight $a$ and a red vertex has weight $0$. Blue
+vertices have positive weights, given by a \emph{table}. In most stages the
+weight of a blue vertex $x$ is $w_{\omega(x)}$ for numbers
+$0<w_1\le w_2\le\cdots$, and we put $w_0=0$. The \emph{potential} $\Phi$ is
+the sum of all weights, and the \emph{gain} of a move is the decrease of
+$\Phi$ it causes.
+
+\begin{lemma}\label{lem:gain}
+Let $\delta(G)\ge d$, and let $\lambda\ge0$ satisfy
+$w_j-w_{j-1}\ge\lambda$ for all $1\le j\le\max\{\omega(x):x\text{ blue}\}$.
+Let $\omega$ be taken before the move, and let $u$ run over the white
+neighbours of the chosen vertex $v$.
+\begin{enumerate}
+\item[(i)] If $v$ is white, the gain is at least
+\[a+\lambda\pos{d-\omega(v)}+\sum_u A(\omega(u)),\qquad
+A(e)=a-w_{e-1}+\lambda\pos{d-e}.\]
+\item[(ii)] If $v$ is blue, the gain is at least
+\[w_{\omega(v)}+\sum_u B(\omega(u)),\qquad
+B(e)=a-w_e+\lambda\pos{d-1-e}.\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $U$ be the set of white vertices in $N[v]$. These are the vertices that
+become dominated. After the move $N[v]$ is dominated, so $v$ is red and has
+lost its whole weight, $a$ or $w_{\omega(v)}$. A white neighbour $u$ of $v$
+is now dominated. In case (i) it has at most $\omega(u)-1$ white neighbours
+left, because $v$ is no longer white. In case (ii) it has at most
+$\omega(u)$. As $w_j$ is nondecreasing in $j\ge0$, the loss of $u$ is at least
+$a-w_{\omega(u)-1}$ or $a-w_{\omega(u)}$, respectively. White vertices
+outside $U$ keep their weight.
+
+Consider a vertex $x\ne v$ that was blue before the move and has $t$
+neighbours in $U$. It loses $t$ white neighbours and therefore weight at
+least $t\lambda$. Over all such $x$ this gives $\lambda$ for each adjacent pair
+$(x,u)$ with $u\in U$. By (F3) each $u\in U$ has at least
+$\pos{d-\omega(u)}$ blue neighbours, and in case (ii) one of them is $v$,
+which leaves at least $\pos{d-1-\omega(u)}$ others. In case (i) the set $U$
+also contains $v$, which gives the term $\lambda\pos{d-\omega(v)}$. No
+vertex gains weight.
+\end{proof}
+
+\subsection*{The common frame of the two proofs}
+Dominator follows a list of numbered conditions, each of the form ``there is
+a white (or blue) vertex with a given number of white neighbours''. On his
+turn he takes the first condition that holds and plays any vertex
+satisfying it. The number of this condition is the \emph{stage}. In stage
+$k$ conditions $1,\dots,k-1$ fail, which bounds $\omega$ by some $p$ on white
+vertices and by some $q$ on blue vertices. In all our lists $p\le q$. By
+(F2) the bounds hold at Staller's reply and later. Hence conditions
+$1,\dots,k-1$ fail at all later turns of Dominator, and the stage number never
+decreases. Each stage has its own table, which is also used for
+Staller's reply. The tables are ordered so that changing to a later table
+never increases $\Phi$.
+
+Suppose that for some $s>0$ every move of Dominator gains at least $s$, and
+that Dominator's move and Staller's reply together gain at least $2s$. Then a
+sequence of $T$ moves starting with Dominator and ending with the game gains
+at least $sT$, also when Dominator makes the last move.
+
+\section{Minimum degree at least four}
+
+Here $d=4$ and $a=32$. We use the tables
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& $w_1$ & $w_2$ & $w_3$ & $w_j\ (j\ge4)$\\
+\midrule
+$T_1$ & 15 & 15 & 15 & 18\\
+$T_2$ & 9 & 12 & 15 & 18\\
+$T_3$ & 8 & 12 & 15 & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+No entry increases from $T_1$ to $T_2$ to $T_3$. Table~\ref{tab:four}
+lists the stages. The last two columns state what we prove: Dominator's move
+gains at least $D_k$ and any reply of Staller gains at least $S_k$.
+
+\begin{table}[ht]
+\caption{Stages for minimum degree at least four; $D_k+S_k\ge128$ and
+$D_k\ge64$.}\label{tab:four}
+\begin{tabular}{clcccccc}
+\toprule
+$k$ & Dominator plays & table & $p$ & $q$ & $\lambda$ & $D_k$ & $S_k$\\
+\midrule
+1 & white, $\omega\ge5$ & $T_1$ & $\infty$ & $\infty$ & 0 & 102 & 29\\
+2 & white, $\omega=4$ & $T_1$ & 4 & $\infty$ & 0 & 100 & 29\\
+3 & blue, $\omega\ge5$ & $T_1$ & 3 & $\infty$ & 0 & 103 & 32\\
+4 & white, $\omega=3$ & $T_2$ & 3 & 4 & 3 & 104 & 26\\
+5 & blue, $\omega=4$ & $T_3$ & 2 & 4 & 3 & 110 & 31\\
+6 & white, $\omega=2$ & $T_3$ & 2 & 3 & 3 & 98 & 31\\
+7 & blue, $\omega=3$ & $T_3$ & 1 & 3 & 3 & 105 & 38\\
+8 & white, $\omega=1$ & $T_3$ & 1 & 2 & 4 & 88 & 40\\
+9 & blue, $\omega=2$ & $T_3$ & 0 & 2 & 4 & 100 & 48\\
+10 & white, $\omega=0$ & $T_3$ & 0 & 1 & & 64 & 64\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While the game is not over there is a white vertex, so one of the
+conditions holds. We verify the last two columns with Lemma~\ref{lem:gain}.
+For Staller we list the types of legal move; a type not listed gains more by
+the same estimate.
+
+\emph{Stage 1.} $A(e),B(e)\ge32-18=14$. Dominator gains at least
+$32+5\cdot14=102$. For Staller a white vertex gains at least $32$ and a blue
+one at least $15+14=29$.
+
+\emph{Stage 2.} White vertices have $\omega\le4$, so
+$A(e)\ge32-w_3=17$ and Dominator gains at least $32+4\cdot17=100$. Staller
+gains at least $29$ as before.
+
+\emph{Stage 3.} Now $\omega\le3$ on white vertices, so
+$B(e)\ge32-w_3=17$. Dominator gains at least $18+5\cdot17=103$. Staller gains
+at least $32$ with a white vertex and at least $15+17=32$ with a blue one.
+
+\emph{Stage 4.} The differences in $T_2$ are $9,3,3,3$. We have
+\[A(1)=41,\ A(2)=29,\ A(3)=23,\qquad B(0)=41,\ B(1)=29,\ B(2)=23,\ B(3)=17.\]
+Dominator gains at least $32+3+3\cdot23=104$. Staller gains at least
+$32$ with a white vertex, at least $9+17=26$ with a blue vertex with
+$\omega=1$, and at least $12+2\cdot17=46$ with one with $\omega\ge2$.
+
+In stages 5, 6 and 7 the differences in $T_3$ are $8,4,3,3$, and
+\[A(1)=41,\ A(2)=30,\qquad B(0)=41,\ B(1)=30,\ B(2)=23.\]
+
+\emph{Stage 5.} Dominator gains at least $18+4\cdot23=110$. Staller gains at
+least $32$ with a white vertex, $8+23=31$ with a blue vertex with $\omega=1$,
+and $12+2\cdot23=58$ with one with $\omega\ge2$.
+
+\emph{Stage 6.} Dominator gains at least $32+3\cdot2+2\cdot30=98$. Staller
+gains at least $31$ as in stage 5.
+
+\emph{Stage 7.} Dominator gains at least $15+3\cdot30=105$. Staller gains at
+least $32+12=44$ with a white vertex with $\omega=0$, at least
+$32+9+41=82$ with one with $\omega=1$, at least $8+30=38$ with a blue vertex
+with $\omega=1$, and at least $12+60=72$ with one with $\omega\ge2$.
+
+In stages 8 and 9 only $w_1=8$ and $w_2=12$ occur, so $\lambda=4$ is allowed,
+and
+\[A(1)=44,\qquad B(0)=44,\ B(1)=32.\]
+
+\emph{Stage 8.} A white vertex with $\omega=1$ gains at least
+$32+12+44=88$. This is Dominator's bound. Staller gains at least
+$32+16=48$ with a white vertex with $\omega=0$, at least $8+32=40$ with a
+blue vertex with $\omega=1$, and at least $12+64=76$ with one with $\omega=2$.
+
+\emph{Stage 9.} Dominator gains at least $12+2\cdot44=100$. Staller gains at
+least $48$ with a white vertex and at least $8+44=52$ with a blue one.
+
+\emph{Stage 10.} No two white vertices are adjacent, and every blue vertex has
+exactly one white neighbour. A legal move therefore dominates exactly one
+white vertex $u$. Then $u$ and all its neighbours, at least four and all
+blue of weight $8$, become red. Every move of either player gains at least
+$32+4\cdot8=64$.
+
+\begin{proof}[Proof of Theorem~\ref{th:four}]
+By Table~\ref{tab:four} the frame applies with $s=64$. If Dominator starts,
+$\Phi$ falls from $32n$ to $0$, so $64\,\gD(G)\le32n$. If Staller starts, use
+$T_1$ for her first move. All vertices are white, so she plays a white vertex
+with $\omega\ge4$ and gains at least $32+4(32-18)=88$ by
+Lemma~\ref{lem:gain} with $\lambda=0$. If the game has $T$ moves, then
+$88+64(T-1)\le32n$, that is, $T\le n/2-3/8$.
+\end{proof}
+
+\section{Minimum degree at least three}
+
+Here $d=3$ and $a=7$. The blue weights come from the following tables.
+\begin{itemize}
+\item[$A$:] Every blue vertex has weight $4$.
+\item[$B$:] A blue vertex $x$ has weight $4$ if $\omega(x)\ge3$ or if some white
+neighbour of $x$ has $\omega\ge3$. Otherwise it has weight $3$.
+\item[$C$:] A blue vertex has weight $2,3,4,4$ for $\omega=1,2,3,{\ge}\,4$.
+\end{itemize}
+Changing from $A$ to $B$ does not increase $\Phi$. The same is true from $B$
+to $C$, since a blue vertex with $\omega\ge3$ has weight $4$ in both, and one
+with $\omega\le2$ has weight at least $3$ in $B$ and at most $3$ in $C$. By (F1)
+the weight of a blue vertex in a fixed table never increases during the game.
+
+\begin{table}[ht]
+\caption{Stages for minimum degree at least three; $D_k+S_k\ge26$ and
+$D_k\ge13$.}\label{tab:three}
+\begin{tabular}{clcccccc}
+\toprule
+$k$ & Dominator plays & table & $p$ & $q$ & $\lambda$ & $D_k$ & $S_k$\\
+\midrule
+1 & white, $\omega\ge4$ & $A$ & $\infty$ & $\infty$ & 0 & 19 & 7\\
+2 & blue, $\omega\ge5$ & $A$ & 3 & $\infty$ & 0 & 19 & 7\\
+3 & white, $\omega=3$ & $B$ & 3 & 4 & & 19 & 7\\
+4 & blue, $\omega=4$ & $C$ & 2 & 4 & 0 & 20 & 6\\
+5 & white, $\omega=2$ & $C$ & 2 & 3 & 1 & 20 & 6\\
+6 & blue, $\omega=3$ & $C$ & 1 & 3 & 1 & 22 & 8\\
+7 & white, $\omega=1$ & $C$ & 1 & 2 & 1 & 18 & 8\\
+8 & blue, $\omega=2$ & $C$ & 0 & 2 & 1 & 21 & 10\\
+9 & white, $\omega=0$ & $C$ & 0 & 1 & & 13 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Again some condition holds while the game is not over. Stage 3 is treated
+directly, and the other stages with Lemma~\ref{lem:gain}.
+
+\emph{Stages 1 and 2.} $A(e),B(e)\ge7-4=3$. Dominator gains at least
+$7+4\cdot3=19$ in stage 1 and at least $4+5\cdot3=19$ in stage 2. Staller gains
+at least $7$ with a white vertex and at least $4+3=7$ with a blue one.
+
+\emph{Stage 3, Dominator.} He plays a white $v$ with white neighbours
+$u_1,u_2,u_3$. The vertex $v$ becomes red and loses $7$. Each $u_i$ is
+now dominated and has at most $\omega(u_i)-1\le2$ white neighbours left. Let
+$y$ be one of them. Before the move $\omega(y)\le3$, and $y$ has lost the white
+neighbour $u_i$, so now $\omega(y)\le2$. Hence $u_i$ has weight at most $3$ in
+table $B$ and has lost at least $4$. No other weight has increased. The gain is at
+least $7+3\cdot4=19$.
+
+\emph{Stage 3, Staller.} A white vertex gains at least $7$. Let her play a
+blue vertex $x$, and let $u$ be a white neighbour of $x$. If $x$ has weight
+$4$, then $x$ loses $4$ and $u$ drops from $7$ to at most $4$. If $x$ has weight
+$3$, then $\omega(u)\le2$ by the definition of $B$. After the move $u$ is
+dominated with at most two white neighbours. Each of these had $\omega\le3$
+and has lost $u$, so it now has $\omega\le2$. Thus $u$ has weight at most $3$ and
+has lost at least $4$. In both cases the gain is at least $7$.
+
+\emph{Stage 4.} The difference $w_4-w_3$ is $0$, so $\lambda=0$. White
+vertices have $\omega\le2$, so $B(e)\ge7-w_2=4$. Dominator gains at least
+$4+4\cdot4=20$. Staller gains at least $7$ with a white vertex, at least
+$2+4=6$ with a blue vertex with $\omega=1$, and at least $3+8=11$ with one with
+$\omega\ge2$.
+
+From stage 5 on, blue vertices have $\omega\le3$, the differences are
+$2,1,1$, and
+\[A(1)=9,\ A(2)=6,\qquad B(0)=9,\ B(1)=6,\ B(2)=4.\]
+
+\emph{Stage 5.} Dominator gains at least $7+1+2\cdot6=20$. Staller's bounds
+are those of stage 4.
+
+\emph{Stage 6.} Dominator gains at least $4+3\cdot6=22$. Staller gains at
+least $7+3=10$ with a white vertex with $\omega=0$, at least $7+2+9=18$ with
+one with $\omega=1$, at least $2+6=8$ with a blue vertex with $\omega=1$, and at
+least $3+12=15$ with one with $\omega\ge2$.
+
+\emph{Stage 7.} Dominator gains at least $7+2+9=18$. Staller gains at least
+$8$ as in stage 6.
+
+\emph{Stage 8.} Dominator gains at least $3+2\cdot9=21$. Staller gains at
+least $10$ with a white vertex and at least $2+9=11$ with a blue one.
+
+\emph{Stage 9.} As in stage 10 of the previous section, a move dominates
+exactly one white vertex $u$, and $u$ and its neighbours, at least three and
+all blue of weight $2$, become red. Every move gains at least $7+3\cdot2=13$.
+
+\begin{proof}[Proof of Theorem~\ref{th:three}]
+By Table~\ref{tab:three} the frame applies with $s=13$. If Dominator starts,
+$13\,\gD(G)\le7n$. If Staller starts, use table $A$ for her first move. She
+plays a white vertex with $\omega\ge3$ and gains at least $7+3(7-4)=16$. If the
+game has $T$ moves, then $16+13(T-1)\le7n$, that is, $T\le(7n-3)/13$.
+\end{proof}
+
+\begin{remark}
+In Table~\ref{tab:four} equality $D_k+S_k=128$ holds only in stages 8 and
+10, and in Table~\ref{tab:three} equality $D_k+S_k=26$ holds only in stages
+1--5, 7 and 9. We do not claim that
+$7/13$ is the limit of the method, and we know no graph with
+$\delta(G)\ge3$ that shows either constant to be best possible.
+\end{remark}
+
+\section*{Verification and disclosure}
+The proofs above are complete without computation. As a check on the
+arithmetic, the supplement contains a script that recomputes both stage
+tables from Lemma~\ref{lem:gain} (stage 3 of Table~\ref{tab:three} is by
+hand), two programs that play the strategies on random graphs and
+test every permitted move of Dominator and every legal move of Staller
+against the stated bounds, and an exact solver that compares
+$\gD$ and $\gS$ with the theorems on small graphs. They found no violation.
+
+AI systems found and wrote these proofs, carried out the checks and
+the literature search, and drafted the text, under the author's
+direction. This preprint has not undergone peer review. The
+proofs have not been formalized in a proof assistant. We searched zbMATH Open,
+arXiv and citation indexes for later bounds for minimum degree three and
+four and found none. We did not have access to MathSciNet or to the
+full text of the monograph~\cite{Book}.
+
+\begin{thebibliography}{9}
+\bibitem{Book}
+B. Bre\v{s}ar, M. A. Henning, S. Klav\v{z}ar and D. F. Rall,
+\emph{Domination Games Played on Graphs}, SpringerBriefs in Mathematics,
+Springer, Cham, 2021. \doi{10.1007/978-3-030-69087-8}.
+\bibitem{BKR}
+B. Bre\v{s}ar, S. Klav\v{z}ar and D. F. Rall,
+Domination game and an imagination strategy,
+\emph{SIAM J. Discrete Math.} \textbf{24} (2010), 979--991.
+\doi{10.1137/100786800}.
+\bibitem{B15}
+Cs. Bujt\'as,
+On the game domination number of graphs with given minimum degree,
+\emph{Electron. J. Combin.} \textbf{22}(3) (2015), Paper P3.29.
+\doi{10.37236/4497}.
+\bibitem{BIK}
+Cs. Bujt\'as, V. Ir\v{s}i\v{c} and S. Klav\v{z}ar,
+$1/2$-conjectures on the domination game and claw-free graphs,
+\emph{European J. Combin.} \textbf{101} (2022), 103467.
+\doi{10.1016/j.ejc.2021.103467}. Conjecture number from
+\href{https://arxiv.org/abs/2010.14273}{arXiv:2010.14273v1}.
+\bibitem{HK}
+M. A. Henning and W. B. Kinnersley,
+Domination game: a proof of the $3/5$-conjecture for graphs with minimum
+degree at least two,
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016), 20--35.
+\doi{10.1137/140976935}.
+\bibitem{KWZ}
+W. B. Kinnersley, D. B. West and R. Zamani,
+Extremal problems for game domination number,
+\emph{SIAM J. Discrete Math.} \textbf{27} (2013), 2090--2107.
+\doi{10.1137/120884742}.
+\bibitem{PV}
+J. Portier and L. Versteegen,
+Progress towards the $1/2$-conjecture for the domination game,
+\emph{Discrete Appl. Math.} \textbf{351} (2024), 36--43.
+\doi{10.1016/j.dam.2024.03.001}.
+\bibitem{V}
+L. Versteegen,
+A proof of the $3/5$-conjecture in the domination game,
+\emph{European J. Combin.} \textbf{122} (2024), 104034.
+\doi{10.1016/j.ejc.2024.104034}.
+\end{thebibliography}
+\end{document}

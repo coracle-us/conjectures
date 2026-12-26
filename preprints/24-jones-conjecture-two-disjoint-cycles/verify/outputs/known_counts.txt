@@ -1,0 +1,12 @@
+command: ./generate 99 99 16
+e=6 graphs=1 bad=0 | (cp1,fvs2):1 | n: 4:1 t=0.0s
+e=7 graphs=0
+e=8 graphs=1 bad=0 | (cp1,fvs2):1 | n: 5:1 t=0.0s
+e=9 graphs=2 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1 | n: 5:1 6:1 t=0.0s
+e=10 graphs=2 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1 | n: 6:2 t=0.0s
+e=11 graphs=4 bad=0 | (cp2,fvs2):4 | n: 6:2 7:2 t=0.0s
+e=12 graphs=12 bad=0 | (cp1,fvs2):1 (cp2,fvs2):5 (cp2,fvs3):6 | n: 6:2 7:8 8:2 t=0.0s
+e=13 graphs=22 bad=0 | (cp2,fvs2):11 (cp2,fvs3):11 | n: 7:11 8:11 t=0.0s
+e=14 graphs=58 bad=0 | (cp1,fvs2):1 (cp2,fvs2):14 (cp2,fvs3):42 (cp3,fvs3):1 | n: 7:8 8:42 9:8 t=0.0s
+e=15 graphs=158 bad=0 | (cp2,fvs2):26 (cp2,fvs3):118 (cp2,fvs4):1 (cp3,fvs3):13 | n: 7:5 8:74 9:74 10:5 t=0.0s
+e=16 graphs=448 bad=0 | (cp1,fvs2):1 (cp2,fvs2):38 (cp2,fvs3):314 (cp2,fvs4):3 (cp3,fvs3):92 | n: 8:76 9:296 10:76 t=0.1s

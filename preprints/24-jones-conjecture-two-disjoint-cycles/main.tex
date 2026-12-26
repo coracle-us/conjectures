@@ -1,0 +1,709 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,enumitem,hyperref,url}
+\setlength{\textwidth}{6.2in}
+\setlength{\textheight}{8.6in}
+\calclayout
+\raggedbottom
+\emergencystretch=1.5em
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+ pdftitle={Jones' conjecture for planar graphs with at most two disjoint cycles},pdfauthor={Jon McBee}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem*{claim}{Claim}
+\newcommand{\cp}{\operatorname{cp}}
+\newcommand{\fvs}{\operatorname{fvs}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\step}[1]{\smallskip\noindent\textbf{#1}\ }
+\title[Jones' conjecture for at most two disjoint cycles]{Jones' conjecture for planar graphs with at most two disjoint cycles}
+\author{Jon McBee}
+\address{Independent Researcher, Coracle}
+\email{jon@coracle.us}
+\thanks{ORCID \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}. Unrefereed preprint, v1.0. CC BY 4.0.
+\href{https://doi.org/10.5281/zenodo.25640515}{doi:10.5281/zenodo.25640515}.}
+\date{December 25, 2026}
+\subjclass[2020]{05C10, 05C38, 05C70}
+\keywords{Jones' conjecture, feedback vertex set, cycle packing, disjoint cycles, planar graph}
+\begin{document}
+\begin{abstract}
+Jones' conjecture, stated by Kloks, Lee and Liu in 2002, says that a planar
+graph with at most $k$ pairwise vertex-disjoint cycles can be made acyclic by
+deleting at most $2k$ vertices. We prove the case $k=2$: every planar
+graph without three disjoint cycles has a set of at most four vertices that
+meets all cycles. The proof is by hand, and the bound is sharp. Used
+as the base of a known induction, it lowers the general planar bound from
+$3k$ to $3k-2$ for $k\ge2$. We also prove the case $k=3$ for planar
+graphs of maximum degree at most four, with a complete computer enumeration of
+the $3$-connected graphs in that class. To our knowledge, the full conjecture remains open
+for every $k\ge3$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Graphs are finite. Loops and parallel edges are allowed and count as cycles
+of length $1$ and $2$; a loop adds $2$ to the degree $d(v)$ of its vertex.
+Let $\cp(G)$ be the maximum number of pairwise vertex-disjoint cycles in $G$,
+and let $\fvs(G)$ be the minimum size of a \emph{feedback vertex set}, a set
+$X$ of vertices such that $G-X$ is acyclic. Clearly $\cp(G)\le\fvs(G)$, and
+Erd\H{o}s and P\'osa~\cite{EP} bounded $\fvs(G)$ by a function of
+$\cp(G)$ of order $k\log k$. For planar graphs a linear bound holds, and
+the following constant is expected.
+
+\begin{conjecture}[Jones' conjecture; Kloks, Lee, Liu~\cite{KLL}]\label{conj}
+Every planar graph $G$ satisfies $\fvs(G)\le2\cp(G)$.
+\end{conjecture}
+
+Three groups proved $\fvs(G)\le3\cp(G)$ for planar $G$
+independently~\cite{CGH,CFS,MYZ}. The conjecture is known for outerplanar
+graphs~\cite{KLL}, for planar graphs of maximum degree at most
+three~\cite{BDM}, and for planar graphs with a face adjacent to all other faces,
+which include the Halin graphs~\cite{BG}. For $\cp(G)\le1$ it follows
+from Lov\'asz's description of the graphs without two disjoint
+cycles~\cite{Lo}. We settle the next value.
+
+\begin{theorem}\label{th:two}
+Every planar graph $G$ with $\cp(G)\le2$ satisfies $\fvs(G)\le4$.
+\end{theorem}
+
+The degrees in Theorem~\ref{th:two} are unrestricted. The bound is attained by two disjoint
+copies of $K_4$. For planar graphs with $\cp(G)=2$ the
+earlier general bound gives $6$. Voss~\cite{Vo} is credited with showing that $6$ is
+the exact value for arbitrary graphs without three disjoint cycles.
+
+\begin{corollary}\label{co:three}
+Every planar graph $G$ with $\cp(G)\ge2$ satisfies $\fvs(G)\le3\cp(G)-2$.
+\end{corollary}
+
+Corollary~\ref{co:three} is the known induction for the factor $3$ with
+Theorem~\ref{th:two} as its base. For larger $k$ we have a result only under
+a degree condition.
+
+\begin{theorem}\label{th:four}
+Every planar graph $G$ with maximum degree at most four and $\cp(G)\le3$
+satisfies $\fvs(G)\le2\cp(G)$.
+\end{theorem}
+
+The proof of Theorem~\ref{th:four} is computer-assisted: a hand reduction
+leaves the $3$-connected graphs, which we enumerate completely.
+To our knowledge, Conjecture~\ref{conj} remains open for $\cp(G)\ge3$, and for maximum degree
+four when $\cp(G)\ge4$.
+
+Sections~\ref{sec:pre}--\ref{sec:five} prove Theorem~\ref{th:two}. We take a
+smallest counterexample and look for a short cycle that becomes
+peelable after deleting three vertices. What remains has no two disjoint
+cycles, so Lov\'asz's theorem determines it almost completely, and the
+graph is an annulus between two cycles plus very little else.
+Section~\ref{sec:cor} proves Corollary~\ref{co:three} and
+Section~\ref{sec:deg} proves Theorem~\ref{th:four}.
+
+\section{Preliminaries}\label{sec:pre}
+
+We use Lov\'asz's theorem in the following form.
+
+\begin{theorem}[Lov\'asz~\cite{Lo}, as stated in~{\cite[Theorem 3.1]{KKY}}]\label{th:lov}
+Let $G$ be a multigraph with minimum degree at least $3$ and no two disjoint
+cycles. Then $G$ is one of the following:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item $K_5$;
+\item a wheel in which some spokes may be multiple edges;
+\item $K_{3,|G|-3}$ together with a multigraph on the vertices of the
+$3$-class;
+\item a forest $F$ and a vertex $x$, possibly with loops at $x$ and with some
+edges joining $x$ to $F$.
+\end{enumerate}
+\end{theorem}
+
+In (2) we take the rim to have at least three vertices; a smaller ``wheel'' has at most
+three vertices and falls under (3) or (4).
+
+\step{Peeling.} For a set $S$ of vertices, start from $G-S$ and repeatedly
+delete a vertex with at most one remaining edge-end. Let $D(S)$ be $S$ together with
+all deleted vertices. Then $G-D(S)$ is the $2$-core of $G-S$, its largest
+subgraph with all degrees at least $2$, possibly empty. A peeled vertex lies on
+no cycle of the graph from which it is deleted. Hence
+\begin{gather}
+\fvs(G)\le|S|+\fvs(G-D(S)),\label{eq:peel}\\
+\cp(G-D(S))\le\cp(G)-1\quad\text{if $D(S)$ contains the vertex set of a cycle.}\label{eq:drop}
+\end{gather}
+
+\step{Suppressing.} Let $v$ be a vertex without a loop and with exactly two edges, to $u$ and $w$, where $u=w$ is allowed.
+\emph{Suppressing} $v$ means replacing $v$ and its two edges by one edge $uw$, a loop if $u=w$.
+Cycles correspond one to one and disjointness is preserved, so $\cp$ does
+not change. A feedback vertex set of the new graph is one of the old graph.
+
+\begin{lemma}\label{le:one}
+A planar graph with $\cp\le1$ has $\fvs\le2$.
+\end{lemma}
+\begin{proof}
+Delete vertices of degree at most $1$ and suppress vertices with two edges and no loop, as
+long as possible. If nothing is left, $\fvs=0$. If a vertex is left whose only
+edge is a loop, then no other component has a cycle, and $\fvs=1$. Otherwise
+the minimum degree is at least $3$ and Theorem~\ref{th:lov} applies. $K_5$ is
+not planar. In case (4) the set $\{x\}$ works, and in case (2) the hub with
+one rim vertex works. In case (3), if there is a loop at $z$, all cycles
+pass through $z$ since $\cp\le1$. If there is no loop, delete two vertices of the
+$3$-class; a star and isolated vertices remain.
+\end{proof}
+
+\section{A smallest counterexample}\label{sec:min}
+
+Suppose Theorem~\ref{th:two} is false, and let $G$ be a counterexample with
+the fewest vertices. So $\fvs(G)\ge5$, and $\cp(G)=2$ by Lemma~\ref{le:one}.
+
+\step{3.1.} \emph{If $D(S)$ contains the vertex set of a cycle, then
+$|S|\ge3$. If moreover $|S|=3$, then $H=G-D(S)$ has $\cp(H)=1$ and
+$\fvs(H)=2$.} By~\eqref{eq:drop}, $\cp(H)\le1$, so $\fvs(H)\le2$ by
+Lemma~\ref{le:one}, and $5\le|S|+\fvs(H)$ by~\eqref{eq:peel}. If $|S|=3$, then
+$\fvs(H)=2$ and therefore $\cp(H)=1$.
+
+\step{3.2.} \emph{$G$ is simple with minimum degree at least $3$.} A loop at
+$v$ contradicts 3.1 with $S=\{v\}$, and parallel edges $uv$ contradict it with
+$S=\{u,v\}$. A vertex of degree at most $1$ could be deleted and a vertex of
+degree $2$ suppressed, which gives a smaller counterexample.
+
+\step{3.3.} \emph{$G$ is $2$-connected.} If $G$ is disconnected, every
+component has a cycle, so there are two components, each with $\cp=1$, and
+$\fvs(G)\le4$ by Lemma~\ref{le:one}. Suppose $v$ is a cut vertex. Write $G=G_1\cup
+G_2$ with $V(G_1)\cap V(G_2)=\{v\}$ and both $G_i-v$ nonempty. All
+degrees in $G_i-v$ are at least $2$ because $G$ is simple, so $G_i-v$ has a cycle. Two
+disjoint cycles in $G_1$ together with one in $G_2-v$ would give $\cp(G)\ge3$. Hence
+$\cp(G_1)=1$, and likewise $\cp(G_2)=1$. Every cycle of $G$ lies in $G_1$ or
+$G_2$, so $\fvs(G)\le4$ by Lemma~\ref{le:one}, a contradiction.
+
+\smallskip
+Fix a drawing of $G$ on the sphere. Every face is bounded by a cycle.
+
+\step{3.4 (T).} \emph{Every vertex on a triangle has degree at least $4$.} If
+$xyz$ is a triangle and $d(x)=3$, then $S=\{y,z\}$ contradicts 3.1.
+
+\step{3.5 (P).} \emph{There are no four distinct vertices $s,t,p,q$ with
+$d(p)=d(q)=3$ such that $p$ and $q$ are both adjacent to $s$ and to $t$.}
+Otherwise take $S=\{s,t\}$. Each of $p,q$ has at most one edge left, so $D(S)$ contains the cycle
+$sptq$, contradicting 3.1.
+
+\section{Three deleted vertices}\label{sec:struct}
+
+In this section $C$ is a cycle of $G$ and $S\subseteq V(C)$ is a set of three
+vertices with $V(C)\subseteq D$, where $D=D(S)$. Let $H=G-D$. By 3.1,
+$\cp(H)=1$ and $\fvs(H)=2$. Since every component of a nonempty $2$-core
+has a cycle, $H$ is connected.
+
+\step{4.1.} The peeled vertices induce a forest $G[D\setminus S]$. Let $Q$ be
+one of its components. Then $Q$ has at most one edge to $H$. Otherwise $H$, two such
+edges and the path or vertex of $Q$ between them form a subgraph of $G-S$ with all
+degrees at least $2$, which would lie in the $2$-core. For $q\in Q$ let $e(q)$ be the
+number of edges from $q$ to $V(G)\setminus S$. Then
+\begin{equation}\label{eq:count}
+\sum_{q\in Q}e(q)\le2(|Q|-1)+1=2|Q|-1.
+\end{equation}
+There is an edge from $Q$ to $S$, since otherwise~\eqref{eq:count} would give
+a vertex of degree at most $1$ in $G$. As $V(C)\subseteq D$, the graph $G[D]$
+is connected.
+
+\step{4.2.} So $D$ lies in one face $\Phi$ of $H$. Let $R$ be the boundary of
+$\Phi$. A vertex of $H$ that is not on $R$ has no neighbour in $D$, so it has the same
+degree in $H$ as in $G$.
+
+\begin{lemma}\label{le:types}
+$R$ is a cycle, and one of the following holds.
+\begin{itemize}[nosep]
+\item\emph{Type I:} $V(H)=V(R)\cup\{h\}$ with $h\notin V(R)$, and $E(H)$
+consists of $E(R)$ and at least three edges from $h$ to distinct vertices of $R$.
+\item\emph{Type II:} $V(H)=V(R)$, and $E(H)$ consists of $E(R)$ and three edges
+$xy,yz,zx$, where $x,y,z$ are distinct vertices of $R$.
+\end{itemize}
+In both cases all neighbours of $D$ in $H$ lie on $R$.
+\end{lemma}
+
+\begin{proof}
+The last sentence is 4.2. $H$ is connected, has all degrees at least $2$ and is not a cycle. Let $H'$ arise from $H$ by
+suppressing all vertices of degree $2$. Then $H'$ is planar with minimum
+degree at least $3$, $\cp(H')=1$ and $\fvs(H')=2$. It has no loop, because the
+vertex of a loop would meet all cycles. By Theorem~\ref{th:lov}, $H'$ is of
+kind (2) or (3), since $K_5$ is not planar and kind (4) has $\fvs\le1$. We
+shall see in each case that $H'$ is $2$-connected with at least three vertices, so
+all its faces, and hence $R$, are bounded by cycles.
+
+An edge of $H'$ is a path of $H$ whose inner vertices have degree $2$ in $H$.
+Such an inner vertex lies on $R$ by 4.2, as its degree in $G$ is at least $3$, and
+then both its edges lie on $R$. So an edge of $H'$ either is a path in $R$, or is a
+single edge of $G$ not in $R$. Call an edge of the second kind \emph{plain}. Edges of
+$H'$ at a vertex not on $R$ are plain. There are no parallel plain edges since
+$G$ is simple. By (T),
+\begin{equation}\label{eq:plain}
+\parbox{.82\textwidth}{a vertex $t\notin V(R)$ with $d_{H'}(t)=3$ is on no
+triangle of $H'$ consisting of three plain edges.}
+\end{equation}
+We also use that parallel edges $ab$ of $H'$ are consecutive in the drawing whenever
+$H'-\{a,b\}$ is connected: two of them form a closed curve with $H'-\{a,b\}$
+on one side.
+
+\smallskip
+\emph{Kind (2).} Let $h$ be the hub and $t_1,\dots,t_n$ the rim, $n\ge3$.
+Parallel spokes are consecutive. The faces of $H'$ are the rim face, the triangles
+$ht_it_{i+1}$ and $2$-gons between parallel spokes.
+\begin{itemize}[nosep]
+\item $\Phi$ is the rim face. Then $h\notin V(R)$, all spokes are plain and therefore
+single, and $H$ has Type I.
+\item $\Phi$ is a $2$-gon on $h,t_1$. Then $t_2,t_3\notin V(R)$, their spokes
+are plain and single, $d_{H'}(t_2)=3$, and $ht_2t_3$
+contradicts~\eqref{eq:plain}.
+\item $\Phi$ is a triangle $ht_1t_2$ and $n\ge4$. The same argument applies to
+$ht_3t_4$.
+\item $\Phi$ is a triangle $ht_1t_2$ and $n=3$. Then $t_3\notin V(R)$, its
+edges are plain and single, and $d_{H'}(t_3)=3$. A second copy of $ht_1$ would
+be plain and would form a plain triangle with $t_3$, against~\eqref{eq:plain}; the same holds
+for $ht_2$. So $H'=K_4$ and $H$ has Type I with $t_3$ in the role of $h$.
+\end{itemize}
+
+\smallskip
+\emph{Kind (3).} Let $\{x,y,z\}$ be the $3$-class, let $m$ be the number of
+further vertices, each joined to $x,y,z$ by single edges, and let $\mu(xy)$,
+$\mu(yz)$, $\mu(zx)$ be the numbers of edges inside the $3$-class. Since $H'$
+is planar, $m\le2$.
+
+\emph{Case $m=2$}, with further vertices $p,q$. Each of $x,y,z$ has degree at least $3$, so at
+least two of the $\mu$ are positive. If exactly two are, say $\mu(xy)$ and
+$\mu(yz)$, then $H'$ is a wheel with hub $y$ and rim $x\,p\,z\,q$, which is
+kind (2). Let all three be positive. The copy of $K_{2,3}$ with classes
+$\{p,q\}$ and $\{x,y,z\}$ has three faces, bounded by $pxqy$, $pyqz$ and $pzqx$. The
+edges $xy$, $yz$, $zx$ lie in the first, second and third. So no
+face of $H'$ contains both $p$ and $q$; say $p\notin V(R)$. The face $\Phi$ lies in
+only one of the three regions; say it does not lie in that of $pyqz$. The copy of $yz$ nearest to $p$
+has both its faces in that region, so it is not on $R$ and is plain. Then
+$pyz$ contradicts~\eqref{eq:plain}.
+
+\emph{Case $m=1$}, with further vertex $p$. If some $\mu$ is zero, say
+$\mu(xy)=0$, then $H'-z$ is a tree and $\fvs(H')\le1$, a contradiction. So all three are positive. If
+some $\mu$ equals $1$, then the at most two pairs with $\mu\ge2$ have a
+common vertex, and $H'$ is a wheel with that vertex as hub, which is kind (2). So let all three be at
+least $2$. Parallel edges are consecutive, and the faces are $pxy$, $pyz$,
+$pzx$, $xyz$ and $2$-gons. If $p\in V(R)$, say $\Phi=pxy$, then no copy of
+$yz$ is on $R$, which gives parallel plain edges, a contradiction. If
+$p\notin V(R)$, then $\Phi$ is $xyz$ or a $2$-gon. The copy of an edge of $xyz$ nearest to $p$ is
+on one face at $p$ and one $2$-gon, so for some pair, say $yz$, it is not on $R$. Then $pyz$
+contradicts~\eqref{eq:plain}.
+
+\emph{Case $m=0$.} If some $\mu\le1$, say $\mu(xy)\le1$, then $H'-z$ is acyclic, a
+contradiction. So all $\mu\ge2$, and the faces are two triangles $xyz$ and $2$-gons. If
+$\Phi$ is a $2$-gon on $x,y$, then no copy of $yz$ is on $R$, which gives parallel plain
+edges. So $\Phi$ is a triangle, $R$ uses one copy of each pair, and the other copies
+are plain, so there is exactly one other copy of each. This is Type II.
+\end{proof}
+
+\step{4.3 (order).} Suppose that $D=V(C)$, that $C$ is an induced cycle and that $C$
+bounds a face of $G$. Then every edge of $G$ is in $H$, in $C$, or joins $C$ to
+$R$, and the edges of the last kind are drawn without crossings in the annulus between $C$
+and $R$. List them as $e_1,\dots,e_m$ in the cyclic order in which they leave
+$C$, and let $r_i$ be the end of $e_i$ on $R$. If the ends $r_i$ are not all equal, the sequence
+$r_1,\dots,r_m,r_1$ goes around $R$ once in one direction, with repetitions
+allowed. We call this the \emph{list direction}. The edges at one vertex of $C$ are consecutive in the list and have
+distinct ends on $R$. In every use below, some vertex of $C$ has at least two ends. We refer to these ends as the ends \emph{for} that vertex.
+
+\section{\texorpdfstring{$G$}{G} has no triangle}\label{sec:tri}
+
+Suppose $C=abc$ is a triangle, and take $S=V(C)$. Section~\ref{sec:struct}
+applies.
+
+\step{5.1.} \emph{No triangle $T$ of $G$ has an open side $U$ that contains a
+vertex and whose vertices all lie in $D\setminus S$.} Choose $T,U$ with the
+fewest vertices in $U$. These vertices induce a forest, so some $y\in U$ has at most one
+neighbour in $U$. Its other neighbours are on $T$, and there are at least two of them, so $y$ is on a
+triangle and $d(y)\ge4$ by (T). Hence $y$ is adjacent to all vertices of $T$ and to exactly one
+vertex $y'\in U$. The edges from $y$ to $T$ divide $U$ into three
+discs bounded by triangles. The one containing $y'$ contradicts the choice of $U$.
+
+\step{5.2.} \emph{$D=V(C)$, and $C$ bounds a face.} Suppose $G[D\setminus S]$
+has a component $Q$. By 4.1 some $q\in Q$ has at most one neighbour outside
+$S$: the only vertex of $Q$, or a leaf of $Q$ without an edge to $H$. So
+$q$ has two neighbours in $S$, lies on a triangle, and has degree at least $4$. Hence
+$q$ is adjacent to $a$, $b$ and $c$. The connected graph $H$ lies in one face of the $K_4$ on
+$a,b,c,q$. By 5.1 the other three faces of this $K_4$ contain no vertex, so the vertex of the $K_4$ that is
+not on the face containing $H$ has degree $3$ in $G$, against (T). So $D=V(C)$. As $H$ lies
+on one side of $C$, the other side is a face.
+
+\smallskip
+Now 4.3 applies. By (T), each of $a,b,c$ has at least two neighbours on
+$R$. Let the list consist of the edges at $a$, then those at $b$, then those at $c$.
+
+\step{5.3.} \emph{One of $a,b,c$ has exactly two neighbours on $R$.} Otherwise
+let $a_1,a_2$ be the first two ends for $a$, and define $b_1,b_2,c_1,c_2$
+likewise. The end $a_2$ comes strictly before the third end for $a$, which
+is not after $b_1$. So the arc of $R$ from $a_1$ to $a_2$ ends
+strictly before $b_1$, and the same holds for the other two arcs. The three arcs are
+disjoint and, with $a$, $b$ and $c$, give three disjoint cycles, a contradiction.
+
+\smallskip
+After renaming, $c$ has exactly two neighbours $c_1,c_2$ on $R$, and in the
+list,
+\begin{equation}\label{eq:order}
+\text{after $cc_2$ come the edges at $b$, then the edges at $a$, then $cc_1$, then $cc_2$.}
+\end{equation}
+
+\step{5.4.} \emph{Type I is impossible.} Deleting $\{h,a,b,c_1\}$ leaves the
+path $R-c_1$ and the vertex $c$ with one edge. So $\fvs(G)\le4$.
+
+\step{5.5.} \emph{Type II is impossible.} Let $x,y,z$ be as in
+Lemma~\ref{le:types}. Since $G$ is simple, each of the three open arcs of $R$
+between $x,y,z$ contains a vertex. A vertex of $R$ other than $x,y,z$ has only
+two neighbours in $H$, so it is adjacent to $a$, $b$ or $c$.
+
+(a) Let $p,p'$ be two of $x,y,z$. Deleting $\{a,b,p,p'\}$ leaves $c$ and the
+paths of $R-\{p,p'\}$, since each of $xy,yz,zx$ has an end in $\{p,p'\}$. As $\fvs(G)\ge5$, a cycle remains, so $c_1,c_2$ lie
+in the same path. This holds for every choice of $p,p'$. So $c_1,c_2$ are not
+among $x,y,z$ and lie in the same open arc, say between $x$ and $y$.
+
+(b) No edge comes between $cc_1$ and $cc_2$ in the list. So no inner vertex of the arc
+of $R$ from $c_1$ to $c_2$ in the list direction is adjacent to $a$, $b$ or $c$, and all its inner
+vertices are among $x,y,z$. If it had such an inner vertex, it would contain the whole open arc
+between $y$ and $z$, which has a vertex adjacent to $a$, $b$ or $c$. So $c_1c_2$ is an edge of $R$. Name $x,y$ so that
+$R$ reads $x\cdots c_1c_2\cdots y\cdots z\cdots$ in the list direction.
+
+(c) Since $cc_1c_2$ is a triangle, $d(c_1),d(c_2)\ge4$ by (T), and each of $c_1,c_2$ has
+a neighbour in $\{a,b\}$. The edges with end $c_1$ are consecutive in the list and include $cc_1$
+but not $cc_2$. So the edge just before $cc_1$, which is the last edge at $a$, has end
+$c_1$, and $a$ is adjacent to $c_1$. In the same way $b$ is adjacent to $c_2$.
+
+(d) Let $I$ be one of the open arcs $(y,z)$ and $(z,x)$. Each of its vertices is
+adjacent to $a$ or $b$. If there were two edges between $I$ and $\{a,b\}$,
+then $G[I\cup\{a,b\}]$ would contain a cycle, because $I$ is a path and $ab$ an edge. This
+cycle, $xyz$ and $cc_1c_2$ would be disjoint, a contradiction. So $I$ has exactly one vertex, and this
+vertex has exactly one neighbour in $\{a,b\}$. Let $(y,z)=\{v\}$ and $(z,x)=\{w\}$.
+
+(e) The open arc $(x,y)$ is $\{c_1,c_2\}$. Suppose it has a vertex $u$ between
+$x$ and $c_1$. If $u$ is adjacent to $a$, then $a$ and the arc from $u$ to $c_1$ contain a
+cycle. If not, $u$ is adjacent to $b$, so by~\eqref{eq:order} the ends for $a$ all come after $u$ and
+up to $c_1$. There are at least two, and $a$ with the arc between them contains a cycle. In both cases
+this cycle is disjoint from $bcc_2$ and $xyz$, a contradiction. A vertex between $c_2$ and
+$y$ is excluded by the mirror image, which exchanges $a$ with $b$, $c_1$ with $c_2$ and $x$ with $y$.
+
+(f) So $R=x\,c_1\,c_2\,y\,v\,z\,w$ and $V(G)=V(R)\cup\{a,b,c\}$. By~\eqref{eq:order}, in
+the order $c_2,y,v,z,w,x,c_1$ all ends for $b$ come weakly before all ends for
+$a$. Each of $v,w$ has exactly one neighbour in $\{a,b\}$.
+\begin{itemize}[nosep]
+\item If $v\sim b$ and $w\sim a$, then $b$ is not adjacent to $w,x,c_1$. Deleting
+$\{a,y,z,c_2\}$ leaves the path $v\,b\,c\,c_1\,x\,w$.
+\item If $v\sim b$ and $w\sim b$, then the ends for $a$ are among $x,c_1$. Deleting
+$\{b,x,c_1,y\}$ leaves the paths $a\,c\,c_2$ and $v\,z\,w$.
+\item If $v\sim a$ and $w\sim a$, this is the mirror image of the previous case.
+\item $v\sim a$ and $w\sim b$ is impossible by the order.
+\end{itemize}
+In each case $\fvs(G)\le4$, a contradiction. So $G$ has no triangle, and Type II does
+not occur from now on.
+
+\section{A short face}\label{sec:charge}
+
+Give each vertex $v$ the charge $4-d(v)$ and each face $f$ of length $\ell(f)$
+the charge $4-\ell(f)$. By Euler's formula the total is $8$. Let each vertex
+divide its charge equally among its $d(v)$ faces. A face $f$ with $k$ vertices
+of degree $3$ then has charge at most $4-\ell(f)+k/3$. Some face has positive charge, so
+$k>3\ell(f)-12$. As $k\le\ell(f)$ and $\ell(f)\ge4$, one of the following holds:
+\begin{equation}\label{eq:faces}
+\parbox{.82\textwidth}{$G$ has a $4$-face with a vertex of degree $3$, or a
+$5$-face with at least four vertices of degree $3$.}
+\end{equation}
+
+\section{No \texorpdfstring{$4$}{4}-face with a vertex of degree three}\label{sec:fourface}
+
+Suppose $C=u\,a\,w\,b$ bounds a face and $d(u)=3$. As there is no triangle,
+$C$ is induced. By (P) with $s,t=a,b$, we have $d(w)\ge4$. Let
+$S=\{a,b,w\}$. Then $u$ has one edge left, so $V(C)\subseteq D$ and
+Section~\ref{sec:struct} applies, with Type I. Recall that $e(q)$ counts the edges from $q$ to $V(G)\setminus S$.
+
+\step{7.1.} \emph{Every $q\in D\setminus S$ other than $u$ has $e(q)\ge2$.}
+Otherwise $q$ has at least two neighbours in $S$. They are exactly $a$ and $b$, since $aw$ and
+$bw$ are edges and there is no triangle. So $d(q)=3$, and $u,q$ contradict (P).
+
+\step{7.2.} \emph{$D=V(C)$.} A component $Q$ of $G[D\setminus S]$ without $u$
+contradicts~\eqref{eq:count} by 7.1. Let $Q$ contain $u$ and suppose $|Q|\ge2$. The one
+edge of $u$ outside $S$ goes to a vertex $q_1\in Q$. If $e(q_1)\ge3$, the sum
+in~\eqref{eq:count} is at least $1+3+2(|Q|-2)=2|Q|$, a contradiction. So $e(q_1)=2$, and $q_1$ has a
+neighbour in $S$. This is $w$, because $a$ or $b$ would give a triangle with $u$. The sum is now at least
+$1+2(|Q|-1)=2|Q|-1$, so equality holds: $Q$ has an edge to $H$, and $e(q)=2$ for all $q\in Q$ other than
+$u$. So $Q$ is a path $u\,q_1\cdots q_k$ whose last vertex has the edge to $H$, and
+$V(H)\cup\{q_2,\dots,q_k\}$ induces a connected graph. This graph contains all vertices of $G$ outside the
+three paths $u\,a\,w$, $u\,b\,w$, $u\,q_1w$, and lies in one face of their union. One of
+$a,b,q_1$ is not on the boundary of that face. Its only neighbours are $u$ and $w$, since $a,b,q_1$ are
+pairwise nonadjacent. So it has degree $2$, a contradiction.
+
+\step{7.3.} So 4.3 applies. The vertex $u$ has exactly one neighbour $u'$ on
+$R$, $a$ and $b$ have at least one each, and $w$ has at least two. In the
+list, $uu'$ is followed by the edges at $a$, at $w$ and at $b$, in this order.
+
+If $a$ has only one neighbour $a_1$ on $R$, delete $\{h,w,b,a_1\}$. The path
+$R-a_1$ and the path $a\,u$ remain, with at most one edge between them, so $\fvs(G)\le4$. Hence $a$ has at
+least two neighbours on $R$, and by symmetry so has $b$.
+
+Let $a_1,a_2$, then $w_1,w_2$, then $b_1,b_2$ be the first two ends for $a$, $w$ and $b$. The last end for
+$a$ is not the first for $w$, and the last for $w$ is not the first for $b$, since either would give a triangle.
+If the last end for $b$ were the first for $a$, it would also be $u'$, and
+$u\,a\,u'$ would be a triangle. So the arcs of $R$ from $a_1$ to $a_2$, from $w_1$ to $w_2$ and from $b_1$ to
+$b_2$ are disjoint. With $a$, $w$ and $b$ they give three disjoint cycles, a contradiction.
+
+\section{No \texorpdfstring{$5$}{5}-face with four vertices of degree three}\label{sec:five}
+
+Suppose $C=v_1v_2v_3v_4v_5$ bounds a face and $v_1,\dots,v_4$ have degree $3$. As there is no triangle, $C$ is
+induced. Let $S=\{v_2,v_3,v_5\}$. Then $v_1$ and $v_4$ each have one edge
+left, so $V(C)\subseteq D$ and Section~\ref{sec:struct} applies, with Type I.
+
+\step{8.1.} \emph{Every $q\in D\setminus S$ other than $v_1,v_4$ has
+$e(q)\ge2$.} Otherwise $q$ has at least two neighbours in $S$, but not both $v_2$ and $v_3$. So
+its neighbours in $S$ are exactly $v_5,v_2$ or exactly $v_5,v_3$, and $d(q)=3$. Then
+$q,v_1$ or $q,v_4$ contradict (P).
+
+\step{8.2.} \emph{A neighbour $q\in D\setminus S$ of $v_1$ or of $v_4$ has
+$e(q)\ge3$, and no such $q$ is adjacent to both.} Let $q$ be adjacent to $v_1$. If $q$ were adjacent to $v_5$ or $v_2$,
+there would be a triangle. If it were adjacent to $v_3$, then $v_1,v_3$ with common neighbours
+$q,v_2$ would contradict (P). So $q$ has no neighbour in $S$, and $e(q)=d(q)\ge3$. The same argument
+works for $v_4$, by symmetry. If $q$ were adjacent to both, then $v_1,v_4$ with common neighbours
+$q,v_5$ would contradict (P).
+
+\step{8.3.} \emph{$D=V(C)$.} We have $e(v_1)=e(v_4)=1$, and $v_1,v_4$ are not adjacent. Let $Q$ be a component of
+$G[D\setminus S]$. If $Q$ contains neither $v_1$ nor $v_4$, the sum
+in~\eqref{eq:count} is at least $2|Q|$. If $Q$ contains exactly one of them and $|Q|\ge2$,
+it also contains the neighbour, and the sum is at least $1+3+2(|Q|-2)=2|Q|$. If $Q$
+contains both, it contains a neighbour of each, these are different, and the sum is at
+least $1+1+3+3+2(|Q|-4)=2|Q|$. All this contradicts~\eqref{eq:count}. So
+the components are $\{v_1\}$ and $\{v_4\}$.
+
+\step{8.4.} So $G$ consists of $H$, $C$ and edges from $C$ to $R$, and each
+$v_i$ with $i\le4$ has exactly one neighbour $v_i'$ on $R$. Delete
+$\{h,v_5,v_2,v_4'\}$. The path $R-v_4'$, the vertex $v_1$ and the path $v_3v_4$ remain, and
+each of the last two has at most one edge to $R-v_4'$. So
+$\fvs(G)\le4$, a contradiction.
+
+\smallskip
+Sections~\ref{sec:fourface} and~\ref{sec:five}
+contradict~\eqref{eq:faces}. This proves Theorem~\ref{th:two}.\qed
+
+\section{Proof of Corollary~\ref{co:three}}\label{sec:cor}
+
+This is the argument of~\cite{CGH} for the factor $3$ with a better base. We use
+induction on the number of vertices. Let $k=\cp(G)$. For $k=2$ the statement is
+Theorem~\ref{th:two}, so let $k\ge3$. Deleting vertices of degree at most $1$ and
+suppressing vertices with two edges and no loop does not change $\cp$ and does not lower $\fvs$, so we may
+assume that there are none.
+
+We claim that there is a set $S$ with $|S|\le3$ such that $D(S)$ contains
+the vertex set of a cycle. A loop, a pair of parallel edges or a triangle gives such a set. If there is none
+of these, then $G$ is simple with minimum degree at least $3$ and no triangle. Draw one component of
+$G$ and use the charges of Section~\ref{sec:charge}, counting faces at a vertex
+with multiplicity. Facial walks have length at least $4$ here. So some facial walk has length $4$ with an entry of degree
+$3$, or length $5$ with at least four entries of degree $3$. The walk is
+a cycle: if it repeated a vertex, it would split into two closed walks, one of length at most
+$2$ and hence of the form $s\,t\,s$, which forces $d(t)=1$. In the first case let $S$ consist of the
+other three vertices. In the second, if $v_1,\dots,v_4$ have degree $3$, let
+$S=\{v_2,v_3,v_5\}$. This proves the claim.
+
+Let $G'=G-D(S)$. By~\eqref{eq:peel} and~\eqref{eq:drop}, $\fvs(G)\le3+\fvs(G')$ and
+$\cp(G')\le k-1$. If $\cp(G')\ge2$, induction gives
+$\fvs(G)\le3+3(k-1)-2=3k-2$. If $\cp(G')\le1$, Lemma~\ref{le:one} gives
+$\fvs(G)\le5\le3k-2$.\qed
+
+\section{Maximum degree four and three disjoint cycles}\label{sec:deg}
+
+Let $\mathcal P$ be the class of planar graphs with maximum degree at most $4$
+and $\cp\le3$. Subgraphs of graphs in $\mathcal P$ are in $\mathcal P$.
+
+\subsection*{Reduction to 3-connected graphs}
+Suppose Theorem~\ref{th:four} fails, and let $G\in\mathcal P$ have
+the fewest vertices with $\fvs(G)>2k$, where $k=\cp(G)$. By Theorem~\ref{th:two} and Lemma~\ref{le:one}, $k=3$. All
+graphs in $\mathcal P$ with fewer vertices satisfy the theorem.
+
+\step{10.1.} \emph{If $1\le|S|\le2$, then $\cp(G-S)=k$.} Otherwise
+$\fvs(G)\le|S|+2(k-1)\le2k$.
+
+\step{10.2.} \emph{$G$ is simple and connected with minimum degree at least $3$.} A loop at $v$, or
+parallel edges $uv$, contradict 10.1 with $S=\{v\}$ or $S=\{u,v\}$.
+Vertices of degree at most $1$ can be deleted and vertices of degree $2$
+suppressed, which keeps the graph in $\mathcal P$ and contradicts the choice of $G$. If $G$ is disconnected, add the
+inequalities for its components.
+
+\step{10.3.} \emph{$G$ is $2$-connected.} Suppose $v$ is a cut vertex, and write $G=G_1\cup G_2$ with
+$V(G_1)\cap V(G_2)=\{v\}$ and both $G_i-v$ nonempty. Let $k_i=\cp(G_i-v)$. By 10.1, $k_1+k_2=k$. Since
+$\cp(G_1)+k_2\le k$ and $k_1+\cp(G_2)\le k$, we get $\cp(G_i)=k_i$. Every cycle of
+$G$ lies in $G_1$ or $G_2$, so $\fvs(G)\le2k_1+2k_2=2k$, a contradiction.
+
+\step{10.4.} \emph{$G$ is $3$-connected.} Suppose $\{u,v\}$ separates $G$, and write
+$G=G_1\cup G_2$ with $V(G_1)\cap V(G_2)=\{u,v\}$, no common edge, an edge $uv$
+(if present) put into $G_1$, and both $G_i-u-v$ nonempty. Let
+$k_i=\cp(G_i-u-v)$. As in 10.3, $k_1+k_2=k$ and $\cp(G_i)=k_i$. Let $G_i^+$
+be $G_i$ with an additional edge $e$ joining $u$ and $v$.
+
+Since $G$ is $2$-connected, $u$ and $v$ both have neighbours in every
+component of $G_{3-i}-u-v$. So $G_{3-i}$ contains a $u$--$v$ path with an inner vertex, and
+$G_i^+$ arises from a subgraph of $G$ by contracting this path to an edge.
+Hence $G_i^+$ is planar. The degrees of $u$ and $v$ in $G_i$ are at most $3$, so
+$G_i^+$ has maximum degree at most $4$. It has fewer vertices than $G$, and
+$\cp(G_i^+)\le k_i+1$.
+
+Suppose $\cp(G_i^+)=k_i+1$ for both $i$. A packing of $k_i+1$ cycles in $G_i^+$ uses $e$, so $G_i$
+contains $k_i$ disjoint cycles and a $u$--$v$ path disjoint from them. The two paths form a cycle of
+$G$, because at most one of them is the edge $uv$. So $\cp(G)\ge k_1+k_2+1$, a contradiction.
+
+So $\cp(G_i^+)=k_i$ for some $i$. Let $j=3-i$. By the choice of $G$, there are
+feedback vertex sets $X_i$ of $G_i^+$ and $X_j$ of $G_j$ with $|X_i|\le2k_i$ and
+$|X_j|\le2k_j$. Suppose $G-(X_i\cup X_j)$ has a cycle. It lies neither in $G_i$ nor in $G_j$, so it
+contains a $u$--$v$ path of $G_i$ avoiding $X_i$. With $e$ this is a cycle of
+$G_i^+-X_i$, a contradiction. So $\fvs(G)\le2k$, a contradiction.
+
+\subsection*{Generating the 3-connected graphs}
+The following lemma goes back to Barnette and Gr\"unbaum~\cite{BaG}; see
+also~\cite{Sch}. We include a proof because we need the version in which all intermediate
+graphs are simple.
+
+\begin{lemma}\label{le:gen}
+Every simple $3$-connected graph can be obtained from $K_4$ through simple
+$3$-connected graphs by the following operations:
+\textup{(a)} add an edge between two nonadjacent vertices;
+\textup{(b)} subdivide an edge $ab$ by a new vertex $x$ and add an edge $xy$ to a
+vertex $y\notin\{a,b\}$;
+\textup{(c)} subdivide two distinct edges by new vertices $x$ and $y$ and add
+the edge $xy$.
+\end{lemma}
+\begin{proof}
+These operations turn a simple $3$-connected graph into a simple $3$-connected
+graph with more edges. Let $G\ne K_4$ be simple and $3$-connected. It contains a
+subdivision of $K_4$. Among all simple $3$-connected graphs $H\not\cong G$ of
+which $G$ contains a subdivision, choose one with the most edges, and let
+$J\subseteq G$ be such a subdivision. It suffices to find a graph $H'$ that arises from $H$ by one
+operation and of which $G$ contains a subdivision. Then $H'\cong G$ by the choice of $H$, and
+induction on the number of edges finishes the proof.
+
+Suppose a path $P$ of $J$ that represents an edge $ab$ of $H$ has an inner
+vertex. As $G-\{a,b\}$ is connected, $G$ has a path from an inner vertex $x$ of $P$ to a
+vertex $y$ of $J-V(P)$ with no inner vertex in $J$. Adding it to $J$ gives a subdivision of a graph
+$H'$ arising from $H$ by (b) if $y$ is a vertex of $H$, and by (c) otherwise.
+
+Now let $J=H$ be a subgraph of $G$. If $V(H)=V(G)$, add a missing edge,
+which is (a). Otherwise take a vertex $v\in V(G)\setminus V(H)$. By $3$-connectivity
+there are three paths from $v$ to distinct vertices $a,b,c$ of $H$ that share only $v$ and have no inner
+vertex in $H$. If two of $a,b,c$ are nonadjacent in $H$, say $a$ and $b$, then $G$
+contains a subdivision of $H+ab$. This graph has more edges than $H$ and fewer vertices than $G$,
+contradicting the choice of $H$. So $ab$ is an edge of $H$. Replacing it by the path from $a$ through $v$
+to $b$ and adding the path from $v$ to $c$ gives a subdivision of a graph that arises from $H$ by (b).
+\end{proof}
+
+Let $G'$ arise from $G$ by one operation. Old vertices do not lose degree, and
+$G'$ contains a subdivision of $G$, so $\cp(G')\ge\cp(G)$ and $G$ is planar if $G'$ is.
+Hence if $G'$ is in $\mathcal P$, so are all graphs before it in the sequence. A $3$-connected planar graph has only one
+drawing on the sphere up to reflection, by Whitney's theorem. So if $G'$ is planar, the new edge joins two
+points on the boundary of one face of the drawing of $G$. The operations add one, two or three
+edges. We can therefore list all simple $3$-connected graphs in $\mathcal P$
+by increasing number of edges, starting from $K_4$. We apply all operations inside faces and
+discard results with a vertex of degree above $4$ or with four disjoint cycles. Once three consecutive edge numbers
+give no graph, the list is complete.
+
+\subsection*{Result of the enumeration}
+The list has $2{,}399{,}893$ graphs, up to isomorphism, with $6$ to $33$ edges and at most
+$21$ vertices. There is none with $34$, $35$ or $36$ edges. The numbers of graphs by $(\cp,\fvs)$ are as follows.
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & $\fvs=2$ & $3$ & $4$ & $5$ & $6$\\\hline
+$\cp=1$ & $3$ &&&&\\
+$2$ & $10$ & $414$ & $114$ &&\\
+$3$ & & $2{,}374$ & $649{,}070$ & $1{,}700{,}284$ & $47{,}624$
+\end{tabular}
+\end{center}
+The split by $(\cp,\fvs)$ comes from the enumeration programs. By Theorem~\ref{th:two} and the reduction above, only the case $\cp=3$ is needed, and
+for it the bound $\fvs\le6$ for all listed graphs is enough. This proves Theorem~\ref{th:four}.\qed
+
+\smallskip
+The supplement contains the generator, a separately written checker, and a
+second enumeration program. All decisions use integers only. The checker takes the list as input. It verifies that $K_4$ is listed and that
+every listed graph has a feedback vertex set of size at most $6$. For every listed graph and every operation inside a face that respects
+the degree bound, it verifies that the result is listed or has four explicit disjoint cycles. These
+$460{,}518{,}946$ checks show that the list is complete, whatever the generator did. Without the
+restriction on $\cp$ and the degrees, the generator reproduces the known numbers of $3$-connected planar graphs with $6$ to $16$
+edges (OEIS A002840), and the second program those with $4$ to $9$ vertices (OEIS A000944).
+
+\section*{Checks and disclosure}
+
+The proof of Theorem~\ref{th:two} does not use a computer. As a test, a further program in the supplement, based on Tutte's wheel theorem, enumerated the simple
+$3$-connected planar graphs with $\cp\le2$ and at most $32$ edges, with no restriction on the degrees. No graph needed five vertices.
+
+AI systems found and wrote these proofs and programs, carried out the checks and
+the literature search, and drafted the text, under the author's direction. This
+preprint has not undergone peer review, and the proofs have not been formalized
+in a proof assistant. We searched arXiv, zbMATH Open, OpenAlex, Zenodo, GitHub
+and the web and did not find Theorem~\ref{th:two} or Theorem~\ref{th:four}. The case $\cp(G)=2$ is listed as an unproved step in a public
+formalization project~\cite{OMA}. We could not obtain two papers of Voss on graphs without
+three, or without $k+1$, disjoint cycles~\cite{Vo67,Vo}, and know the second only through
+later citations. We also did not see the full text of~\cite{KLL,CFS,MYZ,Lo,BaG}, which we cite through later papers.
+
+\begin{thebibliography}{99}
+\bibitem{BaG}
+D. W. Barnette and B. Gr\"unbaum,
+On Steinitz's theorem concerning convex $3$-polytopes and on some properties of planar graphs,
+in: \emph{The Many Facets of Graph Theory}, Lecture Notes in Math. 110, Springer, 1969, 27--40.
+\doi{10.1007/BFb0060102}.
+\bibitem{BG}
+P. B\"arnkopf and E. Gy\H{o}ri,
+Jones' conjecture for Halin graphs and a bit more,
+\emph{Ann. Comb.} \textbf{30}(4), 1243--1249, published online 2025.
+\doi{10.1007/s00026-025-00800-y}.
+\bibitem{BDM}
+M. Bonamy, F. Dross, T. Masa\v{r}\'{\i}k, A. Munaro, W. Nadara, M. Pilipczuk and M. Pilipczuk,
+Jones' conjecture in subcubic graphs,
+\emph{Electron. J. Combin.} \textbf{28}(4) (2021), Paper P4.5.
+\doi{10.37236/9192}.
+\bibitem{CGH}
+G. G. Chappell, J. Gimbel and C. Hartman,
+On cycle packings and feedback vertex sets,
+\emph{Contrib. Discrete Math.} \textbf{9}(2) (2014), 17--34.
+\doi{10.55016/ojs/cdm.v9i2.62105}.
+\bibitem{CFS}
+H.-B. Chen, H.-L. Fu and C.-H. Shih,
+Feedback vertex set on planar graphs,
+\emph{Taiwanese J. Math.} \textbf{16} (2012), 2077--2082.
+\doi{10.11650/twjm/1500406840}.
+\bibitem{EP}
+P. Erd\H{o}s and L. P\'osa,
+On independent circuits contained in a graph,
+\emph{Canad. J. Math.} \textbf{17} (1965), 347--352.
+\doi{10.4153/CJM-1965-035-8}.
+\bibitem{KKY}
+H. A. Kierstead, A. V. Kostochka and E. C. Yeager,
+On the Corr\'adi--Hajnal theorem and a question of Dirac,
+\emph{J. Combin. Theory Ser. B} \textbf{122} (2017), 121--148.
+\doi{10.1016/j.jctb.2016.05.007}. Theorem number from
+\href{https://arxiv.org/abs/1601.03791}{arXiv:1601.03791}.
+\bibitem{KLL}
+T. Kloks, C. M. Lee and J. Liu,
+New algorithms for $k$-face cover, $k$-feedback vertex set, and $k$-disjoint cycles on plane and planar graphs,
+in: \emph{Graph-Theoretic Concepts in Computer Science (WG 2002)}, Lecture Notes in Comput. Sci. 2573, Springer, 2002, 282--295.
+\doi{10.1007/3-540-36379-3_25}.
+\bibitem{Lo}
+L. Lov\'asz,
+On graphs not containing independent circuits (Hungarian),
+\emph{Mat. Lapok} \textbf{16} (1965), 289--299.
+\bibitem{MYZ}
+J. Ma, X. Yu and W. Zang,
+Approximate min-max relations on plane graphs,
+\emph{J. Comb. Optim.} \textbf{26} (2013), 127--134.
+\doi{10.1007/s10878-011-9440-0}.
+\bibitem{OMA}
+Left to Solve, \emph{Jones' conjecture}, project page and Lean files,
+\url{https://lefttosolve.com/p/opg-jones-conjecture} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/288272}{pull request 288272}, file
+\nolinkurl{reductions/opg-jones-conjecture.R1.H1.R1.H2.R1.lean},
+accessed December 25, 2026.
+\bibitem{Sch}
+J. M. Schmidt,
+Construction sequences and certifying $3$-connectivity,
+\emph{Algorithmica} \textbf{62} (2012), 192--208.
+\doi{10.1007/s00453-010-9450-9}.
+\bibitem{Vo67}
+H.-J. Voss,
+\"Uber die Anzahl von Knotenpunkten, die in einem Graphen, der keine drei unabh\"angigen Kreise enth\"alt, alle Kreise repr\"asentieren,
+\emph{Wiss. Z. Tech. Hochsch. Ilmenau} \textbf{13} (1967), 413--418.
+\bibitem{Vo}
+H.-J. Voss,
+Eigenschaften von Graphen, die keine $k+1$ knotenfremde Kreise enthalten,
+\emph{Math. Nachr.} \textbf{40} (1969), 19--25.
+\doi{10.1002/mana.19690400104}.
+\end{thebibliography}
+\end{document}

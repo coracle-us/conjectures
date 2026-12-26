@@ -1,0 +1,34 @@
+command: ./generate 3 4 96 k3.txt
+e=6 graphs=1 bad=0 | (cp1,fvs2):1 | n: 4:1 t=0.0s
+e=7 graphs=0
+e=8 graphs=1 bad=0 | (cp1,fvs2):1 | n: 5:1 t=0.0s
+e=9 graphs=2 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1 | n: 5:1 6:1 t=0.0s
+e=10 graphs=1 bad=0 | (cp2,fvs2):1 | n: 6:1 t=0.0s
+e=11 graphs=3 bad=0 | (cp2,fvs2):3 | n: 6:1 7:2 t=0.0s
+e=12 graphs=8 bad=0 | (cp2,fvs2):2 (cp2,fvs3):6 | n: 6:1 7:5 8:2 t=0.0s
+e=13 graphs=11 bad=0 | (cp2,fvs2):3 (cp2,fvs3):8 | n: 7:2 8:9 t=0.0s
+e=14 graphs=25 bad=0 | (cp2,fvs3):24 (cp3,fvs3):1 | n: 8:17 9:8 t=0.0s
+e=15 graphs=58 bad=0 | (cp2,fvs3):46 (cp2,fvs4):1 (cp3,fvs3):11 | n: 8:6 9:47 10:5 t=0.0s
+e=16 graphs=120 bad=0 | (cp2,fvs3):75 (cp2,fvs4):2 (cp3,fvs3):43 | n: 8:1 9:55 10:64 t=0.1s
+e=17 graphs=309 bad=0 | (cp2,fvs3):109 (cp2,fvs4):9 (cp3,fvs3):179 (cp3,fvs4):12 | n: 9:14 10:257 11:38 t=0.2s
+e=18 graphs=750 bad=0 | (cp2,fvs3):91 (cp2,fvs4):33 (cp3,fvs3):421 (cp3,fvs4):205 | n: 9:1 10:230 11:506 12:13 t=0.5s
+e=19 graphs=1919 bad=0 | (cp2,fvs3):47 (cp2,fvs4):40 (cp3,fvs3):694 (cp3,fvs4):1138 | n: 10:41 11:1403 12:475 t=1.5s
+e=20 graphs=4928 bad=0 | (cp2,fvs3):8 (cp2,fvs4):24 (cp3,fvs3):729 (cp3,fvs4):4165 (cp3,fvs5):2 | n: 10:3 11:899 12:3822 13:204 t=4.5s
+e=21 graphs=12255 bad=0 | (cp2,fvs4):5 (cp3,fvs3):296 (cp3,fvs4):11913 (cp3,fvs5):41 | n: 11:125 12:7204 13:4886 14:40 t=12.9s
+e=22 graphs=30007 bad=0 | (cp3,fvs4):29621 (cp3,fvs5):386 | n: 11:3 12:3361 13:23598 14:3045 t=35.4s
+e=23 graphs=66650 bad=0 | (cp3,fvs4):63625 (cp3,fvs5):3025 | n: 12:311 13:28871 14:36598 15:870 t=91.1s
+e=24 graphs=138060 bad=0 | (cp3,fvs4):116374 (cp3,fvs5):21683 (cp3,fvs6):3 | n: 12:5 13:8431 14:101349 15:28181 16:94 t=214.8s
+e=25 graphs=248204 bad=0 | (cp3,fvs4):155875 (cp3,fvs5):92294 (cp3,fvs6):35 | n: 13:460 14:69239 15:167999 16:10506 t=458.1s
+e=26 graphs=382247 bad=0 | (cp3,fvs4):142217 (cp3,fvs5):239785 (cp3,fvs6):245 | n: 13:3 14:9876 15:231767 16:139013 17:1588 t=869.3s
+e=27 graphs=485701 bad=0 | (cp3,fvs4):87964 (cp3,fvs5):396475 (cp3,fvs6):1262 | n: 14:175 15:67608 16:362266 17:55613 18:39 t=1415.4s
+e=28 graphs=472277 bad=0 | (cp3,fvs4):31499 (cp3,fvs5):436285 (cp3,fvs6):4493 | n: 15:2868 16:182944 17:277500 18:8965 t=2021.8s
+e=29 graphs=334541 bad=0 | (cp3,fvs4):4462 (cp3,fvs5):319754 (cp3,fvs6):10325 | n: 15:6 16:15382 17:219264 18:99657 19:232 t=2506.3s
+e=30 graphs=161532 bad=0 | (cp3,fvs5):146666 (cp3,fvs6):14866 | n: 16:73 17:32408 18:115207 19:13841 20:3 t=2761.8s
+e=31 graphs=50399 bad=0 | (cp3,fvs5):38800 (cp3,fvs6):11599 | n: 17:442 18:27431 19:22351 20:175 t=2847.1s
+e=32 graphs=9166 bad=0 | (cp3,fvs5):5013 (cp3,fvs6):4153 | n: 18:979 19:7804 20:382 21:1 t=2864.4s
+e=33 graphs=718 bad=0 | (cp3,fvs5):75 (cp3,fvs6):643 | n: 19:611 20:105 21:2 t=2867.7s
+e=34 graphs=0
+e=35 graphs=0
+e=36 graphs=0
+three consecutive empty levels: enumeration complete
+exit 0

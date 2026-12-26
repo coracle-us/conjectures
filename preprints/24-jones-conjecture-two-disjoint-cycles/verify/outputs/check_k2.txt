@@ -1,0 +1,5 @@
+command: ./check 2 4 k2.txt
+read 541 graphs
+steps checked 54730: listed 6745, with 3 disjoint cycles 47985 (distinct 13020)
+feedback vertex numbers: 2:13 3:414 4:114
+ALL CHECKS PASSED

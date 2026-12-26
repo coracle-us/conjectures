@@ -1,0 +1,3 @@
+command: ./check 2 4 k2cut.txt
+read 540 graphs
+FAIL: child neither listed nor with K+1 disjoint cycles

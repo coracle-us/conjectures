@@ -1,0 +1,25 @@
+command: ./second_enumeration maps 12
+maps with 1 edges: 2, with cp<=3: 2
+maps with 2 edges: 4, with cp<=3: 4
+maps with 3 edges: 10, with cp<=3: 10
+maps with 4 edges: 27, with cp<=3: 27
+maps with 5 edges: 81, with cp<=3: 81
+maps with 6 edges: 289, with cp<=3: 289
+maps with 7 edges: 1112, with cp<=3: 1108
+maps with 8 edges: 4746, with cp<=3: 4699
+maps with 9 edges: 21611, with cp<=3: 21095
+maps with 10 edges: 104132, with cp<=3: 99310
+maps with 11 edges: 523070, with cp<=3: 481814
+maps with 12 edges: 2715732, with cp<=3: 2386140
+cp=0 cc=0: 3857
+cp=1 cc=1: 300059
+cp=1 cc=2: 20728
+cp=2 cc=2: 1371844
+cp=2 cc=3: 17929
+cp=3 cc=3: 1278075
+cp=3 cc=4: 2087
+cp=4 cc=4: 346325
+cp=4 cc=5: 26
+cp=5 cc=5: 29279
+cp=6 cc=6: 607
+TOTAL 3370816 maps, violations: 0

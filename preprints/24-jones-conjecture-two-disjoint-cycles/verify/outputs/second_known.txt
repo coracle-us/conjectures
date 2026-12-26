@@ -1,0 +1,26 @@
+command: ./second_enumeration poly 99 99 9
+edges 6: 1 graphs
+edges 8: 1 graphs
+edges 9: 2 graphs
+edges 10: 2 graphs
+edges 11: 4 graphs
+edges 12: 12 graphs
+edges 13: 22 graphs
+edges 14: 58 graphs
+edges 15: 153 graphs
+edges 16: 372 graphs
+edges 17: 671 graphs
+edges 18: 782 graphs
+edges 19: 558 graphs
+edges 20: 219 graphs
+edges 21: 50 graphs
+cp=1 total 7; by n: 4:1 5:2 6:1 7:1 8:1 9:1
+cp=2 total 1681; by n: 6:6 7:33 8:256 9:1386
+cp=3 total 1219; by n: 9:1219
+cp=1 cc=2: 7
+cp=2 cc=2: 202
+cp=2 cc=3: 1422
+cp=2 cc=4: 57
+cp=3 cc=3: 979
+cp=3 cc=4: 240
+TOTAL 2907 graphs, 32691 children tried, violations of cc<=2cp: 0

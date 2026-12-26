@@ -1,0 +1,41 @@
+command: ./second_enumeration poly 4 3 0
+edges 6: 1 graphs
+edges 8: 1 graphs
+edges 9: 2 graphs
+edges 10: 1 graphs
+edges 11: 3 graphs
+edges 12: 8 graphs
+edges 13: 11 graphs
+edges 14: 25 graphs
+edges 15: 58 graphs
+edges 16: 120 graphs
+edges 17: 309 graphs
+edges 18: 750 graphs
+edges 19: 1919 graphs
+edges 20: 4928 graphs
+edges 21: 12255 graphs
+edges 22: 30007 graphs
+edges 23: 66650 graphs
+edges 24: 138060 graphs
+edges 25: 248204 graphs
+edges 26: 382247 graphs
+edges 27: 485701 graphs
+edges 28: 472277 graphs
+edges 29: 334541 graphs
+edges 30: 161532 graphs
+edges 31: 50399 graphs
+edges 32: 9166 graphs
+edges 33: 718 graphs
+cp=1 total 3; by n: 4:1 5:2
+cp=2 total 538; by n: 6:4 7:9 8:35 9:92 10:179 11:160 12:57 13:2
+cp=3 total 2399352; by n: 9:33 10:421 11:2814 12:15134 13:66451 14:220322 15:499299 16:710278 17:586815 18:252278 19:44839 20:665 21:3
+cp=1 cc=2: 3
+cp=2 cc=2: 10
+cp=2 cc=3: 414
+cp=2 cc=4: 114
+cp=3 cc=3: 2374
+cp=3 cc=4: 649070
+cp=3 cc=5: 1700284
+cp=3 cc=6: 47624
+TOTAL 2399893 graphs, 460518946 children tried, violations of cc<=2cp: 0
+exit 0

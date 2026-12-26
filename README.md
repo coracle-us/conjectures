@@ -8,6 +8,8 @@ Mathematical proofs, explicit counterexamples, frontier advances, complete Lean 
 
 > **Important Notice:** These are unrefereed mathematical proofs, standalone preprints, Lean 4 formalizations, and reproducible verification packages, not peer-reviewed journal publications. Every claim carries an explicit, strictly honest scope label below, in [`formal/README.md`](formal/README.md), and in [`CONTENTS.md`](CONTENTS.md). Please cite original conjecture publications and prior-priority work separately.
 
+[**Jones' conjecture for planar graphs with at most two disjoint cycles**](preprints/24-jones-conjecture-two-disjoint-cycles/) · December 25, 2026 · The case of two disjoint cycles, proved by hand; three for maximum degree four, computer-assisted; the full conjecture remains open; no Lean formalization · [PDF](preprints/24-jones-conjecture-two-disjoint-cycles/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25640515)
+
 [**The domination game on graphs of minimum degree three and four**](preprints/23-domination-game-minimum-degree/) · December 25, 2026 · Bounds $n/2$ and $7n/13$, proved by hand, no Lean formalization · [PDF](preprints/23-domination-game-minimum-degree/main.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25633801)
 
 [**Sixteen preprints from December 13, 2026**](preprints/2026-12-13.md) · Analysis, combinatorics, algebraic geometry, representation theory, quantum information and research methodology. [Additional research results](preprints/2026-12-13-results.md)

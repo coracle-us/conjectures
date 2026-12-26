@@ -1,0 +1,7 @@
+command: ./check 3 4 k3.txt 5 8
+read 2399893 graphs
+done 100000
+done 200000
+steps checked 57593307: listed 5278353, with 4 disjoint cycles 52314954 (distinct 32960780)
+feedback vertex numbers: 2:1 3:344 4:81080 5:212649 6:5912
+ALL CHECKS PASSED

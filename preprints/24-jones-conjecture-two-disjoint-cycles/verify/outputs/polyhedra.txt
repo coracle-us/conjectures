@@ -1,0 +1,29 @@
+command: ./polyhedra_cp2 2 32 3000
+e=6 graphs=1 maxdeg<=4:1 bad=0 | (cp1,fvs2):1 | n: 4:1 t=0.0s
+e=7 graphs=0 maxdeg<=4:0 bad=0 | | n: t=0.0s
+e=8 graphs=1 maxdeg<=4:1 bad=0 | (cp1,fvs2):1 | n: 5:1 t=0.0s
+e=9 graphs=2 maxdeg<=4:2 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1 | n: 5:1 6:1 t=0.0s
+e=10 graphs=2 maxdeg<=4:1 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1 | n: 6:2 t=0.0s
+e=11 graphs=4 maxdeg<=4:3 bad=0 | (cp2,fvs2):4 | n: 6:2 7:2 t=0.0s
+e=12 graphs=12 maxdeg<=4:8 bad=0 | (cp1,fvs2):1 (cp2,fvs2):5 (cp2,fvs3):6 | n: 6:2 7:8 8:2 t=0.0s
+e=13 graphs=22 maxdeg<=4:11 bad=0 | (cp2,fvs2):11 (cp2,fvs3):11 | n: 7:11 8:11 t=0.0s
+e=14 graphs=57 maxdeg<=4:24 bad=0 | (cp1,fvs2):1 (cp2,fvs2):14 (cp2,fvs3):42 | n: 7:8 8:42 9:7 t=0.0s
+e=15 graphs=145 maxdeg<=4:47 bad=0 | (cp2,fvs2):26 (cp2,fvs3):118 (cp2,fvs4):1 | n: 7:5 8:74 9:63 10:3 t=0.0s
+e=16 graphs=356 maxdeg<=4:77 bad=0 | (cp1,fvs2):1 (cp2,fvs2):38 (cp2,fvs3):314 (cp2,fvs4):3 | n: 8:76 9:233 10:47 t=0.1s
+e=17 graphs=779 maxdeg<=4:118 bad=0 | (cp2,fvs2):66 (cp2,fvs3):693 (cp2,fvs4):20 | n: 8:38 9:425 10:304 11:12 t=0.2s
+e=18 graphs=1482 maxdeg<=4:124 bad=0 | (cp1,fvs2):1 (cp2,fvs2):99 (cp2,fvs3):1299 (cp2,fvs4):83 | n: 8:14 9:397 10:899 11:171 12:1 t=0.5s
+e=19 graphs=2341 maxdeg<=4:87 bad=0 | (cp2,fvs2):164 (cp2,fvs3):2011 (cp2,fvs4):166 | n: 9:202 10:1270 11:830 12:39 t=1.3s
+e=20 graphs=3222 maxdeg<=4:32 bad=0 | (cp1,fvs2):1 (cp2,fvs2):257 (cp2,fvs3):2758 (cp2,fvs4):206 | n: 9:49 10:972 11:1843 12:357 13:1 t=2.7s
+e=21 graphs=4127 maxdeg<=4:5 bad=0 | (cp2,fvs2):420 (cp2,fvs3):3527 (cp2,fvs4):180 | n: 9:11 10:412 11:2239 12:1400 13:65 t=5.2s
+e=22 graphs=5147 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):664 (cp2,fvs3):4330 (cp2,fvs4):152 | n: 10:115 11:1583 12:2902 13:547 t=9.1s
+e=23 graphs=6531 maxdeg<=4:0 bad=0 | (cp2,fvs2):1078 (cp2,fvs3):5309 (cp2,fvs4):144 | n: 10:19 11:718 12:3547 13:2147 14:100 t=14.8s
+e=24 graphs=8355 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):1724 (cp2,fvs3):6484 (cp2,fvs4):146 | n: 10:5 11:207 12:2768 13:4551 14:824 t=23.5s
+e=25 graphs=10951 maxdeg<=4:0 bad=0 | (cp2,fvs2):2791 (cp2,fvs3):8006 (cp2,fvs4):154 | n: 11:48 12:1464 13:6065 14:3233 15:141 t=36.6s
+e=26 graphs=14567 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):4483 (cp2,fvs3):9921 (cp2,fvs4):162 | n: 11:8 12:593 13:5485 14:7322 15:1159 t=56.5s
+e=27 graphs=19925 maxdeg<=4:0 bad=0 | (cp2,fvs2):7252 (cp2,fvs3):12498 (cp2,fvs4):175 | n: 11:3 12:177 13:3750 14:10966 15:4835 16:194 t=87.1s
+e=28 graphs=27827 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):11685 (cp2,fvs3):15957 (cp2,fvs4):184 | n: 12:46 13:1993 14:12056 15:12090 16:1642 t=135.8s
+e=29 graphs=39907 maxdeg<=4:0 bad=0 | (cp2,fvs2):18900 (cp2,fvs3):20810 (cp2,fvs4):197 | n: 12:6 13:833 14:10222 15:21251 16:7344 17:251 t=213.2s
+e=30 graphs=58537 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):30502 (cp2,fvs3):27827 (cp2,fvs4):207 | n: 12:2 13:247 14:6858 15:28020 16:21155 17:2255 t=338.4s
+e=31 graphs=87593 maxdeg<=4:0 bad=0 | (cp2,fvs2):49336 (cp2,fvs3):38037 (cp2,fvs4):220 | n: 13:55 14:3430 15:28682 16:43565 17:11540 18:321 t=544.1s
+e=32 graphs=133489 maxdeg<=4:0 bad=0 | (cp1,fvs2):1 (cp2,fvs2):79706 (cp2,fvs3):53552 (cp2,fvs4):230 | n: 13:7 14:1298 15:22481 16:67734 17:38752 18:3217 t=889.4s
+exit 0

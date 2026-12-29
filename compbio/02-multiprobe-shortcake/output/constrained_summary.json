@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "constraint_set": "Homo4+GG", "k": 6, "legal_edges": 3931, "legal_pals": 63, "M_F": 1997, "I_F": 112, "F_odd": 0, "N0": 56, "mcmf_lp_lower_bound": 119, "exact_circ_cost": 119, "L_circ": 2116, "circular_file": "output/constrained_homo4_gg_k6_circular.txt", "circular_sha256": "374dce6bfe3e98bbe2aad0c75265fb5fde9c8840adc3ca9921d0bb95fd0ed675",
+      "bounded_libraries": [
+        {"L": 36, "W": 31, "counting_lb": 65, "flow_lower_bound": 65, "num_probes": 65, "excess_windows": 0, "total_windows": 1997, "total_bp": 2322, "circ_sliced_probes": 69, "probes_saved_vs_circ_slice": 4, "sha256": "09e58df3bf5412a128653fb803e1a7a6325202e9cce4fff9dcec07265db3855e", "probe_file": "output/constrained_homo4_gg_k6_L36_probes.txt"},
+        {"L": 60, "W": 55, "counting_lb": 37, "flow_lower_bound": 37, "num_probes": 37, "excess_windows": 32, "total_windows": 2029, "total_bp": 2214, "circ_sliced_probes": 39, "probes_saved_vs_circ_slice": 2, "sha256": "d129618126ecb28144adb52a8d047d7c6faefac62bb6fa14093ebadab1737c24", "probe_file": "output/constrained_homo4_gg_k6_L60_probes.txt"},
+        {"L": 150, "W": 145, "counting_lb": 14, "flow_lower_bound": 15, "num_probes": 15, "excess_windows": 76, "total_windows": 2073, "total_bp": 2148, "circ_sliced_probes": 15, "probes_saved_vs_circ_slice": 0, "sha256": "f6ed513596aae0ebeb791758b4dc69fedb5a95a34dbbf0a20578f4784a347284", "probe_file": "output/constrained_homo4_gg_k6_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo4+GG", "k": 7, "legal_edges": 15512, "legal_pals": 0, "M_F": 7756, "I_F": 198, "F_odd": 4, "N0": 101, "mcmf_lp_lower_bound": 327, "exact_circ_cost": 334, "L_circ": 8090, "circular_file": "output/constrained_homo4_gg_k7_circular.txt", "circular_sha256": "0af44e1b7c6c356fb2583e36a2bd90090853a42294b803b1457c8001cbdf1230",
+      "bounded_libraries": [
+        {"L": 36, "W": 30, "counting_lb": 259, "flow_lower_bound": 259, "num_probes": 259, "excess_windows": 0, "total_windows": 7756, "total_bp": 9310, "circ_sliced_probes": 270, "probes_saved_vs_circ_slice": 11, "sha256": "0cddee538dc10059664885c64d7ca330aeb0165a9a42ac464169d58503740bc1", "probe_file": "output/constrained_homo4_gg_k7_L36_probes.txt"},
+        {"L": 60, "W": 54, "counting_lb": 144, "flow_lower_bound": 144, "num_probes": 144, "excess_windows": 0, "total_windows": 7756, "total_bp": 8620, "circ_sliced_probes": 150, "probes_saved_vs_circ_slice": 6, "sha256": "b29c328dbee6c89c8aa6a7dd51b74eca4367af9ed3892f9158e960d321213087", "probe_file": "output/constrained_homo4_gg_k7_L60_probes.txt"},
+        {"L": 150, "W": 144, "counting_lb": 54, "flow_lower_bound": 55, "num_probes": 55, "excess_windows": 138, "total_windows": 7894, "total_bp": 8224, "circ_sliced_probes": 57, "probes_saved_vs_circ_slice": 2, "sha256": "affb3a3667a83c0d3657692b0d90845023b2835680d5b5d4d28e889ccd49a418", "probe_file": "output/constrained_homo4_gg_k7_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo4+GG", "k": 8, "legal_edges": 61214, "legal_pals": 248, "M_F": 30731, "I_F": 1012, "F_odd": 0, "N0": 506, "mcmf_lp_lower_bound": 1977, "exact_circ_cost": 1977, "L_circ": 32708, "circular_file": "output/constrained_homo4_gg_k8_circular.txt", "circular_sha256": "8a1292bccbf1d524785abe5d05283f9bfd37fc98d54e1c40807c5daf6ee28e01",
+      "bounded_libraries": [
+        {"L": 36, "W": 29, "counting_lb": 1060, "flow_lower_bound": 1060, "num_probes": 1060, "excess_windows": 0, "total_windows": 30731, "total_bp": 38151, "circ_sliced_probes": 1128, "probes_saved_vs_circ_slice": 68, "sha256": "f91268baeb4e77c2db15ebf0a1ae58db62c6b72b0e09d4adaad512a4086df225", "probe_file": "output/constrained_homo4_gg_k8_L36_probes.txt"},
+        {"L": 60, "W": 53, "counting_lb": 580, "flow_lower_bound": 580, "num_probes": 583, "excess_windows": 0, "total_windows": 30731, "total_bp": 34812, "circ_sliced_probes": 618, "probes_saved_vs_circ_slice": 35, "sha256": "4690bb11f4fcdeb10ce6a1f4ce57bb0dad71cbd2b8d21e543f714f8d28636b0c", "probe_file": "output/constrained_homo4_gg_k8_L60_probes.txt"},
+        {"L": 150, "W": 143, "counting_lb": 215, "flow_lower_bound": 222, "num_probes": 223, "excess_windows": 961, "total_windows": 31692, "total_bp": 33253, "circ_sliced_probes": 229, "probes_saved_vs_circ_slice": 6, "sha256": "9cb34a11eb24cf8291b6c63a698c24dd2379de3679ce3d211b3414ba0cae53fc", "probe_file": "output/constrained_homo4_gg_k8_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo4+GG", "k": 9, "legal_edges": 241564, "legal_pals": 0, "M_F": 120782, "I_F": 3123, "F_odd": 13, "N0": 1568, "mcmf_lp_lower_bound": 7760, "exact_circ_cost": 7794, "L_circ": 128576, "circular_file": "output/constrained_homo4_gg_k9_circular.txt", "circular_sha256": "cb876969886622d5b1db96a6e7d61b2fae285ba0cb5eb89038086ed0ed99b202",
+      "bounded_libraries": [
+        {"L": 36, "W": 28, "counting_lb": 4314, "flow_lower_bound": 4314, "num_probes": 4314, "excess_windows": 0, "total_windows": 120782, "total_bp": 155294, "circ_sliced_probes": 4592, "probes_saved_vs_circ_slice": 278, "sha256": "fb548beb7a2f99e1fa44dd97e7e27d7088f419e220189d531e7311b2f8b2d63b", "probe_file": "output/constrained_homo4_gg_k9_L36_probes.txt"},
+        {"L": 60, "W": 52, "counting_lb": 2323, "flow_lower_bound": 2323, "num_probes": 2323, "excess_windows": 0, "total_windows": 120782, "total_bp": 139366, "circ_sliced_probes": 2473, "probes_saved_vs_circ_slice": 150, "sha256": "a6a9857f447056f02b199e681a805d113e70265b39ad52670b15c3c2eef7139a", "probe_file": "output/constrained_homo4_gg_k9_L60_probes.txt"},
+        {"L": 150, "W": 142, "counting_lb": 851, "flow_lower_bound": 872, "num_probes": 874, "excess_windows": 2977, "total_windows": 123759, "total_bp": 130751, "circ_sliced_probes": 906, "probes_saved_vs_circ_slice": 32, "sha256": "48bdd7c8d747ff9442fd3206bd3f8b830cc9aee986f49036905935fa1f23114e", "probe_file": "output/constrained_homo4_gg_k9_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo4+GG", "k": 10, "legal_edges": 953263, "legal_pals": 979, "M_F": 477121, "I_F": 13214, "F_odd": 0, "N0": 6607, "mcmf_lp_lower_bound": 37301, "exact_circ_cost": 37304, "L_circ": 514425, "circular_file": "output/constrained_homo4_gg_k10_circular.txt", "circular_sha256": "52c572a78daeab84e196516c94c2c92fefba562ffa0655092548ece630a6f032",
+      "bounded_libraries": [
+        {"L": 36, "W": 27, "counting_lb": 17672, "flow_lower_bound": 17672, "num_probes": 17677, "excess_windows": 0, "total_windows": 477121, "total_bp": 636214, "circ_sliced_probes": 19053, "probes_saved_vs_circ_slice": 1376, "sha256": "551dfe0c8650932c7762555ad24ed00174d93eeb5f2a231a92c1a2a7f8ea5078", "probe_file": "output/constrained_homo4_gg_k10_L36_probes.txt"},
+        {"L": 60, "W": 51, "counting_lb": 9356, "flow_lower_bound": 9356, "num_probes": 9360, "excess_windows": 0, "total_windows": 477121, "total_bp": 561361, "circ_sliced_probes": 10087, "probes_saved_vs_circ_slice": 727, "sha256": "25b4fd0b7cc406d88ca5ce5d034b4e40acea0bcece5abedd6029e785eed3fd16", "probe_file": "output/constrained_homo4_gg_k10_L60_probes.txt"},
+        {"L": 150, "W": 141, "counting_lb": 3384, "flow_lower_bound": 3488, "num_probes": 3500, "excess_windows": 14583, "total_windows": 491704, "total_bp": 523204, "circ_sliced_probes": 3649, "probes_saved_vs_circ_slice": 149, "sha256": "3ad7f612f75155e6482e1ff14b30e23524fa285f6de1cd092f0ffbf9f54c9268", "probe_file": "output/constrained_homo4_gg_k10_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo5+GG", "k": 6, "legal_edges": 4063, "legal_pals": 63, "M_F": 2063, "I_F": 76, "F_odd": 0, "N0": 38, "mcmf_lp_lower_bound": 77, "exact_circ_cost": 77, "L_circ": 2140, "circular_file": "output/constrained_homo5_gg_k6_circular.txt", "circular_sha256": "31b5b44fc7420c703276fb244b5f66a2f02569e3b1552f44a8d3a9e4a7254b4c",
+      "bounded_libraries": [
+        {"L": 36, "W": 31, "counting_lb": 67, "flow_lower_bound": 67, "num_probes": 67, "excess_windows": 0, "total_windows": 2063, "total_bp": 2398, "circ_sliced_probes": 70, "probes_saved_vs_circ_slice": 3, "sha256": "c36ddea10914f5451466700e9e5a636b50c5043f9dd63957df802ab840ad8815", "probe_file": "output/constrained_homo5_gg_k6_L36_probes.txt"},
+        {"L": 60, "W": 55, "counting_lb": 38, "flow_lower_bound": 38, "num_probes": 38, "excess_windows": 0, "total_windows": 2063, "total_bp": 2253, "circ_sliced_probes": 39, "probes_saved_vs_circ_slice": 1, "sha256": "76c2db10ad97af9544888956fcc47976d9e16cf989be88c42409c9ce3e2db5ea", "probe_file": "output/constrained_homo5_gg_k6_L60_probes.txt"},
+        {"L": 150, "W": 145, "counting_lb": 15, "flow_lower_bound": 15, "num_probes": 15, "excess_windows": 34, "total_windows": 2097, "total_bp": 2172, "circ_sliced_probes": 15, "probes_saved_vs_circ_slice": 0, "sha256": "a0c735ce6997032e8def69c58cdde17f48075357eb495b39a1441900af8e9705", "probe_file": "output/constrained_homo5_gg_k6_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo5+GG", "k": 7, "legal_edges": 16184, "legal_pals": 0, "M_F": 8092, "I_F": 68, "F_odd": 0, "N0": 34, "mcmf_lp_lower_bound": 108, "exact_circ_cost": 108, "L_circ": 8200, "circular_file": "output/constrained_homo5_gg_k7_circular.txt", "circular_sha256": "c5ed06928004edf3942d6acec252fb758ca4fcd47d8bf5839f4e84259f8a3d04",
+      "bounded_libraries": [
+        {"L": 36, "W": 30, "counting_lb": 270, "flow_lower_bound": 270, "num_probes": 270, "excess_windows": 0, "total_windows": 8092, "total_bp": 9712, "circ_sliced_probes": 274, "probes_saved_vs_circ_slice": 4, "sha256": "cfd28bb623ba2cf92198587e93542861a720e0737302fca89e1ec02809b2d6ce", "probe_file": "output/constrained_homo5_gg_k7_L36_probes.txt"},
+        {"L": 60, "W": 54, "counting_lb": 150, "flow_lower_bound": 150, "num_probes": 150, "excess_windows": 0, "total_windows": 8092, "total_bp": 8992, "circ_sliced_probes": 152, "probes_saved_vs_circ_slice": 2, "sha256": "d1c3119651658a371a99a544d800169a752d8d61442ea097841f0e6e84f37a15", "probe_file": "output/constrained_homo5_gg_k7_L60_probes.txt"},
+        {"L": 150, "W": 144, "counting_lb": 57, "flow_lower_bound": 57, "num_probes": 57, "excess_windows": 0, "total_windows": 8092, "total_bp": 8434, "circ_sliced_probes": 57, "probes_saved_vs_circ_slice": 0, "sha256": "d0e56e1b7b93fd6e3370cb7faf2fb124ed17f732902fcf2be5bfa34ea2c9250c", "probe_file": "output/constrained_homo5_gg_k7_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo5+GG", "k": 8, "legal_edges": 64464, "legal_pals": 252, "M_F": 32358, "I_F": 518, "F_odd": 0, "N0": 259, "mcmf_lp_lower_bound": 928, "exact_circ_cost": 928, "L_circ": 33286, "circular_file": "output/constrained_homo5_gg_k8_circular.txt", "circular_sha256": "152cc064bdfd4caca876a7080b52578f3a59669979ce9a6288c8f6f41b5f43ed",
+      "bounded_libraries": [
+        {"L": 36, "W": 29, "counting_lb": 1116, "flow_lower_bound": 1116, "num_probes": 1116, "excess_windows": 0, "total_windows": 32358, "total_bp": 40170, "circ_sliced_probes": 1148, "probes_saved_vs_circ_slice": 32, "sha256": "8c6ddc4b9a2a42f91b9a1ebe234b32b02bfd0992d57a767b620b4c88603cb2b0", "probe_file": "output/constrained_homo5_gg_k8_L36_probes.txt"},
+        {"L": 60, "W": 53, "counting_lb": 611, "flow_lower_bound": 611, "num_probes": 611, "excess_windows": 0, "total_windows": 32358, "total_bp": 36635, "circ_sliced_probes": 629, "probes_saved_vs_circ_slice": 18, "sha256": "fb5f86d9129690d521538155493a822812086783a293190a8ae611592363ec34", "probe_file": "output/constrained_homo5_gg_k8_L60_probes.txt"},
+        {"L": 150, "W": 143, "counting_lb": 227, "flow_lower_bound": 227, "num_probes": 228, "excess_windows": 56, "total_windows": 32414, "total_bp": 34010, "circ_sliced_probes": 233, "probes_saved_vs_circ_slice": 5, "sha256": "263d67b52d877d43b28b8b66f68e7f5ea816e0d583ded0ba1e82895af0f439e8", "probe_file": "output/constrained_homo5_gg_k8_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo5+GG", "k": 9, "legal_edges": 256770, "legal_pals": 0, "M_F": 128385, "I_F": 1067, "F_odd": 5, "N0": 536, "mcmf_lp_lower_bound": 2759, "exact_circ_cost": 2772, "L_circ": 131157, "circular_file": "output/constrained_homo5_gg_k9_circular.txt", "circular_sha256": "59e09f0b7439d9b826204c0cc7abfccc6306657939a440319c1d9fe3f8a44bfe",
+      "bounded_libraries": [
+        {"L": 36, "W": 28, "counting_lb": 4586, "flow_lower_bound": 4586, "num_probes": 4586, "excess_windows": 0, "total_windows": 128385, "total_bp": 165073, "circ_sliced_probes": 4685, "probes_saved_vs_circ_slice": 99, "sha256": "a938040b3323bd6b9276a328dcaeda2443f045fc2484afab50bbaa0399c0b698", "probe_file": "output/constrained_homo5_gg_k9_L36_probes.txt"},
+        {"L": 60, "W": 52, "counting_lb": 2469, "flow_lower_bound": 2469, "num_probes": 2469, "excess_windows": 0, "total_windows": 128385, "total_bp": 148137, "circ_sliced_probes": 2523, "probes_saved_vs_circ_slice": 54, "sha256": "e55f7d5802cb139f5a4654b4b1de8cabb40646a8cbd96ed835b9e081ab9004cb", "probe_file": "output/constrained_homo5_gg_k9_L60_probes.txt"},
+        {"L": 150, "W": 142, "counting_lb": 905, "flow_lower_bound": 905, "num_probes": 905, "excess_windows": 0, "total_windows": 128385, "total_bp": 135625, "circ_sliced_probes": 924, "probes_saved_vs_circ_slice": 19, "sha256": "add7d05acc7543d4be8292072dbc1e2be6f36c77169f62ca902e9471f3a68552", "probe_file": "output/constrained_homo5_gg_k9_L150_probes.txt"}
+      ]
+    },
+    {
+      "constraint_set": "Homo5+GG", "k": 10, "legal_edges": 1022757, "legal_pals": 1003, "M_F": 511880, "I_F": 5226, "F_odd": 0, "N0": 2613, "mcmf_lp_lower_bound": 14956, "exact_circ_cost": 14956, "L_circ": 526836, "circular_file": "output/constrained_homo5_gg_k10_circular.txt", "circular_sha256": "3a9889c892790f8483e5644c56fc910aa4d4c2bd972111d9299b34b0a6a8f30e",
+      "bounded_libraries": [
+        {"L": 36, "W": 27, "counting_lb": 18959, "flow_lower_bound": 18959, "num_probes": 18959, "excess_windows": 0, "total_windows": 511880, "total_bp": 682511, "circ_sliced_probes": 19513, "probes_saved_vs_circ_slice": 554, "sha256": "66c279ada8afb32f7e39100b0ee7f28d64151893cd1e18fa0cb1c430e1295eeb", "probe_file": "output/constrained_homo5_gg_k10_L36_probes.txt"},
+        {"L": 60, "W": 51, "counting_lb": 10037, "flow_lower_bound": 10037, "num_probes": 10039, "excess_windows": 0, "total_windows": 511880, "total_bp": 602231, "circ_sliced_probes": 10331, "probes_saved_vs_circ_slice": 292, "sha256": "f56a0b49b496a1b938be343e9efcb8266fc81b6c45f79487926a8e7207bcc51a", "probe_file": "output/constrained_homo5_gg_k10_L60_probes.txt"},
+        {"L": 150, "W": 141, "counting_lb": 3631, "flow_lower_bound": 3631, "num_probes": 3634, "excess_windows": 0, "total_windows": 511880, "total_bp": 544586, "circ_sliced_probes": 3737, "probes_saved_vs_circ_slice": 103, "sha256": "4920c3780ed7cf807df0645f3973fc5c6dc8195de594ebfbd5f17982b31caff9", "probe_file": "output/constrained_homo5_gg_k10_L150_probes.txt"}
+      ]
+    }
+  ]
+}

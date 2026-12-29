@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.6pt}
+\linespread{0.94}
+
+\begin{document}
+
+\textbf{Jon McBee} \quad|\quad Independent Researcher (Coracle)\\
+Email: \href{mailto:jon@coracle.us}{jon@coracle.us} \quad|\quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470} \hfill December 28, 2026
+
+\vspace{3pt}
+\textbf{Associate Editor, Genome Analysis}, \emph{Bioinformatics} (Oxford University Press)
+
+\vspace{2pt}
+Dear Associate Editor,
+
+Please find enclosed my Original Paper submission entitled \textbf{``Exact Combinatorial $(\delta,\varepsilon)$-Identifiability of Structural Variants and Optimal Multi-Color Motif Panel Design Under Optical Coalescence''} for consideration in the Genome Analysis section of \emph{Bioinformatics}.
+
+Optical genome mapping (OGM) is widely used alongside long-read sequencing to finish telomere-to-telomere human assemblies and resolve complex structural variants (SVs), yet motif-panel selection has lacked an exact SV-identifiability theory. Recently in \emph{Bioinformatics}, Nogin et~al.\ (\emph{Bioinformatics} 39(10):btad601, 2023; \texttt{PatternCode}) formulated optimal OGM labeling design via noisy-channel mutual information for \emph{fragment-to-reference origin localization} on a static reference. Localizing fragments on a static reference, however, does not characterize when a true SV produces an unoriented, $\delta$-coalesced multi-color barcode indistinguishable within sizing tolerance $\varepsilon$ from the wild-type reference or from a different SV class---an acute gap for recurrent human inversions mediated by non-allelic homologous recombination (NAHR) across flanking inverted low-copy repeats (LCRs; Porubsk\'y et~al., \emph{Cell} 185(11):1986--2005, 2022).
+
+This manuscript closes this theoretical and algorithmic gap with machine-checked Lean~4.33.1 proofs (\texttt{0~sorry}), $1.6\times 10^6$ exact \texttt{\_\_int128} verification trials (\texttt{0} mismatches), and a $0.00\%$-gap branch-and-bound integer linear program (ILP):
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.5pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Exact $(\delta,\varepsilon)$-SV aliasing, NAHR nucleotide $t$-invariance, and cross-SV confusion:} Using drift-free half-integer dsDNA motif midpoints and proving $180^\circ$ rotation equivariance for point-spread-function centroid superposition (vs.\ left-anchor failure), we establish exact $(\delta,\varepsilon)$-invisibility criteria for inversions (including dihedral $\varepsilon=0$ orbit collapse and counterexamples for boundary-coalescence cluster splitting and two-color bridge hiding). For any inverted-LCR locus $G=F_L R C \operatorname{rc}(R) F_R$ undergoing NAHR at offset $t\in[0..L_R]$, we prove $\operatorname{Inv}(a(t),b(t))(G)=F_L R\operatorname{rc}(C)\operatorname{rc}(R)F_R$: all repeat labels satisfy $v_L=v_R$ identically regardless of repeat length or color count, collapsing identifiability strictly to the unique core $C$. Combined with cross-SV confusion theorems (inversions vs.\ unlabeled paired indels; tandem duplications vs.\ insertions), $100\%$ of single-color two-site core inversions fail unique identifiability, whereas $100\%$ of heterochromatic ($c\ge 2$) two-site cores are uniquely identifiable for all spacings and all $\varepsilon\ge 0$.
+\item \textbf{Certified $0.00\%$-gap multi-color motif-panel ILP across human GC/CpG isochores:} Because multi-motif SV identifiability exhibits both $0+0\to 1$ dichromatic synergy and $1+1\to 0$ pooling cancellation / bitwise-OR ``white-out,'' linear set cover fails. Our C++20 branch-and-bound ILP optimizes across \texttt{REBASE-40} and all $\binom{2080}{3}\approx 1.50\times 10^9$ canonical 6-mer triples to $0.00\%$ gap. Across a $9.238$\,Mbp five-isochore human GC/CpG and NAHR benchmark ($200$ SVs; $\delta=1000$\,bp, $\varepsilon=50$\,bp), $49.1\%$ ($80/163$) of reference-departing \texttt{CTTAAG} (\texttt{DLE-1}) calls suffer cross-SV confusion, leaving $41.5\%$ uniquely identifiable ($33\%$ on NAHR inversions). Optimal panels lift unique identifiability to $57.5\%$ (\emph{HpaI}+\emph{XhoI}) and $64.5\%$ (3-color 6-mers) at zero added coalescence ($\le 98.6$/Mbp), and to $70.5\%$ (\emph{HpaI}+\emph{XhoI}+\emph{ClaI}) and $74.5\%$ globally ($\le 161.2$/Mbp, lifting NAHR inversions from $33\%$ to $73\%$), paired with a public \texttt{T2T-CHM13v2.0}/\texttt{GRCh38} and GIAB \texttt{HG002} runner.
+\end{enumerate}
+
+\textbf{Declarations.} This manuscript is original work not under consideration elsewhere and uses exclusively public academic models and open datasets (\texttt{T2T-CHM13v2.0}, \texttt{GRCh38}, GIAB \texttt{HG002}, \texttt{REBASE}) with zero proprietary constants. The preprint and verification archive (C++20 solvers, Python \texttt{Fraction} verifiers, ILP certificates, Lean~4.33.1 proofs) are archived on Zenodo (Version~1.0 DOI: \href{https://doi.org/10.5281/zenodo.25732270}{10.5281/zenodo.25732270}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25732269}{10.5281/zenodo.25732269}). This work received no external funding, the author declares no competing interests, and AI-assisted tooling (Google Antigravity) is disclosed per OUP policy.
+
+\textbf{Suggested Reviewers.}
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Dr.\ Yoav Shechtman} --- Assoc.\ Prof., Dept.\ of Biomedical Engineering, Technion, Haifa, Israel.
+\item \textbf{Dr.\ Yuval Ebenstein} --- Professor, School of Chemistry, Tel Aviv University, Tel Aviv, Israel.
+\item \textbf{Dr.\ David Porubsk\'y} --- Dept.\ of Genome Sciences, University of Washington, Seattle, WA, USA.
+\item \textbf{Dr.\ Mihai Pop} --- Professor, Dept.\ of Computer Science \& CBCB, University of Maryland, College Park, MD, USA.
+\end{enumerate}
+
+Thank you very much for considering this manuscript.
+
+\vspace{2pt}
+Sincerely,\\[2pt]
+\textbf{Jon McBee} \enspace|\enspace Independent Researcher (Coracle) \enspace|\enspace \href{mailto:jon@coracle.us}{jon@coracle.us} \enspace|\enspace ORCID: 0009-0000-7524-4470
+
+\end{document}

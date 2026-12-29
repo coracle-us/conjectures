@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "title": "Exact Bounded-Length Multi-Probe and Biochemically Constrained Double-Stranded k-mer Library Design",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "version": "1.0",
+    "creators": [
+      {
+        "name": "McBee, Jon",
+        "affiliation": "Independent Researcher (Coracle)",
+        "orcid": "0009-0000-7524-4470"
+      }
+    ],
+    "description": "<p><strong>Motivation:</strong> Universal protein-binding microarrays (PBMs), synthetic enhancer screens, and massively parallel reporter assays (MPRAs) synthesize <em>N</em> linear double-stranded DNA (dsDNA) probes of bounded length <em>L</em> (<em>W</em> = <em>L</em> &minus; <em>k</em> + 1 windows per probe) covering every <em>k</em>-mer&mdash;or every biochemically legal <em>k</em>-mer excluding homopolymers and restriction sites&mdash;on either Watson&ndash;Crick strand. Standard single-sequence designs (<code>ShortCAKE</code>; Orenstein and Shamir, 2013) construct one circular rc-complete sequence of length <em>M<sub>q</sub></em>(<em>k</em>) + cost<sub><em>q</em></sub>(<em>k</em>) and slice it with (<em>k</em> &minus; 1)-bp overlaps. At even <em>k</em> = 2<em>m</em>, circular slicing inherits the full palindrome-matching overhead cost<sub><em>q</em></sub>(2<em>m</em>); under realistic synthesis and Golden Gate cloning exclusions (<em>F</em> = rc(<em>F</em>)), palindrome matching fails outright because surviving legal palindromes <em>P<sub>F</sub></em> have odd cardinality and non-palindrome deletions induce vertex degree imbalances and odd-degree self-reverse-complement fixed vertices even at odd <em>k</em>.</p><p><strong>Results:</strong> We establish an exact graph-theoretic and polyhedral theory for bounded-length multi-probe and biochemically constrained dsDNA library design, backed by a zero-Mathlib Lean 4.33.1 formalization (<code>0 sorry</code>), an exact C++20 constructive solver, and an independent Python verifier. First, we prove a generalized rc-Eulerian halving theorem on balanced directed multigraphs with fixed vertices <em>V</em><sup>rc</sup> = {<em>w</em> : rc(<em>w</em>) = <em>w</em>}, proving halving into <em>C</em> &sqcup; &iota;(<em>C</em>) holds if and only if every <em>w</em> &isin; <em>V</em><sup>rc</sup> has even out-degree, and yielding the exact odd-<em>k</em> probe count <em>P<sub>q</sub></em>(2<em>m</em>+1, <em>L</em>) = &lceil;<em>q</em><sup>2<em>m</em>+1</sup> / (2(<em>L</em> &minus; 2<em>m</em>))&rceil;. Second, we prove and formalize in Lean 4 that a vertex <em>v</em> &isin; &Sigma;<sup>2<em>m</em>&minus;1</sup> has both incoming and outgoing 2<em>m</em>-mer palindromes if and only if <em>v</em> is one of the <em>q</em> alternating 2-periodic words, yielding the closed-form half-<em>L</em><sup>1</sup> palindrome imbalance <em>I<sub>q</sub></em>(2<em>m</em>) = <em>q<sup>m</sup></em> &minus; <em>q</em>. Third, for any rc-closed motif set <em>F</em> &sub; &Sigma;<sup>&le;<em>k</em></sup>, we prove the parity identity <em>I<sub>F</sub></em>(<em>k</em>) &equiv; <em>F</em><sub>odd</sub> (mod 2), reduce exact <em>N</em>-probe overhead cost<sub><em>F</em></sub>(<em>k</em>; <em>N</em>) to cardinality-(<em>N</em><sub>0</sub> &minus; <em>N</em>) Edmonds weighted Blossom matching on a unified token multiset <em>T</em> = <em>S</em><sup>+</sup> &sqcup; <em>W</em><sub>odd</sub> of size 2<em>N</em><sub>0</sub>(<em>F</em>, <em>k</em>) = <em>I<sub>F</sub></em>(<em>k</em>) + <em>F</em><sub>odd</sub> (cost = 0 &hArr; <em>N</em> &ge; <em>N</em><sub>0</sub>), and eliminate chunking slack via modulo-<em>W</em> rc-Eulerian trail splicing. Across 82/82 unconstrained benchmarks (<em>q</em> &isin; {2, 4}, <em>k</em> &le; 12), our solver attains the exact lower bound with zero gap, reducing universal 10-mer Agilent 36-bp PBM arrays from <code>ShortCAKE</code>'s 19,512 probes to the unconditional minimum <strong>19,438</strong> probes (&minus;74 probes, &minus;2,682 bp; 20,185 vs. 20,263 at <em>L</em> = 35) and saving 422 probes (14,758 bp) at <em>k</em> = 12, <em>L</em> = 35, while certifying sub-threshold binary separations <em>P</em><sub>2</sub>(8, 150) = 2 &gt; 1 and <em>P</em><sub>2</sub>(12, 150) = 16 &gt; 15. Across 40 constrained libraries (<code>Homo4+GG</code>, <code>Homo5+GG</code>, <em>k</em> = 6..10), LP-dual-certified Blossom matching uncovers four-letter DNA parity obstructions breaking min-cost circulation&mdash;odd-<em>k</em> fixed-vertex gaps (+7, +34, +13 bp) and a <em>k</em> = 10 even-palindrome gap (37,304 &gt; 37,301 bp)&mdash;and saves <strong>1,376</strong> (<code>Homo4+GG</code>) and <strong>554</strong> (<code>Homo5+GG</code>, 0-gap) Agilent 36-bp probes at <em>k</em> = 10.</p><p><strong>Availability and implementation:</strong> Self-contained C++20 solver, zero-code-reuse Python verifier, JSON certificates, 138 verified probe/circular sequence files, and Lean 4.33.1 proofs are archived in the attached verification bundle and at <a href=\"https://github.com/coracle-us/conjectures\">https://github.com/coracle-us/conjectures</a> under <code>compbio/02-multiprobe-shortcake/</code> and <code>preprints/60-multiprobe-constrained-shortcake/</code>.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "double-stranded DNA",
+      "de Bruijn sequences",
+      "protein-binding microarrays",
+      "ShortCAKE",
+      "palindrome matching",
+      "Edmonds Blossom algorithm",
+      "Golden Gate cloning",
+      "Lean 4 formal verification"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/coracle-us/conjectures",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.5281/zenodo.25729145",
+        "relation": "continues",
+        "scheme": "doi"
+      }
+    ]
+  }
+}

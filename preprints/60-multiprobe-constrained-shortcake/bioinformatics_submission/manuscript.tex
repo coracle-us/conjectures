@@ -1,0 +1,858 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,xcolor,tikz}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\emergencystretch=1.5em
+
+% Okabe-Ito colorblind-safe palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiGold}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiDark}{HTML}{222222}
+\definecolor{oiGray}{HTML}{666666}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=oiBlue,
+  citecolor=oiBlue,
+  urlcolor=oiBlue,
+  pdftitle={Exact Bounded-Length Multi-Probe and Biochemically Constrained Double-Stranded k-mer Library Design},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\pref}{\operatorname{pref}}
+\newcommand{\suff}{\operatorname{suff}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\MWM}{\operatorname{MWM}}
+
+\begin{document}
+
+% =====================================================================
+% TITLE & BIOINFORMATICS STRUCTURED ABSTRACT
+% =====================================================================
+\begin{center}
+{\Large\bfseries Exact Bounded-Length Multi-Probe and Biochemically Constrained Double-Stranded $k$-mer Library Design}
+
+\vspace{0.18in}
+{\large Jon McBee$^{*}$}
+
+\vspace{0.06in}
+{\normalsize Independent Researcher (Coracle) \quad $\cdot$ \quad \texttt{jon@coracle.us} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}}
+
+\vspace{0.06in}
+{\small\textit{Subject Area:} Sequence Analysis \quad $\cdot$ \quad \textit{Article Type:} Original Paper (Preprint \#60 $\cdot$ December 28, 2026)}
+\end{center}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.10in}
+
+\noindent\textbf{Abstract}\\[3pt]
+\noindent\textbf{Motivation:} Universal protein-binding microarrays (PBMs), synthetic enhancer screens, and massively parallel reporter assays (MPRAs) synthesize $N$ linear double-stranded DNA (dsDNA) probes of bounded length $L$ ($W = L - k + 1$ windows per probe) covering every $k$-mer---or every biochemically legal $k$-mer excluding homopolymers and restriction sites---on either Watson--Crick strand. Standard single-sequence designs (\texttt{ShortCAKE}; Orenstein and Shamir, 2013) construct one circular $\rc$-complete sequence of length $M_q(k) + \cost_q(k)$ and slice it with $(k-1)$-bp overlaps. At even $k = 2m$, circular slicing inherits the full palindrome-matching overhead $\cost_q(2m)$; under realistic synthesis and Golden Gate cloning exclusions ($\mathcal{F} = \rc(\mathcal{F})$), palindrome matching fails outright because surviving legal palindromes $\mathcal{P}_{\mathcal{F}}$ have odd cardinality and non-palindrome deletions induce vertex degree imbalances and odd-degree self-reverse-complement fixed vertices even at odd $k$.\\[3pt]
+\noindent\textbf{Results:} We establish an exact graph-theoretic and polyhedral theory for bounded-length multi-probe and biochemically constrained dsDNA library design, backed by a zero-Mathlib Lean~4.33.1 formalization (\texttt{0~sorry}), an exact C++20 constructive solver, and an independent Python verifier. First, we prove a generalized $\rc$-Eulerian halving theorem on balanced directed multigraphs with fixed vertices $V^{\rc} = \{w : \rc(w)=w\}$, proving halving into $C \sqcup \iota(C)$ holds if and only if every $w \in V^{\rc}$ has even out-degree, and yielding the exact odd-$k$ probe count $P_q(2m+1, L) = \lceil q^{2m+1}/(2(L-2m))\rceil$. Second, we prove and formalize in Lean~4 that a vertex $v \in \Sigma^{2m-1}$ has both incoming and outgoing $2m$-mer palindromes if and only if $v$ is one of the $q$ alternating $2$-periodic words $a\bar{a}a\cdots a$, yielding the closed-form half-$L^1$ palindrome imbalance $I_q(2m) = q^m - q$. Third, for any $\rc$-closed motif set $\mathcal{F} \subset \Sigma^{\le k}$, we prove the parity identity $I_{\mathcal{F}}(k) \equiv F_{\mathrm{odd}} \pmod{2}$, reduce exact $N$-probe overhead $\cost_{\mathcal{F}}(k; N)$ to cardinality-$(N_0 - N)$ Edmonds weighted Blossom matching on a unified token multiset $\mathcal{T} = S^+ \sqcup W_{\mathrm{odd}}$ of size $2N_0(\mathcal{F},k) = I_{\mathcal{F}}(k) + F_{\mathrm{odd}}$ ($\cost = 0 \iff N \ge N_0$), and eliminate chunking slack via modulo-$W$ $\rc$-Eulerian trail splicing. Across $82/82$ unconstrained benchmarks ($q \in \{2,4\}$, $k \le 12$), our solver attains the exact lower bound with zero gap, reducing universal $10$-mer Agilent $36$-bp PBM arrays from \texttt{ShortCAKE}'s $19{,}512$ probes to the unconditional minimum $\mathbf{19{,}438}$ probes ($-74$ probes, $-2{,}682$\,bp; $20{,}185$ vs.\ $20{,}263$ at $L=35$) and saving $422$ probes ($14{,}758$\,bp) at $k=12, L=35$, while certifying sub-threshold binary separations $P_2(8,150)=2>1$ and $P_2(12,150)=16>15$. Across $40$ constrained libraries (\texttt{Homo4+GG}, \texttt{Homo5+GG}, $k=6..10$), LP-dual-certified Blossom matching uncovers four-letter DNA parity obstructions breaking min-cost circulation---odd-$k$ fixed-vertex gaps ($+7, +34, +13$\,bp) and a $k=10$ even-palindrome gap ($37{,}304 > 37{,}301$\,bp)---and saves $\mathbf{1{,}376}$ (\texttt{Homo4+GG}) and $\mathbf{554}$ (\texttt{Homo5+GG}, $0$-gap) Agilent $36$-bp probes at $k=10$.\\[3pt]
+\noindent\textbf{Availability and implementation:} Self-contained C++20 solver, zero-code-reuse Python verifier, JSON certificates, $138$ verified probe/circular sequence files, and Lean~4.33.1 proofs are available at \url{https://github.com/coracle-us/conjectures} under \path{compbio/02-multiprobe-shortcake/} and \path{preprints/60-multiprobe-constrained-shortcake/}.\\[3pt]
+\noindent\textbf{Contact:} \href{mailto:jon@coracle.us}{jon@coracle.us}
+
+\vspace{0.10in}
+\hrule
+\vspace{0.14in}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+High-throughput functional genomics assays that interrogate sequence-specific protein--DNA recognition and cis-regulatory grammar synthesize compact libraries of double-stranded DNA (dsDNA) oligonucleotides covering every possible $k$-mer binding site. Universal protein-binding microarrays (PBMs) introduced by Berger \textit{et~al.} \cite{Berger2006} and analyzed mathematically by Philippakis, Qureshi, Berger, and Bulyk \cite{Philippakis2008} originally tiled single-stranded de Bruijn sequences \cite{deBruijn1946} of length $4^k$ across microarray spots of length $L \in \{35, 36\}$\,bp (plus a constant primer sequence), requiring $\sim 41{,}944$ probes to cover all $4^{10} = 1{,}048{,}576$ DNA $10$-mers. Similarly, \emph{in vivo} enhancer screens and massively parallel reporter assays (MPRAs) multiplex all $4^k$ short regulatory motifs across pools of bounded-length dsDNA inserts \cite{Smith2013,Kosuri2014}.
+
+Because every synthesized dsDNA probe $P_j$ simultaneously presents both its forward sequence $P_j$ and its Watson--Crick reverse complement $\rc(P_j)$ to DNA-binding proteins, single-stranded de Bruijn designs are nearly two-fold redundant. Orenstein and Shamir \cite{OS2013} (corrigendum \cite{OS2015}) exploited double-strandedness in \texttt{ShortCAKE} by constructing a single shortest circular $\rc$-complete sequence of length $L_q(k) = M_q(k) + \cost_q(k)$ over an even-sized alphabet $\Sigma$ ($|\Sigma|=q=4$ for DNA), where $M_q(k) = q^k/2$ for odd $k$ and $M_q(2m) = (q^{2m}+q^m)/2$ for even $k = 2m$, and then slicing that circular sequence into overlapping intervals of length $L$ with $(k-1)$-bp overlap ($W = L - k + 1$ windows per probe). In a recent companion work \cite{McBee2026}, we established the exact even-multiplicity $\rc$-flow characterization of circular $L_q(2m)$ on fixed-point-free vertex sets, proving that self-loop-free bipartite assignment still permits odd-multiplicity palindrome shortcuts (including on four-letter DNA at $k=14$, certifying $L_4(14) = 134{,}274{,}856$) and ruling out rational-exponent divisor-sum closed forms on primes.
+
+Yet physical DNA libraries are neither single circular chromosomes nor biochemically unconstrained strings. Converting circular single-walk theory into an exact design tool for real microarray and oligo-pool synthesis exposes two fundamental unresolved problems:
+\begin{enumerate}
+  \item \textbf{Bounded-length multi-probe endpoint absorption vs.\ circular slicing:} When an assay synthesizes $N$ separate linear probes $P_1, \dots, P_N$ of length $|P_j| \le L$ (for example, $N \approx 19{,}500$ spots on an Agilent universal $10$-mer PBM at $L=36$), each probe already pays a physical $(k-1)$-bp initiation prefix. Slicing a circular \texttt{ShortCAKE} word wastes probe capacity on two fronts: first, it pays the entire circular palindrome-matching overhead $\cost_4(10) = 2{,}016$ duplicate $10$-mers inside the sequence even though linear probe boundaries could absorb vertex degree imbalances for free; second, naive multi-trail decompositions without modulo-$W$ length coordination suffer severe end-of-trail remainder slack (wasting $\sim 245$ extra probes at $k=10, L=36$). Determining the exact minimum probe count $P_q(k, L)$, the exact zero-waste probe threshold $N_0(q, 2m)$, and the sub-threshold min-cost flow curve $\cost_q(2m; N)$ for $0 \le N \le N_0$ has remained open.
+  \item \textbf{Biochemically constrained dsDNA subgraphs ($G_{\mathcal{F}} = B(4,k) \setminus E(\mathcal{F})$):} Practical DNA synthesis and Golden Gate assembly \cite{Engler2008,Kosuri2014} forbid homopolymer runs ($\mathrm{A}^r, \mathrm{C}^r, \mathrm{G}^r, \mathrm{T}^r$, which elevate synthesis insertion/deletion error rates and polymerase slippage) together with Type~II and Type~IIS restriction endonuclease recognition sites (\texttt{EcoRI} \texttt{GAATTC}, \texttt{BsaI} \texttt{GGTCTC}/\texttt{GAGACC}, \texttt{BsmBI} \texttt{CGTCTC}/\texttt{GAGACG}). Under any such $\rc$-closed exclusion set $\mathcal{F} = \rc(\mathcal{F})$, \texttt{ShortCAKE}'s palindrome-matching paradigm breaks down for three simultaneous reasons: (i)~because \texttt{GAATTC} is itself a $6$-mer palindrome, the surviving legal palindrome set $\mathcal{P}_{\mathcal{F}}$ has \emph{odd cardinality} ($|\mathcal{P}_{\mathcal{F}}| \in \{63, 979, 1{,}003\}$ at $k \in \{6, 10\}$), so no perfect matching on $\mathcal{P}_{\mathcal{F}}$ exists; (ii)~deleting non-palindromic $k$-mer pairs creates multi-unit vertex imbalances ($b_{\mathcal{F}}(v) \in \{-3,\dots,+3\}$ across $k \in \{6..10\}$, including $b_{\mathcal{F}}(v) \in \{-2,\dots,+2\}$ at \emph{odd} $k \in \{7, 9\}$ where $\mathcal{P}_{\mathcal{F}} = \emptyset$); and (iii)~at odd $k$, self-reverse-complement $(k-1)$-mer vertices $w = \rc(w) \in V_{\mathcal{F}}^{\rc}$ remain degree-balanced ($b_{\mathcal{F}}(w)=0$) yet acquire \emph{odd out-degree}, rendering standard min-cost circulation (\texttt{MCMF}) Eulerian augmentations unhalvable.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theoretical, formal, and constructive results by verification tier.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result / Deliverable & Mathematical Formula / Exact Benchmark Scope & Verification Anchor \\
+\midrule
+Generalized $\rc$-Eulerian halving with fixed vertices (Thm.~\ref{thm:gen_halving}) & $\tilde{E} = C \sqcup \iota(C) \iff \forall w \in V^{\rc},\; 2 \mid \operatorname{out}_G(w)$ & Complete proof + C++20 halver (\texttt{multiprobe\_solver.cpp}) \\
+Exact odd-$k$ bounded-length probe count (Thm.~\ref{thm:oddk}) & $P_q(2m{+}1, L) = \lceil q^{2m+1}/(2(L{-}2m))\rceil$, $B_q(2m{+}1,N) = q^{2m+1}/2 + 2mN$ & Complete proof + $18/18$ DNA benchmarks ($0$ gap) \\
+Closed-form palindrome imbalance (Thm.~\ref{thm:imbalance}) & $\operatorname{InPal}\cap\operatorname{OutPal} = \{a\bar{a}a\cdots a\}$; $I_q(2m) = q^m - q$ ($\forall q\ge 2$ even, $m\ge 1$) & Lean~4.33.1 (\texttt{MultiProbeHalving.lean}) + Python Suite~1 \\
+Unified Blossom reduction \& threshold $N_0$ (Thm.~\ref{thm:flow}) & $N_0(\mathcal{F},k) = (I_{\mathcal{F}}(k)+F_{\mathrm{odd}})/2$; $\cost_{\mathcal{F}}(k;N) = \MWM_{\max(0,N_0-N)}(\mathcal{K}(\mathcal{T}),w)$ & Complete proof + Lean~4 $L^1$/parity LBs + LP dual cert \\
+Agilent universal $10$-mer PBM ($k=10, L=36$ \& $L=35$) & \textbf{19,438} vs.\ $19{,}512$ ($-74$ probes, $-2{,}682$\,bp); \textbf{20,185} vs.\ $20{,}263$ ($-78$ probes) & Exported sequences + base-by-base Python Suite~2 \\
+$82$ unconstrained benchmarks ($q=2,4$; $k\le 12$) & \textbf{82/82} hit $P_q(k,L) = P_q^{\mathrm{LB}}(k,L)$ ($0$ gap); $-422$ probes at $k=12, L=35$ & C++20 bit-exact + SHA-256 + $77$ disk files in Python \\
+Sub-threshold flow curves ($0 \le N \le N_0$) \& $q=2$ gaps & $9$ exact Blossom curves; $P_2(8,150)=2>1$, $P_2(12,150)=16>15$ & Primal-dual Blossom + Python convexity/witness Suite~3 \\
+Constrained DNA parity obstructions (\texttt{Homo4+GG}, \texttt{Homo5+GG}) & Odd-$k$ fixed-V: $+7, +34, +13$\,bp; $k=10$ even-pal: $37{,}304 > 37{,}301$ ($+3$\,bp) & Global LP dual cert over $\binom{13214}{2} = 87.3\text{M}$ pairs \\
+$40$ constrained circular \& bounded dsDNA libraries ($k=6..10$) & $100\%$ legal coverage, $0$ motifs both strands; saves \textbf{1,376} \& \textbf{554} probes ($L{=}36$) & All $40$ sequence files verified in Python Suite~4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Contributions}
+Table~\ref{tab:summary} summarizes our theoretical, formal, and constructive results:
+\begin{enumerate}
+  \item \textbf{Generalized $\rc$-Eulerian halving with fixed vertices and exact odd-$k$ probe counts (\S\ref{sec:halving}):} Extending Theorem~2.1 of \cite{McBee2026} from fixed-point-free vertex sets to arbitrary vertex involutions with fixed-point set $V^{\rc} = \{w \in V : \rc(w) = w\}$, we prove that a balanced directed multigraph equipped with a fixed-point-free edge involution $\iota$ partitions into a single dual pair of closed walks $C \sqcup \iota(C)$ if and only if $\operatorname{out}_G(w)$ is even for every $w \in V^{\rc}$ (Theorem~\ref{thm:gen_halving}). Because $\operatorname{out}_{B(q,2m+1)}(w) = q$ is even, slicing $C$ yields the unconditional closed form $P_q(2m+1, L) = \lceil q^{2m+1} / (2(L-2m)) \rceil$ for all odd $k$ (Theorem~\ref{thm:oddk}).
+  \item \textbf{Closed-form palindrome vertex imbalance $I_q(2m) = q^m - q$ (\S\ref{sec:imbalance}):} We prove and kernel-verify in zero-Mathlib Lean~4.33.1 (\path{MultiProbeHalving.lean}) that a $(2m-1)$-mer vertex is both the head and tail of even-length $2m$-mer palindromes if and only if it is one of the $q$ alternating $2$-periodic words $a\bar{a}a\cdots a$ ($a \in \Sigma$), yielding $I_q(2m) = \frac{1}{2}\sum_v |\operatorname{in}_{\mathcal{P}}(v) - \operatorname{out}_{\mathcal{P}}(v)| = q^m - q$ (Theorem~\ref{thm:imbalance}) and explaining why exactly $q/2$ antipodal palindrome pairs join at zero transition cost.
+  \item \textbf{Unified endpoint-absorption Blossom flow theory and modulo-$W$ splicing (\S\ref{sec:flow}):} For any $\rc$-closed motif set $\mathcal{F} \subset \Sigma^{\le k}$, we prove $I_{\mathcal{F}}(k) \equiv F_{\mathrm{odd}} \pmod{2}$, establish the exact zero-waste probe threshold $N_0(\mathcal{F}, k) = (I_{\mathcal{F}}(k) + F_{\mathrm{odd}})/2$, and prove that $\cost_{\mathcal{F}}(k; N)$ equals the minimum weight of a cardinality-$\max(0, N_0 - N)$ general-graph matching on a token multiset $\mathcal{T} = S^+ \sqcup W_{\mathrm{odd}}$ (Theorem~\ref{thm:flow}), paired with Lean-verified $L^1$/fixed-parity lower bounds and an $O(M)$ $\rc$-preserving modulo-$W$ trail splicer that eliminates chunking slack.
+  \item \textbf{Optimal unconstrained and biochemically constrained DNA libraries (\S\ref{sec:unconstrained}--\S\ref{sec:constrained}):} We attain zero optimality gap across all $82/82$ unconstrained benchmarks (saving $74$--$78$ Agilent universal $10$-mer PBM probes and $422$ probes at $k=12, L=35$), map all nine exact discrete-convex small-$N$ transition curves, discover four-letter DNA fixed-vertex ($+7, +34, +13$\,bp) and $k=10$ even-palindrome ($+3$\,bp) parity obstructions under \texttt{Homo4+GG} and \texttt{Homo5+GG}, and construct $40$ motif-free constrained dsDNA libraries saving up to $1{,}376$ ($L=36$) probes.
+\end{enumerate}
+
+% =====================================================================
+% SECTION 2: GENERALIZED RC-EULERIAN HALVING WITH FIXED VERTICES
+% =====================================================================
+\section{Generalized \texorpdfstring{$\rc$}{rc}-Eulerian Halving with Fixed Vertices and Odd-\texorpdfstring{$k$}{k} Libraries}
+\label{sec:halving}
+
+Throughout, let $\Sigma$ be an alphabet of even size $q = 2h \ge 2$ equipped with a fixed-point-free complement involution $a \mapsto \bar{a}$ ($\bar{\bar{a}} = a$, $\bar{a} \ne a$ for all $a \in \Sigma$; for DNA, $\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$ with $\overline{\mathrm{A}}=\mathrm{T}$ and $\overline{\mathrm{C}}=\mathrm{G}$). For a word $w = w_0\cdots w_{n-1} \in \Sigma^n$, its reverse complement is $\rc(w) = \overline{w_{n-1}}\cdots\overline{w_0}$. Let $B(q, k) = (\Sigma^{k-1}, \Sigma^k)$ denote the order-$k$ de Bruijn graph \cite{deBruijn1946}, where each $k$-mer $e = e_0\cdots e_{k-1} \in \Sigma^k$ is a directed edge from $\operatorname{tail}(e) = \pref_{k-1}(e) = e_0\cdots e_{k-2}$ to $\operatorname{head}(e) = \suff_{k-1}(e) = e_1\cdots e_{k-1}$, satisfying $\operatorname{tail}(\rc(e)) = \rc(\operatorname{head}(e))$ and $\operatorname{head}(\rc(e)) = \rc(\operatorname{tail}(e))$. Because $a \mapsto \bar{a}$ has no fixed points, self-reverse-complement words $z = \rc(z)$ (palindromes) exist only at even lengths: for odd $k$, $\Sigma^k$ has zero palindromes and $M_q(k) := q^k/2$ canonical pairs $\{x, \rc(x)\}$; for even $k = 2m$, $\Sigma^{2m}$ contains $q^m$ palindromes $\mathcal{P} = \{P(u) = u\cdot\rc(u) : u \in \Sigma^m\}$ and $M_q(2m) := (q^{2m} + q^m)/2$ canonical orbits.
+
+An $N$-probe dsDNA library of maximum probe length $L \ge k$ is a list of $N$ linear words $P_1, \dots, P_N \in \Sigma^*$ with $k \le |P_j| \le L$ (each spanning $|P_j| - k + 1 \le W := L - k + 1$ contiguous $k$-mer windows) such that every target $k$-mer appears as a contiguous substring of $P_j$ or $\rc(P_j)$ for some $1 \le j \le N$. Let $P_q(k, L)$ denote the minimum number of probes $N$ of length $\le L$ in an $\rc$-complete library for $\Sigma^k$, and let $B_q(k, N)$ denote the minimum total synthesized base pairs $\sum_{j=1}^N |P_j|$ across $N$ unbounded-length linear probes.
+
+In our companion circular-sequence work \cite{McBee2026}, $\rc$-Eulerian halving required the vertex involution $\rc : V \to V$ to be fixed-point-free, which holds when $k = 2m$ is even because $k - 1 = 2m - 1$ is odd (formalized as Lean \path{no_fixed_vertex_odd_len}). When $k = 2m + 1$ is \emph{odd}, however, the vertex length $k - 1 = 2m$ is \emph{even}, so $V = \Sigma^{2m}$ contains $q^m$ self-reverse-complement fixed vertices $V^{\rc} = \{w \in V : \rc(w) = w\}$. Under motif exclusions (\S\ref{sec:flow}), these fixed vertices can have odd out-degree even while balanced! Our first theorem establishes the exact necessary and sufficient condition for $\rc$-Eulerian halving in the presence of fixed vertices.
+
+\begin{theorem}[Generalized $\rc$-Eulerian halving with fixed vertices]
+\label{thm:gen_halving}
+Let $G = (V, \tilde{E})$ be a finite, weakly connected, balanced ($\operatorname{in}_G(v) = \operatorname{out}_G(v)$ for all $v \in V$) directed multigraph with no isolated vertices, equipped with a vertex involution $\rc : V \to V$ with fixed-point set $V^{\rc} = \{w \in V : \rc(w) = w\}$ and a \emph{fixed-point-free} edge-copy involution $\iota : \tilde{E} \to \tilde{E}$ ($\iota(e) \ne e$ for all $e \in \tilde{E}$) satisfying $\operatorname{tail}(\iota(e)) = \rc(\operatorname{head}(e))$ and $\operatorname{head}(\iota(e)) = \rc(\operatorname{tail}(e))$. Then $\tilde{E}$ partitions into a single dual pair of edge-disjoint directed closed walks $C \sqcup \iota(C)$ \emph{if and only if}
+\begin{equation}
+\label{eq:fixed_even}
+\operatorname{out}_G(w) \equiv 0 \pmod{2} \qquad \forall w \in V^{\rc}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Necessity ($\implies$).} Suppose $\tilde{E} = C \sqcup \iota(C)$ for a directed closed walk $C$, and let $w \in V^{\rc}$ ($\rc(w) = w$). Because $C$ is closed, $\operatorname{in}_C(w) = \operatorname{out}_C(w)$. For every edge copy $e \in \tilde{E}$, $\operatorname{head}(e) = w \iff \operatorname{tail}(\iota(e)) = \rc(w) = w$, so $\iota$ maps the incoming edges of $C$ at $w$ bijectively onto the outgoing edges of $\iota(C)$ at $w$, giving $\operatorname{out}_{\iota(C)}(w) = \operatorname{in}_C(w) = \operatorname{out}_C(w)$. Since $\tilde{E} = C \sqcup \iota(C)$ is a disjoint partition, $\operatorname{out}_G(w) = \operatorname{out}_C(w) + \operatorname{out}_{\iota(C)}(w) = 2\operatorname{out}_C(w) \equiv 0 \pmod{2}$.
+
+\emph{Sufficiency ($\Longleftarrow$).} Assume~\eqref{eq:fixed_even} holds. We extract dual closed walks and splice them symmetrically.
+
+\emph{Step 1 (Dual-cycle extraction).} Pick any vertex $v_0 \in V$ with $\operatorname{out}_G(v_0) > 0$ and extend a directed trail $P_r = (e_1, \dots, e_r)$ from $v_0$ to $v_r$, simultaneously removing $e_t$ and its distinct twin $\iota(e_t) \ne e_t$ at each step $1 \le t \le r$. In the $\iota$-invariant residual multigraph $G_r = G \setminus (P_r \cup \iota(P_r))$, every vertex $x \in V$ has net degree balance
+\begin{equation}
+\label{eq:res_bal}
+\operatorname{out}_{G_r}(x) - \operatorname{in}_{G_r}(x) \;=\; -\delta_{v_0}(x) + \delta_{v_r}(x) - \delta_{\rc(v_r)}(x) + \delta_{\rc(v_0)}(x).
+\end{equation}
+We show that whenever $v_r \ne v_0$, $\operatorname{out}_{G_r}(v_r) \ge 1$ so $P_r$ cannot get stuck at $v_r$:
+\begin{itemize}
+  \item \emph{Case 1 ($v_r \ne v_0$ and $v_r \notin V^{\rc}$):} Since $\rc(v_r) \ne v_r$ and $v_0 \ne v_r$, evaluating~\eqref{eq:res_bal} at $x = v_r$ yields $\operatorname{out}_{G_r}(v_r) - \operatorname{in}_{G_r}(v_r) = 1 + \delta_{\rc(v_0)}(v_r) \ge 1$, whence $\operatorname{out}_{G_r}(v_r) \ge 1$.
+  \item \emph{Case 2 ($v_r \ne v_0$ and $v_r = w \in V^{\rc}$):} Here $\rc(w) = w$, so $\delta_w(x) - \delta_{\rc(w)}(x) = 0$ and~\eqref{eq:res_bal} alone gives $\operatorname{out}_{G_r}(w) - \operatorname{in}_{G_r}(w) = 0$. Track the parity of $\operatorname{out}(w)$ instead: prior to step $r$, because $w \ne v_0$, every earlier visit of $P$ to $w$ both entered $w$ on some $e_s$ (removing incoming $e_s$ and its outgoing twin $\iota(e_s)$ at $w$, decreasing $\operatorname{out}(w)$ by $1$) and immediately departed $w$ on $e_{s+1}$ (removing outgoing $e_{s+1}$ and its incoming twin $\iota(e_{s+1})$ at $w$, decreasing $\operatorname{out}(w)$ by another $1$). Thus each completed pass through $w$ changed $\operatorname{out}(w)$ by $-2$. Since $\operatorname{out}_G(w)$ started even by~\eqref{eq:fixed_even}, entering $w$ on $e_r$ at step $r$ subtracts $1$ (via $\iota(e_r)$) from an even number, leaving $\operatorname{out}_{G_r}(w)$ \emph{odd} and therefore $\operatorname{out}_{G_r}(w) \ge 1$.
+\end{itemize}
+Because $\tilde{E}$ is finite, $P_r$ must eventually close at $v_r = v_0$, producing a disjoint dual pair of closed walks $W_1 \sqcup \iota(W_1)$. At closure $v_r = v_0$,~\eqref{eq:res_bal} vanishes identically (restoring balance everywhere), and every fixed vertex $w \in V^{\rc}$ retains even residual out-degree (if $w \ne v_0$, each pass subtracted $2$; if $w = v_0$, departing on $e_1$ and closing on $e_r$ subtracted $2$, plus $2$ per intermediate pass). Repeating Hierholzer extraction \cite{Hierholzer1873} until no edges remain partitions $\tilde{E} = \bigsqcup_{i=1}^t (W_i \sqcup \iota(W_i))$.
+
+\emph{Step 2 (Symmetric splicing).} While $t \ge 2$, weak connectivity of $G$ (with no isolated vertices) guarantees indices $i \ne j$ such that $(V(W_i) \cup \rc(V(W_i))) \cap (V(W_j) \cup \rc(V(W_j))) \ne \emptyset$. Since $V(\iota(W_j)) = \rc(V(W_j))$, swapping $W_j \leftrightarrow \iota(W_j)$ if necessary yields a shared vertex $v \in V(W_i) \cap V(W_j)$ (valid whether $v \in V^{\rc}$ or $v \notin V^{\rc}$). Rotating the closed walks $W_i$ and $W_j$ to begin and end at $v$ and concatenating $W := W_i \cdot W_j$ forms a single closed walk whose edge-copy dual $\iota(W) = \iota(W_j) \cdot \iota(W_i)$ is a single closed walk beginning and ending at $\rc(v)$ and partitioning $W_i \sqcup \iota(W_i) \sqcup W_j \sqcup \iota(W_j)$ into $W \sqcup \iota(W)$. Repeating $t - 1$ times yields $t = 1$.
+\end{proof}
+
+\begin{theorem}[Exact odd-$k$ bounded-length multi-probe theorem]
+\label{thm:oddk}
+For every even alphabet size $q \ge 2$, every odd $k = 2m + 1 \ge 1$, every maximum probe length $L \ge k$ ($W = L - k + 1 \ge 1$), and every probe count $1 \le N \le q^k / 2$:
+\begin{equation}
+\label{eq:oddk_closed}
+P_q(k, L) \;=\; \left\lceil \frac{q^k}{2(L - k + 1)} \right\rceil, \qquad B_q(k, N) \;=\; \frac{q^k}{2} + N(k - 1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For odd $k$, $\Sigma^k$ contains no palindromes, so $M_q(k) = q^k/2$ disjoint pairs $\{x, \rc(x)\}$ must be covered. Any $N$ linear probes of lengths $\ell_1, \dots, \ell_N \le L$ provide $\sum_{j=1}^N (\ell_j - k + 1) \le N W$ total $k$-mer windows, forcing $\sum_{j=1}^N (\ell_j - k + 1) \ge q^k / 2$, whence $N \ge \lceil q^k / (2W) \rceil$ and $\sum_{j=1}^N \ell_j = \sum_{j=1}^N (\ell_j - k + 1) + N(k-1) \ge q^k / 2 + N(k-1)$. Conversely, in $B(q, k)$, $\iota(e) = \rc(e)$ is fixed-point-free on $E = \Sigma^k$, every vertex $v \in \Sigma^{k-1}$ satisfies $\operatorname{in}(v) = \operatorname{out}(v) = q$, and because $q$ is even, every fixed vertex $w \in (\Sigma^{k-1})^{\rc}$ satisfies $\operatorname{out}(w) = q \equiv 0 \pmod{2}$. By Theorem~\ref{thm:gen_halving}, $E(B(q,k)) = C \sqcup \rc(C)$ for a single closed walk $C = (e_0, \dots, e_{M-1})$ of $M = q^k/2$ edges. Partitioning the edge sequence $(e_0, \dots, e_{M-1})$ into $N = \lceil M / W \rceil$ contiguous subwalks of edge counts $W, \dots, W, M - (N-1)W$ (or into any $N \le M$ non-empty contiguous subwalks for $B_q(k, N)$) spells $N$ linear probes of lengths $\le W + k - 1 = L$ and total length $M + N(k-1)$ covering every canonical pair with zero duplicate transitions.
+\end{proof}
+
+% =====================================================================
+% SECTION 3: CLOSED-FORM PALINDROME VERTEX IMBALANCE
+% =====================================================================
+\section{Closed-Form Palindrome Vertex Imbalance \texorpdfstring{$I_q(2m) = q^m - q$}{Iq(2m) = q\^m - q}}
+\label{sec:imbalance}
+
+When $k = 2m \ge 2$ is even, every palindrome $z = P(u) = u\cdot\rc(u) \in \mathcal{P}$ ($u \in \Sigma^m$) satisfies $\rc(z) = z$ and must appear directly on at least one synthesized probe $P_j$, contributing multiplicity $2$ to the combined forward-plus-reverse walk multiset $W_{\mathrm{tot}} = \sum_{j=1}^N (W(P_j) + W(\rc(P_j)))$. Consequently, the base multigraph before flow augmentation is $H_0 = B(q, 2m) + \mathcal{P}$ (of total edge count $q^{2m} + q^m = 2 M_q(2m)$). Since $B(q, 2m)$ is $q$-regular and balanced, the degree imbalance at each vertex $v \in \Sigma^{2m-1}$ is determined entirely by $\mathcal{P}$: $b(v) := \operatorname{in}_{H_0}(v) - \operatorname{out}_{H_0}(v) = \operatorname{in}_{\mathcal{P}}(v) - \operatorname{out}_{\mathcal{P}}(v)$. We prove an exact closed form for the half-$L^1$ imbalance $I_q(2m) := \frac{1}{2}\sum_{v \in \Sigma^{2m-1}} |\operatorname{in}_{\mathcal{P}}(v) - \operatorname{out}_{\mathcal{P}}(v)|$, matching our Lean~4.33.1 formalization (\path{MultiProbeHalving.lean}) step for step.
+
+\begin{theorem}[Closed-form palindrome vertex imbalance]
+\label{thm:imbalance}
+Let $\Sigma$ be a finite alphabet of size $q \ge 2$ equipped with a fixed-point-free involution $a \mapsto \bar{a}$, let $m \ge 1$, and let $\mathcal{P} = \{P(u) = u\cdot\rc(u) : u \in \Sigma^m\} \subseteq \Sigma^{2m}$ in $B(q, 2m) = (\Sigma^{2m-1}, \Sigma^{2m})$. Then:
+\begin{enumerate}
+  \item For every $v \in \Sigma^{2m-1}$, $\operatorname{out}_{\mathcal{P}}(v) \in \{0, 1\}$ and $\operatorname{in}_{\mathcal{P}}(v) = \operatorname{out}_{\mathcal{P}}(\rc(v)) \in \{0, 1\}$, with $\#\{v : \operatorname{out}_{\mathcal{P}}(v) = 1\} = \#\{v : \operatorname{in}_{\mathcal{P}}(v) = 1\} = q^m$.
+  \item A vertex $v \in \Sigma^{2m-1}$ satisfies \emph{both} $\operatorname{in}_{\mathcal{P}}(v) = 1$ and $\operatorname{out}_{\mathcal{P}}(v) = 1$ if and only if $v$ is one of the $q$ alternating $2$-periodic words
+  \begin{equation}
+  \label{eq:altword}
+  w^{(a)} \;=\; a\,\bar{a}\,a\,\bar{a}\,\cdots\,a \;\in\; \Sigma^{2m-1} \qquad (a \in \Sigma).
+  \end{equation}
+  \item Consequently, $\Sigma^{2m-1}$ contains $q$ balanced palindrome vertices of type $(\operatorname{in}_{\mathcal{P}}, \operatorname{out}_{\mathcal{P}}) = (1,1)$, $q^m - q$ net-excess vertices $V^+$ of type $(1,0)$, and $q^m - q$ net-deficit vertices $V^- = \rc(V^+)$ of type $(0,1)$, yielding
+  \begin{equation}
+  \label{eq:iq_closed}
+  I_q(2m) \;:=\; \frac{1}{2}\sum_{v \in \Sigma^{2m-1}} \big|\operatorname{in}_{\mathcal{P}}(v) - \operatorname{out}_{\mathcal{P}}(v)\big| \;=\; q^m - q.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Formalized in \path{MultiProbeHalving.lean} via \path{headVertex_pal_eq_rc_tailVertex}, \path{outPal_unique}, \path{inPal_unique}, \path{altWord_inPal_and_outPal}, \path{inPal_and_outPal_eq_altWord}, and \path{imbalance_closed_form}.
+
+For (1), if $\operatorname{tail}(P(u)) = \pref_{2m-1}(u\cdot\rc(u)) = v$, then because $m \le 2m - 1$, the first $m$ characters uniquely pin $u = \pref_m(v)$, proving $\operatorname{out}_{\mathcal{P}}(v) \le 1$ and $\#\{v : \operatorname{out}_{\mathcal{P}}(v)=1\} = |\Sigma^m| = q^m$. Since $\rc(P(u)) = P(u)$, $\operatorname{head}(P(u)) = \rc(\operatorname{tail}(P(u)))$, so $\operatorname{in}_{\mathcal{P}}(v) = \operatorname{out}_{\mathcal{P}}(\rc(v)) \in \{0, 1\}$.
+
+For (2), define $w^{(a)}_i = a$ for even $0 \le i < 2m-1$ and $\bar{a}$ for odd $i$; the map $a \mapsto w^{(a)}$ is injective since $w^{(a)}_0 = a$ (\path{altWord_injective}). Letting $u^{(a)} = \pref_m(w^{(a)})$, direct index parity shows $P(u^{(a)}) = (a\bar{a})^m$ has $\operatorname{tail}((a\bar{a})^m) = w^{(a)}$ and $\operatorname{head}((\bar{a}a)^m) = w^{(a)}$, so $\operatorname{in}_{\mathcal{P}}(w^{(a)}) = \operatorname{out}_{\mathcal{P}}(w^{(a)}) = 1$. Conversely, assume $\operatorname{in}_{\mathcal{P}}(v) = \operatorname{out}_{\mathcal{P}}(v) = 1$. If $m = 1$, $2m-1 = 1$ and $v = v_0 = w^{(v_0)}$ trivially. Suppose $m \ge 2$:
+\begin{itemize}
+  \item Because $v = \operatorname{head}(P(u_1))$ for some $u_1 \in \Sigma^m$, $\pref_{2m-2}(v)$ is the central $(2m-2)$-mer palindrome of $P(u_1)$, giving $v_{2m-3-j} = \overline{v_j}$ for all $0 \le j < 2m - 2$ (\path{inPal_pref_symm}).
+  \item Because $v = \operatorname{tail}(P(u_2))$ for some $u_2 \in \Sigma^m$, $\suff_{2m-2}(v)$ is the central $(2m-2)$-mer palindrome of $P(u_2)$, giving $v_{2m-1-j} = \overline{v_j}$ for all $1 \le j < 2m - 1$ (\path{outPal_suff_symm}).
+\end{itemize}
+For any $0 \le r$ with $r + 2 < 2m - 1$, applying the first identity at $j = r$ and the second at $j = r + 2$ yields $\overline{v_r} = v_{2m-3-r} = v_{2m-1-(r+2)} = \overline{v_{r+2}}$; applying the involution $x \mapsto \bar{x}$ gives $2$-periodicity $v_{r+2} = v_r$. By induction, $v_{2t} = v_0$ and $v_{2t+1} = v_1$ across $0 \le i < 2m-1$. Finally, evaluating the prefix symmetry at $j = 0$ gives $\overline{v_0} = v_{2m-3} = v_{2(m-2)+1} = v_1$ (as $2m-3$ is odd for $m \ge 2$), proving $v = w^{(v_0)}$.
+
+For (3), inclusion--exclusion over the binary values $(\operatorname{in}_{\mathcal{P}}(v), \operatorname{out}_{\mathcal{P}}(v)) \in \{0,1\}^2$ leaves $q^m - q$ vertices of type $(1,0)$ and $q^m - q$ vertices of type $(0,1)$ (which are disjoint from one another and paired by $\rc$ because $\rc$ is fixed-point-free on $\Sigma^{2m-1}$), giving $\frac{1}{2}((q^m - q) + (q^m - q)) = q^m - q$.
+\end{proof}
+
+\begin{remark}[Combinatorial meaning of the $-q$ term]
+\label{rem:minus_q}
+Theorem~\ref{thm:imbalance} reveals why $q^m$ palindromes generate only $I_q(2m) = q^m - q$ units of net flow deficit rather than $q^m$: the $q$ alternating $2m$-mer palindromes $(a\bar{a})^m$ ($a \in \Sigma$) chain directly into $q/2$ antipodal pairs $(a\bar{a})^m \to (\bar{a}a)^m$ across the $q$ balanced vertices $w^{(a)}$ at maximum overlap $s = 2m - 1$ (zero extra transition edges!). At $m = 1$ ($k = 2$), $I_q(2) = q - q = 0$, recovering $L_q(2) = M_q(2) = (q^2+q)/2$ with zero excess even on a single circle.
+\end{remark}
+
+% =====================================================================
+% SECTION 4: UNIFIED MULTI-PROBE FLOW & BLOSSOM REDUCTION
+% =====================================================================
+\section{Unified Endpoint-Absorption, Blossom Reduction, and Trail Splicing}
+\label{sec:flow}
+
+We now unify unconstrained multi-probe design ($\mathcal{F} = \emptyset$) and biochemically constrained dsDNA design ($\mathcal{F} \ne \emptyset$) in a single exact framework. Let $\mathcal{F} = \rc(\mathcal{F}) \subset \Sigma^{\le k}$ be any $\rc$-closed set of forbidden motifs of lengths at most $k$. Define the legal $k$-mer set $E_{\mathcal{F}} := \{e \in \Sigma^k : \text{no } f \in \mathcal{F} \text{ is a substring of } e\}$, the legal palindromes $\mathcal{P}_{\mathcal{F}} := \mathcal{P} \cap E_{\mathcal{F}}$, and the active legal de Bruijn subgraph $G_{\mathcal{F}} = (V_{\mathcal{F}}, E_{\mathcal{F}})$, where $V_{\mathcal{F}} \subseteq \Sigma^{k-1}$ is the set of vertices incident to at least one edge of $E_{\mathcal{F}}$.
+
+\begin{lemma}[Exact substring exclusion on $G_{\mathcal{F}}$]
+\label{lem:substr}
+Because every motif $f \in \mathcal{F}$ satisfies $|f| \le k$ and $\mathcal{F} = \rc(\mathcal{F})$, a linear word $P \in \Sigma^*$ of length $|P| \ge k$ (or circular word of length $\ge k$) contains zero occurrences of $\mathcal{F}$ on both $P$ and $\rc(P)$ if and only if $P$ spells a directed walk (or closed walk) in $G_{\mathcal{F}}$.
+\end{lemma}
+\begin{proof}
+Every contiguous substring $f$ of $P$ (or $\rc(P)$) of length $|f| \le k \le |P|$ is contained inside at least one contiguous length-$k$ window $e$ of $P$ (respectively $\rc(e)$ of $\rc(P)$). Thus $P$ and $\rc(P)$ avoid $\mathcal{F}$ if and only if every $k$-mer window of $P$ lies in $E_{\mathcal{F}}$, i.e., $P$ traces a walk in $G_{\mathcal{F}}$.
+\end{proof}
+
+Let $H_0(\mathcal{F}) := G_{\mathcal{F}} + \mathcal{P}_{\mathcal{F}}$ denote the base requirement multigraph, which has $2 M_{\mathcal{F}}(k) := |E_{\mathcal{F}}| + |\mathcal{P}_{\mathcal{F}}|$ edges (note that $|E_{\mathcal{F}}| - |\mathcal{P}_{\mathcal{F}}|$ counts non-palindromic legal $k$-mers in free $\{e, \rc(e)\}$ pairs and is always even, so $|E_{\mathcal{F}}| + |\mathcal{P}_{\mathcal{F}}|$ is always even even when $|\mathcal{P}_{\mathcal{F}}|$ is odd!). Define the vertex imbalance, half-$L^1$ deficit, and odd-degree fixed-vertex count of $H_0(\mathcal{F})$:
+\begin{equation}
+\label{eq:defs_F}
+b_{\mathcal{F}}(v) := \operatorname{in}_{H_0(\mathcal{F})}(v) - \operatorname{out}_{H_0(\mathcal{F})}(v), \quad
+I_{\mathcal{F}}(k) := \frac{1}{2}\sum_{v \in V_{\mathcal{F}}} |b_{\mathcal{F}}(v)|, \quad
+F_{\mathrm{odd}} := \#\big\{w \in V_{\mathcal{F}}^{\rc} : 2 \nmid \operatorname{out}_{G_{\mathcal{F}}}(w)\big\},
+\end{equation}
+where $V_{\mathcal{F}}^{\rc} = \{w \in V_{\mathcal{F}} : \rc(w) = w\}$ ($V_{\mathcal{F}}^{\rc} = \emptyset$ and $F_{\mathrm{odd}} = 0$ for even $k$; $\mathcal{P}_{\mathcal{F}} = \emptyset$ for odd $k$). Notice that for any $w \in V_{\mathcal{F}}^{\rc}$, $\rc$-symmetry of $E_{\mathcal{F}}$ maps $\operatorname{In}_{G_{\mathcal{F}}}(w)$ bijectively to $\operatorname{Out}_{G_{\mathcal{F}}}(w)$, so $b_{\mathcal{F}}(w) = 0$ automatically.
+
+\begin{theorem}[Unified multi-probe flow, Blossom reduction, and zero-waste threshold]
+\label{thm:flow}
+Assume $G_{\mathcal{F}} = (V_{\mathcal{F}}, E_{\mathcal{F}})$ is weakly connected with $E_{\mathcal{F}} \ne \emptyset$ (for $\mathcal{F} = \emptyset$, $G_\emptyset = B(q,k)$ is strongly connected). Then:
+\begin{enumerate}
+  \item \textbf{Parity identity and zero-waste probe threshold:} $I_{\mathcal{F}}(k)$ is an integer satisfying $I_{\mathcal{F}}(k) \equiv F_{\mathrm{odd}} \pmod{2}$, so the \emph{zero-waste probe threshold}
+  \begin{equation}
+  \label{eq:n0_def}
+  N_0(\mathcal{F}, k) \;:=\; \frac{I_{\mathcal{F}}(k) + F_{\mathrm{odd}}}{2} \;\in\; \NN
+  \end{equation}
+  is always an integer (for $\mathcal{F}=\emptyset$, $N_0 = (q^m-q)/2$ at $k=2m$ by Lean \path{zero_waste_probe_threshold}, and $N_0 = 0$ at odd $k$).
+  \item \textbf{Exact reduction to cardinality-$K$ weighted Blossom matching:} Construct the token multiset $\mathcal{T} = S^+ \sqcup W_{\mathrm{odd}}$ of size $|\mathcal{T}| = 2 N_0(\mathcal{F}, k)$ by placing $b_{\mathcal{F}}(u)$ distinct tokens at each vertex $u \in V_{\mathcal{F}}$ with $b_{\mathcal{F}}(u) > 0$ (forming $S^+$, $|S^+| = I_{\mathcal{F}}(k)$) and one token at each odd-degree fixed vertex $w \in V_{\mathcal{F}}^{\rc}$ (forming $W_{\mathrm{odd}}$, $|W_{\mathrm{odd}}| = F_{\mathrm{odd}}$). Equip the complete loopless graph $\mathcal{K}(\mathcal{T})$ with shortest-path weights $w(\alpha, \beta) := \dist_{G_{\mathcal{F}}}(v(\alpha), \rc(v(\beta)))$ (or $+\infty$ if unreachable, where $w(\alpha,\beta) = w(\beta,\alpha)$ because $\dist_{G_{\mathcal{F}}}(u, \rc(v)) = \dist_{G_{\mathcal{F}}}(v, \rc(u))$). For $N = 0$ (a single circular legal dsDNA word of length $L_{\mathcal{F}}(k) = M_{\mathcal{F}}(k) + \cost_{\mathcal{F}}(k;0)$) and for any $1 \le N \le M_{\mathcal{F}}(k)$ unbounded-length linear legal probes ($B_{\mathcal{F}}(k, N) = M_{\mathcal{F}}(k) + \cost_{\mathcal{F}}(k;N) + N(k-1)$, noting $N_0(\mathcal{F},k) \le M_{\mathcal{F}}(k)$ always, whereas $N > M_{\mathcal{F}}(k)$ forces at least $N$ windows since $|P_j| \ge k$), the minimum excess window half-cost $\cost_{\mathcal{F}}(k; N)$ is given exactly by
+  \begin{equation}
+  \label{eq:blossom_cost}
+  \cost_{\mathcal{F}}(k; N) \;=\; \begin{cases}
+    \MWM_{N_0(\mathcal{F},k) - N}\big(\mathcal{K}(\mathcal{T}), w\big) & \text{if } 0 \le N < N_0(\mathcal{F}, k), \\
+    0 & \text{if } \max\big(1, N_0(\mathcal{F}, k)\big) \le N \le M_{\mathcal{F}}(k),
+  \end{cases}
+  \end{equation}
+  where $\MWM_K(\mathcal{K}(\mathcal{T}), w)$ denotes the minimum weight of a cardinality-$K$ matching on $\mathcal{K}(\mathcal{T})$ (assuming $G_{\mathcal{F}}$ is strongly connected, or whenever a finite-weight size-$K$ matching exists). In particular, for $1 \le N \le M_{\mathcal{F}}(k)$, $\cost_{\mathcal{F}}(k; N) = 0$ if and only if $N \ge N_0(\mathcal{F}, k)$.
+  \item \textbf{Unified $L^1$/fixed-parity and bounded-length probe lower bounds:} Every legal library satisfies $\cost_{\mathcal{F}}(k; N) \ge \max(0, N_0(\mathcal{F}, k) - N)$ (formalized in Lean~4 via \path{multiprobe_flow_lower_bound}, \path{multiprobe_unified_fixed_parity_lower_bound}, and \path{bounded_length_probe_count_lower_bound}), and for maximum probe length $L \ge k$ ($W = L - k + 1$):
+  \begin{equation}
+  \label{eq:probe_lbs}
+  \begin{aligned}
+  P_{\mathcal{F}}(k, L) \;&\ge\; P_{\mathcal{F}}^{\mathrm{flow}}(k, L) \;:=\; \min\big\{N \ge 1 : N W \ge M_{\mathcal{F}}(k) + \cost_{\mathcal{F}}(k; N)\big\} \\
+  &\ge\; \max\!\left(\left\lceil\frac{M_{\mathcal{F}}(k)}{W}\right\rceil,\; \left\lceil\frac{M_{\mathcal{F}}(k) + N_0(\mathcal{F}, k)}{W + 1}\right\rceil\right).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Part (1): Parity.} By $\rc$-symmetry of $H_0(\mathcal{F})$, $b_{\mathcal{F}}(\rc(v)) = -b_{\mathcal{F}}(v)$ for all $v \in V_{\mathcal{F}}$. Since $b_{\mathcal{F}}(w) = 0$ whenever $\rc(w)=w$, nonzero imbalances occur exclusively on disjoint pairs $\{u, \rc(u)\}$ with $b_{\mathcal{F}}(u) > 0$ and $b_{\mathcal{F}}(\rc(u)) = -b_{\mathcal{F}}(u) < 0$. Hence $\sum_{v \in V_{\mathcal{F}}} |b_{\mathcal{F}}(v)| = 2 \sum_{b_{\mathcal{F}}(u)>0} b_{\mathcal{F}}(u)$, so $I_{\mathcal{F}}(k) = \sum_{b_{\mathcal{F}}(u)>0} b_{\mathcal{F}}(u) \in \NN$. If $k$ is even, $V_{\mathcal{F}}^{\rc} = \emptyset$ ($F_{\mathrm{odd}} = 0$); to see that $I_{\mathcal{F}}(k)$ is even at even $k$ even when $|\mathcal{P}_{\mathcal{F}}|$ is odd, sum $\operatorname{in}_{H_0}(u) + \operatorname{out}_{H_0}(u) \equiv \operatorname{in}_{H_0}(u) - \operatorname{out}_{H_0}(u) = b_{\mathcal{F}}(u) \pmod{2}$ over one representative $u$ from every pair $\{u, \rc(u)\} \subset V_{\mathcal{F}}$: each pair of edges $\{e, \rc(e)\}$ in $H_0(\mathcal{F})$ (including doubled legal palindromes, since $2 M_{\mathcal{F}}(k) = |E_{\mathcal{F}}| + |\mathcal{P}_{\mathcal{F}}|$ partitions into $M_{\mathcal{F}}(k)$ $\iota$-twin pairs $\{e_1, e_2\}$ with $\operatorname{tail}(e_2) = \rc(\operatorname{head}(e_1))$ and $\operatorname{head}(e_2) = \rc(\operatorname{tail}(e_1))$) contributes exactly $1$ endpoint to $\operatorname{head}(e_1) \text{ or } \rc(\operatorname{head}(e_1))$ and $1$ endpoint to $\operatorname{tail}(e_1) \text{ or } \rc(\operatorname{tail}(e_1))$, hence $2 \equiv 0 \pmod{2}$ to $\sum_{\text{reps } u} (\operatorname{in}_{H_0}(u) + \operatorname{out}_{H_0}(u))$. For odd $k$ ($\mathcal{P}_{\mathcal{F}} = \emptyset$, $|E_{\mathcal{F}}|$ even), partitioning $V_{\mathcal{F}}$ into $V_{\mathcal{F}}^{\rc}$ and non-fixed pairs $\{u, \rc(u)\}$ gives
+\[
+\begin{aligned}
+  0 \;\equiv\; |E_{\mathcal{F}}| \;&=\; \sum_{w \in V_{\mathcal{F}}^{\rc}} \operatorname{out}_{G_{\mathcal{F}}}(w) + \sum_{\{u, \rc(u)\}} \big(\operatorname{out}_{G_{\mathcal{F}}}(u) + \operatorname{in}_{G_{\mathcal{F}}}(u)\big) \\
+  &\equiv\; F_{\mathrm{odd}} + \sum_{\{u, \rc(u)\}} |b_{\mathcal{F}}(u)| \;=\; F_{\mathrm{odd}} + I_{\mathcal{F}}(k) \pmod{2}.
+\end{aligned}
+\]
+
+\emph{Part (2a): Constructive upper bound ($\le$).} Let $K = \max(0, N_0(\mathcal{F},k) - N)$ and let $M_K$ be a matching of size $K$ on $\mathcal{T}$ of finite weight $w(M_K)$. Note first that for any $\{\alpha, \beta\} \in M_K$, $v(\alpha) \ne \rc(v(\beta))$: vertices of $S^+$ have $b_{\mathcal{F}} > 0$ whereas $\rc(S^+)$ has $b_{\mathcal{F}} < 0$, $W_{\mathrm{odd}}$ has $b_{\mathcal{F}} = 0$, and no two distinct tokens of $W_{\mathrm{odd}}$ share the same vertex (each $w \in W_{\mathrm{odd}}$ has multiplicity $1$ in $\mathcal{T}$), so $w(\alpha,\beta) \ge 1$. Starting from $H_0(\mathcal{F})$ (paired into $M_{\mathcal{F}}(k)$ fixed-point-free $\iota$-pairs by pairing $\{e, \rc(e)\}$ for $e \notin \mathcal{P}_{\mathcal{F}}$ and pairing the two copies $z^{(1)} \leftrightarrow z^{(2)}$ of each $z \in \mathcal{P}_{\mathcal{F}}$), for each $\{\alpha, \beta\} \in M_K$ add the shortest directed path $Q_{\alpha,\beta}$ of length $w(\alpha,\beta)$ in $G_{\mathcal{F}}$ from $v(\alpha)$ to $\rc(v(\beta))$ paired edge-by-edge with its reverse-complement walk $\rc(Q_{\alpha,\beta})$ from $v(\beta)$ to $\rc(v(\alpha))$ (so any palindrome traversed by $Q_{\alpha,\beta}$ is traversed twice and $\iota$ remains fixed-point-free). Pair the $2(N_0 - K)$ unmatched tokens arbitrarily into $r := N_0 - K \le N$ pairs $(\gamma_{2j-1}, \gamma_{2j})$ ($1 \le j \le r$), and for each $j$ insert a \emph{virtual return edge pair} $e^*_j : v(\gamma_{2j-1}) \to \rc(v(\gamma_{2j}))$ and $\iota(e^*_j) : v(\gamma_{2j}) \to \rc(v(\gamma_{2j-1}))$.
+
+Let $H^*$ be the resulting multigraph. Every token $\tau \in \mathcal{T}$ receives exactly one outgoing augmented edge (either the start of a path or a virtual edge) at $v(\tau)$ and its $\iota$-twin incoming augmented edge at $\rc(v(\tau))$:
+\begin{itemize}
+  \item If $\tau \in S^+$ ($v(\tau) \notin V_{\mathcal{F}}^{\rc}$), this adds $+1$ to $\operatorname{out}(v(\tau))$ and $+1$ to $\operatorname{in}(\rc(v(\tau)))$; summing over all $b_{\mathcal{F}}(u)$ tokens at $u$ cancels $b_{\mathcal{F}}(u) = \operatorname{in}_{H_0}(u) - \operatorname{out}_{H_0}(u)$ and $b_{\mathcal{F}}(\rc(u)) = -b_{\mathcal{F}}(u)$ identically.
+  \item If $\tau \in W_{\mathrm{odd}}$ ($v(\tau) = w = \rc(w) \in V_{\mathcal{F}}^{\rc}$), this adds one outgoing edge and one incoming edge at $w$, preserving $\operatorname{in}(w) = \operatorname{out}(w)$ while flipping $\operatorname{out}(w)$ from odd to \emph{even} (and any intermediate visits of shortest paths $Q_{\alpha,\beta} + \rc(Q_{\alpha,\beta})$ through $w$ add $2$ to $\operatorname{out}(w)$).
+\end{itemize}
+Hence $H^*$ satisfies every hypothesis of Theorem~\ref{thm:gen_halving} and partitions into $C \sqcup \iota(C)$, where $C$ is a closed walk of $M_{\mathcal{F}}(k) + w(M_K) + r$ edges containing \emph{exactly one} virtual edge from each pair $\{e^*_j, \iota(e^*_j)\}_{j=1}^r$. If $r = 0$ ($N = 0$), $C$ spells a circular legal dsDNA word of length $M_{\mathcal{F}}(k) + w(M_K)$. If $r \ge 1$, we verify that \emph{no two virtual edges are ever consecutive in $C$}: suppose a virtual edge $e_{\mathrm{in}}^*$ enters $x \in V_{\mathcal{F}}$ and another virtual edge $e_{\mathrm{out}}^*$ immediately leaves $x$ in $C$. Because all virtual-edge tails lie in $V(S^+) \sqcup W_{\mathrm{odd}}$ ($b_{\mathcal{F}} \ge 0$) and all virtual-edge heads lie in $\rc(V(S^+)) \sqcup W_{\mathrm{odd}}$ ($b_{\mathcal{F}} \le 0$), $x$ must have $b_{\mathcal{F}}(x) = 0$, forcing $x = w \in W_{\mathrm{odd}}$. Yet $w \in W_{\mathrm{odd}}$ has multiplicity~$1$ in $\mathcal{T}$, so in all of $H^*$ the only virtual edges incident to $w$ are the single $\iota$-twin pair $\{e^*, \iota(e^*)\}$ (one outgoing, one incoming at $w$). Since $C$ contains exactly one edge from $\{e^*, \iota(e^*)\}$, $C$ cannot both enter and leave $w$ on virtual edges! Deleting the $r$ non-adjacent virtual edges from $C$ splits $C$ into $r \le N$ non-empty directed legal walks in $G_{\mathcal{F}}$ (and if $1 \le r < N$ or $r = 0 < N$, splitting arbitrary multi-edge walks further gives $N$ non-empty walks when $M_{\mathcal{F}}(k) \ge N$) of total window count $M_{\mathcal{F}}(k) + w(M_K)$.
+
+\emph{Part (2b): Dual-trail matching lower bound ($\ge$).} Conversely, let $P_1, \dots, P_N$ ($1 \le N \le M_{\mathcal{F}}(k)$, or a circular word for $N = 0$) be any legal $\rc$-complete library of excess half-cost $c = \sum_{j=1}^N (|P_j|-k+1) - M_{\mathcal{F}}(k)$ (with $|P_0|-k+1 := |P_0|$ for $N=0$). By Lemma~\ref{lem:substr}, the combined multiset of traversed $k$-mers $W_{\mathrm{tot}} = \sum_j (W(P_j) + W(\rc(P_j)))$ lies in $E_{\mathcal{F}}$, satisfies $W_{\mathrm{tot}}(e) = W_{\mathrm{tot}}(\rc(e)) \ge 1$, and has even multiplicity $W_{\mathrm{tot}}(z) = 2 m(z) \ge 2$ on every $z \in \mathcal{P}_{\mathcal{F}}$ (since each occurrence of $z = \rc(z)$ on $P_j$ contributes one copy on $P_j$ and one copy on $\rc(P_j)$). Thus $D := W_{\mathrm{tot}} - H_0(\mathcal{F})$ is a nonnegative edge multiset on $G_{\mathcal{F}}$ of size $|D| = 2c$ satisfying $D(e) = D(\rc(e))$ and $2 \mid D(z)$ for all $z \in \mathcal{P}_{\mathcal{F}}$, so $\tilde{E}(D)$ carries a fixed-point-free edge-copy involution $\iota_D$. Letting $s_j = \pref_{k-1}(P_j)$ and $t_j = \suff_{k-1}(P_j)$, $\operatorname{out}_{W(P_j)}(x) - \operatorname{in}_{W(P_j)}(x) = \delta_{s_j}(x) - \delta_{t_j}(x)$ and $-(\operatorname{out}_{H_0}(x) - \operatorname{in}_{H_0}(x)) = b_{\mathcal{F}}(x)$ yield
+\begin{equation}
+\label{eq:d_bal}
+\operatorname{out}_D(x) - \operatorname{in}_D(x) \;=\; b_{\mathcal{F}}(x) + \sum_{j=1}^N \big(+\delta_{s_j}(x) - \delta_{t_j}(x) + \delta_{\rc(t_j)}(x) - \delta_{\rc(s_j)}(x)\big),
+\end{equation}
+and for every fixed vertex $w \in V_{\mathcal{F}}^{\rc}$, $\operatorname{out}_{W_{\mathrm{tot}}}(w) = 2\sum_{j=1}^N \operatorname{out}_{P_j}(w) - \#\{j : s_j = w\} + \#\{j : t_j = w\}$ (since $\operatorname{in}_{P_j}(w) = \operatorname{out}_{\rc(P_j)}(w)$ and $\operatorname{out}_{P_j}(w) - \operatorname{in}_{P_j}(w) = \delta_{s_j}(w) - \delta_{t_j}(w)$ gives $\operatorname{out}_{W_{\mathrm{tot}}}(w) \equiv \sum_{j=1}^N (\delta_{s_j}(w) + \delta_{t_j}(w)) \pmod 2$), whence
+\begin{equation}
+\label{eq:d_fix_parity}
+\operatorname{out}_D(w) \;\equiv\; \operatorname{out}_{G_{\mathcal{F}}}(w) + \sum_{j=1}^N \big(\delta_{s_j}(w) + \delta_{t_j}(w)\big) \pmod{2} \qquad \forall w \in V_{\mathcal{F}}^{\rc}.
+\end{equation}
+View the $2N$ probe endpoints as $2N$ signed endpoint slots at $\rc(s_j)$ and $t_j$ ($1 \le j \le N$): by~\eqref{eq:d_bal}--\eqref{eq:d_fix_parity}, each $s_j$ adds $-\delta_{\rc(s_j)} + \delta_{s_j}$ (capable of absorbing $1$ token of $S^+$ at $\rc(s_j)$, or flipping fixed parity at $s_j = \rc(s_j) \in V_{\mathcal{F}}^{\rc}$), and each $t_j$ adds $-\delta_{t_j} + \delta_{\rc(t_j)}$ (capable of absorbing $1$ token of $S^+$ at $t_j$, or flipping fixed parity at $t_j \in V_{\mathcal{F}}^{\rc}$). To account rigorously for endpoints that instead \emph{increase} positive excess or create odd parity at previously even fixed vertices, suppose $a$ of the $2N$ slots cancel an existing positive-excess or odd-fixed token while $b = 2N - a$ slots create a ``rogue'' token outside $\mathcal{T}$. After all $2N$ slots are applied, let $U$ denote the number of surviving unabsorbed tokens of $\mathcal{T}$ and let $R \le b$ denote the number of surviving rogue tokens (each contributing $+1$ to $\max(0, \operatorname{out}_D - \operatorname{in}_D)$ or an odd-degree fixed vertex in $D$). Because the $a$ canceling slots cancel $(2N_0 - U)$ original tokens of $\mathcal{T}$ plus $(b - R)$ rogue tokens, $(2N_0 - U) + (b - R) = a = 2N - b$, whence
+\[
+  U - R \;=\; 2(N_0 - N) + 2(b - R) \;\ge\; 2(N_0 - N), \qquad U + R \;\equiv\; 2N_0 \;\equiv\; 0 \pmod{2}.
+\]
+
+Now extract maximal open dual trails $Q \sqcup \iota_D(Q)$ from $D$ across the $U + R$ surviving tokens:
+\begin{enumerate}
+  \item[(i)] While some vertex $u$ has $\operatorname{out}_D(u) - \operatorname{in}_D(u) > 0$, start at $u$ and extend $Q$ greedily while simultaneously deleting $e$ and $\iota_D(e) \ne e$ until reaching a vertex $y$ with no remaining outgoing edges in $D$. At every intermediate visit (including through fixed vertices, where entering and leaving deletes $2$ outgoing edges), balance changes only at the endpoints; because $u$ started with net excess $\operatorname{out}_D(u) - \operatorname{in}_D(u) \ge 1$ ($u \notin V_{\mathcal{F}}^{\rc}$) and leaving $u$ decreased net excess at $u$ by $1$ to $\ge 0$, $Q$ cannot stall upon returning to $u$, so stopping at $y \ne u$ forces $y$ to have had $\operatorname{in}_D(y) - \operatorname{out}_D(y) > 0$ initially (or $y \in V_{\mathcal{F}}^{\rc}$ with odd residual out-degree). Thus $Q$ pairs a surviving token $\alpha$ ($v(\alpha)=u$) with a distinct surviving token $\beta$ ($\rc(v(\beta)) = y$; $\beta \ne \alpha$ because if $y = \rc(u)$, deleting $Q \sqcup \iota_D(Q)$ decreases $\operatorname{out}_D(u) - \operatorname{in}_D(u)$ by $2$, consuming \emph{two} distinct tokens at $u$), using $|Q| \ge \dist_{G_{\mathcal{F}}}(v(\alpha), \rc(v(\beta))) = w(\alpha, \beta)$ edges of $Q$ and $|Q|$ edges of $\iota_D(Q)$, while preserving even/odd out-degree parity at all other fixed vertices.
+  \item[(ii)] Once $\operatorname{out}_D(x) = \operatorname{in}_D(x)$ for all $x \in V_{\mathcal{F}}$, every remaining surviving fixed-vertex token $w_1 \in V_{\mathcal{F}}^{\rc}$ still has $\operatorname{out}_D(w_1)$ \emph{odd}. Starting an open trail $Q$ at $w_1$ and deleting $e, \iota_D(e)$ at each step flips $\operatorname{out}_D(w_1)$ to even; by the exact parity argument of Theorem~\ref{thm:gen_halving} (Cases~1 and~2), $Q$ cannot terminate at $w_1$ (returning to $w_1$ flips $\operatorname{out}_D(w_1)$ back to odd $\ge 1$) nor at any non-fixed or even-degree fixed vertex, so $Q$ \emph{must} terminate at a distinct odd-degree fixed vertex $w_2 \ne w_1$ ($w_2 = \rc(w_2)$), pairing two surviving fixed tokens at half-cost $|Q| \ge \dist_{G_{\mathcal{F}}}(w_1, \rc(w_2))$ and flipping both to even out-degree.
+\end{enumerate}
+Steps~(i)--(ii) partition all $U + R$ surviving tokens into $(U + R)/2$ disjoint matched pairs. Discarding the at most $R$ pairs incident to rogue tokens leaves at least $(U + R)/2 - R = (U - R)/2 \ge \max(0, N_0 - N)$ edge-disjoint dual path pairs $\{Q_r, \iota_D(Q_r)\}$ matching disjoint pairs purely inside $\mathcal{T}$ (and since $w \ge 1 > 0$, keeping any $\max(0, N_0 - N)$ of them bounds the minimum), proving $c = \frac{1}{2}|D| \ge \MWM_{\max(0, N_0 - N)}(\mathcal{K}(\mathcal{T}), w)$ and establishing~\eqref{eq:blossom_cost}.
+
+\emph{Part (3): Lower bounds.} Since every edge of $\mathcal{K}(\mathcal{T})$ has weight $w(\alpha, \beta) \ge 1$, $\MWM_K \ge K$, giving $\cost_{\mathcal{F}}(k; N) \ge \max(0, N_0 - N)$ (proved directly via $L^1$ triangle inequality and fixed-slot zero-$L^1$ norm in \path{MultiProbeHalving.lean}). For bounded probe length $L$ ($W = L - k + 1$), total windows satisfy $N W \ge M_{\mathcal{F}}(k) + c \ge M_{\mathcal{F}}(k) + \cost_{\mathcal{F}}(k; N)$, giving $N \ge P_{\mathcal{F}}^{\mathrm{flow}}(k, L)$; substituting $c \ge 0$ yields $N \ge \lceil M_{\mathcal{F}}(k)/W \rceil$ and substituting $c \ge N_0 - N$ yields $N(W + 1) \ge M_{\mathcal{F}}(k) + N_0(\mathcal{F}, k)$, proving~\eqref{eq:probe_lbs}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Endpoint-Absorption & Modulo-W Splicing Schematic =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.30,4.34) {A. Endpoint Absorption vs.\ \texttt{ShortCAKE} Slicing};
+
+    % Top box: ShortCAKE single circular walk -> slice
+    \draw[rounded corners=3pt,oiOrange!75!black,thick,fill=oiOrange!6] (-0.30,2.24) rectangle (7.65,4.06);
+    \node[anchor=north west,font=\tiny\bfseries,oiOrange!85!black] at (-0.14,3.99) {1. \texttt{ShortCAKE} ($N{=}0$ circle $\to$ slice: $19{,}512$ probes, $k{=}10, L{=}36$)};
+
+    \node[circle,draw=oiDark,fill=white,inner sep=1.2pt,font=\tiny] (su1) at (0.50,3.18) {$u_1^+$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.0pt,font=\tiny] (sv1) at (2.62,3.18) {$\bar{u}_2^-$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.2pt,font=\tiny] (su2) at (4.74,3.18) {$u_2^+$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.0pt,font=\tiny] (sv2) at (6.85,3.18) {$\bar{u}_1^-$};
+
+    % Palindrome & base edges + wasted matching path Q in D
+    \draw[-{Stealth[length=1.5mm]},thick,oiOrange!90!black,densely dashed] (su1) -- node[above,yshift=1pt,font=\tiny] {dup.\ $Q_1 \in D$} (sv1);
+    \draw[-{Stealth[length=1.5mm]},thick,oiDark] (sv1) -- node[above,yshift=1pt,font=\tiny] {$H_0$ walk} (su2);
+    \draw[-{Stealth[length=1.5mm]},thick,oiOrange!90!black,densely dashed] (su2) -- node[above,yshift=1pt,font=\tiny] {dup.\ $Q_2 \in D$} (sv2);
+    \draw[-{Stealth[length=1.5mm]},thick,oiDark] (sv2) to[bend left=11] (su1);
+    \node[anchor=south,font=\tiny,oiDark] at (3.68,2.29) {pays circular matching $\cost_4(10)=2{,}016$ excess edges $+$ wrap-around};
+
+    % Bottom box: Multi-probe virtual edges + mod-W crossover
+    \draw[rounded corners=3pt,oiBlue!85!black,thick,fill=oiBlue!6] (-0.30,-0.18) rectangle (7.65,2.06);
+    \node[anchor=north west,font=\tiny\bfseries,oiBlue!90!black] at (-0.14,1.99) {2. Endpoint Absorption $+$ Mod-$W$ Splicing ($19{,}438$ probes)};
+
+    \node[circle,draw=oiBlue!90!black,fill=white,inner sep=1.2pt,font=\tiny] (mu1) at (0.50,1.24) {$u_1^+$};
+    \node[circle,draw=oiBlue!90!black,fill=white,inner sep=1.0pt,font=\tiny] (mv1) at (2.38,1.24) {$\bar{u}_2^-$};
+    \node[circle,draw=oiGreen!80!black,thick,fill=oiGreen!15,inner sep=1.4pt,font=\tiny\bfseries] (mx) at (3.68,0.82) {$v_\times$};
+    \node[circle,draw=oiBlue!90!black,fill=white,inner sep=1.2pt,font=\tiny] (mu2) at (4.98,1.24) {$u_2^+$};
+    \node[circle,draw=oiBlue!90!black,fill=white,inner sep=1.0pt,font=\tiny] (mv2) at (6.85,1.24) {$\bar{u}_1^-$};
+
+    % Deleted virtual edge e* absorbed as free probe boundary
+    \draw[-{Stealth[length=1.5mm]},thick,oiPurple,dotted] (mu1) -- node[above,yshift=1pt,font=\tiny,oiPurple!90!black] {del.\ $e_1^*$ ($0$\,bp)} (mv1);
+    % Two trails crossing at shared vertex v_x to make lengths == 0 (mod W)
+    \draw[-{Stealth[length=1.5mm]},very thick,oiBlue] (mv1) -- (mx);
+    \draw[-{Stealth[length=1.5mm]},very thick,oiBlue] (mx) -- (mu2);
+    \draw[-{Stealth[length=1.5mm]},thick,oiPurple,dotted] (mu2) -- node[above,yshift=1pt,font=\tiny,oiPurple!90!black] {del.\ $e_2^*$} (mv2);
+
+    \draw[-{Stealth[length=1.5mm]},very thick,oiGreen!80!black] (2.40,0.40) -- (mx);
+    \draw[-{Stealth[length=1.5mm]},very thick,oiGreen!80!black] (mx) -- (4.95,0.40);
+    \node[anchor=south,font=\tiny,oiDark] at (3.68,-0.12) {$\rc$-preserving $2$-trail crossover at $v_\times \implies \ell'_1 \equiv 0 \pmod{W}$ ($0$ slack)};
+  \end{scope}
+
+  % ================= PANEL B: Exact Normalized Small-N Transition Curves =================
+  \begin{scope}[xshift=9.15cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.55,4.34) {B. Exact DNA Flow Transition $\cost_4(2m; N) / \cost_4(2m; 0)$};
+    % Axes: x in [0, 1.18] mapped to [0, 6.372] (5.4 cm per unit); y in [0, 1.0] mapped to [0, 3.0]
+    \fill[oiGreen!11] (5.400,0.01) rectangle (6.35,3.12);
+    \draw[dashed,oiGreen!75!black,thick] (5.400,0) -- (5.400,3.12);
+    \node[rotate=90,anchor=north,font=\tiny\bfseries,oiGreen!70!black] at (5.88,1.62) {Zero-waste ($N \ge N_0$)};
+
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.52,0) node[right] {$N / N_0$};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.35);
+
+    \foreach \yv/\ylab in {0.0/0.0, 0.25/0.25, 0.50/0.50, 0.75/0.75, 1.00/1.00} {
+      \pgfmathsetmacro{\yy}{3.0*\yv}
+      \draw[oiGray!35] (0,\yy) -- (6.35,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\ylab};
+    }
+    \foreach \xv/\xlab in {0.0/0, 0.25/0.25, 0.50/0.50, 0.75/0.75, 1.00/1.0} {
+      \pgfmathsetmacro{\xx}{5.4*\xv}
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\xlab};
+    }
+
+    % Exact piecewise-linear curves from output/small_N_transition.json!
+    % k=4 (N0=6, c0=6): exact chord (0,3) -- (5.4,0)
+    \draw[thick,oiGold!90!black,densely dotted] (0.000,3.000) -- (5.400,0.000) -- (6.32,0.000);
+    \fill[oiGold!90!black] (2.700,1.500) circle (1.9pt);
+
+    % k=6 (N0=30, c0=60): exact breakpoints (0,3.000) -- (1.080,2.100) -- (4.320,0.300) -- (5.400,0.000)
+    \draw[thick,oiGreen!85!black,densely dashed] (0.000,3.000) -- (1.080,2.100) -- (4.320,0.300) -- (5.400,0.000) -- (6.32,0.000);
+    \foreach \xx/\yy in {1.080/2.100, 4.320/0.300} {
+      \fill[oiGreen!85!black] (\xx-0.055,\yy-0.055) rectangle (\xx+0.055,\yy+0.055);
+    }
+
+    % k=8 (N0=126, c0=366): exact breakpoints
+    \draw[thick,oiOrange] (0.000,3.000) -- (0.257,2.754) -- (1.029,2.164) -- (3.857,0.541) -- (5.143,0.049) -- (5.400,0.000) -- (6.32,0.000);
+
+    % k=10 (N0=510, c0=2016): exact breakpoints
+    \draw[very thick,oiBlue] (0.000,3.000) -- (0.064,2.938) -- (0.445,2.616) -- (1.207,2.080) -- (3.875,0.580) -- (5.019,0.098) -- (5.336,0.009) -- (5.400,0.000) -- (6.32,0.000);
+    \fill[oiBlue] (0.000,3.000) circle (2.1pt);
+    \fill[oiBlue] (5.400,0.000) circle (2.3pt);
+
+    % Slope / convexity callout placed strictly left of x=3.1 in pure white space!
+    \node[anchor=west,font=\tiny,oiBlue!90!black] at (0.16,0.58) {$\Delta_1 = 2m{-}3 \in \{1,3,5,7\}$};
+    \node[anchor=west,font=\tiny,oiDark] at (0.16,0.24) {$N_0 = (4^m{-}4)/2 \le 510$};
+
+    % Legend (top right inside [2.6, 5.2])
+    \draw[thick,oiGold!90!black,densely dotted] (2.55,3.20) -- (2.95,3.20);
+    \fill[oiGold!90!black] (2.75,3.20) circle (1.7pt);
+    \node[anchor=west,font=\tiny] at (3.02,3.20) {$k{=}4$ ($c_0{=}6$)};
+
+    \draw[thick,oiGreen!85!black,densely dashed] (2.55,2.90) -- (2.95,2.90);
+    \fill[oiGreen!85!black] (2.70,2.85) rectangle (2.80,2.95);
+    \node[anchor=west,font=\tiny] at (3.02,2.90) {$k{=}6$ ($c_0{=}60$)};
+
+    \draw[thick,oiOrange] (2.55,2.60) -- (2.95,2.60);
+    \node[anchor=west,font=\tiny] at (3.02,2.60) {$k{=}8$ ($c_0{=}366$)};
+
+    \draw[very thick,oiBlue] (2.55,2.30) -- (2.95,2.30);
+    \fill[oiBlue] (2.75,2.30) circle (1.9pt);
+    \node[anchor=west,font=\tiny] at (3.02,2.30) {$k{=}10$ ($c_0{=}2{,}016$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{(A)} Single-walk \texttt{ShortCAKE} slicing pays the entire circular palindrome-matching augmentation $\cost_q(2m)$ plus circular wrap-around, whereas multi-probe endpoint absorption replaces $N_0$ deficit paths by free virtual return edges $\{e^*_j, \iota(e^*_j)\}$ deleted into linear probe boundaries and applies $\rc$-preserving $2$-trail crossovers at shared vertices $v_\times$ to eliminate modulo-$W$ chunking slack. \textbf{(B)} Exact LP-dual-certified normalized min-cost flow transition curves $\cost_4(2m; N) / \cost_4(2m; 0)$ vs.\ $N / N_0$ for DNA $k \in \{4, 6, 8, 10\}$ (\texttt{small\_N\_transition.json}), connecting every exact slope-change breakpoint and vanishing identically for all $N \ge N_0 = (4^m - 4)/2$.}
+\label{fig:transition}
+\end{figure}
+
+\subsection{Exact Blossom Solver Architecture and Why Modulo-\texorpdfstring{$W$}{W} Splicing Is Essential}
+\label{sec:splicing}
+
+Theorem~\ref{thm:flow} reduces $\cost_{\mathcal{F}}(k; N)$ across \emph{all} probe counts $0 \le N \le N_0(\mathcal{F}, k)$ to general-graph weighted matching on $\mathcal{K}(\mathcal{T})$. At $k = 10$, however, \texttt{Homo4+GG} yields $|\mathcal{T}| = 13{,}214$ ($N_0 = 6{,}607$), so $\mathcal{K}(\mathcal{T})$ has $\binom{13214}{2} = 87{,}298{,}291$ edges. Our C++20 solver (\path{multiprobe_solver.cpp}) solves these instances in under $10$\,s via three algorithmic components:
+\begin{enumerate}
+  \item \textbf{Simultaneous-tree primal-dual Edmonds Blossom + exact LP dual column generation:} Transforming minimum-cost cardinality-$K$ matching to maximum-weight matching via $\widehat{w}(\alpha,\beta) = W_{\max} - w(\alpha,\beta)$ ($W_{\max} = 10^3$), we grow alternating Hungarian forests simultaneously from \emph{all} currently unmatched tokens at each stage $K = 1, \dots, N_0$ \cite{Edmonds1965a,Edmonds1965b}; because successive stages augment along maximum-weight augmenting paths, the primal marginal drops $\cost(N) - \cost(N+1)$ are monotonically non-increasing (confirming discrete convexity in $N$). Whenever $|\mathcal{T}| = 2N_0 \le 600$ (covering all unconstrained curves except $(q=4, k=10)$, plus \texttt{Homo4+GG} $k \le 7$ and \texttt{Homo5+GG} $k \le 8$), BFS materializes the \emph{complete} $2N_0$-vertex distance graph $\mathcal{K}(\mathcal{T})$ directly, certifying every cardinality $K = 1, \dots, N_0$ unconditionally. For larger instances ($2N_0 > 600$), we seed a sparse candidate graph with positive flow paths of a directed min-cost circulation (\texttt{MCMF}) plus $14$-nearest-neighbor BFS and execute up to $12$ global reduced-cost column-generation rounds, certifying global LP complementary slackness $y(\alpha) + y(\beta) \ge 2(W_{\max} - \dist_{G_{\mathcal{F}}}(v(\alpha), \rc(v(\beta))))$ over \emph{all} $\binom{2N_0}{2}$ pairs at $K = N_0$ via symmetrized \texttt{MCMF} vertex potentials $\bar{\pi}(u) = \pi(u) - \pi(\rc(u))$ ($2 + \bar{\pi}(u) - \bar{\pi}(v) \ge 0$ on $E_{\mathcal{F}}$), pruning reduced-cost Dijkstra searches strictly at $2 W_{\max} - \sigma(\alpha) - \min_\gamma \sigma(\gamma) - 1$ ($\sigma(\alpha) := y(\alpha) - \bar{\pi}(v(\alpha))$) and asserting zero violated pairs upon termination.
+  \item \textbf{Why raw zero-waste halving fails without modulo-$W$ trail splicing (Falsified Shortcut 1):} When $\lceil M_{\mathcal{F}}(k) / W \rceil \ge N_0(\mathcal{F}, k)$, Theorem~\ref{thm:flow} decomposes $H_0(\mathcal{F})$ into $N_0$ open legal trails $Q_1, \dots, Q_{N_0}$ of total window length $\sum_{i=1}^{N_0} \ell_i = M_{\mathcal{F}}(k)$ with \emph{zero} duplicate $k$-mers ($c = 0$). One might expect that slicing each $Q_i$ directly into length-$W$ chunks beats \texttt{ShortCAKE}. In fact, direct slicing yields $\sum_{i=1}^{N_0} \lceil \ell_i / W \rceil = (M_{\mathcal{F}}(k) + \sum_{i=1}^{N_0} ((-\ell_i)\bmod W)) / W$ probes, wasting $\approx \frac{W-1}{2W} N_0$ probes to end-of-trail remainder slack! On unconstrained DNA $k = 6, L = 36$ ($W = 31, M_4(6) = 2{,}080, N_0 = 30$), raw zero-waste halving produces $\mathbf{82}$ probes---strictly \emph{worse} than \texttt{ShortCAKE}'s $70$ probes and $+14$ above the lower bound $68$; on Agilent $k = 10, L = 36$ ($W = 27, N_0 = 510$), unspliced remainders waste $\sim 245$ probes ($\sim 19{,}683 > 19{,}512$).
+  \item \textbf{$O(M)$ $\rc$-preserving $2$-trail modulo-$W$ and max-$W$ vertex crossover:} Suppose open trails $Q_i$ (length $\ell_i$) and $Q_j$ (or $\rc(Q_j)$, length $\ell_j$, noting that replacing $Q_j$ by $\rc(Q_j)$ preserves exact dsDNA $k$-mer coverage!) share an internal or endpoint $(k-1)$-mer vertex $v_\times$ at prefix positions $p_i \in [0, \ell_i]$ and $p_j \in [0, \ell_j]$ (Figure~\ref{fig:transition}A). Crossing the suffixes yields two valid trails $Q'_i = Q_i[0..p_i) \cdot \widetilde{Q}_j[p_j..\ell_j)$ and $Q'_j = \widetilde{Q}_j[0..p_j) \cdot Q_i[p_i..\ell_i)$ of lengths $\ell'_i = p_i + \ell_j - p_j$ and $\ell'_j = p_j + \ell_i - p_i$ with $\ell'_i + \ell'_j = \ell_i + \ell_j$ and zero added $k$-mers! Indexing up to $8$ distinct modulo-$W$ residue visits per vertex in a flat slot table, our splicer executes two regimes: in \emph{Mode~A} ($N_{\mathrm{target}} > N_{\mathrm{trails}}$), it performs congruential merges choosing $p_i - p_j \equiv -\ell_j \pmod{W}$ so $\ell'_i \equiv 0 \pmod{W}$ (plus zero-penalty remainder teleportation across already-locked $\ell \equiv 0 \pmod{W}$ trails) until at most one trail has $\ell_i \not\equiv 0 \pmod{W}$, hitting $\sum_i \lceil \ell_i / W \rceil = \lceil M_{\mathcal{F}}(k)/W \rceil$; in \emph{Mode~B} (sub-threshold $N_{\mathrm{target}} = N_{\mathrm{trails}} \le N_0$), it pairs $\ell_i > W$ trails with $\ell_j < W$ trails (re-randomizing virtual-edge pairings when $q = 2$ has $1$ visit per vertex orbit) to drive $\max_i \ell_i \le W$.
+\end{enumerate}
+
+% =====================================================================
+% SECTION 5: EXACT UNCONSTRAINED BENCHMARKS
+% =====================================================================
+\section{Exact Unconstrained Multi-Probe DNA and Binary Benchmarks}
+\label{sec:unconstrained}
+
+We evaluated our solver across $82$ unconstrained parameter pairs: $42$ four-letter DNA configurations ($q = 4$, $k \in \{6, 7, 8, 9, 10, 11, 12\}$, $L \in \{35, 36, 40, 60, 100, 150\}$) and $40$ binary configurations ($q = 2$, $2m \in \{4, 6, 8, 10, 12\}$, $L \in \{16, 24, 35, 36, 40, 60, 100, 150\}$), plus all nine exact small-$N$ min-cost flow curves ($0 \le N \le N_0$). Across \textbf{all $82 / 82$ configurations}, our constructive multi-probe libraries match the exact mathematical lower bound $P_q(k, L) = P_q^{\mathrm{flow}}(k, L)$ of Theorem~\ref{thm:flow} with \textbf{zero optimality gap} (Tables~\ref{tab:dna_uncon}--\ref{tab:smalln_bin} and Figure~\ref{fig:savings}A). All $77$ sequence files for $q=2$ ($k \le 12$), $q=4$ ($k \le 11$), and $q=4, k=12, L=150$ are archived on disk and verified base-by-base by \path{verify_multiprobe.py} ($100\%$ of $q^k$ $k$-mers and $q^m$ palindromes covered); the remaining five $12$-Mbp $k=12$ DNA arrays are bit-verified in memory with SHA-256 digests recorded in \path{unconstrained_summary.json}.
+
+\begin{table}[t]
+\centering
+\caption{Exact unconstrained DNA ($q=4, k=6..12$) bounded-length multi-probe libraries vs.\ single-walk \texttt{ShortCAKE} slicing ($0$ gap to Theorem~\ref{thm:flow} lower bound across all $42/42$ tested $(k,L)$ pairs; representative rows shown, full $42$-row ledger in \texttt{unconstrained\_summary.json}).}
+\label{tab:dna_uncon}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrrrrrl@{}}
+\toprule
+$k$ & $L$ & $W$ & $M_4(k)$ & $N_0$ & \textbf{Exact $P_4(k,L)$} & Excess $c$ & Total bp & \texttt{ShortCAKE} Probes & \texttt{ShortCAKE} bp & \textbf{Saved Probes} & \textbf{Saved bp} & SHA-256 (prefix) \\
+\midrule
+6 & 35 & 30 & 2,080 & 30 & \textbf{70} & 0 & 2,430 & 72 & 2,500 & \textbf{2} & \textbf{70} & \texttt{7d21108dd36d} \\
+6 & 36 & 31 & 2,080 & 30 & \textbf{68} & 0 & 2,420 & 70 & 2,490 & \textbf{2} & \textbf{70} & \texttt{c8464cdf2ea3} \\
+6 & 60 & 55 & 2,080 & 30 & \textbf{38} & 0 & 2,270 & 39 & 2,335 & \textbf{1} & \textbf{65} & \texttt{a36ba7babb30} \\
+6 & 100 & 95 & 2,080 & 30 & \textbf{22} & 10 & 2,200 & 23 & 2,255 & \textbf{1} & \textbf{55} & \texttt{250e639803b5} \\
+6 & 150 & 145 & 2,080 & 30 & \textbf{15} & 24 & 2,179 & 15 & 2,215 & \textbf{0} & \textbf{36} & \texttt{a05099c1ef7f} \\
+\midrule
+7 & 36 & 30 & 8,192 & 0 & \textbf{274} & 0 & 9,836 & 274 & 9,836 & 0 & 0 & \texttt{1193d17dd23b} \\
+\midrule
+8 & 35 & 28 & 32,896 & 126 & \textbf{1,175} & 0 & 41,121 & 1,188 & 41,578 & \textbf{13} & \textbf{457} & \texttt{cb182d891bf6} \\
+8 & 36 & 29 & 32,896 & 126 & \textbf{1,135} & 0 & 40,841 & 1,147 & 41,291 & \textbf{12} & \textbf{450} & \texttt{f5f8f56dd581} \\
+8 & 60 & 53 & 32,896 & 126 & \textbf{621} & 0 & 37,243 & 628 & 37,658 & \textbf{7} & \textbf{415} & \texttt{4d5cf00bee1c} \\
+8 & 150 & 143 & 32,896 & 126 & \textbf{231} & 0 & 34,513 & 233 & 34,893 & \textbf{2} & \textbf{380} & \texttt{2db4dba9531e} \\
+\midrule
+9 & 36 & 28 & 131,072 & 0 & \textbf{4,682} & 0 & 168,528 & 4,682 & 168,528 & 0 & 0 & \texttt{2fdf6c3d4655} \\
+\midrule
+\textbf{10} & \textbf{35} & \textbf{26} & \textbf{524,800} & \textbf{510} & \textbf{20,185} & \textbf{0} & \textbf{706,465} & \textbf{20,263} & \textbf{709,183} & \textbf{78} & \textbf{2,718} & \texttt{b5190ffe7094} \\
+\textbf{10} & \textbf{36} & \textbf{27} & \textbf{524,800} & \textbf{510} & \textbf{19,438} & \textbf{0} & \textbf{699,742} & \textbf{19,512} & \textbf{702,424} & \textbf{74} & \textbf{2,682} & \texttt{6c24e2438e22} \\
+10 & 40 & 31 & 524,800 & 510 & \textbf{16,930} & 0 & 677,170 & 16,995 & 679,771 & \textbf{65} & \textbf{2,601} & \texttt{19eab650a311} \\
+10 & 60 & 51 & 524,800 & 510 & \textbf{10,291} & 0 & 617,419 & 10,330 & 619,786 & \textbf{39} & \textbf{2,367} & \texttt{65a18437f95e} \\
+10 & 100 & 91 & 524,800 & 510 & \textbf{5,768} & 0 & 576,712 & 5,790 & 578,926 & \textbf{22} & \textbf{2,214} & \texttt{b562922b2e51} \\
+10 & 150 & 141 & 524,800 & 510 & \textbf{3,722} & 0 & 558,298 & 3,737 & 560,449 & \textbf{15} & \textbf{2,151} & \texttt{0c0511910674} \\
+\midrule
+11 & 36 & 26 & 2,097,152 & 0 & \textbf{80,660} & 0 & 2,903,752 & 80,660 & 2,903,752 & 0 & 0 & \texttt{8a457db291c7} \\
+\midrule
+\textbf{12} & \textbf{35} & \textbf{24} & \textbf{8,390,656} & \textbf{2,046} & \textbf{349,611} & \textbf{0} & \textbf{12,236,377} & \textbf{350,033} & \textbf{12,251,135} & \textbf{422} & \textbf{14,758} & \texttt{86c4b1caaebe} \\
+\textbf{12} & \textbf{36} & \textbf{25} & \textbf{8,390,656} & \textbf{2,046} & \textbf{335,627} & \textbf{0} & \textbf{12,082,553} & \textbf{336,031} & \textbf{12,097,113} & \textbf{404} & \textbf{14,560} & \texttt{224e2d766959} \\
+12 & 60 & 49 & 8,390,656 & 2,046 & \textbf{171,238} & 0 & 10,274,274 & 171,445 & 10,286,667 & \textbf{207} & \textbf{12,393} & \texttt{eb7839acf6cf} \\
+12 & 150 & 139 & 8,390,656 & 2,046 & \textbf{60,365} & 0 & 9,054,671 & 60,438 & 9,065,590 & \textbf{73} & \textbf{10,919} & \texttt{4d85bcfc8010} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Universal $10$-mer and $12$-mer Agilent PBM arrays:} Single-stranded de Bruijn $10$-mer PBMs require $\sim 41{,}944$ variable $35$--$36$\,nt probes \cite{Berger2006,Philippakis2008}. \texttt{ShortCAKE} \cite{OS2013} lowered this to $19{,}512$ probes ($702{,}424$\,bp) at $L = 36$ and $20{,}263$ probes ($709{,}183$\,bp) at $L = 35$, leaving $\cost_4(10) = 2{,}016$ duplicate $10$-mers inside the sliced circle. Because $N_0(4, 10) = (4^5 - 4)/2 = 510 \ll 19{,}438$, our endpoint-absorption and modulo-$W$ crossover engine absorbs every palindrome degree deficit into $510$ probe endpoints with \emph{zero} duplicate $10$-mers ($c = 0$) and packs all $524{,}800$ canonical $10$-mer windows into the \textbf{unconditional information-theoretic minimum} $P_4(10, 36) = \lceil 524{,}800 / 27 \rceil = \mathbf{19{,}438}$ probes ($699{,}742$\,bp, saving $\mathbf{74}$ probes and $\mathbf{2{,}682}$\,bp; \path{agilent_pbm_k10_L36_probes.txt}) and $P_4(10, 35) = \lceil 524{,}800 / 26 \rceil = \mathbf{20{,}185}$ probes ($706{,}465$\,bp, saving $\mathbf{78}$ probes and $\mathbf{2{,}718}$\,bp; \path{agilent_pbm_k10_L35_probes.txt}). At $k = 12$ ($M_4(12) = 8{,}390{,}656, N_0 = 2{,}046, \cost_4(12) = 10{,}116$), our design saves $\mathbf{422}$ probes ($\mathbf{14{,}758}$\,bp) at $L = 35$ and $\mathbf{404}$ probes ($\mathbf{14{,}560}$\,bp) at $L = 36$. For odd $k \in \{7, 9, 11\}$, $N_0 = 0$ and Theorem~\ref{thm:oddk} attains $\lceil 4^k / (2W) \rceil$ identically ($274$, $4{,}682$, and $80{,}660$ probes at $L = 36$). (For $6$-mer MPRA libraries at $L = 15$, standalone un-flanked dsDNA probes have $W = 10$ and require $P_4(6, 15) = \lceil 2{,}080 / 10 \rceil = 208$ probes, whereas Smith \textit{et~al.}'s $184$ cloned $15$-bp inserts \cite{Smith2013} additionally score junction $6$-mers spanning constant vector overhangs.)
+  \item \textbf{Sub-threshold Blossom regime ($N < N_0$) and strict binary counting separations:} Whenever $\lceil M_q(2m)/W \rceil < N_0$, even an optimal library must pay $\cost_q(2m; N) > 0$. On DNA $k = 6$ ($N_0 = 30$), $L = 100$ ($W = 95$) uses $N = 22 < 30$ probes with exact excess $c = \cost_4(6; 22) = 10$ (saving $1$ probe and $55$\,bp over \texttt{ShortCAKE}), and $L = 150$ ($W = 145$) uses $N = 15 < 30$ probes with $c = \cost_4(6; 15) = 24$ (saving $36$\,bp). On binary strings ($q = 2$, Table~\ref{tab:smalln_bin}), two $L = 150$ instances exhibit \emph{strict separation} $P_2(2m, L) > \lceil M_2(2m)/W \rceil$: at $k = 8, L = 150$ ($W = 143, M_2(8) = 136, N_0 = 7$), $\lceil 136 / 143 \rceil = 1$, yet $N = 1$ forces $\cost_2(8; 1) = 14$ ($136 + 14 = 150 > 143 = W$), proving $P_2(8, 150) = \mathbf{2} > 1$ ($c = 10$, $160$ vs.\ $169$ bits); at $k = 12, L = 150$ ($W = 139, M_2(12) = 2{,}080, N_0 = 31$), $\lceil 2{,}080 / 139 \rceil = 15$ ($15 \times 139 = 2{,}085$ windows), yet $\cost_2(12; 15) = 49$ ($2{,}080 + 49 = 2{,}129 > 2{,}085$), proving $P_2(12, 150) = \mathbf{16} > 15$ ($c = 45$, $2{,}301$ vs.\ $2{,}398$ bits). (At $q=2, k=10, L=100$, $W=91$ likewise separates $P_2(10, 100) = \mathbf{7} > 6 = \lceil 528/91 \rceil$ since $528 + \cost_2(10;6) = 551 > 546$.)
+  \item \textbf{Exact small-$N$ transition curves and single-linear-probe lengths ($N = 1$):} Table~\ref{tab:smalln_bin} and Figure~\ref{fig:transition}B report the exact Blossom transition curves $\cost_q(2m; N)$ across $0 \le N \le N_0$. Opening a circular sequence ($N = 0$) into $N = 1$ optimal linear probe deletes the single longest matched palindrome transition of length $2m - 3$ ($1, 3, 5, 7, 9$ edges for $q=2, k=4..12$ and $1, 3, 5, 7$ edges for $q=4, k=4..10$), yielding exact shortest single linear dsDNA lengths $B_4(2m, 1) = M_4(2m) + \cost_4(2m; 1) + 2m - 1 \in \{144, 2{,}142, 33{,}264, 526{,}818\}$\,bp for $k = 4, 6, 8, 10$---strictly shorter by $2m - 3$\,bp than unrolling an optimal circle $L_4(2m) + 2m - 1$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact small-$N$ min-cost flow transitions $\cost_q(2m; N)$ ($0 \le N \le N_0$, \texttt{small\_N\_transition.json}) and representative binary ($q=2$) bounded-length optima showing strict sub-threshold separations $P_2(2m, L) > \lceil M_2(2m)/W \rceil$.}
+\label{tab:smalln_bin}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrrrrl@{}}
+\toprule
+$q$ & $k$ & $M_q(k)$ & $I_q(k)$ & $N_0$ & $N{=}0$ (Circ) & $N{=}1$ (1 Lin) & $N{=}2$ & $N{=}\lfloor N_0/2\rfloor$ & $N{=}N_0{-}1$ & $N{=}N_0$ & Exact Bounded-Length Highlights ($0$ Gap) \\
+\midrule
+2 & 4 & 10 & 2 & 1 & 1 & \textbf{0} & 0 & 1 ($N{=}0$) & 1 ($N{=}0$) & \textbf{0} & $P_2(4,16)=1$ ($13$ vs.\ \texttt{ShortCAKE} $14$\,b) \\
+2 & 6 & 36 & 6 & 3 & 6 & 3 & 1 & 3 ($N{=}1$) & 1 & \textbf{0} & $P_2(6,24)=$ \textbf{2} $< 3$ ($c{=}1$); $P_2(6,60)=1$ ($44$ vs.\ $47$\,b) \\
+2 & 8 & 136 & 14 & 7 & 19 & 14 & 10 & 7 ($N{=}3$) & 1 & \textbf{0} & $P_2(8,24)=$ \textbf{8} $< 10$; $P_2(8,150)=$ \textbf{2 $>$ 1} (cnt LB $=1$, $c{=}10$) \\
+2 & 10 & 528 & 30 & 15 & 56 & 49 & 43 & 19 ($N{=}7$) & 1 & \textbf{0} & $P_2(10,16)=$ \textbf{76} $< 84$; $P_2(10,100)=$ \textbf{7 $>$ 6} (cnt LB $=6$, $c{=}19$) \\
+2 & 12 & 2,080 & 62 & 31 & 142 & 133 & 125 & 49 ($N{=}15$) & 1 & \textbf{0} & $P_2(12,16)=$ \textbf{416} $< 445$; $P_2(12,150)=$ \textbf{16 $>$ 15} (cnt LB $=15$, $c{=}45$) \\
+\midrule
+4 & 4 & 136 & 12 & 6 & 6 & 5 & 4 & 3 ($N{=}3$) & 1 & \textbf{0} & $1$ linear probe: $B_4(4,1) =$ \textbf{144}\,bp ($-1$\,bp vs.\ unrolled circle) \\
+4 & 6 & 2,080 & 60 & 30 & 60 & 57 & 54 & 24 ($N{=}15$) & 1 & \textbf{0} & $1$ linear probe: $B_4(6,1) =$ \textbf{2,142}\,bp ($-3$\,bp); $L{=}150: N{=}15, c{=}24$ \\
+4 & 8 & 32,896 & 252 & 126 & 366 & 361 & 356 & 147 ($N{=}63$) & 1 & \textbf{0} & $1$ linear probe: $B_4(8,1) =$ \textbf{33,264}\,bp ($-5$\,bp); $L{=}36: -12$ probes \\
+4 & 10 & 524,800 & 1,020 & 510 & 2,016 & 2,009 & 2,002 & 834 ($N{=}255$) & 1 & \textbf{0} & $1$ linear probe: $B_4(10,1) =$ \textbf{526,818}\,bp ($-7$\,bp); $L{=}36: -74$ probes \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Unconstrained DNA Probes Saved =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.50,3.72) {A. Unconstrained DNA ($q{=}4$): Saved vs.\ \texttt{ShortCAKE}};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.15,0) node[right] {$k$};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.38);
+
+    % y = 1.15 * log10(1 + saved): ticks at 0, 2, 10, 40, 100, 400
+    \foreach \sv/\yy/\lab in {0/0.000/0, 2/0.549/2, 10/1.198/10, 40/1.855/40, 100/2.305/100, 400/2.993/400} {
+      \draw[oiGray!35] (0,\yy) -- (5.8,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\lab};
+    }
+    \foreach \kk/\xx in {6/0.9, 8/2.3, 10/3.7, 12/5.1} {
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\kk};
+    }
+
+    % L=35: (6,2)->0.549, (8,13)->1.318, (10,78)->2.182, (12,422)->3.020
+    \draw[very thick,oiBlue] (0.9,0.549) -- (2.3,1.318) -- (3.7,2.182) -- (5.1,3.020);
+    \foreach \xx/\yy in {0.9/0.549, 2.3/1.318, 3.7/2.182, 5.1/3.020} {
+      \fill[oiBlue] (\xx,\yy) circle (2.2pt);
+    }
+
+    % L=36: (6,2)->0.549, (8,12)->1.281, (10,74)->2.156, (12,404)->2.999
+    \draw[thick,oiOrange,densely dashed] (0.9,0.549) -- (2.3,1.281) -- (3.7,2.156) -- (5.1,2.999);
+    \foreach \xx/\yy in {0.9/0.549, 2.3/1.281, 3.7/2.156, 5.1/2.999} {
+      \fill[oiOrange] (\xx-0.055,\yy-0.055) rectangle (\xx+0.055,\yy+0.055);
+    }
+
+    % L=60: (6,1)->0.346, (8,7)->1.039, (10,39)->1.842, (12,207)->2.666
+    \draw[thick,oiGreen!80!black] (0.9,0.346) -- (2.3,1.039) -- (3.7,1.842) -- (5.1,2.666);
+    \foreach \xx/\yy in {0.9/0.346, 2.3/1.039, 3.7/1.842, 5.1/2.666} {
+      \fill[oiGreen!80!black] (\xx,\yy) circle (1.9pt);
+    }
+
+    % L=150: (6,0)->0.000, (8,2)->0.549, (10,15)->1.385, (12,73)->2.150
+    \draw[thick,oiPurple,densely dotted] (0.9,0.000) -- (2.3,0.549) -- (3.7,1.385) -- (5.1,2.150);
+    \foreach \xx/\yy in {0.9/0.000, 2.3/0.549, 3.7/1.385, 5.1/2.150} {
+      \fill[oiPurple] (\xx-0.05,\yy-0.05) rectangle (\xx+0.05,\yy+0.05);
+    }
+
+    % Exact value callouts placed strictly above curves
+    \node[anchor=south east,font=\tiny\bfseries,oiBlue!90!black] at (3.62,2.24) {$-78$/$-74$ (uPBM)};
+    \node[anchor=south east,font=\tiny\bfseries,oiBlue!90!black] at (5.05,3.06) {$-422$/$-404$};
+
+    % Legend (top left)
+    \draw[very thick,oiBlue] (0.25,3.16) -- (0.65,3.16);
+    \fill[oiBlue] (0.45,3.16) circle (1.9pt);
+    \node[anchor=west,font=\tiny] at (0.72,3.16) {$L{=}35$};
+
+    \draw[thick,oiOrange,densely dashed] (1.65,3.16) -- (2.05,3.16);
+    \fill[oiOrange] (1.80,3.11) rectangle (1.90,3.21);
+    \node[anchor=west,font=\tiny] at (2.12,3.16) {$L{=}36$};
+
+    \draw[thick,oiGreen!80!black] (0.25,2.84) -- (0.65,2.84);
+    \fill[oiGreen!80!black] (0.45,2.84) circle (1.8pt);
+    \node[anchor=west,font=\tiny] at (0.72,2.84) {$L{=}60$};
+
+    \draw[thick,oiPurple,densely dotted] (1.65,2.84) -- (2.05,2.84);
+    \fill[oiPurple] (1.80,2.79) rectangle (1.90,2.89);
+    \node[anchor=west,font=\tiny] at (2.12,2.84) {$L{=}150$};
+  \end{scope}
+
+  % ================= PANEL B: Constrained L=36 Savings & L=150 Sub-Threshold Excess =================
+  \begin{scope}[xshift=8.15cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.50,3.72) {B. Constrained DNA: $L{=}36$ Saved \& $L{=}150$ Flow Lift};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.15,0) node[right] {$k$};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.38);
+
+    % y = 0.96 * log10(1 + val): ticks at 0, 3, 10, 30, 100, 300, 1400
+    \foreach \sv/\yy/\lab in {0/0.000/0, 3/0.578/3, 10/1.000/10, 30/1.432/30, 100/1.924/100, 300/2.379/300, 1400/3.021/1400} {
+      \draw[oiGray!35] (0,\yy) -- (5.8,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\lab};
+    }
+    \foreach \kk/\xx in {6/0.7, 7/1.85, 8/3.0, 9/4.15, 10/5.3} {
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\kk};
+    }
+
+    % Homo4+GG L=36 saved: (6,4)->0.671, (7,11)->1.036, (8,68)->1.765, (9,278)->2.348, (10,1376)->3.013
+    \draw[very thick,oiBlue] (0.7,0.671) -- (1.85,1.036) -- (3.0,1.765) -- (4.15,2.348) -- (5.3,3.013);
+    \foreach \xx/\yy in {0.7/0.671, 1.85/1.036, 3.0/1.765, 4.15/2.348, 5.3/3.013} {
+      \fill[oiBlue] (\xx,\yy) circle (2.2pt);
+    }
+    \node[anchor=south east,font=\tiny\bfseries,oiBlue!90!black] at (5.25,3.05) {$-1{,}376$};
+
+    % Homo5+GG L=36 saved: (6,3)->0.578, (7,4)->0.671, (8,32)->1.458, (9,99)->1.920, (10,554)->2.635
+    \draw[very thick,oiGreen!80!black] (0.7,0.578) -- (1.85,0.671) -- (3.0,1.458) -- (4.15,1.920) -- (5.3,2.635);
+    \foreach \xx/\yy in {0.7/0.578, 1.85/0.671, 3.0/1.458, 4.15/1.920, 5.3/2.635} {
+      \fill[oiGreen!80!black] (\xx-0.055,\yy-0.055) rectangle (\xx+0.055,\yy+0.055);
+    }
+    \node[anchor=west,font=\tiny\bfseries,oiGreen!75!black] at (5.38,2.63) {$-554$ ($0$-gap)};
+
+    % Homo4+GG L=150 flow_lb - counting_lb: (6,1)->0.289, (7,1)->0.289, (8,7)->0.867, (9,21)->1.289, (10,104)->1.940
+    \draw[thick,oiOrange,densely dashed] (0.7,0.289) -- (1.85,0.289) -- (3.0,0.867) -- (4.15,1.289) -- (5.3,1.940);
+    \foreach \xx/\yy in {0.7/0.289, 1.85/0.289, 3.0/0.867, 4.15/1.289, 5.3/1.940} {
+      \fill[oiOrange] (\xx,\yy) circle (1.9pt);
+    }
+    \node[anchor=west,font=\tiny\bfseries,oiOrange!90!black] at (5.38,1.94) {$+104$ forced};
+
+    % Legend (top left, strictly left of x=3.6 so it never approaches curves!)
+    \draw[very thick,oiBlue] (0.18,3.22) -- (0.55,3.22);
+    \fill[oiBlue] (0.36,3.22) circle (1.9pt);
+    \node[anchor=west,font=\tiny] at (0.62,3.22) {\texttt{Homo4+GG} $L{=}36$ saved};
+
+    \draw[very thick,oiGreen!80!black] (0.18,2.93) -- (0.55,2.93);
+    \fill[oiGreen!80!black] (0.31,2.88) rectangle (0.41,2.98);
+    \node[anchor=west,font=\tiny] at (0.62,2.93) {\texttt{Homo5+GG} $L{=}36$ saved};
+
+    \draw[thick,oiOrange,densely dashed] (0.18,2.64) -- (0.55,2.64);
+    \fill[oiOrange] (0.36,2.64) circle (1.8pt);
+    \node[anchor=west,font=\tiny] at (0.62,2.64) {\texttt{Homo4+GG} $L{=}150$ flow lift};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{(A)} Unconstrained DNA ($q=4$) probes saved relative to \texttt{ShortCAKE} circular slicing across even $k \in \{6, 8, 10, 12\}$ and probe lengths $L \in \{35, 36, 60, 150\}$ ($\log_{10}(1 + \Delta P)$ vertical scale; odd $k \in \{7, 9, 11\}$ sit identically at $0$). \textbf{(B)} Under biochemical exclusions (\texttt{Homo4+GG} and \texttt{Homo5+GG}, $k \in \{6, 7, 8, 9, 10\}$), multi-probe endpoint absorption saves up to $1{,}376$ and $554$ Agilent $36$-bp probes (including substantial gains at odd $k = 7, 9$), while on $150$-bp oligo pools (\texttt{Homo4+GG}) our Blossom flow lower bound proves $+1, +1, +7, +21, +104$ unavoidable extra probes above the counting bound $\lceil M_{\mathcal{F}}(k)/W \rceil$.}
+\label{fig:savings}
+\end{figure}
+
+% =====================================================================
+% SECTION 6: BIOCHEMICALLY CONSTRAINED DSDNA LIBRARIES
+% =====================================================================
+\section{Biochemically Constrained Double-Stranded DNA Libraries}
+\label{sec:constrained}
+
+To evaluate Theorem~\ref{thm:flow} under realistic oligo-pool synthesis and Golden Gate cloning rules \cite{Engler2008,Kosuri2014}, we analyzed two $\rc$-closed exclusion regimes across $k \in \{6, 7, 8, 9, 10\}$:
+\begin{itemize}
+  \item \textbf{\texttt{Homo4+GG}:} excludes $4$-bp homopolymers ($\{\mathrm{A}^4, \mathrm{C}^4, \mathrm{G}^4, \mathrm{T}^4\}$) together with \texttt{EcoRI} (\texttt{GAATTC}), \texttt{BsaI} (\texttt{GGTCTC}, \texttt{GAGACC}), and \texttt{BsmBI} (\texttt{CGTCTC}, \texttt{GAGACG}).
+  \item \textbf{\texttt{Homo5+GG}:} excludes $5$-bp homopolymers ($\{\mathrm{A}^5, \mathrm{C}^5, \mathrm{G}^5, \mathrm{T}^5\}$) together with \texttt{EcoRI}, \texttt{BsaI}, and \texttt{BsmBI}.
+\end{itemize}
+All ten legal subgraphs $G_{\mathcal{F}}$ are strongly connected with zero dead-end vertices, retaining $90.91\%$--$95.97\%$ (\texttt{Homo4+GG}) and $97.54\%$--$99.19\%$ (\texttt{Homo5+GG}) of all $4^k$ $k$-mers. All $10$ minimum-length circular dsDNA sequences and all $30$ bounded-length multi-probe libraries ($L \in \{36, 60, 150\}$) are exported in \path{compbio/02-multiprobe-shortcake/output/} and independently audited by \path{verify_multiprobe.py} ($100\%$ coverage of $E_{\mathcal{F}}$ and $\mathcal{P}_{\mathcal{F}}$, zero forbidden motifs on both forward and reverse-complement strands; Table~\ref{tab:constrained}).
+
+\begin{table}[t]
+\centering
+\caption{Exact circular and bounded-length ($L \in \{36, 60, 150\}$) biochemically constrained dsDNA libraries across $k=6..10$ (\texttt{constrained\_summary.json}; $100\%$ of $E_{\mathcal{F}}$ covered, $0$ forbidden motifs on both strands across all $40$ sequence files).}
+\label{tab:constrained}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrrrrrrll@{}}
+\toprule
+Regime & $k$ & $|E_{\mathcal{F}}|$ ($\%$) & $|\mathcal{P}_{\mathcal{F}}|$ & $M_{\mathcal{F}}(k)$ & $I_{\mathcal{F}}(k)$ & $F_{\mathrm{odd}}$ & $N_0$ & \texttt{MCMF} & \textbf{Exact $c_0$} & \textbf{Gap} & \textbf{$L{=}36$: LB / Got (Saved)} & \textbf{$L{=}60$: LB / Got (Saved)} & \textbf{$L{=}150$: Cnt$\to$Flow / Got (Saved)} \\
+\midrule
+\texttt{Homo4+GG} & 6 & 3,931 (96.0) & 63 & 1,997 & 112 & 0 & 56 & 119 & \textbf{119} & $0$ & 65 / \textbf{65} (\textbf{$-$4}) & 37 / \textbf{37} (\textbf{$-$2}) & $14{\to}$\textbf{15} / \textbf{15} ($0$) \\
+\texttt{Homo4+GG} & \textbf{7} & 15,512 (94.7) & 0 & 7,756 & 198 & \textbf{4} & 101 & 327 & \textbf{334} & \textbf{$+$7} & 259 / \textbf{259} (\textbf{$-$11}) & 144 / \textbf{144} (\textbf{$-$6}) & $54{\to}$\textbf{55} / \textbf{55} (\textbf{$-$2}) \\
+\texttt{Homo4+GG} & 8 & 61,214 (93.4) & 248 & 30,731 & 1,012 & 0 & 506 & 1,977 & \textbf{1,977} & $0$ & 1,060 / \textbf{1,060} (\textbf{$-$68}) & 580 / \textbf{583} (\textbf{$-$35}) & $215{\to}$\textbf{222} / \textbf{223} (\textbf{$-$6}) \\
+\texttt{Homo4+GG} & \textbf{9} & 241,564 (92.1) & 0 & 120,782 & 3,123 & \textbf{13} & 1,568 & 7,760 & \textbf{7,794} & \textbf{$+$34} & 4,314 / \textbf{4,314} (\textbf{$-$278}) & 2,323 / \textbf{2,323} (\textbf{$-$150}) & $851{\to}$\textbf{872} / \textbf{874} (\textbf{$-$32}) \\
+\texttt{Homo4+GG} & \textbf{10} & 953,263 (90.9) & 979 & 477,121 & 13,214 & 0 & 6,607 & 37,301 & \textbf{37,304} & \textbf{$+$3} & 17,672 / \textbf{17,677} (\textbf{$-$1,376}) & 9,356 / \textbf{9,360} (\textbf{$-$727}) & $3{,}384{\to}$\textbf{3,488} / \textbf{3,500} (\textbf{$-$149}) \\
+\midrule
+\texttt{Homo5+GG} & 6 & 4,063 (99.2) & 63 & 2,063 & 76 & 0 & 38 & 77 & \textbf{77} & $0$ & 67 / \textbf{67} (\textbf{$-$3}) & 38 / \textbf{38} (\textbf{$-$1}) & $15{\to}15$ / \textbf{15} ($0$) \\
+\texttt{Homo5+GG} & 7 & 16,184 (98.8) & 0 & 8,092 & 68 & 0 & 34 & 108 & \textbf{108} & $0$ & 270 / \textbf{270} (\textbf{$-$4}) & 150 / \textbf{150} (\textbf{$-$2}) & $57{\to}57$ / \textbf{57} ($0$) \\
+\texttt{Homo5+GG} & 8 & 64,464 (98.4) & 252 & 32,358 & 518 & 0 & 259 & 928 & \textbf{928} & $0$ & 1,116 / \textbf{1,116} (\textbf{$-$32}) & 611 / \textbf{611} (\textbf{$-$18}) & $227{\to}227$ / \textbf{228} (\textbf{$-$5}) \\
+\texttt{Homo5+GG} & \textbf{9} & 256,770 (97.9) & 0 & 128,385 & 1,067 & \textbf{5} & 536 & 2,759 & \textbf{2,772} & \textbf{$+$13} & 4,586 / \textbf{4,586} (\textbf{$-$99}) & 2,469 / \textbf{2,469} (\textbf{$-$54}) & $905{\to}905$ / \textbf{905} (\textbf{$-$19}) \\
+\texttt{Homo5+GG} & \textbf{10} & 1,022,757 (97.5) & 1,003 & 511,880 & 5,226 & 0 & 2,613 & 14,956 & \textbf{14,956} & $0$ & 18,959 / \textbf{18,959} (\textbf{$-$554}) & 10,037 / \textbf{10,039} (\textbf{$-$292}) & $3{,}631{\to}3{,}631$ / \textbf{3,634} (\textbf{$-$103}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Anatomy of the Two New Constrained DNA Parity Obstructions =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.30,4.42) {A. Two DNA Parity Obstructions Breaking LP \texttt{MCMF}};
+
+    % Box 1: Odd-k Fixed-Vertex Parity Obstruction
+    \draw[rounded corners=3pt,oiPurple!85!black,thick,fill=oiPurple!6] (-0.30,2.06) rectangle (7.65,4.14);
+    \node[anchor=north west,font=\tiny\bfseries,oiPurple!85!black] at (-0.14,4.07) {1. Odd-$k$ Fixed-Vertex Parity ($w = \rc(w) \in V_{\mathcal{F}}^{\rc},\; b_{\mathcal{F}}(w)=0$)};
+
+    \node[rectangle,rounded corners=2pt,draw=oiPurple!90!black,thick,fill=white,inner sep=2.4pt,font=\tiny\bfseries] (fw) at (3.68,3.12) {$w = \texttt{TTTTAAAA}$ ($k{=}9$, \texttt{Homo5+GG})};
+    % 3 legal incoming, 3 legal outgoing, 1 forbidden incoming T, 1 forbidden outgoing A
+    \draw[-{Stealth[length=1.5mm]},thick,oiGreen!80!black] (0.40,3.36) -- node[above,yshift=0.5pt,font=\tiny] {\texttt{A,C,G} ($3$)} (fw.north west);
+    \draw[-{Stealth[length=1.5mm]},thick,oiOrange,densely dashed] (0.40,2.88) -- node[below,yshift=-0.5pt,font=\tiny] {\texttt{T} ($\mathrm{T}^5$ ban)} (fw.south west);
+    \draw[-{Stealth[length=1.5mm]},thick,oiGreen!80!black] (fw.north east) -- node[above,yshift=0.5pt,font=\tiny] {\texttt{C,G,T} ($3$)} (6.95,3.36);
+    \draw[-{Stealth[length=1.5mm]},thick,oiOrange,densely dashed] (fw.south east) -- node[below,yshift=-0.5pt,font=\tiny] {\texttt{A} ($\mathrm{A}^5$ ban)} (6.95,2.88);
+    \node[anchor=south,font=\tiny,oiDark] at (3.68,2.12) {$\operatorname{in}=\operatorname{out}=3$ (\texttt{MCMF} adds $0$) $\implies w \in W_{\mathrm{odd}}$ matched in Blossom};
+
+    % Box 2: k=10 Even-Palindrome Multiplicity Obstruction
+    \draw[rounded corners=3pt,oiOrange!85!black,thick,fill=oiOrange!6] (-0.30,-0.18) rectangle (7.65,1.90);
+    \node[anchor=north west,font=\tiny\bfseries,oiOrange!85!black] at (-0.14,1.83) {2. Constrained $k{=}10$ Even-Palindrome Parity (\texttt{Homo4+GG}, $+3$\,bp)};
+
+    \node[circle,draw=oiDark,fill=white,inner sep=1.2pt,font=\tiny] (pu) at (0.40,0.92) {$u^+$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.0pt,font=\tiny] (pa) at (2.05,0.92) {$\operatorname{tail}(z)$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.0pt,font=\tiny] (pb) at (5.30,0.92) {$\operatorname{head}(z)$};
+    \node[circle,draw=oiDark,fill=white,inner sep=1.1pt,font=\tiny] (pv) at (6.95,0.92) {$\bar{v}^-$};
+
+    \draw[-{Stealth[length=1.5mm]},thick,oiDark] (pu) -- (pa);
+    \draw[-{Stealth[length=1.6mm]},very thick,oiOrange!90!black] (pa) -- node[above,yshift=1.5pt,font=\tiny\bfseries] {$z \in \mathcal{P}_{\mathcal{F}}$ ($D(z){=}1$!)} (pb);
+    \draw[-{Stealth[length=1.5mm]},thick,oiDark] (pb) -- (pv);
+    \draw[-{Stealth[length=1.6mm]},very thick,oiBlue,densely dashed] (pa) to[bend right=20] node[below,yshift=-1pt,font=\tiny,oiBlue!90!black] {Blossom enforces $2 \mid D(z)$ ($37{,}304 > 37{,}301$)} (pb);
+  \end{scope}
+
+  % ================= PANEL B: Exact Blossom - MCMF Parity Gaps Across All 10 Benchmarks =================
+  \begin{scope}[xshift=9.25cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.55,4.42) {B. Circular Parity Gap $\cost_{\mathcal{F}}(k;0) - C_{\mathrm{MCMF}}/2$ (bp)};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.25,0) node[right] {$k$};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.55);
+
+    % Linear y-axis for parity gap 0..36 bp: y = gap * 0.088
+    \foreach \gp in {0, 10, 20, 30} {
+      \pgfmathsetmacro{\yy}{0.088*\gp}
+      \draw[oiGray!35] (0,\yy) -- (5.95,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {$+\gp$};
+    }
+    \foreach \kk/\xx in {6/0.75, 7/1.90, 8/3.05, 9/4.20, 10/5.35} {
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\kk};
+    }
+
+    % Homo4+GG bars (left of tick: xx - 0.24 to xx - 0.03): gaps = 0, 7, 0, 34, 3
+    % k=7: +7 -> y=0.616
+    \fill[oiBlue!80,draw=oiBlue!95!black,thick] (1.66,0) rectangle (1.88,0.616);
+    \node[anchor=south,font=\tiny\bfseries,oiBlue!90!black] at (1.77,0.64) {$+7$};
+    \node[anchor=south,font=\tiny,oiDark] at (1.77,0.92) {($F_{\mathrm{odd}}{=}4$)};
+
+    % k=9: +34 -> y=2.992
+    \fill[oiBlue!80,draw=oiBlue!95!black,thick] (3.96,0) rectangle (4.18,2.992);
+    \node[anchor=south,font=\tiny\bfseries,oiBlue!90!black] at (4.05,3.02) {$+34$ ($F_{\mathrm{odd}}{=}13$)};
+
+    % k=10: +3 (Even-palindrome parity gap!) -> y=0.264
+    \fill[oiOrange!85,draw=oiOrange!95!black,thick] (5.11,0) rectangle (5.33,0.264);
+    \node[anchor=south,font=\tiny\bfseries,oiOrange!90!black] at (5.38,0.30) {$+3$ (even-pal)};
+
+    % Homo5+GG bars (right of tick: xx + 0.03 to xx + 0.24): gaps = 0, 0, 0, 13, 0
+    % k=9: +13 -> y=1.144
+    \fill[oiGreen!75,draw=oiGreen!90!black,thick] (4.23,0) rectangle (4.45,1.144);
+    \node[anchor=south west,font=\tiny\bfseries,oiGreen!80!black] at (4.22,1.18) {$+13$ ($F_{\mathrm{odd}}{=}5$)};
+
+    % Zero markers for 0-gap benchmarks
+    \foreach \xx in {0.64, 0.86, 2.01, 2.94, 3.16, 5.46} {
+      \fill[oiGray] (\xx,0.04) circle (1.3pt);
+    }
+
+    % Legend (top left)
+    \fill[oiBlue!80,draw=oiBlue!95!black,thick] (0.22,3.16) rectangle (0.52,3.34);
+    \node[anchor=west,font=\tiny] at (0.60,3.25) {\texttt{Homo4+GG} fixed-$V^{\rc}$};
+
+    \fill[oiGreen!75,draw=oiGreen!90!black,thick] (0.22,2.80) rectangle (0.52,2.98);
+    \node[anchor=west,font=\tiny] at (0.60,2.89) {\texttt{Homo5+GG} fixed-$V^{\rc}$};
+
+    \fill[oiOrange!85,draw=oiOrange!95!black,thick] (0.22,2.44) rectangle (0.52,2.62);
+    \node[anchor=west,font=\tiny] at (0.60,2.53) {\texttt{Homo4+GG} even-pal ($k{=}10$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{(A)} Two distinct parity obstructions cause standard unit-cost LP min-cost circulation (\texttt{MCMF}) to underestimate $\cost_{\mathcal{F}}(k; 0)$ on four-letter DNA: (1)~at odd $k$, self-$\rc$ vertices $w \in V_{\mathcal{F}}^{\rc}$ (such as \texttt{TTTTAAAA} at $k=9$) satisfy $b_{\mathcal{F}}(w)=0$ yet have odd $\operatorname{out}_{G_{\mathcal{F}}}(w)=3$, violating Theorem~\ref{thm:gen_halving}; (2)~at even $k=10$ (\texttt{Homo4+GG}, $F_{\mathrm{odd}}=0$), \texttt{MCMF} shortcuts across legal $10$-mer palindromes with forbidden odd multiplicity $D(z)=1$. \textbf{(B)} Exact LP-dual-certified Blossom minus \texttt{MCMF} parity gaps across all ten constrained benchmarks ($+7, +34, +13$, and $+3$\,bp).}
+\label{fig:obstructions}
+\end{figure}
+
+Table~\ref{tab:constrained} and Figures~\ref{fig:savings}B and~\ref{fig:obstructions} establish four structural and practical discoveries:
+\begin{enumerate}
+  \item \textbf{Complete breakdown of \texttt{ShortCAKE} palindrome matching on $G_{\mathcal{F}}$:} Because \texttt{EcoRI} (\texttt{GAATTC}) is a $6$-mer palindrome, $|\mathcal{P}_{\mathcal{F}}|$ is \emph{odd} at $k = 6$ ($|\mathcal{P}_{\mathcal{F}}| = 63$) and $k = 10$ ($|\mathcal{P}_{\mathcal{F}}| = 979$ under \texttt{Homo4+GG}; $1{,}003$ under \texttt{Homo5+GG}), while deleting non-palindrome pairs creates multi-unit deficits ($b_{\mathcal{F}}(v) \in [-3, +3]$ across $k \in \{6..10\}$, including $b_{\mathcal{F}}(v) \in [-2, +2]$ at odd $k = 7, 9$ where $I_{\mathcal{F}}(7) = 198$ and $I_{\mathcal{F}}(9) = 3{,}123$ under \texttt{Homo4+GG}). Moreover, motif deletions destroy the prefix/suffix ultrametric symmetry of $B(4, k)$: greedy shortest-path matching on $\mathcal{T}$ is strictly suboptimal on all $10/10$ benchmarks (losing up to $+105$\,bp at $k=10$).
+  \item \textbf{Odd-$k$ fixed-vertex and $k=10$ even-palindrome parity obstructions in four-letter DNA:} Standard unit-cost \texttt{MCMF} balancing $b_{\mathcal{F}}$ fails to reach a halvable Eulerian graph on four of the ten constrained DNA benchmarks (Figure~\ref{fig:obstructions}):
+  \begin{itemize}
+    \item \emph{Odd-$k$ fixed-vertex parity gaps:} At $k = 9$ under \texttt{Homo5+GG}, five $8$-mer palindromes (such as $w = \texttt{TTTTAAAA}$, where homopolymer rules forbid outgoing $\texttt{A}$ and incoming $\texttt{T}$, leaving $\operatorname{in}_{G_{\mathcal{F}}}(w) = \operatorname{out}_{G_{\mathcal{F}}}(w) = 3$) have $b_{\mathcal{F}}(w) = 0$ yet odd degree! Note that $I_{\mathcal{F}}(9) = 1{,}067$ is itself \emph{odd}, matching $F_{\mathrm{odd}} = 5$ modulo~$2$ as guaranteed by Theorem~\ref{thm:flow}(1) ($N_0 = (1{,}067 + 5)/2 = 536$). Because \texttt{MCMF} ignores balanced vertices, its optimal circulation ($C_{\mathrm{MCMF}}/2 = 2{,}759$) leaves odd-degree fixed vertices unhalvable; exact Blossom matching on $\mathcal{T} = S^+ \sqcup W_{\mathrm{odd}}$ proves $\cost_{\mathcal{F}}(9; 0) = \mathbf{2{,}772}$ ($+13$\,bp gap), alongside $+7$\,bp at \texttt{Homo4+GG} $k = 7$ ($334 > 327$, $F_{\mathrm{odd}} = 4$) and $+34$\,bp at \texttt{Homo4+GG} $k = 9$ ($7{,}794 > 7{,}760$, $F_{\mathrm{odd}} = 13$).
+    \item \emph{Constrained $k=10$ even-palindrome parity gap:} On unconstrained four-letter DNA $B(4, 2m)$, \texttt{MCMF} exhibits zero parity gap for all $k \le 12$ and first diverges at $k = 14$ \cite{McBee2026}. Under \texttt{Homo4+GG}, however, motif exclusions trigger an even-multiplicity palindrome parity gap on four-letter DNA already at $\mathbf{k = 10}$ ($F_{\mathrm{odd}} = 0$): \texttt{MCMF} achieves $74{,}602 / 2 = \mathbf{37{,}301}$ by routing odd multiplicity $D(z) = 1$ across legal $10$-mer palindromes, whereas global LP-dual-certified Blossom matching over all $\binom{13214}{2} = 87{,}298{,}291$ pairs proves $\cost_{\mathcal{F}}(10; 0) = \mathbf{37{,}304}$ ($+3$\,bp, $L_{\mathcal{F}}(10) = 514{,}425$).
+  \end{itemize}
+  \item \textbf{Up to $1{,}376$ Agilent $36$-bp probes saved via constrained endpoint absorption:} Because biochemical exclusions inflate circular transition overhead by $7\times$--$18\times$ ($\cost_{\mathcal{F}}(10; 0) = 37{,}304$\,bp on \texttt{Homo4+GG} and $14{,}956$\,bp on \texttt{Homo5+GG}, versus $2{,}016$\,bp unconstrained), multi-probe endpoint absorption delivers massive practical array savings: at $k = 10, L = 36$, probe count drops from $19{,}053$ (circular slicing) to $\mathbf{17{,}677}$ under \texttt{Homo4+GG}---saving $\mathbf{1{,}376}$ probes ($7.22\%$ of the array, within $5$ probes / $0.028\%$ of the flow lower bound $17{,}672$)---and drops from $19{,}513$ to $\mathbf{18{,}959}$ under \texttt{Homo5+GG} (\textbf{saving $\mathbf{554}$ probes with zero optimality gap}!). Across all $30$ constrained bounded-length libraries, $21/30$ attain exact $0$-gap optimality and the remaining $9$ sit within $0.02\%$--$0.52\%$ of $P_{\mathcal{F}}^{\mathrm{flow}}(k, L)$.
+  \item \textbf{Sub-threshold Blossom lift on $150$-bp oligo pools:} Under \texttt{Homo4+GG} at $L = 150$, $\lceil M_{\mathcal{F}}(k)/W \rceil < N_0(\mathcal{F}, k)$ across \emph{all} $k \in \{6, 7, 8, 9, 10\}$ (at $k = 10, W = 141$: $\lceil 477{,}121 / 141 \rceil = 3{,}384 < 6{,}607 = N_0$), forcing $\cost_{\mathcal{F}}(10; 3{,}488) > 0$ and raising the exact lower bound by $+1, +1, +7, +21$, and $\mathbf{+104}$ unavoidable $150$-bp probes above naive window counting ($3{,}384 \to \mathbf{3{,}488}$).
+\end{enumerate}
+
+% =====================================================================
+% SECTION 7: LEAN 4 FORMAL VERIFICATION & OPEN PROBLEMS
+% =====================================================================
+\section{Formal Verification in Lean 4 and Open Problems}
+\label{sec:conclusion}
+
+To eliminate silent proof-transcription or boundary-index errors, we formalized the word-combinatorial and $L^1$/fixed-parity lower-bound core of this paper in \path{MultiProbeHalving.lean} ($709$\,LOC, zero Mathlib or external library dependencies, \path{leanprover/lean4:v4.33.1} core \texttt{Init}) \cite{deMoura2021}. The file compiles with zero warnings, zero \texttt{sorry}, zero \path{native_decide}, and zero custom axioms; running \texttt{\#print axioms} (\path{compbio/audit_all_axioms.py}) confirms that all six headline formal theorems---\path{inPal_and_outPal_eq_altWord} ($2$-periodic alternating characterization of $\operatorname{InPal} \cap \operatorname{OutPal}$), \path{imbalance_closed_form} ($I_q(2m) = q^m - q$), \path{zero_waste_probe_threshold} ($2 N_0 = q^m - q$ for even $q = 2h$), \path{multiprobe_flow_lower_bound} ($L^1$ multi-probe endpoint lower bound), \path{multiprobe_unified_fixed_parity_lower_bound} (unified degree plus fixed-vertex zero-$L^1$-slot lower bound), and \path{bounded_length_probe_count_lower_bound}~\eqref{eq:probe_lbs}---rely solely on Lean's standard kernel axioms. In this zero-Mathlib architecture, \path{imbalance_closed_form} combines the finite-set cardinalities implied by our word-level uniqueness and alternating-word bijection theorems (\path{outPal_unique}, \path{inPal_unique}, \path{altWord_injective}, \path{inPal_and_outPal_eq_altWord}) to certify the inclusion--exclusion arithmetic, while \path{multiprobe_unified_fixed_parity_lower_bound} and \path{bounded_length_probe_count_lower_bound} prove the signed-slot $L^1$/fixed-vertex inequalities bridged to de Bruijn walks in Theorem~\ref{thm:flow}. Complementing the formal proofs, our zero-code-reuse Python stdlib verifier (\path{verify_multiprobe.py}) independently re-enumerates $E_{\mathcal{F}}$, $\mathcal{P}_{\mathcal{F}}$, $I_{\mathcal{F}}(k)$, and $F_{\mathrm{odd}}$ from scratch and audits $100\%$ target $k$-mer coverage and exact base counts across all $138$ exported sequence files ($77$ unconstrained bounded-length libraries, $21$ small-$N$ transition witnesses, and $40$ constrained circular/bounded libraries, including SHA-256 digests, probe length bounds $\le L$, and zero forbidden motifs on both strands across all $117$ library files) in $8.3$\,s.
+
+Three open algorithmic and combinatorial questions merit further study:
+\begin{enumerate}
+  \item \textbf{Exact Complexity of Constrained Modulo-$W$ Trail Packing:} While $2$-trail vertex crossovers achieve $0$ gap on $82/82$ unconstrained benchmarks and $21/30$ constrained libraries (and $0.02\%$--$0.52\%$ across the remaining $9$, including $0.028\%$ at \texttt{Homo4+GG} $k=10, L=36$), can $3$-way Eulerian trail exchanges always close the remaining $1$--$12$ probe gap on strongly connected $G_{\mathcal{F}}$, or is exact chunk-packing NP-hard on general balanced $\rc$-subgraphs?
+  \item \textbf{Closed-Form Polynomials for Small-$N$ Slope Multiplicities:} In unconstrained $B(q, 2m)$, the piecewise-linear slopes of $\cost_q(2m; N)$ ($0 \le N \le N_0$) track the overlap distribution of greedy/Blossom palindrome matching \cite{McBee2026}; characterizing the exact breakpoint polynomials in $q$ for fixed $m$ and $N / N_0$ remains open.
+  \item \textbf{Vector-Flank Junctions and Long-Range Thermodynamic Exclusions:} Extending Theorem~\ref{thm:flow} to reward $k$-mers spanning constant primer/vector overhangs \cite{Berger2006,Smith2013} and to exclude motifs of length $> k$ (e.g., hairpin stems) via variable-order de Bruijn contractions would directly benefit next-generation MPRA and synthetic-enhancer design pipelines.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{AI-Assisted Research Disclosure:} AI-assisted research tools (Google Antigravity) contributed to proof structuring, C++20/Python/Lean~4 implementation, figure generation, and manuscript drafting. All formal theorems in \path{MultiProbeHalving.lean} were kernel-checked in Lean~4.33.1, all sequence libraries and Blossom dual bounds were verified by independent zero-code-reuse exact arithmetic scripts, and the author takes full responsibility for all claims.
+
+\begin{thebibliography}{99}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{2pt}
+
+\bibitem{Berger2006}
+M.~F.~Berger, A.~A.~Philippakis, A.~M.~Qureshi, F.~S.~He, P.~W.~Estep~III, and M.~L.~Bulyk, \emph{Compact, universal DNA microarrays to comprehensively determine transcription-factor binding site specificities}, Nat.\ Biotechnol.\ \textbf{24} (2006), no.~11, 1429--1435, \href{https://doi.org/10.1038/nbt1246}{doi:10.1038/nbt1246}.
+
+\bibitem{deBruijn1946}
+N.~G.~de~Bruijn, \emph{A combinatorial problem}, Koninkl.\ Nederl.\ Akad.\ Wetensch.\ Proc.\ \textbf{49} (1946), no.~7, 758--764.
+
+\bibitem{deMoura2021}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Comput.\ Sci.\ \textbf{12699} (2021), 625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Edmonds1965a}
+J.~Edmonds, \emph{Paths, trees, and flowers}, Canad.\ J.\ Math.\ \textbf{17} (1965), 449--467, \href{https://doi.org/10.4153/CJM-1965-045-4}{doi:10.4153/CJM-1965-045-4}.
+
+\bibitem{Edmonds1965b}
+J.~Edmonds, \emph{Maximum matching and a polyhedron with $0,1$-vertices}, J.\ Res.\ Nat.\ Bur.\ Stand.\ Sect.\ B \textbf{69B} (1965), no.~1--2, 125--130, \href{https://doi.org/10.6028/jres.069B.013}{doi:10.6028/jres.069B.013}.
+
+\bibitem{Engler2008}
+C.~Engler, R.~Kandzia, and S.~Marillonnet, \emph{A one pot, one step, precision cloning method with high throughput capability}, PLoS ONE \textbf{3} (2008), no.~11, e3647, \href{https://doi.org/10.1371/journal.pone.0003647}{doi:10.1371/journal.pone.0003647}.
+
+\bibitem{Hierholzer1873}
+C.~Hierholzer, \emph{Ueber die M\"oglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren}, Math.\ Ann.\ \textbf{6} (1873), no.~1, 30--32, \href{https://doi.org/10.1007/BF01442866}{doi:10.1007/BF01442866}.
+
+\bibitem{Kosuri2014}
+S.~Kosuri and G.~M.~Church, \emph{Large-scale de novo DNA synthesis: technologies and applications}, Nat.\ Methods \textbf{11} (2014), no.~5, 499--507, \href{https://doi.org/10.1038/nmeth.2918}{doi:10.1038/nmeth.2918}.
+
+\bibitem{McBee2026}
+J.~McBee, \emph{Exact even-length double-stranded DNA $k$-mer sequences: certified $L_4(14) = 134{,}274{,}856$, even-multiplicity obstructions, Red--Blue palindrome duality, and divisor-sum impossibility}, Zenodo preprint v3.0 (2026), \href{https://doi.org/10.5281/zenodo.25729145}{doi:10.5281/zenodo.25729145}.
+
+\bibitem{OS2013}
+Y.~Orenstein and R.~Shamir, \emph{Design of shortest double-stranded DNA sequences covering all $k$-mers with applications to protein-binding microarrays and synthetic enhancers}, Bioinformatics \textbf{29} (2013), no.~13, i71--i79, \href{https://doi.org/10.1093/bioinformatics/btt230}{doi:10.1093/bioinformatics/btt230}.
+
+\bibitem{OS2015}
+Y.~Orenstein and R.~Shamir, \emph{Corrigendum: Design of shortest double-stranded DNA sequences covering all $k$-mers}, Bioinformatics \textbf{31} (2015), no.~8, 1340, \href{https://doi.org/10.1093/bioinformatics/btv084}{doi:10.1093/bioinformatics/btv084}.
+
+\bibitem{Philippakis2008}
+A.~A.~Philippakis, A.~M.~Qureshi, M.~F.~Berger, and M.~L.~Bulyk, \emph{Design of compact, universal DNA microarrays for protein binding microarray experiments}, J.\ Comput.\ Biol.\ \textbf{15} (2008), no.~7, 655--665, \href{https://doi.org/10.1089/cmb.2007.0114}{doi:10.1089/cmb.2007.0114}.
+
+\bibitem{Smith2013}
+R.~P.~Smith, S.~J.~Riesenfeld, A.~K.~Holloway, Q.~Li, K.~K.~Murphy, N.~M.~Feliciano, L.~Orecchia, N.~Oksenberg, K.~S.~Pollard, and N.~Ahituv, \emph{A compact, in vivo screen of all 6-mers reveals drivers of tissue-specific expression and guides synthetic regulatory element design}, Genome Biol.\ \textbf{14} (2013), no.~7, R72, \href{https://doi.org/10.1186/gb-2013-14-7-r72}{doi:10.1186/gb-2013-14-7-r72}.
+
+\end{thebibliography}
+
+\end{document}

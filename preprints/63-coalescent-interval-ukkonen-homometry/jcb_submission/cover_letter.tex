@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.4pt}
+\linespread{0.93}
+
+\begin{document}
+
+\textbf{Jon McBee} \quad|\quad Independent Researcher (Coracle)\\
+Email: \href{mailto:jon@coracle.us}{jon@coracle.us} \quad|\quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470} \hfill December 28, 2026
+
+\vspace{3pt}
+\textbf{Prof.\ Mona Singh}, Editor-in-Chief, \emph{Journal of Computational Biology} (Dept.\ of Computer Science, Princeton University)
+
+\vspace{2pt}
+Dear Professor Singh,
+
+Please find enclosed my manuscript entitled \textbf{``Exact Unoriented Colored Interval Ukkonen Theory, Re-Entrant $\delta$-Coalescence Phase Oscillations, and Two-Color Homometric Sets''} for consideration as an Original Research Article in the \emph{Journal of Computational Biology}.
+
+The \emph{Journal of Computational Biology} has long served as the premier venue for exact mathematical models of genome assembly and physical mapping, including Nagarajan and Pop's parametric complexity framework (\emph{J.\ Comput.\ Biol.} 16(7):897--908, 2009) and Medvedev and Brudno's bidirected de Bruijn assembly formulation (\emph{J.\ Comput.\ Biol.} 16(8):1101--1116, 2009). While discrete nucleotide string assembly enjoys classical read-length characterizations via Ukkonen's $q$-gram theorem (1992) and Bresler, Bresler, and Tse's repeat-bridging conditions (2013), physical genome mapping (optical restriction mapping and nanochannel nick-labeling) observes continuous unoriented colored interval maps under finite spatial resolution ($\delta$-coalescence, merging markers separated by $<\delta$). Until now, no polynomial-time exact rational characterization of the minimum read span $W^*(M)$ existed for unoriented colored interval maps, and the behavior of $W^*(G,\delta)$ and multicolor partial-digest homometricity across $\delta$ remained open.
+
+This manuscript resolves these questions through discrete-geometric proofs, C++20 and arbitrary-precision Python \texttt{fractions.Fraction} verification, and an $861$-line zero-Mathlib Lean~4.33.1 formalization (\path{CoalescentAssembly.lean}, \texttt{0~sorry}):
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.5pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Window--sub-barcode duality, unoriented colored interval Ukkonen theory, and negative evidence:} We prove a Lebesgue inclusion--exclusion duality equating continuous fixed-width sliding-window spectra with circumference plus site-clipped sub-barcode multisets, and prove that any rational colored linear map $M$ ($m$ sites) is uniquely reconstructible up to reversal from span-$W$ sub-barcodes iff $W \ge W^*(M) \in \mathbb{Q}_{\ge 0}$, computable in $O(m^4)$ exact rational operations via extended continuous $\kappa$-inversions (Move~I) and interleaved/three-anchor transpositions (Move~II), matching exhaustive backtracking across $12{,}003/12{,}003$ maps (\texttt{0} mismatches). Notably, $W^*(M)$ need not lie in $\operatorname{span}^+(M)$ (\emph{negative-evidence resolution}: $\operatorname{span}^+(M)=\{1,2,3,5,6\}$ yet $W^*(M)=4$).
+\item \textbf{Severe non-monotonicity and re-entrant phase oscillations of $W^*(G,\delta)$:} We construct an explicit $63$-site monochromatic map under reversal-symmetric centroid coalescence whose exact critical span oscillates across four phases ($12{,}805 \to 61{,}950 \to 13{,}900 \to 61{,}950$\,bp), realize arbitrary finite $\{\mathrm{LOW},\mathrm{HIGH}\}^{K+1}$ phase sequences with unbounded $\Theta(N)$ jump/drop ratios, and prove downward drops directly from $\delta=0$ ($38 \to 30$ at $\delta=5$) via core-symmetrization repeat annihilation across four coalescence operators (formalized in Lean~4.33.1).
+\item \textbf{Multicolor homometric sets and $\delta$-coalescent / $\delta$-quantized collisions:} Via Rosenblatt--Seymour polynomial factorization, we prove why $62/62$ ($100\%$) of two-colorings eliminate all $n=6$ ($d\le 13$) homometric pairs whereas prime $n=7, d=12$ admits $8$ two-color collisions by pairing cyclotomic factors with reciprocal non-cyclotomic virtual factors $(1-z^2+z^3)$ and $(1-z+z^3)$ ($n=9, d=11$ survives three-color labeling). We also prove $7\to 6$ centroid-coalescent impossibility on $\mathbb{Z}$ at $\delta=2$ for all diameters, contrasting with minimal $8\to 6$ centroid ($d=22$, Lean-verified), $7\to 6$ left-anchor ($d=22$), and well-separated $\delta$-quantized ($n=3,4$ at $d=7$) collisions.
+\end{enumerate}
+
+\textbf{Declarations.} This manuscript represents original work and is not under consideration elsewhere. The open-access preprint and verification archive (\texttt{CoalescentAssembly.lean}, 861~LOC, \texttt{0~sorry}; four C++20 solvers; Python \texttt{Fraction} verifiers) are archived on Zenodo (Version~1.0 DOI: \href{https://doi.org/10.5281/zenodo.25732378}{10.5281/zenodo.25732378}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25732377}{10.5281/zenodo.25732377}). This work received no external funding, the author declares no competing interests, and AI-assisted research tooling (Google Antigravity) is transparently disclosed per Mary Ann Liebert policy.
+
+\textbf{Suggested Reviewers.}
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Dr.\ Paul Medvedev} --- Professor of Computer Science and Engineering, Pennsylvania State University, USA.
+\item \textbf{Dr.\ Mihai Pop} --- Professor, Dept.\ of Computer Science \& CBCB, University of Maryland, College Park, MD, USA.
+\item \textbf{Dr.\ Niranjan Nagarajan} --- Senior Group Leader, Genome Institute of Singapore \& Assoc.\ Prof., NUS, Singapore.
+\item \textbf{Dr.\ Steven S.\ Skiena} --- Distinguished Teaching Professor of Computer Science, Stony Brook University, NY, USA.
+\end{enumerate}
+
+Thank you very much for considering this manuscript.
+
+\vspace{2pt}
+Sincerely,\\[2pt]
+\textbf{Jon McBee} \enspace|\enspace Independent Researcher (Coracle) \enspace|\enspace \href{mailto:jon@coracle.us}{jon@coracle.us} \enspace|\enspace ORCID: 0009-0000-7524-4470
+
+\end{document}

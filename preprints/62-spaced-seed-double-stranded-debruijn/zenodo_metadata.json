@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "Shortest Double-Stranded Sequences Covering All Spaced k-mers: Strand-Projection Duality, Parity Obstructions, and Palindrome-Barrier Collapse",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "version": "1.0",
+    "creators": [
+      {
+        "name": "McBee, Jon",
+        "affiliation": "Independent Researcher (Coracle)",
+        "orcid": "0009-0000-7524-4470"
+      }
+    ],
+    "description": "<p>Universal protein-binding microarrays (uPBMs), synthetic regulatory screens, and gapped <em>k</em>-mer classifiers represent DNA binding specificities across spaced contact patterns <em>M</em> &isin; {0, 1}<sup><em>s</em></sup> of span <em>s</em> and weight <em>k</em>, yet double-stranded (rc-complete) de Bruijn sequence theory has hitherto been restricted to contiguous <em>k</em>-mers (<em>M</em> = 1<sup><em>k</em></sup>), where even-<em>k</em> reverse-complement palindromes enforce a strict length floor <em>L<sub>q</sub></em>(2<em>m</em>) &gt; <em>M<sub>q</sub></em>(2<em>m</em>) := (<em>q</em><sup>2<em>m</em></sup> + <em>q<sup>m</sup></em>)/2 for all <em>m</em> &ge; 2. Here we establish the exact combinatorial and formal theory of shortest circular and linear double-stranded sequences covering all spaced <em>k</em>-mers over any even alphabet of size <em>q</em> &ge; 2. First, we prove the fundamental strand-projection duality &pi;<sub><em>M</em></sub>(rc(<em>u</em>)) = rc(&pi;<sub><em>M</em><sup>rev</sup></sub>(<em>u</em>)), showing that while physical double-stranded 5'&rarr;3' binding coverage <em>L<sub>q</sub></em><sup>ds</sup>(<em>M</em>) and top-strand rc-quotient coverage <em>L<sub>q</sub></em><sup>quot</sup>(<em>M</em>) coincide for palindromic masks (<em>M</em> = <em>M</em><sup>rev</sup>), they separate strictly in both directions for asymmetric masks (<em>M</em> &ne; <em>M</em><sup>rev</sup>). Second, for palindromic even-weight seeds, we characterize shift-1 palindrome decoupling via an acyclic alternating-matching graph <em>G</em><sub>shift1</sub>(<em>M</em>)&mdash;enabling palindromic spaced seeds at <em>q</em> = 2, <em>k</em> = 6 to beat contiguous <em>L</em><sub>2</sub>(6) = 42 down to <em>L</em><sub>2</sub><sup>rc</sup>(<code>100011110001</code>) = 38&mdash;while proving two universal floor obstructions: a modulo-4 cyclic shift-difference parity invariant forcing <em>L<sub>q</sub></em><sup>rc</sup>(<em>M</em>) &ge; <em>M<sub>q</sub></em>(4) + 1 across <em>all</em> spans <em>s</em> &ge; 4 at weight <em>k</em> = 4 whenever <em>q</em> &equiv; 2 (mod 4), and a self-mirrored submask translation Farkas dual applicable for all even <em>q</em> &ge; 2. Third, we establish a uniform stride-<em>d</em> comb decimation dichotomy (<em>L<sub>q</sub></em><sup>rc</sup>(<em>M</em><sup>(<em>k</em>,<em>d</em>)</sup>) &ge; <em>L<sub>q</sub></em>(<em>k</em>)) and show that linear probes escape circular parity and circuit traps to achieve zero wasted windows across all tested <em>k</em> = 4 binary and <em>k</em> = 2 DNA seeds. Finally, we prove that odd-span asymmetric even-weight masks with an active center base (<em>M</em><sub>(<em>s</em>&minus;1)/2</sub> = 1) eliminate cross-strand self-collision completely, shattering the palindrome barrier <em>M</em><sub>2</sub>(6) = 36 down to the exact information floor <em>L</em><sub>2</sub><sup>ds</sup>(<em>M</em>) = 32 = 2<sup>6</sup>/2. Core theorems are machine-checked in zero-Mathlib Lean 4.33.1 (<code>0 sorry</code>), and all exact optima are independently verified.</p><p><strong>Availability:</strong> C++20 exact/SA search engine, zero-code-reuse Python verifiers (110 verified witnesses and 55/55 F<sub><em>p</em></sub> Farkas rank checks), and Lean 4.33.1 proofs are archived in the attached verification bundle and at <a href=\"https://github.com/coracle-us/conjectures\">https://github.com/coracle-us/conjectures</a> under <code>compbio/04-spaced-seed-rc-debruijn/</code> and <code>preprints/62-spaced-seed-double-stranded-debruijn/</code>.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "spaced seeds",
+      "double-stranded de Bruijn sequences",
+      "reverse complement",
+      "protein-binding microarrays",
+      "gapped k-mer kernels",
+      "palindrome matching",
+      "Lean 4 formal verification"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/coracle-us/conjectures",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "10.5281/zenodo.25729145",
+        "relation": "references",
+        "scheme": "doi"
+      }
+    ]
+  }
+}

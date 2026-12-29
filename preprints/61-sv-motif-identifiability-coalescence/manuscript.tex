@@ -1,0 +1,872 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\emergencystretch=1.5em
+
+% Okabe-Ito colorblind-safe palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiGold}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiDark}{HTML}{222222}
+\definecolor{oiGray}{HTML}{666666}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=oiBlue,
+  citecolor=oiBlue,
+  urlcolor=oiBlue,
+  pdftitle={Exact Combinatorial (δ,ε)-Identifiability of Structural Variants and Optimal Multi-Color Motif Panel Design Under Optical Coalescence},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\Dup}{\operatorname{Dup}}
+\newcommand{\Ins}{\operatorname{Ins}}
+\newcommand{\Del}{\operatorname{Del}}
+\newcommand{\coal}{\operatorname{coal}}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\popcount}{\operatorname{popcount}}
+
+\begin{document}
+
+% =====================================================================
+% TITLE & BIOINFORMATICS STRUCTURED ABSTRACT
+% =====================================================================
+\begin{center}
+{\Large\bfseries Exact Combinatorial $(\delta,\varepsilon)$-Identifiability of Structural Variants and Optimal Multi-Color Motif Panel Design Under Optical Coalescence}
+
+\vspace{0.18in}
+{\large Jon McBee$^{*}$}
+
+\vspace{0.06in}
+{\normalsize Independent Researcher (Coracle) \quad $\cdot$ \quad \texttt{jon@coracle.us} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}}
+
+\vspace{0.06in}
+{\small\textit{Subject Area:} Genome Analysis \quad $\cdot$ \quad \textit{Article Type:} Original Paper (Preprint \#61 $\cdot$ December 28, 2026)}
+\end{center}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.10in}
+
+\noindent\textbf{Abstract}\\[3pt]
+\noindent\textbf{Motivation:} Single-molecule optical genome mapping (OGM) images sequence-specific fluorescent labels along megabase-scale DNA molecules to resolve complex human structural variants (SVs). Two physical limits govern OGM accuracy: diffraction-limited optical coalescence, which merges labels closer than $\delta \approx 1000$\,bp into a single unresolved intensity peak, and interval sizing noise $\varepsilon \approx 50$\,bp on unoriented double-stranded molecules. Prior mathematical treatments either analyze static single-enzyme partial-digest homometry at $\delta=0$ (Waterman, 1995), fit probabilistic alignment likelihoods (Valouev \textit{et~al.}, 2006), or maximize average fragment-to-reference mutual information on a static reference (\texttt{PatternCode}; Nogin \textit{et~al.}, 2023). None characterizes when a true SV produces an observed multi-color barcode $(\delta,\varepsilon)$-indistinguishable from the wild-type reference or from a different SV class---an acute gap for recurrent human inversions mediated by non-allelic homologous recombination (NAHR) across flanking inverted low-copy repeats (LCRs; Porubsk\'y \textit{et~al.}, 2022).\\[3pt]
+\noindent\textbf{Results:} We develop an exact combinatorial $(\delta,\varepsilon)$-SV identifiability theory under optical coalescence and pair it with a certified $0.00\%$-gap branch-and-bound integer linear program (ILP) for multi-color motif panel design, supported by Lean~4.33.1 formal verification (\texttt{0~sorry}) and $1.6\times 10^6$ exact \texttt{\_\_int128} fuzz trials (\texttt{0} mismatches). First, using half-integer double-stranded motif midpoints (eliminating $(k-1)$-bp inversion drift) and proving physical $180^\circ$ rotation equivariance for point-spread-function centroid superposition versus left-anchor failure, we derive necessary and sufficient $(\delta,\varepsilon)$-invisibility criteria for inversions (including a dihedral $\varepsilon=0$ orbit-collapse lemma and two boundary-coalescence anomalies: zero-observed-label cluster splitting and exact $\varepsilon=0$ two-color bridge hiding). Second, for any inverted-LCR locus $G = F_L R C \rc(R) F_R$ undergoing NAHR at arbitrary homologous offset $t \in [0..L_R]$, we prove the exact nucleotide-level identity $\Inv(a(t),b(t))(G) = F_L R \rc(C) \rc(R) F_R$: all LCR motif labels satisfy $v_L = v_R$ identically regardless of repeat length or color count, collapsing identifiability strictly to the unique core $C$. Third, we classify cross-SV topological aliasing between inversions and unlabeled paired indels and between tandem duplications and generic insertions (including sub-$\delta$ one-site duplication invisibility for $L \le 2\varepsilon$). As a corollary, $100\%$ of monochromatic ($c=1$) two-site core inversions alias to the wild-type reference or a flanking paired indel, whereas $100\%$ of heterochromatic ($c \ge 2$) two-site cores are uniquely identifiable for all spacings and all $\varepsilon \ge 0$, while monochromatic multi-enzyme pooling is non-monotone and unconstrained density causes polychromatic bitwise-OR ``white-out.'' Fourth, across a $9.238$\,Mbp five-isochore human GC/CpG-depletion and inverted-LCR benchmark ($200$ SVs; $(\delta,\varepsilon)=(1000,50)$\,bp), $49.1\%$ ($80/163$) of reference-departing \texttt{CTTAAG} (\texttt{DLE-1}) calls suffer cross-SV confusion, leaving only $41.5\%$ ($83/200$) uniquely identifiable ($33\%$ on NAHR inversions). Solving our subset-linearized ILP across \texttt{REBASE-40} and all $\binom{2080}{3} \approx 1.50\times 10^9$ canonical 6-mer triples to $0.00\%$ gap raises unique SV identifiability at zero added coalescence ($\le 98.6$/Mbp) to $57.5\%$ (\textit{HpaI}$+$\textit{XhoI}) and $64.5\%$ (3-color 6-mers), and under a two-enzyme coalescence budget ($\le 161.2$/Mbp) to $70.5\%$ (\textit{HpaI}$+$\textit{XhoI}$+$\textit{ClaI}) and $74.5\%$ globally, lifting NAHR inversion identifiability from $33\%$ to $73\%$.\\[3pt]
+\noindent\textbf{Availability and implementation:} C++20 exact solvers and fuzzers, zero-code-reuse pure-Python \texttt{Fraction} verifiers, the public \texttt{T2T-CHM13v2.0} / GIAB \texttt{HG002} FASTA$+$VCF runner, certificates, and Lean~4.33.1 proofs are openly available at \url{https://github.com/coracle-us/conjectures} under \path{compbio/03-sv-motif-identifiability/} and \path{preprints/61-sv-motif-identifiability-coalescence/}.\\[3pt]
+\noindent\textbf{Contact:} \href{mailto:jon@coracle.us}{jon@coracle.us}
+
+\vspace{0.10in}
+\hrule
+\vspace{0.14in}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Optical genome mapping (OGM) linearizes ultra-high-molecular-weight double-stranded DNA ($150$\,kbp to $>1$\,Mbp) inside nanochannel arrays and images sequence-specific fluorescent labels introduced by nicking endonucleases, methyltransferases, or direct enzymatic labeling \cite{Schwartz1993,Lam2012,LevySakin2014,Jeffet2016,Chan2018}. Because single molecules span segmental duplications and low-copy repeats (LCRs) that fragment short-read and standard long-read assemblies, OGM plays a central role in telomere-to-telomere genome finishing \cite{Nurk2022}, clinical cytogenetics, and structural variant (SV) discovery \cite{Zook2020,Porubsky2022}.
+
+Despite megabase span, physical genome maps observe DNA through a lossy, unoriented optical projection governed by two fundamental physical parameters:
+\begin{enumerate}
+  \item \textbf{Diffraction-limited optical coalescence ($\delta$):} By the Rayleigh--Abbe diffraction limit ($\sim 250$--$300$\,nm at visible emission wavelengths, corresponding to $\delta \approx 1000$\,bp on stretched B-DNA), adjacent fluorophores separated by strictly less than $\delta$ cannot be resolved as distinct peaks \cite{Valouev2006,Jeffet2016,Nogin2023}. Under single-color labeling ($c=1$), coalesced sites collapse into a single unit peak (erasing site multiplicity); under multi-color labeling ($c \ge 2$), overlapping point-spread functions (PSFs) superpose into a composite spectral bitmask $\chi \in \{1, \dots, 2^c-1\}$ localized at the intensity centroid.
+  \item \textbf{Unoriented interval sizing tolerance ($\varepsilon$):} Because DNA molecules enter nanochannels in either $5'\!\to\!3'$ or $3'\!\to\!5'$ orientation without strand polarity tags and undergo thermal fluctuation and local stretching heterogeneity, inter-label distances are observed only up to an interval sizing tolerance $\varepsilon$ (typically $25$--$100$\,bp at locus scale) modulo whole-molecule reversal \cite{Valouev2006,Lam2012}.
+\end{enumerate}
+
+Understanding which structural variants are information-theoretically identifiable under $(\delta,\varepsilon)$---and selecting multi-color recognition motifs that maximize unique SV identifiability without saturating optical coalescence---requires bridging classical restriction-map combinatorics with genomic repeat architecture. Four lines of prior public literature frame the exact boundary of what has remained unsolved:
+\begin{itemize}
+  \item \textbf{Classical zero-coalescence digest geometry:} Waterman \cite{Waterman1995} formalized partial-digest, turnpike, and reflection-homometry equivalence on static single-enzyme interval maps at infinite optical resolution ($\delta=0, c=1$), without sequence-level SV operators ($\Inv, \Dup, \Del+\Ins$), coalescence $\delta > 0$, or multi-color bitmasks.
+  \item \textbf{Probabilistic physical map alignment:} Valouev, Schwartz, Zhou, and Waterman \cite{Valouev2006} introduced likelihood models for single-molecule map overlap and alignment incorporating sizing error and missing/spurious cuts, focusing on statistical scoring rather than exact algebraic SV-aliasing equivalence classes or combinatorial motif-panel optimization.
+  \item \textbf{Human inverted-LCR / NAHR inversion architecture:} Studying $729$ inversions across $41$ human genomes, Porubsk\'y \textit{et~al.} \cite{Porubsky2022} established that balanced human inversions are overwhelmingly recurrent and mediated by non-allelic homologous recombination (NAHR) across flanking inverted LCRs (segmental duplications; see also Lupski \cite{Lupski1998}), noting empirically that OGM struggles when unique inversion cores contain few labels despite dense labeling in the flanking repeats. No algebraic proof previously explained why flanking LCR labels never break inversion symmetry.
+  \item \textbf{Information-theoretic reference localization (\texttt{PatternCode}):} Most recently, Nogin \textit{et~al.} \cite{Nogin2023} modeled OGM fragment-to-reference localization as transmitting a random codeword (the origin bin index of a molecule on a \emph{fixed reference genome}) through a discretized noisy channel, using greedy mutual-information heuristics to rank labeling patterns. Optimizing average fragment localization on a static reference, however, is fundamentally distinct from SV identifiability: \texttt{PatternCode} does not derive topological SV aliasing ($\Phi(G_{\mathrm{SV}}) \approx_\varepsilon \Phi(G)$), does not uncover homologous-breakpoint $v_L = v_R$ collapse in inverted LCRs, does not detect cross-SV confusion between inversions and paired indels (or duplications and insertions), does not prove monochromatic pooling non-monotonicity, and does not solve an exact $0.00\%$-gap ILP over SV loci.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theoretical and computational results by verification tier.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Mathematical / Exact Scope & Verification Anchor \\
+\midrule
+Rotation equivariance vs.\ left anchor (Lem.~\ref{lem:equiv}) & $\Phi_{\mathcal{M},\delta}(\rc(G))=\rev(\Phi_{\mathcal{M},\delta}(G))$ on C1, C2a, C2b; $z_{\mathrm{left}}$ fails & $200{,}000$ C++20 trials ($0$ vs.\ $8{,}068$ fails) + Py Check~1 \\
+Unoriented barcode symmetry (\S\ref{sec:model}) & $\rev(\rev(\mathcal{B}))=\mathcal{B}$; $\approx_\varepsilon$ reflexive, flip-invariant, symmetric & Lean~4.33.1 (\texttt{Barcode.rev\_involutive}, \texttt{unorientedEquiv\_symm}) \\
+Inversion invisibility Cases 1--3 (Thm.~\ref{thm:A}) & Exact $(\mathrm{H}_{\mathrm{sep}})$ $\approx_\varepsilon$ iff ($m=0$, $m=1$, $m\ge 2$, glide-reflection) & Anchored Cases 1--3 in Lean~4.33.1 + $400{,}000$ C++20 trials \\
+Dihedral $\varepsilon=0$ orbit collapse (Lem.~\ref{lem:dihedral}) & $\varepsilon=0, p\ne q \implies$ reverse aliasing collapses to direct; $\varepsilon>0$ slack & $100{,}000$ C++20 trials ($0$ violations) + Py Check~2 witness \\
+Boundary anomalies 4A \& 4B (Prop.~\ref{prop:anomalies}) & 4A: $0$-observed-label split ($2\to 3$); 4B: $\varepsilon=0$ 2-color bridge hiding & Lean~4.33.1 (\texttt{theoremA\_case4A\_*}, \texttt{theoremA\_case4B\_*}) \\
+NAHR nucleotide $t$-invariance (Thm.~\ref{thm:B1}) & $\Inv(a(t),b(t))(F_L R C \rc(R) F_R) = F_L R \rc(C)\rc(R) F_R$; $v_L = v_R$ & Lean~4.33.1 (\texttt{theoremB\_nahr\_*}) + $100{,}000$ C++20 trials \\
+2-site dichromatic separation (Thm.~\ref{thm:B2}) & $c=1$ 2-site $100\%$ blind/indel-confused; $c\ge 2$ $100\%$ identifiable & Lean~4.33.1 (\texttt{dichromatic\_two\_site\_always\_identifiable}) \\
+R\'enyi-2 collision \& white-out (Thm.~\ref{thm:B2}) & $P_{\mathrm{pal}}(m;\mathbf{p})=(\sum_\alpha p_\alpha^2)^{\lfloor m/2\rfloor}$; pooling non-monotone; $q\to 1$ saturation & Pooling in Lean~4.33.1 + $300{,}000$ C++20 trials + Py Check~3 \\
+Cross-SV confusion criteria (Thm.~\ref{thm:C}) & Inv vs.\ $(\Del,\Ins)$ linear pair law; Dup vs.\ Ins cyclic shift \& $L\le 2\varepsilon$ & $0$-site Dup in Lean~4.33.1 + $400{,}000$ C++20 trials + Py Check~4 \\
+Exact $0.00\%$-gap motif ILP (\S\ref{sec:ilp}) & Superadditive $\delta$-block LB \& active-window UB across $\binom{2080}{3}$ triples & C++20 B\&B + unpruned Py Check~5 audit ($168/168$ integers) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Contributions}
+Table~\ref{tab:summary} summarizes our theoretical and algorithmic contributions alongside their machine-checked verification tiers:
+\begin{enumerate}
+  \item \textbf{Drift-free double-stranded physical model and rotation equivariance (\S\ref{sec:model}):} Assigning canonical $k$-mer matches their geometric double-stranded midpoint $x = p + k/2 \in \frac{1}{2}\ZZ$ eliminates $(k-1)$-bp strand-reversal drift for all even and odd $k$. We prove that PSF centroid coalescence (Model~C1), destructive monochromatic nickase dropout (Model~C2a), and per-channel coalescence (Model~C2b) satisfy exact $180^\circ$ physical molecule-rotation equivariance $\Phi_{\mathcal{M},\delta}(\rc(G)) = \rev(\Phi_{\mathcal{M},\delta}(G))$, whereas leftmost-site cluster assignment violates rotation invariance in $8{,}068 / 200{,}000$ random DNA trials.
+  \item \textbf{Exact inversion invisibility, dihedral collapse, and boundary-coalescence anomalies (\S\ref{sec:theoremA}):} Under $\delta$-boundary separation $(\mathrm{H}_{\mathrm{sep}})$, Theorem~\ref{thm:A} gives exact necessary and sufficient conditions for $\Phi(\Inv(a,b)(G)) \approx_\varepsilon \Phi(G)$, paired with a dihedral reflection proof (Lemma~\ref{lem:dihedral}) showing that asymmetric flank counts ($p \ne q$) forbid strictly reverse-only aliasing at $\varepsilon=0$ while admitting $2$-step triangle-slack aliasing for every $\varepsilon > 0$. Dropping $(\mathrm{H}_{\mathrm{sep}})$ yields formal Lean-verified counterexamples to operator commutativity in both directions: zero-observed-label cluster splitting (Anomaly~4A) and exact $\varepsilon=0$ non-palindromic two-color bridge hiding (Anomaly~4B).
+  \item \textbf{Human inverted-LCR / NAHR invariance and two-site dichromatic separation (\S\ref{sec:theoremB}):} Theorem~\ref{thm:B1} proves at the DNA sequence level that NAHR across any homologous offset $t \in [0..L_R]$ inside inverted repeats $R, \rc(R)$ yields the exact same nucleotide sequence $F_L R \rc(C) \rc(R) F_R$, forcing zero breakpoint asymmetry ($v_L = v_R$) across all LCR labels and reducing identifiability strictly to the unique core $C$. Theorem~\ref{thm:B2} proves that $100\%$ of single-color two-site inversions fail unique identifiability, whereas heterochromatic two-site labeling ($c \ge 2$) achieves $100\%$ unique identifiability for all $\Delta_1 \ge \delta$ and all $\varepsilon \ge 0$, establishes the exact R\'enyi-2 palindromic collision law $(\sum_\alpha p_\alpha^2)^{\lfloor m/2\rfloor}$, formalizes monochromatic pooling non-monotonicity, and characterizes polychromatic bitwise-OR white-out saturation.
+  \item \textbf{Cross-SV confusion and $0.00\%$-gap motif-panel ILP optimization (\S\ref{sec:theoremC}--\S\ref{sec:ilp}):} Theorem~\ref{thm:C} characterizes when inversions alias to unlabeled paired indels and when tandem duplications alias to generic insertions (or vanish entirely for $L \le 2\varepsilon$). On a $9.238$\,Mbp five-isochore human GC/CpG-depletion and NAHR benchmark ($200$ SVs), we reveal that $49.1\%$ ($80/163$) of reference-departing \texttt{CTTAAG} calls suffer cross-SV confusion, and solve an exact subset-linearized branch-and-bound ILP across \texttt{REBASE-40} \cite{Roberts2023} and all $2{,}080$ canonical 6-mers to $0.00\%$ optimality gap, boosting unique SV identifiability from $41.5\%$ (\texttt{CTTAAG}) to $57.5\%$--$64.5\%$ at zero added crowding and $70.5\%$--$74.5\%$ at a two-enzyme crowding budget (more than doubling NAHR inversion identifiability from $33\%$ to $73\%$). We also provide a zero-dependency FASTA$+$VCF runner for \texttt{T2T-CHM13v2.0} \cite{Nurk2022} and GIAB \texttt{HG002} \cite{Zook2020}.
+\end{enumerate}
+
+% =====================================================================
+% SECTION 2: PUBLIC PHYSICAL OBSERVATION MODEL
+% =====================================================================
+\section{Public Physical Observation Model \texorpdfstring{$\Phi_{\mathcal{M},\delta}$}{Phi\_\{M,δ\}} and Rotation Equivariance}
+\label{sec:model}
+
+Let $\Sigma = \{\mathrm{A}, \mathrm{C}, \mathrm{G}, \mathrm{T}\}$ be the DNA nucleotide alphabet equipped with Watson--Crick complementation $\overline{\mathrm{A}}=\mathrm{T}, \overline{\mathrm{T}}=\mathrm{A}, \overline{\mathrm{C}}=\mathrm{G}, \overline{\mathrm{G}}=\mathrm{C}$, and let $\rc(S) = \overline{S_{N-1}}\cdots\overline{S_0}$ denote the reverse complement of a double-stranded DNA molecule $G = S_0 \cdots S_{N-1} \in \Sigma^N$ occupying physical base-pair coordinates $[0, N]$. A \emph{$c$-color canonical motif panel} $\mathcal{M} = (M_1, \dots, M_c)$ ($c \ge 1$) assigns to each spectral channel $r \in \{1, \dots, c\}$ a finite, non-empty $\rc$-closed set $M_r \subset \bigcup_{k \ge 1} \Sigma^k$ ($w \in M_r \iff \rc(w) \in M_r$), permitting mixed recognition lengths within a single channel. Under monochromatic pooling of $K$ enzymes into a single fluorophore channel ($c=1$), $\mathcal{M}_{\mathrm{pool}} = (\bigcup_{r=1}^K M_r)$.
+
+\subsection{Half-Integer Double-Stranded Motif Midpoints and Zero Inversion Drift}
+A naive single-stranded convention assigns a match $w = G[p .. p+k) \in M_r$ of length $k = |w|$ ($0 \le p \le N-k$) its $5'$ start index $p$. Under whole-molecule $180^\circ$ rotation $G \mapsto \rc(G)$, however, the physical $k$-bp recognition duplex $[p, p+k]$ maps to $[N-p-k, N-p]$, shifting its $5'$ start index to $p' = N - k - p \ne N - p$ and introducing a spurious $(k-1)$-bp offset ($5$\,bp for 6-mers, $6$\,bp for 7-mers) that breaks reflection symmetry.
+
+Instead, we assign every match $w = G[p .. p+k) \in M_r$ ($k = |w|$) its \emph{geometric double-stranded midpoint}
+\begin{equation}
+\label{eq:midpoint}
+x \;=\; p + \frac{k}{2} \;\in\; \frac{1}{2}\ZZ \qquad (\text{stored in exact integer arithmetic as } 2x = 2p + k \in \ZZ).
+\end{equation}
+Merging coincident midpoints across channels by bitwise OR yields strictly ordered raw sites $0 < x_1 < x_2 < \dots < x_M < N$ with nonzero color bitmasks $\chi_i \in \{1, \dots, 2^c - 1\}$. Let $\Inv(a,b)(G) = G[0..a)\cdot \rc(G[a..b))\cdot G[b..N)$ denote a sequence inversion at integer inter-base cut coordinates $0 < a < b < N$. Call $(a,b)$ \emph{breakpoint-clean} for $\mathcal{M}$ on $G$ if neither $G$ nor $\Inv(a,b)(G)$ contains a motif match straddling cut $a$ or cut $b$ (i.e., no match interval $(p, p+k)$ contains $a$ or $b$). Then every raw site $x_i \in (a, b)$ satisfies $p \ge a$ and $p + k \le b$, so its inverted match starts at $p' = a + (b - p - k)$ with midpoint
+\begin{equation}
+\label{eq:nodrift}
+x'_i \;=\; p' + \frac{k}{2} \;=\; a + b - \left(p + \frac{k}{2}\right) \;=\; a + b - x_i, \qquad \chi'_i = \chi_i,
+\end{equation}
+an exact orientation-reversing isometry of $(a, b)$ with \emph{zero $(k-1)$-bp drift} for both even and odd motif lengths $k$.
+
+\subsection{Optical \texorpdfstring{$\delta$}{δ}-Coalescence Models and Unoriented \texorpdfstring{$\varepsilon$}{ε}-Aliasing}
+Given optical resolution $\delta \in \QQ_{>0}$, partition the sorted raw sites into maximal single-linkage $\delta$-chains $S = (x_u < x_{u+1} < \dots < x_v)$ defined by $x_{j+1} - x_j < \delta$ for all $u \le j < v$ (and separated by $\ge \delta$ from adjacent chains). We analyze three public biophysical coalescence operators \cite{Valouev2006,Jeffet2016,Nogin2023}:
+\begin{itemize}
+  \item \textbf{Model C1 (Standard PSF centroid + bitwise-OR superposition):} Each chain $S$ produces one resolved cluster at exact rational centroid $z = \frac{1}{v-u+1}\sum_{j=u}^v x_j \in \QQ$ carrying composite color bitmask $C = \bigvee_{j=u}^v \chi_j \in \{1, \dots, 2^c-1\}$. Note two immediate physical consequences: (i) adjacent centroids satisfy $\Delta_j = z_j - z_{j-1} \ge x_u - x_{u-1} \ge \delta$; and (ii) monochromatic collisions erase multiplicity ($1 \vee 1 = 1$), whereas heterochromatic collisions retain a distinct co-localized hybrid bitmask ($1 \vee 2 = 3$).
+  \item \textbf{Model C2a (Destructive monochromatic nickase dropout vs.\ polychromatic retention):} Under close opposite-strand nicking, multi-site monochromatic chains ($v > u$ with $\popcount(C) = 1$) can induce double-strand fragility or collision dropout and are erased, whereas isolated singletons ($v = u$) and polychromatic co-localizations ($\popcount(C) \ge 2$) survive at centroid $z$.
+  \item \textbf{Model C2b (Per-channel diffraction + cross-channel co-localization):} Each channel $r \in \{1, \dots, c\}$ first coalesces its own raw hits within $\delta$ to per-channel centroids $(z^{(r)}_s, 2^{r-1})$, after which sorted cross-channel peaks strictly closer than $\delta$ merge by unweighted centroid and bitwise OR.
+\end{itemize}
+
+From the resulting $r + 1$ resolved clusters $(z_0, C_0), \dots, (z_r, C_r)$ ($z_0 < \dots < z_r$), a sheared, unoriented molecule exposes only inter-cluster intervals and colors:
+\begin{equation}
+\label{eq:barcode}
+\Phi_{\mathcal{M},\delta}(G) \;=\; (C_0, \Delta_1, C_1, \dots, \Delta_r, C_r), \qquad \Delta_j = z_j - z_{j-1} \in \QQ_{>0} \quad (1 \le j \le r),
+\end{equation}
+with $\Phi_{\mathcal{M},\delta}(G) = \emptyset$ if no clusters exist. Define the $5'\!\leftrightarrow\!3'$ barcode reversal $\rev(C_0, \Delta_1, \dots, \Delta_r, C_r) := (C_r, \Delta_r, \dots, \Delta_1, C_0)$. Given sizing tolerance $\varepsilon \in \QQ_{\ge 0}$, two barcodes $\mathcal{B} = (C_0, \Delta_1, \dots, \Delta_r, C_r)$ and $\mathcal{B}' = (C'_0, \Delta'_1, \dots, \Delta'_{r'}, C'_{r'})$ satisfy \emph{direct $\varepsilon$-equivalence} ($\mathcal{B} \approx^{\mathrm{dir}}_\varepsilon \mathcal{B}'$) if and only if $r = r'$, $C_j = C'_j$ for all $0 \le j \le r$, and $|\Delta_j - \Delta'_j| \le \varepsilon$ for all $1 \le j \le r$; they satisfy \emph{unoriented $\varepsilon$-aliasing} ($\mathcal{B} \approx_\varepsilon \mathcal{B}'$) if and only if
+\begin{equation}
+\label{eq:epsalias}
+\mathcal{B} \approx^{\mathrm{dir}}_\varepsilon \mathcal{B}' \qquad \text{or} \qquad \mathcal{B} \approx^{\mathrm{dir}}_\varepsilon \rev(\mathcal{B}').
+\end{equation}
+In Lean~4.33.1 (\path{SVIdentifiability.lean}), we machine-check reversal involutivity $\rev(\rev(\mathcal{B})) = \mathcal{B}$ (\path{Barcode.rev_involutive}) alongside reflexivity (\path{unorientedEquiv_refl}), $5'\!\leftrightarrow\!3'$ flip invariance (\path{unorientedEquiv_flip_self}), and symmetry (\path{unorientedEquiv_symm}) of unoriented $\varepsilon$-aliasing $\approx_\varepsilon$.
+
+\begin{lemma}[Physical $180^\circ$ rotation equivariance vs.\ left-anchor failure]
+\label{lem:equiv}
+For every DNA sequence $G \in \Sigma^N$, every canonical panel $\mathcal{M}$, and every $\delta > 0$, Models~\emph{C1}, \emph{C2a}, and \emph{C2b} satisfy exact involutive reversal equivariance:
+\begin{equation}
+\Phi_{\mathcal{M},\delta}(\rc(G)) \;=\; \rev\big(\Phi_{\mathcal{M},\delta}(G)\big).
+\end{equation}
+By contrast, assigning each $\delta$-cluster $S_q = (x_u < \dots < x_v)$ of span $W_q := x_v - x_u$ its leftmost site $z_{\mathrm{left}}(S_q) = x_u$ shifts the $j$-th interval of $\rev(\Phi^{\mathrm{left}}_{\mathcal{M},\delta}(\rc(G)))$ relative to $\Phi^{\mathrm{left}}_{\mathcal{M},\delta}(G)$ by $W_j - W_{j-1}$ ($1 \le j \le r$), violating $\Phi(\rc(G)) = \rev(\Phi(G))$ whenever adjacent clusters have unequal spans $W_j \ne W_{j-1}$ and failing unoriented $\varepsilon = 0$ rotation invariance in general.
+\end{lemma}
+\begin{proof}
+Because each $M_r$ is $\rc$-closed, $G[p..p+k) \in M_r \iff \rc(G)[N-p-k .. N-p) \in M_r$. By~\eqref{eq:midpoint}, raw sites on $\rc(G)$ are exact reflections $x'_i = N - x_{M+1-i}$ with identical bitmasks $\chi'_i = \chi_{M+1-i}$. Since $(N - x_j) - (N - x_{j+1}) = x_{j+1} - x_j$, single-linkage $\delta$-chains (and per-channel $\delta$-chains in C2b) reverse order bijectively while preserving cardinalities, bitwise-OR masks, and popcounts (so C2a erasures commute with reflection). For each chain $S_q = (x_u, \dots, x_v)$, its reflected chain $S'_q = (N - x_v < \dots < N - x_u)$ has centroid $\frac{1}{v-u+1}\sum_{j=u}^v (N - x_j) = N - z_q$, so consecutive centroid differences satisfy $z'_{\tilde{q}} - z'_{\tilde{q}-1} = (N - z_{r-\tilde{q}}) - (N - z_{r+1-\tilde{q}}) = \Delta_{r+1-\tilde{q}}$ (and the second-stage merge in C2b inherits the exact same reflection symmetry because sort ties cannot occur across distinct channels at unequal reflected rationals, while equal coordinates merge identically). Under $z_{\mathrm{left}}$, however, $z_{\mathrm{left}}(S'_q) = N - x_v = N - (z_{\mathrm{left}}(S_q) + W_q)$, so the $j$-th interval of $\rev(\Phi^{\mathrm{left}}(\rc(G)))$ equals $(z_{\mathrm{left}}(S_j) + W_j) - (z_{\mathrm{left}}(S_{j-1}) + W_{j-1}) = \Delta^{\mathrm{left}}_j + (W_j - W_{j-1})$; on $N = 10000$, $\delta = 500$ with raw sites $\{1000, 1400, 5000\}$ ($W_0 = 400 \ne 0 = W_1$), $z_{\mathrm{left}}$ yields $\Delta_1 = 4000$ on $G$ versus $\Delta'_1 = 3600 \ne 4000$ on $\rc(G)$. Across $200{,}000$ randomized multi-color DNA trials (\path{fuzz_sv_theorems.cpp}), C1, C2a, and C2b produced $0$ failures at $\varepsilon=0$, whereas $z_{\mathrm{left}}$ violated physical rotation invariance $8{,}068$ times.
+\end{proof}
+
+% =====================================================================
+% SECTION 3: EXACT INVERSION INVISIBILITY & BOUNDARY ANOMALIES
+% =====================================================================
+\section{Exact Inversion Invisibility and Boundary-Coalescence Anomalies}
+\label{sec:theoremA}
+
+Let $0 < a < b < N$ be breakpoint-clean cuts on $G$, partitioning raw sites into $X_L = \{x_i < a\}$, $X_I = \{a < x_i < b\}$, and $X_R = \{x_i > b\}$. We say $(G, a, b)$ satisfies the \emph{$\delta$-boundary-separated hypothesis} $(\mathrm{H}_{\mathrm{sep}})$ if either $X_I = \emptyset$ (with $\min X_R - \max X_L \ge \delta$ whenever $X_L \ne \emptyset$ and $X_R \ne \emptyset$), or $X_I \ne \emptyset$ and
+\begin{equation}
+\label{eq:hsep}
+\begin{aligned}
+\min\big(\min X_I,\; a + b - \max X_I\big) - \max X_L &\;\ge\; \delta \qquad (X_L \ne \emptyset),\\
+\min X_R - \max\big(\max X_I,\; a + b - \min X_I\big) &\;\ge\; \delta \qquad (X_R \ne \emptyset).
+\end{aligned}
+\end{equation}
+Under $(\mathrm{H}_{\mathrm{sep}})$, no $\delta$-edge crosses $a$ or $b$ in either $G$ or $G_{\mathrm{inv}} := \Inv(a,b)(G)$, so $\Phi_{\mathcal{M},\delta}(G)$ splits cleanly into $p$ left clusters ($z_0 < \dots < z_{p-1} < a$), $m$ internal clusters ($a < z_p < \dots < z_{p+m-1} < b$), and $q$ right clusters ($b < z_{p+m} < \dots < z_r$), with $r + 1 = p + m + q$. Write $\sigma_{\mathrm{int}}$ for the index involution on $\{0, \dots, r\}$ that reverses $\{p, \dots, p+m-1\}$ ($\sigma_{\mathrm{int}}(p+j) = p+m-1-j$) and fixes all outer indices.
+
+\begin{theorem}[Exact inversion invisibility criterion]
+\label{thm:A}
+Under Model~\emph{C1} and $(\mathrm{H}_{\mathrm{sep}})$, $\Phi_{\mathcal{M},\delta}(\Inv(a,b)(G)) \approx_\varepsilon \Phi_{\mathcal{M},\delta}(G)$ holds if and only if at least one of the following two branches holds:
+\begin{enumerate}
+  \item \textbf{Direct-orientation aliasing ($\Phi(G_{\mathrm{inv}}) \approx^{\mathrm{dir}}_\varepsilon \Phi(G)$):}
+  \begin{itemize}
+    \item \emph{Case 1 ($m = 0$):} Holds identically for all $\varepsilon \ge 0$ (Lean \path{theoremA_case1_zero_internal}).
+    \item \emph{Case 2 ($m = 1$, centroid offsets $u = z_p - a$ and $v = b - z_p$):} Holds if and only if $p + q = 0$ or $|u - v| \le \varepsilon$ (flank-anchored equivalence formalized as Lean \path{theoremA_case2_one_internal_iff}).
+    \item \emph{Case 3 ($m \ge 2$, internal sub-barcode $\mathcal{B}_{\mathrm{int}} = (C_p, \Delta_{p+1}, \dots, \Delta_{p+m-1}, C_{p+m-1})$ and centroid offsets $v_L = z_p - a$, $v_R = b - z_{p+m-1}$):} Holds if and only if $\mathcal{B}_{\mathrm{int}} \approx^{\mathrm{dir}}_\varepsilon \rev(\mathcal{B}_{\mathrm{int}})$ and either $p + q = 0$ or $|v_L - v_R| \le \varepsilon$ (flank-anchored equivalence formalized as Lean \path{theoremA_case3_general_m_internal_iff}).
+  \end{itemize}
+  \item \textbf{Glide-reflection reverse aliasing ($\Phi(G_{\mathrm{inv}}) \approx^{\mathrm{dir}}_\varepsilon \rev(\Phi(G))$):} Holds if and only if $C_{\sigma_{\mathrm{int}}(j)} = C_{r-j}$ for all $0 \le j \le r$ and $|\Delta'_j - \Delta_{r+1-j}| \le \varepsilon$ for all $1 \le j \le r$, where $\Delta'_j = \Delta_j$ for all $1 \le j \le r$ when $m = 0$, and when $m \ge 1$ (setting $\eta := v_R - v_L$), $\Delta'_j = \Delta_j$ outside $\{p, \dots, p+m\}$, $\Delta'_{p+k} = \Delta_{p+m-k}$ for $1 \le k < m$, $\Delta'_p = \Delta_p + \eta$ if $p \ge 1$, and $\Delta'_{p+m} = \Delta_{p+m} - \eta$ if $q \ge 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By $(\mathrm{H}_{\mathrm{sep}})$ and~\eqref{eq:nodrift}, $x \mapsto a + b - x$ reflects $X_I$ isometrically inside $(a,b)$ without merging with $X_L$ or $X_R$. Hence outer clusters $(z_0,\dots,z_{p-1})$ and $(z_{p+m},\dots,z_r)$ remain fixed, while the $m$ internal clusters reverse order with centroids $z'_{p+j} = a + b - z_{p+m-1-j}$ and colors $C'_{p+j} = C_{p+m-1-j}$ ($0 \le j < m$), giving $C'_j = C_{\sigma_{\mathrm{int}}(j)}$ for all $j$ and $\Delta'_{p+k} = z'_{p+k} - z'_{p+k-1} = z_{p+m-k} - z_{p+m-1-k} = \Delta_{p+m-k}$ for $1 \le k < m$. When $m \ge 1$ and $p \ge 1$, the left boundary interval becomes $\Delta'_p = (a + b - z_{p+m-1}) - z_{p-1} = (z_p - z_{p-1}) + (b - z_{p+m-1}) - (z_p - a) = \Delta_p + (v_R - v_L)$; symmetrically, when $m \ge 1$ and $q \ge 1$, $\Delta'_{p+m} = z_{p+m} - (a + b - z_p) = \Delta_{p+m} - (v_R - v_L)$ (for $m=1$, $v_L = u$ and $v_R = v$). Testing $\Phi(G_{\mathrm{inv}}) \approx^{\mathrm{dir}}_\varepsilon \Phi(G)$ leaves outer coordinates identically equal and reduces componentwise to Cases~1--3; testing $\Phi(G_{\mathrm{inv}}) \approx^{\mathrm{dir}}_\varepsilon \rev(\Phi(G))$ gives Branch~2 verbatim.
+\end{proof}
+
+One might conjecture that strictly reverse-only aliasing (Branch~2 holding while Branch~1 fails) requires balanced flanking cluster counts $p = q$. Lemma~\ref{lem:dihedral} proves that this holds at $\varepsilon = 0$ via dihedral orbit collapse, yet fails for every $\varepsilon > 0$.
+
+\begin{lemma}[Dihedral $\varepsilon = 0$ orbit collapse vs.\ $\varepsilon > 0$ triangle slack]
+\label{lem:dihedral}
+Under $(\mathrm{H}_{\mathrm{sep}})$:
+\begin{enumerate}
+  \item At exact sizing ($\varepsilon = 0$), if $p \ne q$, then $\Phi(G_{\mathrm{inv}}) = \rev(\Phi(G))$ implies $\Phi(G_{\mathrm{inv}}) = \Phi(G)$. Thus Branch~2 holds without Branch~1 at $\varepsilon=0$ if and only if either $p = q = 0$ ($m \ge 2$) with $\mathcal{B}_{\mathrm{int}} \ne \rev(\mathcal{B}_{\mathrm{int}})$, or $p = q \ge 1$ ($m \ge 1$) with outer flanks satisfying $L = \rev(R_{\mathrm{fl}})$, $a - z_{p-1} = z_{p+m} - b$, and ($|v_R - v_L| > 0$ or $\mathcal{B}_{\mathrm{int}} \ne \rev(\mathcal{B}_{\mathrm{int}})$).
+  \item For every $\varepsilon > 0$, strictly reverse-only aliasing occurs with $p \ne q$ via multi-step triangle-inequality slack.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), when $p = q = 0$, $\Phi(G_{\mathrm{inv}}) = \rev(\mathcal{B}_{\mathrm{int}}) = \rev(\Phi(G))$ holds unconditionally while Branch~1 requires $\mathcal{B}_{\mathrm{int}} = \rev(\mathcal{B}_{\mathrm{int}})$; when $p = q \ge 1$ and $m \ge 1$, comparing outer flanks and boundary intervals $\Delta'_p = (a - z_{p-1}) + v_R$ against $\Delta_{p+m} = (z_{p+m} - b) + v_R$ in $\rev(\Phi(G))$ gives $\Phi(G_{\mathrm{inv}}) = \rev(\Phi(G))$ iff $L = \rev(R_{\mathrm{fl}})$ and $a - z_{p-1} = z_{p+m} - b$. Now suppose $\varepsilon = 0$, $m \ge 1$, $p > q \ge 0$ (by symmetry), and $\Phi(G_{\mathrm{inv}}) = \rev(\Phi(G))$. Because $\rev(\Phi(G))$ has the exact same multiset of $r$ intervals as $\Phi(G)$, while $\Phi(G_{\mathrm{inv}})$ replaces $\{\Delta_p\}$ (if $q=0$) or $\{\Delta_p, \Delta_{p+m}\}$ (if $q \ge 1$) by $\{\Delta_p + \eta\}$ or $\{\Delta_p + \eta, \Delta_{p+m} - \eta\}$, multiset equality forces either $\eta = 0$ or ($q \ge 1$ and $\Delta_p + \eta = \Delta_{p+m}$, i.e., boundary-interval swap). In the swap case, $\Delta'_j = \Delta_{\pi(j)}$ for all $1 \le j \le r$, where the involution $\pi$ reverses $\{p, \dots, p+m\}$ ($\pi(j) = 2p + m - j$) and fixes $\{1, \dots, p-1\} \cup \{p+m+1, \dots, r\}$. Letting $\rho(j) = r + 1 - j = p + m + q - j$ denote global interval reversal, $\Delta_{\pi(j)} = \Delta_{\rho(j)}$ implies $\Delta$ is constant along orbits of $\tau := \rho \circ \pi$. On $I = \{p, \dots, p+m\}$, $\tau(j) = (p + m + q) - (2p + m - j) = j - (p - q)$ shifts indices strictly downward because $p - q > 0$. Iterating $\tau$ from $p + m$ therefore exits $I$ into $\{1, \dots, p-1\}$, reaching a first index $y = \tau^k(p+m) < p$ fixed by $\pi$ ($\pi(y) = y$). Since $\pi$ and $\rho$ are involutions, $\pi \tau = \pi \rho \pi = \tau^{-1} \pi$, and inductively $\pi \tau^k = \tau^{-k} \pi$. Applying this dihedral reflection to $p + m$ gives
+\[
+p \;=\; \pi(p + m) \;=\; \pi \tau^{-k}(y) \;=\; \tau^k \pi(y) \;=\; \tau^k(y) \;=\; \tau^{2k}(p + m),
+\]
+so $p$ and $p + m$ lie in the \emph{same} $\tau$-orbit! Thus $\Delta_p = \Delta_{p+m}$ and $\eta = 0$. With $\eta = 0$, $\pi$ fixes $p$ and $p + m$ as well, and applying the exact same downward-shift fixed-point reflection to $\{p+1, \dots, p+m-1\}$ (for $\Delta$) and to $\sigma_{\mathrm{int}}$ on $\{p, \dots, p+m-1\}$ (for $C$) places every internal mirror pair in a single orbit, forcing $\mathcal{B}_{\mathrm{int}} = \rev(\mathcal{B}_{\mathrm{int}})$ and hence Branch~1. For (2), take $\delta = 1000, \varepsilon = 50$, $p = 1 \ne q = 0, m = 2$, monochromatic sites $(1000, 5000, 9040)$, and $(a, b) = (3000, 11120)$ (generalizing linearly to any $\varepsilon > 0$ by rescaling): $|v_L - v_R| = |2000 - 2080| = 80 > 50$ violates Branch~1, yet $\Phi(G) = (1, 4000, 1, 4040, 1)$ maps to $\Phi(G_{\mathrm{inv}}) = (1, 4080, 1, 4040, 1) \approx^{\mathrm{dir}}_{50} (1, 4040, 1, 4000, 1) = \rev(\Phi(G))$ with pairwise slack $40 \le 50$.
+\end{proof}
+
+\begin{corollary}[Flank-anchored spanning molecules]
+\label{cor:anchored}
+Whenever unique outer chromosomal flanks break global reversal symmetry ($\Phi(G)$ cannot match $\rev(\Phi(G))$ on outer intervals/colors), Branch~2 is impossible and unoriented $(\delta,\varepsilon)$-invisibility reduces identically to Cases~1--3 of Theorem~\ref{thm:A}.
+\end{corollary}
+
+Because $\Phi_{\mathcal{M},\delta}$ applies nonlinear single-linkage thresholding \emph{after} sequence rearrangement, $\Phi_{\mathcal{M},\delta} \circ \Inv(a,b) \ne \Inv_{\mathrm{pt}}(a,b) \circ \Phi_{\mathcal{M},\delta}$ when $(\mathrm{H}_{\mathrm{sep}})$ is violated, creating false negatives and false positives for any caller that inverts only the pre-coalesced reference map:
+
+\begin{proposition}[Boundary-coalescence anomalies 4A and 4B]
+\label{prop:anomalies}
+When $(\mathrm{H}_{\mathrm{sep}})$ is dropped under Model~\emph{C1}:
+\begin{enumerate}
+  \item \textbf{Anomaly 4A (Zero-observed-label boundary splitting)} \textup{(Lean \path{theoremA_case4A_zero_observed_label_split})}\textbf{:} At $\delta = 1000$, $(a,b) = (2500, 4500)$, monochromatic raw sites $\{2000, 2800, 8000\}$ coalesce pre-inversion to two clusters at centroids $z_0 = 2400 < a$ and $z_1 = 8000 > b$ (\emph{zero} observed reference clusters lie inside $[a, b]$), yet $\Inv(2500, 4500)$ maps $2800 \mapsto 4200$ and splits the barcode into \emph{three} clusters $\{2000, 4200, 8000\}$ ($r' \ne r$, making the inversion immediately detectable; observed in $1{,}395 / 100{,}000$ random boundary-coalescing DNA trials).
+  \item \textbf{Anomaly 4B ($1/M$ multiplicity damping and $\varepsilon = 0$ two-color bridge hiding)} \textup{(Lean \path{theoremA_case4B_asymmetric_2color_hidden})}\textbf{:} If an internal site shifting by $v - u$ remains coalesced with $M - 1$ stationary flanking sites, its centroid shift is damped to $(v - u)/M$, hiding asymmetries up to $|u - v| \le M\varepsilon$. Even at $\varepsilon = 0$ and $c = 2$ colors, taking $\delta = 1000$, $(a,b) = (2000, 3200)$, flanking sites $(1900{:}1), (3300{:}1), (10000{:}1)$, and internal sites $(2200{:}1), (2500{:}1), (3100{:}2)$ violates every non-coalescent condition ($v_L = 200 \ne 100 = v_R$, intervals $(300, 600) \ne (600, 300)$, colors $(1,1,2) \ne (2,1,1)$), yet all five locus sites bridge into the exact same cluster $(z_0 = 2600, C_0 = 3)$ before and after inversion ($\Phi(G_{\mathrm{inv}}) = \Phi(G)$ at $\varepsilon = 0$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Direct rational arithmetic on single-linkage $1000$-bp chains; both exact integer witnesses are machine-checked by kernel reduction in \path{SVIdentifiability.lean}.
+\end{proof}
+
+% =====================================================================
+% SECTION 4: HUMAN INVERTED-LCR / NAHR CORE INVARIANCE & DICHROMATIC SEPARATION
+% =====================================================================
+\section{Human Inverted-LCR / NAHR Core Invariance and Dichromatic Separation}
+\label{sec:theoremB}
+
+Why do dense OGM labels inside $10$--$200$\,kbp flanking segmental duplications fail to resolve recurrent human inversions \cite{Porubsky2022}? Consider a genomic locus containing an inverted low-copy repeat pair $(R, \rc(R))$ of length $|R| = L_R \ge 1$ flanking a unique core $C$ of length $|C| = L_C \ge 1$ between unique outer flanks $F_L$ ($|F_L| = L_0$) and $F_R$:
+\begin{equation}
+\label{eq:nahr}
+G \;=\; F_L \cdot R \cdot C \cdot \rc(R) \cdot F_R \;\in\; \Sigma^N.
+\end{equation}
+During NAHR, ectopic pairing aligns $R$ in $5'\!\to\!3'$ against $\rc(R)$ in $3'\!\to\!5'$, so crossover at any homologous offset $t \in \{0, 1, \dots, L_R\}$ induces breakpoints $a(t) = L_0 + t$ and $b(t) = L_0 + 2L_R + L_C - t$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: NAHR Nucleotide t-Invariance (strictly x in [0.0, 7.7]) =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (0.0,4.15) {A. NAHR Nucleotide $t$-Invariance ($v_L = v_R$ Identically)};
+
+    % Wild-type Reference G
+    \node[anchor=east,font=\scriptsize\bfseries,oiDark] at (0.78,3.05) {$G_{\mathrm{ref}}$:};
+    \fill[oiGray!20,draw=oiDark] (0.9,2.82) rectangle (1.66,3.28) node[midway] {$F_L$};
+    \fill[oiSky!25,draw=oiBlue,thick] (1.66,2.82) rectangle (2.38,3.28) node[midway,oiBlue!85!black] {$R_1$};
+    \fill[oiBlue!22,draw=oiBlue,thick] (2.38,2.82) rectangle (3.48,3.28) node[midway,oiBlue!90!black] {$R_2$};
+    \fill[oiGold!28,draw=oiOrange!90!black,thick] (3.48,2.82) rectangle (4.90,3.28) node[midway,oiDark] {$\mathbf{C}\;\rightarrow$};
+    \fill[oiBlue!22,draw=oiBlue,thick] (4.90,2.82) rectangle (6.00,3.28) node[midway,oiBlue!90!black] {$\rc(R_2)$};
+    \fill[oiSky!25,draw=oiBlue,thick] (6.00,2.82) rectangle (6.88,3.28) node[midway,oiBlue!85!black] {$\rc(R_1)$};
+    \fill[oiGray!20,draw=oiDark] (6.88,2.82) rectangle (7.64,3.28) node[midway] {$F_R$};
+
+    % Breakpoints a(t) and b(t) + mirror sites x_L, x_R
+    \draw[oiOrange!90!black,very thick,dashed] (2.38,2.48) -- (2.38,3.52) node[above,font=\tiny\bfseries] {$a(t){=}L_0{+}t$};
+    \draw[oiOrange!90!black,very thick,dashed] (6.00,2.48) -- (6.00,3.52) node[above,font=\tiny\bfseries] {$b(t)$};
+    \fill[oiGreen!80!black] (2.90,3.28) circle (2.1pt);
+    \fill[oiGreen!80!black] (5.48,3.28) circle (2.1pt);
+    \draw[{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]},oiGreen!75!black,thick] (2.40,2.60) -- (2.88,2.60)
+      node[midway,below,font=\tiny] {$v_L{=}u{-}t$};
+    \draw[{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]},oiGreen!75!black,thick] (5.50,2.60) -- (5.98,2.60)
+      node[midway,below,font=\tiny] {$v_R{=}u{-}t$};
+
+    % Arrow down for Inv(a(t), b(t)) kept strictly inside x <= 7.6
+    \draw[-{Stealth[length=2mm]},very thick,oiDark] (3.1,2.24) -- (3.1,1.66);
+    \node[anchor=west,font=\tiny\bfseries,oiDark] at (3.25,1.95) {$\rc(R_2 C \rc(R_2)) = R_2 \rc(C) \rc(R_2)$};
+
+    % Inverted G_inv
+    \node[anchor=east,font=\scriptsize\bfseries,oiDark] at (0.78,1.22) {$G_{\mathrm{inv}}$:};
+    \fill[oiGray!20,draw=oiDark] (0.9,0.99) rectangle (1.66,1.45) node[midway] {$F_L$};
+    \fill[oiSky!25,draw=oiBlue,thick] (1.66,0.99) rectangle (2.38,1.45) node[midway,oiBlue!85!black] {$R_1$};
+    \fill[oiBlue!22,draw=oiBlue,thick] (2.38,0.99) rectangle (3.48,1.45) node[midway,oiBlue!90!black] {$R_2$};
+    \fill[oiOrange!25,draw=oiOrange!90!black,very thick] (3.48,0.99) rectangle (4.90,1.45) node[midway,oiOrange!90!black] {$\leftarrow\;\rc(\mathbf{C})$};
+    \fill[oiBlue!22,draw=oiBlue,thick] (4.90,0.99) rectangle (6.00,1.45) node[midway,oiBlue!90!black] {$\rc(R_2)$};
+    \fill[oiSky!25,draw=oiBlue,thick] (6.00,0.99) rectangle (6.88,1.45) node[midway,oiBlue!85!black] {$\rc(R_1)$};
+    \fill[oiGray!20,draw=oiDark] (6.88,0.99) rectangle (7.64,1.45) node[midway] {$F_R$};
+
+    \fill[oiGreen!80!black] (2.90,1.45) circle (2.1pt);
+    \fill[oiGreen!80!black] (5.48,1.45) circle (2.1pt);
+
+    \node[anchor=west,font=\tiny,oiDark,align=left] at (0.85,0.44)
+      {\textbf{Theorem~\ref{thm:B1}:} For all $t \in [0..L_R]$ and $c \ge 1$, all LCR sites stay fixed\\
+       ($|v_L - v_R| = 0$); SV identifiability reduces strictly to core $C$.};
+  \end{scope}
+
+  % ================= PANEL B: 2-Site Core c=1 Confusion vs c=2 Separation =================
+  \begin{scope}[xshift=8.90cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (0.0,4.15) {B. 2-Site Core ($m_C = 2$): $c=1$ Confusion vs.\ $c=2$ Separation};
+
+    % Monochromatic c=1 box
+    \draw[rounded corners=3pt,oiGray!70,fill=oiGray!6] (0.0,2.08) rectangle (9.15,3.72);
+    \node[anchor=west,font=\tiny\bfseries,oiOrange!90!black] at (0.18,3.48) {Monochromatic ($c=1$): $100\%$ Blind ($|u_C{-}v_C|\le\varepsilon$) or Paired-Indel Aliased};
+
+    % c=1 Ref
+    \node[anchor=east,font=\tiny\bfseries] at (0.82,3.04) {Ref:};
+    \draw[thick,oiDark] (0.95,3.04) -- (8.35,3.04);
+    \foreach \xx in {1.3, 3.1, 4.8, 7.9} { \fill[oiGreen!85!black] (\xx,3.04) circle (2.3pt); }
+    \node[above,font=\tiny] at (2.20,3.06) {$\Delta_L$};
+    \node[above,font=\tiny] at (3.95,3.06) {$\Delta_1$};
+    \node[above,font=\tiny] at (6.35,3.06) {$\Delta_R$};
+
+    % c=1 Inv == Paired Indel!
+    \node[anchor=east,font=\tiny\bfseries] at (0.82,2.46) {Inv:};
+    \draw[thick,oiDark] (0.95,2.46) -- (8.35,2.46);
+    \foreach \xx in {1.3, 3.9, 5.6, 7.9} { \fill[oiGreen!85!black] (\xx,2.46) circle (2.3pt); }
+    \node[above,font=\tiny,oiOrange!90!black] at (2.60,2.48) {$\Delta_L{+}\eta$};
+    \node[above,font=\tiny] at (4.75,2.48) {$\Delta_1$};
+    \node[above,font=\tiny,oiOrange!90!black] at (6.75,2.48) {$\Delta_R{-}\eta$};
+    \node[anchor=west,font=\tiny,oiOrange!90!black] at (0.92,2.22) {Matches $\Phi(\Ins(\eta)+\Del(\eta))$ at $\varepsilon=0$ ($\Delta_1$ self-reversed, colors $[1,1]$)};
+
+    % Dichromatic c=2 box
+    \draw[rounded corners=3pt,oiBlue!70,fill=oiBlue!5] (0.0,0.16) rectangle (9.15,1.86);
+    \node[anchor=west,font=\tiny\bfseries,oiBlue!90!black] at (0.18,1.62) {Dichromatic ($c=2$, $C_1 \ne C_2$): $100\%$ Uniquely Identifiable ($\forall \Delta_1\ge\delta,\;\forall\varepsilon\ge 0$)};
+
+    % c=2 Ref
+    \node[anchor=east,font=\tiny\bfseries] at (0.82,1.16) {Ref:};
+    \draw[thick,oiDark] (0.95,1.16) -- (8.35,1.16);
+    \fill[oiGreen!85!black] (1.3,1.16) circle (2.3pt);
+    \fill[oiGreen!85!black] (3.1,1.16) circle (2.5pt) node[above,yshift=1pt,font=\tiny\bfseries,oiGreen!80!black] {Ch1};
+    \fill[oiOrange!90!black] (4.72,1.08) rectangle (4.88,1.24);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (4.80,1.25) {Ch2};
+    \fill[oiOrange!90!black] (7.82,1.08) rectangle (7.98,1.24);
+
+    % c=2 Inv
+    \node[anchor=east,font=\tiny\bfseries] at (0.82,0.58) {Inv:};
+    \draw[thick,oiDark] (0.95,0.58) -- (8.35,0.58);
+    \fill[oiGreen!85!black] (1.3,0.58) circle (2.3pt);
+    \fill[oiOrange!90!black] (3.82,0.50) rectangle (3.98,0.66);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (3.90,0.67) {Ch2};
+    \fill[oiGreen!85!black] (5.6,0.58) circle (2.5pt) node[above,yshift=1pt,font=\tiny\bfseries,oiGreen!80!black] {Ch1};
+    \fill[oiOrange!90!black] (7.82,0.50) rectangle (7.98,0.66);
+    \node[anchor=west,font=\tiny,oiBlue!90!black] at (0.92,0.30) {Color flip $(\text{Ch1},\text{Ch2}) \mapsto (\text{Ch2},\text{Ch1})$ blocks Ref and \emph{all} unlabeled indels!};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Algebraic mechanism of NAHR inverted-LCR symmetry collapse and dichromatic separation. \textbf{(A)} Any homologous crossover $t \in [0..L_R]$ inside inverted repeats $(R, \rc(R))$ satisfies $\Inv(a(t),b(t))(F_L R C \rc(R) F_R) = F_L R \rc(C) \rc(R) F_R$, leaving all repeat labels invariant ($v_L = u - t = v_R$). \textbf{(B)} On a two-site core ($m_C=2$), a single-color interval $\Delta_1$ is trivially palindromic, making every monochromatic inversion either reference-blind or $\varepsilon=0$-aliased to a flanking paired indel $(\Ins(\eta),\Del(\eta))$, whereas heterochromatic labeling ($C_1 \ne C_2$) uniquely identifies the inversion for all $\varepsilon \ge 0$.}
+\label{fig:nahr}
+\end{figure}
+
+\begin{theorem}[NAHR nucleotide-level $t$-invariance and core reduction]
+\label{thm:B1}
+Let $G = F_L \cdot R \cdot C \cdot \rc(R) \cdot F_R$ as in~\eqref{eq:nahr}.
+\begin{enumerate}
+  \item \textbf{Exact nucleotide $t$-invariance} \textup{(Lean \path{theoremB_nahr_sequence_invariance})}\textbf{:} For every homologous crossover offset $t \in \{0, 1, \dots, L_R\}$,
+  \begin{equation}
+  \label{eq:nahr_id}
+  \Inv\big(a(t), b(t)\big)(G) \;=\; F_L \cdot R \cdot \rc(C) \cdot \rc(R) \cdot F_R.
+  \end{equation}
+  \item \textbf{Automatic zero LCR breakpoint asymmetry} \textup{(Lean \path{theoremB_nahr_zero_offset_asymmetry})}\textbf{:} Every canonical motif match inside $R$ at midpoint $x_L = L_0 + u$ has an exact Watson--Crick mirror match of identical color mask in $\rc(R)$ at $x_R = L_0 + 2L_R + L_C - u$ satisfying $v_L := x_L - a(t) = u - t = b(t) - x_R =: v_R$ identically ($|v_L - v_R| = 0 \le \varepsilon$). Moreover, for any $k$-mer panel and any $t \ge k - 1$, every raw site outside $(L_0 + L_R - k/2,\; L_0 + L_R + L_C + k/2)$ is $100\%$ identical between $G$ and $\Inv(a(t),b(t))(G)$, while sites overlapping $C$ reflect across $x_{\mathrm{mid}} = L_0 + L_R + L_C/2$.
+  \item \textbf{Core-only identifiability:} Suppose $L_R \ge k_{\max} - 1$ (where $k_{\max} = \max_{r, w\in M_r}|w|$, or $k - 1$ for $k$-mer panels) and $(G, a_{\mathrm{eff}}, b_{\mathrm{eff}})$ at the core boundaries $(a_{\mathrm{eff}}, b_{\mathrm{eff}}) = (L_0 + L_R, L_0 + L_R + L_C)$ is breakpoint-clean and satisfies $(\mathrm{H}_{\mathrm{sep}})$ on a flank-anchored locus. Then $\Inv(a(t),b(t))$ is $(\delta,\varepsilon)$-distinguishable from $G$ if and only if the core $C$ alone breaks reflection symmetry ($m_C \ge 1$ with $|u_C - v_C| > \varepsilon$, or $m_C \ge 2$ with $\mathcal{B}(C) \not\approx^{\mathrm{dir}}_\varepsilon \rev(\mathcal{B}(C))$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Factor $R = R_1 \cdot R_2$ with $|R_1| = t$ and $|R_2| = L_R - t$. Since $\rc$ reverses concatenation and is an involution, $\rc(R) = \rc(R_2)\cdot\rc(R_1)$, so the inverted span is $G[a(t)..b(t)) = R_2 \cdot C \cdot \rc(R_2)$ with reverse complement $\rc(\rc(R_2))\cdot\rc(C)\cdot\rc(R_2) = R_2 \cdot \rc(C) \cdot \rc(R_2)$. Substituting into $F_L \cdot R_1 \cdot [G[a(t)..b(t))]^{\rc} \cdot \rc(R_1) \cdot F_R$ restores $R_1 \cdot R_2 = R$ and $\rc(R_2)\cdot\rc(R_1) = \rc(R)$, proving~\eqref{eq:nahr_id}. Part~(2) follows immediately from~\eqref{eq:nahr_id} and~\eqref{eq:midpoint} because $G$ and $F_L R \rc(C) \rc(R) F_R$ agree at every nucleotide outside $[L_0 + L_R, L_0 + L_R + L_C)$, so any $k$-mer not overlapping that interval is unchanged. Applying Theorem~\ref{thm:A} and Corollary~\ref{cor:anchored} to the effective core cuts $(a_{\mathrm{eff}}, b_{\mathrm{eff}}) = (L_0 + L_R, L_0 + L_R + L_C)$ yields~(3).
+\end{proof}
+
+Theorem~\ref{thm:B1} explains mathematically why $100$\,kbp flanking LCRs carrying $50+$ labels contribute \emph{zero} symmetry-breaking information (Figure~\ref{fig:nahr}A): all SV signal concentrates in the short unique core $C$, where typically only $m_C \in \{1, 2, 3\}$ resolved clusters appear. Theorem~\ref{thm:B2} reveals a sharp dichromatic threshold at $m_C = 2$ alongside two non-monotonic failure modes of naive panel densification.
+
+\begin{theorem}[Two-site dichromatic separation, R\'enyi-2 collision, and white-out]
+\label{thm:B2}
+Consider a flank-anchored, $\delta$-boundary-separated core $C$ with two-sided flanking clusters ($p, q \ge 1$) under Model~\emph{C1}:
+\begin{enumerate}
+  \item \textbf{Monochromatic two-site blindness vs.\ dichromatic separation:} Suppose $C$ contains $m_C = 2$ resolved clusters $(y_1, C_1), (y_2, C_2)$ with spacing $\Delta_1 = y_2 - y_1 \ge \delta$ and core offsets $u_C = y_1 - a_{\mathrm{eff}}$, $v_C = b_{\mathrm{eff}} - y_2$. Under the cluster-preserving interval-map model of an unlabeled flanking paired indel ($\Delta_p \mapsto \Delta_p \pm \eta$, $\Delta_{p+2} \mapsto \Delta_{p+2} \mp \eta$ with unchanged color sequence):
+  \begin{itemize}
+    \item Under \emph{every} single-color ($c = 1$) panel ($C_1 = C_2$), $\Delta_1$ is self-reversed: whenever $|u_C - v_C| \le \varepsilon$, the inversion is $100\%$ $\approx_\varepsilon$-aliased to $G$ (Lean \path{monochromatic_two_site_blind_when_symmetric}); even when $|u_C - v_C| > \varepsilon$, it aliases at \emph{exact $\varepsilon = 0$} to an unlabeled flanking paired indel $(\Ins(\eta), \Del(\eta))$ of size $\eta = |v_C - u_C|$ (Lean \path{monochromatic_two_site_always_confused_with_paired_indel}).
+    \item Under any multi-color ($c \ge 2$) panel with $C_1 \ne C_2$, $\Phi(G_{\mathrm{inv}})$ is \emph{never} $\approx_\varepsilon$-aliased to $\Phi(G)$ and \emph{never} aliases to any unlabeled flanking paired indel, for all $\Delta_1 \ge \delta$, all $(u_C, v_C)$, and all $\varepsilon \ge 0$ (Lean \path{dichromatic_two_site_always_identifiable}, which encodes flank-anchoring via distinct outer endpoint colors \texttt{cAnchorL} $\ne$ \texttt{cAnchorR}, complementing the two-sided $p, q \ge 1$ interval anchoring of \path{theoremA_case2_one_internal_iff} and \path{theoremA_case3_general_m_internal_iff}).
+  \end{itemize}
+  \item \textbf{Exact R\'enyi-2 palindromic color-collision probability:} For $m$ resolved core clusters with i.i.d.\ observed color-mask distribution $\mathbf{p} = (p_\alpha)_{\alpha=1}^{2^c-1}$, the $\lfloor m/2 \rfloor$ mirror pairs $(C_j, C_{m+1-j})$ ($1 \le j \le \lfloor m/2 \rfloor$) are disjoint and independent, yielding
+  \begin{equation}
+  \label{eq:renyi}
+  P_{\mathrm{pal}}(m; \mathbf{p}) \;:=\; \Pr\big(\mathbf{C} = \rev(\mathbf{C})\big) \;=\; \left(\sum_{\alpha=1}^{2^c-1} p_\alpha^2\right)^{\lfloor m/2 \rfloor} \;=\; c^{-\lfloor m/2 \rfloor} \;\; (\text{uniform } c\text{-color}).
+  \end{equation}
+  \item \textbf{Monochromatic pooling non-monotonicity} \textup{(Lean \path{monochromatic_pooling_non_monotonicity})}\textbf{:} Pooling two single-color motifs into one fluorophore channel ($c = 1$) is non-monotone: on $[a,b] = [1000, 11000]$ with flanking anchors $\{0, 25000, 27000\}$ and $\varepsilon = 50$, motif $M_1$ hitting $3000$ alone ($|2000 - 8000| = 6000 > 50$) and motif $M_2$ hitting $9000$ alone are each detectable against $G$, yet their $1$-color union $\{3000, 9000\}$ forms an exact palindrome ($v_L = v_R = 2000$) and becomes $\varepsilon = 0$ blind, whereas $2$-color labeling restores $100\%$ identifiability.
+  \item \textbf{Polychromatic white-out saturation:} If each of $c \ge 2$ independent channels hits a $\delta$-window with probability $q \in (0, 1)$, conditional on at least one hit ($1 - (1-q)^c$), bitwise-OR superposition drives $\Pr(C = 2^c - 1) = q^c / (1 - (1-q)^c) \to 1$ and $\sum_\alpha p_\alpha^2 \to 1$ as $q \to 1$, collapsing $P_{\mathrm{pal}}(m; \mathbf{p}) \to 1$ back to monochromatic blindness.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In~(1), reversing two clusters leaves the single internal interval $\Delta'_1 = (a_{\mathrm{eff}}+b_{\mathrm{eff}}-y_1) - (a_{\mathrm{eff}}+b_{\mathrm{eff}}-y_2) = y_2 - y_1 = \Delta_1$ unchanged while shifting the two core-flanking intervals to $\Delta'_p = \Delta_p + (v_C - u_C)$ and $\Delta'_{p+2} = \Delta_{p+2} - (v_C - u_C)$. When $C_1 = C_2$, the color vector is invariant, yielding direct $\varepsilon$-aliasing to $G$ when $|u_C - v_C| \le \varepsilon$ and exact $\varepsilon = 0$ equality with an unlabeled insertion/deletion of size $|v_C - u_C|$ in the two flanking intervals otherwise. When $C_1 \ne C_2$, $(C_1, C_2) \ne (C_2, C_1)$ blocks direct aliasing and all color-preserving unlabeled indels, while distinct outer flank anchors block whole-molecule reversal. In~(2), $\mathbf{C} = \rev(\mathbf{C})$ holds iff $C_j = C_{m+1-j}$ for each $1 \le j \le \lfloor m/2 \rfloor$ (the middle cluster for odd $m$ is unconstrained), each event having probability $\sum_\alpha p_\alpha^2$. Parts~(3) and~(4) follow by direct calculation (for $c=2$, $\sum_{\alpha=1}^3 p_\alpha^2 = \frac{2q^2(1-q)^2 + q^4}{(2q - q^2)^2} = \frac{2 - 4q + 3q^2}{(2-q)^2}$, attaining its unique minimum $1/3$ at $q = 1/2$ and converging to $1$ as $q \to 1$).
+\end{proof}
+
+% =====================================================================
+% SECTION 5: CROSS-SV TOPOLOGICAL CONFUSION THEORY
+% =====================================================================
+\section{Cross-SV Confusion: Paired Indels and Duplication--Insertion Aliasing}
+\label{sec:theoremC}
+
+Reference departure ($\Phi(G_{\mathrm{SV}}) \not\approx_\varepsilon \Phi(G)$) does not guarantee that an SV's \emph{class} can be identified: an inversion that shifts boundary intervals without altering colors mimics an insertion paired with a deletion, while a tandem duplication can mimic an exogenous sequence insertion. Theorem~\ref{thm:C} gives exact algebraic criteria for both cross-SV confusions.
+
+\begin{theorem}[Exact cross-SV topological confusion criteria]
+\label{thm:C}
+Let $G$ be outer-flank-anchored (so asymmetric outer flanks prevent both whole-molecule flip aliasing to $G$ and reverse-orientation indel rewriting of $\rev(\Phi(G))$) under Model~\emph{C1}.
+\begin{enumerate}
+  \item \textbf{Inversion $\Inv(a,b)$ vs.\ cluster-preserving unlabeled paired indels:} Under $(\mathrm{H}_{\mathrm{sep}})$ with $p, q \ge 1$ and $m$ internal clusters, modelling cluster-preserving unlabeled indels on the interval map ($\Delta_{j_1} \mapsto \Delta_{j_1} - s_{\mathrm{del}} \ge \delta$, $\Delta_{j_2} \mapsto \Delta_{j_2} + s_{\mathrm{ins}}$ with unchanged colors):
+  \begin{enumerate}
+    \item[\emph{(i)}] \emph{Multi-indel color invariance:} Any sequence of cluster-preserving unlabeled insertions and deletions leaves the color vector $\mathbf{C}(G)$ invariant; thus $\mathbf{C}_{\mathrm{int}} \ne \rev(\mathbf{C}_{\mathrm{int}})$ ($c \ge 2$) prevents $\Inv(a,b)$ from aliasing to \emph{any} combination of unlabeled indels.
+    \item[\emph{(ii)}] \emph{Single $(\Del, \Ins)$ pair linear criterion:} $\Phi(\Inv(a,b)(G))$ $\varepsilon$-aliases to $G$ or to a single cluster-preserving unlabeled $(\Del(s_{\mathrm{del}}), \Ins(s_{\mathrm{ins}}))$ pair anywhere on $G$ if and only if $\mathbf{C}_{\mathrm{int}} = \rev(\mathbf{C}_{\mathrm{int}})$ and \emph{at most one} symmetric distance pair in
+    \begin{equation}
+    \label{eq:sympairs}
+    \big\{(v_L, v_R)\big\} \;\cup\; \big\{(\Delta_{p+k}, \Delta_{p+m-k}) : 1 \le k \le \lfloor (m-1)/2 \rfloor\big\}
+    \end{equation}
+    differs by strictly more than $\varepsilon$ (specifically, for flanking indels in intervals $p$ and $p+m$: $\mathcal{B}_{\mathrm{int}} \approx^{\mathrm{dir}}_\varepsilon \rev(\mathcal{B}_{\mathrm{int}})$, $|s_{\mathrm{ins}} - |v_R - v_L|| \le \varepsilon$, and $|s_{\mathrm{del}} - |v_R - v_L|| \le \varepsilon$). In particular, for $c = 1$, \textbf{$100\%$ of inversions with $m \in \{0, 1, 2\}$ internal clusters} and \textbf{$100\%$ of $m = 3$ inversions with $|v_L - v_R| \le \varepsilon$} (including all symmetric NAHR cores) alias to $G$ or to a single unlabeled $(\Del, \Ins)$ pair.
+  \end{enumerate}
+  \item \textbf{Tandem duplication $\Dup(a,b)$ ($L = b - a > 0$) vs.\ generic insertion $\Ins(x_{\mathrm{ins}}, S)$:} Suppose $(a,b)$ is breakpoint-clean and $\delta$-separated from outer sites, with flanking clusters $p, q \ge 1$ of raw supports $S_0, \dots, S_r$:
+  \begin{enumerate}
+    \item[\emph{(i)}] \emph{Zero-site duplication ($m = 0$, $a,b \in (\max S_{k-1}, \min S_k)$):} For an unlabeled insertion $\Ins_0(x_{\mathrm{ins}}, L_{\mathrm{ins}})$ placed strictly between adjacent cluster supports $x_{\mathrm{ins}} \in (\max S_{j-1}, \min S_j)$ ($1 \le j \le r$), unoriented aliasing $\Phi(\Dup(a,b)(G)) \approx_\varepsilon \Phi(\Ins_0(x_{\mathrm{ins}}, L_{\mathrm{ins}})(G))$ holds if and only if $j = k$ and $|L_{\mathrm{ins}} - L| \le \varepsilon$, or both $L \le \varepsilon$ and $L_{\mathrm{ins}} \le \varepsilon$ (same-interval equivalence formalized as Lean \path{theoremC2_zero_site_dup_vs_unlabeled_ins_iff}).
+    \item[\emph{(ii)}] \emph{Sub-$\delta$ one-site duplication self-coalescence ($m = 1$ singleton $y_1$, $L < \delta$, $p,q \ge 1$):} The duplicated site pair $\{y_1, y_1 + L\}$ coalesces into a \emph{single} cluster at centroid $y_1 + L/2$ of unchanged color $C_1 \vee C_1 = C_1$, expanding \emph{both} adjacent intervals $\Delta_p$ and $\Delta_{p+1}$ by $+L/2$. Consequently, $\Dup(a,b)$ is $\approx_\varepsilon$-invisible against wild-type $G$ if and only if $L \le 2\varepsilon$, and for $2\varepsilon < L < \delta$ aliases at $\varepsilon = 0$ in the rational interval-map model (and at the nucleotide level whenever $2 \mid L$) to two flanking unlabeled insertions of size $L/2$ (never to a single unlabeled insertion).
+    \item[\emph{(iii)}] \emph{Tandem junction coalescence ($m \ge 1$ $\delta$-separated internal singletons $a < y_1 < \dots < y_m < b$, $L \ge \delta$, $v_L + v_R < \delta$):} With $v_L = y_1 - a$, $v_R = b - y_m$, and $\delta_k = y_{k+1} - y_k \ge \delta$, the junction pair $(y_m, y_1 + L)$ merges into a hybrid cluster of mask $C_m \vee C_1$ at centroid $(y_m + y_1 + L)/2$, producing $2m - 1$ locus clusters instead of $2m$ (for multi-site boundary clusters of multiplicities $M_1, M_m$, junction merging occurs iff $(y_{1,\min} - a) + (b - y_{m,\max}) < \delta$ with weighted centroid $\frac{M_m y_m + M_1(y_1+L)}{M_m + M_1}$).
+    \item[\emph{(iv)}] \emph{Resolved labeled duplication ($m \ge 1$ $\delta$-separated internal singletons, $v_L + v_R \ge \delta$):} $\Dup(a,b)$ yields $2m$ internal clusters with color vector $(C_1,\dots,C_m,C_1,\dots,C_m)$ and internal intervals $(\delta_1,\dots,\delta_{m-1}, v_L+v_R, \delta_1,\dots,\delta_{m-1})$. For a $\delta$-separated $m$-cluster insertion $\Ins(x_{\mathrm{ins}}, S)$ (clusters $(x_{\mathrm{ins}}+w_1, K_1),\dots,(x_{\mathrm{ins}}+w_m, K_m)$ of length $L_{\mathrm{ins}}$) placed within the locus span $x_{\mathrm{ins}} \in (\max S_{p-1}, \min S_{p+m})$, $\Phi(\Dup(a,b)(G)) \approx_\varepsilon \Phi(\Ins(x_{\mathrm{ins}}, S)(G))$ holds if and only if $x_{\mathrm{ins}}$ falls in the $q$-th sub-interval of the locus ($0 \le q \le m$), $(K_1,\dots,K_m) = (C_{q+1},\dots,C_m,C_1,\dots,C_q)$ is the $q$-step cyclic shift, and all internal and boundary intervals match within $\varepsilon$---specifically, for $q = m$ ($y_m < x_{\mathrm{ins}} < \min S_{p+m}$): $|(w_{j+1}-w_j) - \delta_j| \le \varepsilon$ ($1 \le j < m$), $|(x_{\mathrm{ins}} - y_m + w_1) - (v_L + v_R)| \le \varepsilon$, and $|(L_{\mathrm{ins}} - w_m) - (x_{\mathrm{ins}} - y_m)| \le \varepsilon$ (and symmetrically for $0 \le q < m$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~1(ii), an unlabeled $(\Del(s_{\mathrm{del}}), \Ins(s_{\mathrm{ins}}))$ pair modifies one interval by $-s_{\mathrm{del}} \le 0$ and another by $+s_{\mathrm{ins}} \ge 0$, so $\Phi(G_{\mathrm{inv}})$ lies within $\ell_\infty$-distance $\varepsilon$ of such a modified $\Phi(G)$ iff $\mathbf{C}_{\mathrm{int}} = \rev(\mathbf{C}_{\mathrm{int}})$, at most one interval of $\Phi(G_{\mathrm{inv}}) - \Phi(G)$ exceeds $+\varepsilon$, and at most one falls below $-\varepsilon$. Because the interval differences $\Delta' - \Delta$ consist precisely of opposite-signed mirror pairs $\pm(v_R - v_L)$ (at indices $p, p+m$) and $\pm(\Delta_{p+m-k} - \Delta_{p+k})$ (at indices $p+k, p+m-k$ for $1 \le k \le \lfloor(m-1)/2\rfloor$), each pair in~\eqref{eq:sympairs} with discrepancy $> \varepsilon$ contributes \emph{both} one positive excess $> +\varepsilon$ and one negative excess $< -\varepsilon$; hence $\le 1$ positive and $\le 1$ negative excess holds iff $\le 1$ pair in~\eqref{eq:sympairs} exceeds $\varepsilon$. When $c=1$,~\eqref{eq:sympairs} contains $\le 1$ pair for all $m \le 2$ (and $\le 1$ active pair at $m=3$ when $|v_L - v_R| \le \varepsilon$). Part~2(i)--(iii) follows directly from single-linkage $\delta$-clustering on $\{y_1, y_1+L\}$ and $\{y_m, y_1+L\}$; for~2(iv), inserting $m$ resolved clusters inside the $q$-th interval splices $(K_1,\dots,K_m)$ between $C_q$ and $C_{q+1}$, matching $(C_1,\dots,C_m,C_1,\dots,C_m)$ iff $(K_1,\dots,K_m) = (C_{q+1},\dots,C_m,C_1,\dots,C_q)$ with matching cyclic inter-cluster spacings within $\varepsilon$. Across $400{,}000$ exact \texttt{\_\_int128} fuzz trials (\path{fuzz_sv_theorems.cpp}), Theorem~\ref{thm:C} achieved $0$ mismatches ($22{,}199/22{,}199$ monochromatic $2$-site inversions confused vs.\ $44{,}468/44{,}468$ heterochromatic $2$-site inversions uniquely identified; $4{,}070$ sub-$\delta$ $L \le 2\varepsilon$ invisible duplications).
+\end{proof}
+
+% =====================================================================
+% SECTION 6: EXACT 0.00%-GAP MOTIF-PANEL ILP & 9.238 MBP BENCHMARK
+% =====================================================================
+\section{Exact \texorpdfstring{$0.00\%$}{0.00\%}-Gap Motif-Panel ILP and \texorpdfstring{$9.238$\,Mbp}{9.238 Mbp} Isochore Benchmark}
+\label{sec:ilp}
+
+\subsection{Exact Subset-Linearized ILP and Admissible Branch-and-Bound Pruning}
+Given a candidate universe $\mathcal{U}$ of canonical motifs (such as \texttt{REBASE-40} or all $|\mathcal{U}| = 2{,}080$ canonical DNA 6-mers), a panel budget $K \in \{1, 2, 3\}$, a coloring mode ($c = K$ distinct fluorophores vs.\ $c = 1$ monochromatic pooling), a training/benchmark SV set $\{1, \dots, T\}$ with exact unique-identifiability indicator $I_t(P) \in \{0, 1\}$ (requiring $\Phi(G'_t)$ neither to $\approx_\varepsilon$-alias to $\Phi(G_t)$ nor to alias to an unlabeled paired indel or unlabeled insertion by Theorem~\ref{thm:C}), and a global coalescence cap $\gamma$ (at most $C_{\max} = \lfloor \gamma L_{\mathrm{ref}} \rfloor$ coalesced raw sites across the reference), naive linear set cover ($y_t \le \sum_{u : I_t(\{u\})=1} z_u$) is doubly invalid: it misses $0 + 0 \to 1$ dichromatic synergy on two-site NAHR cores (Theorem~\ref{thm:B2}(1)) and ignores $1 + 1 \to 0$ monochromatic pooling cancellation and polychromatic white-out (Theorem~\ref{thm:B2}(3)--(4)).
+
+We therefore formulate the \emph{exact subset-linearized ILP} over active non-empty panel configurations $\mathcal{P}_{\le K}(\mathcal{U}) = \{P \subseteq \mathcal{U} : 1 \le |P| \le K\}$ with binary motif indicators $z_u \in \{0,1\}$, configuration indicators $x_P \in \{0,1\}$, and SV coverage variables $y_t \in \{0,1\}$:
+\begin{equation}
+\label{eq:ilp}
+\begin{aligned}
+\max \sum_{t=1}^T y_t \quad \text{s.t.}\quad
+&\sum_{P \in \mathcal{P}_{\le K}(\mathcal{U})} x_P = 1, \qquad z_u = \sum_{P \ni u} x_P, \qquad \sum_{u \in \mathcal{U}} z_u \le K,\\
+&y_t \le \sum_{P : I_t(P)=1} x_P \;\;(1 \le t \le T), \qquad \sum_{P \in \mathcal{P}_{\le K}(\mathcal{U})} \coal(P,\delta)\,x_P \le C_{\max},
+\end{aligned}
+\end{equation}
+breaking ties toward minimum $\coal(P,\delta)$. Enumerating all $\binom{2080}{3} = 1{,}496{,}935{,}040$ canonical 6-mer triples directly across $9.238$\,Mbp is prohibitive; instead, \path{solve_motif_ilp.cpp} certifies $0.00\%$ optimality gap within two minutes per regime via two mathematically exact (zero-heuristic) branch-and-bound inequalities:
+
+\begin{lemma}[Superadditive $\delta$-block occupancy coalescence lower bound]
+\label{lem:coallb}
+Partition $[0, L_{\mathrm{ref}})$ into disjoint half-open blocks $B_q = [q\delta, (q+1)\delta)$, let $\occ(A) \subseteq \NN$ be the set of blocks hit by raw site set $A$, and set $f(B) := |B| - |\occ(B)| \ge 0$. Because distinct canonical 6-mers have disjoint midpoints ($H(P_0) \cap H(\{v\}) = \emptyset$ for $v \notin P_0$),
+\begin{equation}
+\coal(P_0 \cup \{v\}, \delta) \;\ge\; \coal(P_0,\delta) + \max\Big(\coal(\{v\},\delta),\;\; f(H(\{v\})) + \big|\occ(H(P_0)) \cap \occ(H(\{v\}))\big|\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first term holds because interleaving sorted lists never increases the count of $\ge \delta$ gaps (clusters): $\mathrm{cl}(A \cup B) \le \mathrm{cl}(A) + \mathrm{cl}(B)$, so $|A|+|B|-\mathrm{cl}(A\cup B) \ge (|A|-\mathrm{cl}(A)) + (|B|-\mathrm{cl}(B))$. For the second term, any two sites inside the same block $B_q$ of width $\delta$ have distance $< \delta$ and must belong to the same $\delta$-cluster; hence adding $B = H(\{v\})$ to $A = H(P_0)$ can create at most $|\occ(B) \setminus \occ(A)| = |\occ(B)| - |\occ(A)\cap\occ(B)|$ new $\delta$-clusters ($\mathrm{cl}(A\cup B) \le \mathrm{cl}(A) + |\occ(B)| - |\occ(A)\cap\occ(B)|$). Subtracting from $|A| + |B|$ gives $\coal(A\cup B,\delta) \ge \coal(A,\delta) + (|B| - |\occ(B)|) + |\occ(A)\cap\occ(B)|$.
+\end{proof}
+
+\begin{lemma}[Exact active-window admissible coverage upper bound]
+\label{lem:actub}
+For each SV $t$ with active core $[c_{L,t}, c_{R,t}]$ on $G_t$, set $c_{R,t}^{\mathrm{alt}} := c_{R,t} + (b_t - a_t)$ for tandem duplications and $c_{R,t}^{\mathrm{alt}} := c_{R,t}$ for inversions on $G'_t$. For a partial 6-mer panel $P_0$ ($|P_0| \in \{1, 2\}$), let $U_{\mathrm{strict}}(P_0) \subseteq \{1,\dots,T\}$ be the bitset of SVs where: (i) $I_t(P_0) = 0$; (ii) $P_0$ has $\ge 2$ left hits strictly $< c_{L,t} - \delta - 8$ and $\ge 2$ right hits strictly $> c_{R,t} + \delta + 8$ on $G_t$; (iii) no single-linkage $\delta$-cluster of $P_0$ spans both $[c_{L,t}-3, c_{R,t}+3]$ and the exterior of $[c_{L,t}-8, c_{R,t}+8]$ on $G_t$, or spans both $[c_{L,t}-3, c_{R,t}^{\mathrm{alt}}+3]$ and the exterior of $[c_{L,t}-8, c_{R,t}^{\mathrm{alt}}+8]$ on $G'_t$; and (iv) $\Phi_{P_0}(G'_t)$ does not alias to $\rev(\Phi_{P_0}(G_t))$ (directly or via paired indel/unlabeled insertion). Let $\mathcal{W}_{\mathrm{act}}(v)$ be the bitset of SVs where motif $v$ hits $[c_{L,t} - \delta - 8,\; c_{R,t} + \delta + 8]$ on $G_t$ or $[c_{L,t} - \delta - 8,\; c_{R,t}^{\mathrm{alt}} + \delta + 8]$ on $G'_t$. Then for every extension $P_0 \cup Q$ ($Q \cap P_0 = \emptyset$),
+\begin{equation}
+\sum_{t=1}^T I_t(P_0 \cup Q) \;\le\; \big(T - |U_{\mathrm{strict}}(P_0)|\big) \;+\; \sum_{v \in Q} \big|U_{\mathrm{strict}}(P_0) \cap \mathcal{W}_{\mathrm{act}}(v)\big|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $t \in U_{\mathrm{strict}}(P_0)$ and $t \notin \bigcup_{v \in Q} \mathcal{W}_{\mathrm{act}}(v)$. By~(iii), every $\delta$-cluster of $P_0$ containing any core-overlapping site in $[c_{L,t}-3, c_{R,t}+3]$ on $G_t$ (or $[c_{L,t}-3, c_{R,t}^{\mathrm{alt}}+3]$ on $G'_t$) lies entirely inside $[c_{L,t}-8, c_{R,t}+8]$ (respectively $[c_{L,t}-8, c_{R,t}^{\mathrm{alt}}+8]$), at distance strictly $> \delta$ from every hit of $Q$ (preventing multi-hop transitive cluster bridging or centroid damping). Every remaining site of $P_0 \cup Q$ lies outside $[c_{L,t}-3, c_{R,t}^{(\mathrm{alt})}+3]$, where left-flank sites are stationary and right-flank sites translate uniformly by $c_{R,t}^{\mathrm{alt}} - c_{R,t}$. Hence all core-overlapping and core-bordering clusters---and every pairwise interval difference $\Delta'_j - \Delta_j$ across the molecule---are identically unchanged between $P_0$ and $P_0 \cup Q$, preserving the direct-orientation aliasing/indel confusion that held under $P_0$ by~(i) and~(iv). Thus $I_t(P_0 \cup Q) = 0$, placing every covered $t \in U_{\mathrm{strict}}(P_0)$ in $\bigcup_{v \in Q} (U_{\mathrm{strict}}(P_0) \cap \mathcal{W}_{\mathrm{act}}(v))$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact $0.00\%$-gap ILP motif-panel benchmark across $9.238$\,Mbp ($5$ human GC/CpG isochores, $T=200$ SVs) at $(\delta,\varepsilon)=(1000,50)$\,bp. Regime~I ($\gamma_{\mathrm{DLE1}}=98.6$/Mbp, $911$ sites) adds zero coalescence above \texttt{CTTAAG}; Regime~II ($\gamma_{\mathrm{2Enz}}=161.2$/Mbp, $1{,}489$ sites) matches \texttt{CTTAAG+GCTCTTC}.}
+\label{tab:ilp}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Panel / Certified $0.00\%$-Gap ILP Optimum & Colors & Unique SV Identifiable & NAHR LCR Inv & Non-Hom Inv & Tandem Dup & Ref-Depart & Coalescence /Mbp ($\%$) \\
+\midrule
+\texttt{CTTAAG} alone (\texttt{DLE-1} baseline) & $c=1$ & $83/200$ ($41.5\%$) & $33/100$ & $19/60$ & $31/40$ & $163/200$ & $98.6$ ($30.2\%$) \\
+\texttt{GCTCTTC} alone (\textit{Nt.BspQI} 7-bp baseline) & $c=1$ & $32/200$ ($16.0\%$) & $6/100$ & $1/60$ & $25/40$ & $103/200$ & $13.1$ ($11.7\%$) \\
+\texttt{CTTAAG + GCTCTTC} Pooled ($K=2$) & $c=1$ & $99/200$ ($49.5\%$) & $41/100$ & $22/60$ & $36/40$ & $173/200$ & $161.2$ ($36.8\%$) \\
+\texttt{CTTAAG + GCTCTTC} Dichromatic ($K=2$) & $c=2$ & $112/200$ ($56.0\%$) & $48/100$ & $28/60$ & $36/40$ & $173/200$ & $161.2$ ($36.8\%$) \\
+\midrule
+\texttt{REBASE-40} ILP $K=1$ (\texttt{TCTAGA} [\textit{XbaI}], $\gamma_{\mathrm{DLE1}}$) & $c=1$ & $91/200$ ($45.5\%$) & $29/100$ & $27/60$ & $35/40$ & $174/200$ & $95.2$ ($28.6\%$) \\
+\texttt{REBASE-40} ILP $K=2,3$ Pooled (\texttt{\{GTTAAC, CTCGAG\}}, $\gamma_{\mathrm{DLE1}}$) & $c=1$ & $93/200$ ($46.5\%$) & $31/100$ & $26/60$ & $36/40$ & $171/200$ & $91.5$ ($27.8\%$) \\
+\textbf{\texttt{REBASE-40} ILP $K=2$ 2-Color} (\texttt{\{GTTAAC, CTCGAG\}} [\textit{HpaI+XhoI}], $\gamma_{\mathrm{DLE1}}$) & $c=2$ & $\mathbf{115/200}$ ($\mathbf{57.5\%}$) & $46/100$ & $33/60$ & $36/40$ & $172/200$ & $\mathbf{91.5}$ ($27.8\%$) \\
+\textbf{\texttt{ALL-2080} ILP $K=2$ 2-Color} (\texttt{\{AATACG, CGAATA\}}, $\gamma_{\mathrm{DLE1}}$) & $c=2$ & $\mathbf{125/200}$ ($\mathbf{62.5\%}$) & $54/100$ & $35/60$ & $36/40$ & $168/200$ & $\mathbf{96.0}$ ($28.8\%$) \\
+\textbf{\texttt{ALL-2080} ILP $K=3$ 3-Color} (\texttt{\{TCGTAA, AACGTT, ATCGAT\}}, $\gamma_{\mathrm{DLE1}}$) & $c=3$ & $\mathbf{129/200}$ ($\mathbf{64.5\%}$) & $54/100$ & $40/60$ & $35/40$ & $184/200$ & $\mathbf{96.1}$ ($28.8\%$) \\
+\midrule
+\texttt{REBASE-40} ILP $K=2$ Pooled (\texttt{\{GTTAAC, GAGCTC\}}, $\gamma_{\mathrm{2Enz}}$) & $c=1$ & $117/200$ ($58.5\%$) & $45/100$ & $37/60$ & $35/40$ & $183/200$ & $153.6$ ($35.1\%$) \\
+\texttt{REBASE-40} ILP $K=3$ Pooled (\texttt{\{CAATTG, GTCGAC, ACGCGT\}}, $\gamma_{\mathrm{2Enz}}$) & $c=1$ & $117/200$ ($58.5\%$) & $44/100$ & $36/60$ & $37/40$ & $182/200$ & $153.3$ ($34.9\%$) \\
+\textbf{\texttt{REBASE-40} ILP $K=2$ 2-Color} (\texttt{\{GTTAAC, GAGCTC\}} [\textit{HpaI+SacI}], $\gamma_{\mathrm{2Enz}}$) & $c=2$ & $\mathbf{133/200}$ ($\mathbf{66.5\%}$) & $54/100$ & $\mathbf{44/60}$ & $35/40$ & $185/200$ & $153.6$ ($35.1\%$) \\
+\textbf{\texttt{REBASE-40} ILP $K=3$ 3-Color} (\texttt{\{GTTAAC, CTCGAG, ATCGAT\}} [\textit{HpaI+XhoI+ClaI}], $\gamma_{\mathrm{2Enz}}$) & $c=3$ & $\mathbf{141/200}$ ($\mathbf{70.5\%}$) & $\mathbf{60/100}$ & $43/60$ & $38/40$ & $186/200$ & $\mathbf{143.2}$ ($34.4\%$) \\
+\textbf{\texttt{ALL-2080} ILP $K=2$ 2-Color} (\texttt{\{GAATTC, CCTCGA\}} [\textit{EcoRI}+\texttt{CCTCGA}], $\gamma_{\mathrm{2Enz}}$) & $c=2$ & $\mathbf{140/200}$ ($\mathbf{70.0\%}$) & $63/100$ & $40/60$ & $37/40$ & $187/200$ & $157.5$ ($36.6\%$) \\
+\texttt{ALL-2080} ILP $K=3$ Pooled (\texttt{\{GTTAAC, AAACGA, TCGCGA\}}, $\gamma_{\mathrm{2Enz}}$) & $c=1$ & $126/200$ ($63.0\%$) & $51/100$ & $38/60$ & $37/40$ & $189/200$ & $159.0$ ($36.1\%$) \\
+\textbf{\texttt{ALL-2080} ILP $K=3$ 3-Color} (\texttt{\{AAACGA, CGTGAA, AACGTT\}}, $\gamma_{\mathrm{2Enz}}$) & $c=3$ & $\mathbf{149/200}$ ($\mathbf{74.5\%}$) & $\mathbf{73/100}$ & $37/60$ & $\mathbf{39/40}$ & $183/200$ & $161.1$ ($36.6\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Structured \texorpdfstring{$9.238$\,Mbp}{9.238 Mbp} Five-Isochore + Inverted-LCR Benchmark Results}
+To benchmark motif selection across realistic human sequence composition, \path{solve_motif_ilp.cpp} constructs a deterministic $9{,}237{,}500$\,bp ($9.238$\,Mbp) reference suite spanning all five vertebrate GC isochores \cite{Bernardi2000} with Markovian CpG dinucleotide depletion \cite{Karlin1997}: \texttt{L1} ($37\%$ GC, CpG $O/E = 0.22$), \texttt{L2} ($41\%$ GC, $0.24$), \texttt{H1} ($46\%$ GC, $0.26$), \texttt{H2} ($52\%$ GC, $0.35$), and segmental-duplication-rich \texttt{H3/SD} ($58\%$ GC, $0.65$). Across the five isochores ($40$ loci per isochore, flanked by $12$\,kbp unique anchors), we embed $T = 200$ SVs modeled on human structural polymorphism \cite{Porubsky2022}: $100$ NAHR inverted-LCR inversions ($L_R \in \{8, 14, 22\}$\,kbp inverted arms, $L_C \in \{2.5, 4.5, 7.5, 11, 16\}$\,kbp unique cores, random homologous offsets $t$), $60$ non-homologous inversions ($2.5$--$14$\,kbp), and $40$ tandem duplications ($2.5$--$13$\,kbp), evaluated at public standard $(\delta,\varepsilon) = (1000\,\text{bp}, 50\,\text{bp})$.
+
+Rather than imposing an unphysical sub-Poisson raw 6-mer coalescence cap (such as $35$\,coal/Mbp, which excludes standard \texttt{CTTAAG} itself because a $\sim 326$-site/Mbp motif incurs $\lambda(1 - e^{-\lambda\delta}) \approx 90.7$\,coal/Mbp under homogeneous Poisson spacing and $98.6$\,coal/Mbp across heterogeneous human GC isochores), we evaluate exact $0.00\%$-gap optima across both \texttt{REBASE-40} ($40$ public 6-bp recognition enzymes \cite{Roberts2023}) and all $2{,}080$ canonical 6-mers at two baseline-matched budgets---Regime~I ($\gamma_{\mathrm{DLE1}} = 98.6$/Mbp, zero added crowding over \texttt{CTTAAG}) and Regime~II ($\gamma_{\mathrm{2Enz}} = 161.2$/Mbp, matched to \texttt{CTTAAG+GCTCTTC})---plus the full Pareto frontier $\gamma \in [35, 220]$/Mbp. Every reported integer in \path{ilp_certificate.json} ($24$ panels $\times 7$ metrics $= 168$ exact integers) and every \texttt{REBASE-40} $K \in \{1,2,3\}$ optimum is independently verified by unpruned exhaustive enumeration in \path{verify_sv_theory.py} (`0` discrepancies).
+
+\begin{figure}[t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, xscale=0.046, yscale=0.068]
+  % Axes: x in [0, 232] (Coalescence /Mbp), y in [10, 82] (Unique SV Identifiability %)
+  \fill[oiGray!5] (0,10) rectangle (226,80);
+
+  % Gridlines
+  \foreach \xx in {0, 40, 80, 120, 160, 200} {
+    \draw[oiGray!30] (\xx,10) -- (\xx,80);
+    \draw[oiDark] (\xx,10) -- (\xx,8.8) node[below,font=\tiny] {\xx};
+  }
+  \foreach \yy in {20, 30, 40, 50, 60, 70, 80} {
+    \draw[oiGray!30] (0,\yy) -- (226,\yy);
+    \draw[oiDark] (0,\yy) -- (-2.8,\yy) node[left,font=\tiny] {\yy\%};
+  }
+
+  % Budget vertical reference lines
+  \draw[oiOrange!85!black,densely dashed,thick] (98.62,10) -- (98.62,80);
+  \node[anchor=south east,oiOrange!85!black,font=\tiny\bfseries] at (97.5,75.5) {$\gamma_{\mathrm{DLE1}}{=}98.6$};
+  \draw[oiPurple!90!black,densely dashed,thick] (161.19,10) -- (161.19,80);
+  \node[anchor=south west,oiPurple!90!black,font=\tiny\bfseries] at (162.5,75.5) {$\gamma_{\mathrm{2Enz}}{=}161.2$};
+
+  \draw[-{Stealth[length=2.2mm]},thick,oiDark] (0,10) -- (231,10);
+  \draw[-{Stealth[length=2.2mm]},thick,oiDark] (0,10) -- (0,82.5);
+  \node[below,font=\scriptsize\bfseries] at (113,2.2) {Reference Optical Coalescence Rate $\coal(\mathcal{M},\delta)$ (coalesced sites / Mbp)};
+  \node[rotate=90,above,font=\scriptsize\bfseries] at (-16,45) {Unique SV Identifiability (\%)};
+
+  % 1. REBASE-40 Monochromatic Pooled Ceiling (c=1, K<=3)
+  % Exact coordinates: (29.8, 20.5), (64.4, 39.0), (91.5, 46.5), (127.0, 54.0), (153.3, 58.5), (206.4, 63.0)
+  \draw[thick,oiGray,densely dashed]
+    (29.8,20.5) -- (64.4,39.0) -- (91.5,46.5) -- (127.0,54.0) -- (153.3,58.5) -- (206.4,63.0);
+  \foreach \xx/\yy in {29.8/20.5, 64.4/39.0, 91.5/46.5, 127.0/54.0, 153.3/58.5, 206.4/63.0} {
+    \fill[white,draw=oiGray,thick] (\xx,\yy) ellipse[x radius=1.35, y radius=0.92];
+  }
+  \node[anchor=south east,oiGray!95!black,font=\tiny\bfseries] at (225.0,63.6) {\texttt{REBASE} 1c ceiling ($63.0\%$)};
+
+  % 2. REBASE-40 Dichromatic (K=2, c=2)
+  % Exact coordinates: (29.8, 27.0), (64.4, 41.0), (91.5, 57.5), (126.3, 60.5), (153.6, 66.5), (199.6, 71.5)
+  \draw[very thick,oiGreen!85!black]
+    (29.8,27.0) -- (64.4,41.0) -- (91.5,57.5) -- (126.3,60.5) -- (153.6,66.5) -- (199.6,71.5);
+  \foreach \xx/\yy in {29.8/27.0, 64.4/41.0, 91.5/57.5, 126.3/60.5, 153.6/66.5, 199.6/71.5} {
+    \fill[oiGreen!85!black] (\xx-1.55,\yy-1.05) rectangle (\xx+1.55,\yy+1.05);
+  }
+
+  % 3. REBASE-40 Trichromatic (K<=3, c=3)
+  % Exact coordinates: (29.8, 27.0), (64.4, 41.0), (91.5, 57.5), (124.6, 64.0), (143.2, 70.5), (215.8, 76.0)
+  \draw[very thick,oiBlue]
+    (91.5,57.5) -- (124.6,64.0) -- (143.2,70.5) -- (215.8,76.0);
+  \foreach \xx/\yy in {124.6/64.0, 143.2/70.5, 215.8/76.0} {
+    \fill[oiBlue] (\xx,\yy) ellipse[x radius=1.65, y radius=1.12];
+  }
+
+  % 4. ALL-2080 Global 2-Color & 3-Color Optima (diamonds)
+  % (96.0, 62.5), (96.1, 64.5), (157.5, 70.0), (161.1, 74.5)
+  \foreach \xx/\yy in {96.0/62.5, 96.1/64.5, 157.5/70.0, 161.1/74.5} {
+    \fill[oiPurple!90!black] (\xx,\yy+1.6) -- (\xx+2.2,\yy) -- (\xx,\yy-1.6) -- (\xx-2.2,\yy) -- cycle;
+  }
+  \node[anchor=south east,oiPurple!95!black,font=\tiny\bfseries] at (94.5,64.2) {\texttt{ALL-2080} 3c ($64.5\%$)};
+  \node[anchor=south east,oiPurple!95!black,font=\tiny\bfseries] at (159.5,75.0) {\texttt{ALL-2080} 3c ($74.5\%$)};
+  \node[anchor=south west,oiBlue!90!black,font=\tiny\bfseries] at (100.2,70.6) {\textit{HpaI+XhoI+ClaI} ($70.5\%$)};
+  \node[anchor=south east,oiGreen!80!black,font=\tiny\bfseries] at (89.0,58.2) {\textit{HpaI+XhoI} ($57.5\%$)};
+
+  % 5. Public Baselines
+  % Nt.BspQI (13.1, 16.0)
+  \fill[oiOrange!90!black] (13.1,16.0) ellipse[x radius=1.70, y radius=1.15];
+  \node[anchor=west,oiOrange!90!black,font=\tiny\bfseries] at (15.5,15.8) {\textit{Nt.BspQI} ($16.0\%$)};
+
+  % CTTAAG DLE-1 (98.6, 41.5)
+  \fill[oiOrange!90!black] (98.6,41.5) ellipse[x radius=1.75, y radius=1.18];
+  \node[anchor=north west,oiOrange!90!black,font=\tiny\bfseries] at (100.8,41.5) {\texttt{CTTAAG} ($41.5\%$)};
+
+  % CTTAAG+GCTCTTC Pooled (161.2, 49.5) & 2-Color (161.2, 56.0) placed cleanly to the right of x=161.2
+  \fill[oiOrange!90!black] (161.2,49.5) ellipse[x radius=1.70, y radius=1.15];
+  \node[anchor=west,oiOrange!90!black,font=\tiny] at (163.5,49.2) {\texttt{CTTAAG+GCTCTTC} 1c ($49.5\%$)};
+  \fill[oiOrange!90!black] (161.2,56.0) ellipse[x radius=1.70, y radius=1.15];
+  \node[anchor=west,oiOrange!90!black,font=\tiny\bfseries] at (163.5,55.6) {\texttt{CTTAAG+GCTCTTC} 2c ($56.0\%$)};
+
+  % Legend Box (bottom right, cleanly clear of all curves and wide enough for all labels)
+  \fill[white,draw=oiGray!60,rounded corners=2pt] (101,12.2) rectangle (224.8,36.8);
+  \draw[very thick,oiBlue] (103,33.2) -- (109,33.2);
+  \fill[oiBlue] (106,33.2) ellipse[x radius=1.65, y radius=1.12];
+  \node[anchor=west,font=\tiny] at (111,33.2) {\texttt{REBASE-40} Trichromatic ILP ($K\le 3, c=3$)};
+
+  \draw[very thick,oiGreen!85!black] (103,28.6) -- (109,28.6);
+  \fill[oiGreen!85!black] (104.5,27.6) rectangle (107.5,29.6);
+  \node[anchor=west,font=\tiny] at (111,28.6) {\texttt{REBASE-40} Dichromatic ILP ($K=2, c=2$)};
+
+  \draw[thick,oiGray,densely dashed] (103,24.0) -- (109,24.0);
+  \fill[white,draw=oiGray,thick] (106,24.0) ellipse[x radius=1.35, y radius=0.92];
+  \node[anchor=west,font=\tiny] at (111,24.0) {\texttt{REBASE-40} Pooled Monochromatic ($K\le 3, c=1$)};
+
+  \fill[oiPurple!90!black] (106,20.8) -- (108.0,19.4) -- (106,18.0) -- (104.0,19.4) -- cycle;
+  \node[anchor=west,font=\tiny] at (111,19.4) {\texttt{ALL-2080} Global 6-mer Optima ($c=2,3$)};
+
+  \fill[oiOrange!90!black] (106,14.8) ellipse[x radius=1.70, y radius=1.15];
+  \node[anchor=west,font=\tiny] at (111,14.8) {Public Baselines (\texttt{CTTAAG}, \textit{Nt.BspQI}, 1c/2c pair)};
+\end{tikzpicture}%
+}
+\caption{Certified $0.00\%$-gap Pareto frontier of unique SV identifiability ($\%$) versus reference optical coalescence rate (coalesced sites/Mbp) on the $9.238$\,Mbp five-isochore benchmark at $(\delta,\varepsilon)=(1000,50)$\,bp. Vertical dashed lines denote the zero-added-crowding \texttt{DLE-1} budget ($\gamma_{\mathrm{DLE1}}=98.6$/Mbp) and the two-enzyme baseline budget ($\gamma_{\mathrm{2Enz}}=161.2$/Mbp).}
+\label{fig:pareto}
+\end{figure}
+
+Table~\ref{tab:ilp} and Figures~\ref{fig:pareto}--\ref{fig:breakdown} reveal four major quantitative findings:
+\begin{enumerate}
+  \item \textbf{Nearly half of \texttt{CTTAAG}'s reference-departing calls are cross-SV confused:} Under single-color \texttt{CTTAAG} (\texttt{DLE-1}), $163/200$ SVs ($81.5\%$) depart from the wild-type barcode, yet \textbf{$80 / 163$ ($49.1\%$)} collapse into unlabeled paired-indel or unlabeled-insertion equivalence classes (Theorem~\ref{thm:C}), leaving only \textbf{$83/200$ ($41.5\%$)} uniquely identifiable ($33/100$ on NAHR inverted-LCR inversions and $19/60$ on non-homologous inversions).
+  \item \textbf{Zero-crowding multi-color leap ($\gamma_{\mathrm{DLE1}} = 98.6$/Mbp):} Adding zero optical crowding above single-enzyme \texttt{CTTAAG} ($91.5$ vs.\ $98.6$\,coal/Mbp), the optimal dichromatic \texttt{REBASE-40} pair \texttt{\{GTTAAC, CTCGAG\}} (\textit{HpaI}$+$\textit{XhoI}) jumps from $41.5\%$ to \textbf{$57.5\%$} ($+16.0$\,pp, beating dichromatic \texttt{CTTAAG+GCTCTTC} at $43\%$ lower coalescence), while the global 3-color 6-mer optimum \texttt{\{TCGTAA, AACGTT, ATCGAT\}} reaches \textbf{$64.5\%$} ($+23.0$\,pp at $96.1$\,coal/Mbp).
+  \item \textbf{Monochromatic pooling plateau vs.\ trichromatic synergy} ($\gamma_{\mathrm{2Enz}} = 161.2$/Mbp)\textbf{:} Pooling $K = 2 \to 3$ \texttt{REBASE-40} enzymes into $c = 1$ channel stalls completely at \textbf{$117/200 \to 117/200$ ($58.5\%$)} due to the two-site monochromatic palindrome ceiling (Theorem~\ref{thm:B2}(1)). Separating into $c = 3$ colors breaks this ceiling: \texttt{\{GTTAAC, CTCGAG, ATCGAT\}} (\textit{HpaI}$+$\textit{XhoI}$+$\textit{ClaI}) reaches \textbf{$141/200$ ($70.5\%$)} at \emph{lower} coalescence ($143.2$/Mbp), and the global 3-color 6-mer optimum \texttt{\{AAACGA, CGTGAA, AACGTT\}} reaches \textbf{$149/200$ ($74.5\%$)}, more than \textbf{doubling NAHR inverted-LCR inversion identifiability from $33\%$ to $73\%$} ($73/100$) and resolving $39/40$ ($97.5\%$) tandem duplications. Biophy\-sically, these optimal triples pair a CpG-free AT-rich motif (\texttt{GTTAAC}, $33\%$ GC) that anchors \texttt{L1}/\texttt{L2} isochores without hyper-clustering alongside single-CpG moderated motifs (\texttt{CTCGAG}, \texttt{ATCGAT}, or \texttt{AAACGA}/\texttt{CGTGAA}/\texttt{AACGTT}) whose vertebrate CpG suppression prevents white-out crowding in \texttt{L1}--\texttt{H1} while supplying dense heterochromatic labels inside CpG-rich \texttt{H2}/\texttt{H3} segmental-duplication cores where AT-rich \texttt{CTTAAG} starves.
+  \item \textbf{Robustness across $(\delta,\varepsilon)$ regimes and public \texttt{T2T-CHM13} / GIAB \texttt{HG002} execution:} Across all $12$ grid points $\delta \in \{500, 1000, 1500\}$\,bp $\times$ $\varepsilon \in \{0, 25, 50, 100\}$\,bp (Table~\ref{tab:sensitivity}, Figure~\ref{fig:breakdown}B), \textit{HpaI}$+$\textit{XhoI}$+$\textit{ClaI} and \texttt{ALL-2080} 3-color maintain $+25.0$ to $+34.0$\,pp gains over \texttt{CTTAAG}. To enable immediate deployment on whole-human assemblies, \path{benchmark_public_t2t_giab.py} provides a zero-dependency \path{fractions.Fraction} engine that ingests \texttt{chm13v2.0.fa} \cite{Nurk2022} and GIAB \texttt{HG002\_SVs\_Tier1\_v0.6.vcf} \cite{Zook2020} under Models~C1 and~C2.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Breakdown by SV Class =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.4,4.25) {A. Unique Identifiability by SV Class ($\delta{=}1000,\varepsilon{=}50$\,bp)};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (7.4,0);
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.85);
+
+    % y scale: 0..100% -> 0..3.5 (0.035 per %)
+    \foreach \pp in {0, 25, 50, 75, 100} {
+      \pgfmathsetmacro{\yy}{0.035*\pp}
+      \draw[oiGray!35] (0,\yy) -- (7.15,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\pp\%};
+    }
+
+    % Group 1: NAHR LCR Inv (x center ~ 1.35): bars at 0.55, 0.88, 1.21, 1.54, 1.87 (width 0.28)
+    % Values: CTTAAG=33.0, CTTAAG+GCTCTTC(2c)=48.0, HpaI+XhoI=46.0, HpaI+XhoI+ClaI=60.0, ALL3=73.0
+    \fill[oiOrange!85!black] (0.55,0) rectangle (0.83,1.155);
+    \fill[oiGold!90!black]   (0.88,0) rectangle (1.16,1.680);
+    \fill[oiGreen!85!black]  (1.21,0) rectangle (1.49,1.610);
+    \fill[oiBlue]            (1.54,0) rectangle (1.82,2.100);
+    \fill[oiPurple!90!black] (1.87,0) rectangle (2.15,2.555);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (0.69,1.16) {33};
+    \node[above,font=\tiny\bfseries,oiPurple!95!black] at (2.01,2.56) {73};
+    \node[below,font=\tiny\bfseries] at (1.35,-0.08) {NAHR LCR Inv};
+
+    % Group 2: Non-Hom Inv: Values: 31.7 (19/60), 46.7 (28/60), 55.0 (33/60), 71.7 (43/60), 61.7 (37/60)
+    \fill[oiOrange!85!black] (2.85,0) rectangle (3.13,1.108);
+    \fill[oiGold!90!black]   (3.18,0) rectangle (3.46,1.633);
+    \fill[oiGreen!85!black]  (3.51,0) rectangle (3.79,1.925);
+    \fill[oiBlue]            (3.84,0) rectangle (4.12,2.508);
+    \fill[oiPurple!90!black] (4.17,0) rectangle (4.45,2.158);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (2.99,1.11) {32};
+    \node[above,font=\tiny\bfseries,oiBlue!95!black]   at (3.98,2.51) {72};
+    \node[below,font=\tiny\bfseries] at (3.65,-0.08) {Non-Hom Inv};
+
+    % Group 3: Tandem Dup: Values: 77.5 (31/40), 90.0 (36/40), 90.0 (36/40), 95.0 (38/40), 97.5 (39/40)
+    \fill[oiOrange!85!black] (5.15,0) rectangle (5.43,2.713);
+    \fill[oiGold!90!black]   (5.48,0) rectangle (5.76,3.150);
+    \fill[oiGreen!85!black]  (5.81,0) rectangle (6.09,3.150);
+    \fill[oiBlue]            (6.14,0) rectangle (6.42,3.325);
+    \fill[oiPurple!90!black] (6.47,0) rectangle (6.75,3.413);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (5.29,2.72) {78};
+    \node[above,font=\tiny\bfseries,oiPurple!95!black] at (6.61,3.42) {98};
+    \node[below,font=\tiny\bfseries] at (5.95,-0.08) {Tandem Dup};
+
+    % Compact legend top-left with generous column spacing
+    \fill[oiOrange!85!black] (0.20,3.62) rectangle (0.38,3.76);
+    \node[anchor=west,font=\tiny] at (0.42,3.69) {\texttt{CTTAAG} (1c)};
+    \fill[oiGold!90!black]   (2.85,3.62) rectangle (3.03,3.76);
+    \node[anchor=west,font=\tiny] at (3.07,3.69) {\texttt{CTTAAG+GCTCTTC} (2c)};
+    \fill[oiGreen!85!black]  (0.20,3.32) rectangle (0.38,3.46);
+    \node[anchor=west,font=\tiny] at (0.42,3.39) {\textit{HpaI+XhoI} ($\gamma_{\mathrm{DLE1}}$)};
+    \fill[oiBlue]            (2.85,3.32) rectangle (3.03,3.46);
+    \node[anchor=west,font=\tiny] at (3.07,3.39) {\textit{HpaI+XhoI+ClaI} (3c)};
+    \fill[oiPurple!90!black] (0.20,3.02) rectangle (0.38,3.16);
+    \node[anchor=west,font=\tiny] at (0.42,3.09) {\texttt{ALL-2080} 3c ($\gamma_{\mathrm{2Enz}}$)};
+  \end{scope}
+
+  % ================= PANEL B: Optical Resolution Sensitivity (delta = 500, 1000, 1500 bp) =================
+  \begin{scope}[xshift=8.70cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.35,4.25) {B. Optical Resolution Sensitivity ($\varepsilon = 50$\,bp)};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (5.1,0) node[right,font=\tiny] {$\delta$\,(bp)};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.85);
+
+    % y maps [30%, 80%] -> [0, 3.5]: y(p) = (p - 30) * 0.07
+    \foreach \pp in {30, 40, 50, 60, 70, 80} {
+      \pgfmathsetmacro{\yy}{(\pp - 30)*0.07}
+      \draw[oiGray!35] (0,\yy) -- (4.8,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\pp\%};
+    }
+    \foreach \dd/\xx in {500/0.8, 1000/2.6, 1500/4.4} {
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\dd};
+    }
+
+    % 1. CTTAAG (1c): 44.5%, 41.5%, 38.0% -> y = 1.015, 0.805, 0.560
+    \draw[very thick,oiOrange!85!black,densely dashed] (0.8,1.015) -- (2.6,0.805) -- (4.4,0.560);
+    \foreach \xx/\yy in {0.8/1.015, 2.6/0.805, 4.4/0.560} { \fill[oiOrange!85!black] (\xx,\yy) circle (2.2pt); }
+    \node[anchor=west,oiOrange!90!black,font=\tiny\bfseries] at (4.55,0.56) {\texttt{CTTAAG} ($41.5\%$ at 1k)};
+
+    % 2. CTTAAG+GCTCTTC (2c): 59.0%, 56.0%, 53.5% -> y = 2.030, 1.820, 1.645
+    \draw[thick,oiGold!90!black] (0.8,2.030) -- (2.6,1.820) -- (4.4,1.645);
+    \foreach \xx/\yy in {0.8/2.030, 2.6/1.820, 4.4/1.645} {
+      \fill[oiGold!90!black] (\xx-0.06,\yy-0.06) rectangle (\xx+0.06,\yy+0.06);
+    }
+    \node[anchor=west,oiGold!80!black,font=\tiny\bfseries] at (4.55,1.64) {2c Baseline ($56.0\%$)};
+
+    % 3. REBASE 2-Col (HpaI+SacI): 68.0%, 66.5%, 62.5% -> y = 2.660, 2.555, 2.275
+    \draw[very thick,oiGreen!85!black] (0.8,2.660) -- (2.6,2.555) -- (4.4,2.275);
+    \foreach \xx/\yy in {0.8/2.660, 2.6/2.555, 4.4/2.275} {
+      \fill[oiGreen!85!black] (\xx-0.065,\yy-0.065) rectangle (\xx+0.065,\yy+0.065);
+    }
+    \node[anchor=west,oiGreen!80!black,font=\tiny\bfseries] at (4.55,2.20) {\textit{HpaI+SacI} ($66.5\%$)};
+
+    % 4. REBASE 3-Col (HpaI+XhoI+ClaI): 69.5%, 70.5%, 66.0% -> y = 2.765, 2.835, 2.520
+    \draw[very thick,oiBlue] (0.8,2.765) -- (2.6,2.835) -- (4.4,2.520);
+    \foreach \xx/\yy in {0.8/2.765, 2.6/2.835, 4.4/2.520} { \fill[oiBlue] (\xx,\yy) circle (2.3pt); }
+    \node[anchor=west,oiBlue!95!black,font=\tiny\bfseries] at (4.55,2.50) {\textit{HpaI+XhoI+ClaI} ($70.5\%$)};
+
+    % 5. ALL-2080 3-Col: 74.0%, 74.5%, 68.0% -> y = 3.080, 3.115, 2.660
+    \draw[very thick,oiPurple!90!black] (0.8,3.080) -- (2.6,3.115) -- (4.4,2.660);
+    \foreach \xx/\yy in {0.8/3.080, 2.6/3.115, 4.4/2.660} {
+      \fill[oiPurple!90!black] (\xx,\yy+0.09) -- (\xx+0.09,\yy) -- (\xx,\yy-0.09) -- (\xx-0.09,\yy) -- cycle;
+    }
+    \node[anchor=west,oiPurple!95!black,font=\tiny\bfseries] at (4.55,2.80) {\texttt{ALL-2080} 3c ($74.5\%$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{(A)} Per-class unique SV identifiability ($\%$) across NAHR inverted-LCR inversions ($100$ loci), non-homologous inversions ($60$ loci), and tandem duplications ($40$ loci), showing the $33\% \to 60\% \to 73\%$ lift on NAHR inversions. \textbf{(B)} Sensitivity across optical coalescence thresholds $\delta \in \{500, 1000, 1500\}$\,bp at $\varepsilon = 50$\,bp: optimal 2-color and 3-color panels preserve a $+23.5$ to $+33.0$\,pp lead over \texttt{CTTAAG} across all diffraction regimes.}
+\label{fig:breakdown}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Resolution and sizing-noise sensitivity grid across $\delta \in \{500, 1000, 1500\}$\,bp and $\varepsilon \in \{0, 25, 50, 100\}$\,bp on the $200$-SV five-isochore benchmark (unique SV identifiability count $/200$ and percentage).}
+\label{tab:sensitivity}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\delta$\,(bp) & $\varepsilon$\,(bp) & \texttt{CTTAAG} ($c=1$) & \texttt{CTTAAG+GCTCTTC} ($c=2$) & \textit{HpaI+XhoI} ($c=2,\gamma_{\mathrm{DLE1}}$) & \textit{HpaI+SacI} ($c=2,\gamma_{\mathrm{2Enz}}$) & \textit{HpaI+XhoI+ClaI} ($c=3$) & \texttt{ALL-2080} 3-Col ($c=3$) \\
+\midrule
+$500$  & $0$   & $89$ ($44.5\%$) & $118$ ($59.0\%$) & $118$ ($59.0\%$) & $136$ ($68.0\%$) & $139$ ($69.5\%$) & $\mathbf{149}$ ($\mathbf{74.5\%}$) \\
+$500$  & $25$  & $89$ ($44.5\%$) & $118$ ($59.0\%$) & $118$ ($59.0\%$) & $136$ ($68.0\%$) & $139$ ($69.5\%$) & $\mathbf{148}$ ($\mathbf{74.0\%}$) \\
+$500$  & $50$  & $89$ ($44.5\%$) & $118$ ($59.0\%$) & $117$ ($58.5\%$) & $136$ ($68.0\%$) & $139$ ($69.5\%$) & $\mathbf{148}$ ($\mathbf{74.0\%}$) \\
+$500$  & $100$ & $88$ ($44.0\%$) & $117$ ($58.5\%$) & $116$ ($58.0\%$) & $135$ ($67.5\%$) & $138$ ($69.0\%$) & $\mathbf{148}$ ($\mathbf{74.0\%}$) \\
+\midrule
+$1000$ & $0$   & $84$ ($42.0\%$) & $113$ ($56.5\%$) & $116$ ($58.0\%$) & $133$ ($66.5\%$) & $141$ ($70.5\%$) & $\mathbf{149}$ ($\mathbf{74.5\%}$) \\
+$1000$ & $25$  & $83$ ($41.5\%$) & $112$ ($56.0\%$) & $116$ ($58.0\%$) & $133$ ($66.5\%$) & $141$ ($70.5\%$) & $\mathbf{149}$ ($\mathbf{74.5\%}$) \\
+$1000$ & $50$  & $83$ ($41.5\%$) & $112$ ($56.0\%$) & $115$ ($57.5\%$) & $133$ ($66.5\%$) & $141$ ($70.5\%$) & $\mathbf{149}$ ($\mathbf{74.5\%}$) \\
+$1000$ & $100$ & $81$ ($40.5\%$) & $110$ ($55.0\%$) & $113$ ($56.5\%$) & $133$ ($66.5\%$) & $140$ ($70.0\%$) & $\mathbf{149}$ ($\mathbf{74.5\%}$) \\
+\midrule
+$1500$ & $0$   & $79$ ($39.5\%$) & $109$ ($54.5\%$) & $105$ ($52.5\%$) & $125$ ($62.5\%$) & $132$ ($66.0\%$) & $\mathbf{136}$ ($\mathbf{68.0\%}$) \\
+$1500$ & $25$  & $76$ ($38.0\%$) & $107$ ($53.5\%$) & $105$ ($52.5\%$) & $125$ ($62.5\%$) & $132$ ($66.0\%$) & $\mathbf{136}$ ($\mathbf{68.0\%}$) \\
+$1500$ & $50$  & $76$ ($38.0\%$) & $107$ ($53.5\%$) & $104$ ($52.0\%$) & $125$ ($62.5\%$) & $132$ ($66.0\%$) & $\mathbf{136}$ ($\mathbf{68.0\%}$) \\
+$1500$ & $100$ & $75$ ($37.5\%$) & $104$ ($52.0\%$) & $103$ ($51.5\%$) & $125$ ($62.5\%$) & $132$ ($66.0\%$) & $\mathbf{136}$ ($\mathbf{68.0\%}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =====================================================================
+% SECTION 7: FORMAL VERIFICATION & OPEN PROBLEMS
+% =====================================================================
+\section{Formal Verification in Lean 4 and Open Problems}
+\label{sec:lean}
+
+To eliminate algebraic edge-case errors in unoriented interval reflection and NAHR sequence manipulation, we formalized the core structural theorems in \path{SVIdentifiability.lean} ($692$\,LOC, zero external imports, pure Lean~4 \texttt{Init} kernel foundations). The file compiles cleanly under \path{leanprover/lean4:v4.33.1} with zero warnings, zero \texttt{sorry}, zero custom axioms, and zero \path{native_decide}. Auditing with \texttt{\#print axioms} via \path{compbio/audit_all_axioms.py} certifies all ten headline theorems within standard Lean foundations:
+\begin{itemize}
+  \raggedright
+  \item \emph{Theorem~\ref{thm:A} \& Proposition~\ref{prop:anomalies}:} \path{theoremA_case1_zero_internal}, \path{theoremA_case2_one_internal_iff}, \path{theoremA_case3_general_m_internal_iff}, \path{theoremA_case4A_zero_observed_label_split}, and \path{theoremA_case4B_asymmetric_2color_hidden};
+  \item \emph{Theorems~\ref{thm:B1}, \ref{thm:B2} \& \ref{thm:C}:} \path{theoremB_nahr_sequence_invariance}, \path{theoremB_nahr_zero_offset_asymmetry}, \path{monochromatic_two_site_always_confused_with_paired_indel}, \path{dichromatic_two_site_always_identifiable}, and \path{monochromatic_pooling_non_monotonicity} (alongside companion theorems \path{monochromatic_two_site_blind_when_symmetric} and \path{theoremC2_zero_site_dup_vs_unlabeled_ins_iff}).
+\end{itemize}
+Complementing formal proof, \path{fuzz_sv_theorems.cpp} executes $1{,}600{,}000$ exact \texttt{\_\_int128} randomized and adversarial trials across Lemma~\ref{lem:equiv} and Theorems~\ref{thm:A}--\ref{thm:C} with zero discrepancies, while \path{verify_sv_theory.py} independently re-verifies all rational models and brute-force certifies \texttt{REBASE-40} $0.00\%$-gap ILP optimality with zero code reuse.
+
+Three open problems naturally extend this work:
+\begin{enumerate}
+  \item \textbf{Multi-breakpoint chromothripsis and inverted duplications:} Classify exact $(\delta,\varepsilon)$-equivalence classes for compound multi-breakpoint walks (such as \texttt{dup-TRP/INV-dup} and balanced inter-chromosomal translocations) in the presence of boundary coalescence.
+  \item \textbf{Analytical bitwise-OR white-out capacity under inhomogeneous Poisson processes:} Derive closed-form optimal per-channel motif densities $\lambda_1^*(\delta), \dots, \lambda_c^*(\delta)$ maximizing non-palindromic SV distinguishability before $2^c-1$ mask saturation across multi-isochore mixtures.
+  \item \textbf{Exact $0.00\%$-gap panel design for degenerate and $7$-bp/$8$-bp methyltransferase catalogs:} Scale active-window branch-and-bound pruning to mixed-length ($k \in \{6, 7, 8\}$) and IUPAC-degenerate recognition catalogs across diploid pangenome SV truth sets.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{AI-Assisted Research Disclosure:} AI-assisted research tools (Google Antigravity) contributed to proof exploration, C++20/Python/Lean~4 implementation, and manuscript drafting. All formal proofs were kernel-verified in Lean~4.33.1, all rational tables and ILP certificates were cross-checked by independent zero-code-reuse exact arithmetic verifiers, and the author takes full responsibility for all claims.
+
+\begin{thebibliography}{99}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{2pt}
+
+\bibitem{Bernardi2000}
+G.~Bernardi, \emph{Isochores and the evolutionary genomics of vertebrates}, Gene \textbf{241} (2000), no.~1, 3--17, \href{https://doi.org/10.1016/S0378-1119(99)00485-0}{doi:10.1016/S0378-1119(99)00485-0}.
+
+\bibitem{Chan2018}
+S.~Chan, E.~Lam, M.~Saghbini, S.~Bocklandt, A.~Hastie, H.~Cao, E.~Holmlin, and M.~Borodkin, \emph{Structural variation detection and analysis using Bionano optical mapping}, Methods Mol.\ Biol.\ \textbf{1833} (2018), 193--203, \href{https://doi.org/10.1007/978-1-4939-8666-8_16}{doi:10.1007/978-1-4939-8666-8\_16}.
+
+\bibitem{Jeffet2016}
+J.~Jeffet, A.~Kobo, T.~Su, A.~Grunwald, O.~Green, A.~N.~Nilsson, E.~Eisenberg, T.~Ambj\"ornsson, F.~Westerlund, E.~Weinhold, D.~Shabat, P.~K.~Purohit, and Y.~Ebenstein, \emph{Super-resolution genome mapping in silicon nanochannels}, ACS Nano \textbf{10} (2016), no.~11, 9823--9830, \href{https://doi.org/10.1021/acsnano.6b05398}{doi:10.1021/acsnano.6b05398}.
+
+\bibitem{Karlin1997}
+S.~Karlin and J.~Mr\'azek, \emph{Compositional differences within and between eukaryotic genomes}, Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{94} (1997), no.~19, 10227--10232, \href{https://doi.org/10.1073/pnas.94.19.10227}{doi:10.1073/pnas.94.19.10227}.
+
+\bibitem{Lam2012}
+E.~T.~Lam, A.~R.~Hastie, C.~Lin, D.~Ehrlich, S.~K.~Das, M.~D.~Austin, P.~Deshpande, H.~Cao, N.~Nagarajan, M.~Xiao, and P.-Y.~Kwok, \emph{Genome mapping on nanochannel arrays for structural variation analysis and sequence assembly}, Nat.\ Biotechnol.\ \textbf{30} (2012), no.~8, 771--776, \href{https://doi.org/10.1038/nbt.2303}{doi:10.1038/nbt.2303}.
+
+\bibitem{LevySakin2014}
+M.~Levy-Sakin, A.~Grunwald, S.~Kim, N.~R.~Gassman, A.~Gottfried, J.~Antelman, Y.~Kim, S.~O.~Ho, R.~Samuel, X.~Michalet, R.~R.~Lin, T.~Dertinger, A.~S.~Kim, S.~Chung, R.~A.~Colyer, E.~Weinhold, S.~Weiss, and Y.~Ebenstein, \emph{Toward single-molecule optical mapping of the epigenome}, ACS Nano \textbf{8} (2014), no.~1, 14--26, \href{https://doi.org/10.1021/nn4050694}{doi:10.1021/nn4050694}.
+
+\bibitem{Lupski1998}
+J.~R.~Lupski, \emph{Genomic disorders: structural features of the genome can lead to DNA rearrangements and human disease traits}, Trends Genet.\ \textbf{14} (1998), no.~10, 417--422, \href{https://doi.org/10.1016/S0168-9525(98)01555-8}{doi:10.1016/S0168-9525(98)01555-8}.
+
+\bibitem{Nogin2023}
+Y.~Nogin, D.~Bar-Lev, D.~Hanania, T.~Detinis~Zur, Y.~Ebenstein, E.~Yaakobi, N.~Weinberger, and Y.~Shechtman, \emph{Design of optimal labeling patterns for optical genome mapping via information theory}, Bioinformatics \textbf{39} (2023), no.~10, btad601, \href{https://doi.org/10.1093/bioinformatics/btad601}{doi:10.1093/bioinformatics/btad601}.
+
+\bibitem{Nurk2022}
+S.~Nurk, S.~Koren, A.~Rhie, M.~Rautiainen, A.~V.~Bzikadze, A.~Mikheenko, M.~R.~Vollger, N.~Altemose, L.~Uralsky, A.~Gershman, \emph{et~al.}, \emph{The complete sequence of a human genome}, Science \textbf{376} (2022), no.~6588, 44--53, \href{https://doi.org/10.1126/science.abj6987}{doi:10.1126/science.abj6987}.
+
+\bibitem{Porubsky2022}
+D.~Porubsk\'y, W.~H\"ops, H.~Ashraf, P.~Hsieh, B.~Rodriguez-Martin, F.~Yilmaz, J.~Ebler, P.~Hallast, F.~A.~M.~Maggiolini, W.~T.~Harvey, B.~Henning, P.~A.~Audano, D.~S.~Gordon, P.~Ebert, P.~Hasenfeld, E.~Benito, Q.~Zhu, C.~Lee, F.~Antonacci, M.~Steinr\"ucken, C.~R.~Beck, A.~D.~Sanders, T.~Marschall, E.~E.~Eichler, and J.~O.~Korbel, \emph{Recurrent inversion polymorphisms in humans associate with genetic instability and genomic disorders}, Cell \textbf{185} (2022), no.~11, 1986--2005, \href{https://doi.org/10.1016/j.cell.2022.04.017}{doi:10.1016/j.cell.2022.04.017}.
+
+\bibitem{Roberts2023}
+R.~J.~Roberts, T.~Vincze, J.~P\'osfai, and D.~Macelis, \emph{REBASE: a database for DNA restriction and modification: enzymes, genes and genomes}, Nucleic Acids Res.\ \textbf{51} (2023), no.~D1, D629--D630, \href{https://doi.org/10.1093/nar/gkac975}{doi:10.1093/nar/gkac975}.
+
+\bibitem{Schwartz1993}
+D.~C.~Schwartz, X.~Li, L.~I.~Hernandez, S.~P.~Ramnarain, E.~J.~Huff, and Y.-K.~Wang, \emph{Ordered restriction maps of \emph{Saccharomyces cerevisiae} chromosomes constructed by optical mapping}, Science \textbf{262} (1993), no.~5130, 110--114, \href{https://doi.org/10.1126/science.8211116}{doi:10.1126/science.8211116}.
+
+\bibitem{Valouev2006}
+A.~Valouev, D.~C.~Schwartz, S.~Zhou, and M.~S.~Waterman, \emph{An algorithm for assembly of ordered restriction maps from single DNA molecules}, Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{103} (2006), no.~43, 15770--15775, \href{https://doi.org/10.1073/pnas.0604040103}{doi:10.1073/pnas.0604040103}.
+
+\bibitem{Waterman1995}
+M.~S.~Waterman, \emph{Introduction to Computational Biology: Maps, Sequences and Genomes}, Chapman \& Hall, London, 1995, ISBN~978-0-412-99391-6.
+
+\bibitem{Zook2020}
+J.~M.~Zook, N.~F.~Hansen, N.~D.~Olson, L.~M.~Chapman, J.~C.~Mullikin, C.-L.~Xiao, S.~T.~Sherry, S.~Koren, A.~M.~Phillippy, P.~C.~Boutros, \emph{et~al.}, \emph{A robust benchmark for detection of germline large deletions and insertions}, Nat.\ Biotechnol.\ \textbf{38} (2020), no.~11, 1347--1355, \href{https://doi.org/10.1038/s41587-020-0538-8}{doi:10.1038/s41587-020-0538-8}.
+
+\end{thebibliography}
+
+\end{document}

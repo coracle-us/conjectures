@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.66in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.0pt}
+\linespread{0.91}
+
+\begin{document}
+
+\textbf{Jon McBee} \quad|\quad Independent Researcher (Coracle)\\
+Email: \href{mailto:jon@coracle.us}{jon@coracle.us} \quad|\quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470} \hfill December 28, 2026
+
+\vspace{3pt}
+\textbf{Associate Editor, Sequence Analysis}, \emph{Bioinformatics} (Oxford University Press)
+
+\vspace{2pt}
+Dear Associate Editor,
+
+Please find enclosed my Original Paper submission entitled \textbf{``Canonical Minimizers Can Beat Every Forward Minimizer at Even $k$: Exact Rational Optima, Tie-Breaking Parity, and the Reverse-Complement Decycling Dichotomy''} for consideration in the Sequence Analysis section of \emph{Bioinformatics}.
+
+Over the past two years, \emph{Bioinformatics} has published the foundational modern theory of $k$-mer sketching and sampling density, including Mar\c{c}ais, Elder, and Kingsford's analysis of reverse-complement sketching in \emph{$k$-nonical space} (\emph{Bioinformatics} 40(11):btae629, 2024) and Kille \textit{et~al.}'s near-tight necklace lower bound on forward sampling schemes (\emph{Bioinformatics} 41(1):btae736, 2025), alongside Shur, Tziony, and Orenstein's exact minimum-density forward minimizer solver \texttt{OptMini} (2025--2026). All three works expose a central open gap: real genomic tools must index double-stranded DNA via canonical ($\rho(\operatorname{rc}(x))=\rho(x)$) schemes, which break single-stranded rank independence and violate forwardness, leaving exact canonical density optima and reverse-complement minimum decycling sets (\texttt{rc-MDS}) uncharacterized.
+
+This manuscript resolves both questions via exact arbitrary-precision rational computation, zero-code-reuse Python \texttt{Fraction} verifiers, and zero-Mathlib Lean~4.33.1 formal proofs ($803$\,LOC, $11$ headline theorems, \texttt{0~sorry}):
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.5pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Canonical minimizers beat every forward minimizer at even $k$, whereas Mode-A forward schemes face an infinite-family Kille obstruction:} Combining an $O(n^2 2^n)$ SOS-Zeta subset dynamic program with \texttt{dsUHS}-pruned monotone-bitset branch-and-bound (\texttt{Canonical-OptMini}), global optimization on four-letter DNA ($q=4, k=2$) over all $10! = 3{,}628{,}800$ canonical orders versus all $16! \approx 2.09\times 10^{13}$ forward orders proves $d_{\mathrm{can}}^* = \mathbf{159/256} < 81/128 = d_{\mathrm{fwd}}^*$ at $w=2$ and $\mathbf{467/1024} < 469/1024$ at $w=3$ (plus strict wins across all $w\in[2..6]$ on binary $k=2$ and tight attainment of $g'_2(2,k)\in\{5/8, 37/64, 143/256\}$ at $k=2,4,6$, beating all $64!\approx 1.27\times 10^{89}$ forward orders at $k=6$). We prove a closed-form $w=2$ homopolymer symmetry-breaking identity, formalize innermost canonical forwardness (Groot Koerkamp and Martayan, 2025) and the $(w\text{ even}, k\text{ odd})$ palindromic-window parity obstruction, and prove in Lean~4.33.1 that \emph{no} Mode-A strand-equivariant forward scheme can attain $g_q(2r+1, 2r+2)$ ($r\ge 1$, even $q\ge 2$)---whereas single-stranded DNA forward schemes attain $g_4(3,4)=439/1024$ and $g_4(3,19)=3198579280805/8796093022208$ tightly (and non-forward canonical \texttt{T2}/\texttt{T2A} attains $g_2(3,4)=7/16$).
+\item \textbf{Equivariant Mykkeltveit geometry, the \texttt{rc-MDS} parity dichotomy, and practical DNA sketching:} Under the half-shifted cyclotomic map $\widetilde{Z}(x)=\sum_{j=0}^{k-1}\varphi(x_j)e^{i\pi(2j+1)/k}$, $\operatorname{rc}$ acts as exact reflection across the imaginary axis while de Bruijn phase drift places the attractor/repeller on the real axis (explaining why imaginary-axis Mykkeltveit cuts fail for all $k\ge 3$). Every tested even $k$ achieves classical Mykkeltveit size $|\operatorname{rc-MDS}(q,k)|=M_q^*(k)$ (including DNA $k=2,4$: $10, 70$), whereas every odd $k\ge 3$ incurs a strict excess (DNA $k=3$: $30>24$; binary $k=3,5,7,9$: $+2,+4,+8,\le +14$, refuting naive $+2^m$ growth at $k=9$), explained by an antisymmetric topological potential theorem on $(k-1)$-mer palindromes. On a $2.0$\,Mbp five-isochore repeat-rich DNA benchmark ($k=2..16$), zero-table double-wedge \texttt{RC-Mykkeltveit-T2} cuts empirical density by $7.8\%$--$12.1\%$ below random canonical minimizers across $k\in[8..16]$ (below $2/(w+1)$ on all even $k\ge 8$), while \texttt{T2}/\texttt{T3} eliminate read-strand discordance whenever $\ell=w+k-1$ is odd ($0.000\%$ at $(12,8)$) and cut even-$\ell$ discordance by up to $191\times$.
+\end{enumerate}
+
+\textbf{Declarations.} This manuscript represents original work and is not under consideration elsewhere. The open-access preprint and full verification bundle (C++20 solvers, Python verifiers, certificates, and Lean~4.33.1 proofs) are archived on Zenodo (Version~2.0 DOI: \href{https://doi.org/10.5281/zenodo.25738376}{10.5281/zenodo.25738376}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25732235}{10.5281/zenodo.25732235}). This work received no external funding, the author declares no competing interests, and AI-assisted research tooling (Google Antigravity) is transparently disclosed in accordance with Oxford University Press policy.
+
+\textbf{Suggested Reviewers.}
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Dr.\ Guillaume Mar\c{c}ais} --- Assoc.\ Prof., Computational Biology Dept., Carnegie Mellon University, Pittsburgh, PA, USA.
+\item \textbf{Dr.\ Ragnar Groot Koerkamp} --- Dept.\ of Computer Science, ETH Z\"urich, Switzerland.
+\item \textbf{Dr.\ Yaron Orenstein} --- Assoc.\ Prof., Computer Science \& Life Sciences, Bar-Ilan University, Ramat Gan, Israel.
+\item \textbf{Dr.\ Todd J.\ Treangen} --- Assoc.\ Prof.\ of Computer Science, Rice University, Houston, TX, USA.
+\end{enumerate}
+
+Thank you very much for considering this manuscript.
+
+\vspace{2pt}
+Sincerely,\\[2pt]
+\textbf{Jon McBee} \enspace|\enspace Independent Researcher (Coracle) \enspace|\enspace \href{mailto:jon@coracle.us}{jon@coracle.us} \enspace|\enspace ORCID: 0009-0000-7524-4470
+
+\end{document}

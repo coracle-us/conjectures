@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "title": "Exact Combinatorial (δ, ε)-Identifiability of Structural Variants and Optimal Multi-Color Motif Panel Design Under Optical Coalescence",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "version": "1.0",
+    "creators": [
+      {
+        "name": "McBee, Jon",
+        "affiliation": "Independent Researcher (Coracle)",
+        "orcid": "0009-0000-7524-4470"
+      }
+    ],
+    "description": "<p><strong>Motivation:</strong> Single-molecule optical genome mapping (OGM) images sequence-specific fluorescent labels along megabase-scale DNA molecules to resolve complex human structural variants (SVs). Two physical limits govern OGM accuracy: diffraction-limited optical coalescence, which merges labels closer than &delta; &approx; 1000 bp into a single unresolved intensity peak, and interval sizing noise &varepsilon; &approx; 50 bp on unoriented double-stranded molecules. Prior mathematical treatments either analyze static single-enzyme partial-digest homometry at &delta; = 0 (Waterman, 1995), fit probabilistic alignment likelihoods (Valouev et al., 2006), or maximize average fragment-to-reference mutual information on a static reference (<code>PatternCode</code>; Nogin et al., 2023). None characterizes when a true SV produces an observed multi-color barcode (&delta;, &varepsilon;)-indistinguishable from the wild-type reference or from a different SV class&mdash;an acute gap for recurrent human inversions mediated by non-allelic homologous recombination (NAHR) across flanking inverted low-copy repeats (LCRs; Porubsk&yacute; et al., 2022).</p><p><strong>Results:</strong> We develop an exact combinatorial (&delta;, &varepsilon;)-SV identifiability theory under optical coalescence and pair it with a certified 0.00%-gap branch-and-bound integer linear program (ILP) for multi-color motif panel design, supported by Lean 4.33.1 formal verification (<code>0 sorry</code>) and 1.6 &times; 10<sup>6</sup> exact <code>__int128</code> fuzz trials (0 mismatches). First, using half-integer double-stranded motif midpoints (eliminating (<em>k</em> &minus; 1)-bp inversion drift) and proving physical 180&deg; rotation equivariance for point-spread-function centroid superposition versus left-anchor failure, we derive necessary and sufficient (&delta;, &varepsilon;)-invisibility criteria for inversions (including a dihedral &varepsilon; = 0 orbit-collapse lemma and two boundary-coalescence anomalies: zero-observed-label cluster splitting and exact &varepsilon; = 0 two-color bridge hiding). Second, for any inverted-LCR locus <em>G</em> = <em>F<sub>L</sub> R C</em> rc(<em>R</em>) <em>F<sub>R</sub></em> undergoing NAHR at arbitrary homologous offset <em>t</em> &isin; [0..<em>L<sub>R</sub></em>], we prove the exact nucleotide-level identity Inv(<em>a</em>(<em>t</em>), <em>b</em>(<em>t</em>))(<em>G</em>) = <em>F<sub>L</sub> R</em> rc(<em>C</em>) rc(<em>R</em>) <em>F<sub>R</sub></em>: all LCR motif labels satisfy <em>v<sub>L</sub></em> = <em>v<sub>R</sub></em> identically regardless of repeat length or color count, collapsing identifiability strictly to the unique core <em>C</em>. Third, we classify cross-SV topological aliasing between inversions and unlabeled paired indels and between tandem duplications and generic insertions (including sub-&delta; one-site duplication invisibility for <em>L</em> &le; 2&varepsilon;). As a corollary, 100% of monochromatic (<em>c</em> = 1) two-site core inversions alias to the wild-type reference or a flanking paired indel, whereas 100% of heterochromatic (<em>c</em> &ge; 2) two-site cores are uniquely identifiable for all spacings and all &varepsilon; &ge; 0, while monochromatic multi-enzyme pooling is non-monotone and unconstrained density causes polychromatic bitwise-OR &ldquo;white-out.&rdquo; Fourth, across a 9.238 Mbp five-isochore human GC/CpG-depletion and inverted-LCR benchmark (200 SVs; (&delta;, &varepsilon;) = (1000, 50) bp), 49.1% (80/163) of reference-departing <code>CTTAAG</code> (<code>DLE-1</code>) calls suffer cross-SV confusion, leaving only 41.5% (83/200) uniquely identifiable (33% on NAHR inversions). Solving our subset-linearized ILP across <code>REBASE-40</code> and all C(2080, 3) &approx; 1.50 &times; 10<sup>9</sup> canonical 6-mer triples to 0.00% gap raises unique SV identifiability at zero added coalescence (&le; 98.6/Mbp) to 57.5% (<em>HpaI</em> + <em>XhoI</em>) and 64.5% (3-color 6-mers), and under a two-enzyme coalescence budget (&le; 161.2/Mbp) to 70.5% (<em>HpaI</em> + <em>XhoI</em> + <em>ClaI</em>) and 74.5% globally, lifting NAHR inversion identifiability from 33% to 73%.</p><p><strong>Availability and implementation:</strong> C++20 exact solvers and fuzzers, zero-code-reuse pure-Python <code>Fraction</code> verifiers, the public <code>T2T-CHM13v2.0</code> / GIAB <code>HG002</code> FASTA+VCF runner, certificates, and Lean 4.33.1 proofs are archived in the attached verification bundle and at <a href=\"https://github.com/coracle-us/conjectures\">https://github.com/coracle-us/conjectures</a> under <code>compbio/03-sv-motif-identifiability/</code> and <code>preprints/61-sv-motif-identifiability-coalescence/</code>.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "optical genome mapping",
+      "structural variants",
+      "identifiability",
+      "inversions",
+      "non-allelic homologous recombination",
+      "optical coalescence",
+      "integer linear programming",
+      "Lean 4 formal verification"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/coracle-us/conjectures",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

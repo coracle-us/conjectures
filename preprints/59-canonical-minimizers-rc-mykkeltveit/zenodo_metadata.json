@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "title": "Canonical Minimizers Can Beat Every Forward Minimizer at Even k: Exact Rational Optima, Tie-Breaking Parity, and the Reverse-Complement Decycling Dichotomy",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "version": "2.0",
+    "creators": [
+      {
+        "name": "McBee, Jon",
+        "affiliation": "Independent Researcher (Coracle)",
+        "orcid": "0009-0000-7524-4470"
+      }
+    ],
+    "description": "<p><strong>Motivation:</strong> Because genomic DNA is double-stranded, sequence indexing and sketching tools map each <em>k</em>-mer <em>x</em> and its Watson&ndash;Crick reverse complement rc(<em>x</em>) to a shared canonical representative. Recent breakthroughs established near-tight density lower bounds (Kille et al., 2025) and exact minimum-density algorithms (<code>OptMini</code>; Shur et al., 2026) for <em>forward</em> (single-stranded) minimizers, where minimum decycling sets (Mykkeltveit, 1972) form the structural backbone. Whether canonical folding (&rho;(rc(<em>x</em>)) = &rho;(<em>x</em>)) necessarily penalizes minimum achievable sampling density, and whether Mykkeltveit's theorem extends to rc-closed decycling sets (<code>rc-MDS</code>) and double-stranded universal hitting sets (<code>dsUHS</code>), have remained open.</p><p><strong>Results:</strong> Combining exact arbitrary-precision rational dynamic programming over subset lattices (<em>O</em>(<em>n</em><sup>2</sup> 2<sup><em>n</em></sup>) SOS-Zeta DP), <code>dsUHS</code>-pruned monotone-bitset branch-and-bound (<code>Canonical-OptMini</code>), and Lean 4.33.1 formal verification (<code>0 sorry</code>), we resolve both questions across exact finite regimes and uncover sharp even-<em>k</em> versus odd-<em>k</em> parity dichotomies. First, contrary to folklore that canonicalization always degrades or ties minimum density, <em>canonical minimizers strictly outperform every forward minimizer at even k</em> for small windows: on four-letter DNA (<em>q</em> = 4, <em>k</em> = 2), global optimization over all 10! = 3,628,800 canonical orders versus all 16! &approx; 2.09 &times; 10<sup>13</sup> forward orders proves <em>d</em><sub>can</sub><sup>*</sup> = 159/256 &lt; 81/128 = <em>d</em><sub>fwd</sub><sup>*</sup> at <em>w</em> = 2 (&Delta;<sub>rc</sub> = &minus;3/256) and <em>d</em><sub>can,T2</sub><sup>*</sup> = 467/1024 &lt; 469/1024 = <em>d</em><sub>fwd</sub><sup>*</sup> at <em>w</em> = 3 (&Delta;<sub>rc</sub> = &minus;1/512); on binary alphabets (<em>q</em> = 2), canonical minimizers strictly beat all forward minimizers across every window <em>w</em> &isin; {2, &hellip;, 6} at <em>k</em> = 2 and attain Kille et al.'s strengthened bound <em>g'</em><sub>2</sub>(2, <em>k</em>) &isin; {5/8, 37/64, 143/256} tightly at <em>w</em> = 2 for <em>k</em> &isin; {2, 4, 6}, beating all 64! &approx; 1.27 &times; 10<sup>89</sup> forward orders at <em>k</em> = 6. We prove an exact <em>w</em> = 2 vertex-product and homopolymer symmetry-breaking theorem explaining this gain, prove that innermost canonical tie-breaking (Groot Koerkamp and Martayan, 2025) is strictly forward, and resolve the (<em>w</em> even, <em>k</em> odd) palindromic-window parity obstruction. Second, under the half-shifted cyclotomic embedding Z&#771;(<em>x</em>) = &Sigma;<sub><em>j</em>=0</sub><sup><em>k</em>&minus;1</sup> &phi;(<em>x<sub>j</sub></em>) exp(<em>i</em>&pi;(2<em>j</em>+1)/<em>k</em>) (&phi;(a&#772;) = &minus;&phi;(<em>a</em>)), we prove Z&#771;(rc(<em>x</em>)) = &minus;conj(Z&#771;(<em>x</em>)), show why imaginary-axis wedges fail for all <em>k</em> &ge; 3, and discover an exact <code>rc-MDS</code> parity dichotomy: every tested even <em>k</em> achieves classical Mykkeltveit size |rc-MDS(<em>q</em>, <em>k</em>)| = <em>M<sub>q</sub></em><sup>*</sup>(<em>k</em>) (including DNA <em>k</em> = 2, 4: 10, 70), whereas every odd <em>k</em> = 2<em>m</em> + 1 &ge; 3 incurs a strict excess (DNA <em>k</em> = 3: 30 &gt; 24; binary <em>k</em> = 3, 5, 7, 9: +2, +4, +8, &le; +14, refuting naive +2<sup><em>m</em></sup> growth at <em>k</em> = 9), explained by an antisymmetric topological potential theorem forcing all <em>q<sup>m</sup></em> (2<em>m</em>)-palindromes into a reachability antichain. On a 2.0 Mbp five-isochore repeat-rich DNA benchmark (<em>k</em> = 2..16), double-wedge <code>RC-Mykkeltveit-T2</code> reduces density by 7.8%&ndash;12.1% below random canonical minimizers across <em>k</em> &isin; [8..16] (dropping strictly below 2/(<em>w</em>+1) on all even <em>k</em> &ge; 8), while canonical tie-breaking (<code>T2</code>/<code>T3</code>) eliminates read-strand tie discordance whenever &ell; = <em>w</em> + <em>k</em> &minus; 1 is odd (0.000% at (12, 8)) and reduces discordance by up to 191&times; relative to leftmost <code>T1</code> on even &ell;.</p><p><strong>Availability and implementation:</strong> C++20 solvers, independent zero-code-reuse Python <code>Fraction</code> verifiers, certificates, and kernel-verified Lean 4.33.1 proofs are archived in the attached verification bundle and at <a href=\"https://github.com/coracle-us/conjectures\">https://github.com/coracle-us/conjectures</a> under <code>compbio/01-canonical-minimizers/</code> and <code>preprints/59-canonical-minimizers-rc-mykkeltveit/</code>.</p><p><strong>Version 2.0 Update:</strong> Adds Theorem 3.3 (<code>CanonicalForwardObstruction.canonical_forward_kille_obstruction</code>, 360 LOC zero-Mathlib Lean 4.33.1, <code>0 sorry</code>), proving that no Mode-A strand-equivariant forward sampling scheme can attain <em>g<sub>q</sub></em>(2<em>r</em> + 1, 2<em>r</em> + 2) for any <em>r</em> &ge; 1 and even <em>q</em> &ge; 2, contrasted against certified single-stranded DNA forward schemes attaining <em>g</em><sub>4</sub>(3, 4) = 439/1024 and <em>g</em><sub>4</sub>(3, 19) = 3198579280805/8796093022208 (universal across all ordered alphabets <em>q</em> &ge; 1).</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "canonical minimizers",
+      "reverse complement",
+      "minimum decycling sets",
+      "universal hitting sets",
+      "Mykkeltveit embedding",
+      "sampling density",
+      "Lean 4 formal verification",
+      "sequence sketching"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/coracle-us/conjectures",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

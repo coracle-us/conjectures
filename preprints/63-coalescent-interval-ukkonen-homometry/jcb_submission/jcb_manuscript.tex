@@ -1,0 +1,883 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\emergencystretch=1.5em
+
+% Okabe-Ito colorblind-safe palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiGold}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiDark}{HTML}{222222}
+\definecolor{oiGray}{HTML}{666666}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=oiBlue,
+  citecolor=oiBlue,
+  urlcolor=oiBlue,
+  pdftitle={Exact Unoriented Colored Interval Ukkonen Theory, Re-Entrant δ-Coalescence Phase Oscillations, and Two-Color Homometric Sets},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\clip}{\mathrm{clip}}
+\newcommand{\win}{\mathrm{win}}
+\newcommand{\circm}{\mathrm{circ}}
+
+\begin{document}
+
+% =====================================================================
+% TITLE & JOURNAL OF COMPUTATIONAL BIOLOGY SINGLE-PARAGRAPH ABSTRACT
+% =====================================================================
+\begin{center}
+{\Large\bfseries Exact Unoriented Colored Interval Ukkonen Theory, Re-Entrant $\delta$-Coalescence Phase Oscillations, and Two-Color Homometric Sets}
+
+\vspace{0.16in}
+{\large Jon McBee$^{*}$}
+
+\vspace{0.06in}
+{\normalsize Independent Researcher (Coracle) \quad $\cdot$ \quad \texttt{jon@coracle.us} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}}
+
+\vspace{0.06in}
+{\small\textit{Target Journal:} Journal of Computational Biology \quad $\cdot$ \quad \textit{Article Type:} Research Article (Preprint \#63 $\cdot$ December 28, 2026)}
+\end{center}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.10in}
+
+\noindent\textbf{Abstract.}
+Physical genome mapping technologies---including optical restriction mapping and nanochannel fluorescent nick-labeling---represent chromosomes as unoriented colored interval maps $M = (C_1, \Delta_1, \dots, \Delta_{m-1}, C_m)$ observed through finite-span sub-barcodes or pairwise inter-site distances under a spatial resolution threshold $\delta \ge 0$ below which neighboring markers coalesce. Unlike discrete sequence assembly, where Ukkonen's $q$-gram theorem and read-length thresholds vary predictably with repeat length, exact reconstructibility for continuous unoriented interval maps under $\delta$-coalescence has lacked a closed-form theory. Here we establish three foundational results supported by exhaustive C++20 verification, independent zero-code-reuse Python exact rational checks, and a zero-Mathlib Lean~4.33.1 formalization (\path{CoalescentAssembly.lean}, $861$\,LOC, zero \texttt{sorry}). First, we prove an exact inclusion--exclusion duality between continuous Lebesgue sliding-window spectra and site-clipped sub-barcode multisets, and establish the \emph{Exact Unoriented Colored Interval Ukkonen Theorem}: $M$ is uniquely reconstructible up to reversal from span-$W$ sub-barcodes if and only if $W \ge W^*(M) \in \QQ_{\ge 0}$, computed in $O(m^4)$ exact rational operations via extended continuous $\kappa$-inversions (Move~I) and continuous-coordinate interleaved or three-anchor transpositions (Move~II), verified with zero mismatches across $12{,}003$ backtracking instances; notably, $W^*(M)$ need not belong to the sub-barcode spans of $M$ (\emph{negative-evidence resolution}). Second, we prove that $W^*(G, \delta)$ is severely non-monotone in $\delta$, exhibiting an explicit $63$-site monochromatic four-phase re-entrant oscillation ($12{,}805 \to 61{,}950 \to 13{,}900 \to 61{,}950$\,bp), arbitrary finite $\{\mathrm{LOW}, \mathrm{HIGH}\}^{K+1}$ phase sequences with unbounded $\Theta(N)$ jump/drop ratios, and downward drops starting directly from $\delta = 0$ via \emph{core-symmetrization repeat annihilation} across four coalescence operators. Third, via Rosenblatt--Seymour polynomial factorization, we show why $62/62$ ($100\%$) of non-monochromatic two-colorings eliminate all $n = 6$ ($d \le 13$) homometric pairs whereas prime $n = 7, d = 12$ admits surviving two-color homometric sets by pairing cyclotomic factors with reciprocal non-cyclotomic virtual factors $(1 - z^2 + z^3)$ and $(1 - z + z^3)$, prove $7 \to 6$ centroid-coalescent impossibility at $\delta = 2$ on $\ZZ$, and identify the minimal $8 \to 6$ centroid ($d = 22$), $7 \to 6$ left-anchor ($d = 22$), and well-separated $\delta$-quantized ($n = 3$ and $n = 4$ at $d = 7$) collisions.
+
+\vspace{0.07in}
+\noindent\textbf{Keywords:} genome map assembly; Ukkonen's theorem; bidirected de Bruijn graphs; optical site coalescence; homometric point sets; turnpike problem; Lean~4 formal verification
+
+\vspace{0.05in}
+{\raggedright\noindent\textbf{Availability:} C++20 solvers, independent Python \texttt{fractions.Fraction} verifiers, and Lean~4.33.1 proofs are openly archived at \url{https://github.com/coracle-us/conjectures} under \path{compbio/05-coalescent-homometric-graphs/} and \path{preprints/63-coalescent-interval-ukkonen-homometry/}.\par}
+
+\vspace{0.09in}
+\hrule
+\vspace{0.12in}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Long-range physical genome mapping---spanning single-molecule optical restriction mapping \cite{Schwartz1993,Waterman1995,Valouev2006} and nanochannel array fluorescent motif labeling \cite{Lam2012,Mendelowitz2014}---bridges structural-variation discovery and chromosome-scale scaffolding across repetitive regions inaccessible to short-read sequencing. Mathematically, an idealized chromosome map is an unoriented linear sequence of $m$ colored point markers separated by positive rational physical distances,
+\begin{equation}
+\label{eq:mapdef}
+M \;=\; (C_1, \Delta_1, C_2, \Delta_2, \dots, \Delta_{m-1}, C_m), \qquad C_i \in \{1, \dots, \kappa\}, \quad \Delta_i \in \QQ_{>0},
+\end{equation}
+where $C_i$ encodes the enzymatic motif channel (or merged multi-color bitmask) at coordinate $x_i = \sum_{r=1}^{i-1} \Delta_r$ ($x_1 = 0$, total map span $L(M) = x_m$), and global reversal $\rev(M) = (C_m, \Delta_{m-1}, \dots, \Delta_1, C_1)$ represents the indistinguishable opposite DNA orientation ($M \cong \rev(M)$). Depending on the experimental protocol, $M$ is observed either through \emph{bounded-span molecule reads}---yielding unoriented contiguous sub-barcodes of physical span at most $W$---or through \emph{complete pairwise inter-site distances} (partial digests), corresponding to the classical turnpike and homometric point-set problem originating in X-ray crystallography \cite{Patterson1944,Rosenblatt1982,Skiena1990,Lemke2003}.
+
+For discrete strings over a finite alphabet, the exact combinatorial conditions for unique assembly from fixed-length substrings are classical. Ukkonen \cite{Ukkonen1992} proved that two strings share the same $q$-gram spectrum if and only if they are connected by elementary transpositions across interleaved $(q-1)$-mer direct repeats (including triple repeats). Kotzig \cite{Kotzig1968} characterized transformations between Eulerian tours in $4$-valent graphs via $\kappa$-inversions, and Pevzner \cite{Pevzner1995} formulated physical mapping via alternating Eulerian cycles in colored multigraphs. For double-stranded shotgun sequence assembly, Medvedev, Georgiou, Myers, and Brudno \cite{Medvedev2007} and Medvedev and Brudno \cite{Medvedev2009} formalized bidirected de Bruijn overlap models, Nagarajan and Pop \cite{Nagarajan2009} analyzed the parametric complexity of sequence assembly, and Bresler, Bresler, and Tse \cite{Bresler2013} established exact read-length thresholds governed by bridged interleaved and inverted repeats.
+
+Transferring these discrete string guarantees to physical interval maps under finite optical or imaging resolution exposes three unresolved mathematical problems:
+\begin{enumerate}
+  \item \textbf{Continuous unoriented interval Ukkonen theory and negative evidence:} Unlike unit-step nucleotide characters, interval maps alternate zero-width colored markers with arbitrary rational intervals $\Delta_i \in \QQ_{>0}$. Consequently, two occurrences of a site pattern $R$ also share continuous empty-backbone extensions into their flanking intervals, and distinct experimental models either clip sub-barcodes strictly at flanking sites ($\mathcal{S}_{\le W}^{\clip}(M)$) or observe continuous fixed-width windows $(t, t+W)$ along the molecule ($\mathcal{S}_W^{\win}(M)$). No polynomial-time closed form in $m$ (independent of the bit-size or common denominator of $\Delta_i$) has previously characterized the exact rational threshold $W^*(M)$ for unoriented colored interval maps, nor was it recognized that $W^*(M)$ can lie outside the set of sub-barcode spans of $M$ itself.
+  \item \textbf{Monotonicity versus phase oscillations under $\delta$-coalescence:} Every optical camera or nanochannel detector possesses a finite spatial resolution limit $\delta > 0$ (typically $0.5$--$1.5$\,kbp in diffraction-limited imaging) below which adjacent markers separated by $< \delta$ coalesce into a single observed peak \cite{Valouev2006,Lam2012,Mendelowitz2014}. A widespread heuristic assumption is that coarsening resolution ($\delta_1 < \delta_2$) behaves monotonically---either uniformly degrading map specificity (increasing $W^*$) or at worst reducing $W^*$ by a bounded constant factor. Whether $W^*(G, \delta)$ can decrease from exact ground truth $\delta_1 = 0$ under reversal-symmetric centroid coalescence, or oscillate repeatedly between low and high read-span regimes as $\delta$ increases, has remained open.
+  \item \textbf{Multicolor, $\delta$-coalescent, and $\delta$-quantized homometric barriers:} In exact turnpike theory ($\delta = 0, \kappa = 1$), every set of $n \le 5$ points on $\RR$ is uniquely determined up to congruence by its $\binom{n}{2}$ pairwise distances, whereas non-congruent homometric pairs begin at $n = 6$ and minimal integer diameter $d = 11$ \cite{Rosenblatt1982,Skiena1990}. Modern multi-label assays \cite{Lam2012} introduce two or more orthogonal nicking colors to suppress digest collisions, while finite spatial resolution simultaneously coalesces close markers and quantizes inter-site distances. The algebraic threshold at which two-color labeling fails to eliminate homometricity, as well as the exact minimal collisions induced by centroid coalescence, left-anchor coalescence, and $\delta$-quantization, require exact polynomial and parity analysis.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theorems, explicit extremal witnesses, and computational and formal verification anchors.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.8cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+Result & Mathematical Statement & Computational \& Lean~4.33.1 Anchors \\
+\midrule
+Window--Sub-Barcode Duality (Thm.~\ref{thm:duality}) & Circular open-window spectrum $\mathcal{S}_W^{\win,\mathrm{open}}(G_1)=\mathcal{S}_W^{\win,\mathrm{open}}(G_2) \iff L_1=L_2 \land \mathcal{S}_{<W}^{\clip}(G_1)=\mathcal{S}_{<W}^{\clip}(G_2)$ & Python \texttt{Fraction} Check~1 (piecewise Lebesgue) \\
+\addlinespace[2pt]
+Palindrome Cancellation \& Flip (Lem.~\ref{lem:flip}) & $X \mathbin{++} U \mathbin{++} Z = \rev(Z) \mathbin{++} U \mathbin{++} \rev(X)$ ($X\ne\rev(Z)$) $\implies \rev(U)=U$; $k$-spectrum invariance $\forall k\le |R|{+}1$ & Lean~4.33.1: \texttt{append\_eq\_rev\_append\_imp\_pal}, \texttt{unoriented\_inverted\_repeat\_flip\_theorem} \\
+\addlinespace[2pt]
+Interval Ukkonen Theorem (Thm.~\ref{thm:ukkonen}) & Exact rational $W^*(M) \in \QQ_{\ge 0}$ in $O(m^4)$ via extended Move~I $\kappa$-inversions \& continuous Move~II swaps & \textbf{12,003 / 12,003} C++20 exact tests + $250/250$ rational Python Check~2 ($0$ mismatches) \\
+\addlinespace[2pt]
+Negative-Evidence Resolution (Prop.~\ref{prop:negev}) & $M=(1\xrightarrow{3}3\xrightarrow{2}2\xrightarrow{1}3)$ has positive spans $\{1,2,3,5,6\}$, yet $W^*(M)=4 \notin \spn^+(M)$ & Python Check~2 (exact backtracking + algebraic $W^*$) \\
+\addlinespace[2pt]
+Re-Entrant Phase Oscillations (Thm.~\ref{thm:oscillation}) & $63$-site $1$-color map oscillates $12{,}805 \to 61{,}950 \to 13{,}900 \to 61{,}950$\,bp; realizes any $\{\mathrm{LOW},\mathrm{HIGH}\}^{K+1}$ & $63$-site in C++20 + Python Check~3; $13$-site discrete jump in Lean (\texttt{rawUp\_at\_delta2\_ambiguous\_up\_to\_k4}) \\
+\addlinespace[2pt]
+Core-Symmetrization Drop from $\delta{=}0$ (Thm.~\ref{thm:coresym}) & $11$-site integer map drops $W^*(G,0)=38 \to W^*(G,5)=30$ ($[10,1,4,9] \to [12,12]$); all $4$ modes drop & Lean~4.33.1: \texttt{rawDown\_at\_delta0\_ambiguous\_k3}, \texttt{rawDown\_at\_delta5\_symmetrizes\_core}; Check~5 \\
+\addlinespace[2pt]
+Multicolor Homometric Hierarchy (Thm.~\ref{thm:multicolor}) & $n=6, d\le 13$: $62/62$ ($100\%$) $2$-color elimination; prime $n=7, d=12$: $8$ surviving $2$-colorings; $n=9, d=11$: $3$-color & C++20 \texttt{probe\_c\_homometric.cpp}, \texttt{probe\_bc\_deep.cpp} + Python Check~4 \\
+\addlinespace[2pt]
+$7\to 6$ Centroid Impossibility at $\delta{=}2$ (Thm.~\ref{thm:cent76}) & No $7$-pt integer sets collapsing $7\to 6$ under $T_2^{\mathrm{cent}}$ can be non-congruently homometric at any diameter & Analytic mod-$1$/second-moment proof + exhaustive C++20 verification ($d\le 25$) \\
+\addlinespace[2pt]
+Minimal $\delta$-Coalescent / Quantized Sets (Thm.~\ref{thm:coalhom}) & Minimal $\delta{=}2$ collisions: $8\to 6$ Centroid ($d=22$), $7\to 6$ Left-Anchor ($d=22$), $n=3,4$ Quantized ($d=7$) & Lean~4.33.1: \texttt{rawHom\_coalescent\_homometric\_at\_delta2}; C++20 + Python Check~4 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:summary} summarizes our main results across Sections~\ref{sec:ukkonen}--\ref{sec:lean} and their independent formal and computational verification layers.
+
+% =====================================================================
+% SECTION 2: WINDOW DUALITY & EXACT UNORIENTED COLORED INTERVAL UKKONEN
+% =====================================================================
+\section{Window--Sub-Barcode Duality and Exact Unoriented Interval Ukkonen Theory}
+\label{sec:ukkonen}
+
+\subsection{Colored Interval Maps and Sliding-Window \texorpdfstring{vs.\ }{vs. }Site-Clipped Spectra}
+A \emph{linear colored interval map} with $m \ge 1$ sites is a sequence $M = (C_1, \Delta_1, \dots, \Delta_{m-1}, C_m)$ with site colors $C_i \in \ZZ_{\ge 1}$ and inter-site gaps $\Delta_i \in \QQ_{>0}$, placing marker $i$ at coordinate $x_i = \sum_{r=1}^{i-1} \Delta_r \in [0, L(M)]$ where $L(M) = \sum_{r=1}^{m-1} \Delta_r$. Its canonical unoriented representative is $M^{\can} = \min_{\mathrm{lex}}(M, \rev(M))$. For any $1 \le a \le b \le m$, the contiguous sub-barcode $M[a..b] = (C_a, \Delta_a, \dots, \Delta_{b-1}, C_b)$ has physical span $\spn(M[a..b]) = x_b - x_a = \sum_{r=a}^{b-1} \Delta_r$ (with $\spn(M[a..a]) = 0$). Given $W \in \QQ_{\ge 0}$, the \emph{site-clipped sub-barcode spectrum} $\mathcal{S}_{\le W}^{\clip}(M)$ (respectively $\mathcal{S}_{<W}^{\clip}(M)$ for $W > 0$) is the multiset of canonical sub-barcodes $\{M[a..b]^{\can} : 1 \le a \le b \le m,\; \spn(M[a..b]) \le W\}$ (respectively $< W$).
+
+Similarly, a \emph{circular colored interval map} $G = (C_1, \Delta_1, \dots, C_m, \Delta_m)$ on $\RR / L\ZZ$ of circumference $L(G) = \sum_{i=1}^m \Delta_i > 0$ places colored sites at circular coordinates $x_1 = 0, x_{i+1} = x_i + \Delta_i \bmod L(G)$. For $0 < W < L(G)$, $\mathcal{S}_{<W}^{\clip}(G)$ (respectively $\mathcal{S}_{\le W}^{\clip}(G)$) collects all canonical cyclic site-to-site blocks $G[a..a+r]^{\can}$ ($1 \le a \le m$, $r \ge 0$, indices modulo $m$) of physical span $< W$ (respectively $\le W$). In contrast, the \emph{continuous open sliding-window Lebesgue spectrum} $\mathcal{S}_W^{\win,\mathrm{open}}(G)$ records, as $t$ varies uniformly over $[0, L(G))$ with Lebesgue measure $dt$, the measure of empty windows $(t, t+W) \cap \{x_1, \dots, x_m\} = \emptyset$ together with, for every canonical sub-barcode $B^{\can}$ of span $s < W$, the exact Lebesgue overhang-multiplicity density of $\{u(t), W - s - u(t)\}$ over those $t$ for which $(t, t+W)$ intersects $G$ in $\{B, \rev(B)\}$ (oriented by the canonical end of $B$ when $B \ne \rev(B)$, and folded onto $(0, (W-s)/2)$ when $B = \rev(B)$). The closed-window spectrum $\mathcal{S}_W^{\win,\mathrm{closed}}(G)$ analogously uses $[t, t+W]$, augmenting the interior Lebesgue overhang profile with discrete boundary count atoms where $t$ or $t+W$ coincides with a site ($u = 0$ or $v = 0$).
+
+Our first theorem proves that knowing continuous overhang profiles adds zero information beyond circumference $L(G)$ and the purely combinatorial site-clipped multiset.
+
+\begin{theorem}[Window--Sub-Barcode Inclusion--Exclusion Duality]
+\label{thm:duality}
+Let $G_1, G_2$ be circular colored interval maps and let $0 < W < \min(L(G_1), L(G_2))$. Then
+\begin{equation}
+\label{eq:duality}
+\mathcal{S}_W^{\win,\mathrm{open}}(G_1) \;=\; \mathcal{S}_W^{\win,\mathrm{open}}(G_2)
+\quad\Longleftrightarrow\quad
+L(G_1) = L(G_2) \;\land\; \mathcal{S}_{<W}^{\clip}(G_1) = \mathcal{S}_{<W}^{\clip}(G_2),
+\end{equation}
+and for closed windows $[t, t+W]$, $\mathcal{S}_W^{\win,\mathrm{closed}}(G_1) = \mathcal{S}_W^{\win,\mathrm{closed}}(G_2)$ if and only if $L(G_1) = L(G_2)$ and $\mathcal{S}_{\le W}^{\clip}(G_1) = \mathcal{S}_{\le W}^{\clip}(G_2)$.
+\end{theorem}
+\begin{proof}
+Fix a circular map $G$ of circumference $L > W$ and an occurrence $G[a..b]$ of a sub-barcode $B$ of physical span $s = \spn(B) < W$, flanked immediately by circular gaps $d_1 = \Delta_{a-1} > 0$ on the left and $d_2 = \Delta_b > 0$ on the right. As $t$ sweeps across $[0, L)$, the open window $(t, t+W)$ intersects $G$ in \emph{exactly} the site block $G[a..b]$ if and only if the left overhang $u = (x_a - t) \bmod L$ satisfies $0 < u < d_1$ and the right overhang $v = W - s - u$ satisfies $0 < v < d_2$, i.e., $u \in I(d_1, d_2) := (\max(0, W - s - d_2),\, \min(W - s, d_1))$, where $(p, q) := \emptyset$ whenever $p \ge q$.
+
+We verify that for all $d_1, d_2 > 0$ and all $u \in (0, W - s) \setminus \{d_1, W - s - d_2\}$,
+\begin{equation}
+\label{eq:incexc}
+\mathbf{1}_{I(d_1, d_2)}(u) \;=\; \mathbf{1}_{(0, W-s)}(u) \;-\; \mathbf{1}_{(d_1, W-s)}(u) \;-\; \mathbf{1}_{(0, W-s-d_2)}(u) \;+\; \mathbf{1}_{(d_1, W-s-d_2)}(u).
+\end{equation}
+Indeed, in \textbf{Case~1} ($d_1 + s + d_2 \ge W$), we have $W - s - d_2 \le d_1$, so $(d_1, W - s - d_2) = \emptyset$, while $(0, W - s - d_2) \cap (0, W - s)$ and $(d_1, W - s) \cap (0, W - s)$ are disjoint open subintervals of $(0, W - s)$ whose removal leaves $I(d_1, d_2)$ up to at most two boundary points of measure zero. In \textbf{Case~2} ($d_1 + s + d_2 < W$), no length-$W$ open window isolates $G[a..b]$ ($I(d_1, d_2) = \emptyset$), and $0 < d_1 < W - s - d_2 < W - s$; checking the three open subintervals $(0, d_1)$, $(d_1, W - s - d_2)$, and $(W - s - d_2, W - s)$ gives $1 - 0 - 1 + 0 = 0$, $1 - 1 - 1 + 1 = 0$, and $1 - 1 - 0 + 0 = 0$, so~\eqref{eq:incexc} vanishes almost everywhere.
+
+Crucially, on $(0, W - s)$, the second term $\mathbf{1}_{(d_1, W-s)}$ is nonzero if and only if $s + d_1 < W$, in which case the $1$-site left extension $G[a-1..b]$ belongs to $\mathcal{S}_{<W}^{\clip}(G)$; the third term $\mathbf{1}_{(0, W-s-d_2)}$ is nonzero if and only if $s + d_2 < W$, in which case the $1$-site right extension $G[a..b+1]$ belongs to $\mathcal{S}_{<W}^{\clip}(G)$; and the fourth term $\mathbf{1}_{(d_1, W-s-d_2)}$ is nonzero if and only if $d_1 + s + d_2 < W$, in which case the $2$-site extension $G[a-1..b+1]$ belongs to $\mathcal{S}_{<W}^{\clip}(G)$. Summing~\eqref{eq:incexc} over all occurrences of $\{B, \rev(B)\}$ (applying $u \mapsto W - s - u$ when orienting $\rev(B) \ne B$, and folding around $(W - s)/2$ when $B = \rev(B)$, while summing over the flanking colors $C_{a-1}, C_{b+1}$) expresses the exact Lebesgue overhang profile of $B^{\can}$ as a universal linear functional of the counts in $\mathcal{S}_{<W}^{\clip}(G)$ of $B^{\can}$ and its $1$-site and $2$-site extensions of span $< W$. Since empty-window measure equals $L(G)$ minus the integral of all non-empty overhang profiles, $L(G_1) = L(G_2)$ and $\mathcal{S}_{<W}^{\clip}(G_1) = \mathcal{S}_{<W}^{\clip}(G_2)$ imply $\mathcal{S}_W^{\win,\mathrm{open}}(G_1) = \mathcal{S}_W^{\win,\mathrm{open}}(G_2)$.
+
+Conversely, suppose $\mathcal{S}_W^{\win,\mathrm{open}}(G_1) = \mathcal{S}_W^{\win,\mathrm{open}}(G_2)$. Total window measure over $[0, L)$ immediately forces $L(G_1) = L(G_2) = L$. Since $W < L$, every sub-barcode of span $< W$ contains at most $m_{\max} = \max(m_1, m_2)$ sites. We recover the multiplicity $\#_{\clip}(B^{\can})$ in $\mathcal{S}_{<W}^{\clip}$ by downward induction on site cardinality $r = |B|$ from $m_{\max}$ down to $1$: for $|B| = r$ and $\spn(B) = s < W$, every $1$-site and $2$-site extension of $B$ of span $< W$ has $r + 1$ or $r + 2$ sites, so its multiplicity in $\mathcal{S}_{<W}^{\clip}$ is already equal in $G_1$ and $G_2$ by the induction hypothesis. Subtracting those determined extension terms in~\eqref{eq:incexc} from the shared overhang density of $B^{\can}$ leaves $\#_{\clip}(B^{\can}) \cdot \mathbf{1}_{(0, W-s)}$ (or $2\,\#_{\clip}(B^{\can}) \cdot \mathbf{1}_{(0, (W-s)/2)}$ when $B = \rev(B)$); because $W - s > 0$, this uniquely determines $\#_{\clip}(B^{\can})$. For closed windows $[t, t+W]$, open interiors determine $\mathcal{S}_{<W}^{\clip}(G)$ as above, exact-span sub-barcodes $\spn(B) = W$ appear precisely as two-sided boundary atoms $u = v = 0$ in $\mathcal{S}_W^{\win,\mathrm{closed}}(G)$, and one-sided boundary atoms ($u = 0, v = W - s > 0$ or $u = W - s > 0, v = 0$ for $s < W$) occur if and only if $s + d_2 > W$ (respectively $s + d_1 > W$), whose counts are determined by $\#_{\clip}(B^{\can})$ minus the number of right (respectively left) $1$-site extensions of $B$ of span $\le W$ in $\mathcal{S}_{\le W}^{\clip}(G)$.
+\end{proof}
+
+\subsection{Discrete Palindrome Cancellation and the Exact Interval Ukkonen Theorem}
+To pass rigorously between unoriented continuous interval maps and parity-locked discrete token sequences without restrictive equal-flank assumptions, we first isolate two purely algebraic word-combinatorial lemmas formalized constructively in Lean~4.33.1 (\path{CoalescentAssembly.lean}). For a finite word $w \in \Sigma^*$, write $\rev(w)$ for its reversal and $\mathcal{W}_k^{\mathrm{un}}(w)$ for its multiset of unoriented contiguous $k$-windows $\{u, \rev(u)\}$.
+
+\begin{lemma}[Universal Palindrome Cancellation and Inverted-Repeat Flip]
+\label{lem:flip}
+Let $\Sigma$ be any alphabet with decidable equality (formalized in Lean~4.33.1 as \path{append_eq_rev_append_imp_pal}, \path{flank_eq_rev_flank_imp_pal}, and \path{unoriented_inverted_repeat_flip_theorem}).
+\begin{enumerate}
+  \item For any $U, Z \in \Sigma^*$ with $|Z| > 0$, if $U \mathbin{++} Z = \rev(Z) \mathbin{++} U$, then $\rev(U) = U$. Consequently, for arbitrary (not necessarily equal-length) flanks $X, Z \in \Sigma^*$ satisfying $X \ne \rev(Z)$, $X \mathbin{++} U \mathbin{++} Z = \rev(Z) \mathbin{++} U \mathbin{++} \rev(X)$ forces $\rev(U) = U$.
+  \item Let $X, R, Y, Z \in \Sigma^*$ satisfy $Y \ne \rev(Y)$ and $X \ne \rev(Z)$. Then $G_1 = X \mathbin{++} R \mathbin{++} Y \mathbin{++} \rev(R) \mathbin{++} Z$ and $G_2 = X \mathbin{++} R \mathbin{++} \rev(Y) \mathbin{++} \rev(R) \mathbin{++} Z$ satisfy $\mathcal{W}_k^{\mathrm{un}}(G_1) = \mathcal{W}_k^{\mathrm{un}}(G_2)$ for every $0 \le k \le |R| + 1$, while $G_1 \ne G_2$ and $G_1 \ne \rev(G_2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(1), we induct on $|U|$. If $|U| \le |Z| = |\rev(Z)|$, then $U \mathbin{++} Z = \rev(Z) \mathbin{++} U$ implies $\rev(Z) = U \mathbin{++} W$ and $Z = W \mathbin{++} U$ for some $W \in \Sigma^*$; reversing the first relation yields $Z = \rev(W) \mathbin{++} \rev(U)$, and since $|\rev(W)| = |W|$, prefix cancellation gives $\rev(U) = U$. If $|U| > |Z|$, then $U = \rev(Z) \mathbin{++} V = V \mathbin{++} Z$ with $|V| = |U| - |Z| < |U|$ (since $|Z| > 0$), so $V \mathbin{++} Z = \rev(Z) \mathbin{++} V$; by the induction hypothesis $\rev(V) = V$, whence $\rev(U) = \rev(\rev(Z) \mathbin{++} V) = \rev(V) \mathbin{++} Z = V \mathbin{++} Z = U$. When $X \mathbin{++} U \mathbin{++} Z = \rev(Z) \mathbin{++} U \mathbin{++} \rev(X)$ with $X \ne \rev(Z)$, we cannot have $|X| = |\rev(Z)|$; if $|X| < |\rev(Z)|$, writing $\rev(Z) = X \mathbin{++} W$ ($|W| > 0$) gives $Z = \rev(W) \mathbin{++} \rev(X)$ and $(U \mathbin{++} \rev(W)) \mathbin{++} \rev(X) = (W \mathbin{++} U) \mathbin{++} \rev(X)$, so right-canceling $\rev(X)$ yields $U \mathbin{++} \rev(W) = \rev(\rev(W)) \mathbin{++} U$, forcing $\rev(U) = U$ (symmetrically when $|X| > |\rev(Z)|$).
+
+For~(2), let $K(R, Y) = R \mathbin{++} Y \mathbin{++} \rev(R)$, which satisfies $\rev(K(R, Y)) = K(R, \rev(Y))$. For any $k = n + 1$ with $n \le |R|$, every $(n+1)$-window of $X \mathbin{++} K(R, Y) \mathbin{++} Z$ either begins inside $X$---depending only on $X$ and the length-$n$ prefix of $K(R, Y)$, which is the first $n$ symbols of $R$ in both $G_1$ and $G_2$---or lies inside $K(R, Y) \mathbin{++} Z$. Reversing $K(R, Y) \mathbin{++} Z$ preserves unoriented $(n+1)$-window counts and yields $\rev(Z) \mathbin{++} K(R, \rev(Y))$, whose windows starting in $\rev(Z)$ again see only the first $n$ symbols of $R$, while $\mathcal{W}_{n+1}^{\mathrm{un}}(K(R, \rev(Y))) = \mathcal{W}_{n+1}^{\mathrm{un}}(\rev(K(R, Y))) = \mathcal{W}_{n+1}^{\mathrm{un}}(K(R, Y))$. Forward distinctness $G_1 \ne G_2$ follows by canceling $X \mathbin{++} R$ and $\rev(R) \mathbin{++} Z$ from $Y \ne \rev(Y)$. Finally, if $G_1 = \rev(G_2) = \rev(Z) \mathbin{++} K(R, Y) \mathbin{++} \rev(X)$, part~(1) forces $K(R, Y) = \rev(K(R, Y)) = K(R, \rev(Y))$, contradicting $Y \ne \rev(Y)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ================= PANEL A: Move I & Move II Geometry =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.05,4.68) {A. Move~I $\kappa$-Inversion \& Move~II Arc Swap};
+
+    % --- Move I sub-box (top) ---
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,2.30) rectangle (8.05,4.42);
+    \node[anchor=west,font=\scriptsize\bfseries,oiBlue] at (0.12,4.18) {Move~I: Extended $\kappa$-Inversion on Disjoint $(R,\rev(R))$};
+
+    % Chromosome backbone line
+    \draw[thick,oiDark] (0.20,3.26) -- (7.85,3.26);
+    % Flanks X and Z
+    \node[font=\scriptsize] at (0.40,3.48) {$X$};
+    \node[font=\scriptsize] at (7.65,3.48) {$Z$};
+
+    % Shaded extended repeat spans around R and rev(R)
+    \fill[oiSky!35] (0.95,3.12) rectangle (1.45,3.40);
+    \fill[oiBlue!28] (1.45,3.12) rectangle (2.35,3.40);
+    \fill[oiSky!35] (2.35,3.12) rectangle (2.80,3.40);
+
+    \fill[oiSky!35] (5.20,3.12) rectangle (5.65,3.40);
+    \fill[oiBlue!28] (5.65,3.12) rectangle (6.55,3.40);
+    \fill[oiSky!35] (6.55,3.12) rectangle (7.05,3.40);
+
+    % Asymmetric core Y (generous width 1.70cm so Y != rev(Y) fits comfortably!)
+    \fill[oiOrange!22] (3.15,3.10) rectangle (4.85,3.42);
+    \draw[thick,oiOrange] (3.15,3.10) rectangle (4.85,3.42);
+    \node[font=\scriptsize\bfseries,oiOrange!85!black] at (4.00,3.26) {$Y \ne \rev(Y)$};
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},thick,oiOrange] (3.30,3.56) to[bend left=22] node[above,font=\tiny] {flip $Y \leftrightarrow \rev(Y)$} (4.70,3.56);
+
+    % Site markers bounding R and rev(R)
+    \foreach \xx in {0.65, 1.45, 1.90, 2.35, 3.15, 4.85, 5.65, 6.10, 6.55, 7.35} {
+      \fill[oiDark] (\xx,3.26) circle (1.5pt);
+    }
+    \node[font=\scriptsize\bfseries,oiBlue!90!black] at (1.90,3.58) {$R$};
+    \node[font=\scriptsize\bfseries,oiBlue!90!black] at (6.10,3.58) {$\rev(R)$};
+    \node[font=\tiny,oiDark] at (1.05,2.94) {$\Delta_{i-1}$};
+    \node[font=\tiny,oiDark] at (2.75,2.94) {$\Delta_{i+r-1}$};
+    \node[font=\tiny,oiDark] at (5.25,2.94) {$\Delta_{j-r}$};
+    \node[font=\tiny,oiDark] at (6.95,2.94) {$\Delta_j$};
+
+    % Brace / formula for Move I
+    \draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},oiBlue,thick] (0.95,2.72) -- (2.80,2.72);
+    \node[anchor=west,font=\tiny,oiDark] at (0.14,2.47) {$L_{\mathrm{inv}} = \min(\Delta_{i-1},\Delta_j) + \spn(R) + \min(\Delta_{i+r-1},\Delta_{j-r})$};
+
+    % --- Move II sub-box (bottom) ---
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,0.00) rectangle (8.05,2.14);
+    \node[anchor=west,font=\scriptsize\bfseries,oiGreen!80!black] at (0.12,1.90) {Move~II: Continuous Interleaved \& $3$-Anchor Swap};
+
+    % Unfolded circular ring [0, C_len)
+    \draw[thick,oiDark] (0.35,1.16) -- (7.65,1.16);
+    \draw[thick,oiDark,dashed] (0.12,1.16) -- (0.35,1.16);
+    \draw[thick,oiDark,dashed] (7.65,1.16) -- (7.88,1.16);
+
+    % Repeat windows u at s1, s2 (oiBlue) and v at t1, t2 (oiGreen)
+    \fill[oiBlue!25] (0.85,1.04) rectangle (1.85,1.28);
+    \fill[oiGreen!25] (2.50,1.04) rectangle (3.50,1.28);
+    \fill[oiBlue!25] (4.20,1.04) rectangle (5.20,1.28);
+    \fill[oiGreen!25] (5.85,1.04) rectangle (6.85,1.28);
+
+    \foreach \xx/\lab/\col in {0.85/$s_1$/oiBlue, 2.50/$t_1$/oiGreen!80!black, 4.20/$s_2$/oiBlue, 5.85/$t_2$/oiGreen!80!black} {
+      \draw[very thick,\col] (\xx,0.94) -- (\xx,1.38);
+      \node[above,font=\scriptsize,\col] at (\xx,1.36) {\lab};
+    }
+    \node[font=\tiny,oiBlue!90!black] at (1.35,1.16) {$u_1 (L)$};
+    \node[font=\tiny,oiGreen!75!black] at (3.00,1.16) {$v_1 (L)$};
+    \node[font=\tiny,oiBlue!90!black] at (4.70,1.16) {$u_2 (L)$};
+    \node[font=\tiny,oiGreen!75!black] at (6.35,1.16) {$v_2 (L)$};
+
+    % Swap arc arrows (s1, t1] <-> (s2, t2] centered inside box
+    \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,oiOrange] (1.68,0.86) to[bend right=15] (5.02,0.86);
+    \node[font=\tiny,oiOrange!85!black] at (4.00,0.22) {swap $(s_1,t_1] \leftrightarrow (s_2,t_2]$ at $L = \min(L_u, L_v)$ (or $3$-anchor $s_2=t_1$)};
+  \end{scope}
+
+  % ================= PANEL B: Negative-Evidence 4-Site Witness =================
+  \begin{scope}[xshift=8.50cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.05,4.68) {B. Minimal $4$-Site Negative-Evidence Witness ($W^*(M)=4 \notin \spn^+(M)$)};
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,0.00) rectangle (9.25,4.42);
+
+    % Scale x in [0, 6] -> 0.90 + 1.00 * x (0 -> 0.90, 3 -> 3.90, 4 -> 4.90, 5 -> 5.90, 6 -> 6.90)
+    % Ground truth M = (1 -3-> 3 -2-> 2 -1-> 3) at y = 3.45
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.18,4.08) {Ground truth $M$: $\spn^+(M) = \{1, 2, 3, 5, 6\}$ (\textcolor{oiOrange!90!black}{span $4$ absent!})};
+    \draw[very thick,oiDark] (0.90,3.42) -- (6.90,3.42);
+    % Gaps 3, 2, 1
+    \node[above,font=\scriptsize] at (2.40,3.46) {$\Delta_1 = 3$};
+    \node[above,font=\scriptsize] at (4.90,3.46) {$\Delta_2 = 2$};
+    \node[above,font=\scriptsize] at (6.40,3.46) {$\Delta_3 = 1$};
+    % Sites: x=0 (C=1, oiBlue), x=3 (C=3, oiOrange), x=5 (C=2, oiGreen), x=6 (C=3, oiOrange)
+    \fill[oiBlue] (0.90,3.42) circle (3.2pt);
+    \node[below,font=\tiny] at (0.90,3.28) {$x{=}0\;(c{=}1)$};
+    \fill[oiOrange] (3.90,3.42) circle (3.2pt);
+    \node[below,font=\tiny] at (3.90,3.28) {$x{=}3\;(c{=}3)$};
+    \fill[oiGreen!85!black] (5.90,3.42) circle (3.2pt);
+    \node[below,font=\tiny] at (5.72,3.28) {$5\;(c{=}2)$};
+    \fill[oiOrange] (6.90,3.42) circle (3.2pt);
+    \node[below,font=\tiny] at (7.08,3.28) {$6\;(c{=}3)$};
+
+    % Isomer M' = (1 -3-> 3 -1-> 2 -2-> 3) at y = 2.02
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.18,2.65) {Competing Move~I isomer $M' \not\cong M$: $\spn^+(M') = \{1, 2, 3, \mathbf{4}, 6\}$};
+    \draw[very thick,oiDark] (0.90,2.02) -- (6.90,2.02);
+    \node[above,font=\scriptsize] at (2.40,2.06) {$\Delta'_1 = 3$};
+    \node[above,font=\scriptsize] at (4.40,2.06) {$\Delta'_2 = 1$};
+    \node[above,font=\scriptsize] at (5.90,2.06) {$\Delta'_3 = 2$};
+
+    \fill[oiBlue] (0.90,2.02) circle (3.2pt);
+    \node[below,font=\tiny] at (0.90,1.88) {$x'{=}0\;(c{=}1)$};
+    \fill[oiOrange] (3.90,2.02) circle (3.2pt);
+    \node[below,font=\tiny] at (3.72,1.88) {$3\;(c{=}3)$};
+    \fill[oiGreen!85!black] (4.90,2.02) circle (3.2pt);
+    \node[below,font=\tiny] at (5.05,1.88) {$4\;(c{=}2)$};
+    \fill[oiOrange] (6.90,2.02) circle (3.2pt);
+    \node[below,font=\tiny] at (6.90,1.88) {$x'{=}6\;(c{=}3)$};
+
+    % Highlight span-4 sub-barcode on M' (strictly inside box!)
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},very thick,oiPurple] (0.90,1.38) -- (4.90,1.38);
+    \node[anchor=west,font=\tiny\bfseries,oiPurple!90!black] at (0.90,1.08) {Span-$4$ sub-barcode $(1\xrightarrow{3}3\xrightarrow{1}2)$ in $M'$ eliminates $M'$ at $W=4$};
+
+    \node[anchor=west,font=\tiny,oiDark] at (0.18,0.56) {$\bullet$ For $W \in [3, 4)$: $\mathcal{S}_{\le W}^{\clip}(M) = \mathcal{S}_{\le W}^{\clip}(M')$ ($L_{\mathrm{inv}} = \min(3,\Delta_\infty)+\min(2,1)=4$).};
+    \node[anchor=west,font=\tiny,oiDark] at (0.18,0.24) {$\bullet$ At $W = 4$: $\mathcal{S}_{\le 4}^{\clip}(M) = \mathcal{S}_{\le 3}^{\clip}(M)$, yet absence of $(1\xrightarrow{3}3\xrightarrow{1}2)$ resolves $M$.};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Exact unoriented colored interval Ukkonen mechanisms and negative-evidence resolution. \textbf{(A)} Move~I extends each disjoint $r$-site inverted repeat $(R, \rev(R))$ into flanking empty intervals by $\min(\Delta_{i-1},\Delta_j)$ and $\min(\Delta_{i+r-1},\Delta_{j-r})$, flipping an asymmetric interior arc $Y \leftrightarrow \rev(Y)$; Move~II transposes circular arcs across four strictly interleaved or three shared-anchor continuous cut coordinates on $M_{\circm}$. \textbf{(B)} Minimal $4$-site witness (Proposition~\ref{prop:negev}) where $W^*(M) = 4 \notin \{1,2,3,5,6\} = \spn^+(M)$ resolves $M$ purely by the absence of a span-$4$ sub-barcode present in $M'$.}
+\label{fig:ukkonen}
+\end{figure}
+
+Given a linear colored interval map $M = (C_1, \Delta_1, \dots, \Delta_{m-1}, C_m)$ ($m \ge 2$), embed $M$ onto a circle $M_{\circm} = (C_1, \Delta_1, \dots, C_m, \Delta_\infty)$ of circumference $C_{\mathrm{len}} = L(M) + \Delta_\infty$ via a unique sentinel exterior gap $\Delta_\infty = 2L(M) + \max_{1 \le i \le m-1} \Delta_i$, with $0$-indexed circular arrays $C[0..m-1]$, $G[0..m-1]$ ($G[m-1] = \Delta_\infty$, indices taken modulo $m$) and circular site coordinates $x_0 = 0, x_k = \sum_{t=0}^{k-1} G[t]$. We say that $M$ is \emph{uniquely reconstructible at span $W \in \QQ_{\ge 0}$} if every rational colored linear interval map $M'$ satisfying $\mathcal{S}_{\le W}^{\clip}(M') = \mathcal{S}_{\le W}^{\clip}(M)$ obeys $M'^{\can} = M^{\can}$.
+
+\begin{theorem}[Exact Unoriented Colored Interval Ukkonen Theorem]
+\label{thm:ukkonen}
+Let $M = (C_1, \Delta_1, \dots, \Delta_{m-1}, C_m)$ ($m \ge 2$) be a rational colored linear interval map. Then $M$ is uniquely reconstructible from $\mathcal{S}_{\le W}^{\clip}(M)$ if and only if $W \ge W^*(M)$, where $W^*(M) \in \QQ_{>0}$ is the maximum of the following three rational quantities (computable in $O(m^4)$ exact arithmetic operations):
+\begin{enumerate}
+  \item \textbf{Maximum Gap Bound:} $W_{\mathrm{gap}}(M) = \max_{0 \le i \le m-2} G[i]$.
+  \item \textbf{Move~I (Extended Continuous $\kappa$-Inversions):} Over all $0 \le i, j < m$ and $1 \le r \le \lfloor m/2 \rfloor$ such that $C[i+t] = C[j-t]$ ($0 \le t < r$) and $G[i+t] = G[j-1-t]$ ($0 \le t < r-1$), with circular distance $d = (j - r + 1 - i) \bmod m \in [r, m-r]$ satisfying $g_1 := d - r + 1 \ge 2$ and $g_2 := m - d - r + 1 \ge 2$, and such that reversing the interior arc sites $C[i+r \dots j-r]$ and gaps $G[i+r-1 \dots j-r]$ (then cutting at $\Delta_\infty$) yields a linear map $M'$ with $M'^{\can} \ne M^{\can}$, the extended continuous span
+  \begin{equation}
+  \label{eq:move1}
+  L_{\mathrm{inv}}(i, j, r) \;=\; \min(G[i-1], G[j]) \;+\; \sum_{t=0}^{r-2} G[i+t] \;+\; \min(G[i+r-1], G[j-r]).
+  \end{equation}
+  \item \textbf{Move~II (Continuous-Coordinate Interleaved and Shared-Anchor Transpositions):} Over all pairs $(u, v)$ of right-maximal forward repeats per start-index pair $(i_1, i_2)$ on $M_{\circm}$ ($0 \le i_1 < i_2 < m$, with $r_u \ge 1$ maximal such that the forward $r_u$-site blocks at $i_1$ and $i_2$ agree), where $u = (i_1, i_2, r_u)$ has extended span $L_u = e_{L,u} + \sum_{t=0}^{r_u-2} G[i_1+t] + e_{R,u}$ with $e_{L,u} = \min(G[i_1-1], G[i_2-1])$ and $e_{R,u} = \min(G[i_1+r_u-1], G[i_2+r_u-1])$, setting $L = \min(L_u, L_v)$ and trimmed continuous start anchors
+  \begin{equation}
+  \label{eq:move2cut}
+  s_1 = (x_{i_{1,u}} - c_u) \bmod C_{\mathrm{len}}, \quad s_2 = (x_{i_{2,u}} - c_u) \bmod C_{\mathrm{len}}, \qquad c_u = \min\!\Big(e_{L,u},\; L - \min\!\big(\tfrac{L}{2}, \tfrac{e_{R,u}}{2}\big)\Big)
+  \end{equation}
+  (and analogously $t_1, t_2$ for $v$), whenever $(s_1, s_2)$ and $(t_1, t_2)$ either strictly interleave around $\RR / C_{\mathrm{len}}\ZZ$ or share one anchor among three distinct cut coordinates ($|\{s_1, s_2, t_1, t_2\}| = 3$ with $s_1 \ne s_2, t_1 \ne t_2$), and swapping the corresponding circular arcs $(p_1, q_1] \leftrightarrow (p_2, q_2]$ preserves $\Delta_\infty$ and yields a linear map $M'$ with $M'^{\can} \ne M^{\can}$, the span $L = \min(L_u, L_v)$ (Figure~\ref{fig:ukkonen}A).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First, if $W < G[i^*]$ for some internal gap $G[i^*]$, replacing $G[i^*]$ by $G[i^*] + 1$ alters no sub-barcode of span $\le W$, so $W \ge W_{\mathrm{gap}}(M)$ is necessary. Assume henceforth that $W \ge W_{\mathrm{gap}}(M)$, and let $M'$ satisfy $\mathcal{S}_{\le W}^{\clip}(M') = \mathcal{S}_{\le W}^{\clip}(M)$. Single-site ($0$-gap) counts in $\mathcal{S}_{\le W}^{\clip}$ fix $m(M') = m$, so $M'$ has $m - 1$ adjacent gaps. Every $2$-site sub-barcode in $\mathcal{S}_{\le W}^{\clip}$ corresponds uniquely to an adjacent site pair of gap $\le W$; since $M$ contributes all $m - 1$ of its adjacent gaps to $2$-site sub-barcodes in $\mathcal{S}_{\le W}^{\clip}(M)$, all $m - 1$ adjacent gaps of $M'$ also have length $\le W$ and match the exact gap multiset of $M$. In particular, $L(M') = L(M)$ automatically, so $M_{\circm}$ and $M'_{\circm}$ share identical circumference $C_{\mathrm{len}} = L(M) + \Delta_\infty$ and sentinel $\Delta_\infty > 2L(M) \ge 2W$ (for $W \le L(M)$; when $W \ge L(M)$, $M^{\can} \in \mathcal{S}_{\le W}^{\clip}(M)$ already forces uniqueness).
+
+Let $D \in \ZZ_{\ge 1}$ be a common denominator of $\{G[0], \dots, G[m-2], W\}$. Scaling all coordinates by $2D$ makes every scaled gap $2D\,G[k] \ge 2$ and $2D\,W$ even integers. Encode $M_{\circm}$ as a parity-locked circular token cycle $\tau_{2D}(M_{\circm})$ of length $4D\,C_{\mathrm{len}}$: even positions $2r$ carry site color $C[k]$ if $2D\,x_k = r$ and $0$ otherwise, while odd positions $2r + 1$ carry the unit-segment backbone token $-1$. Every closed physical interval $[a/(2D), (a + 2DW)/(2D)]$ corresponds to a $(4DW + 1)$-token window starting and ending at even indices. By Theorem~\ref{thm:duality} (closed-window form on $M_{\circm}, M'_{\circm}$, where no non-sentinel sub-barcode crosses $\Delta_\infty > W$), $\mathcal{S}_{\le W}^{\clip}(M') = \mathcal{S}_{\le W}^{\clip}(M)$ holds if and only if $\tau_{2D}(M_{\circm})$ and $\tau_{2D}(M'_{\circm})$ share the same unoriented $(4DW + 1)$-gram multiset, i.e., define Eulerian paths from $\Delta_\infty$ to $\Delta_\infty$ in the order-$4DW$ bidirected de Bruijn multigraph $\mathcal{B}_{4DW}(M)$ \cite{Kotzig1968,Pevzner1995,Medvedev2007}.
+
+We prove by downward induction on the longest common prefix $\mathrm{Pref}$ of two Eulerian tours $T, T'$ starting at $\Delta_\infty$ in $\mathcal{B}_{q}(M)$ ($q = 4DW$) that $T$ and $T'$ are connected by elementary Move~I ($\kappa$-inversions $U \to v \to Y \to \rev(v) \to Z \leftrightarrow U \to v \to \rev(Y) \to \rev(v) \to Z$) and Move~II (interleaved or $3$-visit cycle transpositions). At the divergence vertex-port $v$ after $\mathrm{Pref}$, $T$ exits via edge $e_1$ and $T'$ exits via $e_2 \ne e_1$. Since $T$ traverses the same bidirected edge multiset as $T'$, $e_2$ appears later in $T$:
+\begin{itemize}
+  \item \emph{Case A ($e_2$ appears reversed as $\rev(e_2)$ entering $\rev(v)$):} Applying one Move~I $\kappa$-inversion between $v$ and $\rev(v)$ reverses the intervening segment so $T$ immediately traverses $e_2$ after $\mathrm{Pref}$, lengthening the common prefix with $T'$ by at least one edge.
+  \item \emph{Case B ($e_2$ appears forward exiting a later visit $v_2 = v$):} Write $T = \mathrm{Pref} \to v_1 \xrightarrow{e_1} A \to v_2 \xrightarrow{e_2} B$. Follow $T'$ after $\mathrm{Pref} \to v \xrightarrow{e_2}$ until $T'$ first traverses an edge belonging to the cycle $(v_1 \xrightarrow{e_1} A \to v_2)$, hitting a first shared vertex $w$. If $w$ occurs in the same strand orientation on $A$ and on $B$, $T$ visits $(v, w, v, w)$ (or $3$-visit $(v, v, v)$ when $w = v$), and one Move~II transposition places $e_2$ immediately after $\mathrm{Pref}$. If $w$ occurs on $A$ and $\rev(w)$ occurs on $B$, applying one Move~I inversion across $(w, \rev(w))$ converts the second visit of $v$ into $\rev(v)$ traversed via $\rev(e_2)$, reducing directly to Case~A (a second Move~I inversion) to advance $\mathrm{Pref}$ by $e_2$.
+\end{itemize}
+
+Because both Move~I and Move~II preserve unoriented $(q+1)$-gram multisets (Lemma~\ref{lem:flip}(2) for Move~I, and standard $2$-switch edge conservation \cite{Ukkonen1992} for Move~II) and commute with global reversal $\rev$, the existence of any $T' \notin \{T, \rev(T)\}$ implies a finite chain $T = T_0 \to T_1 \to \dots \to T_s = T'$; letting $p \ge 1$ be the first index with $T_p \notin \{T, \rev(T)\}$ (and conjugating step $T_{p-1} \to T_p$ by $\rev$ if $T_{p-1} = \rev(T)$) yields a \emph{single} Move~I or Move~II applied directly to $T$ that exits $\{T, \rev(T)\}$. Note that every intermediate Eulerian tour $T_p$ in $\mathcal{B}_{4DW}(M)$ preserves the sentinel gap $\Delta_\infty$ intact: since $W \ge W_{\mathrm{gap}}(M)$, every $T_p$ shares the $(4DW+1)$-gram spectrum of $\tau_{2D}(M_{\circm})$ and therefore retains $m$ sites and the exact multiset of $m - 1$ sub-sentinel gaps $\le W$ summing to $L(M)$, forcing the remaining circular gap of $T_p$ to have physical length $C_{\mathrm{len}} - L(M) = \Delta_\infty$.
+
+Finally, projecting parity-locked $(4DW)$-token repeats back to rational coordinates yields Conditions~(2) and~(3). Any parity-locked token repeat containing zero sites lies wholly inside empty backbone intervals and has physical length at most the second-largest circular gap $\max_{0 \le i \le m-2} G[i] = W_{\mathrm{gap}}(M)$. For an inverted repeat spanning $r \ge 1$ disjoint sites at $(i, j)$, if $g_1 = 1$ (so $i + r - 1 \equiv j - r \pmod m$), the intervening arc is a single empty gap $G[i+r-1]$, making $R \cdot G[i+r-1] \cdot \rev(R)$ a palindrome $P$; reversing the complementary arc $Y_2$ on the circle $P \cdot Y_2$ yields $P \cdot \rev(Y_2) = \rev(Y_2 \cdot P)$, which is rotationally and reversal-congruent to $P \cdot Y_2$ (and similarly if $g_2 = 1$). When $g_1, g_2 \ge 2$, maximal disjoint flank extensions into $(G[i-1], G[j])$ and $(G[i+r-1], G[j-r])$ equal $\min(G[i-1], G[j])$ and $\min(G[i+r-1], G[j-r])$, giving~\eqref{eq:move1}; reversing the remaining interior of arc~$1$ replaces boundary gap $\min(G[i+r-1], G[j-r]) + (G[j-r] - \min(G[i+r-1], G[j-r]))$ by $G[j-r]$ (and symmetrically $G[i+r-1]$), preserving all gap lengths (including $\Delta_\infty$) and spanning $4D L_{\mathrm{inv}} - 1$ interior tokens between its open boundary backbone units, thereby obstructing closed-window reconstruction precisely for $W < L_{\mathrm{inv}}(i, j, r)$. For Move~II, trimming each right-maximal forward repeat $u$ of length $L_u \ge L = \min(L_u, L_v)$ via~\eqref{eq:move2cut} keeps site $i_{1,u}$ strictly inside the open length-$L$ window $(s_1, s_1 + L)$ ($0 < c_u < L$ since $L > 0$ and $\min(L/2, e_{R,u}/2) \ge 0$, with $c_u = e_{L,u}$ whenever $e_{L,u} < L$ and $c_u \in [L/2, L)$ when $e_{L,u} \ge L$), preventing boundary site collisions during continuous arc swaps $(p_1, q_1] \leftrightarrow (p_2, q_2]$ and obstructing reconstruction precisely for $W < L$. Testing this single anchor offset $c_u$ per repeat pair suffices because the left overhang segments $[x_{i_{1,u}} - e_{L,u}, x_{i_{1,u}})$ and $[x_{i_{2,u}} - e_{L,u}, x_{i_{2,u}})$ contain no sites, so sliding the offset within $(0, \min(e_{L,u}, L))$ translates $(s_1, s_2)$ rigidly inside empty intervals without crossing sites or altering cyclic interleaving order. Enumerating $O(m^3)$ Move~I triples $(i, j, r)$ ($O(m)$ check per triple) and at most $\binom{m}{2}$ right-maximal forward repeats in $O(m^3)$ time followed by $\binom{\binom{m}{2}}{2} = O(m^4)$ Move~II pairs (pruned whenever $\min(L_u, L_v) \le \text{best}$) runs in $O(m^4)$ exact rational arithmetic.
+\end{proof}
+
+\begin{remark}[Failure of Discrete Site-Index Interleaving and Naive Triple-Repeat Formulas]
+\label{rem:triple}
+A natural temptation is to generalize Ukkonen's string triple-repeat rule \cite{Ukkonen1992} via a three-way flank minimum $\min(\Delta_{x-1}, \Delta_{y-1}, \Delta_{z-1}) + \spn(R) + \min(\Delta_{x+r-1}, \Delta_{y+r-1}, \Delta_{z+r-1})$ and test Move~II interleaving solely on discrete site indices. Both fail on interval maps: on the $6$-site map $M = (1 \xrightarrow{4} 2 \xrightarrow{1} 1 \xrightarrow{4} 2 \xrightarrow{6} 1 \xrightarrow{4} 2)$ versus $M' = (1 \xrightarrow{4} 2 \xrightarrow{6} 1 \xrightarrow{4} 2 \xrightarrow{1} 1 \xrightarrow{4} 2) \not\cong M$, the three copies of $R = (1 \xrightarrow{4} 2)$ have flank pairs $\{(\Delta_\infty, 1), (1, 6), (6, \Delta_\infty)\}$ in $M$ and $\{(\Delta_\infty, 6), (6, 1), (1, \Delta_\infty)\}$ in $M'$, preserving both left-marginal and right-marginal flank distributions! The naive three-way minimum predicts $1 + 4 + 1 = 6$, whereas bridging both flanks simultaneously requires $W^*(M) = 1 + 4 + 6 = 11$, captured automatically by Move~II's continuous cut anchors~\eqref{eq:move2cut} ($x_4 - 6 < x_4 - 1$ around the third copy of $R$). Across $12{,}003$ C++20 exhaustive backtracking tests ($3$ handcrafted maps, $8{,}000$ random maps with $m \in [3..10], \kappa \in [1..4]$, and $4{,}000$ adversarial periodic/tandem/inverted maps in \path{probe_a_ukkonen.cpp}) plus $250$ fractional-coordinate maps in \path{verify_coalescent_assembly.py}, Theorem~\ref{thm:ukkonen} achieved $100.000\%$ exact agreement ($0$ mismatches).
+\end{remark}
+
+\begin{proposition}[Negative-Evidence Resolution]
+\label{prop:negev}
+The critical read span $W^*(M)$ need not belong to the set of positive sub-barcode spans $\spn^+(M) = \{x_b - x_a : 1 \le a < b \le m\}$ of $M$. Specifically, the $4$-site colored interval map
+\[
+M \;=\; (1 \xrightarrow{3} 3 \xrightarrow{2} 2 \xrightarrow{1} 3)
+\]
+has $\spn^+(M) = \{1, 2, 3, 5, 6\}$, yet satisfies $W^*(M) = 4 \notin \spn^+(M)$ (Figure~\ref{fig:ukkonen}B).
+\end{proposition}
+\begin{proof}
+Consider the competing Move~I isomer $M' = (1 \xrightarrow{3} 3 \xrightarrow{1} 2 \xrightarrow{2} 3) \not\cong M$ formed by flipping the interior site $C_3 = 2$ and adjacent gaps $(2, 1) \leftrightarrow (1, 2)$ between the two markers of color $3$ ($i = 1, j = 3, r = 1$ in $0$-indexed circular coordinates on $M_{\circm} = (1, 3, 2, 3; 3, 2, 1, \Delta_\infty)$). By~\eqref{eq:move1}, this single-site inverted repeat has extended continuous length $L_{\mathrm{inv}}(1, 3, 1) = \min(3, \Delta_\infty) + 0 + \min(2, 1) = 3 + 1 = 4$. Direct inspection confirms that for every rational $W \in [3, 4)$, both $M$ and $M'$ share the exact canonical sub-barcode multiset $\{(1), (2), (3)^2, (1\xrightarrow{3}3), (2\xrightarrow{2}3), (2\xrightarrow{1}3), (3\xrightarrow{1}2\xrightarrow{2}3)\}$, so $M$ is ambiguous for all $W < 4$. At $W = 4$, $\mathcal{S}_{\le 4}^{\clip}(M) = \mathcal{S}_{\le 3}^{\clip}(M)$ is completely unchanged because $4 \notin \spn^+(M)$, whereas $M'$ acquires the span-$4$ sub-barcode $(1 \xrightarrow{3} 3 \xrightarrow{1} 2)$; its \emph{absence} from $\mathcal{S}_{\le 4}^{\clip}(M)$ eliminates $M'$ (the unique isomer surviving past $W = 3$), establishing $W^*(M) = 4$.
+\end{proof}
+
+% =====================================================================
+% SECTION 3: NON-MONOTONICITY & RE-ENTRANT DELTA-COALESCENCE OSCILLATIONS
+% =====================================================================
+\section{Non-Monotonicity and Re-Entrant Phase Oscillations of \texorpdfstring{$W^*(G, \delta)$}{W*(G, δ)}}
+\label{sec:oscillation}
+
+\subsection{Formal \texorpdfstring{$\delta$}{δ}-Coalescence Operators}
+Let $G = ((x_1, c_1), \dots, (x_M, c_M))$ be a raw genome with strictly increasing rational site coordinates $x_1 < x_2 < \dots < x_M$ and raw motif color bitmasks $c_k \in \ZZ_{\ge 1}$. Given a spatial resolution threshold $\delta \in \QQ_{\ge 0}$ (where $\delta = 0$ leaves all $M$ distinct sites unmerged), we study four deterministic coalescence operators $I_\delta^{\mathrm{mode}}(G)$ mapping $G$ to an observed colored interval map:
+\begin{enumerate}
+  \item \textbf{Centroid Single-Linkage Coalescence ($I_\delta^{\mathrm{cent}}$):} Partition $\{1, \dots, M\}$ into maximal transitive single-linkage clusters $K_r = \{a_r, a_r + 1, \dots, b_r\}$ satisfying $x_{k+1} - x_k < \delta$ for all $a_r \le k < b_r$. Replace each cluster $K_r$ by a single marker at its arithmetic centroid $\bar{x}_r = \frac{1}{|K_r|} \sum_{k \in K_r} x_k$ with merged bitwise-OR color $C_r = \bigvee_{k \in K_r} c_k$. Crucially, $I_\delta^{\mathrm{cent}}$ is translation-equivariant and strictly reversal-symmetric: $I_\delta^{\mathrm{cent}}(\rev(G)) = \rev(I_\delta^{\mathrm{cent}}(G))$.
+  \item \textbf{Left-Anchor Single-Linkage Coalescence ($I_\delta^{\mathrm{left}}$):} Uses the same single-linkage clusters $K_r$, placed at leftmost coordinate $x_{a_r}$ with color $\bigvee_{k \in K_r} c_k$.
+  \item \textbf{Gap-Deletion Single-Linkage Coalescence ($I_\delta^{\mathrm{gap}}$):} Contracts every inter-site gap $x_{k+1} - x_k < \delta$ to zero while merging endpoint colors by bitwise-OR and retaining all gaps $x_{k+1} - x_k \ge \delta$ verbatim.
+  \item \textbf{Span-Aware Bounded Coalescence ($I_\delta^{\mathrm{span}}$):} Sweeps left-to-right forming maximal clusters $K_r = \{a_r, \dots, b_r\}$ of bounded total physical span $x_k - x_{a_r} < \delta$ ($\forall k \in K_r$), placed at centroid $\bar{x}_r$ with color $\bigvee_{k \in K_r} c_k$.
+\end{enumerate}
+Write $W^*(G, \delta) := W^*(I_\delta(G))$ (defaulting to $I_\delta^{\mathrm{cent}}$ unless another operator is specified).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ================= PANEL A: 4-Phase Re-Entrant Step Function =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.65,4.15) {A. $4$-Phase Re-Entrant $W^*(G,\delta)$ ($63$ Sites)};
+
+    % Axes: x = delta / 72 (0..432 -> 0..6.0), y = W_kbp * 0.048 (0..70 -> 0..3.36)
+    % Phase background bands:
+    % [0, 90] -> [0, 1.25]; (90, 210] -> [1.25, 2.917]; (210, 300] -> [2.917, 4.167]; (300, 432] -> [4.167, 6.00]
+    \fill[oiSky!12] (0.00,0.00) rectangle (1.250,3.45);
+    \fill[oiOrange!10] (1.250,0.00) rectangle (2.917,3.45);
+    \fill[oiGreen!10] (2.917,0.00) rectangle (4.167,3.45);
+    \fill[oiPurple!11] (4.167,0.00) rectangle (6.000,3.45);
+
+    % Horizontal gridlines
+    \foreach \wk in {15, 30, 45, 60} {
+      \pgfmathsetmacro{\yy}{\wk * 0.048}
+      \draw[oiGray!30] (0,\yy) -- (6.00,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\wk};
+    }
+    \draw[oiDark] (-0.08,0) -- (0,0) node[left,font=\tiny] {0};
+    \node[rotate=90,font=\scriptsize] at (-0.62,1.72) {$W^*(G,\delta)$ (kbp)};
+
+    % Axes lines
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.25,0);
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.62);
+
+    % X ticks: 0, 90, 210, 300, 420
+    \foreach \dd/\xx in {0/0.00, 90/1.250, 210/2.917, 300/4.167, 420/5.833} {
+      \draw[oiDark] (\xx,0) -- (\xx,-0.08) node[below,font=\tiny] {\dd};
+    }
+    \node[font=\scriptsize] at (3.00,-0.48) {Coalescence threshold $\delta$ (bp)};
+
+    % Vertical phase boundaries & jump arrows
+    % Phase I: y = 12.805 * 0.048 = 0.615
+    % Phase II: y = 61.950 * 0.048 = 2.974
+    % Phase III: y = 13.900 * 0.048 = 0.667
+    % Phase IV: y = 61.950 * 0.048 = 2.974
+    \draw[densely dashed,oiOrange!85!black,thick] (1.250,0.68) -- node[right,font=\tiny\bfseries,oiOrange!85!black] {$4.84\times\uparrow$} (1.250,2.90);
+    \draw[densely dashed,oiGreen!80!black,thick] (2.917,2.90) -- node[right,font=\tiny\bfseries,oiGreen!80!black] {$4.46\times\downarrow$} (2.917,0.74);
+    \draw[densely dashed,oiPurple!90!black,thick] (4.167,0.74) -- node[right,font=\tiny\bfseries,oiPurple!90!black] {$4.46\times\uparrow$} (4.167,2.90);
+
+    % Step plateaus (right-closed on [0,90], (90,210], (210,300], (300,inf))
+    \draw[ultra thick,oiBlue] (0.00,0.615) -- (1.250,0.615);
+    \fill[oiBlue] (0.00,0.615) circle (2.0pt);
+    \fill[oiBlue] (1.250,0.615) circle (2.0pt);
+
+    \draw[ultra thick,oiOrange] (1.250,2.974) -- (2.917,2.974);
+    \fill[white] (1.250,2.974) circle (2.1pt);
+    \draw[thick,oiOrange] (1.250,2.974) circle (2.1pt);
+    \fill[oiOrange] (2.917,2.974) circle (2.0pt);
+
+    \draw[ultra thick,oiGreen!80!black] (2.917,0.667) -- (4.167,0.667);
+    \fill[white] (2.917,0.667) circle (2.1pt);
+    \draw[thick,oiGreen!80!black] (2.917,0.667) circle (2.1pt);
+    \fill[oiGreen!80!black] (4.167,0.667) circle (2.0pt);
+
+    \draw[ultra thick,oiPurple,-{Stealth[length=1.8mm]}] (4.167,2.974) -- (6.000,2.974);
+    \fill[white] (4.167,2.974) circle (2.1pt);
+    \draw[thick,oiPurple] (4.167,2.974) circle (2.1pt);
+
+    % Non-overlapping plateau labels
+    \node[font=\tiny\bfseries,oiBlue!90!black] at (0.62,0.34) {$12.805$\,kbp};
+    \node[font=\tiny,oiBlue!90!black] at (0.62,0.14) {($m{=}63$)};
+
+    \node[font=\tiny\bfseries,oiOrange!90!black] at (2.08,3.26) {$61.950$\,kbp};
+    \node[font=\tiny,oiOrange!90!black] at (2.08,3.09) {($m{=}43$)};
+
+    \node[font=\tiny\bfseries,oiGreen!75!black] at (3.54,0.38) {$13.900$\,kbp};
+    \node[font=\tiny,oiGreen!75!black] at (3.54,0.18) {($m{=}33$)};
+
+    \node[font=\tiny\bfseries,oiPurple!90!black] at (5.10,3.26) {$61.950$\,kbp};
+    \node[font=\tiny,oiPurple!90!black] at (5.10,3.09) {($m{=}23$)};
+  \end{scope}
+
+  % ================= PANEL B: 11-Site Core-Symmetrization Drop =================
+  \begin{scope}[xshift=7.55cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.05,4.15) {B. Minimal $11$-Site Core-Symmetrization Drop ($\delta=0 \to 5$)};
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,-0.55) rectangle (10.85,3.85);
+
+    % Coordinate mapping: x_plot = 0.45 + coord * 0.092 (0 -> 0.45, 84 -> 8.178)
+    % --- Top Track: delta = 0 (W* = 38) ---
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.15,3.55) {Ground truth $\delta = 0$ ($11$ sites): core $Y = [10,1,4,9] \implies W^*(G,0) = 38$};
+    \draw[thick,oiDark] (0.45,2.78) -- (8.178,2.78);
+    % Highlight R = [10,10] (9..29 => 1.278..3.118) and rev(R) = [10,10] (53..73 => 5.326..7.166)
+    \fill[oiBlue!25] (1.278,2.66) rectangle (3.118,2.90);
+    \fill[oiOrange!22] (3.118,2.66) rectangle (5.326,2.90);
+    \fill[oiBlue!25] (5.326,2.66) rectangle (7.166,2.90);
+
+    \foreach \cc in {0, 9, 19, 29, 39, 40, 44, 53, 63, 73, 84} {
+      \pgfmathsetmacro{\xx}{0.45 + \cc * 0.092}
+      \fill[oiDark] (\xx,2.78) circle (1.7pt);
+    }
+    % Highlight micro-cluster {39, 40, 44} (4.038..4.498)
+    \draw[thick,oiOrange,rounded corners=2pt] (3.94,2.60) rectangle (4.60,2.96);
+    \node[above,font=\tiny\bfseries,oiOrange!90!black] at (4.27,2.98) {$\{39,40,44\}$};
+    \node[above,font=\tiny\bfseries,oiBlue!90!black] at (2.198,2.93) {$R{=}[10,10]$};
+    \node[above,font=\tiny\bfseries,oiBlue!90!black] at (6.246,2.93) {$\rev(R){=}[10,10]$};
+
+    % Clean coordinate labels below delta=0 track
+    \foreach \cc in {0, 9, 19, 29, 53, 63, 73, 84} {
+      \pgfmathsetmacro{\xx}{0.45 + \cc * 0.092}
+      \node[below,font=\tiny] at (\xx,2.64) {\cc};
+    }
+    \node[below,font=\tiny,oiOrange!90!black] at (4.222,2.30) {gaps: $10,\,1,\,4,\,9$};
+
+    % Merge arrow from {39, 40, 44} to centroid 41 at delta = 5
+    \draw[-{Stealth[length=2mm]},very thick,oiOrange] (4.222,2.04) -- node[right,font=\tiny\bfseries,oiDark] {$\delta = 5$: $\{39,40,44\} \mapsto \bar{x} = \frac{39+40+44}{3} = 41$} (4.222,1.45);
+
+    % --- Bottom Track: delta = 5 (W* = 30) ---
+    \node[anchor=west,font=\scriptsize\bfseries,oiGreen!75!black] at (0.15,1.18) {Coalesced $\delta = 5$ ($9$ sites): palindrome $Y' = [12,12] \implies W^*(G,5) = 30$};
+    \draw[thick,oiDark] (0.45,0.52) -- (8.178,0.52);
+    \fill[oiBlue!25] (1.278,0.40) rectangle (3.118,0.64);
+    \fill[oiGreen!24] (3.118,0.40) rectangle (5.326,0.64);
+    \fill[oiBlue!25] (5.326,0.40) rectangle (7.166,0.64);
+
+    \foreach \cc in {0, 9, 19, 29, 41, 53, 63, 73, 84} {
+      \pgfmathsetmacro{\xx}{0.45 + \cc * 0.092}
+      \fill[oiDark] (\xx,0.52) circle (1.8pt);
+      \node[below,font=\tiny] at (\xx,0.38) {\cc};
+    }
+    \fill[oiGreen!80!black] (4.222,0.52) circle (2.6pt);
+    \node[above,font=\tiny\bfseries,oiGreen!75!black] at (3.670,0.66) {$12$};
+    \node[above,font=\tiny\bfseries,oiGreen!75!black] at (4.774,0.66) {$12$};
+
+    \node[anchor=west,font=\tiny,oiDark] at (0.15,-0.26) {Flipping $[12,12]$ is trivial; across all $4$ operators, coarsening $\delta > 0$ lowers $W^*$ from $\delta=0$.};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Non-monotonicity and re-entrant phase oscillations of minimum assembly read span $W^*(G, \delta)$ under reversal-symmetric monochromatic Centroid Single-Linkage Coalescence. \textbf{(A)} Exact step function $W^*(G, \delta)$ on the $63$-site $1$-color chromosome (Theorem~\ref{thm:oscillation}), oscillating across four regimes ($12{,}805 \to 61{,}950 \to 13{,}900 \to 61{,}950$\,bp) via asymmetric doublet merging ($\delta > 90$), repeat shattering ($\delta > 210$), and repeat resurrection ($\delta > 300$). \textbf{(B)} Minimal $11$-site all-integer core-symmetrization witness (Theorem~\ref{thm:coresym}, formalized in Lean~4.33.1), where merging $\{39, 40, 44\} \mapsto 41$ at $\delta = 5$ converts asymmetric core $[10, 1, 4, 9]$ into palindrome $[12, 12]$, strictly dropping $W^*(G, 0) = 38$ to $W^*(G, 5) = 30$.}
+\label{fig:oscillation}
+\end{figure}
+
+\subsection{Re-Entrant Phase Oscillations and Arbitrary \texorpdfstring{$\{\mathrm{LOW}, \mathrm{HIGH}\}^{K+1}$}{\{LOW, HIGH\}\^{}(K+1)} Sequences}
+Three distinct physical mechanisms drive non-monotonicity of $W^*(G, \delta)$ as $\delta$ increases:
+\begin{itemize}
+  \item \emph{Coalescence Repeat Explosion ($\delta_1 < \delta_2 \implies W^* \uparrow$):} Asymmetric micro-clusters placed along one copy of a macro-arm merge to match the centroids of an opposite arm, abruptly creating a long active repeat (formalized on $13$ integer sites in Lean Witness~A, \path{rawUpCoords} $= [0, 9, 19, 28, 29, 30, 39, 46, 61, 71, 81, 91, 102]$, where merging $\{28, 29, 30\} \mapsto 29$ at $\delta = 2$ creates $R = [10, 10, 10]$ around $[7, 15]$ and jumps $W^*$ from $28$ to $46$; Lean \path{rawUp_at_delta2_ambiguous_up_to_k4}).
+  \item \emph{Differential Repeat Shattering ($\delta_1 < \delta_2 \implies W^* \downarrow$):} Two arms that matched at an intermediate scale $\delta_1$ have different internal gap hierarchies (e.g., $210$\,bp vs.\ $300$\,bp), so crossing $\delta_2 \in (210, 300]$ collapses each locus of Arm~2 to a singleton while leaving Arm~1 as doublets, destroying the repeat.
+  \item \emph{Core-Symmetrization Repeat Annihilation ($\delta_1 = 0 < \delta_2 \implies W^* \downarrow$):} Even when long inverted arms $(R, \rev(R))$ remain completely untouched from $\delta = 0$ onward, merging a micro-cluster inside their intervening spacer $Y$ can turn $Y \ne \rev(Y)$ into an exact palindrome $Y' = \rev(Y')$, rendering the Move~I $\kappa$-inversion trivial ($M'^{\can} = M^{\can}$) and instantaneously collapsing $W^*$.
+\end{itemize}
+
+\begin{theorem}[Re-Entrant Four-Phase Oscillator and Arbitrary Phase-Sequence Realizability]
+\label{thm:oscillation}
+Under reversal-symmetric monochromatic ($\kappa = 1$) Centroid Single-Linkage Coalescence $I_\delta^{\mathrm{cent}}$:
+\begin{enumerate}
+  \item There exists an explicit $63$-site integer chromosome $G_{63}$ ($x_1 = 1{,}000$\,bp, $x_{63} = 130{,}350$\,bp, total physical span $129{,}350$\,bp) whose exact critical read span $W^*(G_{63}, \delta)$ undergoes a four-phase re-entrant oscillation (Figure~\ref{fig:oscillation}A):
+  \[
+  W^*(G_{63}, \delta) \;=\;
+  \begin{cases}
+    12{,}805\text{ bp} & \text{for } 0 \le \delta \le 90\text{ bp} \quad (m = 63\text{ sites, LOW}),\\
+    61{,}950\text{ bp} & \text{for } 90 < \delta \le 210\text{ bp} \quad (m = 43\text{ sites, HIGH, } 4.84\times \text{ jump}),\\
+    13{,}900\text{ bp} & \text{for } 210 < \delta \le 300\text{ bp} \quad (m = 33\text{ sites, LOW, } 4.46\times \text{ drop}),\\
+    61{,}950\text{ bp} & \text{for } 300 < \delta \le 4{,}500\text{ bp} \quad (m = 23\text{ sites, HIGH, } 4.46\times \text{ jump}).
+  \end{cases}
+  \]
+  Replacing $10$ arm loci by $N$ irregularly spaced loci scales both $\mathrm{HIGH}$ plateaus as $\Theta(N)$ while holding both $\mathrm{LOW}$ plateaus at $O(1)$, yielding unbounded upward and downward jump ratios $\Theta(N) \to \infty$.
+  \item More generally, for any integer $K \ge 1$, any prescribed finite phase sequence $(\sigma_0, \sigma_1, \dots, \sigma_K) \in \{\mathrm{LOW}, \mathrm{HIGH}\}^{K+1}$, and any target separation ratio $\Lambda > 1$, there exist thresholds $0 = \delta_0 < \delta_1 < \dots < \delta_K$ and a monochromatic integer genome $G$ such that $\min_{\sigma_s = \mathrm{HIGH}} W^*(G, \delta_s) \ge \Lambda \cdot \max_{\sigma_t = \mathrm{LOW}} W^*(G, \delta_t)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(1), place a left flank marker at $x = 1{,}000$. Define $10$ Arm~1 base coordinates $b_0 = 7{,}000$ and $b_{k+1} = b_k + s_k$ using the asymmetric spacing vector $s = (5100, 5300, 5700, 6100, 5200, 5900, 6300, 5400, 6000)$ ($\sum s_k = 51{,}000$, $b_9 = 58{,}000$), placing a $2$-site doublet $\{b_k, b_k + 300\}$ (gap $300$, centroid $b_k + 150$) at each locus $k \in \{0, \dots, 9\}$. Place an asymmetric interior spacer site at $x_{\mathrm{mid}} = (b_9 + 150) + 4{,}800 = 62{,}950$, followed by Arm~2 locus centroids $c_0 = x_{\mathrm{mid}} + 7{,}900 = 70{,}850$ ($4{,}800 \ne 7{,}900$) and $c_{k+1} = c_k + s_{8-k}$ ($c_9 = 121{,}850$). At each Arm~2 locus $k$, set $y_k = c_k - 150$ and place the $4$-site quartet $\{y_k - 45, y_k + 45, y_k + 255, y_k + 345\}$ (raw consecutive gaps $90, 210, 90$), followed by a right flank site at $c_9 + 8{,}500 = 130{,}350$ ($8{,}500 \ne 6{,}150$), giving $1 + 20 + 1 + 40 + 1 = 63$ sites.
+\begin{itemize}
+  \item For $0 \le \delta \le 90$: no sites merge ($m = 63$); Arm~1's $(300)$ doublets cannot match Arm~2's $(90, 210, 90)$ quartets beyond one macro-gap, giving $W^*(G_{63}, \delta) = 12{,}805$\,bp by Theorem~\ref{thm:ukkonen}.
+  \item For $90 < \delta \le 210$: each $90$\,bp pair in Arm~2 merges to its centroid, collapsing $\{y_k - 45, y_k + 45\} \mapsto y_k$ and $\{y_k + 255, y_k + 345\} \mapsto y_k + 300$ ($m = 43$). Arm~2 now forms an exact $20$-site inverted copy $\rev(R)$ of Arm~1's $R$ (site span $58{,}300 - 7{,}000 = 51{,}300$\,bp) bounding the asymmetric core $(4{,}650, 7{,}750)$ with outer flanks $(6{,}000, 8{,}350)$; by~\eqref{eq:move1}, $W^*(G_{63}, \delta) = \min(6{,}000, 8{,}350) + 51{,}300 + \min(4{,}650, 7{,}750) = 6{,}000 + 51{,}300 + 4{,}650 = 61{,}950$\,bp.
+  \item For $210 < \delta \le 300$: each $4$-site quartet in Arm~2 bridges across its inner $210$\,bp gap into a single site at centroid $y_k + 150 = c_k$ ($m = 33$), whereas Arm~1's $300$\,bp doublets remain unmerged ($300 \ge \delta$), shattering $(R, \rev(R))$ and dropping $W^*(G_{63}, \delta)$ to $13{,}900$\,bp.
+  \item For $300 < \delta \le 4{,}500$: each $300$\,bp doublet in Arm~1 merges to centroid $b_k + 150$ ($m = 23$), resurrecting a $10$-site inverted repeat of site span $51{,}000$\,bp with outer flanks $(6{,}150, 8{,}500)$ and inner flanks $(4{,}800, 7{,}900)$, giving $W^*(G_{63}, \delta) = 6{,}150 + 51{,}000 + 4{,}800 = 61{,}950$\,bp.
+\end{itemize}
+
+For~(2), fix $N \ge 1$ large enough that $N / 10 \ge \Lambda$, set $\delta_0 = 0$ and $\delta_s = 10^s$ for $1 \le s \le K$, and choose a macro-scale $S_0 \ge \max(10^{K+3}, (K + 2)(2N + 6))$. If $\sigma_s = \mathrm{LOW}$ for all $s$, a single linear chain of strictly increasing macro-gaps $> S_0$ has constant $W^*$. Otherwise, for each stage $s \in \{0, \dots, K\}$ with $\sigma_s = \mathrm{HIGH}$, we construct a self-contained ``band-pass'' module $H^{(s)}$ that is $\mathrm{HIGH}$ ($\ge 2N S_0$) at $\delta_s$ and $\mathrm{LOW}$ ($\le 12 S_0$) at every $\delta_t$ ($t \ne s$), choosing pairwise disjoint integer macro-spacings $\{S_{s,1}, \dots, S_{s,N}\}$ together with distinct outer flank gaps $F_{L,s} \ne F_{R,s}$ (all inside $[2S_0, 4S_0]$, which contains $2S_0 + 1 > (K+2)(2N+6)$ integers) across all modules and loci so no two modules (or distinct loci/flanks) share any macro-gap, and even a single module has $g_2 \ge 3 \ge 2$ asymmetric exterior gaps $(F_{R,s}, \Delta_\infty, F_{L,s})$:
+\begin{itemize}
+  \item \emph{Turn-on at $\delta_s$ (for $s \ge 1$):} Give Arm~1 of $H^{(s)}$ exact singletons spaced by $(S_{s,1}, \dots, S_{s,N})$, and replace each corresponding site $y$ of Arm~2 by the symmetric $3$-site micro-cluster $\{y - d_s, y, y + d_s\}$ with $d_s = 2 \cdot 10^{s-1} \in [\delta_{s-1}, \delta_s)$ (for $s = 1$, $d_1 = 2 \in (0, 10)$). For all $t < s$, $\delta_t \le d_s$ leaves Arm~2 unmerged ($O(S_0)$ match); for all $t \ge s$, $\delta_t > d_s$ merges every $\{y - d_s, y, y + d_s\}$ to its exact centroid $y$, activating $\rev(R_s)$. (For $s = 0$, leave Arm~2 as exact singletons at $\delta_0 = 0$.)
+  \item \emph{Turn-off at $\delta_{s+1}$ (for $s \le K - 1$):} Inside the core $Y_s$ between $R_s$ and $\rev(R_s)$, place sites at relative coordinates $-A_s, 0, a_s, 5a_s, A_s + 4a_s$ with $a_s = 10^s = \delta_s$ (or $a_0 = 1$ for $s = 0$) and $A_s \ge 2S_0$. At $t = s$, $\delta_s \le a_s$ leaves all four core gaps $(A_s, a_s, 4a_s, A_s - a_s)$ unmerged and asymmetric ($A_s \ne A_s - a_s$), so Move~I across $(R_s, \rev(R_s))$ forces $W^*(H^{(s)}, \delta_s) > N S_0$. For every $t \ge s + 1$, $\delta_t \ge 10^{s+1} > 4a_s$ merges the isolated $3$-site cluster $\{0, a_s, 5a_s\}$ to its integer centroid $(0 + a_s + 5a_s)/3 = 2a_s$, converting $Y_s$ permanently into the exact palindrome $(A_s + 2a_s, A_s + 2a_s)$ and collapsing $W^*(H^{(s)}, \delta_t)$ to $O(S_0)$ (since distinct gaps in $R_s$ prevent boundary extension across $(A_s + 2a_s, A_s + 2a_s)$). (For $s = K$, use a permanently asymmetric macro-core $(A_K, 2A_K)$.)
+\end{itemize}
+Concatenating $\{H^{(s)} : \sigma_s = \mathrm{HIGH}\}$ via distinct macro-spacers yields a monochromatic integer chromosome achieving $W^*(G, \delta_s) / W^*(G, \delta_t) = \Theta(N) \ge \Lambda$ for all $\sigma_s = \mathrm{HIGH}, \sigma_t = \mathrm{LOW}$.
+\end{proof}
+
+\subsection{Core-Symmetrization Downward Drops Starting Directly from \texorpdfstring{$\delta = 0$}{δ = 0}}
+Because $I_\delta^{\mathrm{cent}}$ is reversal-symmetric and merging a single-linkage chain of width $w$ leaves flanking gaps of width $> \delta$, one might conjecture a universal constant-factor lower bound $W^*(I_\delta^{\mathrm{cent}}(G)) \ge c\,W^*(G, 0)$ relative to exact base-pair ground truth ($\delta = 0$). Theorem~\ref{thm:coresym} refutes any constant-factor lower bound and exhibits minimal finite drops across all four coalescence operators.
+
+\begin{theorem}[Core-Symmetrization Repeat Annihilation from $\delta = 0$]
+\label{thm:coresym}
+\begin{enumerate}
+  \item On the $11$-site monochromatic integer genome (\path{rawDownCoords} in \path{CoalescentAssembly.lean}, Figure~\ref{fig:oscillation}B)
+  \[
+  G_{11} \;=\; [0,\, 9,\, 19,\, 29,\, 39,\, 40,\, 44,\, 53,\, 63,\, 73,\, 84],
+  \]
+  centroid coalescence satisfies $W^*(G_{11}, 0) = 38 > 30 = W^*(G_{11}, 5)$: at $\delta = 0$, the gap sequence $[9] \mathbin{++} [10, 10] \mathbin{++} [10, 1, 4, 9] \mathbin{++} \rev([10, 10]) \mathbin{++} [11]$ admits the active Move~I core flip $[10, 1, 4, 9] \leftrightarrow [9, 4, 1, 10]$ of extended span $\min(9, 11) + 20 + \min(10, 9) = 38$ (discrete $k \le 3$ ambiguity proved in Lean as \path{rawDown_at_delta0_ambiguous_k3}), whereas at $\delta = 5$ the cluster $\{39, 40, 44\}$ merges to centroid $41$, transforming $[10, 1, 4, 9]$ into the palindrome $[12, 12]$ (Lean \path{rawDown_at_delta5_symmetrizes_core}) and dropping $W^*(G_{11}, 5) = 30$. Replacing $R = [10, 10]$ by $R_N = [10, 11, \dots, 9+N]$ makes $W^*(G^{(N)}, 0) / W^*(G^{(N)}, 5) \to \infty$ as $N \to \infty$.
+  \item Strict monochromatic downward drops $W^*(G, \delta_2) < W^*(G, 0)$ from $\delta_1 = 0$ occur across all four coalescence operators: Centroid ($38 \to 30$ at $\delta = 5$, $11$ sites), Left-Anchor ($49 \to 40$ at $\delta = 2$ on $16$ sites $[0, 9, 19, 20, 30, 31, 41, 49, 57, 67, 77, 78, 88, 89, 99, 110]$), Gap-Deletion ($41 \to 35$ at $\delta = 3$ on $13$ sites with gaps $[9, 10, 10, 10, 2, 5, 10, 5, 10, 10, 10, 11]$), and Span-Aware Centroid ($38 \to 30$ at $\delta = 6$ on $G_{11}$, cluster span $44 - 39 = 5 < 6$); allowing two colors yields even steeper small-map drops (e.g., $122 \to 54$, a $2.26\times$ two-color Left-Anchor drop on $17$ sites in \path{probe_b_nonmonotone.cpp}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $\delta = 0$, $G_{11}$ has gaps $(9, 10, 10, 10, 1, 4, 9, 10, 10, 11)$, for which exact branch-and-bound reconstruction and Theorem~\ref{thm:ukkonen} both yield $W^*(G_{11}, 0) = 38$. At $\delta = 5$, consecutive gaps $< 5$ occur solely inside $\{39, 40, 44\}$ ($40 - 39 = 1 < 5$ and $44 - 40 = 4 < 5$, flanked by $10 \ge 5$ and $9 \ge 5$), merging $\{39, 40, 44\} \mapsto 41$ and producing the $9$-site map with gaps $(9, 10, 10, 12, 12, 10, 10, 11)$. The former central Move~I flip now reverses $[12, 12]$ onto itself ($M'^{\can} = M^{\can}$); the largest remaining non-trivial obstruction on $(9, 10, 10, 12, 12, 10, 10, 11)$ is the shifted Move~I inversion across the $2$-site block $R' = [10]$ at $0$-indexed sites $(2, 3)$ versus $(6, 7)$ ($[9, 10, 10, 12, 12, 10, 10, 11] \leftrightarrow [9, 10, 10, 10, 12, 12, 10, 11]$, reversing interior gaps $[12, 12, 10] \mapsto [10, 12, 12]$) of extended span $\min(10, 11) + 10 + \min(12, 10) = 30$, matching exact backtracking ($W^*(G_{11}, 5) = 30$, ambiguous at $W = 29$ and unique at $W = 30$). When $[10, 10]$ is replaced by distinct increasing gaps $R_N = [10, 11, \dots, 9+N]$ ($N \ge 5$) with flanks $[8]$ and $[10+N]$, no multi-site block of $R_N$ matches $\rev(R_N)$ after $[10, 1, 4, 9] \mapsto [12, 12]$; by Theorem~\ref{thm:ukkonen}, $W^*(G^{(N)}, 5) = \max(36, 2N + 17) = \Theta(N)$ (from $1$-site Move~I inversions between $(8+N, 9+N)$ in $R_N$ and $(9+N, 10+N)$ bounding the end of $\rev(R_N)$ of span $(8+N) + (9+N) = 2N + 17$, and between $12 \in R_N$ and the core $[12, 12]$ of span $11 + 12 + 13 = 36$), whereas $W^*(G^{(N)}, 0) = 8 + \sum_{t=10}^{9+N} t + 9 = \Theta(N^2)$, giving $W^*(G^{(N)}, 0)/W^*(G^{(N)}, 5) = \Theta(N) \to \infty$ (or $\Theta(N)/O(1)$ using distinct bounded rational gaps in $[10, 20]$). Part~(2) is certified directly by Theorem~\ref{thm:ukkonen} and exact backtracking (\path{verify_coalescent_assembly.py}, Check~5).
+\end{proof}
+
+% =====================================================================
+% SECTION 4: MULTICOLOR & DELTA-COALESCENT / QUANTIZED HOMOMETRIC SETS
+% =====================================================================
+\section{Multicolor and \texorpdfstring{$\delta$}{δ}-Coalescent / \texorpdfstring{$\delta$}{δ}-Quantized Homometric Point Sets}
+\label{sec:homometric}
+
+\subsection{Rosenblatt--Seymour Factorization and the \texorpdfstring{$n = 6, 7, 9$}{n = 6, 7, 9} Multicolor Hierarchy}
+Let $A = \{a_1 < \dots < a_n\} \subset \QQ$ ($a_1 = 0$, diameter $d(A) = a_n$) be an $n$-point set, with congruence $A \cong B$ defined up to translation and reflection ($B = A + t$ or $B = -A + t$) and Partial Digest multiset $\Delta(A) = \{\!\{|a_j - a_i| : 1 \le i < j \le n\}\!\}$. For $A \subset \ZZ_{\ge 0}$, its indicator polynomial $F_A(z) = \sum_{a \in A} z^a \in \{0, 1\}[z]$ satisfies $F_A(z) F_A(z^{-1}) = n + \sum_{\delta \in \Delta(A)} (z^\delta + z^{-\delta})$. By the Rosenblatt--Seymour theorem \cite{Rosenblatt1982} and Gauss's lemma, two subsets $A, B \subset \ZZ_{\ge 0}$ ($0 \in A \cap B$) satisfy $\Delta(A) = \Delta(B)$ if and only if there exist polynomials $P(z), Q(z) \in \ZZ[z]$ such that $F_A(z) = P(z) Q(z)$ and $F_B(z) = P(z) Q^*(z)$, where $Q^*(z) = z^{\deg Q} Q(z^{-1})$.
+
+When sites carry motif labels $c_A : A \to \{1, \dots, \kappa\}$, the \emph{$\kappa$-color Partial Digest} $\Delta_{\mathrm{col}}(A, c_A)$ consists of the single-site color counts $\{\!\{c_A(x) : x \in A\}\!\}$ together with all unordered color-pair labeled distances $\{\!\{(\{c_A(x), c_A(y)\}, |y - x|) : x < y \text{ in } A\}\!\}$. Writing $F_{A,r}(z) = \sum_{x \in A,\, c_A(x)=r} z^x$, equality $\Delta_{\mathrm{col}}(A, c_A) = \Delta_{\mathrm{col}}(B, c_B)$ holds if and only if $F_{A,r}(z) F_{A,r}(z^{-1}) = F_{B,r}(z) F_{B,r}(z^{-1})$ for every color $r$ and $F_{A,r}(z) F_{A,s}(z^{-1}) + F_{A,s}(z) F_{A,r}(z^{-1}) = F_{B,r}(z) F_{B,s}(z^{-1}) + F_{B,s}(z) F_{B,r}(z^{-1})$ for every pair $1 \le r < s \le \kappa$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % ================= PANEL A: Prime n=7, d=12 2-Color Homometric Pair =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.05,4.30) {A. Prime $n=7, d=12$ Surviving $2$-Color Pair ($A_7 \not\cong B_7$)};
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,-0.35) rectangle (10.55,4.00);
+
+    % Legend (ample horizontal spacing)
+    \fill[oiOrange] (0.28,3.66) circle (2.6pt);
+    \node[anchor=west,font=\tiny\bfseries,oiOrange!90!black] at (0.42,3.66) {Color $1$ ($3$ sites)};
+    \fill[oiBlue] (2.75,3.58) rectangle (2.91,3.74);
+    \node[anchor=west,font=\tiny\bfseries,oiBlue!90!black] at (3.02,3.66) {Color $2$ ($4$ sites)};
+    \node[anchor=east,font=\tiny,oiGray!90!black] at (10.36,3.66) {($n{=}6$: $62/62 = 100\%$ elim.)};
+
+    % Scale x in [0, 12] -> 0.60 + 0.64 * x (0 -> 0.60, 12 -> 8.28; 1 unit = 0.64 cm!)
+    % --- Track A7: {0, 1, 3, 6}_{c=2} U {7, 8, 12}_{c=1} at y = 2.82 ---
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.18,3.24) {$A_7 = \{0, 1, 3, 6\}_{c=2} \sqcup \{7, 8, 12\}_{c=1}$ \quad (gaps: $1, 2, 3, 1, 1, 4$)};
+    \draw[very thick,oiDark] (0.60,2.80) -- (8.28,2.80);
+    \foreach \cc in {0, 1, 3, 6} {
+      \pgfmathsetmacro{\xx}{0.60 + \cc * 0.64}
+      \fill[oiBlue] (\xx-0.085,2.715) rectangle (\xx+0.085,2.885);
+      \node[below,font=\tiny\bfseries,oiBlue!90!black] at (\xx,2.66) {\cc};
+    }
+    \foreach \cc in {7, 8, 12} {
+      \pgfmathsetmacro{\xx}{0.60 + \cc * 0.64}
+      \fill[oiOrange] (\xx,2.80) circle (3.0pt);
+      \node[below,font=\tiny\bfseries,oiOrange!90!black] at (\xx,2.66) {\cc};
+    }
+
+    % --- Track B7: {0, 1, 5}_{c=1} U {6, 7, 9, 12}_{c=2} at y = 1.62 ---
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.18,2.06) {$B_7 = \{0, 1, 5\}_{c=1} \sqcup \{6, 7, 9, 12\}_{c=2}$ \quad (gaps: $1, 4, 1, 1, 2, 3$)};
+    \draw[very thick,oiDark] (0.60,1.62) -- (8.28,1.62);
+    \foreach \cc in {0, 1, 5} {
+      \pgfmathsetmacro{\xx}{0.60 + \cc * 0.64}
+      \fill[oiOrange] (\xx,1.62) circle (3.0pt);
+      \node[below,font=\tiny\bfseries,oiOrange!90!black] at (\xx,1.48) {\cc};
+    }
+    \foreach \cc in {6, 7, 9, 12} {
+      \pgfmathsetmacro{\xx}{0.60 + \cc * 0.64}
+      \fill[oiBlue] (\xx-0.085,1.535) rectangle (\xx+0.085,1.705);
+      \node[below,font=\tiny\bfseries,oiBlue!90!black] at (\xx,1.48) {\cc};
+    }
+
+    % Algebraic summary box (strictly inside 10.55 right edge!)
+    \fill[oiSky!10,rounded corners=2pt] (0.15,-0.18) rectangle (10.38,0.98);
+    \node[anchor=west,font=\tiny,oiDark] at (0.24,0.74) {$\Delta_{1,1} = \{1,4,5\}$, $\Delta_{2,2} = \{1,2,3^2,5,6\}$, $\Delta_{1,2} = \{1,2,4,5,6^2,7^2,8,9,11,12\}$ (shared)};
+    \node[anchor=west,font=\tiny,oiDark] at (0.24,0.40) {Non-cyclotomic virtual factors: $1+z+z^5 = (1+z+z^2){\color{oiOrange!90!black}(1-z^2+z^3)}$,};
+    \node[anchor=west,font=\tiny,oiDark] at (0.24,0.06) {$1+z^3+z^5+z^6 = (1+z+z^2+z^3){\color{oiOrange!90!black}(1-z+z^3)} \implies C_{A_7}(z) = C_{B_7}(z)$ palindromic.};
+  \end{scope}
+
+  % ================= PANEL B: 8->6 Centroid & n=4 Quantized Collisions =================
+  \begin{scope}[xshift=10.98cm]
+    \node[anchor=west,font=\footnotesize\bfseries] at (-0.05,4.30) {B. Minimal $\delta=2$ Coalescent ($8\to 6$) \& Quantized ($n=4$) Pairs};
+
+    % --- Top sub-box: 8->6 Centroid collision (Lean Witness C) ---
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,1.52) rectangle (9.75,4.00);
+    \node[anchor=west,font=\scriptsize\bfseries,oiBlue!90!black] at (0.14,3.76) {Centroid Collision ($8\to 6$, raw $d=22$; $7\to 6$ impossible by Thm.~\ref{thm:cent76})};
+
+    % Scale x in [0, 22] -> 0.50 + 0.365 * x (0 -> 0.50, 22 -> 8.53)
+    % A_raw = {0, 2, 4, 11, 12, 13, 16, 22} -> {0, 2, 4, 12, 16, 22} at y = 3.06
+    \node[anchor=west,font=\tiny\bfseries,oiDark] at (0.16,3.44) {$A_{\mathrm{raw}} \xrightarrow{\delta=2} T_2^{\mathrm{cent}}(A_{\mathrm{raw}}) = \{0, 2, 4, {\color{oiOrange!90!black}12}, 16, 22\} = 2A_6$};
+    \draw[thick,oiDark] (0.50,3.06) -- (8.53,3.06);
+    \foreach \cc in {0, 2, 4, 16, 22} {
+      \pgfmathsetmacro{\xx}{0.50 + \cc * 0.365}
+      \fill[oiBlue] (\xx,3.06) circle (2.3pt);
+      \node[below,font=\tiny] at (\xx,2.94) {\cc};
+    }
+    \foreach \cc in {11, 12, 13} {
+      \pgfmathsetmacro{\xx}{0.50 + \cc * 0.365}
+      \fill[oiOrange] (\xx,3.06) circle (2.1pt);
+    }
+    \draw[thick,oiOrange,rounded corners=1.5pt] (4.40,2.95) rectangle (5.36,3.17);
+    \node[below,font=\tiny\bfseries,oiOrange!90!black] at (4.88,2.92) {$11..13\mapsto 12$};
+
+    % B_raw = {0, 2, 12, 14, 17, 18, 19, 22} -> {0, 2, 12, 14, 18, 22} at y = 2.10
+    \node[anchor=west,font=\tiny\bfseries,oiDark] at (0.16,2.48) {$B_{\mathrm{raw}} \xrightarrow{\delta=2} T_2^{\mathrm{cent}}(B_{\mathrm{raw}}) = \{0, 2, 12, 14, {\color{oiOrange!90!black}18}, 22\} = 2B_6 \not\cong 2A_6$};
+    \draw[thick,oiDark] (0.50,2.10) -- (8.53,2.10);
+    \foreach \cc in {0, 2, 12, 14, 22} {
+      \pgfmathsetmacro{\xx}{0.50 + \cc * 0.365}
+      \fill[oiGreen!80!black] (\xx,2.10) circle (2.3pt);
+      \node[below,font=\tiny] at (\xx,1.98) {\cc};
+    }
+    \foreach \cc in {17, 18, 19} {
+      \pgfmathsetmacro{\xx}{0.50 + \cc * 0.365}
+      \fill[oiOrange] (\xx,2.10) circle (2.1pt);
+    }
+    \draw[thick,oiOrange,rounded corners=1.5pt] (6.59,1.99) rectangle (7.55,2.21);
+    \node[below,font=\tiny\bfseries,oiOrange!90!black] at (7.07,1.96) {$17..19\mapsto 18$};
+
+    % --- Bottom sub-box: n=4, d=7 Quantized Collision ---
+    \draw[rounded corners=3pt,oiGray!45] (-0.05,-0.35) rectangle (9.75,1.36);
+    \node[anchor=west,font=\scriptsize\bfseries,oiPurple!90!black] at (0.14,1.12) {Well-Separated $\delta$-Quantized Collision ($n=4, d=7$, $\lfloor\Delta/2\rfloor$, $0$ merges)};
+
+    % Left ruler: A_Q = {0, 2, 4, 7} -> x = 0.55 + 0.48 * c (0..7 -> 0.55..3.91)
+    \node[font=\tiny\bfseries,oiDark] at (2.23,0.78) {$A_Q = \{0, 2, 4, 7\}$};
+    \draw[very thick,oiDark] (0.55,0.48) -- (3.91,0.48);
+    \foreach \cc in {0, 2, 4, 7} {
+      \pgfmathsetmacro{\xx}{0.55 + \cc * 0.48}
+      \fill[oiPurple] (\xx,0.48) circle (2.4pt);
+      \node[below,font=\tiny] at (\xx,0.38) {\cc};
+    }
+
+    % Right ruler: B_Q = {0, 2, 5, 7} -> x = 5.15 + 0.48 * c (0..7 -> 5.15..8.51)
+    \node[font=\tiny\bfseries,oiDark] at (6.83,0.78) {$B_Q = \{0, 2, 5, 7\}$};
+    \draw[very thick,oiDark] (5.15,0.48) -- (8.51,0.48);
+    \foreach \cc in {0, 2, 5, 7} {
+      \pgfmathsetmacro{\xx}{5.15 + \cc * 0.48}
+      \fill[oiPurple] (\xx,0.48) circle (2.4pt);
+      \node[below,font=\tiny] at (\xx,0.38) {\cc};
+    }
+
+    \node[font=\tiny,oiPurple!90!black] at (4.55,-0.14) {$\Delta(A_Q)=\{2^2,3,4,5,7\} \ne \{2^2,3,5^2,7\}=\Delta(B_Q)$, yet $\lfloor\Delta/2\rfloor = \{1^3, 2^2, 3\}$!};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Multicolor, $\delta$-coalescent, and $\delta$-quantized homometric point sets. \textbf{(A)} Prime $n = 7, d = 12$ two-color homometric collision $A_7 \not\cong B_7$ (Theorem~\ref{thm:multicolor}), surviving two-color labeling because $1+z+z^5 = \Phi_3(z)(1 - z^2 + z^3)$ and $1+z^3+z^5+z^6 = \Phi_2(z)\Phi_4(z)(1 - z + z^3)$ pair cyclotomic factors with reciprocal non-cyclotomic virtual irreducible factors $(1 - z^2 + z^3)$ and $(1 - z + z^3)$ whose cross-correlation polynomial is palindromic. \textbf{(B)} Top: minimal equal-size $8 \to 6$ Centroid-coalescent collision at $\delta = 2$ and raw diameter $d = 22$ (Theorem~\ref{thm:coalhom}, Lean Witness~C), bypassing the $7 \to 6$ mod-$1$ parity obstruction of Theorem~\ref{thm:cent76} via integer-centroid triplets $\{11,12,13\} \mapsto 12$ and $\{17,18,19\} \mapsto 18$. Bottom: $\delta$-quantized partial digest ($\lfloor\Delta/2\rfloor$) breaking the classical $n = 6$ barrier down to well-separated $n = 3, d = 7$ ($\{0,2,7\}$ vs.\ $\{0,3,7\}$) and $n = 4, d = 7$ (illustrated) without merging any sites.}
+\label{fig:homometric}
+\end{figure}
+
+\begin{theorem}[Multicolor Rosenblatt--Seymour Hierarchy at $n = 6, 7, 9$]
+\label{thm:multicolor}
+\begin{enumerate}
+  \item \textbf{Total $2$-color elimination at $n = 6$:} No non-congruent $6$-point homometric pair $A \not\cong B \subset \ZZ$ admits a positive factorization $F_A(z) = P(z) Q(z), F_B(z) = P(z) Q^*(z)$ with $P, Q \in \ZZ_{\ge 0}[z]$. For the unique minimal $n = 6, d = 11$ pair $A_6 = \{0, 1, 2, 6, 8, 11\}$ and $B_6 = \{0, 1, 6, 7, 9, 11\}$, the irreducible factorization over $\ZZ[z]$ is
+  \begin{equation}
+  \label{eq:rs6}
+  F_{A_6}(z) \;=\; (1 + z^2)(1 + z + z^4)(1 - z^3 + z^5), \qquad F_{B_6}(z) \;=\; (1 + z^2)(1 + z + z^4)(1 - z^2 + z^5),
+  \end{equation}
+  requiring a virtual negative monomial $-z^3$, and $62 / 62$ ($100.00\%$) of non-monochromatic $2$-colorings of $A_6$ (and of every $n = 6, d \le 13$ homometric pair) eliminate homometricity against all $2^6 = 64$ $2$-colorings of $B_6$.
+  \item \textbf{Prime $n = 7$ survival via reciprocal non-cyclotomic virtual factors:} At prime cardinality $n = 7$, $8$ out of $630$ non-monochromatic $2$-colorings across the $5$ homometric families ($10$ homometric point sets; $5 \times 126 = 630$) of diameter $d \le 14$ ($98.73\%$ eliminated) \emph{survive} $2$-color labeling, starting at minimal diameter $d = 12$ (Figure~\ref{fig:homometric}A):
+  \begin{equation}
+  \label{eq:rs7}
+  A_7 \;=\; \{0, 1, 3, 6\}_{c=2} \;\sqcup\; \{7, 8, 12\}_{c=1}, \qquad B_7 \;=\; \{0, 1, 5\}_{c=1} \;\sqcup\; \{6, 7, 9, 12\}_{c=2}.
+  \end{equation}
+  \item \textbf{Composite $n = 9$ positive Minkowski-sum $3$-color survival:} At $n = 9, d = 11$, choosing $P = \{0, 1, 4\}$, $Q = \{0, 2, 7\}$, and $Q^* = \{0, 5, 7\}$ yields $A_9 = P + Q = \{0, 1, 2, 3, 4, 6, 7, 8, 11\} \not\cong B_9 = P + Q^* = \{0, 1, 4, 5, 6, 7, 8, 9, 11\}$, which survives full $3$-color labeling assigning color $r \in \{1, 2, 3\}$ to the $r$-th $Q$-coset $p_r + Q$ vs.\ $p_r + Q^*$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~(1), if $F_A(z) = P(z) Q(z)$ with $P, Q \in \ZZ_{\ge 0}[z]$ and $P(1) Q(1) = 6$, any non-trivial factorization has $\{P(1), Q(1)\} = \{2, 3\}$. Since $F_A$ has $\{0, 1\}$-coefficients and $0 \in A$, the weight-$2$ factor must be $1 + z^p$ for some $p \ge 1$, which is always self-reciprocal: $(1 + z^p)^* = z^p + 1 = 1 + z^p$. Flipping the weight-$2$ factor gives $P Q$, while flipping the weight-$3$ factor gives $(1 + z^p) R^*(z) = ((1 + z^p) R(z))^* = F_A^*(z)$, which corresponds to the reflected set $d(A) - A \cong A$. Direct polynomial multiplication verifies~\eqref{eq:rs6}, and exhaustive evaluation over all $n = 6, d \le 13$ homometric pairs (\path{probe_c_homometric.cpp}) confirms $0$ surviving non-monochromatic $2$-colorings out of $62$ per pair.
+
+For~(2), $A_7$ and $B_7$ in~\eqref{eq:rs7} have uncolored gap sequences $(1, 2, 3, 1, 1, 4)$ and $(1, 4, 1, 1, 2, 3)$, so $A_7 \not\cong B_7$. Their Color-$1$ subsets $A_{7,1} = 7 + \{0, 1, 5\}$ and $B_{7,1} = \{0, 1, 5\}$ are translates ($F_{A_7,1}(z) = z^7(1 + z + z^5)$, $F_{B_7,1}(z) = 1 + z + z^5$), as are their Color-$2$ subsets $A_{7,2} = \{0, 1, 3, 6\}$ and $B_{7,2} = 6 + \{0, 1, 3, 6\}$ ($F_{A_7,2}(z) = 1 + z + z^3 + z^6$, $F_{B_7,2}(z) = z^6 F_{A_7,2}(z)$), guaranteeing identical monochromatic digests $\Delta_{1,1} = \{1, 4, 5\}$ and $\Delta_{2,2} = \{1, 2, 3, 3, 5, 6\}$. Because every Color-$1$ site in $A_7$ lies to the right of every Color-$2$ site while every Color-$2$ site in $B_7$ lies to the right of every Color-$1$ site, their positive cross-color distance polynomials are
+\[
+C_{A_7}(z) \;=\; z^7(1 + z + z^5)(1 + z^{-1} + z^{-3} + z^{-6}) \;=\; z(1 + z + z^5)(1 + z^3 + z^5 + z^6),
+\]
+\[
+C_{B_7}(z) \;=\; z^6(1 + z + z^3 + z^6)(1 + z^{-1} + z^{-5}) \;=\; z(1 + z^4 + z^5)(1 + z + z^3 + z^6).
+\]
+Over $\ZZ[z]$, $1 + z + z^5 = (1 + z + z^2)(1 - z^2 + z^3)$ and $1 + z^3 + z^5 + z^6 = (1 + z + z^2 + z^3)(1 - z + z^3)$, where $\Phi_3(z) = 1 + z + z^2$ and $\Phi_2(z)\Phi_4(z) = 1 + z + z^2 + z^3$ are self-reciprocal cyclotomic polynomials whereas $R(z) = 1 - z^2 + z^3$ and $R^*(z) = 1 - z + z^3$ are mutually reciprocal non-cyclotomic irreducible virtual factors! Consequently, $(1 + z + z^5)(1 + z^3 + z^5 + z^6) = \Phi_3(z)\Phi_2(z)\Phi_4(z) R(z) R^*(z)$ is self-reciprocal, yielding $C_{A_7}(z) = C_{B_7}(z) = z(1 + z + z^3 + z^4 + 2z^5 + 2z^6 + z^7 + z^8 + z^{10} + z^{11})$ and $\Delta_{\mathrm{col}}(A_7, c_{A_7}) = \Delta_{\mathrm{col}}(B_7, c_{B_7})$.
+
+For~(3), writing $P = \{p_1, p_2, p_3\} = \{0, 1, 4\}$, we have $F_{A_9,r}(z) = z^{p_r} F_Q(z)$ and $F_{B_9,r}(z) = z^{p_r} F_Q^*(z)$ for each $r \in \{1, 2, 3\}$; since $F_Q(z) F_Q(z^{-1}) = F_Q^*(z) F_Q^*(z^{-1})$, both monochromatic ($r = s$) and cross-color ($r < s$, proportional to $(z^{p_r - p_s} + z^{p_s - p_r}) F_Q(z) F_Q(z^{-1})$) terms agree identically while $A_9 \not\cong B_9$.
+\end{proof}
+
+\subsection{Mod-\texorpdfstring{$1$}{1} Parity Rigidity and Minimal \texorpdfstring{$\delta$}{δ}-Coalescent / \texorpdfstring{$\delta$}{δ}-Quantized Collisions}
+Write $T_\delta^{\mathrm{cent}}(A)$ and $T_\delta^{\mathrm{left}}(A)$ for the coalesced rational point sets obtained by applying single-linkage centroid or left-anchor coalescence at threshold $\delta > 0$ to an uncolored integer point set $A \subset \ZZ$. At $\delta = 2$, gaps equal to $1$ merge while gaps $\ge 2$ remain distinct. Surprisingly, centroid and left-anchor coalescence exhibit sharply different minimum-cardinality thresholds ($8 \to 6$ vs.\ $7 \to 6$).
+
+\begin{theorem}[$7 \to 6$ Centroid Impossibility at $\delta = 2$]
+\label{thm:cent76}
+Let $A, B \subset \ZZ$ be $7$-point integer sets satisfying $|T_2^{\mathrm{cent}}(A)| = |T_2^{\mathrm{cent}}(B)| = 6$. If $\Delta(T_2^{\mathrm{cent}}(A)) = \Delta(T_2^{\mathrm{cent}}(B))$, then $T_2^{\mathrm{cent}}(A) \cong T_2^{\mathrm{cent}}(B)$ (and $A \cong B$). Thus no non-congruent $7 \to 6$ centroid-coalescent homometric collision exists on $\ZZ$ at $\delta = 2$ at any diameter.
+\end{theorem}
+\begin{proof}
+Because $|A| = 7$ collapses to $|T_2^{\mathrm{cent}}(A)| = 6$ under single-linkage merging of adjacent gaps $< 2$, exactly one adjacent integer pair $\{x_A, x_A + 1\} \subset A$ merges into its half-integer centroid $h_A = x_A + \frac{1}{2} \in \ZZ + \frac{1}{2}$, while the remaining five points form a $5$-point integer subset $S_A \subset \ZZ$; likewise $T_2^{\mathrm{cent}}(B) = S_B \sqcup \{h_B\}$ with $S_B \subset \ZZ$, $|S_B| = 5$, and $h_B \in \ZZ + \frac{1}{2}$. Partitioning the $15$-element rational multiset $\Delta(T_2^{\mathrm{cent}}(A)) = \Delta(T_2^{\mathrm{cent}}(B))$ modulo $1$ separates the $10$ integer differences $\Delta(S_A) = \Delta(S_B) \subset \ZZ$ from the $5$ half-integer differences
+\begin{equation}
+\label{eq:halfdiff}
+\{\!\{|h_A - s| : s \in S_A\}\!\} \;=\; \{\!\{|h_B - s| : s \in S_B\}\!\} \;\subset\; \ZZ + \tfrac{1}{2}.
+\end{equation}
+By classical $n = 5$ turnpike uniqueness \cite{Rosenblatt1982,Skiena1990}, $\Delta(S_A) = \Delta(S_B)$ implies $S_A \cong S_B$. Applying a translation and, if needed, an integer reflection to $B$ (both commuting with $T_2^{\mathrm{cent}}$), we may assume $S_A = S_B = S \subset \ZZ$ with $\min S = 0$ and $\max S = D$.
+
+If $h_A = h_B$, then $T_2^{\mathrm{cent}}(A) = T_2^{\mathrm{cent}}(B)$ (and $\{x_A, x_A + 1\} = \{x_B, x_B + 1\}$, so $A = B$). Otherwise assume without loss of generality that $h_A > h_B$. Equating the second moments of both sides of~\eqref{eq:halfdiff} yields
+\[
+\sum_{s \in S} (h_A - s)^2 \;=\; \sum_{s \in S} (h_B - s)^2
+\quad\Longrightarrow\quad
+(h_A - h_B)\!\left(5(h_A + h_B) - 2\sum_{s \in S} s\right) \;=\; 0,
+\]
+so the midpoint $m_0 := \frac{h_A + h_B}{2} \in \frac{1}{2}\ZZ$ equals the centroid $\frac{1}{5}\sum_{s \in S} s$ of $S$. Shift origin by $m_0$, setting $Y := S - m_0$ and $u := h_A - m_0 > 0$ (so $h_B - m_0 = -u$); then~\eqref{eq:halfdiff} becomes $\{\!\{|u - y| : y \in Y\}\!\} = \{\!\{|u + y| : y \in Y\}\!\}$. Cancel the symmetric subset $Y_{\mathrm{sym}} := Y \cap (-Y)$, since each $y \in Y_{\mathrm{sym}}$ pairs with $-y \in Y_{\mathrm{sym}}$ via $|u - y| = |u + (-y)|$, leaving $Y' := Y \setminus (-Y)$ satisfying $\{\!\{|u - y| : y \in Y'\}\!\} = \{\!\{|u + y'| : y' \in Y'\}\!\}$. Suppose for contradiction that $Y' \ne \emptyset$, and let $y_{\min} = \min Y'$. Choose $y' \in Y'$ with $|u - y_{\min}| = |u + y'|$; squaring and factoring gives
+\[
+(u - y_{\min})^2 - (u + y')^2 \;=\; (y_{\min} + y')(y_{\min} - y' - 2u) \;=\; 0.
+\]
+Hence either $y' = -y_{\min}$ (impossible, as $y' \in Y$ would put $y_{\min} = -y' \in -Y$, contradicting $y_{\min} \in Y \setminus (-Y)$) or $y' = y_{\min} - 2u < y_{\min}$ (impossible by minimality of $y_{\min} = \min Y'$ since $u > 0$). Thus $Y' = \emptyset$, proving $Y = -Y$ (so $S = D - S$ with $2m_0 = D$) and $h_B = D - h_A$, whence $T_2^{\mathrm{cent}}(B) = D - T_2^{\mathrm{cent}}(A) \cong T_2^{\mathrm{cent}}(A)$ and $B = D - A \cong A$.
+\end{proof}
+
+\begin{remark}
+The descent argument on $Y \setminus (-Y)$ in Theorem~\ref{thm:cent76} works for any finite singleton count $|S| = k \le 5$, establishing $(k+2) \to (k+1)$ centroid rigidity on $\ZZ$ at $\delta = 2$ for all $k \in \{1, 2, 3, 4, 5\}$.
+\end{remark}
+
+\begin{theorem}[Minimal $\delta$-Coalescent and $\delta$-Quantized Homometric Sets at $\delta = 2$]
+\label{thm:coalhom}
+Fix spatial threshold $\delta = 2$ on $\ZZ$ (Figure~\ref{fig:homometric}B).
+\begin{enumerate}
+  \item \textbf{Minimal equal-size Centroid-coalescent collision ($8 \to 6$, exact minimal raw diameter $d = 22$):} The $8$-point integer sets (\path{rawHomA}, \path{rawHomB} in \path{CoalescentAssembly.lean})
+  \[
+  A_{\mathrm{raw}} = \{0, 2, 4, \mathbf{11, 12, 13}, 16, 22\}, \qquad B_{\mathrm{raw}} = \{0, 2, 12, 14, \mathbf{17, 18, 19}, 22\}
+  \]
+  are non-homometric at $\delta = 0$ ($\Delta(A_{\mathrm{raw}}) \ne \Delta(B_{\mathrm{raw}})$; Lean \path{rawHom_not_homometric_at_delta0}), yet merge via integer-centroid triplets $\{11, 12, 13\} \mapsto 12$ and $\{17, 18, 19\} \mapsto 18$ to $T_2^{\mathrm{cent}}(A_{\mathrm{raw}}) = 2A_6 \not\cong 2B_6 = T_2^{\mathrm{cent}}(B_{\mathrm{raw}})$ with $\Delta(T_2^{\mathrm{cent}}(A_{\mathrm{raw}})) = \Delta(T_2^{\mathrm{cent}}(B_{\mathrm{raw}}))$ (Lean \path{rawHom_coalescent_homometric_at_delta2}). No $8 \to 6$ centroid collision exists at raw diameter $d \le 21$.
+  \item \textbf{Minimal equal-size Left-Anchor coalescent collision ($7 \to 6$, exact minimal raw diameter $d = 22$):} The $7$-point integer sets $A_{\mathrm{raw}}^{\mathrm{LA}} = \{\mathbf{0, 1}, 4, 8, 10, 20, 22\}$ and $B_{\mathrm{raw}}^{\mathrm{LA}} = \{\mathbf{0, 1}, 6, 10, 18, 20, 22\}$ satisfy $\Delta(A_{\mathrm{raw}}^{\mathrm{LA}}) \ne \Delta(B_{\mathrm{raw}}^{\mathrm{LA}})$ at $\delta = 0$, yet collapse to $T_2^{\mathrm{left}}(A_{\mathrm{raw}}^{\mathrm{LA}}) = \{0, 4, 8, 10, 20, 22\} = 22 - 2B_6 \not\cong \{0, 6, 10, 18, 20, 22\} = 22 - 2A_6 = T_2^{\mathrm{left}}(B_{\mathrm{raw}}^{\mathrm{LA}})$ with identical Partial Digests, and $d = 22$ is minimal over all $7 \to 6$ left-anchor pairs.
+  \item \textbf{Minimal well-separated $\delta$-quantized collisions ($n = 3$ and $n = 4$, exact minimal equal diameter $d = 7$):} Well-separated equal-diameter $\lfloor \Delta / 2 \rfloor$ collisions (all adjacent gaps $\ge 2$, zero site coalescence) begin already at $n = 3, d = 7$ via $A_3 = \{0, 2, 7\}$ ($\Delta = \{2, 5, 7\}$) versus $B_3 = \{0, 3, 7\}$ ($\Delta = \{3, 4, 7\}$, $\lfloor \Delta / 2 \rfloor = \{1, 2, 3\}$), and among $4$-point sets at minimal equal diameter $d = 7$ via $A_Q = \{0, 2, 4, 7\}$ ($\Delta(A_Q) = \{2, 2, 3, 4, 5, 7\}$) versus $B_Q = \{0, 2, 5, 7\}$ ($\Delta(B_Q) = \{2, 2, 3, 5, 5, 7\}$), where $A_Q \not\cong B_Q$ and $\Delta(A_Q) \ne \Delta(B_Q)$ yet $\lfloor \Delta(A_Q) / 2 \rfloor = \lfloor \Delta(B_Q) / 2 \rfloor = \{1, 1, 1, 2, 2, 3\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In~(1), $0$-indexed rank $6$ of sorted $\Delta(A_{\mathrm{raw}})$ is $4$ whereas rank $6$ of sorted $\Delta(B_{\mathrm{raw}})$ is $3$, so $\Delta(A_{\mathrm{raw}}) \ne \Delta(B_{\mathrm{raw}})$; merging $\{11, 12, 13\} \mapsto 12$ and $\{17, 18, 19\} \mapsto 18$ yields $2A_6$ and $2B_6$, which inherit $\Delta(2A_6) = 2\Delta(A_6) = 2\Delta(B_6) = \Delta(2B_6)$ and $2A_6 \not\cong 2B_6$. Exhaustive enumeration over all $\binom{d-1}{6}$ $8$-point subsets of $\{0, \dots, d\}$ for $d \le 21$ (covering both $5 \times 1 + 1 \times 3$ and $4 \times 1 + 2 \times 2$ cluster partitions in \path{probe_bc_deep.cpp}) confirms zero collisions for $d \le 21$. In~(2), left-anchor merging maps $\{0, 1\} \mapsto 0 \in \ZZ$ without producing a half-integer, yielding $22 - 2B_6 \not\cong 22 - 2A_6$ while $\Delta(A_{\mathrm{raw}}^{\mathrm{LA}}) \ne \Delta(B_{\mathrm{raw}}^{\mathrm{LA}})$ ($1 \in \Delta$ has multiplicity $1$ in both, but distance $3 = 4 - 1$ belongs to $\Delta(A_{\mathrm{raw}}^{\mathrm{LA}}) \setminus \Delta(B_{\mathrm{raw}}^{\mathrm{LA}})$); exhaustive search in \path{probe_bc_deep.cpp} certifies $d = 22$ minimal. In~(3), $A_3 \not\cong B_3$ (gaps $(2, 5)$ vs.\ $(3, 4)$, minimal diameter $d = 7$ since $n = 3$ requires two distinct gap pairs summing to $d$ with all gaps $\ge 2$ and equal $\lfloor \cdot / 2 \rfloor$ images, impossible for $d \le 6$), while $A_Q$ has gaps $(2, 2, 3)$ and $B_Q$ has gaps $(2, 3, 2)$ ($A_Q \not\cong B_Q$), $\lfloor 4/2 \rfloor = \lfloor 5/2 \rfloor = 2$ equates their quantized digests, and exhaustive search (\path{probe_c_homometric.cpp}) confirms no equal-diameter well-separated $4$-point collision exists for $d \le 6$.
+\end{proof}
+
+% =====================================================================
+% SECTION 5: LEAN 4.33.1 FORMALIZATION & OPEN PROBLEMS
+% =====================================================================
+\section{Lean 4.33.1 Formalization and Open Problems}
+\label{sec:lean}
+
+To eliminate subtle boundary or reversal errors---such as implicitly assuming equal-length flanking arms $|X| = |Z|$ when proving $G_1 \ne \rev(G_2)$, or overlooking core-symmetrization palindrome collapse---we formalized our core word-combinatorial theorems and finite $\delta$-coalescence and homometric witnesses in \path{CoalescentAssembly.lean} ($861$\,LOC) under \path{leanprover/lean4:v4.33.1} with zero external library dependencies (zero Mathlib imports), zero \texttt{sorry}, and zero unverified \path{native_decide} evaluations. Specifically:
+\begin{itemize}
+  \item \textbf{Arbitrary-flank palindrome cancellation and $k$-spectrum invariance:} Starting from first-principles inductive list reversal and window-splitting lemmas (\path{windows_append_split}, \path{windows_rev}), \path{append_eq_rev_append_imp_pal} and \path{flank_eq_rev_flank_imp_pal} prove Lemma~\ref{lem:flip}(1) for arbitrary flank lengths, and \path{unoriented_inverted_repeat_flip_theorem} proves full unoriented $k$-window spectrum equality together with forward and reverse non-congruence ($G_1 \ne G_2 \land G_1 \ne \rev(G_2)$) for all $k \le |R| + 1$ (Lemma~\ref{lem:flip}(2)).
+  \item \textbf{Kernel-verified $\delta$-coalescence and homometric witnesses:} Implementing transitive single-linkage integer centroid coalescence (\texttt{centroid\-Coalesce\-Coords}) and insertion-sorted pairwise difference multisets (\texttt{pairwise\-Diffs}) directly in the Lean kernel certifies: (i) upward repeat-explosion ambiguity \path{rawUp_at_delta2_ambiguous_up_to_k4} ($\delta : 0 \to 2$); (ii) downward core-symmetrization ambiguity at $\delta = 0$ (\path{rawDown_at_delta0_ambiguous_k3}) and palindromic core annihilation at $\delta = 5$ (\path{rawDown_at_delta5_symmetrizes_core}, Theorem~\ref{thm:coresym}); and (iii) non-homometricity at $\delta = 0$ (\path{rawHom_not_homometric_at_delta0}) coupled with non-congruent centroid-coalescent homometricity at $\delta = 2$ (\path{rawHom_coalescent_homometric_at_delta2}, Theorem~\ref{thm:coalhom}(1)).
+\end{itemize}
+All continuous Lebesgue duality checks, $O(m^4)$ rational $W^*(M)$ evaluations, four-phase $63$-site trajectories, four-mode downward drops, and multicolor polynomial factorizations are independently re-verified from scratch using Python's exact \path{fractions.Fraction} library in \path{verify_coalescent_assembly.py} (Checks~1--5) alongside the four C++20 solvers in \path{src/}.
+
+We highlight three open problems for physical genome-mapping theory:
+\begin{enumerate}
+  \item \textbf{Sub-quartic computation of $W^*(M)$:} Can continuous-coordinate Move~II anchor interleaving in Theorem~\ref{thm:ukkonen} be accelerated via compressed rational suffix trees and circular range-reporting data structures from $O(m^4)$ to $O(m^2 \log m)$ or $O(m \log m)$ exact rational operations?
+  \item \textbf{Three-color prime homometricity:} While prime $n = 7$ admits surviving $2$-color homometric sets via reciprocal non-cyclotomic virtual factors (Theorem~\ref{thm:multicolor}(2)) and composite $n = 9$ admits $3$-color Minkowski-sum collisions (Theorem~\ref{thm:multicolor}(3)), what is the minimum prime cardinality $n$ admitting a non-congruent $3$-color homometric pair?
+  \item \textbf{Stochastic sizing noise coupled with $\delta$-coalescence:} Extending Theorem~\ref{thm:ukkonen} and the re-entrant phase diagram of Theorem~\ref{thm:oscillation} from exact rational intervals to Valouev, Schwartz, Zhou, and Waterman's Gaussian sizing-dispersion regime \cite{Valouev2006} to determine information-theoretic minimax read-span phase transitions as a function of $(\delta, \sigma_{\mathrm{size}})$.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{AI-Assisted Research Disclosure:} AI-assisted research tools (Google Antigravity) contributed to conjecture exploration, C++20/Python/Lean~4 implementation, and manuscript preparation. All formal theorems in \path{CoalescentAssembly.lean} were mechanically verified by the Lean~4.33.1 kernel, all exact rational computations and exhaustive enumerations were independently cross-checked by zero-code-reuse verifiers, and the author takes full responsibility for the accuracy and integrity of all results.
+
+\begin{thebibliography}{99}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{2pt}
+
+\bibitem{Bresler2013}
+G.~Bresler, M.~Bresler, and D.~Tse, \emph{Optimal assembly for high throughput shotgun sequencing}, BMC Bioinformatics \textbf{14} (2013), Suppl.~5, S18, \href{https://doi.org/10.1186/1471-2105-14-S5-S18}{doi:10.1186/1471-2105-14-S5-S18}.
+
+\bibitem{Kotzig1968}
+A.~Kotzig, \emph{Eulerian lines in finite $4$-valent graphs and their transformations}, in \emph{Theory of Graphs (Proceedings of the Colloquium Held at Tihany, Hungary, September 1966)}, P.~Erd\H{o}s and G.~Katona (eds.), Academic Press, New York (1968), 219--230.
+
+\bibitem{Lam2012}
+E.~T.~Lam, A.~Hastie, C.~Lin, D.~Ehrlich, S.~K.~Das, M.~D.~Austin, P.~Deshpande, H.~Cao, N.~Nagarajan, M.~Xiao, and P.-Y.~Kwok, \emph{Genome mapping on nanochannel arrays for structural variation analysis and sequence assembly}, Nat.\ Biotechnol.\ \textbf{30} (2012), no.~8, 771--776, \href{https://doi.org/10.1038/nbt.2303}{doi:10.1038/nbt.2303}.
+
+\bibitem{Lemke2003}
+P.~Lemke, S.~S.~Skiena, and W.~D.~Smith, \emph{Reconstructing sets from interpoint distances}, in \emph{Discrete and Computational Geometry: The Goodman--Pollack Festschrift}, B.~Aronov, S.~Basu, J.~Pach, and M.~Sharir (eds.), Algorithms and Combinatorics \textbf{25}, Springer, Berlin (2003), 597--631, \href{https://doi.org/10.1007/978-3-642-55566-4_27}{doi:10.1007/978-3-642-55566-4\_27}.
+
+\bibitem{Medvedev2007}
+P.~Medvedev, K.~Georgiou, G.~Myers, and M.~Brudno, \emph{Computability of models for sequence assembly}, in \emph{Algorithms in Bioinformatics (WABI 2007)}, Lecture Notes in Computer Science \textbf{4645}, Springer, Berlin (2007), 289--301, \href{https://doi.org/10.1007/978-3-540-74126-8_27}{doi:10.1007/978-3-540-74126-8\_27}.
+
+\bibitem{Medvedev2009}
+P.~Medvedev and M.~Brudno, \emph{Maximum likelihood genome assembly}, J.\ Comput.\ Biol.\ \textbf{16} (2009), no.~8, 1101--1116, \href{https://doi.org/10.1089/cmb.2009.0047}{doi:10.1089/cmb.2009.0047}.
+
+\bibitem{Mendelowitz2014}
+L.~Mendelowitz and M.~Pop, \emph{Computational methods for optical mapping}, GigaScience \textbf{3} (2014), no.~1, 33, \href{https://doi.org/10.1186/2047-217X-3-33}{doi:10.1186/2047-217X-3-33}.
+
+\bibitem{Nagarajan2009}
+N.~Nagarajan and M.~Pop, \emph{Parametric complexity of sequence assembly: theory and applications to next generation sequencing}, J.\ Comput.\ Biol.\ \textbf{16} (2009), no.~7, 897--908, \href{https://doi.org/10.1089/cmb.2009.0005}{doi:10.1089/cmb.2009.0005}.
+
+\bibitem{Patterson1944}
+A.~L.~Patterson, \emph{Ambiguities in the X-ray analysis of crystal structures}, Phys.\ Rev.\ \textbf{65} (1944), no.~5--6, 195--201, \href{https://doi.org/10.1103/PhysRev.65.195}{doi:10.1103/PhysRev.65.195}.
+
+\bibitem{Pevzner1995}
+P.~A.~Pevzner, \emph{DNA physical mapping and alternating Eulerian cycles in colored graphs}, Algorithmica \textbf{13} (1995), no.~1--2, 77--105, \href{https://doi.org/10.1007/BF01188582}{doi:10.1007/BF01188582}.
+
+\bibitem{Rosenblatt1982}
+J.~Rosenblatt and P.~D.~Seymour, \emph{The structure of homometric sets}, SIAM J.\ Algebraic Discrete Methods \textbf{3} (1982), no.~3, 343--350, \href{https://doi.org/10.1137/0603035}{doi:10.1137/0603035}.
+
+\bibitem{Schwartz1993}
+D.~C.~Schwartz, X.~Li, L.~I.~Hernandez, S.~P.~Ramnarain, E.~J.~Huff, and Y.~K.~Wang, \emph{Ordered restriction maps of Saccharomyces cerevisiae chromosomes constructed by optical mapping}, Science \textbf{262} (1993), no.~5130, 110--114, \href{https://doi.org/10.1126/science.8211116}{doi:10.1126/science.8211116}.
+
+\bibitem{Skiena1990}
+S.~S.~Skiena, W.~D.~Smith, and P.~Lemke, \emph{Reconstructing sets from interpoint distances}, in \emph{Proceedings of the Sixth Annual Symposium on Computational Geometry (SoCG '90)}, ACM, New York (1990), 332--339, \href{https://doi.org/10.1145/98524.98598}{doi:10.1145/98524.98598}.
+
+\bibitem{Ukkonen1992}
+E.~Ukkonen, \emph{Approximate string-matching with $q$-grams and maximal matches}, Theor.\ Comput.\ Sci.\ \textbf{92} (1992), no.~1, 191--211, \href{https://doi.org/10.1016/0304-3975(92)90143-4}{doi:10.1016/0304-3975(92)90143-4}.
+
+\bibitem{Valouev2006}
+A.~Valouev, D.~C.~Schwartz, S.~Zhou, and M.~S.~Waterman, \emph{An algorithm for assembly of ordered restriction maps from single DNA molecules}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{103} (2006), no.~42, 15770--15775, \href{https://doi.org/10.1073/pnas.0604040103}{doi:10.1073/pnas.0604040103}.
+
+\bibitem{Waterman1995}
+M.~S.~Waterman, \emph{Introduction to Computational Biology: Maps, Sequences and Genomes}, Chapman \& Hall / CRC Press, London (1995), ISBN 978-0-412-99391-6.
+
+\end{thebibliography}
+
+\end{document}

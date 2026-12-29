@@ -1,0 +1,886 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\emergencystretch=1.5em
+
+% Okabe-Ito colorblind-safe palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiGold}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiDark}{HTML}{222222}
+\definecolor{oiGray}{HTML}{666666}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=oiBlue,
+  citecolor=oiBlue,
+  urlcolor=oiBlue,
+  pdftitle={Shortest Double-Stranded Sequences Covering All Spaced k-mers: Strand-Projection Duality, Parity Obstructions, and Palindrome-Barrier Collapse},
+  pdfauthor={Jon McBee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\rc}{\operatorname{rc}}
+
+\begin{document}
+
+% =====================================================================
+% TITLE & JOURNAL OF COMPUTATIONAL BIOLOGY SINGLE-PARAGRAPH ABSTRACT
+% =====================================================================
+\begin{center}
+{\Large\bfseries Shortest Double-Stranded Sequences Covering All Spaced $k$-mers: Strand-Projection Duality, Parity Obstructions, and Palindrome-Barrier Collapse}
+
+\vspace{0.16in}
+{\large Jon McBee}
+
+\vspace{0.06in}
+{\normalsize Independent Researcher (Coracle) \quad $\cdot$ \quad \texttt{jon@coracle.us} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470}}
+
+\vspace{0.06in}
+{\small Target: \textit{Journal of Computational Biology} Research Article \quad $\cdot$ \quad Preprint \#62 \quad $\cdot$ \quad December 28, 2026}
+\end{center}
+
+\vspace{0.08in}
+\hrule
+\vspace{0.10in}
+
+\noindent\textbf{Abstract.}
+Universal protein-binding microarrays (uPBMs), synthetic regulatory screens, and gapped $k$-mer classifiers represent DNA binding specificities across spaced contact patterns $M \in \{0,1\}^s$ of span $s$ and weight $k$, yet double-stranded ($\rc$-complete) de Bruijn sequence theory has hitherto been restricted to contiguous $k$-mers ($M = 1^k$), where even-$k$ reverse-complement palindromes enforce a strict length floor $L_q(2m) > M_q(2m) := (q^{2m}+q^m)/2$ for all $m \ge 2$. Here we establish the exact combinatorial and formal theory of shortest circular and linear double-stranded sequences covering all spaced $k$-mers over any even alphabet of size $q \ge 2$. First, we prove the fundamental strand-projection duality $\pi_M(\rc(u)) = \rc(\pi_{M^{\mathrm{rev}}}(u))$, showing that while physical double-stranded $5'\to 3'$ binding coverage $L_q^{\mathrm{ds}}(M)$ and top-strand $\rc$-quotient coverage $L_q^{\mathrm{quot}}(M)$ coincide for palindromic masks ($M = M^{\mathrm{rev}}$), they separate strictly in both directions for asymmetric masks ($M \ne M^{\mathrm{rev}}$). Second, for palindromic even-weight seeds, we characterize shift-$1$ palindrome decoupling via an acyclic alternating-matching graph $G_{\mathrm{shift1}}(M)$---enabling palindromic spaced seeds at $q=2, k=6$ to beat contiguous $L_2(6)=42$ down to $L_2^{\rc}(\texttt{100011110001})=38$---while proving two universal floor obstructions: a modulo-$4$ cyclic shift-difference parity invariant forcing $L_q^{\rc}(M) \ge M_q(4)+1$ across \emph{all} spans $s \ge 4$ at weight $k=4$ whenever $q \equiv 2 \pmod{4}$, and a self-mirrored submask translation Farkas dual applicable for all even $q \ge 2$. Third, we establish a uniform stride-$d$ comb decimation dichotomy ($L_q^{\rc}(M^{(k,d)}) \ge L_q(k)$) and show that linear probes escape circular parity and circuit traps to achieve zero wasted windows across all tested $k=4$ binary and $k=2$ DNA seeds. Finally, we prove that odd-span asymmetric even-weight masks with an active center base ($M_{(s-1)/2}=1$) eliminate cross-strand self-collision completely, shattering the palindrome barrier $M_2(6)=36$ down to the exact information floor $L_2^{\mathrm{ds}}(M)=32=2^6/2$. Core theorems are machine-checked in zero-Mathlib Lean~4.33.1 (\texttt{0~sorry}), and all exact optima are independently verified.
+
+\vspace{0.07in}
+\noindent\textbf{Keywords:} spaced seeds; double-stranded de Bruijn sequences; reverse complement; protein-binding microarrays; gapped $k$-mer kernels; Lean~4 formal verification
+
+\vspace{0.10in}
+\hrule
+\vspace{0.14in}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Compact double-stranded DNA (dsDNA) libraries containing every $k$-mer binding motif in minimal total sequence length form the mathematical foundation of universal protein-binding microarrays (uPBMs) \cite{Berger2006,Philippakis2008} and high-throughput synthetic enhancer assays \cite{Smith2013}. Because transcription factors recognize spaced nucleotide contacts separated by non-specific linker bases---and because spaced seeds dramatically boost sensitivity in homology search and regulatory sequence modeling \cite{Ma2002,Ghandi2014}---a central design question since the introduction of uPBMs has been how spaced contact masks interact with double-stranded Watson--Crick reverse complementation ($\rc$).
+
+Prior theory falls into three disconnected regimes that leave double-stranded spaced-seed coverage open:
+\begin{enumerate}
+  \item \textbf{Single-stranded generalized de Bruijn cycles ($I$-cycles) and partial words:} Cooper and Graham \cite{Cooper2004} introduced single-stranded $q$-ary $I$-cycles of exact length $q^k$ for a non-contiguous index set (``comb'') $I = \{i_0 < i_1 < \dots < i_{k-1}\}$, proving that unlike contiguous $k$-mers, not every spaced mask admits an exact-$q^k$ cycle: even the simplest binary gapped mask $M = \texttt{101}$ ($q=2, k=2, s=3$) fails at $n = 4$ because $\gcd(4, 2) = 2$ splits $B(2,2)$ into two $2$-cycles that cannot simultaneously cover both self-loops and $\texttt{01}\leftrightarrow\texttt{10}$, forcing single-stranded minimum length $L_2^{\mathrm{ss}}(\texttt{101}) = 5$. Alhakim, Butler, and Graham \cite{Alhakim2014} extended comb cycle analysis to arithmetic progressions via circuit decompositions of $B(q,k)$. A dual line of work on \emph{universal partial words and cycles} \cite{BlanchetSadri2010,Chen2017,Goeckner2018} places wildcard holes $\diamond$ inside the host sequence itself rather than inside a sliding query mask $M$. None of these combinatorial works incorporate the reverse-complement involution.
+  \item \textbf{Single-stranded LFSR spacing on universal PBMs:} Berger \textit{et~al.} \cite{Berger2006} and Philippakis, Qureshi, Berger, and Bulyk \cite{Philippakis2008} constructed uPBM templates from maximum-period linear-feedback shift registers (LFSRs) of single-stranded length $q^k$ (modulo $0^k$), showing that an $\FF_q$-primitive polynomial of degree $k$ covers a gapped pattern $M$ if and only if the monomials $x^{i_0}, \dots, x^{i_{k-1}}$ are linearly independent over $\FF_q$ modulo the feedback polynomial. Crucially, these LFSR constructions do not exploit $\rc$-halving across the two strands of dsDNA.
+  \item \textbf{Contiguous double-stranded de Bruijn sequences and gapped $k$-mer kernels:} Orenstein and Shamir \cite{Orenstein2013,Orenstein2015} and McBee \cite{McBee2026} analyzed shortest circular dsDNA sequences strictly for \emph{contiguous} $k$-mers ($M = 1^k$). For odd $k$, absence of $\rc$-palindromes yields $L_q(k) = q^k / 2$; for even $k = 2m$, all $q^m$ palindromes $z = \rc(z)$ self-collide on opposite strands of the same $2m$-bp window and obey Fine--Wilf overlap constraints \cite{Fine1965}, raising the counting floor to $M_q(2m) := (q^{2m}+q^m)/2$ with strict superstring excess $L_q(2m) > M_q(2m)$ for all $m \ge 2$ (e.g., $L_2(4)=11>10$, $L_2(6)=42>36$, and $L_4(14)=134{,}274{,}856$ \cite{McBee2026}). Meanwhile, in regulatory machine learning, Ghandi, Lee, Mohammad-Noori, and Beer \cite{Ghandi2014} (\texttt{gkm-SVM}) quotiented gapped $k$-mer features across both DNA strands to capture dimeric transcription factors, including both symmetric homodimers ($1^a 0^g 1^a$, such as Gal4, bZIP, bHLH, and nuclear receptors) and asymmetric heterodimers.
+\end{enumerate}
+
+Despite these parallel threads, exact circular and linear double-stranded minimum covering lengths for spaced seeds $M \in \{0,1\}^s$ with $g = s - k \ge 1$ gaps have never previously been characterized. When one introduces gaps into a double-stranded covering problem, three immediate questions arise:
+\begin{itemize}
+  \item Does top-strand $\rc$-quotienting of $\pi_M(u)$ coincide with physical two-strand $5'\to 3'$ binding on $(w, \rc(w))$ when the spaced mask $M$ is asymmetric ($M \ne M^{\mathrm{rev}}$)?
+  \item Once gaps decouple consecutive bases and break the contiguous Fine--Wilf palindrome-overlap bottleneck, can palindromic spaced seeds ($M = M^{\mathrm{rev}}$) beat contiguous $L_q(2m)$ or even attain the counting floor $M_q(2m)$?
+  \item Can asymmetric even-weight spaced seeds ($M \ne M^{\mathrm{rev}}$) break through the palindrome barrier $M_q(2m)$ itself and reach the pure halving floor $q^{2m}/2$?
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of main theoretical and computational contributions by verification tier.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Contribution & Mathematical / Exact Scope & Verification Anchor \\
+\midrule
+Fundamental strand-projection duality (Thm.~\ref{thm:duality}) & $\forall M \in \{0,1\}^s,\, u \in \Sigma^s:\; \pi_M(\rc(u)) = \rc(\pi_{M^{\mathrm{rev}}}(u))$ & Lean~4.33.1 (\texttt{project\_rcWord\_eq\_rcWord\_project\_revMask}) \\
+Bidirectional separation of $L_q^{\mathrm{ds}}$ vs.\ $L_q^{\mathrm{quot}}$ (\S\ref{sec:regimes}) & $\texttt{11101}: 11 > 10$; $\texttt{1000111}: 10 < 11$ ($q=2, k=4$) & Exact C++20 DFS + Python \texttt{verify\_spaced\_rc.py} Suite 2 \\
+Palindromic-mask counting floor (Thm.~\ref{thm:floor}) & $M = M^{\mathrm{rev}} \implies L_q^{\rc}(M) \ge q^k/2$ (odd $k$), $M_q(2m)$ (even $k$) & Lean~4.33.1 (\texttt{palindromic\_mask\_window\_lower\_bound}) \\
+Shift-$1$ palindrome decoupling graph (Thm.~\ref{thm:shift1}) & Acyclic path forest $G_{\mathrm{shift1}}(M)$ gives $q^{c(M)}$ shift-$1$ pairs & Complete proof (\S\ref{sec:shift1}) + Figure~\ref{fig:decoupling}A \\
+Palindromic seeds beat contiguous $L_2(6)=42$ (Thm.~\ref{thm:beat42}) & $L_2^{\rc}(\texttt{11100111})=40$, $s{=}10$ masks $=39$, $L_2^{\rc}(\texttt{100011110001})=38$ & Exhaustive 64-bit C++20 DFS + Python Suite 2 \\
+Mod-$4$ cyclic shift-difference obstruction (Thm.~\ref{thm:mod4}) & $\forall s \ge 4,\, M=M^{\mathrm{rev}}$ ($k=4, q\equiv 2\bmod 4$): $L_q^{\rc}(M) \ge M_q(4)+1$ & Lean~4.33.1 (\texttt{mod4\_palindromic\_window\_sum\_zero}) + Suite 3 \\
+Self-mirrored submask Farkas obstruction (Thm.~\ref{thm:farkas}) & $\rho(A)=A+\tau \subset I \implies$ no $\QQ$-circulation at $M_q(2m)$ ($\forall q\ge 2$ even) & Complete proof + Suite 4 ($20/20$ \texttt{Fraction}; $55/55$ to $s\le 12$) \\
+Uniform stride-$d$ comb decimation dichotomy (Thm.~\ref{thm:comb}) & $L_q^{\rc}(M^{(k,d)}) \ge L_q(k)$; coprime equality \& $c$-circuit decomposition & $\rc$-Eulerian halving proof + Python Suite 6 \\
+Linear open-endpoint escape (Thm.~\ref{thm:linear}) & $L_2^{\rc,\mathrm{lin}}(M) = M_2(4)+s-1$ ($\forall$ tested $k{=}4$); $L_4^{\rc,\mathrm{lin}}(\texttt{100001})=15$ & Exact C++20 linear DFS + Python Suite 2 \\
+Asymmetric palindrome-barrier collapse (Thm.~\ref{thm:collapse}) & Odd $s$, $M_{(s-1)/2}=1 \implies \pi_M(u)\ne\pi_M(\rc(u))$; $L_2^{\mathrm{ds}}(M)=32<36$ ($k=6$) & Lean~4.33.1 (\texttt{active\_center\_zero\_strand\_collision}) + Suites 1, 2, 5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+In this article we resolve all three questions affirmatively and build a complete mathematical and formal framework for double-stranded spaced-seed covering sequences (summarized by verification tier in Table~\ref{tab:summary}):
+\begin{enumerate}
+  \item \textbf{Strand-projection duality and regime separation (\S\ref{sec:regimes}):} Theorem~\ref{thm:duality} proves $\pi_M(\rc(u)) = \rc(\pi_{M^{\mathrm{rev}}}(u))$ for every mask $M$ and window $u$. When $M = M^{\mathrm{rev}}$, physical dsDNA $5'\to 3'$ binding coverage $L_q^{\mathrm{ds}}(M)$ and top-strand quotient coverage $L_q^{\mathrm{quot}}(M)$ coincide and obey the universal counting floor $M_q(2m)$ (Theorem~\ref{thm:floor}); when $M \ne M^{\mathrm{rev}}$, the two quantities diverge strictly in both directions.
+  \item \textbf{Shift-$1$ palindrome decoupling and beating contiguous $L_2(6)=42$ (\S\ref{sec:shift1}):} Whereas contiguous $2m$-mer palindromes can overlap at shift $1$ only on $q$ trivial $2$-periodic words, Theorem~\ref{thm:shift1} characterizes shift-$1$ palindrome transitions under any palindromic mask $M$ via an acyclic alternating-matching graph $G_{\mathrm{shift1}}(M)$ yielding $q^{c(M)}$ ordered pairs. At $q=2, k=6$, palindromic spaced seeds exploit these decoupled overlaps to cut the contiguous palindrome tax by $66.7\%$, reducing $L_2(6)=42$ to $L_2^{\rc}(\texttt{100011110001}) = 38$ (Theorem~\ref{thm:beat42}).
+  \item \textbf{Universal all-span parity and Farkas obstructions (\S\ref{sec:obstructions}):} Explaining why no palindromic $k=4$ binary seed ever reaches $M_2(4)=10$ despite shift-$1$ decoupling, Theorem~\ref{thm:mod4} constructs an $\rc$-invariant adjacent-mirror XOR functional whose cyclic window sum is always $0 \pmod{4}$ while its $\rc$-orbit sum equals $M_q(2m)$, proving $L_q^{\rc}(M) \ge M_q(4)+1$ unconditionally across \emph{all} spans $s \ge 4$ at weight $k=4$ whenever $q \equiv 2 \pmod{4}$ ($L_2^{\rc}(M) \ge 11$). Theorem~\ref{thm:farkas} further proves an alphabet-universal balanced-circulation Farkas obstruction whenever an active submask translates onto its own mirror ($\rho(A) = A + \tau$), matching rational flow infeasibility on $20/20$ masks through $s \le 9$ ($55/55$ through $s \le 12$).
+  \item \textbf{Stride-$d$ comb decimation and linear escape (\S\ref{sec:combs}):} Theorem~\ref{thm:comb} proves $L_q^{\rc}(M^{(k,d)}) \ge L_q(k)$ for all uniform stride-$d$ combs, with exact equality whenever $\gcd(L_q(k), d) = 1$ (allowing $L_2^{\rc}(\texttt{101}) = 3 < 5 = L_2^{\mathrm{ss}}(\texttt{101})$) and a multi-circuit dichotomy when $\gcd(L_q(k), d) > 1$. Theorem~\ref{thm:linear} shows that linear open strings escape circular parity and $\gcd$ obstructions, hitting $M_2(4)+s-1$ across every tested binary $k=4$ seed and $L_4^{\rc,\mathrm{lin}}(\texttt{100001}) = 15$ ($10$ windows) on four-letter DNA.
+  \item \textbf{Asymmetric palindrome-barrier collapse (\S\ref{sec:collapse}):} Theorem~\ref{thm:collapse} proves that any asymmetric mask $M \ne M^{\mathrm{rev}}$ eliminates forced palindrome collisions via mirror-gap complementation, and that odd-span masks with an active midpoint ($M_{(s-1)/2} = 1$) satisfy $\pi_M(u) \ne \pi_M(\rc(u))$ on \emph{every} window $u \in \Sigma^s$. Exhaustive all-span residue analysis proves $L_2^{\mathrm{ds}}(M) \ge 10$ at $k=4$ (attained by $\texttt{1000111}$, beating every palindromic $k=4$ mask of any span), while at $k=6$ four active-center span-$9$ masks shatter $M_2(6)=36$ down to the exact de Bruijn halving bound $L_2^{\mathrm{ds}}(M) = 32 = 2^6/2$.
+\end{enumerate}
+
+% =====================================================================
+% SECTION 2: STRAND-PROJECTION DUALITY AND TWO BIOLOGICAL REGIMES
+% =====================================================================
+\section{Strand-Projection Duality and Double-Stranded Regimes}
+\label{sec:regimes}
+
+Let $\Sigma$ be a finite alphabet of even cardinality $q \ge 2$ equipped with a fixed-point-free complement involution $a \mapsto \bar{a}$ ($\bar{\bar{a}} = a$ and $\bar{a} \ne a$ for all $a \in \Sigma$). For binary sequences ($q=2$), $\Sigma = \{\texttt{0}, \texttt{1}\}$ with $\overline{\texttt{0}} = \texttt{1}$; for DNA ($q=4$), $\Sigma = \{\mathrm{A}, \mathrm{C}, \mathrm{G}, \mathrm{T}\}$ with $\overline{\mathrm{A}} = \mathrm{T}$ and $\overline{\mathrm{C}} = \mathrm{G}$. For a word $u = u_0 u_1 \cdots u_{L-1} \in \Sigma^L$, its \emph{reverse complement} $\rc(u) \in \Sigma^L$ is given coordinatewise by $\rc(u)_j = \overline{u_{L-1-j}}$ ($0 \le j < L$), satisfying $\rc(\rc(u)) = u$. A word $z \in \Sigma^L$ is an \emph{$\rc$-palindrome} if $\rc(z) = z$; let $\mathcal{P}_{q, L} = \{z \in \Sigma^L : \rc(z) = z\}$.
+
+A \emph{spaced-seed mask} of span $s \ge 1$ and weight $k \in \{1, \dots, s\}$ is a binary tuple $M = (M_0, \dots, M_{s-1}) \in \{0,1\}^s$ anchored at both endpoints ($M_0 = M_{s-1} = 1$) with $\sum_{j=0}^{s-1} M_j = k$ active positions and $g = s - k \ge 0$ gap positions. Write $I = \{i_0 < i_1 < \dots < i_{k-1}\} \subseteq \{0, \dots, s-1\}$ ($i_0 = 0$, $i_{k-1} = s-1$) for the active index set of $M$, $\rho(j) = s - 1 - j$ for index reversal on $\{0, \dots, s-1\}$, and $M^{\mathrm{rev}} = (M_{s-1}, \dots, M_0)$ for the reversed mask, whose strictly increasing active indices are $i'_r = \rho(i_{k-1-r}) = s - 1 - i_{k-1-r}$ ($0 \le r < k$). We say $M$ is \emph{palindromic} (symmetric) if $M = M^{\mathrm{rev}}$ (equivalently, $\rho(I) = I$, or $i_{k-1-r} = s - 1 - i_r$ for all $r$), and \emph{asymmetric} if $M \ne M^{\mathrm{rev}}$. The \emph{projection} $\pi_M : \Sigma^s \to \Sigma^k$ extracts the $k$ active bases of a span-$s$ window: $\pi_M(u)_r := u_{i_r}$ for $0 \le r < k$.
+
+\begin{theorem}[Fundamental strand-projection duality]
+\label{thm:duality}
+For every mask $M \in \{0,1\}^s$ of weight $k$ and every span-$s$ word $u \in \Sigma^s$,
+\begin{equation}
+\label{eq:duality}
+\pi_M(\rc(u)) \;=\; \rc\big(\pi_{M^{\mathrm{rev}}}(u)\big).
+\end{equation}
+In particular, whenever $M = M^{\mathrm{rev}}$ is palindromic, $\pi_M(\rc(u)) = \rc(\pi_M(u))$ for all $u \in \Sigma^s$.
+\end{theorem}
+\begin{proof}
+Fix any coordinate $r \in \{0, \dots, k-1\}$. Evaluating the $r$-th character of the left-hand side of~\eqref{eq:duality} yields
+\[
+  \pi_M(\rc(u))_r \;=\; \rc(u)_{i_r} \;=\; \overline{u_{s - 1 - i_r}}.
+\]
+Because the active indices of $M^{\mathrm{rev}}$ in increasing order are $i'_j = s - 1 - i_{k-1-j}$, evaluating index $j = k - 1 - r$ gives $i'_{k-1-r} = s - 1 - i_r$, so the $r$-th character of the right-hand side of~\eqref{eq:duality} equals
+\[
+  \rc\big(\pi_{M^{\mathrm{rev}}}(u)\big)_r \;=\; \overline{\pi_{M^{\mathrm{rev}}}(u)_{k - 1 - r}} \;=\; \overline{u_{i'_{k-1-r}}} \;=\; \overline{u_{s - 1 - i_r}}.
+\]
+Thus both sides agree at every coordinate $0 \le r < k$. Substituting $M^{\mathrm{rev}} = M$ gives the palindromic specialization. Both statements are kernel-verified in Lean~4.33.1 as \path{SpacedSeedRC.project_rcWord_eq_rcWord_project_revMask} and \path{SpacedSeedRC.palindromic_project_rcWord}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Palindromic Homodimer Mask =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.35,3.78) {A. Palindromic Homodimer ($M = M^{\textnormal{rev}} = \texttt{110011}$, $s=6$)};
+
+    \node[anchor=east,font=\tiny\bfseries,oiDark] at (0.35,3.22) {Index $j$:};
+    \node[anchor=east,font=\tiny\bfseries,oiBlue] at (0.35,2.95) {Mask $M_j$:};
+    \foreach \j/\m/\btop/\bbot/\act in {0/1/A/T/1, 1/1/C/G/1, 2/0/A/T/0, 3/0/T/A/0, 4/1/G/C/1, 5/1/T/A/1} {
+      \pgfmathsetmacro{\xx}{0.78 + \j*0.88}
+      \node[font=\tiny,oiGray] at (\xx,3.22) {\j};
+      \ifnum\act=1
+        \node[font=\tiny\bfseries,oiBlue] at (\xx,2.95) {\texttt{\m}};
+        \filldraw[fill=oiBlue!14,draw=oiBlue,thick,rounded corners=1.8pt] (\xx-0.31,2.24) rectangle (\xx+0.31,2.74);
+        \filldraw[fill=oiOrange!14,draw=oiOrange,thick,rounded corners=1.8pt] (\xx-0.31,1.30) rectangle (\xx+0.31,1.80);
+      \else
+        \node[font=\tiny,oiGray] at (\xx,2.95) {\texttt{\m}};
+        \filldraw[fill=oiGray!7,draw=oiGray!65,densely dashed,rounded corners=1.8pt] (\xx-0.31,2.24) rectangle (\xx+0.31,2.74);
+        \filldraw[fill=oiGray!7,draw=oiGray!65,densely dashed,rounded corners=1.8pt] (\xx-0.31,1.30) rectangle (\xx+0.31,1.80);
+      \fi
+      \node[font=\scriptsize\bfseries,oiDark] at (\xx,2.49) {\texttt{\btop}};
+      \node[font=\scriptsize\bfseries,oiDark] at (\xx,1.55) {\texttt{\bbot}};
+      \draw[oiGray!65,thick] (\xx,2.20) -- (\xx,1.84);
+    }
+    \node[anchor=east,font=\tiny\bfseries,oiBlue] at (0.40,2.49) {$+$\;($5'\!\to$):};
+    \node[anchor=west,font=\tiny\bfseries,oiBlue] at (5.55,2.49) {$3'$};
+    \node[anchor=east,font=\tiny\bfseries,oiOrange] at (0.40,1.55) {$-$\;($3'\!\leftarrow$):};
+    \node[anchor=west,font=\tiny\bfseries,oiOrange] at (5.55,1.55) {$5'$};
+
+    \filldraw[fill=oiOrange!7,draw=oiOrange!65,rounded corners=2.5pt] (-0.05,0.08) rectangle (6.68,1.02);
+    \node[anchor=west,font=\scriptsize,oiDark] at (0.12,0.75) {$+$ strand ($5'\!\to\!3'$): $\pi_M(u) = \texttt{ACGT} \in \mathcal{P}_{4,4}$};
+    \node[anchor=west,font=\scriptsize,oiDark] at (0.12,0.34) {$-$ strand ($5'\!\to\!3'$): $\pi_M(\rc(u)) = \rc(\pi_M(u)) = \texttt{ACGT}$};
+    \node[font=\tiny\bfseries,oiOrange!90!black] at (3.20,-0.25) {Palindromes self-collide across strands $\implies L_q^{\rc}(M) \ge M_q(2m)$};
+  \end{scope}
+
+  % ================= PANEL B: Active-Center Asymmetric Mask =================
+  \begin{scope}[xshift=8.85cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.35,3.78) {B. Active-Center Heterodimer ($M = \texttt{100110111}$, $s=9, M_4=1$)};
+
+    \node[anchor=east,font=\tiny\bfseries,oiDark] at (0.30,3.22) {Index $j$:};
+    \node[anchor=east,font=\tiny\bfseries,oiBlue] at (0.30,2.95) {Mask $M_j$:};
+    \foreach \j/\m/\btop/\bbot/\tact/\bact/\isc in {
+      0/1/0/1/1/1/0,
+      1/0/0/1/0/1/0,
+      2/0/1/0/0/1/0,
+      3/1/1/0/1/0/0,
+      4/1/0/1/1/1/1,
+      5/0/0/1/0/1/0,
+      6/1/1/0/1/0/0,
+      7/1/0/1/1/0/0,
+      8/1/1/0/1/1/0} {
+      \pgfmathsetmacro{\xx}{0.68 + \j*0.76}
+      \ifnum\isc=1
+        \node[font=\tiny\bfseries,oiOrange] at (\xx,3.22) {\j};
+        \node[font=\tiny\bfseries,oiOrange] at (\xx,2.95) {\texttt{\m}};
+        \filldraw[fill=oiGold!35,draw=oiOrange,very thick,rounded corners=1.8pt] (\xx-0.28,2.24) rectangle (\xx+0.28,2.74);
+        \filldraw[fill=oiGold!35,draw=oiOrange,very thick,rounded corners=1.8pt] (\xx-0.28,1.30) rectangle (\xx+0.28,1.80);
+        \draw[{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},oiOrange,very thick] (\xx,2.22) -- (\xx,1.82);
+        \node[anchor=west,font=\tiny\bfseries,oiOrange] at (\xx+0.04,2.02) {$\ne$};
+      \else
+        \node[font=\tiny,oiGray] at (\xx,3.22) {\j};
+        \ifnum\tact=1
+          \node[font=\tiny\bfseries,oiBlue] at (\xx,2.95) {\texttt{\m}};
+          \filldraw[fill=oiBlue!14,draw=oiBlue,thick,rounded corners=1.8pt] (\xx-0.28,2.24) rectangle (\xx+0.28,2.74);
+        \else
+          \node[font=\tiny,oiGray] at (\xx,2.95) {\texttt{\m}};
+          \filldraw[fill=oiGray!7,draw=oiGray!65,densely dashed,rounded corners=1.8pt] (\xx-0.28,2.24) rectangle (\xx+0.28,2.74);
+        \fi
+        \ifnum\bact=1
+          \filldraw[fill=oiGreen!14,draw=oiGreen!80!black,thick,rounded corners=1.8pt] (\xx-0.28,1.30) rectangle (\xx+0.28,1.80);
+        \else
+          \filldraw[fill=oiGray!7,draw=oiGray!65,densely dashed,rounded corners=1.8pt] (\xx-0.28,1.30) rectangle (\xx+0.28,1.80);
+        \fi
+        \draw[oiGray!65,thick] (\xx,2.20) -- (\xx,1.84);
+      \fi
+      \node[font=\scriptsize\bfseries,oiDark] at (\xx,2.49) {\texttt{\btop}};
+      \node[font=\scriptsize\bfseries,oiDark] at (\xx,1.55) {\texttt{\bbot}};
+    }
+    \node[anchor=east,font=\tiny\bfseries,oiBlue] at (0.34,2.49) {$+$\;($5'\!\to$):};
+    \node[anchor=west,font=\tiny\bfseries,oiBlue] at (7.06,2.49) {$3'$};
+    \node[anchor=east,font=\tiny\bfseries,oiGreen!80!black] at (0.34,1.55) {$-$\;($3'\!\leftarrow$):};
+    \node[anchor=west,font=\tiny\bfseries,oiGreen!80!black] at (7.06,1.55) {$5'$};
+
+    \filldraw[fill=oiGreen!7,draw=oiGreen!70!black,rounded corners=2.5pt] (-0.05,0.08) rectangle (8.38,1.02);
+    \node[anchor=west,font=\scriptsize,oiDark] at (0.12,0.75) {$+$ strand ($5'\!\to\!3'$): $\pi_M(u_0) = \texttt{01\underline{0}101} \in \mathcal{P}_{2,6}$ (midpoint $u_4=\texttt{0}$)};
+    \node[anchor=west,font=\scriptsize,oiDark] at (0.12,0.34) {$-$ strand ($5'\!\to\!3'$, samples $M^{\mathrm{rev}}$): $\pi_M(\rc(u_0)) = \texttt{01\underline{1}011} \ne \pi_M(u_0)$};
+    \node[font=\tiny\bfseries,oiGreen!75!black] at (4.15,-0.25) {Midpoint $u_4 \ne \overline{u_4}$ eliminates ALL collisions $\implies L_2^{\mathrm{ds}}(M) = 32 = 2^6/2 < M_2(6)=36$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Strand-projection duality $\pi_M(\rc(u)) = \rc(\pi_{M^{\mathrm{rev}}}(u))$ on double-stranded windows. \textbf{(A)} When $M = M^{\mathrm{rev}}$ is palindromic (homodimer geometry), both strands sample the same columns, forcing every even-weight palindrome $z \in \mathcal{P}_{q,2m}$ (here $\texttt{ACGT}$) to self-collide on opposite strands and enforcing $L_q^{\rc}(M) \ge M_q(2m)$. \textbf{(B)} On an odd-span asymmetric mask with active center $M_{(s-1)/2} = 1$ (illustrated on the initial window $u_0 = \texttt{001100101}$ of our optimal $32$-base circular witness for $M = \texttt{100110111}$), the $-$ strand samples $M^{\mathrm{rev}} = \texttt{111011001}$ and complements the self-mirroring center coordinate $j = 4$ ($\texttt{0} \leftrightarrow \texttt{1}$), pairing the palindrome $\pi_M(u_0) = \texttt{010101}$ with a distinct $6$-mer $\pi_M(\rc(u_0)) = \texttt{011011}$ and unlocking $L_2^{\mathrm{ds}}(M) = 32 = 2^6/2$.}
+\label{fig:duality}
+\end{figure}
+
+\subsection{Physical Double-Stranded Binding Coverage vs.\ Top-Strand Quotient Coverage}
+Consider a circular double-stranded sequence $(w, \rc(w))$ determined by $w = w_0 \cdots w_{n-1} \in \Sigma^n$ ($n \ge 1$), whose $n$ cyclic span-$s$ windows are $u_t = w_{t \bmod n} w_{(t+1) \bmod n}\cdots w_{(t+s-1) \bmod n}$ ($0 \le t < n$; note that periodic wrap-around $n < s$ is permitted on circular plasmids and rings). Because cyclic windows of $\rc(w)$ coincide as a multiset with $\{\rc(u_t) : 0 \le t < n\}$, Theorem~\ref{thm:duality} reveals two distinct biological notions of double-stranded coverage (Figure~\ref{fig:duality}):
+
+\begin{definition}[Physical dsDNA binding vs.\ top-strand quotient coverage]
+\label{def:regimes}
+Let $M \in \{0,1\}^s$ have weight $k$.
+\begin{enumerate}
+  \item \textbf{Notion A --- Physical dsDNA $5'\to 3'$ $M$-coverage ($L_q^{\mathrm{ds}}(M)$):} A protein or probe with fixed $5'\to 3'$ contact mask $M$ binds either the $+$ strand $w$ or the $-$ strand $\rc(w)$ in its $5'\to 3'$ biochemical orientation. A circular word $w \in \Sigma^n$ is \emph{physically dsDNA $M$-complete} if
+  \[
+    \bigcup_{t=0}^{n-1} \big\{\pi_M(u_t),\; \pi_M(\rc(u_t))\big\} \;=\; \Sigma^k,
+  \]
+  and $L_q^{\mathrm{ds}}(M)$ denotes the minimum length $n \ge 1$ of such a circular word. Analogously, $L_q^{\mathrm{ds},\mathrm{lin}}(M)$ denotes the minimum length $n_{\mathrm{lin}} \ge s$ of a linear word $w \in \Sigma^{n_{\mathrm{lin}}}$ whose $n_{\mathrm{lin}} - s + 1$ contiguous span-$s$ windows $u_t = w_t \cdots w_{t+s-1}$ ($0 \le t \le n_{\mathrm{lin}} - s$) cover $\Sigma^k$ across $\{\pi_M(u_t), \pi_M(\rc(u_t))\}$.
+  \item \textbf{Notion B --- Top-strand $(M, \rc)$-quotient coverage ($L_q^{\mathrm{quot}}(M)$):} Every $\rc$-orbit $\{x, \rc(x)\} \subseteq \Sigma^k$ has at least one member in $\{\pi_M(u_t) : 0 \le t < n\}$ on the $+$ strand alone; by~\eqref{eq:duality}, this is equivalent to covering $\Sigma^k$ via $\pi_M$ on $w$ together with the \emph{reversed} geometry $\pi_{M^{\mathrm{rev}}}$ on $\rc(w)$. Let $L_q^{\mathrm{quot}}(M)$ (and $L_q^{\mathrm{quot},\mathrm{lin}}(M)$) denote the corresponding minimum circular (and linear) length, and let $L_q^{\mathrm{ss}}(M)$ denote the single-stranded minimum circular length where $\{\pi_M(u_t) : 0 \le t < n\} = \Sigma^k$.
+\end{enumerate}
+\end{definition}
+
+When $M = M^{\mathrm{rev}}$ is palindromic, Theorem~\ref{thm:duality} gives $\pi_M(\rc(u_t)) = \rc(\pi_M(u_t))$, so Notion~A and Notion~B coincide identically:
+\[
+  L_q^{\mathrm{ds}}(M) \;=\; L_q^{\mathrm{quot}}(M) \;=:\; L_q^{\rc}(M), \qquad L_q^{\mathrm{ds},\mathrm{lin}}(M) \;=\; L_q^{\mathrm{quot},\mathrm{lin}}(M) \;=:\; L_q^{\rc,\mathrm{lin}}(M) \qquad (M = M^{\mathrm{rev}}).
+\]
+When $M \ne M^{\mathrm{rev}}$ is asymmetric, however, Notion~A and Notion~B \emph{diverge strictly in both directions} already on binary weight-$4$ seeds:
+\begin{itemize}
+  \item \textbf{$L_q^{\mathrm{ds}}(M) > L_q^{\mathrm{quot}}(M)$ at $M = \texttt{11101}$ ($q=2, s=5, k=4$):} Exhaustive backtracking establishes $L_2^{\mathrm{quot}}(\texttt{11101}) = 10$ (witness $\texttt{0001010110}$, hitting all $M_2(4)=10$ $\rc$-orbits under $\pi_{\texttt{11101}}$ because asymmetry escapes Theorem~\ref{thm:mod4}), whereas physical two-strand coverage requires $L_2^{\mathrm{ds}}(\texttt{11101}) = 11$ (witness $\texttt{00010000101}$).
+  \item \textbf{$L_q^{\mathrm{ds}}(M) < L_q^{\mathrm{quot}}(M)$ at $M = \texttt{1000111}$ ($q=2, s=7, k=4$):} Conversely, $L_2^{\mathrm{ds}}(\texttt{1000111}) = 10$ (witness $\texttt{0100000011}$) strictly beats $L_2^{\mathrm{quot}}(\texttt{1000111}) = 11$. Indeed, because Notion~B observes only one top-strand $k$-mer $\pi_M(u_t)$ per window, $L_q^{\mathrm{quot}}(M) \ge |\Sigma^k / \rc|$ holds for \emph{every} mask $M$ (forcing $L_q^{\mathrm{quot}}(M) \ge M_q(2m)$ even when $M \ne M^{\mathrm{rev}}$, e.g., $L_2^{\mathrm{quot}}(\texttt{11101011}) = 40 > 36 = L_2^{\mathrm{ds}}(\texttt{11101011})$ at $k=6$), whereas Notion~A harvests two distinct $k$-mers per window from potentially distinct $\rc$-orbits.
+\end{itemize}
+
+\begin{theorem}[Universal palindromic-mask counting floor]
+\label{thm:floor}
+Let $q \ge 2$ be even and let $M = M^{\mathrm{rev}} \in \{0,1\}^s$ be any palindromic spaced-seed mask of weight $k$.
+\begin{enumerate}
+  \item If $k$ is odd, $\mathcal{P}_{q,k} = \emptyset$ and
+  \[
+    L_q^{\rc}(M) \;\ge\; \frac{q^k}{2}, \qquad L_q^{\rc,\mathrm{lin}}(M) \;\ge\; \frac{q^k}{2} + s - 1.
+  \]
+  \item If $k = 2m$ is even, $|\mathcal{P}_{q,2m}| = q^m$ and
+  \[
+    L_q^{\rc}(M) \;\ge\; M_q(2m) \;:=\; \frac{q^{2m} + q^m}{2}, \qquad L_q^{\rc,\mathrm{lin}}(M) \;\ge\; M_q(2m) + s - 1.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $k = 2m + 1$ is odd and $z \in \Sigma^k$ satisfied $\rc(z) = z$, its middle base $z_m$ would satisfy $\overline{z_m} = \rc(z)_m = z_m$, contradicting $\bar{a} \ne a$ (Lean \path{SpacedSeedRC.odd_no_rc_palindrome}). Now let $u_0, \dots, u_{W-1} \in \Sigma^s$ be the $W$ span-$s$ windows of an $(M, \rc)$-complete circular ($W = n$) or linear ($W = n_{\mathrm{lin}} - s + 1$) word, and form the concatenated list $L = [\pi_M(u_0), \dots, \pi_M(u_{W-1}), \rc(\pi_M(u_0)), \dots, \rc(\pi_M(u_{W-1}))]$ of length $2W$. By Theorem~\ref{thm:duality} ($M = M^{\mathrm{rev}}$), every $x \in \Sigma^k$ occurs at least once in $L$; moreover, if $z \in \mathcal{P}_{q,k}$ satisfies $\rc(z) = z$, each occurrence of $z$ in $[\pi_M(u_t)]$ contributes a matching occurrence in $[\rc(\pi_M(u_t))]$, so $z$ occurs at least \emph{twice} in $L$. Summing multiplicities over all $q^k$ distinct elements of $\Sigma^k$ yields $q^k + |\mathcal{P}_{q,k}| \le |L| = 2W$ (formalized constructively via duplicate-free list erasure in Lean~4.33.1 as \path{SpacedSeedRC.palindromic_counting_lower_bound} and \path{SpacedSeedRC.palindromic_mask_window_lower_bound}). Substituting $|\mathcal{P}_{q,k}| = 0$ for odd $k$ and $|\mathcal{P}_{q,2m}| = q^m$ for even $k = 2m$ completes the proof.
+\end{proof}
+
+% =====================================================================
+% SECTION 3: SHIFT-1 PALINDROME DECOUPLING & BEATING CONTIGUOUS L_2(6)
+% =====================================================================
+\section{Shift-1 Palindrome Decoupling and Beating Contiguous \texorpdfstring{$L_q(2m)$}{Lq(2m)}}
+\label{sec:shift1}
+
+For contiguous even $k = 2m$ ($M = 1^{2m}$), Orenstein and Shamir \cite{Orenstein2013} and McBee \cite{McBee2026} showed that $L_q(2m) - M_q(2m)$ is governed by minimum inter-palindrome shift distances: whenever two distinct palindromes $z \ne z' \in \mathcal{P}_{q,2m}$ cannot overlap at shift $1$, transitioning from $z$ to $z'$ along a de Bruijn walk consumes intermediate edges. Introducing gaps qualitatively changes this overlap graph.
+
+\begin{theorem}[Shift-$1$ palindrome decoupling vs.\ contiguous Fine--Wilf trap]
+\label{thm:shift1}
+Let $q \ge 2$ be even and $k = 2m \ge 2$ be even.
+\begin{enumerate}
+  \item \textbf{Contiguous $2$-periodic trap ($M = 1^{2m}$):} A word $v \in \Sigma^{2m+1}$ places palindromes $z = v_0 \cdots v_{2m-1} \in \mathcal{P}_{q,2m}$ and $z' = v_1 \cdots v_{2m} \in \mathcal{P}_{q,2m}$ at shift $1$ if and only if $z = (a\bar{a})^m$ and $z' = (\bar{a}a)^m$ for some $a \in \Sigma$ ($q$ ordered pairs, all $2$-periodic); all $q^m - q$ non-periodic palindromes have minimum inter-palindrome shift $\ge 2$.
+  \item \textbf{Spaced alternating-matching forest ($M = M^{\mathrm{rev}} \in \{0,1\}^s$):} Let $I \subseteq \{0, \dots, s-1\}$ be the active index set of $M$, and define the undirected graph $G_{\mathrm{shift1}}(M) = (V_{\mathrm{act}}, E_0 \cup E_1)$ on $V_{\mathrm{act}} := I \cup (1 + I) \subseteq \{0, \dots, s\}$ with matchings
+  \[
+    E_0 \;=\; \big\{\{j,\, s - 1 - j\} : j \in I\big\}, \qquad E_1 \;=\; \big\{\{1 + j,\, s - j\} : j \in I\big\}.
+  \]
+  Then $E_0 \cap E_1 = \emptyset$, $G_{\mathrm{shift1}}(M)$ is an acyclic disjoint union of paths, and the number of distinct ordered palindrome pairs $(z, z') \in \mathcal{P}_{q,2m} \times \mathcal{P}_{q,2m}$ realizable at shift $1$ by span-$(s+1)$ words $v \in \Sigma^{s+1}$ is exactly $q^{c(M)}$, where $c(M)$ is the number of connected components of $G_{\mathrm{shift1}}(M)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), $z = \rc(z)$ and $z' = \rc(z')$ mean $v_j = \overline{v_{2m-1-j}}$ and $v_{1+r} = \overline{v_{2m-r}}$ for all $0 \le j, r < 2m$. For any $0 \le j \le 2m - 2$, setting $r = 2m - 2 - j \in \{0, \dots, 2m-2\}$ gives $v_j = \overline{v_{1+r}} = \overline{\overline{v_{2m-r}}} = v_{j+2}$, so $v$ has period $2$; evaluating $j = m - 1$ gives $v_{m-1} = \overline{v_m}$, forcing $\{v_0, v_1\} = \{a, \bar{a}\}$ and hence $z = (a\bar{a})^m$, $z' = (\bar{a}a)^m$.
+
+For (2), because $|I| = 2m$ is even and $\rho(j) = s - 1 - j$ is an involution preserving $I$, $\rho$ has no fixed point in $I$ ($j \ne s - 1 - j$ for all $j \in I$). Thus $E_0$ is a matching of $m$ edges on $I$ and $E_1$ is a matching of $m$ edges on $1 + I$. No edge of $E_0$ can equal an edge of $E_1$, since $\{j, s-1-j\} = \{1+j', s-j'\}$ with $j < s-1-j$ and $1+j' < s-j'$ would imply $j = 1 + j'$ and $s - 1 - (1 + j') = s - j'$, i.e., $s - 2 = s$. Every vertex of $V_{\mathrm{act}}$ therefore has degree at most $2$ in $G_{\mathrm{shift1}}(M)$. Moreover, following an $E_0$-edge $x \leftrightarrow y = s - 1 - x$ and then an $E_1$-edge $y \leftrightarrow z = (s + 1) - y$ maps $x \mapsto x + 2$ strictly monotonically in $\ZZ$, so no alternating walk can close into a cycle; hence $G_{\mathrm{shift1}}(M)$ is a forest of paths. A word $v \in \Sigma^{s+1}$ satisfies $z := \pi_M(v_0\cdots v_{s-1}) \in \mathcal{P}_{q,2m}$ and $z' := \pi_M(v_1\cdots v_s) \in \mathcal{P}_{q,2m}$ if and only if $v_x = \overline{v_y}$ along every edge $\{x, y\} \in E_0 \cup E_1$. Because $G_{\mathrm{shift1}}(M)$ is acyclic, choosing one base in $\Sigma$ for a designated root in each of the $c(M)$ components of $V_{\mathrm{act}}$ uniquely determines a valid assignment $v|_{V_{\mathrm{act}}} \in \Sigma^{V_{\mathrm{act}}}$ (yielding $q^{c(M)}$ restrictions to $V_{\mathrm{act}}$, freely extendable across the $s + 1 - |V_{\mathrm{act}}|$ unconstrained gap coordinates). Finally, knowing both $z = v|_I$ and $z' = (Sv)|_I$ reconstructs $v_x$ at every $x \in I \cup (1 + I) = V_{\mathrm{act}}$, so the map $v|_{V_{\mathrm{act}}} \mapsto (z, z')$ is injective and produces exactly $q^{c(M)}$ distinct shift-$1$ palindrome pairs.
+\end{proof}
+
+Figure~\ref{fig:decoupling}A contrasts contiguous $M = \texttt{1111}$ ($c(\texttt{1111}) = 1$, single $5$-vertex path forcing $2$-periodicity) with $M = \texttt{10011001}$ ($s = 8, k = 4, I = \{0,3,4,7\}$), where $E_0 = \{\{0,7\}, \{3,4\}\}$ and $E_1 = \{\{1,8\}, \{4,5\}\}$ break $V_{\mathrm{act}}$ into $c(M) = 3$ components $\{0,7\}$, $\{1,8\}$, and $\{3,4,5\}$. Setting $v = \texttt{010010010}$ places the two distinct \emph{non-periodic} palindromes $z = \texttt{0011}$ and $z' = \texttt{1100}$ directly at shift $1$. At weight $k = 6$ ($m = 3$), this decoupling strictly compresses circular dsDNA sequences below contiguous $L_2(6) = 42$:
+
+\begin{theorem}[Palindromic spaced seeds strictly beat contiguous $L_2(6) = 42$]
+\label{thm:beat42}
+Over the binary alphabet $q = 2$ at weight $k = 6$ (counting floor $M_2(6) = 36$, contiguous dsDNA optimum $L_2(6) = 42$), palindromic spaced seeds achieve strictly shorter exact circular covering lengths (Figure~\ref{fig:decoupling}B; Table~\ref{tab:pal2}):
+\begin{align*}
+  L_2^{\rc}(\texttt{11100111}) &\;=\; 40 \;<\; 42 \quad (s = 8,\text{ homodimer }1^3 0^2 1^3),\\
+  L_2^{\rc}(M) &\;=\; 39 \;<\; 42 \quad \text{for } M \in \{\texttt{1101001011},\,\texttt{1011001101},\,\texttt{1001111001}\} \;\;(s = 10),\\
+  L_2^{\rc}(\texttt{100011110001}) &\;=\; 38 \;<\; 42 \quad (s = 12,\; 66.7\%\text{ reduction in palindrome excess}).
+\end{align*}
+\end{theorem}
+\begin{proof}
+For each listed mask $M$, exhaustive branch-ordered $64$-bit circular backtracking in \path{spaced_rc_search.cpp} completes full tree exploration without node-limit truncation at all lengths $36 \le n < n^*$ to certify $L_2^{\rc}(M) \ge n^*$, and outputs an explicit length-$n^*$ circular witness verified independently in \path{verify_spaced_rc.py} (Table~\ref{tab:pal2}; e.g., $w = \texttt{01100000011000011011011000100011010101}$ of length $38$ for $M = \texttt{100011110001}$).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Shift-1 Alternating-Matching Graph =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.95,5.08) {A. Shift-$1$ Palindrome Graph $G_{\mathrm{shift1}}(M)$};
+
+    % Top box: Contiguous M = 1111
+    \filldraw[fill=oiGray!5,draw=oiGray!45,rounded corners=2.5pt] (-0.95,2.52) rectangle (8.50,4.76);
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.65,4.50) {Contiguous $M = \texttt{1111}$ ($s=4,\; c(M)=1$ path component)};
+    \foreach \j in {0,1,2,3,4} {
+      \pgfmathsetmacro{\xx}{1.25 + \j*1.25}
+      \node[circle,draw=oiBlue,fill=oiBlue!12,thick,inner sep=2.2pt,font=\scriptsize\bfseries] (c\j) at (\xx,3.64) {\j};
+    }
+    \draw[oiBlue,very thick] (c0) to[bend left=27] (c3);
+    \draw[oiBlue,very thick] (c1) to[bend left=34] (c2);
+    \draw[oiOrange,very thick,densely dashed] (c1) to[bend right=27] (c4);
+    \draw[oiOrange,very thick,densely dashed] (c2) to[bend right=34] (c3);
+    \node[font=\tiny,text=oiDark] at (3.78,2.74) {Single path $4\!-\!1\!-\!2\!-\!3\!-\!0 \implies v_0=v_2=v_4=\overline{v_1}=\overline{v_3}$ ($2$-periodic $\texttt{0101}\to\texttt{1010}$ only)};
+
+    % Bottom box: Spaced M = 10011001
+    \filldraw[fill=oiGray!5,draw=oiGray!45,rounded corners=2.5pt] (-0.95,-0.26) rectangle (8.50,2.28);
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.65,2.02) {Spaced $M = \texttt{10011001}$ ($s=8,\; c(M)=3$ decoupled components)};
+    \foreach \j/\col in {0/oiBlue, 1/oiOrange, 3/oiGreen!80!black, 4/oiGreen!80!black, 5/oiGreen!80!black, 7/oiBlue, 8/oiOrange} {
+      \pgfmathsetmacro{\xx}{0.55 + \j*0.80}
+      \node[circle,draw=\col,fill=\col!14,thick,inner sep=2.0pt,font=\scriptsize\bfseries] (s\j) at (\xx,1.02) {\j};
+    }
+    \foreach \j in {2,6} {
+      \pgfmathsetmacro{\xx}{0.55 + \j*0.80}
+      \node[circle,draw=oiGray!70,fill=white,densely dashed,inner sep=2.0pt,font=\scriptsize,text=oiGray] (s\j) at (\xx,1.02) {\j};
+    }
+    \draw[oiBlue,very thick] (s0) to[bend left=20] (s7);
+    \draw[oiGreen!80!black,very thick] (s3) to[bend left=36] (s4);
+    \draw[oiOrange,very thick,densely dashed] (s1) to[bend right=20] (s8);
+    \draw[oiGreen!80!black,very thick,densely dashed] (s4) to[bend right=36] (s5);
+    \node[font=\tiny,text=oiDark] at (3.78,-0.04) {Witness $v=\texttt{010010010}$ places non-periodic $z=\texttt{0011}$ and $z'=\texttt{1100}$ at shift $1$};
+  \end{scope}
+
+  % ================= PANEL B: Weight k=6 Hierarchy =================
+  \begin{scope}[xshift=9.75cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (0.05,5.08) {B. Binary Weight $k=6$ Minimum Circular Lengths};
+
+    % Axis x(L) = 2.75 + (L - 26) * 0.125 for L in [26, 66]
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (2.65,0.20) -- (7.85,0.20);
+    \foreach \LL in {32,36,42,64} {
+      \pgfmathsetmacro{\xx}{2.75 + (\LL - 26)*0.125}
+      \draw[oiGray!28] (\xx,0.20) -- (\xx,4.45);
+      \draw[oiDark] (\xx,0.20) -- (\xx,0.11) node[below,font=\tiny] {\LL};
+    }
+
+    % Threshold dashed lines
+    \pgfmathsetmacro{\xpal}{2.75 + (36 - 26)*0.125}
+    \pgfmathsetmacro{\xhal}{2.75 + (32 - 26)*0.125}
+    \draw[oiPurple,very thick,densely dashed] (\xpal,0.20) -- (\xpal,4.52);
+    \node[anchor=south,font=\tiny\bfseries,oiPurple] at (\xpal+0.12,4.52) {$M_2(6)=36$};
+    \draw[oiGreen!75!black,very thick,densely dashed] (\xhal,0.20) -- (\xhal,4.45);
+    \node[anchor=north,font=\tiny\bfseries,oiGreen!75!black] at (\xhal,-0.16) {Floor $2^6/2=32$};
+
+    % Bars
+    \foreach \yy/\lab/\LL/\col/\note in {
+      4.18/{Single-strand \texttt{111111}}/64/oiGray/{64},
+      3.56/{Contiguous ds \texttt{111111}}/42/oiOrange/{42 (+6 tax)},
+      2.94/{Palindromic \texttt{11100111}}/40/oiSky/{40},
+      2.32/{Palindromic \texttt{1001111001}}/39/oiSky/{39},
+      1.70/{Palindromic \texttt{100011110001}}/38/oiBlue/{38 ($-66.7\%$ tax)},
+      1.08/{Asym.\ even-$s$ \texttt{11101011}}/36/oiPurple/{36 (hits $M_2(6)$)},
+      0.48/{Active-center \texttt{100110111}}/32/oiGreen!80!black/{32 ($-23.8\%$ vs.\ 42)}} {
+      \pgfmathsetmacro{\xx}{2.75 + (\LL - 26)*0.125}
+      \node[anchor=east,font=\tiny,text=oiDark] at (2.58,\yy) {\lab};
+      \filldraw[fill=\col!75,draw=\col!90!black,thick,rounded corners=1.0pt] (2.65,\yy-0.17) rectangle (\xx,\yy+0.17);
+      \node[anchor=west,fill=white,inner sep=1.2pt,font=\tiny\bfseries,text=oiDark] at (\xx+0.07,\yy) {\note};
+    }
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Shift-$1$ palindrome decoupling and weight-$6$ double-stranded sequence compression. \textbf{(A)} Solid blue/green arcs denote window-$0$ mirror constraints $E_0$; dashed orange/green arcs denote shifted window-$1$ mirror constraints $E_1$. Contiguous $M=\texttt{1111}$ forms a single path ($c=1$, $2$-periodic trap), whereas $M=\texttt{10011001}$ splits into $c=3$ active components, admitting non-periodic shift-$1$ palindrome transitions ($\texttt{0011}\to\texttt{1100}$). \textbf{(B)} Exact circular double-stranded minimum lengths at $q=2, k=6$: palindromic gapped seeds drop below contiguous $L_2(6)=42$ to $38$, even-span asymmetric $\texttt{11101011}$ reaches the palindrome barrier $M_2(6)=36$, and odd-span active-center asymmetric masks ($\texttt{100110111}$) collapse all the way to $32 = 2^6/2$.}
+\label{fig:decoupling}
+\end{figure}
+
+% =====================================================================
+% SECTION 4: UNIVERSAL ALL-SPAN OBSTRUCTIONS FOR PALINDROMIC MASKS
+% =====================================================================
+\section{Universal Floor Obstructions for Palindromic Even-Weight Masks}
+\label{sec:obstructions}
+
+Given that $M = \texttt{10011001}$ decouples non-periodic $4$-mer palindromes to shift $1$, it is natural to conjecture that some palindromic weight-$4$ spaced seed of sufficiently large span $s$ attains the exact counting floor $M_2(4) = 10$ (beating contiguous $L_2(4) = 11$). Exhaustive search across all $36$ palindromic binary weight-$4$ masks of span $4 \le s \le 14$ refutes this expectation ($\min_M L_2^{\rc}(M) = 11$). We now prove two general obstruction theorems explaining why $M_q(2m)$ is unachievable across infinite families of palindromic masks of arbitrary span.
+
+\begin{theorem}[Mod-$4$ cyclic shift-difference parity obstruction]
+\label{thm:mod4}
+Let $\Sigma$ have even size $q \ge 2$, let $m \ge 2$ ($k = 2m \ge 4$), and let $M = M^{\mathrm{rev}} \in \{0,1\}^s$ be \emph{any} palindromic spaced-seed mask of weight $2m$ and \emph{arbitrary} span $s \ge 2m$. If $M_q(2m) = (q^{2m}+q^m)/2 \not\equiv 0 \pmod{4}$---which among $m \ge 2$ and even $q \ge 2$ holds if and only if $m = 2$ ($k = 4$) and $q \equiv 2 \pmod{4}$ ($q \in \{2, 6, 10, 14, \dots\}$)---then
+\begin{equation}
+\label{eq:mod4}
+L_q^{\rc}(M) \;\ge\; M_q(2m) + 1 \qquad \forall s \ge 2m.
+\end{equation}
+Specifically, for $q = 2$ and $k = 4$, $L_2^{\rc}(M) \ge 11 > M_2(4) = 10$ for every palindromic mask of every span $s \ge 4$.
+\end{theorem}
+\begin{proof}
+Partition $\Sigma = \Sigma_+ \sqcup \Sigma_-$ into complementary halves of size $q/2$ with $\overline{\Sigma_+} = \Sigma_-$, defining $\phi : \Sigma \to \{0,1\}$ so that $\phi(\bar{a}) = 1 - \phi(a) = \phi(a) \oplus 1$ for all $a \in \Sigma$. On $\Sigma^{2m}$ ($2m \ge 4$), define the adjacent-mirror XOR functional $H : \Sigma^{2m} \to \{0,1,2\} \subset \ZZ$ by
+\[
+  H(x) \;:=\; \big(\phi(x_0) \oplus \phi(x_{2m-2})\big) \;+\; \big(\phi(x_1) \oplus \phi(x_{2m-1})\big).
+\]
+Because $\phi(\bar{a}) \oplus \phi(\bar{b}) = \phi(a) \oplus \phi(b)$, we have
+\[
+  H(\rc(x)) \;=\; \big(\phi(\overline{x_{2m-1}}) \oplus \phi(\overline{x_1})\big) + \big(\phi(\overline{x_{2m-2}}) \oplus \phi(\overline{x_0})\big) \;=\; H(x)
+\]
+identically in $\ZZ$ (Lean \path{SpacedSeedRC.adjMirrorH_rcWord}), so $H(O)$ is uniquely defined on every $\rc$-orbit $O \in \mathcal{O}_{q,2m} = \Sigma^{2m}/\rc$.
+
+Next, let $0 = i_0 < i_1 < \dots < i_{2m-1} = s - 1$ be the active indices of $M$. Palindromic symmetry $i_{2m-1-r} = s - 1 - i_r$ implies that the two coordinate spacings in $H$ are equal:
+\[
+  i_{2m-2} - i_0 \;=\; (s - 1 - i_1) - 0 \;=\; s - 1 - i_1 \;=\; i_{2m-1} - i_1 \;=:\; d.
+\]
+For any circular word $w \in \Sigma^n$ ($n \ge 1$) with cyclic span-$s$ windows $u_t$ and projected binary sequence $b_r := \phi(w_{r \bmod n}) \in \{0,1\}$, shifting the summation index by $+i_1 \pmod{n}$ yields
+\[
+  \sum_{t=0}^{n-1} H(\pi_M(u_t)) \;=\; \sum_{t=0}^{n-1} (b_t \oplus b_{t+d}) \;+\; \sum_{t=0}^{n-1} (b_{t+i_1} \oplus b_{t+i_1+d}) \;=\; 2 \sum_{t=0}^{n-1} (b_t \oplus b_{t+d}).
+\]
+Using the exact integer identity $(a \oplus b) + 2ab = a + b$ for $a, b \in \{0,1\}$ (Lean \path{SpacedSeedRC.bxorNat_identity}) and cyclic shift invariance $\sum_{t=0}^{n-1} b_{t+d} = \sum_{t=0}^{n-1} b_t$, we obtain
+\[
+  \sum_{t=0}^{n-1} (b_t \oplus b_{t+d}) \;=\; 2\sum_{t=0}^{n-1} b_t \;-\; 2\sum_{t=0}^{n-1} b_t b_{t+d} \;\equiv\; 0 \pmod{2},
+\]
+and therefore $\sum_{t=0}^{n-1} H(\pi_M(u_t)) \equiv 0 \pmod{4}$ for \emph{every} circular word $w$ and \emph{every} palindromic mask $M$ of arbitrary span $s$ (kernel-verified in Lean~4.33.1 as \path{SpacedSeedRC.double_cyclic_xor_mod4_eq_zero} and \path{SpacedSeedRC.mod4_palindromic_window_sum_zero}).
+
+On the other hand, since $m \ge 2$, the four indices $0, 1, 2m-2, 2m-1$ are pairwise distinct, so across uniform $x \in \Sigma^{2m}$ both XOR terms have expectation $1/2$, giving $\sum_{x \in \Sigma^{2m}} H(x) = q^{2m}$. Restricted to palindromes $z \in \mathcal{P}_{q,2m}$, $z_0$ and $z_1$ vary independently over $\Sigma$ while $z_{2m-2} = \overline{z_1}$ and $z_{2m-1} = \overline{z_0}$, so $H(z) = 2(\phi(z_0) \oplus \phi(z_1) \oplus 1)$ sums to $\sum_{z \in \mathcal{P}_{q,2m}} H(z) = q^m$. Summing over all $M_q(2m)$ $\rc$-orbits gives
+\[
+  \sum_{O \in \mathcal{O}_{q,2m}} H(O) \;=\; \sum_{z \in \mathcal{P}_{q,2m}} H(z) \;+\; \frac{1}{2}\!\left(\sum_{x \in \Sigma^{2m}} H(x) - \sum_{z \in \mathcal{P}_{q,2m}} H(z)\right) \;=\; \frac{q^{2m} + q^m}{2} \;=\; M_q(2m).
+\]
+An $(M, \rc)$-complete circular word of exact floor length $n = M_q(2m)$ would visit every $\rc$-orbit $O \in \mathcal{O}_{q,2m}$ exactly once, forcing $M_q(2m) = \sum_{t=0}^{n-1} H(\pi_M(u_t)) \equiv 0 \pmod{4}$. Note that for even $q$, $8 \mid q^m$ whenever $m \ge 3$ or $4 \mid q$, whereas when $m = 2$ and $q = 4r + 2 \equiv 2 \pmod{4}$, $q^4 \equiv 0 \pmod{8}$ and $q^2 = 4(2r+1)^2 \equiv 4 \pmod{8}$, so $M_q(4) = (q^4+q^2)/2 \equiv 2 \not\equiv 0 \pmod{4}$, ruling out $n = M_q(4)$.
+\end{proof}
+
+When $M_q(2m) \equiv 0 \pmod{4}$---such as DNA $q=4, k=4$ ($M_4(4) = 136 \equiv 0 \pmod{4}$) or binary $q=2, k=6$ ($M_2(6) = 36 \equiv 0 \pmod{4}$)---the Mod-$4$ parity obstruction vanishes, yet homodimeric masks such as $1^3 0^g 1^3$ and $\texttt{100011110001}$ still cannot attain $M_q(2m)$. Our second obstruction theorem characterizes their exact linear-programming Farkas dual across \emph{all} even alphabet sizes $q \ge 2$:
+
+\begin{theorem}[Self-mirrored submask translation Farkas obstruction]
+\label{thm:farkas}
+Let $M = M^{\mathrm{rev}} \in \{0,1\}^s$ be a palindromic mask of even weight $k = 2m \ge 4$ with active set $I$ and reversal $\rho(i) = s - 1 - i$. Suppose there exist a subset $A \subset I$ and a non-zero integer shift $\tau \ne 0$ such that:
+\begin{enumerate}
+  \item $B := \rho(A) = A + \tau := \{a + \tau : a \in A\} \subset I$, and
+  \item $A$ contains at least one complete $\rho$-pair $\{i_*, \rho(i_*)\} \subseteq A$ ($c \ge 1$ complete $\rho$-pairs in total) and $d \ge 1$ unpaired singletons $i_0 \in A$ with $\rho(i_0) \notin A$ (note $\tau \ne 0 \implies A + \tau \ne A \implies \rho(A) \ne A$, which automatically guarantees $d \ge 1$).
+\end{enumerate}
+Then for \emph{every} even alphabet size $q \ge 2$, no rational balanced circulation $f : \Sigma^s \to \QQ$ on $B(q, s)$ can cover every $\rc$-orbit $O \in \mathcal{O}_{q,2m}$ with unit weight $\sum_{u : \pi_M(u) \in O} f(u) = 1$; in particular, $L_q^{\rc}(M) \ge M_q(2m) + 1$.
+\end{theorem}
+\begin{proof}
+Replacing $A$ by $\rho(A)$ if $\tau < 0$ (which preserves $c \ge 1$, $d \ge 1$, and swaps $\tau \leftrightarrow -\tau$), we may assume $\tau \ge 1$. Identify active positions of $x = \pi_M(u) \in \Sigma^{2m}$ with $I$ so that $x|_S = u|_S$ for any $S \subseteq I$. For any pattern $r : A \to \Sigma$, define its $\rc$-conjugate $r^* : B \to \Sigma$ by $r^*(\rho(a)) := \overline{r(a)}$ (so $\rc(x)|_A = r \iff x|_B = r^*$) and its shifted conjugate $r' : A \to \Sigma$ by $r'(a) := r^*(a + \tau) = \overline{r(\psi(a))}$, where $\psi(a) := \rho(a + \tau) = s - 1 - \tau - a$ is an involution on $A$. Note that $(r')_{+\tau}(a + \tau) = r'(a) = r^*(a + \tau)$, so $(r')_{+\tau} = r^*$; symmetrically, for every $b = \rho(a) \in B$, $\rho(b - \tau) = s - 1 - b + \tau = a + \tau$, giving
+\[
+  (r')^*(b) \;=\; \overline{r'(a)} \;=\; \overline{r^*(a + \tau)} \;=\; \overline{r^*(\rho(b - \tau))} \;=\; \overline{\overline{r(b - \tau)}} \;=\; r(b - \tau) \;=\; r_{+\tau}(b),
+\]
+so $(r')^* = r_{+\tau}$. Now let $f : \Sigma^s \to \QQ$ be any balanced flow on $B(q,s)$, i.e., $\sum_{\alpha \in \Sigma} f(v\alpha) = \sum_{\beta \in \Sigma} f(\beta v)$ for every $v \in \Sigma^{s-1}$. For any $S \subseteq \{0, \dots, s-2\}$ and $q_0 : S \to \Sigma$,
+\[
+  \sum_{u \in \Sigma^s} f(u)\,\mathbf{1}_{u|_S = q_0} \;=\; \sum_{v \in \Sigma^{s-1}} \mathbf{1}_{v|_S = q_0}\sum_{\alpha \in \Sigma} f(v\alpha) \;=\; \sum_{v \in \Sigma^{s-1}} \mathbf{1}_{v|_S = q_0}\sum_{\beta \in \Sigma} f(\beta v) \;=\; \sum_{u \in \Sigma^s} f(u)\,\mathbf{1}_{u|_{S+1} = (q_0)_{+1}}.
+\]
+Iterating $\tau \ge 1$ times shows $\sum_{u} f(u)\,\mathbf{1}_{u|_A = q_0} = \sum_{u} f(u)\,\mathbf{1}_{u|_B = (q_0)_{+\tau}}$ for every $q_0 : A \to \Sigma$. Consequently, for any fixed $p : A \to \Sigma$ with $p' = (p^*)_{-\tau}$ as above, the functional on $\Sigma^{2m}$ defined by
+\[
+  F(x) \;:=\; \big(\mathbf{1}_{x|_A = p} + \mathbf{1}_{x|_B = p^*}\big) \;-\; \big(\mathbf{1}_{x|_A = p'} + \mathbf{1}_{x|_B = (p')^*}\big)
+\]
+satisfies $F(\rc(x)) = F(x)$ identically and telescopes to zero on every balanced circulation $f$ on $B(q,s)$:
+\[
+  \sum_{u \in \Sigma^s} f(u)\,F(\pi_M(u)) \;=\; \sum_{u \in \Sigma^s} f(u)\big(\mathbf{1}_{u|_A = p} - \mathbf{1}_{u|_B = p_{+\tau}}\big) \;+\; \sum_{u \in \Sigma^s} f(u)\big(\mathbf{1}_{u|_B = (p')_{+\tau}} - \mathbf{1}_{u|_A = p'}\big) \;=\; 0.
+\]
+Choose a complete $\rho$-pair $\{i_*, \rho(i_*)\} \subseteq A$ and consider $j_1 = \psi(i_*) = s - 1 - \tau - i_* \in A$ and $j_2 = \psi(\rho(i_*)) = i_* - \tau \in A$. Because $|I| = 2m$ is even, $i_* \ne \rho(i_*)$, whence $j_1 \ne j_2$; because $\tau \ne 0$, $j_1 + j_2 = s - 1 - 2\tau \ne s - 1$, whence $j_2 \ne \rho(j_1)$. Thus $j_1$ and $j_2$ lie in \emph{distinct} $\rho$-orbits of $A$. Fix any $a_0 \in \Sigma$ and construct $p : A \to \Sigma$ by setting $p(j_1) = p(j_2) = a_0$ while enforcing $p(\rho(i)) = \overline{p(i)}$ on every complete $\rho$-pair $\{i, \rho(i)\} \subseteq A$. Since $|A| = |B| = 2c + d$, all four indicator terms in $F$ have equal total weight $q^{2m - |A|}$ on $\Sigma^{2m}$, giving $\sum_{x \in \Sigma^{2m}} F(x) = 0$. On $\mathcal{P}_{q,2m}$, $z = \rc(z)$ implies $F(z) = 2\,\mathbf{1}_{z|_A = p} - 2\,\mathbf{1}_{z|_A = p'}$. Exactly $q^{m - c - d} \ge 1$ palindromes satisfy $z|_A = p$ ($c + d \le m$ fixed $\rho$-pairs of $I$), whereas $p'(i_*) = \overline{p(j_1)} = \overline{a_0}$ and $p'(\rho(i_*)) = \overline{p(j_2)} = \overline{a_0} \ne a_0 = \overline{p'(i_*)}$ violate palindromicity on $\{i_*, \rho(i_*)\}$, so zero palindromes satisfy $z|_A = p'$. Summing over $\mathcal{O}_{q,2m}$ yields
+\[
+  \sum_{O \in \mathcal{O}_{q,2m}} F(O) \;=\; \frac{1}{2}\sum_{x \in \Sigma^{2m}} F(x) \;+\; \frac{1}{2}\sum_{z \in \mathcal{P}_{q,2m}} F(z) \;=\; q^{m - c - d} \;\ge\; 1 \;\ne\; 0.
+\]
+Yet if a rational balanced flow $f$ on $B(q,s)$ hit each orbit $O \in \mathcal{O}_{q,2m}$ with unit total weight, then $0 = \sum_{u \in \Sigma^s} f(u)\,F(\pi_M(u)) = \sum_{O \in \mathcal{O}_{q,2m}} F(O) \ge 1$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:farkas} immediately obstructs every symmetric contiguous-half-site homodimer $M = 1^m 0^g 1^m$ with $m \ge 3$ and \emph{arbitrary} gap length $g \ge 0$ ($s = 2m + g$): choosing $A = \{0, \dots, m-2\} \cup \{m+g, \dots, 2m+g-2\}$ gives $\rho(A) = \{1, \dots, m-1\} \cup \{m+g+1, \dots, 2m+g-1\} = A + 1$ ($\tau = 1$) with $c = m - 2 \ge 1$ complete $\rho$-pairs ($\{1, 2m+g-2\}, \dots, \{m-2, m+g+1\}$) and $d = 2$ singletons ($0$ and $m+g$), ruling out $n = M_q(2m)$ across all gap lengths $g \ge 0$ and all even $q \ge 2$ (for instance, $A = \{0, 1, 5, 6\}$ in $M = \texttt{11100111}$). Likewise, for $M = \texttt{100011110001}$ ($s=12, I=\{0,4,5,6,7,11\}$), $A = \{4, 5, 6\}$ satisfies $\rho(A) = \{5, 6, 7\} = A + 1$ with $\rho$-pair $\{5,6\}$ and singleton $4$. Exact rational and $\FF_p$ Gaussian elimination (\path{verify_spaced_rc.py} Suite~4) confirms $100\%$ equivalence ($20/20$ masks for $s \le 9$ over $\QQ$, and $55/55$ across $k \in \{4,6\}, s \le 12$, where the first six $\QQ$-feasible $k=6$ masks appear at $s \in \{11,12\}$, led by $\texttt{11010001011}$) between Theorem~\ref{thm:farkas} and rational circulation infeasibility on $B(2,s)$.
+
+% =====================================================================
+% SECTION 5: UNIFORM STRIDE-d COMBS & LINEAR OPEN-ENDPOINT ESCAPE
+% =====================================================================
+\section{Uniform Stride-\texorpdfstring{$d$}{d} Comb Decimation and Linear Open-Endpoint Escape}
+\label{sec:combs}
+
+We next analyze uniform arithmetic-progression combs $M^{(k,d)} = (1 0^{d-1})^{k-1} 1$ of weight $k \ge 2$, stride $d \ge 1$, and span $s = (k-1)d + 1$ ($I = \{0, d, 2d, \dots, (k-1)d\}$, which is palindromic), and contrast circular constraints with linear open probes.
+
+\begin{theorem}[Uniform stride-$d$ comb decimation dichotomy]
+\label{thm:comb}
+Let $q \ge 2$ be even, $k \ge 2$, and $d \ge 1$.
+\begin{enumerate}
+  \item \textbf{Universal contiguous floor:} $L_q^{\rc}(M^{(k,d)}) \ge L_q(k)$.
+  \item \textbf{Coprime equality:} Whenever $\gcd(L_q(k), d) = 1$, $L_q^{\rc}(M^{(k,d)}) = L_q(k)$.
+  \item \textbf{Non-coprime circuit decomposition:} For any $n \ge L_q(k)$ with $c = \gcd(n, d)$, circular $(M^{(k,d)}, \rc)$-complete words of length $n$ exist if and only if the contiguous de Bruijn graph $B(q, k)$ admits $c$ directed closed walks of equal length $n / c$ whose union hits every $\rc$-orbit of $\Sigma^k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (3), partition $\ZZ/n\ZZ$ into the $c = \gcd(n, d)$ residue cosets modulo $c$, setting $m_0 = n/c$ and $d_0 = d/c$ ($\gcd(m_0, d_0) = 1$). Given $w \in \Sigma^n$, defining $v^{(r)}_j := w_{(r + j d) \bmod n}$ ($0 \le r < c$, $j \in \ZZ/m_0\ZZ$) yields $c$ periodic circular words of length $m_0$ whose contiguous length-$k$ cyclic windows $v^{(r)}_j \cdots v^{(r)}_{j+k-1} = \pi_{M^{(k,d)}}(u_{(r + jd) \bmod n})$ exhaust all $n$ projected windows of $w$ bijectively (since $j \mapsto j d_0 \bmod m_0$ permutes $\ZZ/m_0\ZZ$); conversely, any $c$ circular words $v^{(0)}, \dots, v^{(c-1)} \in \Sigma^{m_0}$ (equivalently, $c$ closed walks $C_0, \dots, C_{c-1}$ of length $m_0$ in $B(q,k)$) invert uniquely to $w_{(r + j d) \bmod n} := v^{(r)}_j$.
+
+For (2), setting $n = L_q(k)$ when $c = \gcd(L_q(k), d) = 1$ reduces (3) to a single closed walk of length $L_q(k)$ in $B(q,k)$ covering all $\rc$-orbits, giving $L_q^{\rc}(M^{(k,d)}) \le L_q(k)$.
+
+For (1), when $k$ is odd, Orenstein and Shamir \cite{Orenstein2013,Orenstein2015} proved $L_q(k) = q^k/2$, so Theorem~\ref{thm:floor}(1) gives $L_q^{\rc}(M^{(k,d)}) \ge q^k/2 = L_q(k)$ immediately. When $k = 2m$ is even, let $w \in \Sigma^n$ be any circular $(M^{(2m,d)}, \rc)$-complete word, inducing $c = \gcd(n, d)$ closed walks $C_0, \dots, C_{c-1}$ of length $n/c$ in $B(q, 2m)$. Form the doubled edge multiset $W = \sum_{r=0}^{c-1} (C_r + \rc(C_r))$ on $B(q, 2m)$ (whose vertex set $V = \Sigma^{2m-1}$ has odd length $2m-1$, so $\rc : V \to V$ is fixed-point-free). Then $|W| = 2n$, $W$ is vertex-balanced and $\rc$-symmetric, every edge $e \in \Sigma^{2m}$ satisfies $W(e) \ge 1$ (so the support of $W$ is the entire strongly connected graph $B(q, 2m)$ with no isolated vertices), and every palindrome $z \in \mathcal{P}_{q,2m}$ has even multiplicity $W(z) = 2\sum_{r=0}^{c-1} m_{C_r}(z) \ge 2$. By $\rc$-Eulerian Halving (\cite[Theorem~4]{Orenstein2013}; \cite[Theorem~2.1]{McBee2026}), $W$ decomposes into a dual pair of closed walks $C \sqcup \rc(C)$ of length $n$ in $B(q, 2m)$, yielding a contiguous $(1^{2m}, \rc)$-complete circular word of length $n$ and proving $n \ge L_q(2m)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+  % ================= PANEL A: Binary k=4 Circular vs Linear Windows =================
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.4,3.55) {A. Binary ($q=2, k=4$) Palindromic Seeds: Window Count};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (7.05,0);
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.15);
+
+    % y(W) = (W - 9) * 0.58 for W in [9, 14]
+    \foreach \WW in {9,10,11,12,13,14} {
+      \pgfmathsetmacro{\yy}{(\WW - 9)*0.58}
+      \draw[oiGray!28] (0,\yy) -- (6.85,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\WW};
+    }
+    \draw[oiGreen!75!black,thick,densely dashed] (0,0.58) -- (6.85,0.58);
+    \node[anchor=east,font=\tiny\bfseries,oiGreen!75!black] at (6.82,0.38) {Counting floor $M_2(4)=10$ (all linear)};
+    \draw[oiPurple,thick,densely dashed] (0,1.16) -- (6.85,1.16);
+    \node[anchor=west,fill=white,inner sep=1.0pt,font=\tiny\bfseries,text=oiPurple] at (3.00,1.35) {Circular Mod-$4$ floor $= 11$};
+
+    \foreach \idx/\msk/\circW in {
+      0/1111/11,
+      1/11011/12,
+      2/110011/12,
+      3/101101/13,
+      4/1100011/11,
+      5/1010101/11,
+      6/11000011/11,
+      7/10011001/11,
+      8/10100101/12} {
+      \pgfmathsetmacro{\xx}{0.52 + \idx*0.74}
+      \pgfmathsetmacro{\yc}{(\circW - 9)*0.58}
+      \draw[oiDark] (\xx,0) -- (\xx,-0.07);
+      \node[anchor=north east,rotate=32,font=\tiny,inner sep=1pt] at (\xx+0.08,-0.10) {\texttt{\msk}};
+      \draw[oiOrange!70,thick] (\xx,0.58) -- (\xx,\yc);
+      \fill[oiOrange] (\xx,\yc) circle (2.3pt);
+      \fill[oiGreen!80!black] (\xx-0.065,0.58-0.065) rectangle (\xx+0.065,0.58+0.065);
+    }
+    \node[anchor=south,font=\tiny\bfseries,oiOrange] at (2.74,2.40) {$13$ (\texttt{101101})};
+
+    % Legend
+    \fill[oiOrange] (0.35,2.92) circle (2.2pt);
+    \node[anchor=west,font=\tiny] at (0.48,2.92) {Circular $L_2^{\rc}(M)$};
+    \fill[oiGreen!80!black] (2.85-0.06,2.92-0.06) rectangle (2.85+0.06,2.92+0.06);
+    \node[anchor=west,font=\tiny] at (3.00,2.92) {Linear windows $L_2^{\rc,\mathrm{lin}}(M)-s+1$};
+  \end{scope}
+
+  % ================= PANEL B: DNA q=4 k=2 Stride-d Combs =================
+  \begin{scope}[xshift=8.55cm]
+    \node[anchor=west,font=\scriptsize\bfseries,oiDark] at (-0.4,3.55) {B. DNA ($q=4, k=2$) Stride-$d$ Combs $M^{(2,d)} = 10^{d-1}1$};
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (6.35,0);
+    \draw[-{Stealth[length=2mm]},thick,oiDark] (0,0) -- (0,3.15);
+
+    % y(W) = (W - 9) * 0.85 for W in [9, 12]
+    \foreach \WW in {9,10,11,12} {
+      \pgfmathsetmacro{\yy}{(\WW - 9)*0.85}
+      \draw[oiGray!28] (0,\yy) -- (6.15,\yy);
+      \draw[oiDark] (-0.08,\yy) -- (0,\yy) node[left,font=\tiny] {\WW};
+    }
+    \draw[oiGreen!75!black,thick,densely dashed] (0,0.85) -- (6.15,0.85);
+    \node[anchor=west,font=\tiny\bfseries,oiGreen!75!black] at (0.15,0.58) {DNA dinucleotide floor $M_4(2)=10$ windows};
+
+    \foreach \idx/\msk/\dd/\circW in {
+      0/11/1/10,
+      1/101/2/10,
+      2/1001/3/10,
+      3/10001/4/10,
+      4/100001/5/11} {
+      \pgfmathsetmacro{\xx}{0.75 + \idx*1.15}
+      \pgfmathsetmacro{\yc}{(\circW - 9)*0.85}
+      \draw[oiDark] (\xx,0) -- (\xx,-0.07);
+      \node[anchor=north,font=\tiny] at (\xx,-0.10) {\texttt{\msk}};
+      \node[anchor=north,font=\tiny,oiGray] at (\xx,-0.38) {($d=\dd$)};
+      \ifnum\circW>10
+        \draw[oiOrange,very thick] (\xx-0.09,0.85) -- (\xx-0.09,\yc);
+      \fi
+      \fill[oiOrange] (\xx-0.09,\yc) circle (2.3pt);
+      \fill[oiGreen!80!black] (\xx+0.09-0.065,0.85-0.065) rectangle (\xx+0.09+0.065,0.85+0.065);
+    }
+    \node[font=\tiny\bfseries,oiBlue] at (1.90,1.42) {two $5$-circuits};
+    \draw[-{Stealth[length=1.1mm]},oiBlue,thin] (1.90,1.28) -- (1.90,0.96);
+    \node[anchor=south,font=\tiny\bfseries,oiOrange] at (5.10,1.80) {$\gcd(10,5)=5 \implies 11$};
+    \node[anchor=east,font=\tiny\bfseries,oiGreen!75!black] at (5.15,1.15) {linear escape $\implies 10$};
+
+    \fill[oiOrange] (0.35,2.92) circle (2.2pt);
+    \node[anchor=west,font=\tiny] at (0.48,2.92) {Circular $L_4^{\rc}(M^{(2,d)})$};
+    \fill[oiGreen!80!black] (3.15-0.06,2.92-0.06) rectangle (3.15+0.06,2.92+0.06);
+    \node[anchor=west,font=\tiny] at (3.30,2.92) {Linear windows $L_4^{\rc,\mathrm{lin}}-s+1$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Circular parity and circuit-decomposition penalties versus linear open-endpoint escape. \textbf{(A)} Across all nine binary palindromic weight-$4$ masks of span $4 \le s \le 8$, circular $L_2^{\rc}(M) \in \{11, 12, 13\}$ is lower-bounded by $11$ (Theorem~\ref{thm:mod4}), whereas linear open strings achieve $L_2^{\rc,\mathrm{lin}}(M) - s + 1 = 10 = M_2(4)$ windows with zero waste. \textbf{(B)} On four-letter DNA ($q=4, k=2$), $d=2$ ($\gcd(10,2)=2$) decomposes into two edge-disjoint (orbit-disjoint) closed walks of length $5$ in $B(4,2)$ ($\texttt{AAGAT}$ and $\texttt{ACCGC}$) to hit $10$, whereas $d=5$ ($\gcd(10,5)=5$) forces five $2$-cycles in which self-loop orbits $\{\texttt{AA},\texttt{TT}\}$ and $\{\texttt{CC},\texttt{GG}\}$ waste slots ($L_4^{\rc}(\texttt{100001})=11$), an obstruction eliminated by linear open endpoints ($L_4^{\rc,\mathrm{lin}}(\texttt{100001})=15$, $10$ windows).}
+\label{fig:escape}
+\end{figure}
+
+Theorem~\ref{thm:comb} explains three striking phenomena across Tables~\ref{tab:pal2} and~\ref{tab:dna}:
+\begin{itemize}
+  \item \textbf{Reverse-complement parity flip beats single-stranded $I$-cycle impossibility:} On $M = \texttt{101}$ ($q=2, k=2, d=2$), single-stranded coverage faces $\gcd(2^2, 2) = 2$ and requires $L_2^{\mathrm{ss}}(\texttt{101}) = 5$ \cite{Cooper2004}. Under $\rc$-halving, $L_2(2) = M_2(2) = 3$ is \emph{odd}, making $\gcd(3, 2) = 1$ and yielding $L_2^{\rc}(\texttt{101}) = 3 < 5$ (witness $\texttt{010}$; similarly $d \in \{4, 5\}$ give $L_2^{\rc}(\texttt{10001}) = L_2^{\rc}(\texttt{100001}) = 3 < s$ via periodic wrap-around $\texttt{001}$). Likewise, because $L_2(4) = 11$ is prime, $L_2^{\rc}(M^{(4,d)}) = 11$ holds for every stride $d$ not divisible by $11$ (\path{verify_spaced_rc.py} Suite~6).
+  \item \textbf{Non-coprime multi-circuit attainment ($c > 1$):} Equality $L_q^{\rc}(M^{(k,d)}) = L_q(k)$ still holds when $B(q,k)$ factors cleanly into $c$ equal closed walks: at $q=4, k=2, d=2$ ($c = \gcd(10,2)=2$), $w = \texttt{AAACGCAGTC}$ splits into two edge-disjoint (orbit-disjoint) closed walks of length $5$ in $B(4,2)$ ($\texttt{AAGAT}$ and $\texttt{ACCGC}$) covering all $10$ DNA dinucleotide $\rc$-orbits; similarly $L_2^{\rc}(\texttt{101010101}) = 16$ ($q=2, k=5, d=2$, two length-$8$ closed walks) and $L_4^{\rc}(\texttt{10101}) = 32$ ($q=4, k=3, d=2$, two length-$16$ closed walks).
+  \item \textbf{Non-coprime circuit obstructions ($+1$ penalty):} Conversely, when $q=2, k=2, d \in \{3, 6\}$ ($c=3$), three $1$-cycles in $B(2,2)$ can use only self-loops $\texttt{00}, \texttt{11}$ and miss $\texttt{01}, \texttt{10}$, forcing $L_2^{\rc} = 4$. When $q=2, k=3, d$ is even ($c = \gcd(4,d) \in \{2,4\}$), closed walks of length $\le 2$ in $B(2,3)$ use only $\{\texttt{000}, \texttt{111}, \texttt{010}, \texttt{101}\}$ (just two $\rc$-orbits), forcing $L_2^{\rc} = 5$. And on DNA $q=4, k=2, d=5$ ($M = \texttt{100001}$, $c = \gcd(10,5)=5$), covering the self-loop orbit $\{\texttt{AA}, \texttt{TT}\}$ inside a $2$-cycle repeats $\texttt{A}$ or $\texttt{T}$ ($\texttt{AA}$ twice), wasting a slot and forcing $L_4^{\rc}(\texttt{100001}) = 11 > 10$.
+\end{itemize}
+
+\begin{theorem}[Linear open-endpoint escape]
+\label{thm:linear}
+Linear double-stranded probes $w \in \Sigma^{n_{\mathrm{lin}}}$ ($n_{\mathrm{lin}} \ge s$) trace open walks in $B(q,s)$ permitting $+1/-1$ endpoint degree imbalance, thereby breaking circular Mod-$4$ shift invariance, balanced-flow Farkas duals, and cyclic $\gcd(n, d)$ circuit decompositions (Figure~\ref{fig:escape}):
+\begin{enumerate}
+  \item Across all nine palindromic binary weight-$4$ masks of span $4 \le s \le 8$ (Table~\ref{tab:pal2}, including $M = \texttt{101101}$ where circular $L_2^{\rc}(\texttt{101101}) = 13 = M_2(4) + 3$), the exact linear optimum achieves the counting floor with zero wasted windows:
+  \[
+    L_2^{\rc,\mathrm{lin}}(M) \;=\; M_2(4) + s - 1 \;=\; s + 9 \qquad (10\text{ windows}).
+  \]
+  \item Across all DNA dinucleotide combs $M^{(2,d)}$ for $1 \le d \le 5$ ($s = d + 1$, Table~\ref{tab:dna}), $L_4^{\rc,\mathrm{lin}}(M^{(2,d)}) = M_4(2) + s - 1 = s + 9$ ($10$ windows); in particular, $L_4^{\rc,\mathrm{lin}}(\texttt{100001}) = 15$ (witness $\texttt{AAACCAGTCGCAAAC}$) escapes the circular $L_4^{\rc}(\texttt{100001}) = 11$ obstruction.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Lower bounds follow directly from Theorem~\ref{thm:floor}(2) ($W \ge M_q(2m)$ windows, hence $n_{\mathrm{lin}} = W + s - 1 \ge M_q(2m) + s - 1$). Matching upper bounds are established by exact linear backtracking in \path{spaced_rc_search.cpp} and independently verified in \path{verify_spaced_rc.py}.
+\end{proof}
+
+% =====================================================================
+% SECTION 6: ASYMMETRIC EVEN-WEIGHT PALINDROME-BARRIER COLLAPSE
+% =====================================================================
+\section{Asymmetric Palindrome-Barrier Collapse and Biological Implications}
+\label{sec:collapse}
+
+Every result in Sections~\ref{sec:shift1}--\ref{sec:combs} for palindromic masks obeys the hard palindrome barrier $L_q^{\rc}(M) \ge M_q(2m) = (q^{2m}+q^m)/2$. Our culminating theorem proves that \emph{asymmetric} even-weight spaced seeds ($M \ne M^{\mathrm{rev}}$) destroy cross-strand self-collision under physical dsDNA coverage $L_q^{\mathrm{ds}}(M)$ and collapse the minimum length all the way to the pure halving bound $q^{2m}/2$.
+
+\begin{theorem}[Asymmetric even-weight palindrome-barrier collapse]
+\label{thm:collapse}
+Let $\Sigma$ have even size $q \ge 2$ and let $M \in \{0,1\}^s$ be a spaced-seed mask of even weight $k = 2m$.
+\begin{enumerate}
+  \item \textbf{Universal asymmetric gap-escape:} If $M \ne M^{\mathrm{rev}}$, there exists an active index $i_{r_0} \in I$ whose mirror $g_0 = s - 1 - i_{r_0} \notin I$ is a gap. Consequently, for every $u \in \Sigma^s$ there exists $u' \in \Sigma^s$ with $\pi_M(u') = \pi_M(u)$ and $\pi_M(u') \ne \pi_M(\rc(u'))$; no $k$-mer in $\Sigma^{2m}$ is ever forced to self-collide across strands.
+  \item \textbf{Active-center total collision elimination:} If $s = 2h + 1$ is odd and the center position is active ($M_h = 1$, impossible for even-weight palindromic masks but allowed when $M \ne M^{\mathrm{rev}}$), then
+  \begin{equation}
+  \label{eq:nocol}
+  \pi_M(u) \;\ne\; \pi_M(\rc(u)) \qquad \forall u \in \Sigma^s,
+  \end{equation}
+  so every double-stranded span-$s$ window exposes two strictly distinct $2m$-mers and the double-stranded counting floor drops from $M_q(2m)$ to $q^{2m}/2$.
+  \item \textbf{All-span $k=4$ threshold and $k=6$ zero-slack realization ($q=2$):}
+  \begin{itemize}
+    \item At $q = 2, k = 4$: $L_2^{\mathrm{ds}}(M) \ge 10$ holds unconditionally for \emph{every} weight-$4$ mask of \emph{every} span $s \ge 4$, and asymmetric masks $\texttt{1000111}$ ($s=7$), $\texttt{10010101}$ ($s=8$), and $\texttt{100100101}$ ($s=9$) achieve $L_2^{\mathrm{ds}}(M) = 10$, strictly beating the universal lower bound $11$ of all palindromic $k=4$ masks (Theorem~\ref{thm:mod4}).
+    \item At $q = 2, k = 6$: four odd-span active-center masks of span $s = 9$ ($M_4 = 1$: $\texttt{100110111}$, $\texttt{100111011}$, $\texttt{101110011}$, and $\texttt{110011011}$) shatter the palindrome barrier $M_2(6) = 36$ completely and attain the exact information floor
+    \[
+      L_2^{\mathrm{ds}}(M) \;=\; 32 \;=\; \frac{2^6}{2} \;<\; 36 = M_2(6) \;<\; 42 = L_2(6).
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1), $M \ne M^{\mathrm{rev}}$ implies $I \ne \rho(I)$ with $|I| = |\rho(I)|$, so some $i_{r_0} \in I$ satisfies $g_0 := \rho(i_{r_0}) \notin I$. Given $u \in \Sigma^s$, if $\pi_M(u) \ne \pi_M(\rc(u))$ set $u' = u$. Otherwise $\pi_M(u) = \pi_M(\rc(u))$, and modifying $u$ only at the gap index $g_0$ via $u'_{g_0} = \overline{u_{g_0}}$ ($u'_j = u_j$ for $j \ne g_0$) preserves $\pi_M(u') = \pi_M(u)$ while flipping $\pi_M(\rc(u'))_{r_0} = \overline{u'_{g_0}} = u_{g_0} \ne \overline{u_{g_0}} = \pi_M(\rc(u))_{r_0} = \pi_M(u')_{r_0}$, ensuring $\pi_M(u') \ne \pi_M(\rc(u'))$ (Lean \path{SpacedSeedRC.asymmetric_mask_gap_escape}).
+
+For (2), let $i_{r_0} = h = (s-1)/2$, so $\rho(i_{r_0}) = s - 1 - h = h = i_{r_0}$. For any $u \in \Sigma^s$,
+\[
+  \pi_M(\rc(u))_{r_0} \;=\; \rc(u)_h \;=\; \overline{u_{s - 1 - h}} \;=\; \overline{u_h} \;\ne\; u_h \;=\; \pi_M(u)_{r_0},
+\]
+proving~\eqref{eq:nocol} universally (Lean \path{SpacedSeedRC.active_center_zero_strand_collision}).
+
+For (3), $1 \le n \le 7$ is impossible since $n$ double-stranded windows expose at most $2n \le 14 < 16$ $4$-mers. Now suppose $w \in \{0,1\}^n$ ($n \in \{8, 9\}$) and $M \in \{0,1\}^s$ ($s \ge 4$, active indices $i_0 < i_1 < i_2 < i_3$) covered $\{0,1\}^4$. If $i_a \equiv i_b \pmod{n}$ for some $a < b$, then $s - 1 - i_a \equiv s - 1 - i_b \pmod{n}$ as well, so every $4$-mer covered on either $w$ or $\rc(w)$ satisfies $x_a = x_b$, reaching at most $8 < 16$ words. Otherwise $i_0, i_1, i_2, i_3 \bmod n$ are four distinct residues in $\ZZ/n\ZZ$; sorting those residues applies a single coordinate permutation $\sigma \in S_4$ simultaneously to $\{\pi_M(u_t)\}_{t \in \ZZ/n\ZZ}$ and $\{\pi_M(\rc(u_t))\}_{t \in \ZZ/n\ZZ} = \{(\overline{w_{(t' - i_r) \bmod n}})_{r=0}^3\}_{t' \in \ZZ/n\ZZ}$, preserving full coverage of $\{0,1\}^4$. Exhaustively testing all $\binom{8}{4} \times 2^7 = 8{,}960$ and $\binom{9}{4} \times 2^8 = 32{,}256$ sorted residue-word pairs (\path{verify_spaced_rc.py} Suite~5) yields zero covers, proving $L_2^{\mathrm{ds}}(M) \ge 10$ for all $s \ge 4$. All $n = 10$ ($k=4$) and $n = 32$ ($k=6$) witnesses in Table~\ref{tab:asym2} are certified by direct double-stranded window enumeration, with each $n = 32$ witness partitioning $\{0,1\}^6$ into $32$ distinct $+$ strand $6$-mers (including four palindromes) and $32$ disjoint $-$ strand $6$-mers (including the remaining four palindromes).
+\end{proof}
+
+\subsection{Biological Implications for Universal PBMs and \texorpdfstring{\texttt{gkm-SVM}}{gkm-SVM} Kernels}
+\label{sec:bio}
+
+Our structural theorems yield three concrete guidelines for experimental array design and regulatory sequence modeling:
+\begin{enumerate}
+  \item \textbf{Homodimeric vs.\ heterodimeric uPBM compression:} Contiguous uPBMs \cite{Berger2006,Philippakis2008,Orenstein2013} pay an unavoidable even-$k$ palindrome overhead above $q^{2m}/2$. For symmetric homodimeric transcription factors ($M = M^{\mathrm{rev}}$), spacing cuts the superstring portion of this overhead ($42 \to 38$ at $q=2, k=6$, Theorem~\ref{thm:beat42}) while remaining bounded below by $M_q(2m)$ (and $M_q(2m)+1$ whenever Theorems~\ref{thm:mod4}--\ref{thm:farkas} apply). For heterodimeric or asymmetric gapped motifs ($M \ne M^{\mathrm{rev}}$) with an active midpoint ($s$ odd, $M_{(s-1)/2}=1$), cross-strand palindrome collisions vanish altogether (Theorem~\ref{thm:collapse}), compressing minimum circular dsDNA template length by up to $23.8\%$ relative to contiguous $L_2(6)=42$ ($32$ vs.\ $42$).
+  \item \textbf{Zero-waste linear microarray probes:} Because glass-slide uPBMs synthesize linear $35$--$60$\,bp dsDNA probes rather than circular rings, probe endpoints absorb $+1/-1$ de Bruijn degree imbalances and break cyclic Mod-$4$ and $\gcd(n, d)$ traps (Theorem~\ref{thm:linear}), achieving zero wasted windows across every tested $k=4$ binary seed and every $k=2$ DNA seed.
+  \item \textbf{Orientation-consistent gapped $k$-mer feature pairing:} While isotropic \texttt{gkm-SVM} kernels \cite{Ghandi2014} sum across all $\binom{s}{k}$ masks of span $s$ and weight $k$---a family globally closed under $M \leftrightarrow M^{\mathrm{rev}}$---any seed-specific gapped kernel, motif-attribution score, or heterodimer library targeting a fixed asymmetric mask $M \ne M^{\mathrm{rev}}$ must quotient $(M, x)$ with $(M^{\mathrm{rev}}, \rc(x))$ by Theorem~\ref{thm:duality}, rather than top-strand $(M, \rc(x))$ (Notion~B).
+\end{enumerate}
+
+% =====================================================================
+% SECTION 7: EXACT TABLES, LEAN 4 FORMALIZATION, AND OPEN PROBLEMS
+% =====================================================================
+\section{Master Exact Tables, Lean 4 Formalization, and Open Problems}
+\label{sec:tables}
+
+Tables~\ref{tab:pal2}--\ref{tab:dna} compile our exact double-stranded circular, linear, quotient, and single-stranded optima and verified witness sequences across binary ($q=2$, $k=2..6$) and four-letter DNA ($q=4$, $\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$).
+
+\begin{table}[t]
+\centering
+\caption{Binary ($q=2$) palindromic spaced seeds ($M = M^{\mathrm{rev}}$): exact circular $L_2^{\rc}(M)$, linear $L_2^{\rc,\mathrm{lin}}(M)$, single-stranded $L_2^{\mathrm{ss}}(M)$, and optimal circular witnesses.}
+\label{tab:pal2}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrlrrrrrl@{}}
+\toprule
+$k$ & $s$ & Mask $M$ & Circ.\ Floor & Exact $L_2^{\rc}(M)$ & Exact $L_2^{\rc,\mathrm{lin}}(M)$ & Lin.\ Floor & Exact $L_2^{\mathrm{ss}}(M)$ & Optimal Circular dsDNA Witness $w$ \\
+\midrule
+2 & 2 & \texttt{11} & 3 & \textbf{3} & \textbf{4} & 4 & 4 & \texttt{001} \\
+2 & 3 & \texttt{101} & 3 & \textbf{3} & \textbf{5} & 5 & 5 & \texttt{010} \emph{(beats single-stranded $L_2^{\mathrm{ss}}=5$)} \\
+2 & 4 & \texttt{1001} & 3 & \textbf{4} & \textbf{6} & 6 & 4 & \texttt{0010} \emph{($\gcd(3,3)=3 \implies +1$)} \\
+2 & 5 & \texttt{10001} & 3 & \textbf{3} & \textbf{7} & 7 & 5 & \texttt{001} \emph{($n=3 < s=5$ wrap-around)} \\
+2 & 6 & \texttt{100001} & 3 & \textbf{3} & \textbf{8} & 8 & 4 & \texttt{001} \emph{($n=3 < s=6$ wrap-around)} \\
+2 & 7 & \texttt{1000001} & 3 & \textbf{4} & \textbf{9} & 9 & 5 & \texttt{0001} \emph{($\gcd(3,6)=3 \implies +1$)} \\
+\midrule
+3 & 3 & \texttt{111} & 4 & \textbf{4} & \textbf{6} & 6 & 8 & \texttt{0001} \\
+3 & 5 & \texttt{10101} & 4 & \textbf{5} & \textbf{8} & 8 & 8 & \texttt{00010} \emph{($\gcd(4,2)=2 \implies +1$)} \\
+3 & 7 & \texttt{1001001} & 4 & \textbf{4} & \textbf{10} & 10 & 8 & \texttt{0001} \\
+3 & 9 & \texttt{100010001} & 4 & \textbf{5} & \textbf{12} & 12 & 9 & \texttt{00001} \emph{($\gcd(4,4)=4 \implies +1$)} \\
+\midrule
+4 & 4 & \texttt{1111} & 10 & \textbf{11} & \textbf{13} & 13 & 16 & \texttt{00001010011} \emph{(Mod-$4$ floor $\ge 11$)} \\
+4 & 5 & \texttt{11011} & 10 & \textbf{12} & \textbf{14} & 14 & 16 & \texttt{000001101011} \\
+4 & 6 & \texttt{110011} & 10 & \textbf{12} & \textbf{15} & 15 & 17 & \texttt{000100111101} \\
+4 & 6 & \texttt{101101} & 10 & \textbf{13} & \textbf{15} & 15 & 16 & \texttt{0100100011100} \\
+4 & 7 & \texttt{1100011} & 10 & \textbf{11} & \textbf{16} & 16 & 16 & \texttt{00001001101} \\
+4 & 7 & \texttt{1010101} & 10 & \textbf{11} & \textbf{16} & 16 & 16 & \texttt{00000100111} \\
+4 & 8 & \texttt{11000011} & 10 & \textbf{11} & \textbf{17} & 17 & 16 & \texttt{00100100111} \\
+4 & 8 & \texttt{10011001} & 10 & \textbf{11} & \textbf{17} & 17 & 18 & \texttt{00000110101} \\
+4 & 8 & \texttt{10100101} & 10 & \textbf{12} & \textbf{17} & 17 & 16 & \texttt{000010001011} \\
+\midrule
+5 & 5 & \texttt{11111} & 16 & \textbf{16} & \textbf{20} & 20 & 32 & \texttt{0000010001101011} \\
+5 & 7 & \texttt{1101011} & 16 & \textbf{17} & \textbf{22} & 22 & --- & \texttt{00001001100000101} \\
+5 & 9 & \texttt{110010011} & 16 & \textbf{17} & \textbf{24} & 24 & --- & \texttt{00000010000110101} \\
+5 & 9 & \texttt{101010101} & 16 & \textbf{16} & \textbf{24} & 24 & --- & \texttt{0000000101100111} \emph{(two $8$-circuits)} \\
+\midrule
+6 & 6 & \texttt{111111} & 36 & \textbf{42} & --- & 41 & 64 & \emph{Contiguous baseline \cite{Orenstein2013,McBee2026}} \\
+6 & 8 & \texttt{11100111} & 36 & \textbf{40} & --- & 43 & --- & \texttt{0000100010101101110000001110010110010011} \\
+6 & 10 & \texttt{1101001011} & 36 & \textbf{39} & --- & 45 & --- & \texttt{001000010010111010001100001000100011111} \\
+6 & 10 & \texttt{1011001101} & 36 & \textbf{39} & --- & 45 & --- & \texttt{010001001001111010101101100001000111100} \\
+6 & 10 & \texttt{1001111001} & 36 & \textbf{39} & --- & 45 & --- & \texttt{000000011000101110100011001010010100110} \\
+6 & 12 & \texttt{100011110001} & 36 & \textbf{38} & --- & 47 & --- & \texttt{01100000011000011011011000100011010101} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Binary ($q=2$) asymmetric spaced seeds ($M \ne M^{\mathrm{rev}}$): physical dsDNA binding $L_2^{\mathrm{ds}}(M)$ (Notion~A) vs.\ top-strand quotient $L_2^{\mathrm{quot}}(M)$ (Notion~B) and palindrome-barrier collapse.}
+\label{tab:asym2}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rrclrrrrrl@{}}
+\toprule
+$k$ & $s$ & Center $M_{(s-1)/2}$ & Mask $M$ & $2^{k-1}$ & $M_2(k)$ & Contig.\ $L_2(k)$ & Exact $L_2^{\mathrm{ds}}(M)$ & Exact $L_2^{\mathrm{quot}}(M)$ & Physical dsDNA Circular Witness $w$ \\
+\midrule
+3 & 4 & --- & \texttt{1101} & 4 & --- & 4 & \textbf{4} & \textbf{4} & \texttt{0010} \\
+3 & 5 & \texttt{0} & \texttt{11001} & 4 & --- & 4 & \textbf{5} & \textbf{5} & \texttt{00010} \\
+3 & 6 & --- & \texttt{110001} & 4 & --- & 4 & \textbf{6} & \textbf{6} & \texttt{000010} \\
+\midrule
+4 & 5 & \texttt{1} & \texttt{11101} & 8 & 10 & 11 & \textbf{11} & \textbf{10} & \texttt{00010000101} \emph{($\mathrm{quot}$: \texttt{0001010110})} \\
+4 & 7 & \texttt{0} & \texttt{1000111} & 8 & 10 & 11 & \textbf{10} & \textbf{11} & \texttt{0100000011} \emph{(beats all pal.\ $k=4$)} \\
+4 & 8 & --- & \texttt{10010101} & 8 & 10 & 11 & \textbf{10} & \textbf{11} & \texttt{0010000011} \emph{(beats all pal.\ $k=4$)} \\
+4 & 9 & \texttt{0} & \texttt{100100101} & 8 & 10 & 11 & \textbf{10} & \textbf{11} & \texttt{0100110000} \emph{(beats all pal.\ $k=4$)} \\
+\midrule
+6 & 7 & \texttt{1} & \texttt{1111101} & 32 & 36 & 42 & \textbf{38} & \textbf{39} & \texttt{00000100010110011010101101000111100010} \\
+6 & 8 & --- & \texttt{11101011} & 32 & 36 & 42 & \textbf{36} & \textbf{40} & \texttt{000000001100001101010101100011011011} \\
+\textbf{6} & \textbf{9} & \textbf{\texttt{1}} & \textbf{\texttt{100110111}} & \textbf{32} & \textbf{36} & \textbf{42} & \textbf{32} & --- & \texttt{00110010101001111111001101011000} \emph{($2^6/2$)} \\
+\textbf{6} & \textbf{9} & \textbf{\texttt{1}} & \textbf{\texttt{100111011}} & \textbf{32} & \textbf{36} & \textbf{42} & \textbf{32} & --- & \texttt{10100110000000110101011001111100} \emph{($2^6/2$)} \\
+\textbf{6} & \textbf{9} & \textbf{\texttt{1}} & \textbf{\texttt{101110011}} & \textbf{32} & \textbf{36} & \textbf{42} & \textbf{32} & --- & \texttt{10011111001010011000000011010101} \emph{($2^6/2$)} \\
+\textbf{6} & \textbf{9} & \textbf{\texttt{1}} & \textbf{\texttt{110011011}} & \textbf{32} & \textbf{36} & \textbf{42} & \textbf{32} & --- & \texttt{00110010101001111100110101100000} \emph{($2^6/2$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Four-letter DNA ($q=4$, $\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$) exact circular and linear double-stranded optima.}
+\label{tab:dna}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrclrrrl l@{}}
+\toprule
+$k$ & $s$ & Symmetry & Mask $M$ & Circ.\ Floor & Exact $L_4^{\mathrm{ds}}(M)$ & Exact $L_4^{\mathrm{ds},\mathrm{lin}}(M)$ & Optimal Circular DNA Witness & Optimal Linear DNA Witness \\
+\midrule
+2 & 2 & Pal & \texttt{11} & 10 & \textbf{10} & \textbf{11} & \texttt{AACAGCCGAT} & \texttt{AACAGCCGATA} \\
+2 & 3 & Pal & \texttt{101} & 10 & \textbf{10} & \textbf{12} & \texttt{AAACGCAGTC} & \texttt{AAACGCAGTCAA} \\
+2 & 4 & Pal & \texttt{1001} & 10 & \textbf{10} & \textbf{13} & \texttt{AACACAGGTC} & \texttt{AAACAGCTCGAAA} \\
+2 & 5 & Pal & \texttt{10001} & 10 & \textbf{10} & \textbf{14} & \texttt{AAACACGCTG} & \texttt{AAACACGCTGAAAC} \\
+2 & 6 & Pal & \texttt{100001} & 10 & \textbf{11} & \textbf{15} & \texttt{AAACCACTGCG} & \texttt{AAACCAGTCGCAAAC} \emph{($10$ windows)} \\
+\midrule
+3 & 3 & Pal & \texttt{111} & 32 & \textbf{32} & --- & \texttt{AAACAAGAATACCACGACTCAGCATCCCGCCT} & --- \\
+3 & 5 & Pal & \texttt{10101} & 32 & \textbf{32} & --- & \texttt{AAAAACGAAACTCAACCGTACTAGGCCCGCGT} & --- \\
+3 & 7 & Pal & \texttt{1001001} & 32 & \textbf{32} & --- & \texttt{AAAAAAACGTAAACCCCGTACCGACCTCCCGT} & --- \\
+3 & 4 & Asym & \texttt{1101} & 32 & \textbf{32} & --- & \texttt{AAAACGAACTCGCCCTATCCACATCAGGCAGT} & --- \\
+3 & 5 & Asym & \texttt{11001} & 32 & \textbf{32} & --- & \texttt{AAAAACGTACAGCGAGATGGGGACTAGGATGC} & --- \\
+3 & 6 & Asym & \texttt{110001} & 32 & \textbf{32} & --- & \texttt{AAAACACGAAGACTCATCATACGCCCCCTAGC} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Formal Verification in Lean 4 and Reproducibility}
+{\sloppy\emergencystretch=5em\hbadness=2000
+All foundational definitions and ten structural theorems in \path{SpacedSeedRC.lean} ($712$\,LOC, zero Mathlib or external dependencies) compile under \path{leanprover/lean4:v4.33.1} with zero \texttt{sorry}, zero custom \texttt{axiom} declarations, and zero \path{native_decide}. Specifically, \path{compbio/audit_all_axioms.py} executes \texttt{\#print axioms} across the six headline theorems (\path{project_rcWord_eq_rcWord_project_revMask}, \path{active_center_zero_strand_collision}, \path{asymmetric_mask_gap_escape}, \path{palindromic_mask_window_lower_bound}, \path{double_cyclic_xor_mod4_eq_zero}, and \path{mod4_palindromic_window_sum_zero}), together with the four supporting theorems (\path{odd_no_rc_palindrome}, \path{palindromic_project_rcWord}, \path{palindromic_counting_lower_bound}, and \path{adjMirrorH_rcWord}), confirming dependence strictly on standard Lean core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All search solvers (\path{spaced_rc_search.cpp}) and zero-code-reuse pure-stdlib Python~3 verifiers (\path{verify_spaced_rc.py}, Suites~1--6, verifying every witness-backed cell across Tables~\ref{tab:pal2}--\ref{tab:dna}) are openly archived at \url{https://github.com/coracle-us/conjectures} under \path{compbio/04-spaced-seed-rc-debruijn/} and \path{preprints/62-spaced-seed-double-stranded-debruijn/}.\par}
+
+\subsection{Open Problems}
+Three open questions naturally extend this work:
+\begin{enumerate}
+  \item \textbf{Palindromic Floor Attainment for $m \ge 3$:} When $M_q(2m) \equiv 0 \pmod{4}$ and a palindromic mask $M = M^{\mathrm{rev}}$ avoids all self-mirrored submask translations of Theorem~\ref{thm:farkas} (such as $M = \texttt{11010001011}$ at $k=6, s=11$, where vertex-routing slack still keeps $L_2^{\rc}(M) \ge 39$ for $s \le 16$), does there exist any palindromic gapped mask of weight $2m \ge 6$ attaining $L_q^{\rc}(M) = M_q(2m)$ exactly?
+  \item \textbf{Four-Letter DNA Zero-Slack Asymmetric Realization ($q=4, k \in \{6, 8, 10\}$):} Construct explicit circular four-letter DNA sequences achieving $L_4^{\mathrm{ds}}(M) = 4^{2m}/2$ ($2{,}048$\,bp at $k=6$, $32{,}768$\,bp at $k=8$, or $524{,}288$\,bp at $k=10$) for odd-span active-center asymmetric masks $M \ne M^{\mathrm{rev}}$, or characterize any residual cycle-packing excess above $4^{2m}/2$.
+  \item \textbf{Multi-Seed Universal Double-Stranded Libraries:} Determine minimum double-stranded sequence lengths simultaneously covering a family $\mathcal{M} = \{M^{(1)}, \dots, M^{(r)}\}$ of dimeric half-site spacings $1^a 0^g 1^a$ ($g_{\min} \le g \le g_{\max}$), generalizing Philippakis, Qureshi, Berger, and Bulyk's single-stranded multi-gap LFSR criterion \cite{Philippakis2008} to $\rc$-halved dsDNA arrays.
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{AI-Assisted Research Disclosure:} AI-assisted research tools (Google Antigravity) contributed to conjecture exploration, C++20/Python/Lean~4 implementation, and manuscript preparation. All formal proofs were kernel-verified in Lean~4.33.1, all exact witnesses and rational Farkas duals were independently verified from scratch by zero-code-reuse exact arithmetic scripts, and the author assumes full responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\footnotesize
+\raggedright
+\setlength{\itemsep}{2.2pt}
+
+\bibitem{Alhakim2014}
+A.~Alhakim, S.~Butler, and R.~Graham, \emph{De Bruijn sequences with varying combs}, INTEGERS \textbf{14A} (2014), A1.
+
+\bibitem{Berger2006}
+M.~F.~Berger, A.~A.~Philippakis, A.~M.~Qureshi, F.~S.~He, P.~W.~Estep~III, and M.~L.~Bulyk, \emph{Compact, universal DNA microarrays to comprehensively determine transcription-factor binding site specificities}, Nat.\ Biotechnol.\ \textbf{24} (2006), no.~11, 1429--1435, \href{https://doi.org/10.1038/nbt1246}{doi:10.1038/nbt1246}.
+
+\bibitem{BlanchetSadri2010}
+F.~Blanchet-Sadri, J.~Schwartz, S.~Stich, and B.~J.~Wyatt, \emph{Binary de Bruijn partial words with one hole}, in \emph{Theory and Applications of Models of Computation (TAMC 2010)}, Lecture Notes in Computer Science \textbf{6108} (2010), 128--138, \href{https://doi.org/10.1007/978-3-642-13562-0_13}{doi:10.1007/978-3-642-13562-0\_13}.
+
+\bibitem{Chen2017}
+H.~Z.~Q.~Chen, S.~Kitaev, T.~M\"utze, and B.~Y.~Sun, \emph{On universal partial words}, Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{19} (2017), no.~1, 16, \href{https://doi.org/10.23638/DMTCS-19-1-16}{doi:10.23638/DMTCS-19-1-16}.
+
+\bibitem{Cooper2004}
+J.~N.~Cooper and R.~L.~Graham, \emph{Generalized de Bruijn cycles}, Ann.\ Comb.\ \textbf{8} (2004), no.~1, 13--25, \href{https://doi.org/10.1007/s00026-004-0201-y}{doi:10.1007/s00026-004-0201-y}.
+
+\bibitem{Fine1965}
+N.~J.~Fine and H.~S.~Wilf, \emph{Uniqueness theorems for periodic functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 109--114, \href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{doi:10.1090/S0002-9939-1965-0174934-9}.
+
+\bibitem{Ghandi2014}
+M.~Ghandi, D.~Lee, M.~Mohammad-Noori, and M.~A.~Beer, \emph{Enhanced regulatory sequence prediction using gapped $k$-mer features}, PLOS Comput.\ Biol.\ \textbf{10} (2014), no.~7, e1003711, \href{https://doi.org/10.1371/journal.pcbi.1003711}{doi:10.1371/journal.pcbi.1003711}.
+
+\bibitem{Goeckner2018}
+B.~Goeckner, C.~Groothuis, C.~Hettle, B.~Kell, P.~Kirkpatrick, R.~Kirsch, and R.~W.~Solava, \emph{Universal partial words over non-binary alphabets}, Theor.\ Comput.\ Sci.\ \textbf{713} (2018), 56--65, \href{https://doi.org/10.1016/j.tcs.2017.12.022}{doi:10.1016/j.tcs.2017.12.022}.
+
+\bibitem{Ma2002}
+B.~Ma, J.~Tromp, and M.~Li, \emph{PatternHunter: faster and more sensitive homology search}, Bioinformatics \textbf{18} (2002), no.~3, 440--445, \href{https://doi.org/10.1093/bioinformatics/18.3.440}{doi:10.1093/bioinformatics/18.3.440}.
+
+\bibitem{McBee2026}
+J.~McBee, \emph{Exact even-length double-stranded DNA $k$-mer sequences: certified $L_4(14)=134{,}274{,}856$, even-multiplicity obstructions, Red--Blue palindrome duality, and divisor-sum impossibility}, Zenodo preprint v3.0 (2026), \href{https://doi.org/10.5281/zenodo.25729145}{doi:10.5281/zenodo.25729145} (concept \href{https://doi.org/10.5281/zenodo.25699494}{doi:10.5281/zenodo.25699494}).
+
+\bibitem{Orenstein2013}
+Y.~Orenstein and R.~Shamir, \emph{Design of shortest double-stranded DNA sequences covering all $k$-mers with applications to protein-binding microarrays and synthetic enhancers}, Bioinformatics \textbf{29} (2013), no.~13, i71--i79, \href{https://doi.org/10.1093/bioinformatics/btt230}{doi:10.1093/bioinformatics/btt230}.
+
+\bibitem{Orenstein2015}
+Y.~Orenstein and R.~Shamir, \emph{Corrigendum: Design of shortest double-stranded DNA sequences covering all $k$-mers with applications to protein-binding microarrays and synthetic enhancers}, Bioinformatics \textbf{31} (2015), no.~8, 1340, \href{https://doi.org/10.1093/bioinformatics/btv084}{doi:10.1093/bioinformatics/btv084}.
+
+\bibitem{Philippakis2008}
+A.~A.~Philippakis, A.~M.~Qureshi, M.~F.~Berger, and M.~L.~Bulyk, \emph{Design of compact, universal DNA microarrays for protein binding microarray experiments}, J.~Comput.\ Biol.\ \textbf{15} (2008), no.~7, 655--665, \href{https://doi.org/10.1089/cmb.2007.0114}{doi:10.1089/cmb.2007.0114}.
+
+\bibitem{Smith2013}
+R.~P.~Smith, S.~J.~Riesenfeld, A.~K.~Holloway, Q.~Li, K.~K.~Murphy, N.~M.~Feliciano, L.~Orecchia, N.~Oksenberg, K.~S.~Pollard, and N.~Ahituv, \emph{A compact, in vivo screen of all 6-mers reveals drivers of tissue-specific expression and guides synthetic regulatory element design}, Genome Biol.\ \textbf{14} (2013), R72, \href{https://doi.org/10.1186/gb-2013-14-7-r72}{doi:10.1186/gb-2013-14-7-r72}.
+
+\end{thebibliography}
+
+\end{document}

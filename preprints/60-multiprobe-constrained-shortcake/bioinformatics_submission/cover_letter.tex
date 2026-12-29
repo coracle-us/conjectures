@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.6pt}
+\linespread{0.94}
+
+\begin{document}
+
+\textbf{Jon McBee} \quad|\quad Independent Researcher (Coracle)\\
+Email: \href{mailto:jon@coracle.us}{jon@coracle.us} \quad|\quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470} \hfill December 28, 2026
+
+\vspace{3pt}
+\textbf{Associate Editor, Sequence Analysis}, \emph{Bioinformatics} (Oxford University Press)
+
+\vspace{2pt}
+Dear Associate Editor,
+
+Please find enclosed my Original Paper submission entitled \textbf{``Exact Bounded-Length Multi-Probe and Biochemically Constrained Double-Stranded $k$-mer Library Design''} for consideration in the Sequence Analysis section of \emph{Bioinformatics}.
+
+Universal protein-binding microarrays (PBMs; Berger et~al., \emph{Nat.\ Biotechnol.} 2006; Philippakis et~al., \emph{J.\ Comput.\ Biol.} 2008) and synthetic cis-regulatory / MPRA oligo libraries (Smith et~al., \emph{Genome Biol.} 2013) synthesize bounded-length double-stranded DNA (dsDNA) probes covering every $k$-mer binding site on either Watson--Crick strand. In \emph{Bioinformatics} 29(13):i71--i79 (2013; corrigendum 31(8):1340, 2015), Orenstein and Shamir introduced \texttt{ShortCAKE}, constructing one circular reverse-complement ($\operatorname{rc}$)-complete sequence and slicing it into overlapping length-$L$ probes. Physical arrays and oligo pools, however, synthesize thousands of separate linear probes and exclude homopolymers and Type~II/IIS Golden Gate sites (\texttt{EcoRI}, \texttt{BsaI}, \texttt{BsmBI}): slicing one circle pays unnecessary palindrome-matching overhead at even $k$, while under biochemical exclusions palindrome matching breaks down completely because surviving legal palindromes have odd cardinality and deletions induce multi-unit vertex imbalances and odd-degree self-$\operatorname{rc}$ fixed vertices even at odd $k$.
+
+This manuscript resolves both problems, backed by zero-Mathlib Lean~4.33.1 formal verification (\texttt{0~sorry}), an exact LP-dual-certified C++20 solver, and an independent zero-code-reuse Python verifier:
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.5pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Generalized $\operatorname{rc}$-Eulerian halving, palindrome imbalance $I_q(2m)=q^m-q$, and zero-gap multi-probe design:} We prove a necessary-and-sufficient $\operatorname{rc}$-Eulerian halving theorem for balanced directed multigraphs with fixed vertices $V^{\operatorname{rc}}=\{w:\operatorname{rc}(w)=w\}$ ($2 \mid \operatorname{out}_G(w)$), giving $P_q(2m+1,L)=\lceil q^{2m+1}/(2(L-2m))\rceil$. For even $k=2m$, we prove in Lean~4.33.1 that $\operatorname{in}_{\mathcal{P}}(v)=\operatorname{out}_{\mathcal{P}}(v)=1$ iff $v$ is an alternating $2$-periodic word $a\bar{a}a\cdots a$, yielding $I_q(2m)=q^m-q$ and zero-waste probe threshold $N_0=(q^m-q)/2$. Paired with an $O(M)$ modulo-$W$ $\operatorname{rc}$-trail splicer, our solver achieves \textbf{zero optimality gap across $82/82$ unconstrained benchmarks}, reducing universal $10$-mer Agilent $36$-bp PBM arrays from \texttt{ShortCAKE}'s $19{,}512$ probes to the unconditional minimum $\mathbf{19{,}438}$ probes ($-74$ probes, $-2{,}682$\,bp; $20{,}185$ vs.\ $20{,}263$ at $L=35$) and saving $422$ probes ($14{,}758$\,bp) at $k=12, L=35$.
+\item \textbf{Unified Edmonds Blossom reduction, four-letter DNA parity gaps, and constrained dsDNA libraries:} For any $\operatorname{rc}$-closed motif set $\mathcal{F}\subset\Sigma^{\le k}$, we prove $I_{\mathcal{F}}(k)\equiv F_{\mathrm{odd}}\pmod 2$ and reduce exact $N$-probe overhead $\operatorname{cost}_{\mathcal{F}}(k;N)$ across $0\le N\le N_0(\mathcal{F},k)=(I_{\mathcal{F}}(k)+F_{\mathrm{odd}})/2$ to cardinality-$(N_0-N)$ weighted Blossom matching on $\mathcal{T}=S^+\sqcup W_{\mathrm{odd}}$. Across \texttt{Homo4+GG} and \texttt{Homo5+GG} ($k=6..10$), LP-dual certification over up to $87.3\times 10^6$ token pairs uncovers odd-$k$ fixed-vertex parity gaps ($+7, +34, +13$\,bp) and a $k=10$ DNA even-palindrome gap ($37{,}304>37{,}301$\,bp) breaking min-cost circulation, while saving $\mathbf{1{,}376}$ (\texttt{Homo4+GG}) and $\mathbf{554}$ (\texttt{Homo5+GG}, $0$-gap) Agilent $36$-bp probes at $k=10$.
+\end{enumerate}
+
+\textbf{Declarations.} This manuscript represents original work and is not under consideration elsewhere. The open-access preprint and full verification bundle ($138$ sequence files, C++20 solver, Python verifier, LP duals, and Lean~4.33.1 proofs) are archived on Zenodo (Version~1.0 DOI: \href{https://doi.org/10.5281/zenodo.25732253}{10.5281/zenodo.25732253}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25732252}{10.5281/zenodo.25732252}). This work received no external funding, the author declares no competing interests, and AI-assisted research tooling (Google Antigravity) is transparently disclosed in accordance with Oxford University Press policy.
+
+\textbf{Suggested Reviewers.}
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Dr.\ Yaron Orenstein} --- Assoc.\ Prof., Computer Science \& Life Sciences, Bar-Ilan University, Ramat Gan, Israel.
+\item \textbf{Dr.\ Martha L.\ Bulyk} --- Professor of Medicine \& Pathology, Brigham and Women's Hospital / Harvard Medical School, USA.
+\item \textbf{Dr.\ Samantha J.\ Riesenfeld} --- Assoc.\ Prof., Pritzker School of Molecular Engineering, University of Chicago, USA.
+\item \textbf{Dr.\ Rayan Chikhi} --- Director of Research, Dept.\ of Computational Biology, Institut Pasteur, Paris, France.
+\end{enumerate}
+
+Thank you very much for considering this manuscript.
+
+\vspace{2pt}
+Sincerely,\\[2pt]
+\textbf{Jon McBee} \enspace|\enspace Independent Researcher (Coracle) \enspace|\enspace \href{mailto:jon@coracle.us}{jon@coracle.us} \enspace|\enspace ORCID: 0009-0000-7524-4470
+
+\end{document}

@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Exact Unoriented Colored Interval Ukkonen Theory, Re-Entrant δ-Coalescence Phase Oscillations, and Two-Color Homometric Sets",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "version": "1.0",
+    "creators": [
+      {
+        "name": "McBee, Jon",
+        "affiliation": "Independent Researcher (Coracle)",
+        "orcid": "0009-0000-7524-4470"
+      }
+    ],
+    "description": "<p>Physical genome mapping technologies&mdash;including optical restriction mapping and nanochannel fluorescent nick-labeling&mdash;represent chromosomes as unoriented colored interval maps <em>M</em> = (<em>C</em><sub>1</sub>, &Delta;<sub>1</sub>, &hellip;, &Delta;<sub><em>m</em>&minus;1</sub>, <em>C<sub>m</sub></em>) observed through finite-span sub-barcodes or pairwise inter-site distances under a spatial resolution threshold &delta; &ge; 0 below which neighboring markers coalesce. Unlike discrete sequence assembly, where Ukkonen's <em>q</em>-gram theorem and read-length thresholds vary predictably with repeat length, exact reconstructibility for continuous unoriented interval maps under &delta;-coalescence has lacked a closed-form theory. Here we establish three foundational results supported by exhaustive C++20 verification, independent zero-code-reuse Python exact rational checks, and a zero-Mathlib Lean 4.33.1 formalization (<code>CoalescentAssembly.lean</code>, 861 LOC, zero <code>sorry</code>). First, we prove an exact inclusion&ndash;exclusion duality between continuous Lebesgue sliding-window spectra and site-clipped sub-barcode multisets, and establish the <em>Exact Unoriented Colored Interval Ukkonen Theorem</em>: <em>M</em> is uniquely reconstructible up to reversal from span-<em>W</em> sub-barcodes if and only if <em>W</em> &ge; <em>W</em><sup>*</sup>(<em>M</em>) &isin; <strong>Q</strong><sub>&ge;0</sub>, computed in <em>O</em>(<em>m</em><sup>4</sup>) exact rational operations via extended continuous &kappa;-inversions (Move I) and continuous-coordinate interleaved or three-anchor transpositions (Move II), verified with zero mismatches across 12,003 backtracking instances; notably, <em>W</em><sup>*</sup>(<em>M</em>) need not belong to the sub-barcode spans of <em>M</em> (<em>negative-evidence resolution</em>). Second, we prove that <em>W</em><sup>*</sup>(<em>G</em>, &delta;) is severely non-monotone in &delta;, exhibiting an explicit 63-site monochromatic four-phase re-entrant oscillation (12,805 &rarr; 61,950 &rarr; 13,900 &rarr; 61,950 bp), arbitrary finite {LOW, HIGH}<sup><em>K</em>+1</sup> phase sequences with unbounded &Theta;(<em>N</em>) jump/drop ratios, and downward drops starting directly from &delta; = 0 via <em>core-symmetrization repeat annihilation</em> across four coalescence operators. Third, via Rosenblatt&ndash;Seymour polynomial factorization, we show why 62/62 (100%) of non-monochromatic two-colorings eliminate all <em>n</em> = 6 (<em>d</em> &le; 13) homometric pairs whereas prime <em>n</em> = 7, <em>d</em> = 12 admits surviving two-color homometric sets by pairing cyclotomic factors with reciprocal non-cyclotomic virtual factors (1 &minus; <em>z</em><sup>2</sup> + <em>z</em><sup>3</sup>) and (1 &minus; <em>z</em> + <em>z</em><sup>3</sup>), prove 7 &rarr; 6 centroid-coalescent impossibility at &delta; = 2 on <strong>Z</strong>, and identify the minimal 8 &rarr; 6 centroid (<em>d</em> = 22), 7 &rarr; 6 left-anchor (<em>d</em> = 22), and well-separated &delta;-quantized (<em>n</em> = 3 and <em>n</em> = 4 at <em>d</em> = 7) collisions.</p><p><strong>Availability:</strong> C++20 solvers, independent Python <code>fractions.Fraction</code> verifiers, and Lean 4.33.1 proofs are archived in the attached verification bundle and at <a href=\"https://github.com/coracle-us/conjectures\">https://github.com/coracle-us/conjectures</a> under <code>compbio/05-coalescent-homometric-graphs/</code> and <code>preprints/63-coalescent-interval-ukkonen-homometry/</code>.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "genome map assembly",
+      "Ukkonen's theorem",
+      "bidirected de Bruijn graphs",
+      "optical site coalescence",
+      "homometric point sets",
+      "turnpike problem",
+      "Lean 4 formal verification"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/coracle-us/conjectures",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ]
+  }
+}

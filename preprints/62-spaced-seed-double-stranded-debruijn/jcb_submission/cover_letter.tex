@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{empty}
+\emergencystretch=1.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\linespread{0.94}
+
+\begin{document}
+
+\textbf{Jon McBee} \quad|\quad Independent Researcher (Coracle)\\
+Email: \href{mailto:jon@coracle.us}{jon@coracle.us} \quad|\quad ORCID: \href{https://orcid.org/0009-0000-7524-4470}{0009-0000-7524-4470} \hfill December 28, 2026
+
+\vspace{3pt}
+\textbf{Prof.\ Mona Singh}, Editor-in-Chief, \emph{Journal of Computational Biology} (Dept.\ of Computer Science, Princeton University)
+
+\vspace{2pt}
+Dear Professor Singh,
+
+Please find enclosed my manuscript entitled \textbf{``Shortest Double-Stranded Sequences Covering All Spaced $k$-mers: Strand-Projection Duality, Parity Obstructions, and Palindrome-Barrier Collapse''} for consideration as an Original Research Article in the \emph{Journal of Computational Biology}.
+
+Since Philippakis, Qureshi, Berger, and Bulyk's landmark \emph{Journal of Computational Biology} study on universal protein-binding microarray (uPBM) design (\emph{J.\ Comput.\ Biol.} 15(7):655--665, 2008) and Orenstein and Shamir's double-stranded ($\operatorname{rc}$-complete) de Bruijn theory (\emph{Bioinformatics} 29(13):i71--i79, 2013; corrigendum 31(8):1340, 2015), a divide has persisted between gapped motif biology and double-stranded covering combinatorics. Philippakis et~al.\ analyzed gapped-pattern coverage for single-stranded length-$q^k$ shift-register sequences without $\operatorname{rc}$-halving (paralleling single-stranded $I$-cycles; Cooper and Graham, 2004; Alhakim, Butler, and Graham, 2014), whereas $\operatorname{rc}$-complete minimum-length theory has remained restricted to contiguous $k$-mers ($M=1^k$), where even-$k$ palindromes self-collide across strands and enforce a strict penalty above $M_q(2m)=(q^{2m}+q^m)/2$.
+
+This manuscript establishes the first exact combinatorial and machine-checked theory of shortest circular and linear double-stranded sequences covering all spaced $k$-mers $M\in\{0,1\}^s$, uncovering four phenomena for uPBM design and gapped $k$-mer kernels (\texttt{gkm-SVM}):
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.5pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Strand-projection duality and bidirectional regime separation:} We prove $\pi_M(\operatorname{rc}(u))=\operatorname{rc}(\pi_{M^{\mathrm{rev}}}(u))$ for every mask $M$ and window $u$. While physical two-strand $5'\!\to\!3'$ binding coverage $L_q^{\mathrm{ds}}(M)$ and top-strand $\operatorname{rc}$-quotient coverage $L_q^{\mathrm{quot}}(M)$ coincide for palindromic masks ($M=M^{\mathrm{rev}}$), they separate strictly in \emph{both} directions for asymmetric masks (\texttt{11101} gives $11>10$ whereas \texttt{1000111} gives $10<11$ at $q=2, k=4$), showing that asymmetric sequence kernels must pair $(M,x)$ with $(M^{\mathrm{rev}},\operatorname{rc}(x))$.
+\item \textbf{Shift-$1$ palindrome decoupling and beating contiguous $L_2(6)=42$:} Characterizing shift-$1$ palindrome overlaps via an acyclic alternating-matching graph $G_{\mathrm{shift1}}(M)$ with $q^{c(M)}$ transitions enables palindromic gapped seeds at $q=2, k=6$ to cut the contiguous palindrome tax by $66.7\%$ ($L_2^{\operatorname{rc}}(\texttt{100011110001})=38 < 42 = L_2(6)$).
+\item \textbf{All-span Mod-$4$ parity and self-mirrored Farkas obstructions vs.\ linear escape:} We prove a mod-$4$ cyclic shift-difference invariant forcing $L_q^{\operatorname{rc}}(M)\ge M_q(4)+1$ across all spans $s\ge 4$ at $k=4$ whenever $q\equiv 2\pmod 4$, an alphabet-universal Farkas dual whenever a submask translates onto its mirror ($\rho(A)=A+\tau$), and a stride-$d$ comb dichotomy ($L_q^{\operatorname{rc}}(M^{(k,d)})\ge L_q(k)$), whereas open-endpoint linear probes escape all three traps ($L_4^{\operatorname{rc},\mathrm{lin}}(\texttt{100001})=15$, $10$ windows).
+\item \textbf{Asymmetric even-weight palindrome-barrier collapse to $q^{2m}/2$:} Odd-span asymmetric even-weight masks with an active center base ($M_{(s-1)/2}=1$) satisfy $\pi_M(u)\ne\pi_M(\operatorname{rc}(u))$ on every window, shattering the palindrome barrier $M_2(6)=36$ down to the exact de Bruijn halving bound $L_2^{\mathrm{ds}}(M)=32=2^6/2$ across four span-$9$ masks ($23.8\%$ below contiguous $L_2(6)=42$).
+\end{enumerate}
+
+\textbf{Declarations.} This manuscript represents original work and is not under consideration elsewhere. The open-access preprint and verification archive (\texttt{SpacedSeedRC.lean}, 712~LOC, \texttt{0~sorry} in Lean~4.33.1; C++20 solvers; zero-code-reuse Python verifiers) are archived on Zenodo (Version~1.0 DOI: \href{https://doi.org/10.5281/zenodo.25732366}{10.5281/zenodo.25732366}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25732365}{10.5281/zenodo.25732365}). This work received no external funding, the author declares no competing interests, and AI-assisted research tooling (Google Antigravity) is transparently disclosed per Mary Ann Liebert policy.
+
+\textbf{Suggested Reviewers.}
+\begin{enumerate}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}
+\setlength{\topsep}{1pt}
+\item \textbf{Dr.\ Yaron Orenstein} --- Assoc.\ Prof., Computer Science \& Life Sciences, Bar-Ilan University, Ramat Gan, Israel.
+\item \textbf{Dr.\ Michael A.\ Beer} --- Professor, Biomedical Engineering \& Genetic Medicine, Johns Hopkins University, USA.
+\item \textbf{Dr.\ Abbas Alhakim} --- Professor of Mathematics, American University of Beirut, Beirut, Lebanon.
+\item \textbf{Dr.\ Joe Sawada} --- Professor, School of Computer Science, University of Guelph, Guelph, ON, Canada.
+\end{enumerate}
+
+Thank you very much for considering this manuscript.
+
+\vspace{2pt}
+Sincerely,\\[2pt]
+\textbf{Jon McBee} \enspace|\enspace Independent Researcher (Coracle) \enspace|\enspace \href{mailto:jon@coracle.us}{jon@coracle.us} \enspace|\enspace ORCID: 0009-0000-7524-4470
+
+\end{document}
